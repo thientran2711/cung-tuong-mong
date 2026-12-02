@@ -322,7 +322,7 @@ function selxClock(){const Z=S.selx2;if(Z.clock)return;Z.clock=1;const n=BAL.sel
      before, they sat behind the day card and showed the moment a beat left the card chain (the mirror, the mini-game board, the Dư đồ), mid-day */
   selxQEndPut(Q.splice(at+1).concat(keep?[keep]:[]));showModal();render()}}catch(e){console.error("selx days",e)}return r}})();
 /* the held cards live outside S (they carry closures; S is saved as data); keyed by the life so another life never receives them */
-let SELX_QEND=null;
+let SELX_QEND=null;try{if(typeof lifeStore==="function")lifeStore("SELX_QEND cards held to the end of a day (people of that life)",()=>{SELX_QEND=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function selxQK(){return S?[S.name,S.origin&&S.origin.k,S.born||S.age||0].join("|"):""}
 function selxQEndPut(L){SELX_QEND={k:selxQK(),L:(SELX_QEND&&SELX_QEND.k===selxQK()?SELX_QEND.L:[]).concat(L||[])}}
 function selxQEndOut(){const h=SELX_QEND;SELX_QEND=null;if(h&&h.k===selxQK())Q.push(...h.L.filter(m=>!Q.includes(m)))}

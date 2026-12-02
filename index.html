@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>
-window.CTM_BI={"s":"3cd2d6ff","t":"2026-12-02T10:21Z","c":"K-EF-TAG: rebuilt on LIVE 0f13127a","b":"1f7e5c7c44c6","h":[{"s":"0f13127a+","t":"2026-12-02T06:42Z","c":"F bundle-1 on LIVE 1dfa1331: psync-2 + redtests + n22-omen + odds-ladder (built files rebuilt)"},{"s":"84d825e2","t":"2026-12-02T06:42Z","c":"F-PSYNC-2 r3: merge LIVE 48a27e70 (rebuilt)"},{"s":"fd976f8a+","t":"2026-12-02T04:48Z","c":"Khách tới thăm cung ngươi nay mỗi người chỉ một thẻ «Có khách tới thăm» trong một buổi, không còn hiện hai thẻ cho cùng một lần thăm; khách…"},{"s":"576b8ac3+","t":"2026-12-02T04:04Z","c":"rebuilt (build label only)"},{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"},{"s":"96862c84+","t":"2026-12-01T22:31Z","c":"Trang sức, ngọc bội nay chỉ ghi đúng điều khi đeo thật có: Sắc; chữ «Danh +» khi đeo đã bỏ vì đeo không hề thêm Danh."},{"s":"f2ac6d0d+","t":"2026-12-01T22:51Z","c":"B-RV-10: rebuild site after kit-hint-winloss-u3 merge on LIVE 98fc3b0d"}]};
+window.CTM_BI={"s":"d51f2023+","t":"2026-12-02T10:21Z","c":"Merge kit-ka-eftag-rv12 (K-EF-TAG) into lb1-38 on LIVE bd4e5a98; rebuild","b":"a95b3fd71e39","h":[{"s":"0f13127a+","t":"2026-12-02T06:42Z","c":"F bundle-1 on LIVE 1dfa1331: psync-2 + redtests + n22-omen + odds-ladder (built files rebuilt)"},{"s":"84d825e2","t":"2026-12-02T06:42Z","c":"F-PSYNC-2 r3: merge LIVE 48a27e70 (rebuilt)"},{"s":"fd976f8a+","t":"2026-12-02T04:48Z","c":"Khách tới thăm cung ngươi nay mỗi người chỉ một thẻ «Có khách tới thăm» trong một buổi, không còn hiện hai thẻ cho cùng một lần thăm; khách…"},{"s":"576b8ac3+","t":"2026-12-02T04:04Z","c":"rebuilt (build label only)"},{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"},{"s":"96862c84+","t":"2026-12-01T22:31Z","c":"Trang sức, ngọc bội nay chỉ ghi đúng điều khi đeo thật có: Sắc; chữ «Danh +» khi đeo đã bỏ vì đeo không hề thêm Danh."},{"s":"f2ac6d0d+","t":"2026-12-01T22:51Z","c":"B-RV-10: rebuild site after kit-hint-winloss-u3 merge on LIVE 98fc3b0d"}]};
 /* KWAIT — ONE TABLE for every loading / waiting / progress / reconnect line the player sees (owner 17/11 "tranh luân hồi đang bày các thân phận,
    mình đổi cách nói ... văn chương hơn ... hơi hướng cổ trang"; task review/loading-words). Wording per dev/kit/VANPHONG.md: short, literary,
    no %, no English, no tech words (tải, kết nối, mạng, server, build, MB, tệp, bộ nhớ đệm, trình duyệt). The long road to the server is "đường xa".
@@ -1949,7 +1949,7 @@ function kitDlgTwinsDone(m,picked){const T=m&&m.__tw;if(!T||!T.length)return;m._
    a confirm / buy / give / option card under the finger — and spent a second action. When a NEW dialog comes to the front (kitDlgFold, the ONE outer
    showModal entry) a real (trusted) tap inside #modal is not taken when it is the 2nd tap of a double tap: the tap before it, at the same spot (BAL.kdlg.tapNear px) and within BAL.kdlg.tapArm ms, opened this dialog. A single fast tap on a just-opened dialog is taken. Scripted clicks
    (robots, tests, co-op relays) are never held. Test: dev/test/double-tap-scan.js. */
-let kDlgFront=null,kDlgAt=0;
+let kDlgFront=null,kDlgAt=0;try{if(typeof lifeStore==="function")lifeStore("kDlgFront the last armed card (holds people of that life)",()=>{kDlgFront=null;kDlgAt=0})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function kitDlgArm(){try{const m=Q[0];if(m&&m!==kDlgFront){kDlgFront=m;kDlgAt=performance.now()}}catch(e){}}
 let kTapLast=null;/* what a tap can spend (khắc / Bạc / Sức / items): read when each tap lands */
 const KTAP_HELD=["inv","items","tt","tutrang","cloth","gifts","pets"];/* every list of things she holds (a buy / give / pet adds or takes one) */
@@ -5888,7 +5888,7 @@ function kitParse(str){str=String(str||"").trim();if(typeof kitNoUnk==="function
             (the plaque reads the note back as a range, kitFaceOf). o.note = extra note text (the variants' names). A single line comes back unchanged. */
 /* a variant given as KIT ROW HTML (a member whose line is already the kit block: .kodds meter + .kb rows Tốn / Thành / Được / Bại / Mất / Kèm / Ghi chú) → the same
    line grammar, each piece with its own colour (<span class="g|r">); a raw line comes back unchanged */
-const KLO=new Map(),KLR=new Map();/* perf (quickcheck long tasks): one read per distinct line / line set — a paint folds the same doors many times */
+const KLO=new Map(),KLR=new Map();try{if(typeof lifeStore==="function")lifeStore("KLO KLR kit line read memo (keys = line html of that life)",()=>{KLO.clear();KLR.clear()})}catch(e){}/* perf (quickcheck long tasks): one read per distinct line / line set — a paint folds the same doors many times */
 function kitLineOf(h){h=String(h==null?"":h);if(!/class="(kb|kr |kr-|kodds)/.test(h)||typeof document==="undefined")return h;{const c=KLO.get(h);if(c!=null)return c}const r=kitLineOf0(h);if(KLO.size>600)KLO.clear();KLO.set(h,r);return r}
 function kitLineOf0(h){const t=document.createElement("template");t.innerHTML=h;const R=t.content;
  const T=e=>e.textContent.replace(/\s+/g," ").trim(),out=[];const od=R.querySelector(".kodm b,.kodds b")||R.querySelector(".oc");if(od&&T(od))out.push(T(od));
@@ -6832,7 +6832,7 @@ function refillPool(){const P=npool(),H=BAL.house;let ev="";for(const r of ["mai
    if(why)ev+=nvpSend(s,why);else keep.push(s)}
   P[r]=keep;while(P[r].length<H.poolMin+R(H.poolAdd)&&roomFor(r)){const s=mkServ(r);s.keptT=S.turn;P[r].push(s)}}
  return ev}
-let NP_REF=0;/* set when this month's refill ran inside servMonth; the endTurn wrapper then does not run it twice */
+let NP_REF=0;try{if(typeof lifeStore==="function")lifeStore("NP_REF this month's servant refill flag",()=>{NP_REF=0})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load *//* set when this month's refill ran inside servMonth; the endTurn wrapper then does not run it twice */
 (function(){const m0=servMonth;servMonth=function(){let ev=m0.apply(this,arguments)||"";try{if(S&&!S.dead&&!(window.COOPW&&COOPW.on&&COOPW.seat==="b")){ev+=refillPool();NP_REF=1}}catch(e){console.error("refillPool",e)}return ev}})();
 function takeFromPool(role){const P=npool();if(!P[role].length)return null;const s=P[role].splice(R(P[role].length),1)[0];if(s){delete s.kept;delete s.went;delete s.keptT;delete s.from}return s}
 /* NPC households fill from the same pool (one rule); she waits if it runs dry */
@@ -7153,7 +7153,7 @@ let VOX={};/* key -> [files]; from audio/VOICES.json when present, else audio/vo
  if(L){for(const x of L){const f=x.file||x.src;const k=x.key||x.id||x.name;if(f&&k)(VOX[k]=VOX[k]||[]).push(f)}}else for(const k in j){const v=j[k];if(Array.isArray(v))VOX[k]=v.map(x=>typeof x==="string"?x:x.file||x.src).filter(Boolean);else if(v&&(v.files||v.variants))VOX[k]=(v.files||v.variants)}}).catch(()=>{})}catch(e){}})();
 const VOALIAS={"f-softlaugh":"f-laugh-soft","old-hmph":"old-f-hmph","m-chuckle":"m-laugh","m-grunt":"m-angry","child-giggle":"child-laugh","gossip":"crowd-gossip"};
 function voFiles(k){k=VOX[k]?k:(VOALIAS[k]||k);const L=VOX[k];if(L&&L.length)return L.map(f=>/^audio\//.test(f)?f:"audio/"+f);return [1,2].map(n=>`audio/vo-${k}-${n}.mp3`)}
-const VO={cur:null,last:{}};
+const VO={cur:null,last:{}};try{if(typeof lifeStore==="function")lifeStore("VO voice memory (last card / line keys of that life)",()=>{VO.last={};VO.lastCard=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function voice(k,force){try{if(!auOk()&&!force)return;if(!force&&Date.now()-(VO.last[k]||0)<6000)return;VO.last[k]=Date.now();const vol=OPT.vo==null?.7:OPT.vo;if(!vol)return;
  if(VO.cur){try{VO.cur.pause()}catch(e){}}const a=typeof auSrc==="function"?auSrc(new Audio(),pick(voFiles(k))):new Audio(pick(voFiles(k)));a.volume=vol;VO.cur=a;a.addEventListener("error",()=>{if(VO.cur===a)VO.cur=null});
  AU.duck=.6;if(AU.cur)AU.cur.volume=musVol();a.addEventListener("ended",()=>{AU.duck=1;if(AU.cur)AU.cur.volume=musVol();if(VO.cur===a)VO.cur=null});const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
@@ -31053,7 +31053,7 @@ window.kaWalkKn=kaWalkKn;
    «Lệ phi Tô Mạn: Sủng −5 (42 → 37), thiện cảm −3» (a stranger / a deed that lands later: «chưa rõ — tai mắt sẽ báo»), and for an NPC's
    deed on HER (two-way, law 1) one «Ai làm» row «Lệ phi Tô Mạn: nói xấu ngươi bên gối · thành» — only when the span's Sổ ghi names that person
    (law 6: what she cannot know stays hidden). ok may be a function (read when the card is built). */
-const KA_AIM=[];
+const KA_AIM=[];try{if(typeof lifeStore==="function")lifeStore("KA_AIM her last aimed acts (people of that life)",()=>{KA_AIM.length=0})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 const KA_AIMK=[["sung","Sủng"],["danh","Danh"],["suc","Sức"],["loyal","thiện cảm"]];
 function kaAim(v,o){try{if(!S||!v)return null;const b0={};for(const [k] of KA_AIMK)if(typeof v[k]==="number")b0[k]=v[k];b0.rank=v.rank;b0.confined=v.confined||0;b0.out=!!v.out;b0.alive=v.alive!==false;
   const x=Object.assign({seq:S.logSeq||0,t:Date.now(),v,b0},o||{});KA_AIM.push(x);if(KA_AIM.length>40)KA_AIM.splice(0,KA_AIM.length-40);return x}catch(e){return null}}
@@ -31148,7 +31148,7 @@ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.targ
    noteAdd (j21: «every line written in her Sổ is something she learned»), kitKnow (jnotice KNOW-NOTICE) and intelAdd (j78 tin / secrets), also when the act's own card
    already told it (shown) — so the result card lists those lines under «Được» and never says «ta không được gì» after a talk taught a nết,
    a secret or a tin. rsnap() marks where the act starts (before.kak); one line per key, the richer text (higher pri) wins. */
-const KAK={L:[],base:0,on:0};
+const KAK={L:[],base:0,on:0};try{if(typeof lifeStore==="function")lifeStore("KAK act-knowledge lines (name people of that life)",()=>{KAK.base+=KAK.L.length;KAK.L=[]})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function kaKnowHook(){if(KAK.on)return;KAK.on=1;const add=(k,p,t)=>{KAK.L.push({k,p,t});if(KAK.L.length>400){KAK.L.splice(0,200);KAK.base+=200}};
  if(typeof noteAdd==="function"){const n0=noteAdd;noteAdd=function(id,t){const r=n0.apply(this,arguments);try{let v=null;try{v=typeof RV==="function"&&id!=null?RV(+id):null}catch(e){}
   add("n:"+id,-1,`Sổ ghi thêm${v&&typeof knowWho==="function"?" về "+knowWho(v):""}: ${String(t).replace(/<[^>]+>/g,"")}`)}catch(e){}return r}}
@@ -31697,7 +31697,7 @@ function kitNoChange(h){try{return kpMapText(String(h||""),s=>{KIT_NOCH.lastInde
 window.kitNoChange=kitNoChange;
 /* a row that starts in lower case after a clause was dropped gets a capital first letter */
 function kitCapFirst(h){let done=false;try{return kpMapText(String(h||""),s=>{if(done)return s;const i=s.search(/\S/);if(i<0)return s;done=true;return s.slice(0,i)+s[i].toLocaleUpperCase("vi")+s.slice(i+1)})}catch(e){return h}}
-const KFP_MAP=new Map();let KFP_N=0;function kfpReg(p){const id=++KFP_N;KFP_MAP.set(id,p);if(KFP_MAP.size>800){const k=KFP_MAP.keys().next().value;KFP_MAP.delete(k)}return id}function kfpGet(id){return KFP_MAP.get(+id)||null}
+const KFP_MAP=new Map();let KFP_N=0;try{if(typeof lifeStore==="function")lifeStore("KFP_MAP face-picker id -> person",()=>KFP_MAP.clear())}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */function kfpReg(p){const id=++KFP_N;KFP_MAP.set(id,p);if(KFP_MAP.size>800){const k=KFP_MAP.keys().next().value;KFP_MAP.delete(k)}return id}function kfpGet(id){return KFP_MAP.get(+id)||null}
 window.kfpGet=kfpGet;window.kitIsFaceObj=kitIsFaceObj;
 function kpFactRow(f,people){const SKIP=window.__kpSkip;if(typeof f==="string")f={text:f};let text=kitCapFirst(kitNoChange(kitDedupTitle(f.text||""))),who=f.who?[].concat(f.who):null;
  if(f.auto!==false){let w;[text,w]=kpPeopleIn(text,people);if(!who)who=w;text=kpChipify(kitRankText(text)).replace(/(<b>[^<]*<\/b><\/span>)\s*\.\s*$/,"$1").replace(/(<b>[^<]*<\/b><\/span>)\s*[,;·]\s*(?=<span class="kchip)/g,"$1 ")/* review r6: no lone "." after a row-end chip */}
@@ -33028,7 +33028,7 @@ function kitPersonStats(v){const val=k=>{if(!kitStatKnown0(v,k))return["chưa r�
    kitPicker({id, title, items:[{k, face, label}], cur, filters:[[key,label]], filter, rows:2, note, onPick(k), onFilter(key)}) -> html.
    Small rectangular kit frames (mdH .kmini: no tassels), whole rows only, pages with ‹ › and "trang 1/4" (no half-cut row, no inner scroll),
    selection = gold ring + check badge (.ksel), radio semantics, arrow keys move, Enter/Space picks. Filter tabs use the sub-tab look (.ksub). */
-const KIT_PICK={};
+const KIT_PICK={};try{if(typeof lifeStore==="function")lifeStore("KIT_PICK open pickers (their items = people of that life)",()=>{for(const k in KIT_PICK)delete KIT_PICK[k]})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function kitPicker(o){o=o||{};KIT_PICK[o.id]=o;const items=o.items||[];
  const flt=o.filters&&o.filters.length>1?`<nav class="ksub kpkf" role="tablist">${o.filters.map(([k,l])=>`<button type="button" class="ksubb${k===o.filter?" on":""}" data-pkf="${k}" role="tab" aria-selected="${k===o.filter}">${l}</button>`).join("")}</nav>`:"";
  const it=items.map(x=>{const on=x.k===o.cur;return `<button type="button" class="kpki${on?" on ksel":""}" role="radio" aria-checked="${on}" tabindex="${on?0:-1}" data-pk="${x.k}" aria-label="${x.label||x.k}">${mdH(x.face||{},"")}</button>`}).join("");
@@ -38047,7 +38047,7 @@ function withT(t,f){const o=DT85;DT85=t;try{return f()}finally{DT85=o}}
 const DUNGRX=/yến|Yến|lễ|Lễ|thỉnh an|Thỉnh an|tiệc|Tiệc|hiến|Hiến/,NGONRX=/Thỉnh an|Kết giao|kết giao|Tặng|tặng|Lấy lòng|lấy lòng|Trò chuyện|trò chuyện|Xin |Tâng bốc|Nói thật/;
 function vOddsFor(a,p){p=p||S;let b=0;if(!a||a.o==null||a.o>=100)return 0;if(DUNGRX.test(a.n||""))b+=virtueBonus(p,"dung").odds;if(a.dom==="Giao thiệp"||NGONRX.test(a.n||""))b+=virtueBonus(p,"ngon").odds;return b}
 (function(){const d0=deal;deal=function(){const r=d0.apply(this,arguments);try{(deck||[]).forEach(a=>{const b=vOddsFor(a);if(b)a.o=oddsCl(a.o+b)})}catch(e){}return r}})();
-(function(){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);try{const sl=virtueBonus(S,"ngon").slip,od1=virtueBonus(S,"ngon").odds;(A||[]).forEach(a=>{if(a.o!=null&&a.o<100)a.o=oddsCl(a.o+od1+(DUNGRX.test(a.n||"")?virtueBonus(S,"dung").odds:0));if(sl&&a.l)for(const k in a.l){if(a.l[k]<0)a.l[k]=Math.min(0,a.l[k]+sl)}})}catch(e){}return A}})();
+(function(){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);try{const sl=virtueBonus(S,"ngon").slip,od1=virtueBonus(S,"ngon").odds;(A||[]).forEach(a=>{if(a.o!=null&&a.o<100&&!a.open/* B-KIT-PK-3 (shown-odds family, law 4): an option that opens its own pick / servant screen rolls THAT screen's odds (j8 plantpick fz …), so its card gets no virtue odds — card == roll */)a.o=oddsCl(a.o+od1+(DUNGRX.test(a.n||"")?virtueBonus(S,"dung").odds:0));if(sl&&a.l)for(const k in a.l){if(a.l[k]<0)a.l[k]=Math.min(0,a.l[k]+sl)}})}catch(e){}return A}})();
 /* ---- learning (her): arts keep j23's three roads; the courses have two ---- */
 (function(){const a0=addArt;addArt=function(k,g){if((k==="theu"||k==="nau")&&virtueBonus(S,"cong").prog)g+=1;vNorm(S);const l0=S.arts[k];const r=a0.call(this,k,g);
  for(let l=l0+1;l<=S.arts[k];l++){const b=k==="theu"?ARTB85.theu:null;if(b&&b[l]){apply(b[l]);log(`${ARTS.find(a=>a.k===k).n} bậc ${l}: ${fmt(b[l])}.`)}}return r}})();
@@ -46768,7 +46768,7 @@ const KIT_AV={n:0,P:new Map(),max:900,
    if(!p||!file||/face-|unknown/.test(file)||!im.isConnected){if(o)KIT_AV.drop(im);return}
    if(im.__kavf===file&&im.__kavp===p&&(!o||o.isConnected))return;if(o)KIT_AV.drop(im);im.__kavf=file;im.__kavp=p;
    const host=im.parentElement;if(!host)return;kitFxPut(im,p,host);const s=host.lastElementChild;if(s&&s.__img===im){s.setAttribute("data-kav","1");s.__file=file;im.__kav=s}else im.__kav=null})}catch(e){}},
- drop:function(im){const o=im.__kav;if(o){KFX_L.delete(o);o.remove()}im.__kav=null;im.classList.remove("kfxon")}};
+ drop:function(im){const o=im.__kav;if(o){KFX_L.delete(o);o.remove()}im.__kav=null;im.classList.remove("kfxon")}};try{if(typeof lifeStore==="function")lifeStore("KIT_AV.P avatar stamp -> person",()=>{KIT_AV.P.clear()})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life; sweep drops an overlay whose stamp is gone */
 window.KIT_AV=KIT_AV;
 (function(){const p0=pcPort;pcPort=function(f){let h=p0.apply(this,arguments);try{const p=f&&f.__kp;if(!p||!/class="kpor"/.test(h))return h;const m=/<img class="kpor" src="([^"]+)"/.exec(h);if(!m||/face-|unknown/.test(m[1]))return h;
   h=h.replace(m[0],`<img class="kpor" data-kav="${KIT_AV.stamp(p)}" src="${m[1]}"`);kitAvKick()}catch(e){}return h}})();
@@ -46782,7 +46782,7 @@ function kitFxPut(img,p,host){{if(!img||!p||(typeof kitIsKnown==="function"&&!ki
 /* ROOT FIX (owner 17/11 03:58Z, toil-reveal-fix): the face layer follows ITS OWN picture, never the stage. It is laid over the DRAWN picture (object-fit contain/cover + object-position,
    the image's own transform AND its translate / rotate / scale properties: j59 slides the figures with `translate`, the touch kit presses with `scale`) and re-laid every frame while
    the picture moves (transition / animation / class / style change on the stage); it is hidden whenever its picture is not shown (slot off, another person's place). */
-const KFX_L=new Set();let kfxT=0,kfxRaf=0;
+const KFX_L=new Set();let kfxT=0,kfxRaf=0;try{if(typeof lifeStore==="function")lifeStore("KFX_L face layers whose picture left the page (old life figures)",()=>{for(const s of [...KFX_L])kfxGone(s)})}catch(e){}
 function kfxGeom(s){const img=s.__img;if(!img||!img.isConnected){s.style.display="none";return}const cs=getComputedStyle(img);if(cs.display==="none"||cs.visibility==="hidden"||!img.offsetParent&&cs.position!=="fixed"||!img.offsetWidth){s.style.display="none";return}
   s.style.display="";const L0=img.offsetLeft,T0=img.offsetTop,bw=img.offsetWidth,bh=img.offsetHeight;let L=L0,T=T0,w=bw,h=bh;const nw=img.naturalWidth,nh=img.naturalHeight;
   if(nw&&nh&&/contain|cover|scale-down/.test(cs.objectFit)){const k=cs.objectFit==="cover"?Math.max(bw/nw,bh/nh):Math.min(bw/nw,bh/nh,cs.objectFit==="scale-down"?1:99);w=nw*k;h=nh*k;
@@ -46790,7 +46790,9 @@ function kfxGeom(s){const img=s.__img;if(!img||!img.isConnected){s.style.display
    L+=f(op[0]||"50%",bw-w);T+=f(op[1]||"50%",bh-h)}
   const to=(cs.transformOrigin||"").split(/\s+/).map(parseFloat);const tor=to.length>=2&&!isNaN(to[0])?`${to[0]-(L-L0)}px ${to[1]-(T-T0)}px`:"50% 50%";
   const st=s.style;st.left=L+"px";st.top=T+"px";st.width=w+"px";st.height=h+"px";st.transform=cs.transform;st.transformOrigin=tor;st.translate=cs.translate||"none";st.rotate=cs.rotate||"none";st.scale=cs.scale||"none";st.opacity=cs.opacity;/* cloth-hd: the cloth layer REPLACES the picture (it hides under clip-path, which also hides the picture's own filter: cut-out edge url(#kfa), floor shadow, halo / glow of her stage figure); the layer wears the same filter so lv0 and lv1-3 look the same */{const k=s.querySelector("img.kclo");if(k){const fl=cs.filter==="none"?"":cs.filter;if(k.style.filter!==fl)k.style.filter=fl}}}
-function kfxSyncAll(){KFX_L.forEach(s=>{if(!s.isConnected){KFX_L.delete(s);return}kfxGeom(s)})}
+/* B-KIT-PK-3 (newlife-leak r2): a layer whose PICTURE left the page (the old life's figures) is dropped too, not only a layer that left; its picture may come back → __kav cleared so the sweep lays a new one */
+function kfxGone(s){const im=s.__img;if(s.isConnected&&im&&im.isConnected)return false;KFX_L.delete(s);if(s.isConnected)s.remove();if(im&&im.__kav===s){im.__kav=null;im.__kavf=null;im.classList.remove("kfxon")}return true}
+function kfxSyncAll(){KFX_L.forEach(s=>{if(kfxGone(s))return;kfxGeom(s)})}
 function kfxKick(){kfxT=performance.now()+900;if(kfxRaf||!KFX_L.size)return;const f=()=>{kfxSyncAll();if(performance.now()<kfxT)kfxRaf=requestAnimationFrame(f);else kfxRaf=0};kfxRaf=requestAnimationFrame(f)}
 ["transitionrun","transitionend","animationstart","animationend"].forEach(e=>document.addEventListener(e,kfxKick,true));addEventListener("resize",kfxKick);
 window.kfxKick=kfxKick;window.kfxSyncAll=kfxSyncAll;
@@ -48887,7 +48889,7 @@ function emoRes(p){if(!p)return null;if(p.__kp)p=p.__kp;if(p.kind&&!p.name&&type
 function emoTH(){S.thO=S.thO||{};return S.thO}
 function emoKey(p){if(!p)return"";if(p===S)return"me";if(S.emp&&p===S.emp)return"emp";if(p===S.thO)return"th";if(p.id!=null)return String(p.id);if(p.sid!=null)return"s"+p.sid;return emoRegKey(p)}
 /* r1 fix (review/kit-figure-mood): people with no id / sid (maid, ma ma, any NPC) get a registered key, so the tap on their seal resolves in emoByKey (it was a silent dead tap) */
-const EMOX=new Map(),EMOXK=new WeakMap();let EMOXN=0;function emoRegKey(p){let k=EMOXK.get(p);if(!k){k="x"+(++EMOXN);EMOXK.set(p,k)}EMOX.set(k,p);if(EMOX.size>600)EMOX.delete(EMOX.keys().next().value);return k}
+const EMOX=new Map(),EMOXK=new WeakMap();let EMOXN=0;try{if(typeof lifeStore==="function")lifeStore("EMOX emotion-card key -> person + __emoHalf / __nsnap (her half-mood memory, her night snapshot)",()=>{EMOX.clear();window.__emoHalf=null;window.__nsnap=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */function emoRegKey(p){let k=EMOXK.get(p);if(!k){k="x"+(++EMOXN);EMOXK.set(p,k)}EMOX.set(k,p);if(EMOX.size>600)EMOX.delete(EMOX.keys().next().value);return k}
 function emoByKey(k){if(k==="me")return S;if(k==="emp")return S.emp;if(k==="th")return emoTH();const v=(rivals||[]).find(x=>String(x.id)===String(k));if(v)return v;
  if(/^s\d+$/.test(k)){try{const q=allServ().find(s=>"s"+s.sid===k);if(q)return q}catch(e){}}
  const m=(S.men||[]).find(x=>String(x.id)===String(k));if(m)return m;return EMOX.get(String(k))||null}
@@ -60824,7 +60826,7 @@ try{new MutationObserver(ms=>{if(ms.every(m=>m.target.closest&&m.target.closest(
  100%{transform:translateY(-11px) scale(.98,1.03)}}
 `;document.head.appendChild(st)})();
 /* ---------- markers are items: promotion gives the new rank's marker; the rank chest shows it ---------- */
-let kmmLast=null;
+let kmmLast=null;try{if(typeof lifeStore==="function")lifeStore("kmmLast the last marked result",()=>{kmmLast=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function kmmCheck(){try{if(!S||S.dead)return;const r=kmmRankNow();if(r==null)return;const had=Array.isArray(S.meMarks)?S.meMarks.slice():null;kmmOwned();
  if(had&&!had.includes(r)){kmmLast=r;if(S.meMark!=null&&S.meMark<r)S.meMark=null}}catch(e){}}
 (function(){if(typeof render!=="function")return;const r0=render;render=function(){kmmCheck();return r0.apply(this,arguments)}})();
@@ -71639,7 +71641,7 @@ if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push(
    (quỳ, trượng, tịch thu, yến…), co-op friend joining, pets (review/pets: petAdd + tap on a pet picture), kitGain / kitLose / kitFx
    (review/gift-chest, review/game-feel) when those modules are present.
    Test hook: window.KSFX {log:[{n,m,ui,t}], on, live}. */
-const KSFX=window.KSFX={log:[],drop:[],live:[],last:{},mg:"",on:true};
+const KSFX=window.KSFX={log:[],drop:[],live:[],last:{},mg:"",on:true};try{if(typeof lifeStore==="function")lifeStore("KSFX sound log / drop ring / last-played keys (lines of that life)",()=>{KSFX.log.length=0;KSFX.drop.length=0;KSFX.last={};KSFX.card=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 /* "sfx-x" / "vo-x" / "bgm-x" = a file; a moment key ("tap") = its file; any other stem ("learn-good") = "sfx-"+stem */
 function ksfxFile(n){n=String(n);if(/^(sfx|vo|bgm)-/.test(n))return n;return SFXN[n]||("sfx-"+n)}
 function ksfxDrop(n,why){KSFX.drop.push({n,why,t:Math.round(performance.now())});if(KSFX.drop.length>300)KSFX.drop.splice(0,100);return false}
@@ -75032,7 +75034,7 @@ function kitOptCut(b){const R=b.getBoundingClientRect();const bd=b.querySelector
    (1) Nothing changed since the last pick (list width, the cards, their classes, text and heights under the picked tier) → keep the pick, touch nothing.
    (2) A real re-pick keeps the scroll position of the list and its scrolling ancestors. */
 function kitOptTierSig(g,bs){return Math.round(g.clientWidth)+"|"+(g.dataset.kol||"")+(g.dataset.kot||"")+"|"+bs.map(b=>(typeof kfCls==="function"?kfCls(b):b.className)+":"+b.textContent.length+":"+b.offsetHeight)/* layout height: the press scale (.kfdown) is not a size change (button-crawl-fix-4) */.join(",")}
-const KOT_MEMO=new Map(),KOT_MEMO_MAX=200;window.KOT_MEMO=KOT_MEMO;
+const KOT_MEMO=new Map(),KOT_MEMO_MAX=200;window.KOT_MEMO=KOT_MEMO;try{if(typeof lifeStore==="function")lifeStore("KOT_MEMO option layout memo (keys = option text of that life) + the kit presentation logs __kotLog __kitNoGain __kitKem __khLog",()=>{KOT_MEMO.clear();for(const k of ['__kotLog','__kitNoGain','__kitKem','__khLog'])if(Array.isArray(window[k]))window[k].length=0})}catch(e){}
 function kitOptMemoKey(g,bs){try{return Math.round(g.clientWidth)+"|"+innerWidth+"x"+innerHeight+"|"+(parseFloat(getComputedStyle(document.documentElement).fontSize)||16)+"|"+bs.map(b=>b.className.replace(/\bk(?:od(?:row|w|stk)|apic\w*)\b/g,"").replace(/\s+/g," ").trim()+":"+(b.querySelector(":scope > .kaart")?1:0)+":"+b.textContent).join("¦")}catch(e){return""}}
 function kitOptTier(g){try{if(g.classList.contains("khand"))return;/* KIT §101: a hand of cards (jkhand) lays itself out */const bs=kitOptCards(g);if(!bs.length||g.__kotBusy)return;if(g.__kotSig&&g.dataset.kot&&g.__kotSig===kitOptTierSig(g,bs)){kitOptPersonEqSoon(g);g.style.setProperty("--k3c",g.dataset.kol);/* kszBtnGridLive3 rewrote --k3c from its own width rule: the picked layout wins (OD 21/11 ~04:00Z #49b, iPad 2 columns) */return g.dataset.kol+g.dataset.kot}
  const SC=[];for(let e=g;e&&e.nodeType===1;e=e.parentElement)if(e.scrollTop>0)SC.push([e,e.scrollTop]);
@@ -75226,7 +75228,7 @@ try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§6.2k",title:"Dò
    open the Dư đồ with the place pulsing). how = {who: person object | name, where: place key | name, hours: text, cost: text, note: text, go: fn, goK: khắc, map: fn («Xem Dư đồ»),
    here: she already stands at `where` (row «Ở đâu» says so), goN / goX: the button's own name and result line when «go» is not a walk (F-TUT, law 3)}.
    The data comes from the caller (the goal list knows its target); the kit only draws it. One look everywhere (.kglink), registry by id (no inline code). */
-const KGL=window.KGL=window.KGL||{n:0,m:{}};
+const KGL=window.KGL=window.KGL||{n:0,m:{}};try{if(typeof lifeStore==="function")lifeStore("KGL.m link id -> how (people of that life)",()=>{KGL.m={}})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 /* F-TUT: ids carry a per-page-load stamp, so a card restored from the sổ (its html keeps the OLD ids) never hits another link's entry;
    a link whose entry is gone (registry is memory-only) is rebuilt from its own words by the caller's hook window.kitGoalLinkMiss(el) */
 KGL.s=KGL.s||Math.random().toString(36).slice(2,6);
@@ -75426,7 +75428,7 @@ function rcpLearn(r,fc,how){if(!r||!fc)return"";const K=rcpK(rcpPK(r));if(K.incl
 function rcpUnknown(r){const K=rcpK(rcpPK(r));return rcpFacets().filter(f=>!K.includes(f))}
 function rcpPeople(){const L=["emp"];if(!S.thDead)L.push("th");for(const v of liveRivals(true)){let met=true;try{if(typeof k61Named==="function")met=k61Named(v)}catch(e){}if(met)L.push(v)}return L}
 /* ---------- giving: taste, repeats, allergy ---------- */
-const RCP={real:0,last:null,ctx:null};
+const RCP={real:0,last:null,ctx:null};try{if(typeof lifeStore==="function")lifeStore("RCP last recipe gift event + ctx (hold people of that life)",()=>{RCP.real=0;RCP.last=null;RCP.ctx=null})}catch(e){}
 function rcpRK(r){return r==="emp"||r==="th"||r==="maid"?r:r&&r.id!=null?"v"+r.id:""}
 function rcpLog(a){const W=BAL.rcp.fatW;a.rcpG=(a.rcpG||[]).filter(x=>wk()-x.w<W);return a.rcpG}
 function rcpRep(a,r,id){if(!a||!id)return 0;const rk=rcpRK(r);return rcpLog(a).filter(x=>x.r===rk&&x.id===id).length}
@@ -86086,7 +86088,7 @@ window.ilWorth=ilWorth;window.ilBond=ilBond;
    Perf: window.__agMs (last tick), __agN (agents), agPerf() → p95 over the last BAL.ag.perf.n ticks; budget BAL.ag.perf.p95 ms.
    Off switch for measuring: BAL.ag.on=0 or window.__agOff=1 (old drips). Loaded last (after j95/j95b/j95c, jtwoway, jmind, j75, jcoopworld).
    ===================================================================================================================== */
-const AG={self:0,inTick:0,errs:[],ms:[],bt:[],q:null,tm:{needs:0,opts:0,sync:0,land:0},stat:{tick:0,slice:0,qdrop:0,acts:0,by:{},wit:0,witNpc:0,land:0,drop:0,mute:0}};
+const AG={self:0,inTick:0,errs:[],ms:[],bt:[],q:null,tm:{needs:0,opts:0,sync:0,land:0},stat:{tick:0,slice:0,qdrop:0,acts:0,by:{},wit:0,witNpc:0,land:0,drop:0,mute:0}};try{if(typeof lifeStore==="function")lifeStore("AG per-person caches (needs, SOC targets, acts done, mind weights, queue: keys = ids of that life)",()=>{AG.nc={};AG.sc={};AG.na={};AG.mwc={};AG.askc=null;AG.q=null;AG.last=[];AG.syQ=0})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function agErr(w,e){try{AG.errs.push(w+": "+(e&&e.message||e));if(AG.errs.length>40)AG.errs.shift();console.error("jagent",w,e)}catch(x){}}
 function agGuest(){try{return !!(window.COOPW&&COOPW.on&&COOPW.seat!=="a")}catch(e){return false}}
 function agLive(){try{return !!(typeof S!=="undefined"&&S&&!S.dead&&BAL.ag&&BAL.ag.on&&!window.__agOff)}catch(e){return false}}
@@ -90710,7 +90712,7 @@ function selxClock(){const Z=S.selx2;if(Z.clock)return;Z.clock=1;const n=BAL.sel
      before, they sat behind the day card and showed the moment a beat left the card chain (the mirror, the mini-game board, the Dư đồ), mid-day */
   selxQEndPut(Q.splice(at+1).concat(keep?[keep]:[]));showModal();render()}}catch(e){console.error("selx days",e)}return r}})();
 /* the held cards live outside S (they carry closures; S is saved as data); keyed by the life so another life never receives them */
-let SELX_QEND=null;
+let SELX_QEND=null;try{if(typeof lifeStore==="function")lifeStore("SELX_QEND cards held to the end of a day (people of that life)",()=>{SELX_QEND=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function selxQK(){return S?[S.name,S.origin&&S.origin.k,S.born||S.age||0].join("|"):""}
 function selxQEndPut(L){SELX_QEND={k:selxQK(),L:(SELX_QEND&&SELX_QEND.k===selxQK()?SELX_QEND.L:[]).concat(L||[])}}
 function selxQEndOut(){const h=SELX_QEND;SELX_QEND=null;if(h&&h.k===selxQK())Q.push(...h.L.filter(m=>!Q.includes(m)))}
@@ -92041,7 +92043,7 @@ Object.assign(window,{visitSeen,visitArrive,visitArriveK,grSay,grSelf,grAddr,gre
    - co-op host (no record): placeWhere's table is replaced by the plan's place (S.where), the deeds land at once as in AG1.
    Off: BAL.ag.day.on = 0 (the per-buổi AG1 choice and the old schedule dice come back). Counters: AGD.stat, window.__agDayMs.
    ===================================================================================================================== */
-const AGD={stat:{draw:0,slots:0,deeds:0,replan:0,keep:0,touch:0,land:0,miss:0,world:0},ms:[],errs:[],oc:{},bo:null};
+const AGD={stat:{draw:0,slots:0,deeds:0,replan:0,keep:0,touch:0,land:0,miss:0,world:0},ms:[],errs:[],oc:{},bo:null};try{if(typeof lifeStore==="function")lifeStore("AGD day-plan cache (keys = ids of that life)",()=>{AGD.oc={};AGD.bo=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 const AGREG={consort:{},hh:{},maid:{},srv:{},emp:{},th:{}};const AGNEEDREG={};
 function agdErr(w,e){try{AGD.errs.push(w+": "+(e&&e.message||e));if(AGD.errs.length>40)AGD.errs.shift();console.error("jagday",w,e)}catch(x){}}
 function agReg(grp,key,fn){(AGREG[grp]=AGREG[grp]||{})[key]=fn}
@@ -97835,7 +97837,7 @@ function whyWrapRun(o,mk){const W=f=>f?function(){let X=null;try{X=mk()}catch(e)
 (function(){if(typeof trThDeed!=="function")return;const d0=trThDeed;trThDeed=function(a){const o=d0.apply(this,arguments);try{return whyWrapRun(o,()=>{const B=BAL.trong,A=thArch(),F=whyTrongF("th",DEED.thGift);const n=trThDeedN(a.n);
   if(n>=1)F.push({k:"rep",t:"mới làm gần đây: Thái hậu đỡ cảm động",s:-1});if(S.th>A.cap+B.thGiftCap)F.push({k:"cap",t:"Thái hậu đã quý ngươi lắm: khó thêm",s:-1});return{F,gain:(o.w&&o.w.th)||0,k:"th",who:"th"}})}catch(e){return o}}})();
 /* ---------- nights: Sủng after thị tẩm = her preparation (q) + the talk (b) + his mood + chance − overreach (j8 night1/night2/nightFx) ---------- */
-let WHY_NIGHT=null;
+let WHY_NIGHT=null;try{if(typeof lifeStore==="function")lifeStore("WHY_NIGHT her last night reasons",()=>{WHY_NIGHT=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 (function(){if(typeof PEND!=="object"||!PEND.night1)return;const n1=PEND.night1;PEND.night1=function(p){try{WHY_NIGHT={q:p&&p.q||0,mood:BAL.night.mood[S.emp.mood]||0,vp:0}}catch(e){}return n1.apply(this,arguments)}})();
 (function(){if(typeof nightFx!=="function")return;const f0=nightFx;nightFx=function(s){const b=S?S.sung||0:0,q0=S?S.logSeq||0:0;const r=f0.apply(this,arguments);try{const W=WHY_NIGHT;WHY_NIGHT=null;const d=(S.sung||0)-b;if(W&&d){const F=[];
   if(W.q>BAL.pillow.q)F.push({k:"prep",t:"trang sức ngươi đeo hợp mắt ngài"});/* E2-NIGHT-FLOW: no dress-up step any more — q above the bath rung = the jewellery she wears (j8 nightPP) */
@@ -99498,14 +99500,18 @@ document.addEventListener("click",ev=>{const t=ev.target.closest&&ev.target.clos
    NEVER covers the face (it stands beside the head, the face is inside the head edge), never clipped (clamped inside the stage / dialog), never above the head (that place is the
    "this is you" marker kitMeMark of jmark).  Off switch for measuring: window.__emoOff=1 (the same as the portrait seals). ===== */
 window.KIT_FIGSEAL=window.KIT_FIGSEAL||{k:.105,min:22,max:50,dx:.194,dy:.916,pad:10};/* pad = clear gap to the stage plaque columns #kshR/#kshL *//* dx/dy = seal centre from the standing anchor, in body heights (owner 18/11 ~06:20Z: one fixed offset for everybody) */
-const KFS_REG=new Map();let KFS_ID=0;
+const KFS_REG=new Map();try{if(typeof lifeStore==="function")lifeStore("KFS_REG figure-seal id -> person",()=>KFS_REG.clear())}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */let KFS_ID=0;
+/* B-KIT-PK-3 (newlife-leak r2): a seal made AFTER kmReset for a figure of the old life (its last card still on screen) kept that person until 600 newer seals pushed it out.
+   2 s after a seal: drop every seal made up to then whose picture is not on the page (or only in the closed card) (its html had 2 s to be inserted; a figure whose seal is gone still finds its person by the token / mefig path). */
+function kfsGcLater(){const L=kfsGcLater;if(L.t)return;L.top=KFS_ID;L.t=setTimeout(()=>{L.t=0;kfsGc(L.top);if(KFS_ID>L.top)kfsGcLater()/* seals made while this pass waited get their own pass */},2000)}
+function kfsGc(top){try{const live=new Set();for(const im of document.querySelectorAll("img[data-kfsp]"))if(!im.closest("#modal[hidden]"))live.add(+im.dataset.kfsp);/* a figure left in the CLOSED card (#modal hidden: the old life's last card) is not live — a card shows again only with a new body */for(const k of [...KFS_REG.keys()])if(k<=top&&!live.has(k))KFS_REG.delete(k)}catch(e){}}
 /* kitStageFig is the one maker of img.kesimg: remember WHOSE figure it is (never read from the picture) */
 (function(){if(typeof kitStageFig!=="function")return;const f0=kitStageFig;kitStageFig=function(p,o){let h=f0.apply(this,arguments);try{const q=p&&(p.__kp||p);
-  if(q&&h&&!(o&&o.noSeal)&&h.indexOf('<img class="kesimg"')>=0){const id=++KFS_ID;KFS_REG.set(id,q);if(KFS_REG.size>600)KFS_REG.delete(KFS_REG.keys().next().value);h=h.replace('<img class="kesimg"',`<img class="kesimg" data-kfsp="${id}"`)}}catch(e){}return h}})();
+  if(q&&h&&!(o&&o.noSeal)&&h.indexOf('<img class="kesimg"')>=0){const id=++KFS_ID;KFS_REG.set(id,q);if(KFS_REG.size>600)KFS_REG.delete(KFS_REG.keys().next().value);kfsGcLater();h=h.replace('<img class="kesimg"',`<img class="kesimg" data-kfsp="${id}"`)}}catch(e){}return h}})();
 /* kszFigHtml (jksize, the person dialog frame) is the other maker of a person's full-body figure: same registry */
 (function(){if(typeof kszFigHtml!=="function")return;const f0=kszFigHtml;kszFigHtml=function(p){let h=f0.apply(this,arguments);try{const q=p&&(p.__kp||p);
-  if(q&&h&&h.indexOf('<span class="kszfs"><img ')>=0){const id=++KFS_ID;KFS_REG.set(id,q);if(KFS_REG.size>600)KFS_REG.delete(KFS_REG.keys().next().value);h=h.replace('<span class="kszfs"><img ',`<span class="kszfs"><img data-kfsp="${id}" `)}}catch(e){}return h}})();
-function kfsPerson(fig){try{if(fig.id==="mefig")return S;const id=fig.dataset&&fig.dataset.kfsp;if(id)return KFS_REG.get(+id)||null;const tok=fig.closest&&fig.closest("#tokens .tok");
+  if(q&&h&&h.indexOf('<span class="kszfs"><img ')>=0){const id=++KFS_ID;KFS_REG.set(id,q);if(KFS_REG.size>600)KFS_REG.delete(KFS_REG.keys().next().value);kfsGcLater();h=h.replace('<span class="kszfs"><img ',`<span class="kszfs"><img data-kfsp="${id}" `)}}catch(e){}return h}})();
+function kfsPerson(fig){try{if(fig.id==="mefig")return S;const id=fig.dataset&&fig.dataset.kfsp;if(id){const q=KFS_REG.get(+id);if(q)return q}/* a dropped seal (kfsGc / cap) falls through to the token path */const tok=fig.closest&&fig.closest("#tokens .tok");
  if(tok){const ppl=typeof curPeople==="function"?curPeople():[];return ppl[+tok.dataset.p]||null}}catch(e){}return null}
 function kfsFigs(){return[...document.querySelectorAll("#mefig,#tokens .tok.fig img.figimg,img.kesimg,.kszfs>img")].filter(e=>!e.closest(".kgfig,.kpfig,.kidfig2,.kfsno")&&!(e.closest(".dlg")&&!e.closest(".kbk-pg")&&e.closest("#modal")))/* owner 21/11 #73: a person frame shows the person ONCE: the left figure of a dialog carries no round head seal (it read as a second portrait of the same person); the feeling of a mood event sits on the event picture corner (KIT 28.19b mark) */}
 /* the drawn picture box inside the <img> (object-fit: contain, picture centred) */
@@ -102905,7 +102911,7 @@ function ntSer(){return NT.list.slice(0,cap()).map(x=>{const o={id:x.id,line:x.l
 function ntDeser(L){const old=new Map(NT.list.map(x=>[x.id,x]));NT.list=L.filter(o=>o&&o.id!=null&&o.line).slice(0,cap()).map(o=>{const p=old.get(String(o.id));
  return {id:String(o.id),line:String(o.line),text:String(o.text||o.line),items:Array.isArray(o.items)?o.items.map(String):null,pic:o.pic||"",kind:o.kind||"",sticky:!!o.sticky,seen:!!o.seen,
   go:o.g?((p&&typeof p.go==="function"?p.go:null)||ntGo(o.id)):null,goLabel:o.goLabel||"",t:+o.t||0}});NT.pend=null;const c=$("kntchip");if(c)chipHide(c)}
-try{if(typeof lifeStore==="function")lifeStore("NT.list notices (Tin báo) of that life",()=>{NT.list=[];NT.pend=null;KB.m.clear()})}catch(e){}
+try{if(typeof lifeStore==="function")lifeStore("NT.list notices (Tin báo) of that life",()=>{NT.list=[];NT.pend=null;NT.shown=[];NT.log=[];/* + shown / log (B-KIT-PK-2 job 7a) */KB.m.clear()})}catch(e){}
 try{const s0=ser;ser=function(){const d=s0.apply(this,arguments);try{if(d&&typeof d==="object")d.nt=ntSer()}catch(e){console.error("nt ser",e)}return d}}catch(e){}
 try{const d0=deser;deser=function(d){const n0=NT.list.length;const r=d0.apply(this,arguments);try{if(!n0&&d&&Array.isArray(d.nt)&&d.nt.length)ntDeser(d.nt)}catch(e){console.error("nt deser",e)}return r}}catch(e){}/* only into an EMPTY list (a slot load / a fresh page: kmReset emptied it): an in-session rebuild (co-op relens, week merge: ser() → deser() of the same page) keeps the live list and its chip */
 /* rv4 (BIG rv save-unseen-lists, LAW 11 Tin báo family): a notice that arrives AFTER the act's own save (kitKnow batches with setTimeout 0, any
@@ -108854,7 +108860,7 @@ const DLGS_DATA=[
    PLAY: a family adapter puts it on its card (m.dlg); the showModal wrapper below plays it ONCE before the card, then the card (the choice) shows.
      Co-op: the card is in this seat's own Q → the scene shows on the seat whose quest it is; nothing is sent (host computes the world only).
    Numbers (law 4): BAL.dlgs (jbal2.js). Off: BAL.dlgs.on=false. */
-const DLGS={idx:null,playing:false,n:0,log:[]};
+const DLGS={idx:null,playing:false,n:0,log:[]};try{if(typeof lifeStore==="function")lifeStore("DLGS log of the scenes played (names of that life)",()=>{DLGS.log.length=0;DLGS.n=0})}catch(e){}
 function dlgsData(){if(!DLGS.idx){DLGS.idx={};try{(typeof DLGS_DATA!=="undefined"&&Array.isArray(DLGS_DATA)?DLGS_DATA:[]).forEach(r=>{if(r&&r.id&&r.dlg)DLGS.idx[r.id]=r.dlg})}catch(e){}}return DLGS.idx}
 function dlgsGet(id){return dlgsData()[id]||null}
 function dlgsOn(){try{return !!(BAL.dlgs&&BAL.dlgs.on)&&typeof kitDialogue!=="undefined"&&typeof kitScene!=="undefined"}catch(e){return false}}
@@ -110502,7 +110508,7 @@ let LPV_KCS=null;
       Snapshot S.nsA (lazy: an old save starts its baseline at its first month end, no summary that month).
    Stats: window.NSV.stat (tests). Co-op: each seat sieves its own feed from its own S; nothing is sent. */
 (function(){
-const NSV=window.NSV={stat:{keep:0,drop:0,know:0,knowDrop:0,sent:0,sentDrop:0,cards:0,cardDrop:0,sum:0},log:[],mute:0};
+const NSV=window.NSV={stat:{keep:0,drop:0,know:0,knowDrop:0,sent:0,sentDrop:0,cards:0,cardDrop:0,sum:0},log:[],mute:0};try{if(typeof lifeStore==="function")lifeStore("NSV sieve log (lines of that life)",()=>{NSV.log.length=0})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function on(){try{return !!(BAL.news&&BAL.news.on)&&typeof S!=="undefined"&&!!S}catch(e){return false}}
 const txtOf=h=>String(h==null?"":h).replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();
 /* the words that make a line matter to her whoever it is about: evidence, the night / favour, rank, title, life and death, lãnh cung */
@@ -111317,7 +111323,7 @@ try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§97",title:"Màn 
    kmPush (held by kmFree); both gates are here, in one place. Installed LAST (outermost wrappers, after every module's own). No save data, no UI,
    no player-visible text. Numbers: BAL.dayq + BAL.spread.dawnSlot / dawnOpt (jbal2.js). Tests: dev/test/dayq-order.js (day turn), dev/test/dayq-hold.js (every khắc event source × activity), dev/test/dayq-hold-coop.js (gate (c) in a co-op room). Report: dev/handover/reports/day-queue.md
    ===================================================================================================================================== */
-const DQ={want:null,t:0,mt:0,newsHold:0,fo:null,stat:{held:0,ran:0,dropped:0,modalHeld:0,newsFirst:0,kmHeld:0,actHeld:0,pulled:0,actKm:0,painted:0,tapPaint:0,netArm:0,rearm:0,newsLet:0,newsPass:0,tapRe:0,afterPaint:0,staleNext:0}};
+const DQ={want:null,t:0,mt:0,newsHold:0,fo:null,stat:{held:0,ran:0,dropped:0,modalHeld:0,newsFirst:0,kmHeld:0,actHeld:0,pulled:0,actKm:0,painted:0,tapPaint:0,netArm:0,rearm:0,newsLet:0,newsPass:0,tapRe:0,afterPaint:0,staleNext:0}};try{if(typeof lifeStore==="function")lifeStore("DQ held buoi turn + the open fight token + parked / own cards (people of that life)",()=>{clearTimeout(DQ.t);clearTimeout(DQ.mt);DQ.t=0;DQ.mt=0;DQ.want=null;DQ.fo=null;DQ.park=null;DQ.mine=null;DQ.tw=0;try{if(DQ.preQ&&DQ.preQ.clear)DQ.preQ.clear()}catch(e){}})}catch(e){}
 /* solo only: a co-op room keeps its own gates (jcoopworld reshowQ already waits on the book; night / week gates pace the turn) and its seats must
    draw the same random numbers in the same order — holding cards there would shift j68's draws on one seat (worlds drift) */
 function dqUi(){try{return !window.__bot&&!(window.COOPW&&COOPW.on)&&typeof S!=="undefined"&&!!S&&!S.dead}catch(e){return false}}
@@ -113535,7 +113541,7 @@ function punEsc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;
    4. ACCUSING = one charge whose pieces are full (chReady); the punishment follows that charge (BAL.charge.C[c].pun, one punishment, D1),
       only that charge's pieces are spent, and her notice lists the charge and each piece (punEvTxt). Same rule for every consort (law 1).
    ============================================================================================================================ */
-let CHS=null,CHLAST=null,CHX=null,CHLASTC=null,CHSKIP=null;
+let CHS=null,CHLAST=null,CHX=null,CHLASTC=null,CHSKIP=null;try{if(typeof lifeStore==="function")lifeStore("CHLAST / CHX / CHLASTC / CHSKIP charge search memory (people of that life)",()=>{CHS=null;CHLAST=null;CHX=null;CHLASTC=null;CHSKIP=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function chB(){return BAL.charge}
 function chC(c){return BAL.charge.C[c]||null}
 function chOfDeed(k){return BAL.charge.deed[k]||"uh"}
@@ -113550,7 +113556,7 @@ function chNameW(t,c){return `${chName(c)} (${chTierN(t,c)})`}
 /* band (0..6, the 7 equal odds bands) → the middle odds of that band */
 function chBandO(b){const K=BAL.odds.cut,lo=BAL.odds.lo,hi=BAL.odds.hi;b=Math.max(0,Math.min(K.length,b|0));const a=b===0?lo:K[b-1],z=b===K.length?hi:K[b]-1;return Math.round((a+z)/2)}
 /* the target's real deeds per charge (memo per day and ledger size) */
-const CHM=new Map();
+const CHM=new Map();try{if(typeof lifeStore==="function")lifeStore("CHM charge map per person",()=>CHM.clear())}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function chDeedMap(t){if(!t)return{};let L=[];try{L=deedsOf(t)}catch(e){}const sig=wk()+":"+L.length+":"+(t.dw||0);const m=CHM.get(t);if(m&&m.sig===sig)return m.map;
  const map={};const ord=[];for(let i=L.length-1;i>=0;i--){const d=L[i];if(!d)continue;const c=chOfDeed(d.k);if(!map[c]){map[c]={w:0,list:[]};ord.push(c)}map[c].w+=(d.w||1);map[c].list.push(d)}
  map._ord=ord;CHM.set(t,{sig,map});if(CHM.size>80)CHM.delete(CHM.keys().next().value);return map}
@@ -113608,7 +113614,7 @@ function chWitKind(t,c,id){const K=(chC(c)||{}).wk||[];if(!K.length)return"";con
 function chWitNames(t,c,L){return L.map(id=>{const k=chWitKind(t,c,id);return `${chWitNm(id)}${k?` (${k})`:""}`})}
 /* REAL-PROOF-2 (owner 27/11 ~00:13Z «sợ … tách nhiều tầng chi tiết quá lại rối»): a card shows only the COUNT «Nhân chứng c/d»; the names live in the Sổ ghi find line and her notice */
 function chWitTxt(h,t,c){const wn=chWitNeed(t,c);if(!wn)return"";return `Nhân chứng ${chWit(h,t,c)}/${wn}`}
-let CHWS=null;/* the witnesses the last presented charge spent (her notice names them) */
+let CHWS=null;try{if(typeof lifeStore==="function")lifeStore("CHWS witnesses of the last charge",()=>{CHWS=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load *//* the witnesses the last presented charge spent (her notice names them) */
 /* the charge a new piece (or a search) goes to: the one she is already building (closest to full), else her newest unproven deed */
 function chFor(h,t){const m=chSync(h,t),W=chWitS(h,t);const O=chOrd(t);let best=null,gap=1e9;for(const c of O){const n=m[c]||0,w=chWitL(W,c).length;if((n>0||w>0)&&chRoom(h,t,c,m,W)){const g=Math.max(0,chNeed(t,c)-n)+Math.max(0,chWitNeed(t,c)-w);if(g<gap){gap=g;best=c}}}
  if(best)return best;for(const c of O)if(chRoom(h,t,c,m,W))return c;return null}
@@ -118654,7 +118660,7 @@ function hgSeeTxt(k){if(!hgB()||!hgB().wit||!S||S.dead||!hgSecret(k))return"";le
    Test: dev/test/b-chain-ca3.js (taps before/after, Fold 755x1000 + iPad 1180x820). ===================================================== */
 Object.assign(BAL,{sangNay:{on:true,peekChars:90,tilesMax:12}});/* peekChars: the folded news row shows this many letters of its first sentence; tilesMax: item tiles shown (the rest «và N món khác») */
 (function(){
-const SN={rows:[],rew:[],stat:{built:0,news:0,rew:0,fill:0,rows:0,turns:0},last:null};window.SN=SN;
+const SN={rows:[],rew:[],stat:{built:0,news:0,rew:0,fill:0,rows:0,turns:0},last:null};window.SN=SN;try{if(typeof lifeStore==="function")lifeStore("SN «Sáng nay» rows / rewards / last (people of that life)",()=>{SN.rows=[];SN.rew=[];SN.last=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset */
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const plain=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
 function snOn(){try{return !!(BAL.sangNay&&BAL.sangNay.on)&&!window.__bot&&!(typeof quiet!=="undefined"&&quiet)&&!(window.COOPW&&COOPW.on)&&!!S&&!S.dead
@@ -119384,7 +119390,7 @@ const cvG=()=>cvB().gate;
    The night (cvNight) is measured whole (the gain + the LIVE scent taste); a punishment's feeling (LIVE jemo → Tâm) is measured and printed after.
    cvW / cvLn print a change object. Records [who, key, n]: CV_SEE (the face being built: a.see Thành+Kèm, a.seeL Bại) and CV_REC (the last tap) —
    read by dev/test/card-acts-shown.test.js (every card × tier × win/loss: face = line = the stat really changed). Unit 2 (jcardv2.js) uses the same. */
-var CV_V=null,CV_SEE=null,CV_REC=null;
+var CV_V=null,CV_SEE=null,CV_REC=null;try{if(typeof lifeStore==="function")lifeStore("CV_V CV_SEE CV_REC card-act sandbox + face + records of the last tap (hold people of that life)",()=>{CV_V=null;CV_SEE=null;CV_REC=null})}catch(e){}
 const CV_FAKE="báo có thai mà mạch án ghi không hề có thai",CV_THU="lén gửi thư ra ngoài cung";
 function cvR(p){return p&&p.__cvR||p}/* the face shows a rival as «nàng» through a proxy; numbers are read on the real person */
 function cvK(p){p=cvR(p);return p===S?"me":(p&&p.id!=null?String(p.id):"?")}
@@ -122030,7 +122036,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="1f7e5c7c44c6";window.CTM_BUILD=BUILD;
+const BUILD="a95b3fd71e39";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
