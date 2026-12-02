@@ -215,7 +215,7 @@ SNADD({
 "Xin Hoàng thượng chưa công nhận ai trước lễ tang":"Chưa công nhận ai",
 "Xin Hoàng thượng ghi lại tên":"Xin ghi tên",
 "Xin Hoàng thượng hỏi sứ về sức khỏe {pv}":"Xin hỏi sức khỏe",
-"Xin Hoàng thượng mở ải đón {mh}":"Xin mở ải đón",
+"Xin Hoàng thượng mở ải đón {mh}":"Xin vua mở ải",
 "Xin Hoàng thượng sai sứ đến hỏi vương thúc":"Xin sai sứ vấn",
 "Xin Hoàng thượng đáp: {mh} là khách của Đại Hy":"Đáp là khách",
 "Xin Hình bộ điều tra":"Xin Hình bộ xét",
