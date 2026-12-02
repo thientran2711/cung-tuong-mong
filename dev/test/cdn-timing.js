@@ -1,5 +1,6 @@
 /* First-load timing (cold profile, no service worker yet): page load, title pictures, then a new life's first screen pictures.
-   usage: node dev/test/cdn-timing.js <url> <W>x<H>@dpr   → JSON {loadMs, titleMs, gameMs, pics:{n, kb, hosts}} */
+   usage: node dev/test/cdn-timing.js <url> <W>x<H>@dpr   → JSON {loadMs, titleMs, gameMs, pics:{n, kb, hosts}}    boot-life: by-design (it times the player's real start path: gameMs from start() to the first screen's pictures) (B-KIT-PK-2 job 6, dev/test/boot-life-scan.js)
+*/
 const {chromium}=require('playwright');
 const [,,URL_,SZ]=process.argv;const [WH,DPR]=SZ.split('@');const [W,H]=WH.split('x').map(Number);
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:W<1100,deviceScaleFactor:+(DPR||1),reducedMotion:'reduce',serviceWorkers:'block'});

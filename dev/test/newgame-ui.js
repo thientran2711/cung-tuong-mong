@@ -3,7 +3,8 @@
           INSTR=1 (per-function ms on pick) · MUT=1 (DOM additions + loads on page/pick) · LAT=<ms> (latency per cached picture)
    CDN pictures are cached on disk (.tmp/cdn/) so runs measure the game, not the proxy; the first-run bulk download (x-ctm-load) is
    blocked (returning player). Prints: init/maid {tier:{body px, floor px, col "L,R", dlgL}} — body + floor must be equal for every face
-   and col R < dlgL (panel never covers her); next/prev/pick/tab {handler, paint (tap→next frame), loaded (all visible pictures decoded)}. */
+   and col R < dlgL (panel never covers her); next/prev/pick/tab {handler, paint (tap→next frame), loaded (all visible pictures decoded)}.    boot-life: by-design (its subject is the new-life identity card / roulette that bare start() opens) (B-KIT-PK-2 job 6, dev/test/boot-life-scan.js)
+*/
 const {chromium}=(require('./lib/bigpage'),require('playwright'));const sleep=t=>new Promise(r=>setTimeout(r,t));
 const [,,PURL,SZ,SHOT]=process.argv;
 (async()=>{const px=process.env.HTTPS_PROXY;const b=await chromium.launch(px?{proxy:{server:px,bypass:'127.0.0.1,localhost'}}:{});

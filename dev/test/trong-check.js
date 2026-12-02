@@ -3,13 +3,13 @@
    mapped from thTrait, everyone has 2 virtues, 3) greeting curves per archetype (36 mornings, every morning vs every 3rd), neglect month,
    4) person cards (Thái hậu / self / consort) at the test viewports: no page error, no horizontal overflow, "Trọng" chip present.
    usage: node dev/test/trong-check.js <old build file> <new build file> <shot dir or ""> */
-const {chromium}=require('playwright');const fs=require('fs');const [,,OLDB,NEWB,SHOT]=process.argv;
+const {chromium}=require('./lib/boot-life').pw(require('playwright'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;const fs=require('fs');const [,,OLDB,NEWB,SHOT]=process.argv;
 const VPS=[[755,1000],[1000,755],[1180,820],[1366,1024],[844,390],[390,844]];
 (async()=>{const b=await chromium.launch();const errs=[];
  /* 1. old save */
  let p=await b.newPage();p.on('pageerror',e=>errs.push('old:'+e.message.slice(0,160)));await p.route(/\.(webp|png|jpg|mp3|ogg)$/,r=>r.abort());
  await p.goto('file://'+OLDB,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function');await p.waitForTimeout(1500);
- const old=await p.evaluate(()=>{SLOT=2;document.getElementById('title').hidden=true;start();Q.length=0;S.thTrait="Đa nghi";S.th=20;save();return JSON.stringify(ser())});
+ const old=await p.evaluate(()=>{SLOT=2;document.getElementById('title').hidden=true;__lifeStart();Q.length=0;S.thTrait="Đa nghi";S.th=20;save();return JSON.stringify(ser())});
  await p.close();
  /* 2. load in the new build */
  p=await b.newPage();p.on('pageerror',e=>errs.push('new:'+e.message.slice(0,160)));await p.route(/\.(webp|png|jpg|mp3|ogg)$/,r=>r.abort());
