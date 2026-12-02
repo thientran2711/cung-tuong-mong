@@ -74,3 +74,14 @@ LOOK (my shots): iPad talk-held «Từ chối» card at the stage centre, large,
 ## REVIEW 6 — tut-replay harness review/kit-frame-ratio-2 11ac69b5 (B-FRAME-1; test-only follow-up of REVIEW 10 frame-ratio)
 PRIORITY #1 CHECK: review/test-newlife-pass c492ae23 (B-RING-2, RV READY → B-RV-13) moves THIS same fix into dev/test/lib/roulette.js passNewLifePopups (its commit says «B-FRAME-1 11ac69b5 fix, now in lib/roulette») and edits the same tut-replay.js line → the two branches conflict on dev/test/tut-replay.js.
 ### VERDICT: SUPERSEDED — no LAND READY for 11ac69b5's tut-replay.js line. Land the frame-ratio unit as already LAND READY (B-RV-11 REVIEW 10 ff402f6d, not on LIVE 0f13127a yet) and take the tut-replay fix from test-newlife-pass (B-RV-13). If B-RV-13 FAILs newlife-pass, send 11ac69b5 back to me and I review it alone.
+
+## REVIEW 7 — CARD r10 review/kit-flip-move-r9 98b31260 (keeper B-KIT-ROWS-20; = r9 928fd666 + one TEST commit; FF of LIVE 0f13127a)
+KIT CHECK: as REVIEW 5 (jkhand kitHandBigPlace / kitHandKeepRoom, KIT §101.10b); r10 changes only dev/test/dialog-fixed.js (2 lines); no game code / build change since 928fd666 → my REVIEW 5 runs stand (flip-move M1–M8 0 both devices, flip-fit PASS, q72 probe + kit-q72-back 14 seeds PASS, LOOK talk-held / cmBrawl / q72 centred).
+REVIEW 5 FAIL (1) answered — I checked the keeper's evidence myself:
+- (a) «1/2-hoi-nga-re» are HAND cards (m.khand): OD L2973 (3) verbatim «Lá bài cái tỷ lệ của nó là 3-4 … đúng nghĩa phải là cái lá bài» + KIT §101 CARD FACE + FLIP (canon overwrite, L5324) = the front is the full 3:4 picture; the square §6.2c check stays for option LISTS (`if(!m.khand)`), hands stay gated by kit-hand / kit-flip-fit (PASS). Law 14 canon overwrite in the test, not a waiver.
+- (b) #72 «thành … mất …» = a two-block card; KIT §101 K-BACK-BAI (L5326, from B-RV-10 REVIEW 6 FAIL 1, law 3) = Thành + its own Bại row; «loss not inside Tốn» still checked.
+| check (my run on 98b31260) | result |
+|---|---|
+| dialog-fixed 755x1000@1,1180x820@1 | all pass, no page errors |
+LOOK (my shots): iPad «Hồi kết nhánh · Ngã rẽ 1» hand = 4 cards 3:4 with full pictures, names on the plate ✔; Fold «Thử mất» hand 2 cards 3:4 ✔. Laws 3 / 9 / 10 / 12 / 14 ✔; OD 30/11 ~13:05Z «to ra ngay giữa màn hình» ✔ (REVIEW 5 looks).
+### VERDICT: ★ PASS → LB-1: LAND READY review/kit-flip-move-r9 98b31260 — land only after B-QC-4's FINAL verdict on this unit (its interim listed longTasks200 55/36 + button-crawl 1 dead «Cất đồ, ra Tiền sảnh», A/B pending); a QC FAIL there reopens it. Land notes: r9 and spk-face both edit jkstage — second keeps ONE .kpsubj rule in kstgSpkFace; assemble list = LIVE + jktalk.
