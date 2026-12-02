@@ -1,7 +1,7 @@
 /* sn shard jkc3b.js (E2-EVENT-SHORT-NAMES) */
 SNADD({
 "Biếu bà mối, nhờ bà đánh tiếng nhà khác":"Biếu bà mối",
-"Bảo gia nhân trông lầm người":"Bảo gia nhân",
+"Bảo gia nhân trông lầm người":"Bảo trông lầm người",
 "Bỏ bạc đền trâm, chuộc tội cho tỳ nữ":"Đền trâm chuộc tội",
 "Cúi đầu nhận lỗi trước mọi người":"Cúi đầu nhận lỗi",
 "Giả bệnh, nằm liệt giường":"Giả bệnh nằm giường",
@@ -29,7 +29,7 @@ SNADD({
 "Nhờ tổ mẫu lên tiếng cho mình":"Nhờ tổ mẫu bênh",
 "Ra mắt nhà trai đường hoàng, hẹn sau kỳ tuyển":"Ra mắt hẹn sau",
 "Ra phố ngắm đèn cùng chàng":"Ngắm đèn cùng chàng",
-"Thêu một chiếc khăn gửi tặng":"Thêu khăn tặng",
+"Thêu một chiếc khăn gửi tặng":"Tặng khăn tự thêu",
 "Thưa: con muốn vào cung làm rạng danh nhà":"Muốn vào cung",
 "Thưa: con nghe theo cha":"Con nghe theo cha",
 "Thưa: con xin đợi kỳ tuyển tú":"Đợi kỳ tuyển tú",

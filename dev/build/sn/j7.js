@@ -4,7 +4,7 @@ SNADD({
 "Bỏ yến, thức trắng bên con":"Thức trắng bên con",
 "Chỉ huy cung nhân dập lửa":"Chỉ huy dập lửa",
 "Cúng các phi tần chết oan":"Cúng phi tần oan",
-"Cắt bổng lộc cung nhân để dâng":"Cắt bổng lộc dâng",
+"Cắt bổng lộc cung nhân để dâng":"Cắt bổng cung nhân",
 "Dâng rượu cúc chúc thọ Thái hậu":"Dâng rượu cúc thọ",
 "Dằn mặt ngay buổi đầu":"Dằn mặt buổi đầu",
 "Ghi nhớ làm chứng cứ":"Ghi nhớ làm chứng",

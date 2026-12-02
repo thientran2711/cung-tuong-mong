@@ -85,7 +85,7 @@ SNADD({
 "Đưa nàng lên Hoàng hậu hỏi":"Đưa nàng chịu hỏi",
 "Đẩy ấm về chỗ cũ":"Trả ấm chỗ cũ",
 "Đến sớm, gặp riêng Hoàng hậu":"Gặp riêng Hoàng hậu",
-"Để Tố Nga kể chuyện cái giếng trước Thái hậu":"Để Tố Nga kể",
+"Để Tố Nga kể chuyện cái giếng trước Thái hậu":"Tố Nga kể giếng",
 "Định nói với Hoàng hậu":"Định thưa Hoàng hậu",
 "Đọc bài thơ trăng của Trọng Lữ giữa bến":"Đọc thơ Trọng Lữ"
 });
