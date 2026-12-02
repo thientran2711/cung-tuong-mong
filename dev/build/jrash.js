@@ -36,9 +36,9 @@ PEND.rashcard=pp=>{const r=S&&S.rash;if(!r)return null;const x=rshOf(S);const o=
   if(S.vl)o.push(ch70(`Tháo ${itm(S.vl.k).n} · nhẹ`,{wt:[G70("không còn vướng víu")],k:[R70(`Sắc mất trở lại ${RASH.d[r.sev]}`)],ok:()=>{vlOff(S);return "Ngươi tháo mạng che mặt."}}));
   else if(L.length){const b=L.slice().sort((a,c)=>vlG(c.e)-vlG(a.e))[0];const it=itm(b.e.k);o.push(ch70(`Đeo ${it.n} · nhẹ`,{wt:[G70(`Sắc mất còn ${Math.round(RASH.d[r.sev]*VL.cover[vlG(b.e)])}`)],ok:()=>{const j=S.inv.indexOf(b.e);return j>=0&&vlWear(S,j)?`Ngươi đeo ${it.n}.`:""}}))}
   else o.push({n:"Tìm mạng che mặt · nhẹ",fx:{},x:"chưa có mạng: tự tay kết, đặt mua hay xin ban",j67:"tốn: không tốn gì · thành: tự tay kết, đặt mua hay xin ban",go:()=>pushDil(mkP("vlget"),"Mạng che mặt")})}
- o.push(ch70("Tự sắc thuốc thảo mộc · vừa",{p:oddsCl(35+y*15),c:{suc:-3},wt:[G70("hai tuần tới mỗi tuần lặn nhanh thêm")],lt:[R70("uống sai vị, mẩn lâu thêm một tuần")],ok:()=>{r.tr=2;return "Ngươi tự sắc thuốc kim ngân, cúc hoa."},no:()=>{r.until++;return "Thuốc không hợp, mẩn lâu thêm."}}));
- o.push(ch70("Mời thái y kê thuốc · nặng",{c:{bac:-RASH.medBac},wt:[G70("hai tuần tới mỗi tuần lặn nhanh thêm")],ok:()=>{r.tr=2;return "Thái y kê thuốc bôi, thuốc uống."}}));
- o.push(ch70("Sang Thái y viện xin thuốc · nặng",{c:{suc:-F.xinSuc},wt:[G70("hai tuần tới mỗi tuần lặn nhanh thêm")],ok:()=>{r.tr=F.xinTr;return "Ngươi tự sang Thái y viện, xin được thang thuốc bôi."}}));
+ o.push(ch70("Tự sắc thuốc thảo mộc · vừa",{p:oddsCl(F.rashO+y*F.rashY),c:{suc:-F.rashSuc},wt:[G70(`${F.rashTr} tuần tới mỗi tuần lặn nhanh thêm`)],lt:[R70("uống sai vị, mẩn lâu thêm một tuần")],ok:()=>{r.tr=F.rashTr;return "Ngươi tự sắc thuốc kim ngân, cúc hoa."},no:()=>{r.until++;return "Thuốc không hợp, mẩn lâu thêm."}}));
+ o.push(ch70("Mời thái y kê thuốc · nặng",{c:{bac:-RASH.medBac},wt:[G70(`${F.rashTr} tuần tới mỗi tuần lặn nhanh thêm`)],ok:()=>{r.tr=F.rashTr;return "Thái y kê thuốc bôi, thuốc uống."}}));
+ o.push(ch70("Sang Thái y viện xin thuốc · nặng",{c:{suc:-F.xinSuc},wt:[G70(`${F.xinTr} tuần tới mỗi tuần lặn nhanh thêm`)],ok:()=>{r.tr=F.xinTr;return "Ngươi tự sang Thái y viện, xin được thang thuốc bôi."}}));
  const rows=[["Vì sao",r.how||"không rõ vì đâu","t"],["Mất",`Sắc −${x.lost}${x.veiled?" (đang che)":""}`,"r"],["Còn",`${x.weeksLeft} tuần nữa mới lặn`,"t"]];
  return{who:pMe(),t:`<p>Mặt ngươi nổi mẩn đỏ (${x.name}).</p>${typeof kitRows==="function"?kitRows(rows):""}`,o}};
 /* ---------- causes ---------- */
