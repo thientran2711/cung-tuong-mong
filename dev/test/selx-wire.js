@@ -21,7 +21,8 @@ const ROOT=path.resolve(__dirname,'..');const PAGE=process.argv[2]||'index.html'
     const sel=Q.find(m=>m.pid==="kc2Sel");if(lab==="high"){const Z=S.selx2||{};out.day1=out.day1||[];out.day1.push([og,(Z.girls||[]).length,(Z.rooms||[]).map(r=>r.so+":"+r.ids.length).join(","),!!(Z.rooms&&Z.rooms[0].ids[0]==="me")])}const r0=S.origin.r||0;const has2=!!S.selx2;
     if(sel)out.txt.push([og,/phong tới|cho tới/.test(String(sel.h)),/cao hơn, đúng bậc/.test(String(sel.h))]);
     S.sac=S.tai=S.duc=st;S.selx.art="";S.selx.done=1;const nR=liveRivals(true).length;if(lab==="fourth")S.selx2.girls=selxGirls().map((v,i)=>Object.assign(v,{__sc:i<BAL.selx.yard.kept-1?999:-999}));/* three girls above her, the rest below: she is the last kept place */
-    kc2SelDo(raw);const X=S.selx,Z=S.selx2||{};const row={og,lab,r0,has2,sc:X.sc,place:X.place,kept:X.kept,step:X.step,rank:S.rank,dead:!!S.dead,cap:selxHoaThan(og)?B.hoaThanCap:B.cap,fate:S.fate||"",why:X.why||""};
+    kc2SelDo(raw);/* N22 (e2-n22-closures, canon overwrite of OD 24/11 ~05:40Z): ban hoa asks «Về quê» · «Xin ở lại làm cung nữ»; «Về quê» = the old close */let banCard=false;if(S.selx2&&S.selx2.banAsk){banCard=true;const bi=Q.findIndex(m=>m&&m.pid==="selxBan");if(bi>0)Q.unshift(Q.splice(bi,1)[0]);const vq=(Q[0].opts||[]).findIndex(o=>o&&o.n==="Về quê");chooseM(vq<0?0:vq)/* E2-N22-CLOSURES-2: by name (stay first now) */}
+    const X=S.selx,Z=S.selx2||{};const row={og,lab,r0,has2,banCard,sc:X.sc,place:X.place,kept:X.kept,step:X.step,rank:S.rank,dead:!!S.dead,cap:selxHoaThan(og)?B.hoaThanCap:B.cap,fate:S.fate||"",why:X.why||""};
     const pod=Z.pod||[];row.pod=pod.length;row.npcIn=liveRivals(true).length-nR;row.out=(Z.out||[]).length;
     /* the contest: yard.n ranked, top yard.kept kept (her by her place), the other kept girls enter the palace, the ban hoa girls stay as records */
     /* FIRSTCARD (OD 23/11 ~22:35Z (3), MAIN 153): a princess (hòa thân) is NOT in the tú nữ contest — the girls compete among themselves (yard.n − 1, top yard.kept kept),
@@ -31,7 +32,7 @@ const ROOT=path.resolve(__dirname,'..');const PAGE=process.argv[2]||'index.html'
      :pod.length===B.yard.n&&pod.filter(x=>x.kept).length===B.yard.kept&&pod.every((x,i)=>!i||pod[i-1].sc>=x.sc)&&(X.kept===(X.place<=B.yard.kept));
     const npcOk=ht?(row.npcIn+(Z.out||[]).filter(x=>x.kept).length)===B.yard.kept&&(Z.out||[]).filter(x=>x.ban).length===B.yard.n-1-B.yard.kept
      :(row.npcIn+(Z.out||[]).filter(x=>x.kept).length)===B.yard.kept-(X.kept?1:0)&&(Z.out||[]).filter(x=>x.ban).length===B.yard.n-B.yard.kept-(X.kept?0:1);
-    row.ok=has2&&podOk&&npcOk&&(ht&&!X.kept?false:X.kept?(!S.dead&&S.rank===selxRank(S,X.step,{k:og,r0})&&Math.abs(S.rank-r0)<=1):(S.dead&&/ban hoa/i.test(row.fate)));out.rows.push(row);close()}}
+    row.ok=has2&&podOk&&npcOk&&(ht&&!X.kept?false:X.kept?(!S.dead&&S.rank===selxRank(S,X.step,{k:og,r0})&&Math.abs(S.rank-r0)<=1):(row.banCard&&S.dead&&/ban hoa/i.test(row.fate)));out.rows.push(row);close()}}
   /* old save: S.selx without S.selx2 keeps the ceiling rule */
   for(const og of ["tt","muoi"]){if(!life(og))continue;close();delete S.selx2;S.selx.art="";S.selx.done=1;const top=S.origin.r||0;kc2SelDo(0);out.old.push({og,top,rank:S.rank,dead:!!S.dead,ok:!S.dead&&S.rank<=top&&S.rank>=Math.max(0,top-2)});close()}
   /* hòa thân home road: kc2EnterNc on S.kc.selx2 → selxRank (cap Phi, +1 needs Sắc) */
