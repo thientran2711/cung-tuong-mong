@@ -52,7 +52,7 @@ function fgGo(p,t,way){const F=fgF(),T=F[t];if(!T||!fgCan(p,t,way))return null;c
 function fgOpt(t,way){const F=fgF(),T=F[t],m=fgHome(S);if(!m)return null;const why=!fgCan(S,t,way);
  const lab={nhe:"Nhẹ",vua:"Vừa",nang:"Nặng"}[t];const mt=m.t.toLowerCase();
  if(t==="nhe")return{n:`${lab}: thư kèm ${itm(T.item).n.toLowerCase()} tự tay thêu`,fx:{},dis:why?`Sức dưới ${T.suc}`:"",
-  x:`${word(100)} · tốn: ${F.k} khắc, Sức -${T.suc} · thành: ${mt} thiện cảm +${T.af}, Đức +${T.duc}`,go:()=>fgDo(t,way)};
+  x:`tốn: ${F.k/* F-ODDS-TYPED (law 7, OD 26/11): Nhẹ never rolls (fgGo ok=true) → no ladder word (was a typed full-odds word «Rất vững») */} khắc, Sức -${T.suc} · thành: ${mt} thiện cảm +${T.af}, Đức +${T.duc}`,go:()=>fgDo(t,way)};
  const e=way==="item"?fgPiece(S,t):null;const pay=way==="bac"?`Bạc -${F.fee+T.bac}`:`Bạc -${F.fee}`;/* the piece itself is named in the option title (the Tốn row holds amounts only) */
  const ret=t==="nang"?`tháng sau nhà gửi đồ vào, tiền nhà gửi thêm Bạc +${T.up} trong ${T.m} kỳ`:"tháng sau nhà gửi đồ vào";
  return{n:`${lab}: ${way==="bac"?`gửi bạc giúp nhà`:`gửi ${e?fgPieceN(e).toLowerCase():"một món đồ trong rương"}`}`,fx:{},

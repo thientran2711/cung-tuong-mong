@@ -141,8 +141,8 @@ function body(pg){
  if(pg==="code")return kitInput({id:"cl-key",label:"Ám hiệu sổ mây",value:group(C.k),readonly:true})+
   `<div class="kpnote">Ám hiệu này là chìa khóa sổ: ai có nó đều mở được sổ của ngươi. Chớ đưa cho người khác.</div>`+
   `<div class="kslot-a"><button class="kbtn" data-cl="copy">Chép ám hiệu</button><button class="kbtn alt" data-cl="share">Gửi sang máy kia</button></div>`+
-  `<div class="kslot"><h4 class="kpst">Thôi nối trên máy này</h4>${kitRows([["Sổ trên máy","vẫn giữ nguyên","n"],["Sổ trên mây","vẫn còn, nối lại bằng ám hiệu","n"]])}<div class="kslot-a"><button class="kbtn alt" data-cl="unlink">${ASK?"Chắc chắn?<small>máy này thôi gửi sổ lên mây</small>":"Thôi nối"}</button></div></div>`+
-  `<div class="kslot"><h4 class="kpst">Xóa sổ trên mây</h4>${kitRows([["Sổ trên máy","vẫn giữ nguyên","n"],["Sổ trên mây","xóa hẳn, không lấy lại được","r"],["Máy khác","mất mối nối bằng ám hiệu này","n"]])}<div class="kslot-a"><button class="kbtn kdanger" data-cl="drop"${STATE==="busy"?" disabled":""}>Xóa sổ trên mây</button></div></div>`+
+  `<div class="kslot"><h4 class="kpst">Thôi nối trên máy này</h4>${kitRows([["Máy này","sổ vẫn giữ nguyên","n"],["Trên mây","sổ vẫn còn, nối lại bằng ám hiệu","n"]])}<div class="kslot-a"><button class="kbtn alt" data-cl="unlink">${ASK?"Chắc chắn?<small>máy này thôi gửi sổ lên mây</small>":"Thôi nối"}</button></div></div>`+
+  `<div class="kslot"><h4 class="kpst">Xóa sổ trên mây</h4>${kitRows([["Máy này","sổ vẫn giữ nguyên","n"],["Trên mây","sổ xóa hẳn, không lấy lại được","r"],["Máy khác","mất mối nối bằng ám hiệu này","n"]])}<div class="kslot-a"><button class="kbtn kdanger" data-cl="drop"${STATE==="busy"?" disabled":""}>Xóa sổ trên mây</button></div></div>`+
   (MSG?`<div class="kpnote">${esc(MSG)}</div>`:"");
  if(pg==="link")return kitInput({id:"cl-in",label:"Ám hiệu sổ mây",value:"",placeholder:"tám chữ và số, như ABCD-EFGH"})+
   `<div class="kslot-a"><button class="kbtn" data-cl="go"${STATE==="busy"?" disabled":""}>Nối sổ</button></div>`+

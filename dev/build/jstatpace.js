@@ -41,13 +41,13 @@ function spAdd(p,k,n,tgt){if(!p)return 0;if(!n||(n<0&&!SP_SIGN[k])){p[k]=(p[k]||
  if(k==="rel")p[k]=cl(p[k],-100,100);else if(k==="oan")p[k]=cl(p[k],0,100);else if(typeof statSet==="function")statSet(p,k,p[k]);return p[k]}
 /* what a rise of n would REALLY add now (no carry change) — every preview that prints a rise reads this, so the button and the result chip
    say the same number (law 4): her own stats (k = sung / danh / duc / th / hh), or a person's thiện cảm / oán toward her (who = that person) */
-function spSee(k,n,who){try{if(!n)return n;if(k==="hh")return hhSee(n);if(typeof BAL!=="object"||!BAL.stp||!BAL.stp.on)return n;if(k==="rel"||k==="oan"){const x=who&&who!==S?who:null;
+function spSee(k,n,who){try{if(!n)return n;if(k==="hh")return hhSee(n);if(k==="th"&&typeof cmMul==="function"){n=cmMul("th",n);if(!n)return n}/* EV-FACE-RESCAN-2: apply's mood step (jcmood) first */if(typeof BAL!=="object"||!BAL.stp||!BAL.stp.on)return n;if(k==="rel"||k==="oan"){const x=who&&who!==S?who:null;
   return spG(k,x,x?(x[k]||0):0,n,spRk(S),k+":me",1)}return spG(k,S,S[k],n,spRk(S),k,1)}catch(e){return n}}
 /* PVQUY-POST-2 (law 4; MAIN 189 ruling: a display job must not change results): the dry run of LIVE's apply({hh:n}) — apply paces the rise
    (spG, her own carry), then S.hh's setter (j24 hhSet) hands that paced number to affAdd(Empress, her), which runs its own chain (traits,
    titles, feelings, mood, pace). No live Empress bond (no accessor) → apply's pace alone is the change. Writes nothing. */
 function hhPace(n){const B=typeof BAL==="object"&&BAL.stp;return B&&B.on?spG("hh",S,S.hh,n,spRk(S),"hh",1):n}/* apply's own hh step, peeked */
-function hhSee(n){if(!n)return n;const p=hhPace(n);if(!p)return 0;
+function hhSee(n){if(!n)return n;if(typeof cmMul==="function"){n=cmMul("hh",n);if(!n)return 0}/* EV-FACE-RESCAN-2: apply's mood step (jcmood) runs before the pace */const p=hhPace(n);if(!p)return 0;
  if(typeof hhLive==="function"&&hhLive(S)&&typeof affPreview==="function"){const q=queenP();if(q&&q!==S)return affPreview(q,S,Math.round(p))}return p}
 /* a regard / grudge ROW of a map (h.rl[id] thiện cảm, h.ro[id] oán — e.g. her row for the co-op friend, keyed by pid) goes through the same rule:
    rk = rank of the one the row is about (affAdd / oanAdd: the one liked). Returns the new value (clamped as BAL.linkRange). BIG review 3. */
