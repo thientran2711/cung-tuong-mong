@@ -15,6 +15,9 @@ const RULE={
  day:/bà mối|lấy một người|nạp thêm|kiệu hoa|làm vợ|làm thiếp/,
  queen:/không lấy ai|bà mối|lấy một người thợ|ở vậy|không lấy chồng|cô giáo trong cung/,
  single:/người ấy|nạp thêm|làm vợ|làm thiếp|kiệu hoa|chính thất|vương phi|hậu viện/,
+ /* RV-E2-81: per-kind married lines */
+ tron:/Phủ ấy|nhà chồng|họ hàng|phu nhân|làm dâu|làm chủ|chính thất|trắc thất/,
+ thiep:/phu nhân|làm chủ|họ hàng gọi|nhà chồng/,
  any:/\{[a-z]+\}|undefined|NaN|\[object/};
 const KMAP={hon:"married",thiep:"married",tron:"married",hoa:"queen",vuong:"queen",tu:"nun",day:"day",phu:"single",que:"single",dan:"single",duoi:"single",other:"single",tron1:"single"};
 const T=[
@@ -39,6 +42,7 @@ const N=+process.env.N||250;
   const re={};for(const k in RULE)re[k]=new RegExp(RULE[k]);
   const chk=(site,k,e,kids)=>{const rule=KMAP[k];const t=e.txt;R.n++;
    if(rule&&re[rule].test(t))R.bad.push({site,k,why:rule,line:t.match(re[rule])[0],ctx:t.slice(0,400)});
+   if((k==='tron'||k==='thiep')&&re[k].test(t))R.bad.push({site,k,why:k+' line',line:t.match(re[k])[0],ctx:t.slice(0,400)});
    if(re.any.test(t))R.bad.push({site,k,why:"any",line:t.match(re.any)[0],ctx:t.slice(0,300)});
    if(/con cháu quây quần/.test(t)&&!kids)R.bad.push({site,k,why:"no child but «con cháu»",ctx:t.slice(0,300)});
    if(e.m&&!new RegExp(e.m.split(" ").slice(-2).join(" ")).test(t)&&rule==="married"&&k!=="tron"&&0)R.bad.push({site,k,why:"partner unnamed",ctx:t.slice(0,200)})};

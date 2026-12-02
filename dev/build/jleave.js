@@ -81,7 +81,10 @@ const LPV_MID={
    traits) she gets LPV_MID_WED, lines true for any marriage. LPV_MID.none is for the single roads only (que / dan / duoi / other / tron1); hòa thân / nữ phu tử
    always read their own Trả-thẻ-bài pools (never the single road); a partner is taken only for a married kind (a plain «rời cung» carries no husband). */
 const LPV_WED=["hon","thiep","tron"];
-const LPV_MID_WED=["Phủ ấy nề nếp nghiêm cẩn; ngươi học cách làm dâu, làm vợ, rồi làm chủ một gian nhà.","Chồng ngươi ít lời; ngày qua ngày, hai người quen dần nhau như đôi đũa chung một mâm.","Ngươi quán xuyến việc trong nhà, dần được họ hàng gọi một tiếng phu nhân.","Ngươi giữ lễ nghĩa trọn vẹn với nhà chồng; người ngoài khen ngươi biết điều, chỉ ngươi biết mình đã nhịn những gì."];
+const LPV_MID_WED={/* by kind: a line true for ANY marriage of that kind (RV-E2-81: «Phủ ấy / nhà chồng / họ hàng» is false for a runaway, «phu nhân / làm chủ» false for a thiếp) */
+ hon:["Phủ ấy nề nếp nghiêm cẩn; ngươi học cách làm dâu, làm vợ, rồi làm chủ một gian nhà.","Chồng ngươi ít lời; ngày qua ngày, hai người quen dần nhau như đôi đũa chung một mâm.","Ngươi quán xuyến việc trong nhà, dần được họ hàng gọi một tiếng phu nhân.","Ngươi giữ lễ nghĩa trọn vẹn với nhà chồng; người ngoài khen ngươi biết điều, chỉ ngươi biết mình đã nhịn những gì."],
+ thiep:["Ngươi giữ phận ở gian phòng phía tây, học nếp phủ từng việc nhỏ; chủ nhân ít lời, hai người quen dần nhau.","Chủ nhân ghé phòng ngươi lúc thưa lúc mau; ngươi học cách vui buồn không để lộ ra mặt.","Ngươi quen dần việc trà nước, thêu thùa nơi hậu viện; không ai gọi ngươi là bà chủ, cũng chẳng ai dám khinh.","Ngươi giữ lễ với chính thất và các trắc thất; người ngoài khen ngươi biết điều, chỉ ngươi biết mình đã nhịn những gì."],
+ tron:["Hai người quen dần cuộc sống lẩn khuất; đêm nào nghe tiếng chân lạ ngoài ngõ cũng giật mình thức giấc.","Chàng ít lời; mỗi lần dọn nhà, chàng chỉ nắm tay ngươi mà không hỏi gì.","Ngươi học giặt giũ, nấu nướng như dân thường; bàn tay từng cầm quạt lụa nay chai sạn.","Ngươi giữ kín thân phận suốt đời; chỉ chàng biết ngươi từng là người trong cung."]};
 const LPV_MID_K={phu:["Con dâu hiếu thuận, giữ lễ thần hôn định tỉnh với ngươi đến cuối đời.","Con trai ngươi làm một vị vương nhàn tản, không tranh với tân đế; nhà ấy yên.","Có năm tân đế nghi kỵ các vương, phủ con ngươi đóng cửa cả mùa đông; rồi mọi chuyện cũng qua."],tu:["Ngươi giữ giới suốt đời; có năm trụ trì cho ngươi giảng kinh cho tín nữ.","Sư bà dạy ngươi bốc thuốc; dân quanh chùa nhớ ơn một ni cô ít lời.","Có đêm ngươi nghe tiếng trống từ kinh thành vọng về, rồi lại cúi đầu niệm Phật."],
  vuong:["Triều thần cố quốc nể ngươi vì ngươi hiểu lòng Đại Hy.","Ngươi mở trường dạy chữ Hán, cho con gái quan lại được học như con trai."]};
 const LPV_KIDS0=["Ngươi không có thêm con.","Cả đời ngươi không sinh nở thêm lần nào.","Nhà vắng tiếng trẻ."];
@@ -112,7 +115,7 @@ function lpvEpiFor(h,t,fate,live){if(!S)return null;if(S.lvEp&&S.lvEp.f===fate)r
  const left=(typeof mySons==="function"?mySons().length:0)+(typeof myDaus==="function"?myDaus().length:0);
  const KCK=kc||k==="hoa"||k==="day";/* hòa thân / nữ phu tử exist only on the Trả thẻ bài road: their own pools */
  const P=[pk((KCK&&LPV_OPEN_KC[k])||LPV_OPEN[k]||LPV_OPEN.other)];const MK=(KCK&&LPV_MID_K_KC[k])||LPV_MID_K[k];
- if(MK)P.push(pk(MK));else if(LPV_WED.includes(k))P.push(pk(m&&cls!=="none"&&LPV_MID[cls]?LPV_MID[cls]:LPV_MID_WED));else P.push(pk(LPV_MID.none));
+ if(MK)P.push(pk(MK));else if(LPV_WED.includes(k))P.push(pk(m&&cls!=="none"&&LPV_MID[cls]?LPV_MID[cls]:LPV_MID_WED[k]));else P.push(pk(LPV_MID.none));
  if(left&&k!=="phu")P.push(pick(LPV_LEFT));P.push(k==="tu"||k==="day"?"":n?pk(LPV_KIDS):pk(LPV_KIDS0));{const D=LPV_DIE[cause],D2=(n||left)?D:D.filter(x=>!/con cháu/.test(x));P.push(pk(D2.length?D2:D))}/* no children anywhere → no «con cháu quây quần» */
  const ep={f:fate,k,ti:LPV_TITLE[k],m:m?m.name:"",net,cls,kids:n,age:a,cause,cl:LPV_CAUSE[cause],txt:P.filter(Boolean).map(x=>lpvFill(x,o)).join(" ")};
  S.lvEp=ep;return ep}
