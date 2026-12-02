@@ -23,7 +23,7 @@ SNADD({
 "Mời sứ đoàn vào yết kiến Hoàng thượng":"Mời sứ yết kiến",
 "Mở thư, đọc cho Hoàng thượng nghe":"Đọc cho vua nghe",
 "Ngồi kiệu xem, khen ngợi người thắng":"Ngồi kiệu khen",
-"Nhờ sứ đoàn nhắn: ta vẫn bình an":"Nhờ sứ nhắn tin",
+"Nhờ sứ đoàn nhắn: ta vẫn bình an":"Nhờ sứ nhắn lời",
 "Nén đau, hỏi người đưa tin ai đang giữ trướng vàng":"Hỏi ai giữ trướng",
 "Nói Bắc Địch cũng kính trời đất như Đại Hy":"Kính trời đất",
 "Nộp thư cho Hoàng thượng":"Nộp thư vua",
