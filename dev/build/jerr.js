@@ -106,7 +106,7 @@ function errPtRun(fn,ctx,args,spec){
 /* the act's own log lines and gain / loss since the snapshot (the act finishes its lines and result card AFTER the gate returns: read at the end of this tick) */
 function errRep(l0,b0){const n=Math.max(0,Math.min((S.logs||[]).length,(S.logSeq||0)-l0));
  const L=(S.logs||[]).slice(0,n).map(x=>String(x).split(/ — (?=<span class="[gr]">)/)[0]).map(x=>typeof plain==="function"?plain(x):String(x).replace(/<[^>]*>/g,"")).map(x=>x.replace(/^T\d+\/\d+\s+\S+\s+tuần\s*/,"").replace(/\s*\(sai [^)]*đi\)\s*/,' ').replace(/\s+—\s+/g,' · ').trim()).filter(Boolean).reverse();
- const d=[];if(b0)for(const [k,nm] of RKEYS){const x=(S[k]||0)-(b0[k]||0);if(x)d.push([nm,x])}return{L,d}}
+ const d=[];if(b0)for(const [k,nm] of RKEYS){const x=rkVal(k)-(b0[k]||0);if(x)d.push([nm,x])}return{L,d}}
 /* the core lands a picture task at its due khắc: the report = what the act really did when she gave the order */
 function errPicReg(){try{if(window.PTIME&&typeof PTIME.reg==="function")PTIME.reg("errpic",a=>{const x=a.a||{};return{t:x.t,ok:null,txt:(x.L&&x.L.length?x.L.join(" "):`${a.nm} đã về.`)}})}catch(e){console.error("jerr errpic",e)}}
 errPicReg();
@@ -122,7 +122,7 @@ function errRun(fn,ctx,args,spec){
  /* the act finishes its own log lines and result card AFTER runAct returns (doAct): read them at the end of this tick = this act's report, nothing else can run in between */
  setTimeout(()=>{try{const n=Math.max(0,Math.min((S.logs||[]).length,(S.logSeq||0)-l0));
   const L=(S.logs||[]).slice(0,n).map(x=>String(x).split(/ — (?=<span class="[gr]">)/)[0]).map(x=>typeof plain==="function"?plain(x):String(x).replace(/<[^>]*>/g,"")).map(x=>x.replace(/^T\d+\/\d+\s+\S+\s+tuần\s*/,"").replace(/\s*\(sai [^)]*đi\)\s*/,' ').replace(/\s+—\s+/g,' · ').trim()).filter(Boolean).reverse();
-  const dl=[];if(b0)for(const [k,nm] of RKEYS){const x=(S[k]||0)-(b0[k]||0);if(x)dl.push([nm,x])}
+  const dl=[];if(b0)for(const [k,nm] of RKEYS){const x=rkVal(k)-(b0[k]||0);if(x)dl.push([nm,x])}
   if(t.rep){if(L.length)t.rep.L=L;t.rep.d=dl}}catch(e){console.error(e)}},0);
  errLedger();try{errSync()}catch(e){console.error(e)}return r}
 ER.run=errRun;ER.tasks=errTasks;ER.awayOf=errAwayOf;ER.news=errNews;ER.now=errNow;ER.when=errWhen;ER.tick=errTick;ER.open=errOpen;ER.adapter=()=>errOn()?"ptime":"fallback";

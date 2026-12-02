@@ -1,7 +1,7 @@
 /* ================= DAY TRANSITIONS: a light sky shift between buổi; night -> dawn curtain with the week's summary at a new tuần ================= */
 window.__dawnOn=true;
 function wkKey(){return `${S.year}-${S.month}-${S.tuan}`}
-function wkSnap(){return{sung:S.sung,danh:S.danh,suc:S.suc,bac:S.bac,rank:S.rank,kids:S.kids.length,seq:S.logSeq||0,key:wkKey()}}
+function wkSnap(){const rk={};try{if(typeof RKEYS!=="undefined")for(const [k] of RKEYS)rk[k]=typeof rkVal==="function"?rkVal(k):S[k]||0}catch(e){}/* F-PNUM B44: every top-bar stat at the week's start (Chủ tin, Sắc … too), read as the bar shows it */return{sung:S.sung,danh:S.danh,suc:S.suc,bac:S.bac,rank:S.rank,kids:S.kids.length,seq:S.logSeq||0,key:wkKey(),rk}}
 const plain=h=>String(h).replace(/<span class="ld">[^<]*<\/span>/,"").replace(/<\/(div|p|b|span)>/g," ").replace(/<[^>]+>/g,"").replace(/\s+/g," ").replace(/ ([.,:;])/g,"$1").trim();
 /* the week's summary, rebuilt from the saved snapshot and the saved log */
 function wkSummary(){const s=S.wkSnap||wkSnap();const n=Math.max(0,Math.min(S.logs.length,(S.logSeq||0)-(s.seq||0)));const L=S.logs.slice(0,n).map(plain).filter(x=>x&&!/^Xin xăm|^Gieo lại|^Đến /.test(x));
