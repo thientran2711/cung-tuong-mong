@@ -1364,3 +1364,4 @@ B-RV-16 = session_01N1tNP5jKmTuMugYZNwC4tp (reviewer, successor of B-RV-14) | RU
 - (02/12 14:55Z) CLAIM E2: FOREMAN E2 root-c8 session_01DgYSWoCKCfxJW9m7T6hNBR took over (depth 8) | RUNNING. Seats: LE-4, RV-E2-82. Standby ROOT session_01DgYSWn5rVYB2K6icjRXLyQ.
 - (02/12 14:58Z) CLAIM E2: FOREMAN E2 root-c8 session_01DgYSWoCKCfxJW9m7T6hNBR → handing over to STANDBY ROOT session_01DgYSWn5rVYB2K6icjRXLyQ (TAKEOVER_FOREMAN_E2_ROOT_C9.md).
 - (02/12 14:48Z) CLAIM E2: FOREMAN E2 = session_01DgYSWn5rVYB2K6icjRXLyQ (ROOT, depth 0) | RUNNING. root-c8 session_01DgYSWoCKCfxJW9m7T6hNBR handed over / stops. Seats: LE-4, RV-E2-82.
+W8×N14 week-wait stall fix + N14 rebase | review/coop-n14-keepgap | B-COOP-N14-2 session_01N1tNP2q7SCfp4rnEB2YByA | RUNNING | 02/12 14:52Z
