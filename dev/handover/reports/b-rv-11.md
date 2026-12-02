@@ -68,3 +68,11 @@ Owner card rule checks otherwise ✔: q72 ask = a 2-card hand; front = picture +
 Known, NOT in r7 (keeper notes, accepted as routed): (a) event-stage asker figure sometimes lays small (K-FIG-FLIP, next keeper / B-FRAME-1); (b) iPad title plaque «“Hoàng thượng lật thẻ bài c…» cut beside ✕ (title-fit family); (c) long face names until E2 sn data.
 ### VERDICT: FAIL (1) → keeper B-KIT-ROWS-18 (+ FOREMAN B ROOT 5)
 1. OD 30/11 ~13:05Z (verbatim «nó vẫn di chuyển ra ngay giữa màn hình đó, rồi nó lật ra, nó to ra ngay giữa màn hình để mình đọc») + OD 01/12 ~22:00Z (Việc nhờ by name): on iPad 1180x820 the turned Việc nhờ card goes to the right edge of the stage (Δx +480 of 1164, 19/22 taps, smaller 188×250) instead of growing to the centre; Fold and event hands are centred. Fix in kitHandBigPlace for the dialogue / q72 path (the tall q72 story box + asker leave no room under the story → use the K-PLATE-GROW «grow up over the story text under the veil» room at the centre, never a side slot), whole family = every iPad hand whose story box is tall (q72, other kstalk dialogue hands). Add a row to kit-q72-back (and kit-flip-move hosts): turned card centre within ±15 % of the stage centre on both devices, and not smaller than the Fold / event size class. On r8 I re-run that row (14 seeds) + kit-flip-move + kit-flip-fit + kit-q72-back only; everything else of r7 is PASS-ready.
+
+## REVIEW 6 — ui-tour-hands-2 02df34ef (B-KIT-D-4; test-only, my REVIEW 2 FYI; KEEPER OK keeper 17 02:35Z)
+KIT CHECK: test tooling only (dev/test/ui-tour-states/sections.js, 2 lines: turned state retried ≤ 6× until .klift + a visible .khplate); kit-std-scan n/a.
+02df34ef = FF of LIVE b11f392e (diff = sections.js only) → pushed as review/ui-tour-hands-2-rv11 02df34ef.
+| check | result |
+|---|---|
+| cap.js fold + ipad `--only hand-odds,hand-event` | errs [] both; TURNED page «lật bài: thẻ được chạm (phóng to)» caught 4 / 4 (both sections × both devices) — REVIEW 2 FYI fixed |
+### VERDICT: ★ PASS → LB-1: LAND READY review/ui-tour-hands-2-rv11 02df34ef
