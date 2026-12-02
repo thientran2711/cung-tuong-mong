@@ -17,7 +17,7 @@ window.KIT_FIGSEAL=window.KIT_FIGSEAL||{k:.105,min:22,max:50,dx:.194,dy:.916,pad
 const KFS_REG=new Map();try{if(typeof lifeStore==="function")lifeStore("KFS_REG figure-seal id -> person",()=>KFS_REG.clear())}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */let KFS_ID=0;
 /* B-KIT-PK-3 (newlife-leak r2): a seal made AFTER kmReset for a figure of the old life (its last card still on screen) kept that person until 600 newer seals pushed it out.
    2 s after a seal: drop every seal made up to then whose picture is not on the page (or only in the closed card) (its html had 2 s to be inserted; a figure whose seal is gone still finds its person by the token / mefig path). */
-let kfsGcT=0,kfsGcTop=0;function kfsGcLater(){if(kfsGcT)return;kfsGcTop=KFS_ID;kfsGcT=setTimeout(()=>{kfsGcT=0;kfsGc(kfsGcTop)},2000)}
+let kfsGcT=0,kfsGcTop=0;function kfsGcLater(){if(kfsGcT)return;kfsGcTop=KFS_ID;kfsGcT=setTimeout(()=>{kfsGcT=0;kfsGc(kfsGcTop);if(KFS_ID>kfsGcTop)kfsGcLater()/* seals made while this pass waited get their own pass */},2000)}
 function kfsGc(top){try{const live=new Set();for(const im of document.querySelectorAll("img[data-kfsp]"))if(!im.closest("#modal[hidden]"))live.add(+im.dataset.kfsp);/* a figure left in the CLOSED card (#modal hidden: the old life's last card) is not live — a card shows again only with a new body */for(const k of [...KFS_REG.keys()])if(k<=top&&!live.has(k))KFS_REG.delete(k)}catch(e){}}
 /* kitStageFig is the one maker of img.kesimg: remember WHOSE figure it is (never read from the picture) */
 (function(){if(typeof kitStageFig!=="function")return;const f0=kitStageFig;kitStageFig=function(p,o){let h=f0.apply(this,arguments);try{const q=p&&(p.__kp||p);
