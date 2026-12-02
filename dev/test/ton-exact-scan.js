@@ -15,7 +15,7 @@ await p.route(/\.(mp3|ogg)$/,r=>r.fulfill({status:404,body:''}));
  await p.goto(PAGE,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof showModal==='function');await sleep(2500);
  await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();try{localStorage.clear()}catch(e){}SLOT=3;document.getElementById("title").hidden=true;start()});
  for(let i=0;i<40;i++){await p.waitForFunction(()=>typeof S!=="undefined"&&S&&S.name,null,{timeout:90000});if(!(await p.evaluate(()=>isSrv())))break;await p.evaluate(()=>{S=null;try{nlNew()}catch(e){}start()})}
- await require('./lib/roulette').passNewLifePopups(p);
+ {const R=require('./lib/roulette');R.assertIdle(await R.passNewLifePopups(p),'ton-exact-scan')}
  await sleep(800);await p.evaluate(()=>{document.querySelectorAll('#kroul,#kroulw,#klife,.klife').forEach(e=>e.remove());Q.length=0;const md=document.getElementById('modal');md.hidden=true;md.className='modal';try{NLP=null}catch(e){}S.bac=300;S.suc=80;S.th=Math.max(S.th||0,40);render()});
  const R=await p.evaluate(async(N)=>{const W=t=>new Promise(r=>setTimeout(r,t));const pay=[],free=[],note=[],seen=new Set();let dialogs=0,cards=0;
   const T=s=>String(s||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();

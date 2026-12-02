@@ -28,7 +28,7 @@ function servById(id){return allServ().find(s=>s.sid===id)||null}
 function staffInit(){sidN=Math.max(sidN,sidTop());capSweep();for(const p of consorts()){if(!p.staff)p.staff=[];fillStaff(p,true)}
  if(!S.court)S.court={tq:{name:"Tổng quản "+nmNew("eunE"),n:"Tổng quản thái giám Càn Thanh cung",af:{},age:56+R(6)},ksp:{name:"Thái giám Kính sự phòng Kính Sự",n:"Giữ thẻ bài",af:{},age:40+R(10)},ped:{name:nmNew("eun"),n:"Thái giám Nội vụ phủ lo mua đồ",af:{},age:20+R(7)},ty:{name:"Thái y Trương",n:"Thái y viện",af:{},age:50+R(8)}};
  const L=allServ();if(!L.some(s=>s.af&&Object.keys(s.af).length))for(const s of L){const o=pick(L.filter(x=>ownerOf(x)!==ownerOf(s)));if(o){s.af[o.sid]=30;o.af[s.sid]=30}
-  if(s.role==="eunuch"&&!(typeof asSelfOn==="function"&&asSelfOn(ownerOf(s)))&&roll(20)){/* AG-ALL B: đối thực is chosen ("Hẹn ước", jagstaff) */const m=pick(L.filter(x=>x.role==="maid"&&!x.lover&&ownerOf(x)!==ownerOf(s)));if(m){s.lover=m.sid;m.lover=s.sid}}}}
+  if(s.role==="eunuch"&&!(typeof asSelfOn==="function"&&asSelfOn(ownerOf(s)))&&roll(BAL.odb.j10.rlStaffInit)){/* AG-ALL B: đối thực is chosen ("Hẹn ước", jagstaff) */const m=pick(L.filter(x=>x.role==="maid"&&!x.lover&&ownerOf(x)!==ownerOf(s)));if(m){s.lover=m.sid;m.lover=s.sid}}}}
 function fillStaff(p,free){const [cm,ce]=capOf(p);let [m,e]=hhHas(p);
  while(m<cm&&roomFor("maid")&&(free||p.bac>=BAL.house.hireBac)){p.staff.push(mkServ("maid"));m++;if(!free)ap(p,{bac:-BAL.house.hireBac})}while(e<ce&&roomFor("eunuch")&&(free||p.bac>=BAL.house.hireBac)){p.staff.push(mkServ("eunuch"));e++;if(!free)ap(p,{bac:-BAL.house.hireBac})}}
 /* OVER THE TABLE (old saves, a demotion, the cold palace; review/staff-root; review/staff-cap-fix owner 18/11): Nội vụ phủ takes the extra servants back
@@ -78,7 +78,7 @@ function pServ(s){const g=rkOfFace("serv",s);return Object.assign(pServ0(s),{rk:
 function pServ0(s){const n=s.role==="maid"?6:4,i=(s.face>=0?s.face:0);if(s.role!=="maid")return{src:fsrc(s.fc,`img/face-eunuch-${(s.fe>=0?s.fe:eunBand(s.age||30))+1}.webp`),hue:0,ini:"Hoạn",col:"#8a8aa0"};return{src:fsrc(s.fc,""),hue:0,ini:s.role==="maid"?s.name.split(" ").pop()[0]:"Hoạn",col:s.role==="maid"?"#b9a48a":"#8a8aa0"}}
 /* the servant one sends: loyalty and traits set the odds and the risk of confessing */
 function bestSent(p){const L=(p.staff||[]).filter(s=>!s.spyFor);if(!L.length)return null;return L.slice().sort((a,b)=>(b.loyal+nq(b,"sharp",BAL.net.k.spySharp))-(a.loyal+nq(a,"sharp",BAL.net.k.spySharp)))[0]}
-function servCaught(p,s){if(!s)return"";if(roll(30)){p.staff.splice(p.staff.indexOf(s),1);return `${s.name} bị đánh chết trong ngục Thận Hình ti. `}s.loyal=cl(s.loyal-BAL.eff.j10.loyalServCaught,0,100);s.trouble=wk();return""}
+function servCaught(p,s){if(!s)return"";if(roll(BAL.odb.j10.rlServCaught)){p.staff.splice(p.staff.indexOf(s),1);return `${s.name} bị đánh chết trong ngục Thận Hình ti. `}s.loyal=cl(s.loyal-BAL.eff.j10.loyalServCaught,0,100);s.trouble=wk();return""}
 /* acts on servants (same functions for NPC mistresses) */
 function threatServ(a,s){const o=ownerOf(s);if(!o||!s.lover)return"";/* 2f2: still the person's choice; fear weighs in (BAL.ag.know.tm.threat) */
  if(typeof tmOdds!=="function"){s.spyFor=key(a);oanAdd(s,a,BAL.relMS.threat);return `${NMc(a)} dọa tố chuyện đối thực của ${s.name}; hắn/nàng sợ hãi, thành tai mắt. `}
@@ -96,11 +96,11 @@ function servMonth(){let ev="";capSweep();for(const p of consorts()){if(!p.staff
   const G=p!==S&&typeof mlGuest==="function"&&mlGuest();
   const d=(p.schemes||0)-(p.schLast||0);p.schLast=p.schemes||0;
   for(const s of p.staff.slice()){if(!netIs(s,"loyal")&&!G)s.loyal=cl(s.loyal-BAL.eff.j10.loyalServMonth,0,100);
-   if(s.spyFor&&!(G&&byKey(s.spyFor)!==S)){const m=byKey(s.spyFor);if(m&&(m===S||m.alive)){if(d>0&&!(typeof asSelfOn==="function"&&asSelfOn(p))&&roll(60)){/* AG-ALL B: the spy's own "Lén báo tin" (jagstaff) *//*evok: her schemes counter rose this week*/const n=chSearch(m,s,()=>evA(m,p,BAL.ag.ev.one));if(m===S&&n)ev+=`Tai mắt ${s.name} trong cung ${p.name} báo: nàng đang bày mưu. ${evSg(n,1)}. `;/* TAI-MAT-KNOW: her own turned servant — no notice, only the real sign */if(p===S&&n&&typeof spyLeak==="function"){const t=spyLeak(S,n,1);if(t)ev+=t+" "}}}else s.spyFor=null}
+   if(s.spyFor&&!(G&&byKey(s.spyFor)!==S)){const m=byKey(s.spyFor);if(m&&(m===S||m.alive)){if(d>0&&!(typeof asSelfOn==="function"&&asSelfOn(p))&&roll(BAL.odb.j10.rlServMonth)){/* AG-ALL B: the spy's own "Lén báo tin" (jagstaff) *//*evok: her schemes counter rose this week*/const n=chSearch(m,s,()=>evA(m,p,BAL.ag.ev.one));if(m===S&&n)ev+=`Tai mắt ${s.name} trong cung ${p.name} báo: nàng đang bày mưu. ${evSg(n,1)}. `;/* TAI-MAT-KNOW: her own turned servant — no notice, only the real sign */if(p===S&&n&&typeof spyLeak==="function"){const t=spyLeak(S,n,1);if(t)ev+=t+" "}}}else s.spyFor=null}
    if(d>0&&!(typeof asSelfOn==="function"&&asSelfOn(p)))for(const fid in s.af){/* AG-ALL B: told in her chosen "Trò chuyện" */if(s.af[fid]<20)continue;const f=servById(+fid),o=f&&ownerOf(f);if(o&&o!==p&&(!G||o===S)&&roll((nv(s,"tellRoll"))+srk(s)*5)){/*evok: same (d>0)*/evA(o,p,BAL.ag.ev.one);try{if(typeof svTouch==="function"){const x=svTouch(f,s,"friend");if(p===S&&x)ev+=x}}catch(e){}/* servant-trust: her own master may come to know who she befriends */if(o===S)ev+=`${f.name} nghe bạn là ${s.name} kể chuyện cung ${NM(p)}: ${evSg(BAL.ag.ev.one)}. `}}}
   const AGP=window.agDOn&&agDOn();/* AG-ALL-2: Mua chuộc / Cài người are her day-plan options (jagacts2) */
-  if(p!==S&&!AGP&&roll(10)){const t=pickTarget(p);if(t&&t.staff&&t.staff.length&&p.bac>=60){const s=pick(t.staff);const r=bribeServ(p,s);if(t===S&&r&&s.spyFor===key(p)){/* TAI-MAT-KNOW: her Tai mắt in the buyer's palace saw the deal → she LEARNS it (found + oán); none there → no notice */const e=typeof taiMatRaw==="function"?taiMatRaw(S).find(x=>ownerOf(x)===p):null;if(e){typeof spyFound==="function"&&spyFound(s);ev+=`Tai mắt ${e.name} trong cung ${p.name} báo: ${r}`}}}}
-  if(p!==S&&!AGP&&roll(2)){const t=pickTarget(p);if(t)plantServ(p,t)}
+  if(p!==S&&!AGP&&roll(BAL.odb.j10.rlServMonth_2)){const t=pickTarget(p);if(t&&t.staff&&t.staff.length&&p.bac>=60){const s=pick(t.staff);const r=bribeServ(p,s);if(t===S&&r&&s.spyFor===key(p)){/* TAI-MAT-KNOW: her Tai mắt in the buyer's palace saw the deal → she LEARNS it (found + oán); none there → no notice */const e=typeof taiMatRaw==="function"?taiMatRaw(S).find(x=>ownerOf(x)===p):null;if(e){typeof spyFound==="function"&&spyFound(s);ev+=`Tai mắt ${e.name} trong cung ${p.name} báo: ${r}`}}}}
+  if(p!==S&&!AGP&&roll(BAL.odb.j10.rlServMonth_3)){const t=pickTarget(p);if(t)plantServ(p,t)}
   if(p!==S&&!G)fillStaff(p,false)}
  return ev}
 /* ODDS CAP: Tra khảo a spy and Che chở before Thận Hình ti are chances (owner 17/11 17:00Z), rolled once for every door (house card, staff tab)
@@ -131,7 +131,7 @@ function tqAf(p){return S.court&&S.court.tq?(S.court.tq.af[key(p)]||0):0}
 function courtGive(a,k){const c=S.court&&S.court[k];const bac=BAL.bacFee.court,af=BAL.eff.j10.meCourtAct;if(!c||(a.bac||0)<bac)return"";if(a===S)apply({bac:-bac});else ap(a,{bac:-bac});const id=a===S?"me":a.id;const f0=c.af[id]||0;c.af[id]=(c.af[id]||0)+BAL.eff.j10.meCourtAct;/* PVQUY-POST-3 item E (MAIN 189, law 4): a result line prints the number really applied (measured before/after the write) */
  return a===S?`Biếu ${c.name} ${bac} lượng: người ấy quý ngươi ${balSg(Math.round((c.af[id]||0)-f0))}.`:`${a.name} biếu ${c.name} ${bac} lượng`}
 /* the old monthly drip (roll 10): off while the day plan runs — an NPC consort's own choice now (jagacts2 cx:tqGift) */
-function npcCourt(v){if(typeof agDOn==="function"&&agDOn())return;if(roll(10)&&v.bac>=BAL.bacFee.court*2&&S.court)courtGive(v,"tq")}
+function npcCourt(v){if(typeof agDOn==="function"&&agDOn())return;if(roll(BAL.odb.j10.rlNpcCourt)&&v.bac>=BAL.bacFee.court*2&&S.court)courtGive(v,"tq")}
 function staffHTML(){const row=(s,btns)=>`<div class="srow2">${mdH(pServ(s),"sm")}<div class="sinfo"><b>${s.name}</b><span>${srkName(s)} · ${strShow(s)}${s.lover&&(S.knowDT||[]).includes(s.sid)?" · <span class=\"r\">đối thực</span>":""}${s.spyFor==="me"?" · <span class=\"g\">tai mắt của ngươi</span>":""}</span></div><div class="rbtn">${btns}</div></div>`;
  const [cm,ce]=capOf(S),[nm,ne]=hhHas(S);
  let h=`<div class="ph"><span>Kẻ hầu: ${nm}/${cm} cung nữ · ${ne}/${ce} thái giám</span></div>`;
@@ -190,23 +190,23 @@ function jointScheme(f,t){const M=facMembers(f),l=facLeader(f);const o=jointO(f)
  M.forEach(m=>punish(m,`hợp mưu vu cáo ${NM(t)}`,2));return `<span class="r">${f.name} hợp mưu hạ ${NM(t)} bị lộ, cả phe bị phạt.</span> `}
 function facLive(f){return facRoll(f).length>=2&&facMembers(f).length>=1}/* cold-faction: a member in lãnh cung keeps her place on the roll */
 function facMonth(){let ev="";S.facs=(S.facs||[]).filter(facLive);
- for(const p of consorts())if(p.dad==null)p.dad=30+R(40);for(const p of consorts())if(roll(15))p.dad=cl(p.dad+(R(2)?8:-8),0,100);
+ for(const p of consorts())if(p.dad==null)p.dad=30+R(40);for(const p of consorts())if(roll(BAL.odb.j10.rlFacMonth))p.dad=cl(p.dad+(R(2)?8:-8),0,100);
  for(const f of S.facs){const M=facMembers(f);const l=facLeader(f);f.name=facName(l);
   /* members share evidence and news */
   const T=[S].concat(rivals);for(const t of T){if(M.includes(t))continue;const mx=Math.max(...M.map(m=>evG(m,t)));if(mx>0)M.forEach(m=>{if(evG(m,t)<mx)evA(m,t,mx-evG(m,t))})}
   /* betrayal, split */
-  const b=mindPickBy(M.filter(m=>m!==S&&m!==l&&aff(m,l)<0),m=>-aff(m,l)*mindW(m,"flee"),null);/* npc-mind: was FIRST */if(b&&!p3FacOn()&&roll(4))ev+=seenNPC(b,b,sellOut(b))||"";
-  const top=M.filter(m=>m!==S).sort((a,c)=>c.sung-a.sung);if(top.length>=2&&top[0].ghen>60&&top[1].ghen>60&&!p3FacOn()&&roll(5))ev+=eyes(S)>=2?leaveFac(top[1]):(leaveFac(top[1]),"");
-  if(l!==S){const o=npcWhy("facJoint",{p:l,f},x=>!!x.tgt&&roll(6));if(o)ev+=seenNPC(l,o.tgt,jointScheme(f,o.tgt))}
+  const b=mindPickBy(M.filter(m=>m!==S&&m!==l&&aff(m,l)<0),m=>-aff(m,l)*mindW(m,"flee"),null);/* npc-mind: was FIRST */if(b&&!p3FacOn()&&roll(BAL.odb.j10.rlFacMonth_2))ev+=seenNPC(b,b,sellOut(b))||"";
+  const top=M.filter(m=>m!==S).sort((a,c)=>c.sung-a.sung);if(top.length>=2&&top[0].ghen>60&&top[1].ghen>60&&!p3FacOn()&&roll(BAL.odb.j10.rlFacMonth_3))ev+=eyes(S)>=2?leaveFac(top[1]):(leaveFac(top[1]),"");
+  if(l!==S){const o=npcWhy("facJoint",{p:l,f},x=>!!x.tgt&&roll(BAL.odb.j10.rlFacJoint));if(o)ev+=seenNPC(l,o.tgt,jointScheme(f,o.tgt))}
   /* cold-faction: an NPC leader may strike a member in lãnh cung off the roll (her too: the news reaches her) */
   if(l&&l!==S){const D=BAL.ag.par3.fac.drop;for(const m of facCold(f))if(aff(l,m)<netTh(l,"than")&&roll(D.p)){const r=facDrop(l,m);if(r)ev+=m===S||eyes(S)>=2?r:"";break}}}/* npc-purpose G2: the leader moves only on a foe the whole faction hates */
  /* NPCs found, join, invite, divide */
  /* AG-ALL-2e2: with the day plan on, an NPC founds / asks to join / leaves / sells out / divides through her own options (jagacts3 cx3:fac*, the same functions as facAct) */
  if(!p3FacOn())for(const v of liveRivals(true)){if(facOf(v))continue;
   const fr=others(v).filter(x=>facIn(x)/* cold-faction: nobody rủ a woman in lãnh cung face to face (the one presence rule) */&&!sameHouse(v,x)&&facFrOk(v,x));/* parity-facfix: the ONE founding rule */
-  const x=mindPickBy(fr,y=>BAL.mind.pick.j10fr.base+Math.max(0,aff(v,y)),v);/* npc-mind: was FIRST; facfound-parity: she is in fr too (law 1, her answer = jrcv card) */if(x&&roll(25)){const g=facOf(x);/* RECEIVER CHOICE (jrcv): the leader / the friend answers */const r=g?askJoin(v,g):rcvAsk("facFound",v,x);ev+=eyes(S)>=2||g&&facOf(S)===g?r:""}}
- const mine=facOf(S);for(const f of S.facs){if(f===mine)continue;const l=facLeader(f);const oa=l&&l!==S&&!facOf(S)&&facIn(S)/* cold-faction */&&aff(l,S)>=netTh(l,"than")?npcWhy("facAsk",{p:l,minAff:35},()=>roll(10)):null;if(oa)rcvAsk("facInvite",l,S)/* npc-purpose G2 reason + her card: the 4 answers (jrcv) */}
- if(mine){const od=npcWhy("facDiv",{mine});const l=od&&od.who;if(l&&l!==S&&roll(5)){const r=divide(l,mine);if(r)ev+=r}}/* npc-purpose G2: a rival leader who bears her a grudge divides her faction */
+  const x=mindPickBy(fr,y=>BAL.mind.pick.j10fr.base+Math.max(0,aff(v,y)),v);/* npc-mind: was FIRST; facfound-parity: she is in fr too (law 1, her answer = jrcv card) */if(x&&roll(BAL.odb.j10.rlFacMonth_4)){const g=facOf(x);/* RECEIVER CHOICE (jrcv): the leader / the friend answers */const r=g?askJoin(v,g):rcvAsk("facFound",v,x);ev+=eyes(S)>=2||g&&facOf(S)===g?r:""}}
+ const mine=facOf(S);for(const f of S.facs){if(f===mine)continue;const l=facLeader(f);const oa=l&&l!==S&&!facOf(S)&&facIn(S)/* cold-faction */&&aff(l,S)>=netTh(l,"than")?npcWhy("facAsk",{p:l,minAff:35},()=>roll(BAL.odb.j10.rlFacAsk)):null;if(oa)rcvAsk("facInvite",l,S)/* npc-purpose G2 reason + her card: the 4 answers (jrcv) */}
+ if(mine){const od=npcWhy("facDiv",{mine});const l=od&&od.who;if(l&&l!==S&&roll(BAL.odb.j10.rlFacMonth_5)){const r=divide(l,mine);if(r)ev+=r}}/* npc-purpose G2: a rival leader who bears her a grudge divides her faction */
  return ev}
 function facHTML(){const mine=facOf(S),F=(S.facs||[]).filter(facLive)/* cold-faction: never a faction with nobody present to lead it */,lc=herCold(),SB=BAL.ag.par3.fac.sell,DB=BAL.ag.par3.fac.drop;let h=`<div class="ph"><span>${mine?`Ngươi thuộc <b>${mine.name}</b>`:"Ngươi chưa vào phe nào"}</span><span>Họ: ${clanOf(S)||"không"}</span></div>`;
  /* cold-faction: in lãnh cung she cannot meet anyone; her faction business goes by letter (the lãnh cung cards, j14 coldActsOf) */
