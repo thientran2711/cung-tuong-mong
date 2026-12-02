@@ -411,3 +411,32 @@ GATES on 67980878 (/tmp/claude-0/G3, container-local):
 FINDING (new, from the rku-trace): her S.rank is a number every time (fill count 0 = the source fill never needed in 10 runs), but rkName THROWS (caught upstream, so no page error) for ANOTHER person v during the opening days after her rebirth: stack rkName ← knownList (jhc:48 `rkName(v)`) ← KNOWN ← pcfTaste ← pcfInfo ← pcard; TypeError RANKS[undefined].n ⇒ a person card (pcard) is drawn for a person with no rank who is not caught by the «Tú nữ» guards (jselxsc rkName wrapper: p.tuNu && T(); jnseq nsPre: p.tuNu && nsTu() or Z.keptV). Effect: that card's info part silently fails (law 6b real person / law 3 clear result). Same family as REVIEW 3 (rank reader on a rankless person).
 NEXT (seat 8): (1) add the person to the rku-trace throw snapshot (arguments[0]: id, name, tuNu, rank, r0, coop, which list) and catch it in 1 thin-g run; (2) fix the family at the source: every person a card can show during the opening days gets «Tú nữ» (tuNu flag on that list) or rkName/kszRankName/rkOfFace treat a rankless non-S person as «Tú nữ» only while selx days are on (nsPre extension) — no silent catch; (3) narrow the G10 row to: S.rank missing (poll) + any rkName/kszRankName throw (keep — it now proves the fix), rerun thin-g ×10 0 FAIL; (4) look at week-wait SWAP1 A1 (1 of 4) + rerun qwait alone; (5) restack on LIVE 918e1419 (Foreman B ROOT 5 order) — assemble.py = LIVE list + jbalpr.js after jbal.js; keep both jkitsel changes if kit-flip-move-r5 landed; bash dev/site/build_site.sh; assets.json = LIVE; (6) RV READY to B-RV-10 session_01N1tNP6x9TtBYkp3XidvtBq + line to Foreman B ROOT 5 session_01N1tNP6sPj2Jv9G79ieQpWh.
 Local: cd coop/worker && npm install && npx wrangler dev --local --port 8787 --ip 127.0.0.1; python3 dev/build/assemble.py; gate list = seat-7 gates table; diagnostics libs: dev/test/lib/scn-trace.js (week-wait), lib/rku-trace.js (thin-g).
+
+### SEAT 8 — r4 RANKLESS + restack on LIVE ba9c62c8 — 12/02/2026 ~03:55Z
+depth 1, START_CTX ~3% (get_session used_tokens 0 at start → own estimate)
+PRIORITY #1 CHECK: OD 01/12 coop relive / REVIEW 3+4 | main LIVE ba9c62c8 (rkName j8:13 = RANKS[rkOf(p)].n, unchanged since LIVE 918e1419 → pre-existing LIVE family) | review/coop-thin-g-relive-r3 (continued, no new branch) | claims B-COOP-THING-8 (this seat)
+KIT CHECK: reuses kitTitle (KIT 48.2 non-consort tag rule, j79) — no new part; kit-std-scan Fold+iPad = LIVE counts.
+Branch **review/coop-thin-g-relive-r3 @ 3aae3041** (pushed): f8296e5a RANKLESS · fe61c577 merge LIVE 918e1419 (built-only) · 3aae3041 merge LIVE ba9c62c8 (jcoopthinf cardLater conflict: kept r3's title/hint from the host answer + LIVE F-PNUM `rkVal` bar reader; built files rebuilt; assets.json = LIVE).
+WHO (rku-trace extended with `who`: id/name/flags/every list holding her): NOT her, NOT a tú nữ. The rankless person is every NON-consort person a card shows: her maid (S.maid), S.staff, S.court.tq/ksp/ty/ped (Tổng quản, Kính sự phòng, Thái y, Tiểu Tùng Tử), visitors. Seen on the HOST at life 0 «Nhập cung» too → not co-op, not the rebirth window: LIVE solo family. Stack rkName ← knownList (jhc) ← KNOWN ← pcfTaste (try/catch = the silent catch) ← pcfInfo ← pcard: the «Đã biết» part of every servant / court card silently vanished (laws 3, 6b).
+FIX (source, whole family, law 11): j8 `rkName(p)` — a person with no consort rank (`rkOf` not 0..6 and not ≥7) is named by her real post word `kitTitle(p)` (KIT 48.2: «Tổng quản thái giám», «Thái giám», «Thái y», «Cung nữ tam đẳng»…), "" when none; re-entry guard; never RANKS[undefined]. No «Tú nữ» stamping (they are not tú nữ; the jselxsc / jnseq «Tú nữ» wrappers stay as they are for her and the kept tú nữ).
+FAMILY SCAN dev/test/rankless-scan.js (solo Fold page: every named object reachable from S + rivals through rkName / kszRankName / kitTitleOf / KNOWN, at start and after 2 weeks):
+| | people | rankless | throws |
+|---|---|---|---|
+| before (j8 = LIVE) | 35 | 25 | rkName 25 (start) + 25 (week 2) — RANKLESS FAIL 2 |
+| after | 40 / 37 | 30 / 27 | 0 — RANKLESS PASS |
+Other RANKS[x.rank] readers checked by grep: they take rivals / consorts only (j15 rival card, j2 rp, j27 tuyển tú, j61 consort branch, j63 kaWho guards `RANKS[v.rank]&&`) → not the family.
+GATES on **3aae3041** (logs /home/user/wt/g8/G, container-local; previous sha fe61c577 in /home/user/wt/g8/G-fe61c577):
+| gate | result |
+|---|---|
+| scene-owner-scan (first) | PASS |
+| rank-fill-scan | PASS |
+| rankless-scan (new) | PASS (before FAIL 2 / 25 throws) |
+| room-clock / one-core / npm | 13 · PASS · ALL OK |
+| kit-std-scan Fold+iPad REPORT_ONLY | r4 PASS (0) = LIVE ba9c62c8 PASS (0) ← keeper-15 owed proof: net no-op solo. (On fe61c577 vs LIVE 918e1419: both FAIL 1, the same X08 court «Trong cung: Chương 1…» ellipsis = LIVE.) |
+| presence | 35/35 · R2 «host reload: room advances one buổi after» FAIL 1 run (2 rows, 1335 s slow run) · alone ×2 35/35 → 3 of 4 runs green; FAIL text kept in presence2.log |
+| week-wait | SWAP0 34 ×2, SWAP1 34 ×2 (on 3aae3041). On fe61c577 SWAP1 run 2 = 32/34 (A1) — see below |
+| qwait (alone, sequential) | 7/7 |
+| e2e BANHOA tt | 143/143 |
+| thin-g ×10 (swap0×5 + swap1×5) | all 30/30 ×10, «G10 no page error» ok ×10, **«G10 her person keeps a rank» ok ×10** (was FAIL ×10), RKU throws 0. On fe61c577: 1 run G0b FAIL (host took no Danh in 10 s, phone right) → swap1 alone ×2 ok; 0 on 3aae3041. |
+WEEK-WAIT SWAP1 A1 (step 4; 1 of 4 at seat 7, 1 of 4 on fe61c577, 0 of 2 on 3aae3041): failing row is «A1: both at buổi 3, nothing queued» then «guest presses Sẵn sàng». Shape: iPad HOST at the last buổi with Q=1 «Kẻ hầu» (a jdfv NPC encounter in the jfocus scene: body kpk-open kdlg-on, top DIV.kfoc-veil, #modal hidden, kfocN/kpkN 0 = coop-clear tapped nothing), guest #next already «Chờ hảo hữu…». The room still steps (every later A1/A2/C row ok, no page error) → not a hold; the harness clear (coop-clear 4/4c) does not pick that board. Not fixed (test harness, not this branch's family); FAIL text kept in G-fe61c577/ww1b.log.
+NEXT: RV READY to B-RV-11 session_01N1tNP5p9Evyvqrm1WWy26Q (reviewer changed from B-RV-10 per Foreman B ROOT 5); keeper now B-KIT-ROWS-18 session_01N1tNP3eSGnsWNeZzeHmCQw (kit-std proof above).
