@@ -19,3 +19,4 @@ PRIORITY #1 CHECK: reports/b-kit-d-3.md FINAL HANDOVER + b-rv-11.md REVIEW 1/2 |
 | kit-stage | — | — | PASS, page errors 0 |
 The 12 = ch1 ch2 trungcuu ksp night2 giu prep nfsum ctnsum rg-c1b (normal-play event stages: Thái hậu / Hoàng thượng speak, no face/name on LIVE) + thbirthday adStroll (dialogue, speaker figure failed). LOOK: iPad ksp, Fold c1b + thbirthday face + title ✔. Keeper 18 OK asked → B-QC-3 → B-RV-11.
 (B) ★ B-RV-11 REVIEW 6 PASS ui-tour-hands-2 02df34ef → LB-1.
+- 03:20Z KEEPER OK keeper 18 on 6a775622 → B-QC-3 asked. Keeper nit (non-blocking, later round): iPad Việc nhờ stage — asker stands as .kpsubj.kes>figure.kesf + .kpsn caption yet .faces.kstg-spk row still added (stands only looks at .kstg-sp); a visible .kpsubj figure with caption could count as «stands» (frees room for the centred turned card, keeper r8). r8 also edits jkstage kstgPlate (different lines) — second to land restacks.
