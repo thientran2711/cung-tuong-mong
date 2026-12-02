@@ -1288,3 +1288,4 @@ B-FRAME-1 (opus; OWNER ORDER 22:05Z job 5: one kit figure/info column ratio + ki
 - (02/12 00:18Z) E2: E2-SN-P4 session_01DgYSWnHiNhEyjo3uLNAs85 DONE review/e2-event-short-names-p4 c48fc191 (scan P4 0/0, tightened, § SAMPLE P4) / ARCHIVED.
 - (02/12 00:27Z) E2: E2-SN-P2b session_01DgYSWkTpmanETAUMGTvECG DONE review/e2-event-short-names-p2b faf6edcb (scan P2 0/0; 410 rewritten) / ARCHIVED.
 - (02/12 00:36Z) CLAIM F: F-PSYNC-2 | review/f-psync-2 from review/f-psync-rv 851e5b32 | session b72c598d (worker, child of FOREMAN F c4) | RUNNING. Task: «Về phòng» dead button while unplaced (cung nữ selection).
+- (02/12 00:41Z) CLAIM E2: RV-E2-71 (review review/e2-home-guest-6 fe988063) | reports/e2-home-guest-6-rv-e2.md | session_01DgYSWpK1JqhMhZ4Hkhhi7E (opus, Foreman E2 root-c4) | RUNNING.
