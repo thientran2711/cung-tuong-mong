@@ -375,3 +375,35 @@ Same change as kit-conform on LAND READY review/test-mainlife-pend-cover-rv16 (c
 | after | 128 | 88 (shown Fold 54 · iPad 50) | 38 (25/25 shown) | 0 | 0 |
 | after, PO_NOCLEAR=1 (proof switch) | 38 | 0 | 38 | 276 | 1 COVERAGE FAIL |
 Faults after: PEND:night2 + SRV:night2 XL choice .kpmain 130/127 (pre-existing on LIVE, ticket keeper 26). QC-5 (21:37Z): pdlg-pic r3 18 hooks PASS, scan NO CARD 0/6; perf 3/4 (run 1 card-driven) → Foreman c7: QC-2b ×3 decides.
+
+### (4) K-UNION-PERF (Foreman c7 22:12Z, before K-AUDIT1-ROWS) → review/kit-union-perf d5f3c9f1 (on union (B) 8275e429) → UNION-2 + RV-17
+PRIORITY #1 CHECK: reports/b-union-1.md §B-UNION-2 (culprit KIT-MG-BACK × K-SPK-FACE-2) | union (B) 8275e429 | claims K-UNION-PERF = this seat.
+| change | before | after |
+|---|---|---|
+| jk4.js KIT-MG-BACK 32.10b | CSS `body:has(#ov:not([hidden])) #kdaytc` (page-wide :has re-matched on every recalc) | `body.kov-on #kdaytc`; class set in the MO callback itself from `#ov.hidden` (no layout read, before paint = no frame gap) |
+| jkstage.js kstgSpkFace caps() | `getComputedStyle(faces).display` per stage paint | `f.hidden` (the only rule hiding a whole row, `.kpmain.ksay>.faces`, is already tested by the ksay class) |
+Family (dev/build body:has): jk4 fixed; jkslide `.k3body:has(.kmuc)` = modal-scoped, on LIVE already (not this cost); jnhv / jvfrz = comments.
+| quickcheck --cpu 4 vs LIVE 3046dde8 | day lives tasks>200 new | live | verdict |
+|---|---|---|---|
+| run 1 | 36,34,30 | 30,33,39 | PASS |
+| run 2 | 31,37,33 | 25,27,35 | PASS |
+| run 3 | 42,30,28 | 27,33,26 | PASS |
+(ceiling 72; before: union (B) 72,68,63 / 89,91,68). Units: mg-layer-scan Fold+iPad 0 covered / 40 · mg-back Fold+iPad 12/12 · kit-face-r3 ALL PASS (+ FAILSPK=1 ALL PASS).
+
+### (5) K-AUDIT1-ROWS (MAIN-AUDIT-1 C/D/E, Foreman c7 order + 22:14Z rulings) → review/kit-audit1-rows 26369475 (TEST-ONLY, FF of LIVE 3ca8c801) → RV-15
+KIT CHECK: kitPick «CHỌN» confirm v2 (jkpick.js:133), kitInfoOneLine + «!» (KIT §6.3h). No game code.
+| fault | finding | fix | LIVE before → after |
+|---|---|---|---|
+| E iPad focus tap «did not call onAct» | not a game fault: act buttons are plaques; owner OD 27/11 ~03:17Z tap 1 lifts + ✓, tap ✓ acts; kit-focus-fig tapped once (failed on Fold too) | test: real tap plaque → real tap ✓ (.kpk-gob; missing / covered ✓ = FAIL) | FAIL Fold+iPad → ok Fold+iPad |
+| D X08 court row «Trong cung: … cu…» | owner one-line rule (21/11 #86 A); kitInfoOneLine adds .kone-t + «!» ~100 ms after render, kit-std-scan measured inside that window | scan runs the kit pass first; a cut row without «!» still X08 | X08 1 → 0 (×3) |
+| D stage plaque «“Hoàng thượng lật thẻ bài c» | NOT REPRODUCED (one night-flow try, per ruling): real PEND.ksp card on Fold = plaque «MẬT BÁO Kính sự phòng báo tin» w298, the quoted line (j8.js:493 nightNote) wraps in the story box; a 55-char forced title wraps/fits (kptitle white-space normal, max-width 100%−96) | none (stop per ruling) | — |
+| C coach band (Fold) | LIVE: kesdlg 560x574, name tag 85–100, column kesf top 104 h467, image box top 160 h401 (body 342 = one body) | OPEN → option (a) APPROVED by Foreman c7: name tag down to sit just above the crown, one body + feet line kept, no frame size change; kit change in kitPersonDlgFit (jpdlg.js) built on lb1-51 24c3543c (pdlg-pic r3 restack on 89c2845f), scan before/after Fold+iPad, KIT.md in place | — |
+Seen: kit-focus.js + duodo-focus-view.js red on LIVE for older reasons (layout probe expects .kfoc-col / mock shape) — not touched. On LIVE the coach pages «Mục tiêu / Chơi thế nào / Được·mất» are LAW10 (picture over scrolling text) = what K-PDLG-PIC r3 fixes.
+
+## HANDOVER seat 7 → seat 8 (02/12 ~23:40Z; ctx ~38 % of 1M, START ~4 % → roll line 44 %: handing over before C (a kit change + full gates will not fit); FOREMAN B c7 session_01N1tNP2L8uvGXQ9qNqjQPxz opens the successor)
+OPEN (in order):
+1. K-AUDIT1-ROWS (C) coach band, option (a) APPROVED: in kitPersonDlgFit (jpdlg.js) place the name tag (.kname) just above the painted crown (top of the one body + cRef crown room), keep the one body (342 Fold) + feet line, no frame size change; base = lb1-51 24c3543c; whole family = every kitPersonDlg card (coach / Lời dặn / pdlg / kesdlg); measure before/after Fold + iPad with a gap probe (name bottom vs crown top; recipe: pdlg-pic-scan shot() + c.querySelector('.kname') rect vs .kesfi box + body top from kitFigTop); KIT.md §56.17 / §32.2 line in place (canon overwrite); gates: core hooks + kit-conform + quickcheck --cpu 4 ×3 interleaved vs LIVE; QC → B-QC-4b, RV → B-RV-15.
+2. Waiting verdicts: K-AUDIT1-ROWS part 1 26369475 at RV-15; K-UNION-PERF d5f3c9f1 at UNION-2 / RV-17; test-end-fit-pend-open 6e80a481 (Foreman routes RV); K-END-FIT r5 3130200b at RV-15 (carry of REVIEW 3 PASS) → then write «FOR FOREMAN E2: K-END-FIT KIT READY <sha>» in MAIN_STATUS (lands with K-PIC-LADDER 219bfe21); pdlg-pic r3 b297c0b5 = RV-17 PASS, QC-2b perf decides (Foreman c7 may send a NO-OP A/B ×3 with buoiCards logged).
+3. Ticket at keeper 26 session_01N1tNP6o1J9WAZYmvLF4iYv: SRV/PEND night2 + SRV ksp XL choice .kpmain 130/127 · 114/108 (law 10, LIVE).
+PEOPLE: Foreman B c7 session_01N1tNP2L8uvGXQ9qNqjQPxz · keeper 26 session_01N1tNP6o1J9WAZYmvLF4iYv · QC-5 session_01N1tNP3TGZnAL3N3KFQWvQy · QC-4b session_01N1tNP33oRzMguFBN7njvm3 · RV-15 session_01N1tNP5oUJ7ubwXR8Uwikic · RV-17 session_01N1tNP5xz3uvmoLYeC6KFin · UNION-2 session_01N1tNP3PC11yy3hsVvANRnu · LB-1 session_01N1tNP6VmxsKFvgvw4UcDCK.
+TREES (this container only, recreate from branches): /home/user/wt/pd7 = kit-pdlg-pic-r3, /home/user/wt/ef7 = test-end-fit-pend-open (on kit-end-fit-r5), /home/user/wt/au7 = kit-audit1-rows (http 8837), /home/user/wt/up7 = kit-union-perf, /home/user/wt/live7 = LIVE 3046dde8, /home/user/wt/ho7 = handover; probes in /home/user/wt/au7-out (kspprobe.js = open PEND.ksp after a main-life clear), /home/user/wt/pd7-out.
