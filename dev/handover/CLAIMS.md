@@ -1377,3 +1377,4 @@ K-AUDIT1-XL (MAIN-AUDIT-1 B (A)+(B): XL live frame figure by tier kitFrameLive3/
 K-AUDIT1-ROWS (MAIN-AUDIT-1 B (C)+(D)+(E): coach Lời dặn empty band Fold; court row ellipsis X08 krv + kitStage plaque wrap; iPad focus action tap misses onAct jfocus.js) | review/kit-audit1-rows | session_01N1tNP3mFoFEwk1Abobe561 (B-KIT-PK-7, Foreman B c7) | RUNNING | 02/12 21:50Z
 K-AUDIT1-XL moved: B-KIT-END-1 rolled before starting → session_01N1tNP2drXEDn8zLWGEoL12 (B-KIT-AUDIT-1, opus, Foreman B c7) | review/kit-audit1-xl | RUNNING | 02/12 21:58Z
 F-LAW2-FAM2 (law-2 family round 2: j8 pillow, jsign kiet, jveil vlget, j13 illCards, jkpick; + jrash NPC rash law-1 gap) | review/f-law2-fam2 | session_01UV1SzhzRSPZCo3eeSvfQcQ | RUNNING | 02/12 22:02Z (FOREMAN F c7)
+K-UNION-PERF (union perf: KIT-MG-BACK body:has + K-SPK-FACE-2 getComputedStyle) | review/kit-union-perf | session_01N1tNP3mFoFEwk1Abobe561 (B-KIT-PK-7, Foreman B c7) | RUNNING | 02/12 22:12Z
