@@ -251,3 +251,14 @@ Gates (branch = 3813c897 tree, http):
 LAW-5 table (mg-craft --measure, branch): skilled ease 5 / 0 = kim 10.00/9.41, vẽ 10.00/7.88, hoa 10.00/9.99, công 9.52/5.78 (Fold); iPad alike.
 LOOK (Fold left + iPad right, looked 3×): CDN img/_review/kit-mg-guide/pk5-hoa-fold-ipad.webp (hoa step pill «Chọn hoa đúng mùa trong khung cửa», kit pill, clear of the tray) · pk5-hat-countin-fold-ipad.webp (hát count-in: the kit pill under «1», full words, no cut) · pk5-hat-play-fold-ipad.webp (in play: no line). 0 page errors.
 Open, not mine: mg-visual td_dung «kit ring/glow on the bowl» FAIL = LIVE, pre-existing.
+
+### K-END-FIT r3 → review/kit-end-fit-2 fcd0c877 (on 5408d1b6; B-RV-13 REVIEW 2 FAIL 1) — KEEPER OK keeper 21 (B-KIT-ROWS-21) → RV READY B-RV-13
+ROOT (traced with a call-order probe on the ge×max Fold cards, wrappers on kitFrameApplyLive3 / kszTextStep3 / kszPicStep3 / kszEvLaw10 / kszTextFirst3 / kszBodyFit3): FAIL card ge-quyen-dead max — after the early passes the picture is 102 px and the text fits; a LATE pass (a picture loads late → kszPicStep3 steps it to the 82 px strip, then the 350 ms pass) runs kszTextFirst3 with .kpmain 688/688 («fits») while the info column .k3right is 838/751 (overflows: .kszbs is not set yet, so .k3right is the scroller). kszTextFirst3 only tested .kpmain → returned at once → kszBodyFit3 then set .kszbs → the scroll moved onto the text (.kpmain 688/601) with the 82 px strip kept. = the RV's «picture-out does not hold on a late pass», random card by load timing.
+FIX (kit, one line, jksize kszTextFirst3): on a button-only frame (ft = no .opts, .k3foot — the existing flag) the text-first ladder also starts when .k3right overflows. Frames with .opts untouched. KIT 56.32c (3) sentence.
+| gate | 5408d1b6 (RV-13) | fcd0c877 |
+|---|---|---|
+| probe ge×max Fold (8 cards) | FAIL 1/8 run 1 (ge-quyen-dead, pic 82, kpmain 688/601) | 8/8 × 4 runs |
+| n22-endcard-fit Fold ×5 (+E2 e2-n22-endcard-3 f5854594, local union tree) | FAIL 1 in 2 of 3 | 48/48 × 5 (runs 2–5 with iPad / end-fit-scan in parallel) |
+| n22-endcard-fit iPad ×3 | 48/48 | 48/48 × 3 |
+| end-fit-scan iPad / Fold | scroll 0, shrunk 0 | frames 18 / 17 · scroll 0 · shrunk 0 |
+| kit-std-scan REPORT_ONLY Fold+iPad | PASS | FAIL 1 = X08 tab:court «Trong cung: Chương 1…» ellipsis — LIVE 0f13127a same FAIL (ONLY=tabs Fold), branch rerun PASS → LIVE-flaky, not this unit |
