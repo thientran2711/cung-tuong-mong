@@ -48,15 +48,22 @@ function kitPersonDlgFit(root){try{const R=root||document;R.querySelectorAll(".k
  const fx=kitFullFigX(b,iw,W,(box.getBoundingClientRect().left-(col.closest(".kpdlg")||col).getBoundingClientRect().left-((typeof KIT_SIZE==="object"&&KIT_SIZE.edge)||12)),W);
  f.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;margin:0";
  const wr=f.querySelector(".kesfi");if(wr)wr.style.cssText=`position:absolute;left:${fx.toFixed(1)}px;top:${(Hf-ih*b.b).toFixed(1)}px;width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px;margin:0;max-width:none`;
- im.style.cssText=`width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px;max-width:none;max-height:none`;col.dataset.kpdfit="1"});kitPersonDlgPic(R)}catch(e){console.error("kitPersonDlgFit",e)}}
+ im.style.cssText=`width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px;max-width:none;max-height:none`;col.dataset.kpdfit="1"});kitPersonDlgPicSoon()}catch(e){console.error("kitPersonDlgFit",e)}}
+/* r2 (B-QC-5 perf): the fit's figure retries call it many times a frame → ONE pass per frame over the open person dialogs */
+let kpdPicQ=0;function kitPersonDlgPicSoon(){if(kpdPicQ)return;kpdPicQ=requestAnimationFrame(()=>{kpdPicQ=0;kitPersonDlgPic(document)})}
 /* KIT 32.2d K-PDLG-PIC (law 10 «a big scene picture only when the content fits without scrolling»; B-RV-11 FYI 02/12: «Lời dặn tân thủ» iPad 4/8 + Fold 3/14 coach cards
    showed the 139 px scene picture while the text .kpdt scrolled; law 11: EVERY kit person dialog .kpdlg — the tutorial coach cards and the tips, with or without the person).
    The same ladder as the v3 frames (56.32b text first): the text reads unscrolled with the picture at full height → keep; else the picture at its kit minimum (--kpdpmin, the
    floor of its own clamp) → keep if the text now fits; else the picture is out (.kpdnopic), the text takes its room. Measured from the full picture on every fit (a later card
    with a short text gets its picture back). Runs at the end of kitPersonDlgFit (every caller, resize, late picture / figure loads). */
 function kitPersonDlgPic(R){try{R=R||document;const L=[...(R.matches&&R.matches(".kpdlg")?[R]:[]),...R.querySelectorAll(".kpdlg")];
- L.forEach(d=>{const t=d.querySelector(".kpdr>.kpdt");d.classList.remove("kpdpicmin","kpdnopic");if(!t||!d.querySelector(".kpdr>.kdlgart.kdpban"))return;const ov=()=>t.scrollHeight>t.clientHeight+2;
-  if(!ov())return;d.classList.add("kpdpicmin");if(!ov())return;d.classList.remove("kpdpicmin");d.classList.add("kpdnopic")})}catch(e){console.error("kitPersonDlgPic",e)}}
+ L.forEach(d=>{const t=d.querySelector(".kpdr>.kpdt"),pb=d.querySelector(".kpdr>.kdlgart.kdpban");if(!t||!pb){if(d.__kpdK){d.__kpdK="";d.classList.remove("kpdpicmin","kpdnopic")}return}
+  /* r2 (B-QC-5 perf): kitPersonDlgFit re-runs on every figure retry / late load; the ladder (class writes + up to 3 layout reads) runs only when what it depends on changed:
+     viewport, the text box width, the frame cap --kph, the text, the scene picture loaded, the picture step it left. Same key → read-only, no style write. */
+  const im=pb.querySelector("img"),key=[innerWidth,innerHeight,t.clientWidth,d.style.getPropertyValue("--kph"),t.textContent.length,t.textContent.slice(0,48),im&&im.naturalWidth?1:0].join("|");
+  const st=d.classList.contains("kpdnopic")?2:d.classList.contains("kpdpicmin")?1:0;if(d.__kpdK===key+"|"+st)return;
+  if(st)d.classList.remove("kpdpicmin","kpdnopic");const ov=()=>t.scrollHeight>t.clientHeight+2;let n=0;
+  if(ov()){d.classList.add("kpdpicmin");n=1;if(ov()){d.classList.remove("kpdpicmin");d.classList.add("kpdnopic");n=2}}d.__kpdK=[innerWidth,innerHeight,t.clientWidth,d.style.getPropertyValue("--kph"),t.textContent.length,t.textContent.slice(0,48),im&&im.naturalWidth?1:0].join("|")+"|"+n})}catch(e){console.error("kitPersonDlgPic",e)}}
 window.kitPersonDlg=kitPersonDlg;window.kitPersonDlgFit=kitPersonDlgFit;window.kitPersonDlgPic=kitPersonDlgPic;
 (function(){let t=0;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>kitPersonDlgFit(),140)})})();
 (function(){const st=document.createElement("style");st.id="kit-pdlg";st.textContent=`
