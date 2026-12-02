@@ -574,14 +574,24 @@ function kszLiveRoom3(dlg){const M=document.getElementById("modal");if(!M)return
    at a size whose figure column (tag + the layout's figure height) is taller than the cap leaves room for, the bottom of the figure (hem, shoes) was clipped.
    The ONE rule: the figure column NEVER exceeds the room the frame has (cap − header − button row − body padding); when it would, the figure is scaled down
    (dlg.__kszShrink, read by kszFigFit) just enough; the bottom is never cropped. Not touched when it already fits. */
+/* K-END-FIT (A) (OD:L177 one kit figure scale, never shrink to fit; keeper 18/19): the frame cap in PX. The K-TOPBAR rule (jktop) caps every #modal>.dlg at max-height:100%,
+   and parseFloat("100%") read it as 100 px: every figure frame under that cap (every Fold end card, XL choice frames) fell to the 0.30 shrink floor (an XL3 body of 118 px, NL3 61 px).
+   A percentage / calc() cap is resolved against the frame's containing block (its parent's content box); "none" stays NaN (no cap: nothing to fit, as before). */
+function kszCapPx(dlg){const mh=getComputedStyle(dlg).maxHeight;if(!mh||mh==="none")return NaN;if(/^-?[\d.]+px$/.test(mh))return parseFloat(mh);
+ const P=dlg.parentElement;if(!P)return NaN;const cs=getComputedStyle(P),base=P.clientHeight-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0);if(!(base>0))return NaN;
+ const e=mh.replace(/^calc\((.*)\)$/,"$1").replace(/\s+/g," ").trim();let v=0,ok=0;const re=/([+-])?\s*(-?[\d.]+)(%|px)/g;let m;while((m=re.exec(e))){const n=parseFloat(m[2])*(m[1]==="-"?-1:1);v+=m[3]==="%"?base*n/100:n;ok=1}
+ return ok&&/^[\s\d.%px+-]*$/.test(e)?v:NaN}
+window.kszCapPx=kszCapPx;
 function kszFeetFit(dlg){try{const B=dlg.querySelector(".k3body"),L=B&&B.querySelector(":scope>.kszfig");dlg.__kszShrink=1;if(!L)return;kszFigFit(dlg);
- const cap=parseFloat(getComputedStyle(dlg).maxHeight);if(!(cap>0))return;
+ const mh0=getComputedStyle(dlg).maxHeight,cap=kszCapPx(dlg);if(!(cap>0))return;
  /* KIT 56.4 (owner 18/11 ~07:50Z): the room is measured for the TALLEST crown (Hoàng hậu, BAL.bookFrame.cRef above the skull top), never for this person: every person of the frame gets the same body, nobody is shrunk for being an outlier */
  const lay=KIT_SIZE.lay[dlg.dataset.lay||"big"]||KIT_SIZE.lay.big,cRef=(typeof BAL==="object"&&BAL.bookFrame&&BAL.bookFrame.cRef)||0;
  for(let i=0;i<4;i++){const mbx=document.getElementById("mb");let fixed=2;[...dlg.children].forEach(c=>{if(c!==mbx&&c.getClientRects().length&&getComputedStyle(c).position!=="absolute")fixed+=c.offsetHeight});if(mbx)[...mbx.children].forEach(c=>{if(c!==B&&c.getClientRects().length)fixed+=c.offsetHeight});const room=cap-fixed-26;/* the room = the cap minus the frame's own parts (header, buttons, body padding): the same for every person, never read from the current figure */
   const fs=L.querySelector(".kszfs"),h=fs?fs.offsetHeight:0;if(h<=60)break;const body0=KIT_SIZE.fig[lay.fig].h*(dlg.__kszKid||1),tg=L.querySelector(":scope>.kt3"),part=L.offsetHeight-h+(tg&&!tg.querySelector(".kdh,.kdh-cap")?kszPlateH():0),allow=(room-part)/(1+cRef),cur=body0*dlg.__kszShrink;
   if(allow>=cur-.5)break;dlg.__kszShrink=Math.max(.3,allow/body0);kszFigFit(dlg)}
- if(dlg.__kszFill)kszFigFill3(dlg,cap,lay,cRef)
+ /* K-END-FIT (A): a frame under a % cap (K-TOPBAR) keeps its CLASS figure like every uncapped live frame (OD 21/11 #47: one figure size per frame size; keeper: NL end card at NL3 246, never smaller);
+    the 56.17 fill stays for a px cap (a grown body under a % cap spread a 112 px NL column's robe under the end card's rows) */
+ if(dlg.__kszFill&&/px$/.test(mh0))kszFigFill3(dlg,cap,lay,cRef)
 }catch(e){console.error("kszFeetFit",e)}}
 /* KIT 56.17 FIGURE FILLS THE FRAME (owner 19/11 ~04:15Z "tại sao ông hoàng thượng á, đứng trên cao vậy mà không có giãn cái tỷ lệ ra cho đúng mấy cái khung?"; OD 18/11 ~21:20Z (1)
    "the figure FILLS the left column height of the frame ... never a short figure floating in a tall frame"). After the size is picked (kszLivePick3 sets dlg.__kszFill), when the
