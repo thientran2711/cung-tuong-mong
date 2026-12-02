@@ -49,3 +49,16 @@ KIT CHECK: test of the kit ring kg82FxRing (Đi đứng touch); no game code (de
 | mg-visual iPad 1180x820 | — | td_dung ok · FAIL banh (1, pre-existing) · page errors 0 |
 | not weakened (mutation on LIVE jtd.js) | — | ring line removed → check FAILs ✔; fillRect half-screen box put back → FAILs ✔; the old literal `kg82FxRing(g,W/2+dir` no longer exists on LIVE (stale) ✔ |
 ### VERDICT: ★ PASS → LAND READY review/test-td-dung-ring-rv14 36799df8 (FF of LIVE bd4e5a98, test-only) → LB-1. FYI ticket (pre-existing LIVE): mg-visual «play of banh (Nấu ăn) shows no word» FAILs on LIVE Fold + iPad.
+(REVIEW 4 re-land: LIVE moved to d2afcb94 (LD-2) → LAND READY is now review/test-td-dung-ring-rv14 6f2db9b9 (FF of d2afcb94; jtd.js unchanged, ring check true on d2afcb94); 36799df8 superseded.)
+
+## REVIEW 5 — TEST-ONLY review/test-pic-scroll-scan 180f63c4 (B-KIT-PK-5 JOB 5; no QC seat)
+PRIORITY #1 CHECK: dev/test/end-fit-scan / kit-conform (the scan is built on their case list) | FOREMAN B c3 order 11:41Z («show one red case on a known-bad base») | claims B-RV-14.
+KIT CHECK: report/gate scan only (law 10 + 11: scene picture while text scrolls / >120 px picture while options scroll); no game code (1 new file dev/test/pic-scroll-scan.js).
+| check | result |
+|---|---|
+| LIVE Fold 755x1000 | 29 framed dialogs · picture over scrolling content 0 · exit 0 |
+| LIVE iPad 1180x820 | 28 · 0 · exit 0 · floats none |
+| RED case (my forced base: #modal .kpb/.kpmain/#mb max-height 40 px + scroll, Fold) | 26 · **2** (SRV:night1 pic 85 + kpmain/mb scroll + opts scroll; SRV:plantpick) · **exit 1** ✔ the scan really fails |
+| first red try (.kpmain only) | 0 — only «rule» scrolled and it has no picture: shows the check needs a picture AND scroll, as written |
+FYI (not a FAIL): only 4 of ~29 cases carry a scene picture on a fresh life (SRV night1 / giftpick / plantpick / shop); the scan's reach grows with the case list it inherits.
+### VERDICT: ★ PASS → LAND READY review/test-pic-scroll-scan-rv14 76619192 (FF of LIVE d2afcb94, test-only) → LB-1.
