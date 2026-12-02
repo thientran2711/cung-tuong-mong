@@ -20,7 +20,7 @@ function actOf(b,i){const nEl=b.querySelector(".kan");let n=T(nEl);if(!n){const 
  const img=b.querySelector(".kaart img,img");const src=img&&(img.getAttribute("src")||img.dataset.src||"");const word=T(b.querySelector(".kodm>b,.kodds b"))||"";
  const ton=T(b.querySelector(".kr-ton .krv"))||"";const why=T(b.querySelector(".kwhy"))||(b.disabled?T(b.querySelector(".kr-can .krv,.kr-need .krv")):"");
  /* §98.20b PLAQUE FACE (law 3): Được + Mất from the card's own kit rows, the ONE reader kitFaceOf (jfocus) */const F=typeof kitFaceOf==="function"?kitFaceOf(b):null;
- return {id:String(i),n:n||"Việc",pic:src||"",word:(F&&F.word)||word,ton,duoc:F?F.duoc:undefined,mat:F?F.mat:undefined,ways:F?F.ways:undefined,road:F?F.road:undefined/* K-PLAQUE-NOTE */,off:!!b.disabled,why:why||(b.disabled?"Chưa làm được":""),info:""}}
+ return {id:String(i),n:n||"Việc",pic:src||"",word:(F&&F.word)||word,ton,duoc:F?F.duoc:undefined,mat:F?F.mat:undefined,ways:F?F.ways:undefined,road:F?F.road:undefined/* K-PLAQUE-NOTE */,kem:F?F.kem:undefined,tonX:F?F.tonX:undefined/* K-PLAQUE-KEM · K-TON-LATER */,off:!!b.disabled,why:why||(b.disabled?"Chưa làm được":""),info:""}}
 /* the acts of the pane on show (the card's own group tabs .pctabs stay the tabs: info panes such as «Điều ngài thích» stay reachable) */
 function paneActs(pc){const pane=pc.querySelector(".pcr .pcg.on")||(pc.querySelector(".pcr .pcg")?null:pc.querySelector(".pcr"));const btns=[],acts=[];
  if(pane)pane.querySelectorAll(".pcb:not(.rows)>button").forEach(b=>{if(!isAct(b))return;acts.push(actOf(b,btns.length));btns.push(b)});return {acts,btns}}
@@ -57,7 +57,12 @@ function entry(){const st=document.getElementById("stage"),t=document.getElement
   kitPick.open({host:st,anchor:A,acts,avoid,dismiss:false,back:()=>{if(!st.isConnected||!st.getClientRects().length)return false;st.__kpcK="";return entry()}/* §98.1g */,onPick:id=>{const b=B[+id];if(b&&b.isConnected&&!b.disabled){b.click();return}/* F-TWOTAP-ROOT: a stale entry plaque — hang the live ones again (never a silent «Chọn») */st.__kpcK="";entry()}})};requestAnimationFrame(()=>go(0));return true}
 function scan(){if(!on())return;try{const pw=document.querySelector("#popw .pc");if(pw&&pw.getClientRects().length){wire(pw);return}
  if(!document.querySelector(".kfoc")&&entry())return;
- const pn=document.getElementById("panel");if(!pn)return;const pcs=[...pn.querySelectorAll(".pc")].filter(x=>x.getClientRects().length&&!x.closest(".kfoc"));if(pcs.length===1)wire(pcs[0])}catch(e){console.error("kitPcard",e)}}
+ /* STAGE BOARD ONLY (owner OD 01/12 ~22:00Z ruling 4, «Cái cột này nó chỉ nằm ở sân khấu, tại sao nó lại nằm trên cái khung của việc nhờ»; canon overwrite of «the single card of a pane gets plaques»):
+    a person card inside a tab frame (#panel: Mệnh truyện › Việc nhờ, Hậu cung, Hoàng tự …) never hangs the board — it keeps its act cards (KIT §6.2n-2 lays them out); the board
+    hangs only on the place stage (#popw stage pop-up, the stage entry line above). A card wired before (an old pane) gets its rows back. */
+ unwirePanel()}catch(e){console.error("kitPcard",e)}}
+function unwirePanel(){try{const pn=document.getElementById("panel");if(!pn)return;pn.querySelectorAll(".pc.kpc-pick").forEach(pc=>{try{if(pc.__kp){pc.__kp.destroy();pc.__kp=null}}catch(e){}pc.__kpc=0;pc.classList.remove("kpc-pick");
+  pc.querySelectorAll(".kpc-src").forEach(x=>{x.classList.remove("kpc-src");x.removeAttribute("aria-hidden")});pc.querySelectorAll(".kpc-host").forEach(h=>h.remove())})}catch(e){console.error("kitPcard unwire",e)}}
 let t=0;const soon=()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;scan()})};
 const obs=()=>{["popw","panel","stage"].forEach(id=>{const e=document.getElementById(id);if(e&&!e.__kpcObs){e.__kpcObs=1;new MutationObserver(soon).observe(e,{childList:true,subtree:true})}})};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",obs);else obs();
