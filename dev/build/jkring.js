@@ -39,6 +39,10 @@ const KRING_MATH=window.KRING_MATH=window.KRING_MATH||{get seats(){return KB().s
  short(i,rot,N){let d=((i-rot)%N+N)%N;if(d>N/2)d-=N;return d},
 };
 let CUR=null;
+/* RING-YIELD: the modal layers the ring never stands over (the same «screen holder» list as jdayq dqActEl / dqMgFree, + #dawn); #modal keeps its own lift over the ring (z 280, above) */
+const KRING_OVER=window.KRING_OVER='#ov,.kfoc,#title,#kload,#kpodov,#kmrew,.kmov:not(.km-out),.kroul-ov,[id^="kroul"],#ktut .ktut-card,#dawn';
+function overOn(R){try{for(const e of document.querySelectorAll(KRING_OVER)){if(R&&R.L.contains(e))continue;if(typeof dqShown==="function"?dqShown(e):(!e.hidden&&e.getClientRects().length))return e}}catch(e){}return null}
+function yieldOv(R){if(!R||CUR!==R)return;const on=!!overOn(R);if(on!==!!R.yld){R.yld=on;R.L.classList.toggle("kring-yield",on)}}
 /* ---------- CSS (kit part; tokens from the kit: --kpk-* wood, kscn-tag) ---------- */
 function css(){if(document.getElementById("k-ring"))return;const s=document.createElement("style");s.id="k-ring";s.textContent=`
 .kscn.kring .kscn-bg{filter:none!important}.kscn.kring .kscn-veil{opacity:0!important}
@@ -57,6 +61,8 @@ function css(){if(document.getElementById("k-ring"))return;const s=document.crea
 .kring-s:not(.kring-front) .kring-tg,.kring-s:not(.kring-front) .kring-act{opacity:0}
 .kring-act{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;transition:opacity .22s;z-index:3}
 .kring-act .kscn-tag{position:static;display:inline-block;font-style:italic}
+/* RING-YIELD (B-QC-2 FAIL 02/12: the band covered every mini-game ✕ on Fold): while ANY modal layer (KRING_OVER) is on screen the ring layer yields — not drawn, takes no tap; it comes back when the layer closes */
+.kscn.kring.kring-yield,.kscn.kring.kring-yield *{visibility:hidden!important;pointer-events:none!important}
 body.kring-on #rtoast{z-index:290!important}body.kring-on #modal:not([hidden]){z-index:280!important}
 .kring-ui{position:absolute;z-index:60}
 /* §104.7 K-RING-INFO: the LEFT info pane of a focused person (kit panel; kitRing.open({info})) — under the ✕ ‹ › tabs (60), over the figure layer (10) */
@@ -163,8 +169,10 @@ async function open(o){o=o||{};close(true);css();const m=kv();
  const xw=document.createElement("div");xw.className="kring-x";xw.innerHTML=typeof kitXHTML==="function"?kitXHTML("","Lui"):`<button type="button" class="kit-x" aria-label="Lui">✕</button>`;xw.firstElementChild.addEventListener("click",e=>{e.stopPropagation();if(R.busy)return;if(R.sel>=0)return back(R);close();if(o.onClose)try{o.onClose()}catch(x){console.error(x)}});L.appendChild(xw);R.x=xw;
  const mk=(txt,fn)=>{const b=document.createElement("button");b.type="button";b.className="kbtn kring-ui kring-ar";b.textContent=txt;const a=KIT_RING.arrow[m];b.style.cssText+=`width:${a}px;min-height:${a}px;padding:0;font-size:1.4rem`;b.addEventListener("click",e=>{e.stopPropagation();if(!R.busy&&R.sel<0)turnBy(R,txt==="‹"?-1:1)});L.appendChild(b);return b};
  R.arL=mk("‹");R.arR=mk("›");R.ct=0;R.watch=setInterval(()=>watch(R),250);
+ /* RING-YIELD: a layer shown / hidden anywhere → re-check at once (a tap never lands on the band over a mini-game ✕); the 250 ms watch re-checks too */
+ try{let q=0;R.mo=new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;yieldOv(R)})});R.mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class"]})}catch(e){}yieldOv(R);
  /* drag / swipe with inertia; a tap: front slot = focus, a side slot = turn to it */
- let x0=0,last=0,lt=0,drag=0,moved=0;band.addEventListener("pointerdown",e=>{if(R.busy||R.sel>=0)return;drag=1;moved=0;x0=last=e.clientX;lt=performance.now();R.v=0;cancelAnimationFrame(raf);try{band.setPointerCapture(e.pointerId)}catch(_){}});
+ let x0=0,last=0,lt=0,drag=0,moved=0;band.addEventListener("pointerdown",e=>{if(R.busy||R.sel>=0)return;if(overOn(R)){yieldOv(R);return}drag=1;moved=0;x0=last=e.clientX;lt=performance.now();R.v=0;cancelAnimationFrame(raf);try{band.setPointerCapture(e.pointerId)}catch(_){}});
  band.addEventListener("pointermove",e=>{if(!drag)return;const now=performance.now(),dx=e.clientX-last;if(Math.abs(e.clientX-x0)>6)moved=1;if(!moved)return;R.rot-=dx/stepPx(R);R.v=-(dx/stepPx(R))/Math.max(1,now-lt);last=e.clientX;lt=now;place(R)});
  const up=e=>{if(!drag)return;drag=0;if(!moved){tapAt(R,e.clientX,e.clientY);return}fling(R,R.v)};band.addEventListener("pointerup",up);band.addEventListener("pointercancel",up);
  await build(R);await new Promise(r=>requestAnimationFrame(r));
@@ -322,7 +330,7 @@ function personPickScaled(R,x,k){const fw=x.fw,fh=x.fh,l=x.left,lf=x.lift||0;x.l
        (scaled from their head line until the feet clear the card top); back to full size when the card goes. Never over the card, never over a button. */
 function geoSig(){try{const g=kscnGeo();return [g.t,g.H,g.L,g.R,g.w].join(",")}catch(e){return ""}}
 function cardBox(){const t=document.getElementById("rtoast");if(!t||!t.classList.contains("on"))return null;try{const c=getComputedStyle(t);if(c.display==="none"||c.visibility==="hidden"||+c.opacity<.05)return null}catch(e){return null}const r=t.getBoundingClientRect();return r.width>4&&r.height>4?r:null}
-function watch(R){if(CUR!==R){clearInterval(R.watch);return}try{if(R.dirty)relay(R);const gs=geoSig();if(gs&&gs!==R.gsig){const first=R.gsig==null;R.gsig=gs;if(!first)refit(R)}
+function watch(R){if(CUR!==R){clearInterval(R.watch);return}try{yieldOv(R);if(R.dirty)relay(R);const gs=geoSig();if(gs&&gs!==R.gsig){const first=R.gsig==null;R.gsig=gs;if(!first)refit(R)}
  const c=cardBox(),cs=c?[c.left,c.top,c.width,c.height].map(Math.round).join(","):"";if((cs!==R.csig||(cs&&++R.ct%4===0))&&!R.busy&&!raf){R.csig=cs;yieldCard(R)}}catch(e){console.error("kitRing watch",e)}}
 function refit(R){if(CUR!==R||typeof kscnGeo!=="function")return;const g=kscnGeo(),L=R.L;L.style.left=g.L+"px";L.style.right=g.R+"px";L.style.top=g.t+"px";L.style.height=g.H+"px";L.g=g;
  if(R.sel<0){place(R)}else{const s=R.slots[R.sel];s.getAnimations().forEach(a=>{if(a.effect&&a.effect.getKeyframes().some(k=>k.transform))a.cancel()});const FG=focusGeo(R,s);R.fSc=FG.sc;R.fCx=FG.cx;R.fFeet=FG.feet;
@@ -345,7 +353,7 @@ async function back(R,quick){closePk(R);dfLeave(R);infoDrop(R);R.infoOn=false;co
  R.repick=null;s.__g.members.forEach(y=>{y.el.getAnimations().forEach(a=>a.cancel());y.dim.getAnimations().forEach(a=>a.cancel());y.el.style.transform=y.lift?`translateY(${-y.lift}px)`:"";y.el.style.zIndex=""});
  R.slots.forEach(o=>o.getAnimations().forEach(a=>a.cancel()));[R.arL,R.arR,R.tabs].forEach(b=>b.getAnimations().forEach(a=>a.cancel()));
  const from=s.style.transform;place(R);const to=s.style.transform;if(!quick&&!calm()){s.animate([{transform:from},{transform:to}],{duration:420,easing:E});R.slots.forEach((o,k)=>{if(k!==i)o.animate([{opacity:0},{opacity:1}],{duration:320,delay:120,fill:"backwards"})})}yieldCard(R)}finally{R.busy=0}}
-function close(now){const R=CUR;if(!R)return;CUR=null;clearInterval(R.watch);infoDrop(R);document.body.classList.remove("kring-on");cancelAnimationFrame(raf);closePk(R);dfLeave(R);try{if(kitScene.cur&&kitScene.cur.L===R.L)kitScene.close(!!now);else R.L.remove()}catch(e){try{R.L.remove()}catch(_){}}}
+function close(now){const R=CUR;if(!R)return;CUR=null;clearInterval(R.watch);if(R.mo)try{R.mo.disconnect()}catch(e){}infoDrop(R);document.body.classList.remove("kring-on");cancelAnimationFrame(raf);closePk(R);dfLeave(R);try{if(kitScene.cur&&kitScene.cur.L===R.L)kitScene.close(!!now);else R.L.remove()}catch(e){try{R.L.remove()}catch(_){}}}
 const kitRing=window.kitRing={open,close,groupsOf,get cur(){return CUR},
  /* §104.7c swap the scene picture in place (C's painted backdrop arrives, a season / time change) */setBg:u=>{try{const b=CUR&&CUR.L.querySelector(".kscn-bg");if(b&&u)b.style.backgroundImage=`url('${String(u).replace(/'/g,"%27")}')`}catch(e){}},infoBox:()=>CUR&&CUR.info?CUR.info.getBoundingClientRect():null,
  turnBy:d=>CUR&&turnBy(CUR,d),turnTo:i=>CUR&&turnTo(CUR,i),focus:()=>CUR&&focus(CUR),back:()=>CUR&&back(CUR),setMode:m=>CUR&&setMode(CUR,m),pick:i=>{const P=CUR&&CUR.pk;return P},
