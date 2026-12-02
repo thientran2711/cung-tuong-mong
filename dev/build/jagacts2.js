@@ -37,10 +37,12 @@ const AGC2={
  fert:{act:"xin bài thuốc dễ thụ thai",tag:"self",at:"tyv",ok:v=>!v.fert&&!v.preg&&!sonsOf(v).length},
  doctor:{act:"mời thái y tâm phúc",tag:"self",at:"tyv",ok:v=>!v.doctor},
  likes:{act:"hỏi Kính sự phòng sở thích của Hoàng thượng",tag:"scheme",at:"ksp",ok:v=>!(v.eK&&v.eK.flower)||(typeof eaOpen==="function"&&eaOpen(v))},
- old:{act:"hỏi chuyện cũ phế phi ở lãnh cung",tag:"scheme",at:"lc"}};
+ old:{act:"hỏi chuyện cũ phế phi ở lãnh cung",tag:"scheme",at:"lc"},
+ /* F-LAW1-GAPS-A (law 1): her «Hỏi chuyện» at Kính sự phòng (j21 courtAct hoi ksp) — read the bed book; once a while (what she read goes stale) */
+ book:{act:"hỏi Kính sự phòng xem sổ thị tẩm",tag:"scheme",at:"ksp",ok:v=>!(v.kfW!=null&&wk()-v.kfW<BAL.ag.cx2.book.fresh)}};
 /* the player's button each deed is (j2 talkOpts / deck, j9 topicOpts, j20) — checked by dev/test/ag-all.test.js (no NPC-only hidden act) */
 const AGC2BTN={maidTalk:"Tâm sự",maidSpy:"Sai đi dò la",bribeSrv:"Mua chuộc",plantSrv:"Cài người vào cung khác",flat:"Tâng bốc",true:"Nói thật lòng",show:"Phô tài",favor:"Xin ân điển",court:"Bàn chuyện triều chính",nurse:"Hầu thuốc Hoàng thượng",kidGreet:"Đưa con đến thỉnh an Hoàng thượng",
- kidHeal:"Chữa bệnh cho con",kidMed:"Xin thuốc cho",kidAsk:"Cầu xin ngự y cho",kidWatch:"Thức trông",fert:"Bài thuốc dễ thụ thai",doctor:"Mời làm thái y tâm phúc",likes:"Hỏi sở thích Hoàng thượng",old:"Hỏi chuyện cũ",vent:"Trút giận",chest:"Lục rương tìm chứng cứ",help:"Nhờ giúp đỡ"};
+ kidHeal:"Chữa bệnh cho con",kidMed:"Xin thuốc cho",kidAsk:"Cầu xin ngự y cho",kidWatch:"Thức trông",fert:"Bài thuốc dễ thụ thai",doctor:"Mời làm thái y tâm phúc",likes:"Hỏi sở thích Hoàng thượng",book:"Hỏi chuyện",old:"Hỏi chuyện cũ",vent:"Trút giận",chest:"Lục rương tìm chứng cứ",help:"Nhờ giúp đỡ"};
 function ag2At(A,v,kh){if(A.at==="emp")return agEmpAt(kh);if(A.at==="self")return palaceOf(v);return A.at}
 function ag2Pay(v,c){if(!agcCan(v,c))return false;agcPay(v,c);return true}
 agReg("consort","cx2",(v,N,need)=>{const O=[];const X=BAL.ag.cx2;if(v===S||v.out||v.confined)return O;
@@ -96,6 +98,14 @@ agRunReg("cx2:fert",v=>{const X=BAL.ag.cx2.fert;if(v.fert||!ag2Pay(v,X.c))return
 agRunReg("cx2:doctor",v=>{const X=BAL.ag.cx2.doctor;if(v.doctor||!ag2Pay(v,X.c))return"";v.doctor=1;return ag2Res(v,"doctor",1,`${v.name} mời được một thái y làm tâm phúc`)});
 agRunReg("cx2:likes",v=>{const X=BAL.ag.cx2.likes;if(!agcCan(v,X.c))return"";const lo=odA(v,X.o),ok=agTry(lo);if(!ok&&agSoft(lo)){ag2Soft(X.c);return ag2Res(v,"likes",0,"")}agcPay(v,X.c);if(ok){const u=Object.keys(LIKES).filter(k=>!(v.eK||{})[k]);const k=u.includes("flower")?"flower":u.length?pick(u):null;/* OD03 two-way: her discover() rule (jbalcore eaAsk) — the month art at BAL.steal.ea.disc, else a like; sure when no like is left */let e=false;try{if(typeof eaAsk==="function")e=eaAsk(v,!k)}catch(x){}if(!e&&k)(v.eK=v.eK||{})[k]=1}
  return ag2Res(v,"likes",ok,ok?`${v.name} dò được sở thích của Hoàng thượng ở Kính sự phòng`:`${v.name} hỏi Kính sự phòng nhưng chẳng được gì`)});
+/* F-LAW1-GAPS-A: the NPC's read = her read (j21 kspRead: the same odds BAL.odb.j21.rlFull for the whole book, else the top BAL.eff.j21.bookTop;
+   the eunuch warms to her +BAL.eff.j21.meTop; what she read stays in v.kf and steers her Sủng target, jagharm haScoreT0) */
+agRunReg("cx2:book",v=>{if(!v||v.out||!S.court||!S.court.ksp)return"";const full=roll(BAL.odb.j21.rlFull);const L=kspRead(v,full);const t=L[0];
+ return ag2Res(v,"book",1,full?`${v.name} sang Kính sự phòng xem trọn sổ thị tẩm${t?`, biết ${agcNm(t)} đang được sủng nhất (Sủng ${t.sung})`:""}`:`${v.name} sang Kính sự phòng, chỉ xem lướt được ${L.length} người đầu sổ thị tẩm`)});
+/* what an NPC knows of x's favour from the book (null = she has not read it): the Sủng she read and how many tuần ago */
+function kspKnown(v,x){const K=v&&v!==S&&v.kf&&v.kf[key(x)];return K?{s:K.s,ago:wk()-K.w}:null}
+/* law 1 visible: the player learns it the way she learns an NPC's other doings (j78 facts: spying, a news seller) */
+(function(){if(typeof j78facts!=="function")return;const f0=j78facts;j78facts=function(v){const F=f0.apply(this,arguments);try{const K=kspKnown(v,S);if(K&&K.ago<BAL.ag.cx2.book.fresh)F.push({k:"kf:"+v.kfW,kind:"deed",pri:65,txt:`${j78Who(v)} đã sang Kính sự phòng xem sổ thị tẩm (${agoW(v.kfW)}), biết Sủng của ngươi là ${K.s}.`})}catch(e){}return F}})();
 agRunReg("cx2:old",v=>{const oo=odA(v,cx2O(v,"old")),ok=agTry(oo);if(!ok&&agSoft(oo)){ag2Soft();return ag2Res(v,"old",0,"")}let x=null;if(ok){const P=others(v).filter(t=>t&&t!==v&&(t===S||t.alive));x=evGuilty(v,P);if(x&&!evA(v,x,BAL.ag.ev.one))x=null}
  return ag2Res(v,"old",ok,x?`${v.name} nghe phế phi kể chuyện cũ của ${agcNm(x)}`:`${v.name} sang lãnh cung hỏi chuyện cũ, chẳng được gì`)});
 agRunReg("cx2:vent",(v,t)=>{const X=BAL.ag.cx2.vent;if(!t||(t.pg||0)<X.pg||!ag2Pay(v,X.c))return"";t.pg=0;relAdd(v,t,-X.rel);try{agVent(v,t,"provoke")}catch(e){}
@@ -131,7 +141,7 @@ function ag2Reg(p){const G=BAL.ag.give;const sg=(p===S?S.sung:p.sung)||0,an=(p==
  thGive=function(p,pct,why){if(!p||!(typeof agOn==="function"&&agOn())||S.thDead)return t0.apply(this,arguments);const G=BAL.ag.give.th;const w=cl(pct*cl(1+(((p===S?S.th:p.th)||0)-G.ref)/G.div,G.lo,G.hi),0,100);
   return roll(agCap(w))};})();
 /* ledger labels of the new deeds */
-try{for(const k in AGC2)ACT95["ag_cx2:"+k]=AGC2[k].act;Object.assign(ACT95,{"ag_cx2:vent":"trút giận","ag_cx2:chest":"lén lục rương","ag_cx2:help":"sang nhờ giúp đỡ","ag_cx2:maidTalk":"tâm sự với cung nữ thân tín","ag_cx2:maidSpy":"sai cung nữ đi dò la","ag_cx2:bribeSrv":"mua chuộc kẻ hầu cung khác","ag_cx2:plantSrv":"cài người vào cung khác","ag_emp:visit":"ngự giá lâm cung","ag_emp:tea":"ghé uống chén trà"})}catch(e){}
+try{for(const k in AGC2)ACT95["ag_cx2:"+k]=AGC2[k].act;Object.assign(ACT95,{"ag_cx2:book":"xem sổ thị tẩm","ag_cx2:vent":"trút giận","ag_cx2:chest":"lén lục rương","ag_cx2:help":"sang nhờ giúp đỡ","ag_cx2:maidTalk":"tâm sự với cung nữ thân tín","ag_cx2:maidSpy":"sai cung nữ đi dò la","ag_cx2:bribeSrv":"mua chuộc kẻ hầu cung khác","ag_cx2:plantSrv":"cài người vào cung khác","ag_emp:visit":"ngự giá lâm cung","ag_emp:tea":"ghé uống chén trà"})}catch(e){}
 Object.assign(window,{AG2,AGC2,AGC2BTN,ag2Reg});
 /* AG-ALL-2 part 2b (G7): Biếu Tổng quản (the player's court button courtAct "thuong", j10) as a consort's choice — replaces npcCourt roll(10).
    Its worth to her: the Tổng quản's favour helps her to the Emperor (need sung), less as his favour already stands high (BAL.ag.cx3.tq). */
