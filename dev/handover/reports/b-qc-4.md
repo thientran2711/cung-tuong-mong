@@ -37,3 +37,7 @@ Verdict: QC PASS (both units).
 - kit-ef-unit Fold + iPad: PASS (iPad 1180x820 PASS, bad=0 on every width).
 - kit-hand: FAIL 1 «ipad c2a text unscrolled» on the branch (2/2) AND identically on LIVE 6c72039e (A/B) → pre-existing.
 - old save ok.
+## kit-ef-nbsp a055ba43 perf RERUN (merged on LIVE 6c72039e = 56b637ab; 5+5 interleaved, iPad CPU x4, same box, same run)
+- medians new/LIVE: render 311/305, tab 487/561, buoi 5444/4441, tasks>200 59/72, worst 3635/4882, open 2496, old save ok.
+- per run tasks>200 / worst ms: NEW [37/2097, 38/2566, 73/4624, 45/2645, 80/5211] vs LIVE [50/4411, 45/2264, 68/4367, 76/5353, 82/5560].
+- script flagged «day life longTasks200 73 > 72» and «80 > 72» (new); LIVE in the SAME run is at 76 and 82 (> 72 as well, 5353/5560 > 5000 worst) → the day-life ceiling is tripped by the box on both columns; new median tasks 59 vs LIVE 72. Strict script result FAIL (ceiling) — both columns posted for the reviewer.
