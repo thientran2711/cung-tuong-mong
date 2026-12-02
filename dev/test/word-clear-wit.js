@@ -8,14 +8,12 @@ const WW=require('./lib/witwait');const {chromium}=require('./lib/dlgs-off').pw(
 const A=process.argv[2]||require('path').join(__dirname,'..','index.html');const URL=/^(file|https?):/.test(A)?A:'file://'+require('path').resolve(A);const MUT=process.env.MUTATE||"";
 const [W,H]=(process.argv[3]||'755x1000').split('x').map(Number);const SH=process.argv[4]||"";
 const ODDS=/Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững/;
-(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,hasTouch:true,isMobile:W<1100})/* touch like a player: the shared pass TAPS (no touch = taps do not land = stuck) */).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
  await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());
  await p.goto(URL,{waitUntil:'domcontentloaded'});for(let i=0;i<300;i++){if(await p.evaluate(()=>typeof start==='function'&&!!window.__ctmBuilt).catch(()=>false))break;await sleep(300)}
  let who=null;for(let boot=0;boot<8&&!who;boot++){
  await p.evaluate(()=>{window.__bot=1;localStorage.clear();SLOT=4;document.getElementById('title').hidden=true;start();quiet=false});
- /* WORD-CLEAR-2 (RV-215 flake): a boot card can arrive late («Thân phận kiếp này», a story card) and sit over the pop-up — clear the boot queue
-    until it stays empty for 2 s (one stable answer for a reviewer) */
- for(let quietN=0,k=0;k<40&&quietN<4;k++){const n=await p.evaluate(()=>{const M=document.getElementById('modal');if(M.hidden||!Q.length)return 0;const B=[...M.querySelectorAll('button')].filter(b=>/Nhận thân phận|Vào cung ngay|Tiếp|Đóng|Thôi|Được/.test(b.textContent));if(B[0]){B[0].click();return 1}return 2});quietN=n?0:quietN+1;await sleep(500)}
+ {const R=require('./lib/roulette');R.assertIdle(await R.passNewLifePopups(p,{max:40}),'word-clear-wit')}/* ONE shared new-life pass (a late boot card «Thân phận kiếp này» is tapped, never left over the pop-up) */
  await WW.settle(p);
  who=await p.evaluate((MUT)=>{try{Q.length=0;document.getElementById('modal').hidden=true;covSaw=()=>["x"];
   if(MUT==="oldname"){const r=DOOR.byK("wit");if(r)r.n="Xử nhân chứng"}if(MUT==="onemode")delete ONE.M.wit;if(MUT==="noface")ONE.face=()=>null;
