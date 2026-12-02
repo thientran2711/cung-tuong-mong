@@ -26,7 +26,7 @@ SNADD({
 "Nhận phần lỗi, xin tổ mẫu cho yên nhà":"Nhận phần lỗi",
 "Nhờ bà mối nói khéo, kèm lễ vật":"Nhờ mối nói khéo",
 "Nhờ nhũ mẫu nói đỡ với cha":"Nhờ nhũ mẫu",
-"Nhờ tổ mẫu lên tiếng cho mình":"Nhờ tổ mẫu nói",
+"Nhờ tổ mẫu lên tiếng cho mình":"Nhờ tổ mẫu bênh",
 "Ra mắt nhà trai đường hoàng, hẹn sau kỳ tuyển":"Ra mắt hẹn sau",
 "Ra phố ngắm đèn cùng chàng":"Ngắm đèn cùng chàng",
 "Thêu một chiếc khăn gửi tặng":"Thêu khăn tặng",

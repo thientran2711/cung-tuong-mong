@@ -1,0 +1,25 @@
+/* sn shard jworld2.js (E2-EVENT-SHORT-NAMES) */
+SNADD({
+"Bỏ bạc mua thêm than":"Mua thêm than",
+"Chia than cho các cung thấp":"Chia than cung thấp",
+"Chỉ xem bảng vàng sau rèm":"Xem bảng sau rèm",
+"Dâng lễ mừng Thái tử":"Dâng lễ Thái tử",
+"Giữ than cho cung mình":"Giữ than cho mình",
+"Gửi quà tiễn công chúa":"Gửi quà tiễn",
+"Lo lót Nội vụ phủ cho qua":"Lo lót Nội vụ",
+"Lo lót Nội vụ phủ giữ lại một người thân tín":"Giữ một người thân",
+"Mở kho cung mình cho kiểm":"Mở kho cho kiểm",
+"Mở tiệc lớn mời các cung":"Mở tiệc lớn",
+"Ngầm dọn dẹp tẩm cung trước":"Ngầm dọn tẩm cung",
+"Nhận quà nhà gửi vào":"Nhận quà nhà",
+"Nhờ cha nói giúp trước triều":"Nhờ cha nói giúp",
+"Ra mắt ${m.name} ở Đức Thọ cung":"Ra mắt Đức Thọ",
+"Tránh mặt cho phải lễ":"Tránh mặt phải lễ",
+"Tự mở cửa cho khám xét":"Mở cửa cho khám",
+"Tự tra người của mình":"Tự tra người mình",
+"Viết thư khuyên cha lui bớt":"Thư khuyên cha lui",
+"Viết thư nhờ cha nâng đỡ học trò":"Thư nhờ cha đỡ",
+"Đến Càn Ninh cung chúc mừng":"Đến cung chúc mừng",
+"Để các nàng ra đi":"Để các nàng đi",
+"Đứng về phía nhà mình":"Đứng về nhà mình"
+});
