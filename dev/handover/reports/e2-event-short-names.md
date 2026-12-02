@@ -175,3 +175,38 @@ BEFORE → AFTER (dev/test/short-names-scan.js): 9145 option literals (8403 dist
 TESTS: scan 0/0 · dev/test/short-names-hands.js Fold 755x1000 + iPad 1180x820, 3 real hands each: every option carries o.sn, pageerror 0 · FRONTPATCH=1 (LOCAL proof, not kit code: face title := o.sn): Fold + iPad faces show «Giữ phận hầu hạ», «Dâng danh sách vua», «Chép sổ giữ riêng», «Cắt đứt tình cũ» in 1–2 lines, no overflow (shots looked, kept in scratch) · a real tap on the synthetic hand closes the page (same on LIVE: harness, not this change) → lift/flip stays covered by the kit-hand tests · quickcheck.sh on the pre-restack build 881a5a11: QUICKCHECK PASS (open 1940 ms, old save ok, perf new/live render 231/256, tab 297/402, buổi 1372/3259); core gates FAIL = known flakes only: 90-button-crawl (rc=143 watchdog), 92b look-family, 95 next-dead, 96 noise-hygiene (0 full days). Not re-run after the restack on 7b45d484 (merge only added LIVE; site rebuilt).
 DEPENDENCY (law 9): the FRONT shows the short name only when KEEPER B's kitHandShort reads o.sn first (B answered YES; r7 review/kit-flip-move-r7-wip 7a78904d does NOT yet). LAND r7 WITH/BEFORE this branch; alone this branch changes no visible face. Suggested kit patch: face title element is .kan (or .kan .kname .kti); if Q[0].opts[+b.dataset.m].sn → show it on the face, keep the full line in the plate clone / back.
 KNOWN WEAK: names are ≤4 syllables, some terse; a review pass may tighten.
+
+## § SAMPLE 2c (E2-SN-FIX-C, review/e2-event-short-names-2c de1e28e7; shards jrd_ch jrd_nc jrd_bd jrd_bd2 jrd_tt j67 jreign jend14 = 2354 lines)
+PRIORITY #1 CHECK: brief E2-SN-FIX-COMMON + RV-E2-73 lists | main none | review/e2-event-short-names a6649e23 | claims RV-E2-73 FAIL, seat SN-FIX-C.
+HOW: every one of the 2354 pairs re-read against its full line by hand (8 shards, chunks of ~150); ~330 names rewritten (bare «Hậu» → «Hoàng hậu»/dropped; dangling verbs given objects; reversed «Mua sự im lặng» → «Đổi im lấy thuyền»; «Làm ngơ» 25 → 4 true ignore lines, «Xin Thái hậu giúp» 9 → 4; same act = same name e.g. «Dâng thư lên vua», «Thái y làm chứng», «Dâng nhẫn lửa thánh»). Scan (dev/test/short-names-scan.js): MISSING 0 BAD 0; own check: no bare Hậu, 0 digits, 2–4 words. CUT 1 lines (Bàn bài/Việc nhờ/pop-ups) were not separated out — I went through the shards in full instead.
+HONEST NOTE: the 4-word cap still forces terse names. In this 30-pair sample I judge ~3 weak (Dồn nghi sang người, Nhận con dâu Hy, Xin vào điện đêm) = 10 %, 0 definitely wrong. jrd_muoi/jrd_cnv/… and the 232 missing lines are not mine.
+- [jend14] Cho {k} theo Hoàng thượng đi săn → «Cho theo vua săn»
+- [jrd_tt] Cho bạc nuôi mẹ nàng, giữ nàng ở lại → «Nuôi mẹ giữ nàng»
+- [j67] Đưa Tố Nga ra làm chứng trước Thái hậu → «Tố Nga làm chứng»
+- [jend14] Lấy việc thiện mà đáp → «Đáp bằng việc thiện»
+- [jrd_tt] Xin Hoàng hậu bỏ qua cho cả hai → «Xin tha cả hai»
+- [jrd_ch] Bảo y nghiệm cho kỹ → «Bảo y nghiệm kỹ»
+- [jrd_ch] Hỏi thẳng họ muốn gì → «Hỏi họ muốn gì»
+- [jrd_ch] Hỏi thẳng: {v} có tội gì → «Hỏi thẳng tội gì»
+- [jrd_ch] Xin Hoàng thượng giữ sổ lại → «Xin vua giữ sổ»
+- [jrd_tt] Xin Hoàng hậu tự đề cử ngươi → «Hoàng hậu đề cử»
+- [j67] Đáp: cha chỉ giữ hộ bệ hạ → «Biện bạch cho cha»
+- [jrd_nc] Xin vào Dưỡng Tâm điện ngay trong đêm → «Xin vào điện đêm»
+- [jrd_ch] Tha nàng, bắt nàng làm hai mang → «Tha nàng làm gián»
+- [jrd_bd2] Nhắn: chờ lời phán, đi đúng lệ → «Nhắn chờ lời phán»
+- [j67] Quỳ xin chủ đừng làm → «Quỳ can chủ»
+- [j67] Gom đủ chứng cứ, quyết lật → «Gom chứng lật án»
+- [jrd_ch] Để mọi lời nghi dồn về {v} → «Dồn nghi sang người»
+- [jrd_bd] Cười: ngựa của người buôn → «Cười ngựa người buôn»
+- [jrd_bd] Xin lính ải Đại Hy canh trại bà → «Nhờ lính ải gác»
+- [jrd_nc] Im lặng chờ ngài nói → «Im lặng chờ ngài»
+- [jrd_nc] Khuyên giữ ải, không vượt → «Khuyên giữ ải»
+- [jrd_bd2] Viết khúc ca oán: kể cửa ải đã đóng → «Viết khúc ca oán»
+- [jrd_nc] Thưa: là con dâu Đại Hy, con gái {land} → «Nhận con dâu Hy»
+- [jrd_bd2] Cười, nâng chén đáp lễ → «Cười đáp lễ»
+- [jrd_ch] Thưa thật chuyện tờ sớ → «Thưa thật chuyện sớ»
+- [j67] Cười nói tự nhiên với ngài → «Cười nói tự nhiên»
+- [jreign] Đợi ngày mệnh phụ vào cung, nhờ mang ra → «Mệnh phụ mang ra»
+- [jrd_bd] Thưa: em trai thần thiếp → «Thưa là em trai»
+- [jrd_nc] Nhận lời khuyên sứ đoàn → «Nghe lời sứ đoàn»
+- [j67] Biếu chưởng sự để nàng được nhẹ việc → «Biếu chưởng sự»
