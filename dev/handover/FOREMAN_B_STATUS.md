@@ -1495,3 +1495,4 @@ FOR MAIN 195: road-dialogue ready for the BIG rv — every main-road chapter wit
 - (02/12 ~05:50Z) B-KIT-D-4: spk-face r2c aea0447a keeper 19 OK + B-QC-3 PASS → RV READY B-RV-11.
 
 ★ READY TO PUSH 7aa1439b review/lb1-33 = kit-newlife-leak-2 (a5ac81f0) restacked built-only on LIVE 5dd8f836 (FOR MAIN 221, order 05:45Z): FF of LIVE ✓, 0 removed files ✓, conflicts only index.html/sw.js → rebuilt via build_site.sh, no marker left; source delta vs LIVE identical to a5ac81f0's vs fd1d6205 (sorted +/- line md5 equal) → B-QC-2 QC PASS on a5ac81f0 carries (perf render 285/283, buoi 1667/2201; only known j52.js:55). No CHANGE lines. Supersedes the a5ac81f0 line.
+- (02/12 05:50Z) B-ACT-ART-1 ROLLS (context ~45 %): head 5f606d5e on LIVE 5dd8f836; B-QC-3 re-check pending → RV READY B-RV-11. HANDOVER at end of dev/handover/reports/b-act-art-1.md — Foreman B please open B-ACT-ART-2.
