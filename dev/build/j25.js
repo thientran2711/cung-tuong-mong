@@ -31,7 +31,7 @@ optLine=function(a){const o=oddsOf(a),capd=oddsCapped(a);const rolled=o<100&&!a.
 /* R-B: explicit verdicts and every kind of change */
 function relSnap(){const o={};for(const v of rivals){o[v.id]={a:aff(v,S),m:aff(S,v),e:v.ev||0,g:v.ghen||0,o:Math.round(oan(v,S))}}return o}
 (function(){const rs=rsnap;rsnap=function(){const b=rs.apply(this,arguments);if(b){b.rel=relSnap();b.maidL=S.maid?S.maid.loyal:0}return b}})();
-resultShow=function(title,before,okHint){if(!S||!before||S.dead)return;const d=RKEYS.map(([k,n])=>[n,(S[k]||0)-before[k],S[k]||0]).filter(x=>x[1]);if(S.maid&&S.maid.loyal!==before.maid)d.push([`Thiện cảm ${S.maid.name}`,S.maid.loyal-before.maid,S.maid.loyal]);
+resultShow=function(title,before,okHint){if(!S||!before||S.dead)return;const d=RKEYS.map(([k,n])=>[n,rkVal(k)-before[k],rkVal(k)]).filter(x=>x[1]);if(S.maid&&S.maid.loyal!==before.maid)d.push([`Thiện cảm ${S.maid.name}`,S.maid.loyal-before.maid,S.maid.loyal]);
  const R=before.rel||{};for(const v of rivals){const b=R[v.id];if(!b)continue;const a=aff(v,S),m=aff(S,v),e=v.ev||0,g=v.ghen||0,o=Math.round(oan(v,S));const nm=v.name.split(" ").pop();
   if(a!==b.a)d.push([`${nm} quý ngươi`,a-b.a,a]);if(m!==b.m)d.push([`Ngươi với ${nm}`,m-b.m,m]);if(e!==b.e)d.push([`Chứng cứ về ${nm}`,e-b.e,e]);if(g!==b.g)d.push([`${nm} ghen`,-(g-b.g),g,true]);if(o!==b.o)d.push([`${nm} oán ngươi`,-(o-b.o),o,true])}
  const n=Math.max(0,Math.min(S.logs.length,(S.logSeq||0)-before.seq));const why=S.logs.slice(0,n).map(plain).reverse().join(" ").replace(/\s+/g," ").trim();

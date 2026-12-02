@@ -284,7 +284,7 @@ function kfAmbient(){const on=kfAmbWant();KFX.ambOn=on;if(!on){clearInterval(kfA
 /* ---------- numbers fly from the result card into their top-bar cell ---------- */
 const KF_CELL={sung:"hud-sung",danh:"hud-danh",suc:"hud-suc",bac:"hud-bac",duc:"hud-duc",sac:"hud-sac",tai:"hud-tai",tamco:"hud-tamco"};
 function kfNumbers(card,before){if(!card||!before||typeof S==="undefined"||!S)return;const keys=typeof RKEYS!=="undefined"?RKEYS:[];const L=[];
- for(const [k,n] of keys){const dv=(S[k]||0)-(before[k]||0);if(dv)L.push([k,n.replace(/ với ngươi$/,""),dv])}if(!L.length)return;
+ for(const [k,n] of keys){const dv=(typeof rkVal==="function"?rkVal(k):S[k]||0)-(before[k]||0);if(dv)L.push([k,n.replace(/ với ngươi$/,""),dv])}if(!L.length)return;
  document.querySelectorAll(".kmfls").forEach(e=>e.remove());const r=card.getBoundingClientRect();if(!r.width||typeof kitStatFx!=="function")return;
  /* KIT §57.1 kitStatFx: name + delta label flies slowly (queued, tap skips) to its top-bar cell, which glows green / red and pulses */
  const n=Math.min(L.length,7);kitStatFx(L.slice(0,7).map(([k,nm,dv],i)=>({k,name:nm,dv,from:{x:r.left+r.width/2,y:r.top}})),{src:"card"})}
