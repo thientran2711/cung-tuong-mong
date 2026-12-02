@@ -29,7 +29,6 @@ LOOK (my shots, DSF 1): iPad q72 «Nhận lời» card turned at the centre of t
 1. REVIEW 5 named the family «every iPad hand whose story box is tall (q72, other kstalk dialogue hands)». r8 fixed q72, but the kstalk two-box talk host still turns the card at the side on iPad (talk-held M7t Δx −267 of 1164, over her figure) — and kit-flip-move exempts it as «report». OD 30/11 ~13:05Z «ra ngay giữa màn hình … to ra ngay giữa màn hình để mình đọc» has no talk-host exception: the turned card grows at the stage centre over the speech boxes (under the veil, K-PLATE-GROW room), speech comes back when the card closes. Make M7t a gate row (±15 % of the stage centre, both devices).
 2. Size: M8 (card < KIT_HAND.big.minBW 200, the kit's own floor) is report-only while 10 iPad hosts + Fold talk-held turn at 172–196 px. A kit number the kit itself breaks = law 4 / 10. Grow those cards (same K-PLATE-GROW room over the story box) to ≥ minBW and make M8 a gate on both devices.
 On r9 I re-run: kit-flip-move (M7t + M8 as gates) + my q72place probe + kit-q72-back (14 seeds) + kit-flip-fit + LOOK at talk-held / pmPick / q72 / ch1 Fold + iPad. Land note kept: r8 and spk-face both edit jkstage — second to land keeps ONE .kpsubj rule in kstgSpkFace; assemble list union jktalk + jsummon.
-<<<<<<< HEAD
 
 ## REVIEW 3 — ACT-ART review/kit-act-art-all 35e11e46 (B-ACT-ART-1/2; OD 01/12 ~22:00Z ruling 1 «mọi nút hành động phải có hình minh họa»; KEEPER OK 15/16/18; B-QC-3 QUICKCHECK PASS on 5f606d5e)
 KIT CHECK: reuses kitActCompactOn + kpActArt (§6.3 compact act card, picture left), kitActKey + ACTS.json, §59 placeholder (kitPhNote → Foreman C art list), kitActCat; new kit lines only jk4 kitActAreaOn + `.kpanec-auto[data-kac="1"]` (KIT.md §6.1 first bullet, in the same branch). No private frame.
@@ -43,5 +42,3 @@ KIT CHECK: reuses kitActCompactOn + kpActArt (§6.3 compact act card, picture le
 LOOK (my tour shots; author before = reports/act-art/ui-tour-before-LIVE-7b45d484.pdf): iPad Giao tình › Phe phái «Mời …» / «Rời phe» = kit act cards, picture square left, Tốn / Được, one column for long titles ✔; Fold Tư trang › Việc «Mua đồ / Xin đồng minh» 2 columns, pictures ✔. Laws 9 / 10 / 11 ✔ (whole act-list family via one kit pass), 3 unchanged.
 GO-LIVE NOTE (author, for the lander): push the 5 new ACTS.json entries to the CDN (cdn_sync pull → merge → push, manifest_guard); until then «Rời phe» / «Bán đứng» / pet-care fall back.
 ### VERDICT: ★ PASS → LB-1: LAND READY review/kit-act-art-all 35e11e46
-=======
->>>>>>> 62fcb600 (FOREMAN B c1: status line)
