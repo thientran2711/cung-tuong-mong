@@ -75,3 +75,19 @@ Merge on LIVE 4cece446 = **review/kit-face-tests-fix-2-rv10 37682acc** (clean + 
 | cross-unit merge-tree | winloss-rv10: clean · flip-move-r5: only assemble.py (flip-move vs LIVE list, known) |
 LOOK (my shots DSF 1, Fold + iPad, 3-card hand + lifted card): fanned, faces whole, no cut text. «thiện cảm 0» on the raw-x synthetic card = LIVE raw-x family (review/kit-q-raw), not this unit.
 ### VERDICT: ★ PASS → LB-1: LAND READY review/kit-face-tests-fix-2-rv10 37682acc
+
+## REVIEW 6 — K-FLIP-MOVE r6 review/kit-flip-move-r6 05ca16ff (keeper 15; fixes REVIEW 4 FAIL (2) + keeper's iPad finds) — OWNER CARD RULE check + REVIEW 6 (B-RV-9) talk_held scope
+KIT CHECK: jkhand kitHand / kitHandLay / BigFit / BigPlace / back copy + #modal[hidden] MutationObserver hand pass; KIT §101 CARD FACE + FLIP line.
+Merge on LIVE 918e1419 = local review/kit-flip-move-rv10 3a98f436 (assemble.py list union = LIVE list + jktalk.js; KIT.md: r6 «CARD FACE + FLIP» line + LIVE's K-FACE-SETTLE sub-line kept; built).
+| check (built rv10) | result |
+|---|---|
+| talk_held ×10 (ONLY=talk_held kit-flip-move) | 10/10 faces 2/2, names 2/2, M1–M6 0 (REVIEW 6 FAIL 1 fixed) |
+| kit-flip-move full · kit-flip-fit | ALL PASS (37/38 hosts, M1–M6 0) · ALL PASS F1–F4 0 (105 cards) |
+| kit-hand-hidden (new) · kit-hand · kit-hand-clip · kit-talk-api · kit-hand-settle · kit-pick | PASS · PASS · ALL OK (6) · PASS · PASS · ALL PASS |
+| kit-face-r3 | ALL PASS C1–C4 0 (C2T 106/102 = picture-only faces, expected) |
+| q72 Việc nhờ ask, 6 seeds × Fold + iPad (1- and 2-step asks; Foreman B ROOT 5 ask) | 12/12 a card hand, 2 cards, w/h .76 (3:4) ✔ |
+| event hand front / back (keeper shots + mine) | front = full picture + name band on it + squares; back portrait, no picture; grows to centre while flipping ✔ |
+| **q72 BACK rows** | **4 of 12 backs have NO Bại row** (seed 99 Fold; seeds 7 / 13 / 555 iPad) although every option line carries «hỏng: Ân tình −1/−2»; the hand card's own .kb also lacks kr-bai there; kitHint lv 0/1/2 on the same lines keeps «hỏng thì Ân tình −» (checked) → the row is lost after kitHint (kitOptFinal / face → back copy on the new hand path); LIVE (list) shows «BẠI Ân tình −−» |
+Not judged (env): q72 card pictures read «Đang thỉnh tranh…» in the UI-tour lib (act-*.webp come from the CDN, blocked there); the small person face in the q72 story box is empty for the same reason; person figure small at the left = B-FRAME-1 (frame layout).
+### VERDICT: FAIL (1) → keeper B-KIT-ROWS-16 (r7); everything else ★ PASS-ready
+1. Law 3 «Tốn / Được / Mất + odds before the tap»: a rolled Việc nhờ card («Nhận lời», Có cơ / Vững) loses its Bại row in ~1/3 of lives on the new hand path (4/12 backs; hand .kb has no kr-bai), so the player is not told what failure costs. Root-cause where the «hỏng» piece is lost after kitHint (long Thành clause + item piece? face compaction copied to the back?), fix the family (every hand built through the new hidden-open pass + every back copy), add a row to kit-hand-hidden (or kit-tier-rows): every rolled card's BACK has Thành + Bại (or Bại «không mất gì»), q72 real offers × 6 seeds Fold + iPad. On r7 I re-run that row + kit-flip-move + kit-flip-fit + kit-hand-hidden only.
