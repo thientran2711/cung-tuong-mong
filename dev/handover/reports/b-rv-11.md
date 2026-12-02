@@ -27,3 +27,18 @@ Merge on LIVE 7b45d484 = **review/ui-tour-hands-rv11 0aca8666** (clean; test fil
 | looked (pp 1–7) | front + REAL tap → enlarged card on hand-event both devices; hand-odds Fold enlarged state not caught in this run («không chụp được ở lượt này», the page says so honestly) — tool limitation, not a game fault |
 ### VERDICT: ★ PASS → LB-1: LAND READY review/ui-tour-hands-rv11 0aca8666
 FYI author: hand-odds turned state was caught on one device only per page in my run (Fold: «after tap not lifted», iPad: enlarged) — a retry of the tap until the plate shows would make rule-6 pages complete on both devices.
+
+## REVIEW 3 — K-RANGE-NOTE-KEM + K-TON-LATER + K-PLAQUE-KEM review/kit-plaque-kem-u4 89d52be2 (B-KIT-PK-3; keeper 14 OK; B-QC-3 QUICKCHECK + core gates PASS on 89d52be2, only the known LIVE-wide G4 96 text-hygiene)
+KIT CHECK: reuses kaRows / kaModelStr / kaSplitNote / markTxt «ton» (j63 / jk2b), kitOptModel, kitFaceOf / faceHTML §98.20b plaque rows (Kèm row = the cards' .kr-kem), hosts jkpcard / jdf / jkstage / jkitpage only pass fields; no new part, no new CSS. KIT.md §98.20b line.
+Merge on LIVE ba9c62c8 (kit-q-raw landed; j63 auto-merged with K-Q-RAW-ZERO) = **review/kit-plaque-kem-rv11 51ddfa89** (built-only conflict → rebuilt; ancestor = origin/main).
+| check (built rv11) | result |
+|---|---|
+| kit-plaque-kem Fold / iPad | ALL PASS: A 217 lines (70 / 68 real) 0 · B 54 shapes 0 · C 1112 / 966 cards 0 · errors 0 |
+| kit-plaque-face Fold / iPad | ALL PASS (53 / 100 cards, 27 / 54 plaques, F1–F5 0, R1/R2 0, page errors 0) |
+| kit-q-raw (j63 shared with the landed unit) | ALL PASS both devices, pageerror 0 |
+| kit-tier-rows · kit-hint-winloss | ALL PASS · ALL PASS 949/949 |
+| kit-hint-kem Fold / iPad | 589/589 · 302/302 ALL OK (B-QC-3's one red sample «door wit @vuon» did not recur) |
+| one-core-guard | PASS (fails 0) |
+LOOK (kit page #kit, Fold + iPad, before = LIVE 7b45d484 build / after = rv11; scratch shots): new plaque «Nhờ giúp đỡ» — Tốn «2 khắc · Bạc 20 chỉ khi người ấy nhận» exact (law 3), Được «Ân tình ++», own Kèm row «nàng ta có thể đem chuyện đi kể: Danh −−», whole inside the 250 px plaque, no cut text; the other kit plaques identical before / after. Mất «Tốn công, không được gì» for a «không mất gì» failure = pre-existing kit empty-Bại wording (author's note), not this unit.
+Laws touched: 3 (Tốn exact, later price never a Kèm mark, notes never fake losses) ✔ · 4 (one reader each) ✔ · 9 (kit parts only) ✔ · 11 (family scans both devices + D's real lines per author) ✔ · 7 (no %, odds words) ✔.
+### VERDICT: ★ PASS → LB-1: LAND READY review/kit-plaque-kem-rv11 51ddfa89

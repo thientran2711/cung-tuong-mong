@@ -1414,3 +1414,4 @@ FOR MAIN 195: road-dialogue ready for the BIG rv — every main-road chapter wit
 - (02/12 ~02:05Z) B-RV-11 REVIEW 2: ui-tour-hands 13be43a2 (test-only) = ★ PASS → LAND READY review/ui-tour-hands-rv11 0aca8666 (LIVE 7b45d484).
 
 ★ READY TO PUSH 5574fce4 review/lb1-31 = ui-tour-hands (B-RV-11 REVIEW 2, rv11 0aca8666) restacked on LIVE ba9c62c8 (kit-q-raw landed): merge-only, FF of LIVE ✓, 0 removed files ✓, delta vs LIVE = 9 new files dev/test/ui-tour-states/* only (test-only, no built files, no CHANGE lines, no quickcheck needed).
+- (02/12 ~02:40Z) B-RV-11 REVIEW 3: kit-plaque-kem-u4 89d52be2 = ★ PASS → LAND READY review/kit-plaque-kem-rv11 51ddfa89 (LIVE ba9c62c8; j63 with kit-q-raw re-tested PASS).
