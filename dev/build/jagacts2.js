@@ -42,7 +42,7 @@ const AGC2={
  book:{act:"hỏi Kính sự phòng xem sổ thị tẩm",tag:"scheme",at:"ksp",ok:v=>!(v.kfW!=null&&wk()-v.kfW<BAL.ag.cx2.book.fresh)}};
 /* the player's button each deed is (j2 talkOpts / deck, j9 topicOpts, j20) — checked by dev/test/ag-all.test.js (no NPC-only hidden act) */
 const AGC2BTN={maidTalk:"Tâm sự",maidSpy:"Sai đi dò la",bribeSrv:"Mua chuộc",plantSrv:"Cài người vào cung khác",flat:"Tâng bốc",true:"Nói thật lòng",show:"Phô tài",favor:"Xin ân điển",court:"Bàn chuyện triều chính",nurse:"Hầu thuốc Hoàng thượng",kidGreet:"Đưa con đến thỉnh an Hoàng thượng",
- kidHeal:"Chữa bệnh cho con",kidMed:"Xin thuốc cho",kidAsk:"Cầu xin ngự y cho",kidWatch:"Thức trông",fert:"Bài thuốc dễ thụ thai",doctor:"Mời làm thái y tâm phúc",likes:"Hỏi sở thích Hoàng thượng",book:"Hỏi chuyện",old:"Hỏi chuyện cũ",vent:"Trút giận",chest:"Lục rương tìm chứng cứ",help:"Nhờ giúp đỡ"};
+ kidHeal:"Chữa bệnh cho con",kidMed:"Xin thuốc cho",kidAsk:"Cầu xin ngự y cho",kidWatch:"Thức trông",fert:"Bài thuốc dễ thụ thai",doctor:"Mời làm thái y tâm phúc",likes:"Hỏi sở thích Hoàng thượng",book:"Xem sổ thị tẩm"/* F-RV16: her one road (j21 kspBook; the KSP court card has no «Hỏi chuyện» since TALK-MERGE) */,old:"Hỏi chuyện cũ",vent:"Trút giận",chest:"Lục rương tìm chứng cứ",help:"Nhờ giúp đỡ"};
 function ag2At(A,v,kh){if(A.at==="emp")return agEmpAt(kh);if(A.at==="self")return palaceOf(v);return A.at}
 function ag2Pay(v,c){if(!agcCan(v,c))return false;agcPay(v,c);return true}
 agReg("consort","cx2",(v,N,need)=>{const O=[];const X=BAL.ag.cx2;if(v===S||v.out||v.confined)return O;

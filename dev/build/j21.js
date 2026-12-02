@@ -24,8 +24,9 @@ function kspAf(x,g){try{const c=S.court&&S.court.ksp;if(c&&c.af){const id=x===S?
 function kspLearn(x){const m0=S.turn*3;const L=kspRows().filter(p=>p!==x);x.kf=x.kf||{};for(const p of L)x.kf[key(p)]={s:p.sung,n:(p.nightLog||[]).filter(w=>w>=m0).length,w:wk()};x.kfW=wk();return L}
 function kspRead(x,g){kspAf(x,g);if(x===S)return favorBook();return kspLearn(x)}
 /* F-LAW1-GAPS-A2 (F-RV15 blocking, laws 1 + 2): ONE road to the bed book = the Nhẹ button «Xem sổ thị tẩm» of the Kính sự phòng flat set
-   (jone hs-soksp): the whole book, sure, its talk cost BAL.time.cost.talk khắc. The court card «Hỏi chuyện» at Kính sự phòng is the same act
-   (same cost, same result; it was a worse duplicate: 2 khắc + a roll for the whole book), and the NPC's deed cx2:book is this act too. */
+   (jone hs-soksp; the H6 deck card is the same option object): the whole book, sure, its talk cost BAL.time.cost.talk khắc. The KSP court card
+   has NO «Hỏi chuyện» button since TALK-MERGE (j10 / j15 `k==="ksp"?[]`), so courtAct("hoi","ksp") below is only an alias kept for old callers / tests:
+   it is the same act (same cost, same result). The NPC's deed cx2:book is this act too (F-RV16). */
 function kspBookK(){return BAL.time.cost.talk}
 function kspBook(x,g){return kspRead(x,g)}/* g = the eunuch's regard gained (BAL.eff.j21.meTop; callers that print it pass it) */
 function favorBook(full){kn();const P=consorts().filter(p=>!p.out).sort((a,b)=>b.sung-a.sung);const L=kspRows(full);const m0=S.turn*3;

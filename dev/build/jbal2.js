@@ -269,6 +269,11 @@ BAL.kiet={on:1,warn:15,reset:30,floor:1,npcP:50,road:{nhe:{c:{},p:70,w:{suc:10},
  sl:{c:{danh:-4},p:65,w:{suc:22},fw:{suc:4}},nang:{c:{danh:-10},p:75,w:{suc:34},fw:{suc:6}}}};
 /* D49 collection milestones (jcol): [items, Phúc duyên once per life (OD L46: ~+5/+10/+20/+35), danh hiệu (VANPHONG cổ trang)]; keep = lives remembered in the once-only ledger */
 BAL.col={ms:[[20,5,"Tích bảo"],[50,10,"Tàng bảo"],[100,20,"Bách bảo"],[200,35,"Vạn bảo các chủ"]],keep:80};
+/* N22 D «Đã gặp» (jrebirth, owner 01/12 21:00Z): milestones across lives, Phúc duyên paid ONCE ever at the ending that reaches it (OD L46 sizes ~+5/+10/+20/+35).
+   lives = lives ended TRỌN (jkiep; a kiếp dở dang never counts), ends = distinct endings reached in trọn lives; [count, Phúc duyên, name (VANPHONG)].
+   rows = how many «Đã gặp» ending rows the Sổ luân hồi shows (most met first). */
+BAL.rb={ms:{lives:[[5,10,"Năm kiếp trọn"],[10,20,"Mười kiếp trọn"],[25,35,"Hai mươi lăm kiếp trọn"],[50,50,"Năm mươi kiếp trọn"]],
+ ends:[[8,10,"Tám kết cục"],[16,20,"Mười sáu kết cục"],[32,35,"Ba mươi hai kết cục"]]},rows:12};
 /* TÂN QUÂN LẬP UY (jreign, owner 16/11 D5): the Emperor's side story + her faction road. Months from the accession: at[c] opens chapter c+1;
    the outcome is decided decideAfter months after chapter 6 opens (waits up to decideWait more months for her Chương 6 Hồi 1);
    when she is ≥3 beats behind (busy months, cấm túc) up to catchUp beats come in one month. Court grip p: +drift a month, noise [% a month, ±max], −qs a month while
@@ -2905,3 +2910,12 @@ BAL.kidHarm={on:1,w:{son:3,dau:1,eldest:1.5,heir:1.5,momRank:.6,aptHi:70,apt:1.4
    card is REALLY held: the hold has lasted cueMs and no act result toast (#rtoast.on) is on screen. Before, it flashed after almost every act (the result
    toast held the next card for a moment) = 11–17 a month (robot lives F7/I11/I13); the button label «Chờ tin» still changes at once. */
 BAL.dqCue={cueMs:2500};
+/* E2-REPEAT (play-test B59 / B61, law 2 «one button, many real results», law 6): jrepeat's ONE repeat rule for recurring event cards.
+   cd = tuần a card family stays away after it fired (cnvFrame «Bị vu oan», cnvScold «… quở mắng», srvRew «Chủ thưởng»; the mistress's own
+   weekly-card cd BAL.ag.why.srvWk.cdM still applies on top); vMem = how many last variants are not reused while another fits;
+   emoMin = a mood at least this strong is a real reason (scold «đang giận vì …» / reward «đang vui vì …»); weakSuc / lowTin / hiTin / hiTai =
+   the real-state gates of the scold / reward reasons; svCauseYr = tuần the same servant does not report the same matter again;
+   (FIX r2: pastFam gone — the past-deed gate is a hand-made per-line list in jrepeat PAST_LN, no word regex.)
+   cd.etq = tuần a host does not ask for the greeting again after she bowed to her; etqLong = tuần the guest-greeting card (j77 accEtqCard) waits before it explains the whole lệ again to the same host; between, it opens
+   with a short real line (buổi / weather / festival / her illness), never the last vMem openings again. */
+BAL.rep={cd:{cnvFrame:18,cnvScold:6,srvRew:6,etq:3},vMem:3,emoMin:20,weakSuc:40,lowTin:30,hiTin:70,hiTai:40,svCauseYr:36,etqLong:36,vMemK:{etq:15}};

@@ -21,6 +21,11 @@ function selxScore(p,m,luck){const W=selxW();m=m||{};const MK=BAL.selx.mark;cons
  return selxBase(p)+W.mini*mk("mini")+W.dd*mk("dd")+W.hx*mk("hx")+(W.imp||0)*mk("imp")/* first impression (SELSCENE-5, OD ~08:55Z): the royals' look, the same default for all */+(luck===false||!n?0:R(2*n+1)-n)}
 function selxResult(place){const B=BAL.selx;if(!(place>=1&&place<=B.yard.kept))return{kept:false,step:null};return{kept:true,step:B.placeStep[place-1]}}
 function selxHoaThan(k){return (BAL.selx.hoaThan||[]).includes(k||(S&&S.origin&&S.origin.k))}
+/* E2-TUNU-ENTRY-2 (MAIN 220 RULING 01/12 20:35Z, VANPHONG §1 «Thân phận trước khi định phẩm»): HER word while her rank is not decided yet (rankStage "tunu":
+   the identity card on «Vào cung ngay», the selection days, the audience before its answer) — a tú nữ is «Tú nữ» (BAL.rank.preN.tunu); a hòa thân princess
+   holds no palace rank and is in no tú nữ contest: her ORIGIN title «Công chúa <nước>» (jkc2 KC2LAND title), never «Tần» / «Tú nữ», until the emperor decides */
+function selxMeWord(){try{if(selxHoaThan()&&typeof kc2L==="function")return kc2L().title}catch(e){}return (typeof BAL!=="undefined"&&BAL.rank&&BAL.rank.preN&&BAL.rank.preN.tunu)||"Tú nữ"}
+try{window.selxMeWord=selxMeWord}catch(e){}
 function selxRank(p,step,o){o=o||{};const k=o.k||(S&&S.origin&&S.origin.k);const r0=o.r0!=null?o.r0:((S&&S.origin&&S.origin.r)||0);const ht=selxHoaThan(k);
  const cap=ht?BAL.selx.hoaThanCap:BAL.selx.cap;let st=+step||0;/* FLIGHT B 29/11: an edict with no contest step (X.step unset) gave r0+undefined = NaN rank → the save would not open; no step = no bonus */if(ht&&st>0&&(+((p||S).sac)||0)<BAL.selx.hoaThanSac)st=0;/* ADD.19: the +1 of a princess needs «vua thấy đẹp» */
  return Math.max(0,Math.min(Math.max(cap,r0),r0+st))}/* an origin already above the cap keeps its rank (never pushed down by the cap) */
