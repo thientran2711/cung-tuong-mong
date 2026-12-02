@@ -54,7 +54,11 @@ function kitPickOrder(acts){const L=acts.map((a,i)=>Object.assign({a,i},kitPickS
  const G=new Map();L.forEach(x=>{const k=x.k!=null?"s:"+x.k:x.p&&pc[x.p]>=2?"p:"+x.p:"i:"+x.i;if(!G.has(k))G.set(k,[]);G.get(k).push(x)});
  return [].concat(...[...G.values()].map(m=>m.slice().sort((x,y)=>(x.t-y.t)||(x.i-y.i)).map(x=>x.a)))}
 window.kitPickOrder=kitPickOrder;
-function open(o){o=o||{};if(CUR){const E=CUR;if(E.host!==o.host)backKeep(E);E.destroy()}const host=o.host||document.getElementById("stage")||document.body,m=kv(),K=KIT_PLAQUE;
+/* STAGE ONLY (owner OD 01/12 ~22:00Z ruling 4, KIT §98.20): the board belongs to the place stage and its stage layers (kitStage, kitFocus, kitRing, the hall, #popw) —
+   never inside a tab frame (#panel: Việc nhờ, Mệnh truyện, Hậu cung …). A host in #panel is refused (a closed stub, nothing drawn); the caller keeps its own act cards. */
+function frameHost(h){try{return !!(h&&h.closest&&h.closest("#panel"))}catch(e){return false}}
+function open(o){o=o||{};if(frameHost(o.host)){console.warn("kitPick: no board inside a tab frame (#panel), KIT §98.20 stage only");return {o,host:o.host,anims:[],open:false,up:null,lift(){},setGroup(){},close(){},destroy(){}}}
+ if(CUR){const E=CUR;if(E.host!==o.host)backKeep(E);E.destroy()}const host=o.host||document.getElementById("stage")||document.body,m=kv(),K=KIT_PLAQUE;
  const P={o,host,m,anims:[],open:true,up:null};CUR=P;
  const gs=(o.groups&&o.groups.length?o.groups:[{k:"",n:"",acts:o.acts||[]}]).map(g=>Object.assign({},g,{acts:(()=>{const bl=sets(kitPickOrder(g.acts||[]))/* KK56 r2 §98.20c: a set is gathered and put in tier order first (kitPickOrder), then §98.1h lays the rows */,on=b=>b.acts.some(a=>!a.off);/* §98.1h: sets first (one row each), then plain plaques; KK56 inside each: enabled before dimmed */const o=[...bl.filter(b=>b.set&&on(b)),...bl.filter(b=>!b.set&&on(b)),...bl.filter(b=>b.set&&!on(b)),...bl.filter(b=>!b.set&&!on(b))];return o.flatMap(b=>b.acts)})()}))/* KK56 (X12 / C6): the enabled plaques come first, the dimmed ones after, each keeping the caller's order; §98.1h a flat set moves as one block (its dimmed tier keeps its place in the row) */;P.groups=gs;P.group=o.group||gs[0].k;
  P.obst=obstacles(host);const el=P.el=document.createElement("div");el.className="kpk kpk-"+m+(still()?" kpk-still":"");el.setAttribute("role","group");el.setAttribute("aria-label","Chọn việc");host.appendChild(el);
