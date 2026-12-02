@@ -398,11 +398,14 @@ function kitHint(o,m,lv){if(lv==null)lv=kitHintLevel();if(!o)return{hint:""};
  if(o.hint){const h=typeof o.hint==="function"?o.hint(lv):String(o.hint);return{hint:h}}
  const M=kitOptModel(o);const od=M.odds||"";const uniq=a=>[...new Set(a.filter(Boolean))];
  const sure=[],win=[],fail=[],failD=[],side=[],failG=[];let deadly=false;
+ /* r7 K-BACK-BAI (B-RV-10 REVIEW 6, law 3): a card with NO odds word but BOTH a real «thành» and a real «hỏng» part is TWO blocks (kaRows: sure0 && hasBad && hasWin → not sure;
+    Việc nhờ «Nhận lời» when the estimate is high enough to drop its odds word) — its «hỏng» is a FAILURE («hỏng thì …» → Bại), never a sure price («nhưng …» → Mất) */
+ const roll2=!M.odds&&M.items.some(it=>it.l==="thành"&&kitHintSign(it.p,it.l)>0)&&M.items.some(it=>it.l==="hỏng"&&kitHintSign(it.p,it.l)<0);
  for(const it of M.items){if(it.l==="tốn")continue;/* K-TIER-ROWS (LIVE P12 «Thành: Chứng cứ +»): a piece written under «tốn:» is what she PAYS — it stands, exact, in the Tốn row (kitHideOut keeps it); read as a gain it showed a SPENT Chứng cứ as «Chứng cứ +» */
   const sg=kitHintSign(it.p,it.l);if(!sg)continue;const ph=kitHintPhrase(it.p,sg,lv===2?kitHintWho(it.p,m):"",lv,it.l);if(!ph)continue;const w=ph[lv];/* WORDING-GAIN: the marks are inside the phrase (kitMk), no «(nhiều)» / «(chút ít)» */
   const isFail=it.l==="hỏng";if(KIT_DEADLY.test(it.p)&&!KIT_RUNNER_DIE.test(it.p)&&!KIT_HINT_ROAD.test(it.p)&&!kitHintNamed(it.p)&&(isFail||it.l==="kèm"||sg<0))deadly=true;
   if(it.l==="kèm"){side.push([w,sg]);continue}
-  if(isFail&&!M.odds){if(sg<0)sure.push([w,sg]);continue}/* a CERTAIN option cannot fail: its "Mất:" is a sure price ("nhưng …"), never "hỏng thì …" (review pets-fix r6) */
+  if(isFail&&!M.odds&&!roll2){if(sg<0)sure.push([w,sg]);continue}/* a CERTAIN option cannot fail: its "Mất:" is a sure price ("nhưng …"), never "hỏng thì …" (review pets-fix r6) */
   if(isFail){if(sg<0||M.pre)fail.push(w),failD.push(KIT_DEADLY.test(it.p)&&!KIT_RUNNER_DIE.test(it.p)&&!(typeof KIT_HINT_ROAD!=="undefined"&&KIT_HINT_ROAD.test(it.p))/* K-HINT-ROAD (review/lb1-15) when present */&&!kitHintNamed(it.p));else if(KIT_FAIL_GAIN.test(it.p)||/\+\s?\d|\s\+{1,3}$/.test(it.p))failG.push(w);continue}/* K-HINT-BAI-GAIN: a gain the failure still brings (its words, or a stat it raises); a need («cần … 55+») is never one *//* K-HINT-BAI-GAIN: a gain the failure still brings *//* K-DOLA-HINT: a prebuilt card names EVERY marked Bại item, a gain too */
   (od?win:sure).push([w,sg])}
  const cut=kitHintCut(M);const good=uniq(sure.concat(win).filter(x=>x[1]>0).map(x=>x[0])).slice(0,cut),bad=uniq(sure.concat(side,M.pre?win:[]/* K-DOLA-HINT: a loss on a prebuilt card's Thành row comes WITH the deed («nhưng …») */).filter(x=>x[1]<0).map(x=>x[0])).slice(0,cut),sideGood=uniq(side.filter(x=>x[1]>0).map(x=>x[0])).slice(0,cut);
