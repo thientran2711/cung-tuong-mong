@@ -12,7 +12,17 @@
       "Bash(CLOUDFLARE_API_TOKEN=proxy-injected python3 dev/site/cdn_sync.py:*)",
       "Bash(CLOUDFLARE_API_TOKEN=proxy-injected python3 dev/site/cdn_sync.py *)",
       "Bash(git push origin *:refs/heads/main)",
-"Bash(timeout * git push origin *:refs/heads/main)"
+      "Bash(timeout * git push origin *:refs/heads/main)",
+      "Bash(git push origin *:refs/heads/review/*)",
+      "Bash(timeout * git push origin *:refs/heads/review/*)",
+      "Bash(git push -u origin review/*)",
+      "Bash(timeout * git push -u origin review/*)",
+      "Bash(git push origin review/*)",
+      "Bash(timeout * git push origin review/*)",
+      "Bash(git push origin HEAD:claude/cung-tuong-mong-handover-hj0h8w)",
+      "Bash(timeout * git push origin HEAD:claude/cung-tuong-mong-handover-hj0h8w)",
+      "Bash(cd * && python3 -m http.server *)",
+      "Bash(python3 -m http.server)"
     ]
   }
 }
