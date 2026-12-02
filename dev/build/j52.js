@@ -76,13 +76,21 @@ function pdCheck(){if(!S||S.dead||NLP)return;const w=S.pdw;if(!w||typeof w!=="ob
 (function(){const r0=render;render=function(){try{pdCheck()}catch(e){}return r0.apply(this,arguments)}})();
 (function(){const e0=endTurn;endTurn=function(){const r=e0.apply(this,arguments);try{pdCheck()}catch(e){}return r}})();
 if(typeof contestEnd==="function")(function(){const c0=contestEnd;contestEnd=function(){const r=c0.apply(this,arguments);try{if(S&&!S.dead&&!NLP&&/xong: Ngươi/.test(String(r||"")))pdAdd(PD_V.tg,"thắng Tranh ghế","tg")}catch(e){}return r}})();
+/* the life end card's Phúc duyên = ONE kit row in «Một kiếp nhìn lại» (j32 endRowsSet, law 9/10; E2-N22-ENDCARD-3): m.pdP = the ending bonuses
+   [[why, +n], …] (j52 kết cục, j69 thân phận khó, jdiff kiếp khó), m.pdDo = the jkiep dở dang penalty, m.msSum = the jrebirth milestone pay (its own row);
+   ONE «Tổng» = the balance now (F-RV12 note c: never two Tổng on one card). Returns false on a card without the row slot (old save). */
+function pdEndPaint(m){try{if(!m||typeof endRowsSet!=="function")return false;const D=m.pdDo;
+ if(D)return endRowsSet(m,"pd",[["Kiếp dở dang",[D.why,`mất Phúc duyên kiếp này${D.lost?` (${D.lost})`:""}, trừ thêm ${D.pen}`,`Tổng <b>${pdGet()}</b>`,"kiếp sau không được đổi thân phận"],"r"]]);
+ const P=m.pdP||[];const life=Math.max(0,(S.pdLife||0)-(m.msSum||0));
+ return endRowsSet(m,"pd",[["Phúc duyên",[`<b class="g">+${life}</b>${P.length?` (${P.map(([w,n])=>`${w} +${n}`).join(", ")})`:""}`,`Tổng <b>${pdGet()}</b>`,`đổi thân phận cần ${PD_COST}`],"t"]])}catch(e){console.error("pdEndPaint",e);return false}}
+window.pdEndPaint=pdEndPaint;
 /* ending bonus and the end-card line */
 (function(){const o0=over;over=function(h,t,fate){if(!S||S.dead)return o0.apply(this,arguments);try{pdCheck()}catch(e){}
  const r=o0.apply(this,arguments);
- try{const m=Q[0];if(m&&m.cls==="end"&&!m.pd){m.pd=1;const hh=String(m.endH||(m.h.match(/<h3>([\s\S]*?)<\/h3>/)||[])[1]||h||"").replace(/<[^>]+>/g,"").trim();const hn=S.kend||hh;/* key = the engine heading (j32 endH); shown = the poetic name (jend endName) */
+ try{const m=Q[0];if(m&&(m.kend||m.cls==="end")&&!m.pd){m.pd=1;const hh=String(m.endH||(m.h.match(/<h3>([\s\S]*?)<\/h3>/)||[])[1]||h||"").replace(/<[^>]+>/g,"").trim();const hn=S.kend||hh;/* key = the engine heading (j32 endH); shown = the poetic name (jend endName) */
   const b=PD_END[hh]!=null?PD_END[hh]:PD_GOOD.includes(hh)?10:5;pdSet(pdGet()+b);S.pdLife=(S.pdLife||0)+b;log(`<span class="pdl">+${b} Phúc duyên: kết cục «${hn}».</span>`);
-  const line=`<p class="pdend">Kiếp này được <b class="g">+${S.pdLife} Phúc duyên</b> (kết cục «${hn}»: +${b}) · Tổng: <b>${pdGet()}</b>. Đổi thân phận kiếp sau cần ${PD_COST}.</p>`;
-  const NC=window.KIT_END&&KIT_END.names&&KIT_END.names.close;m.h=(NC?m.h.replace(NC.tail,NC.tailPd):m.h)+line;
+  const NC=window.KIT_END&&KIT_END.names&&KIT_END.names.close;if(NC)m.h=m.h.replace(NC.tail,NC.tailPd);
+  m.pdP=[["kết cục",b]];/* the ending's name is the card title */if(!pdEndPaint(m))m.h+=`<p class="pdend">Kiếp này được <b class="g">+${S.pdLife} Phúc duyên</b> (kết cục «${hn}»: +${b}) · Tổng: <b>${pdGet()}</b>. Đổi thân phận kiếp sau cần ${PD_COST}.</p>`;
   if(!$("modal").hidden||Q[0]===m)showModal()}}catch(e){console.error(e)}
  return r}})();
 /* title: the balance under the slots */

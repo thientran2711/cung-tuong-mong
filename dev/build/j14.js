@@ -32,7 +32,19 @@ function coldActsOf(p){const me=p===S,A=[],X=BAL.ag.par3.cold,odP=b=>odA(p,b),fr
  A.push({n:"Chép kinh, giữ đức",t:"Ngày ngày chép kinh Kim Cương.",c:{...X.sutra.c},o:100,k:2,w:{...X.sutra.w}},{n:"Trồng rau",t:"Cuốc đất sau sân, trồng rau mà ăn.",c:{},o:100,k:2,w:{...X.veg.w}},{n:"Thêu khăn bán",t:"Nhờ lính gác đem ra ngoài bán.",c:{...X.embro.c},o:odP(BAL.odb.j14.odO_6),k:2,w:{...X.embro.w},l:{}},
   ...coldFacActs(p),
   {n:"Xuất gia",t:"Cắt tóc đi tu, rời bỏ hồng trần.",c:{},o:100,fix:1,k:4,w:{},x:"kết thúc kiếp này, yên ổn",go:()=>me?over("Xuất gia",`${S.name} cạo tóc, vào chùa Bảo Hoa tu hành, sống nốt quãng đời thanh tịnh.`,"Xuất gia"):p3Nun(p)/* owner 24/11 ~07:25Z: her own choice to leave = done, no confirm card */});
+ /* N22 (2) lãnh cung for life = an ALIVE closure that STAYS (e2-n22-closures; trungsinh.md §3 B): after BAL.ag.par3.cold.lifeWk tuần inside, no roll — the equal road of
+    the bạc ones (chết rét, phát điên). Its own matter (staying), beside the door «Rời cung» (Xuất gia · trốn · phế). Law 1: an NPC with no hope settles the same way (p3Settle). */
+ if(coldLifeOk(p))A.push({n:"Sống nốt đời nơi lãnh cung",t:"Không cầu phục vị, không cầu ra cung; chỉ xin những năm còn lại được yên.",c:{},o:100,fix:1,k:X.lifeK,w:{},x:"kết thúc kiếp này, sống trọn đời yên ổn trong lãnh cung · kèm: từ bỏ mọi đường phục vị",
+  go:()=>me?coldLifeEnd():p3Settle(p)});
  return A}
+function coldWkIn(p){try{coldStamp(p);return p.coldWk==null?0:Math.max(0,punNow()-p.coldWk)}catch(e){return 0}}/* tuần inside (the one lãnh cung stamp, jpun coldStamp: her and every NPC) */
+function coldLifeOk(p){try{return !!(p&&(p===S?S.out:p.out)&&!p.lcSettle&&coldWkIn(p)>=BAL.ag.par3.cold.lifeWk)}catch(e){return false}}
+function coldLifeEnd(){if(typeof kitEndNext==="function")kitEndNext("leave");/* RV-E2-68: an alive closure she chose — never the mourning end screen (jend kesLife reads «lãnh cung» as exile = mourn) */const md=S.maid&&S.maid.alive!==false&&!S.maid.coop?S.maid.name:"";const kids=(typeof mySons==="function"?mySons().length:0)+(typeof myDaus==="function"?myDaus().length:0);
+ return over("Một đời nơi lãnh cung",`${S.name} không dâng thêm một tờ biểu nào. Ngươi trồng mấy luống rau sau lãnh cung, vá áo, chép kinh${md?`, có ${md} ở bên`:""}; năm tháng trôi qua bên bức tường son bạc màu.${kids?" Con ngươi lớn lên nơi khác, thỉnh thoảng gửi vào một gói bánh.":""} Bên ngoài ai lên ai xuống, ngươi không hỏi nữa.`,"Sống trọn đời nơi lãnh cung",true)}
+/* the NPC side (law 1): she stays a real person in lãnh cung (law 6b), never released by the monthly roll again, still listed in the palace record */
+/* E2-N22-CLOSURES-2 (law 6): her OWN state (v.lcSettle), never the life-sentence flag coldLife — her title stays (no «Phế phi»), a pardon / minh oan
+   from others still frees her (jpun coldFree clears lcSettle); only her own petitions stop (monthly roll here, p3Cold free cards) */
+function p3Settle(v){v.lcSettle=1;return `${v.name} thôi cầu xin, ở lại lãnh cung sống nốt quãng đời còn lại`}
 /* cold-faction (law 1 + 6): faction business from lãnh cung goes by LETTER only — the same cards for her and for an NPC inside (p3Cold).
    Two roads of equal worth (law 2): the food eunuch (Bạc BAL.ag.par3.cold.lt.bac, sure-ish) or her own kept maid (no bạc, odds by the maid's loyalty;
    caught → that maid's loyalty − lt.maidLoy). Deeds: Rời phe · Tố phe (j10 sellOut: members in lãnh cung are named too) · Xin vào phe (the leader answers: jrcv facJoin). */
@@ -56,7 +68,7 @@ function coldMonth(){let ev="";
   if(typeof kietDue==="function")kietDue();if(S.suc<=0&&!(typeof kietSave==="function"&&kietSave())){die("Chết rét, chết đói trong lãnh cung");return ev}}
  for(const v of rivals){if(!v.alive||!v.out)continue;ap(v,{suc:-4});if(typeof kietNpcDue==="function")kietNpcDue(v);if(v.suc<=0&&!(typeof kietNpcSave==="function"&&kietNpcSave(v))){v.alive=false;dieMk(v,"disgrace");continue}
   if(typeof p3On==="function"&&p3On()){ev+=p3Cold(v);continue}/* AG-ALL-2e: she chooses among her own lãnh cung cards (coldActsOf), not a flat roll */
-  if((roll(3)||(v.th>=netTh("th","than2")&&roll(5)))&&roomFor("consort")&&coldStayOk(v)/* punish-reason stay */&&twCanPay(v,"cold")&&(twPay(v,"cold"),roll(odA(v,35+eyes(v)*6+(v.tamco||0)/5)))){/* two-way law: her release petition costs Sức (BAL.tw.cold) and rolls her odds; the NPC pays and rolls the same */coldFree(v);v.lastPromo=S.turn;oanAdd(v,S,BAL.ag.par3.cold.oanFree)/* review/oan-pace: through the one oán door (bounded step, BAL.oanPace) and the one number (was a typed 20 = BAL.ag.par3.cold.oanFree) */;ev+=`${v.name} được tha khỏi lãnh cung, phục vị ${RANKS[v.rank].n}. `;if(v.coldBy!=null){const b=byKey(v.coldBy);if(b)oanAdd(v,b,BAL.eff.j14.coldMonth)}}}
+  if(!v.lcSettle&&(roll(3)||(v.th>=netTh("th","than2")&&roll(5)))&&roomFor("consort")&&coldStayOk(v)/* punish-reason stay */&&twCanPay(v,"cold")&&(twPay(v,"cold"),roll(odA(v,35+eyes(v)*6+(v.tamco||0)/5)))){/* two-way law: her release petition costs Sức (BAL.tw.cold) and rolls her odds; the NPC pays and rolls the same */coldFree(v);v.lastPromo=S.turn;oanAdd(v,S,BAL.ag.par3.cold.oanFree)/* review/oan-pace: through the one oán door (bounded step, BAL.oanPace) and the one number (was a typed 20 = BAL.ag.par3.cold.oanFree) */;ev+=`${v.name} được tha khỏi lãnh cung, phục vị ${RANKS[v.rank].n}. `;if(v.coldBy!=null){const b=byKey(v.coldBy);if(b)oanAdd(v,b,BAL.eff.j14.coldMonth)}}}
  return ev}
 
 /* ================= SERVANT RANKS ================= */

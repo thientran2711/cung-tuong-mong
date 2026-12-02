@@ -11,6 +11,8 @@ js=("/* ================= jgecat: GRAND ENDINGS catalogue (Đại kết cục, d
     "   Ngã rẽ 2 (0 ân · 1 uy · 2 buông), summit, thiện title, ác title]}. GE_ID = identity names. */\n"
     "const GE_CAT="+json.dumps(out,ensure_ascii=False,separators=(",",":"))+";\n"
     "const GE_ID="+json.dumps(ID,ensure_ascii=False,separators=(",",":"))+";\n"
-    "const GE_GROUP="+json.dumps(G,ensure_ascii=False,separators=(",",":"))+";\n")
+    "const GE_GROUP="+json.dumps(G,ensure_ascii=False,separators=(",",":"))+";\n"
+    "/* N22 (5) GE_HT[road] = [title, journey sentence]: the «theo Hoàng thượng» ending of each road (jghtt.js offers it at the abdication end) */\n"
+    "const GE_HT="+json.dumps({k:list(v) for k,v in HT.items()},ensure_ascii=False,separators=(",",":"))+";\n")
 open(os.path.join(here,'..','..','build','jgecat.js'),'w',encoding='utf-8').write(js)
 print("jgecat.js",len(js),"bytes,",len(out),"branches")
