@@ -82,3 +82,11 @@ PRE-CHECK FINDING → keeper 26: the unit's own proof never reaches the identity
 | review/lb1-52 a192aa13 | K-PIC-LADDER + K-END-FIT r5 (+ pend-cover) | 219bfe21 + 3130200b | 3f1a5b9d = 3f1a5b9d | yes | 0 |
 | review/lb1-50 de7c1442 | lb1-48 (mg-guide + newlife-4b + K-END-REVEAL; RV-16 verdicts) | b8688cb1 | 26996c67 = 26996c67 | yes | 0 |
 → my REVIEW 12 / 15 verdicts (and RV-16's REVIEW 6 / 10) carry to these shas. Note for LB-1: lb1-51 and lb1-52 both touch jpdlg.js, KIT.md, dev/test/lib/pend-open.js — the second to land needs a restack on the first (pdlg-pic r3 still waits the QC-2b ×3 perf line).
+
+## CARRY CHECK 3 (~23:00Z) — LB-1 restacks on LIVE 3ca8c801 (D-WCW test-only)
+lb1-53 ff3e9532 (= lb1-50) md5 26996c67 = · lb1-54 18133af0 (= lb1-51 pdlg-pic r3) a0f56e34 = · lb1-55 1d988f7e (= lb1-52 K-PIC-LADDER + END-FIT r5) 3f1a5b9d = · all FF of 3ca8c801, 0 removed → verdicts carry.
+
+## PRE-CHECK (union) — K-UNION-PERF d5f3c9f1 (PK-7) = review/lb1-43-union-now8-l90 head; Foreman B c7 points
+(1) jkstage caps(): getComputedStyle(f).display → f.hidden. Scan of every CSS rule in dev/build that hides something under .faces: only `.kpmain.ksay>.faces{display:none}` hides a WHOLE faces row (already tested by the ksay class beside it); the others hide a figure / emotion chip inside a row (.kstg-dup figure, .kemo, khup kstg-spk figure parts), which the old filter (row display) never saw either; no JS sets .faces style.display / hidden. → equivalent ✔.
+(2) jk4 kov-on: set in the body MutationObserver callback (subtree, childList + attributes hidden/class) from #ov.hidden — the old CSS was `#ov:not([hidden])`, the same attribute; no code shows #ov by style.display (grep 0); #ov added/removed fires childList; MO callbacks run before paint → no frame with a wrong #kdaytc ✔.
+(3) perf: the union's final perf must run on LIVE 3ca8c801 (Foreman B) — waits UNION-2 RV READY.
