@@ -28,3 +28,9 @@ GATES: KEEPER OK ×3 (15 d5ffbf0e, 16 8f447b4f, 18 225f10d8 — current keeper B
 GO-LIVE NOTE (lander): push the 5 new ACTS.json entries to the CDN (cdn_sync pull → merge → push, manifest_guard) — my push was refused here (live CDN). Until then the faction «Rời phe»/«Bán đứng» and pet pictures fall back (Bán đứng would show act-ban-h).
 FOLLOW-UPS: K-ACT-ART-KPPB (review/kit-act-art-kppb-2, keeper 19) lands after this; Foreman C art list (FOREMAN_C_STATUS end, 6 rows + Việc nhờ step «Nghe nhi thần kể chuyện đồng môn»); LIVE faults reported to Foreman B: «Nhờ … trả ân» overflow on iPad (now OVF 0 after 2col), «TA NỢ HỌ» shows raw «rv:6».
 How to run: `ACTS_JSON=dev/art/manifests/ACTS.json REPORT_ONLY=1 node dev/test/act-art-scan.js fold|ipad <out.json>` (redirect to a file, never pipe into head); act-cols-scan.js / stage-board-leak-scan.js `<outdir> fold|ipad`. Run scans one at a time (parallel runs miss sub-tabs).
+
+
+## B-ACT-ART-2
+B-ACT-ART-2 = session_01N1tNP5z4Hsr3mWbs7gPy5q; depth 2; START_CTX ~5 % (own estimate, used_tokens reads 0, 1M window) → roll 45 %, ceiling 60 %
+PRIORITY #1 CHECK: OD 01/12 ~22:00Z L2973 | review/kit-act-art-all 5f606d5e on LIVE 5dd8f836 (LIVE unchanged at 06:15Z) | handover above | claims: B-ACT-ART-1 → this seat.
+- (02/12 ~06:15Z) took over; told B-QC-3 I am the author; B-QC-3 already running the act-art leg (merge on LIVE + act-art-scan Fold/iPad). Waiting for verdict → RV READY B-RV-11.
