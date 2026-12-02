@@ -632,6 +632,8 @@ function kszTextFirst3(dlg){try{{const R0=dlg.querySelector(".k3right"),pm0=R0&&
  /* KK31 (MAIN 143/144, iPad 1180x820 faces + 7 lines): the FACES ROW of the story (.faces, kit pframe) steps down next — the same kit frames, small, name beside — then the picture steps again; the picture goes out last */
  const fc=pm.querySelector(":scope>.faces");if(!ok&&fc){dlg.dataset.tff="1";ok=picTry()}
  if(!ok)ok=outTry();/* the picture steps OUT only when the text cannot be read unscrolled even with the smallest picture (law 10, MAIN 141 25/11; it comes back when the frame is laid out again) */
+ /* K-END-FIT r4 (B-RV-13 REVIEW 2 r3: ge-giu-dead max Fold, .kpmain 706/629 with the picture back at its 56 px floor): when the TEXT still scrolls even with the picture out, the picture stays OUT (law 10: the text has the most room; the 56 px floor gave the scroll back) — in every pass, whatever the order. Only a scroll that is the option list alone (oOk) gives the picture back as before */
+ const txo=()=>pm.scrollHeight>pm.clientHeight+1||(!!ft&&R.scrollHeight>R.clientHeight+2);if(!ok&&ev&&dlg.dataset.picc==="out"&&txo())ok=true;
  if(!ok){delete dlg.dataset.tf;delete dlg.dataset.tff;if(ev)ev.style.display="";if(ev&&e0){ev.style.flex=e0.f;ev.style.height=e0.h;ev.style.minHeight=e0.m;if(e0.ps==null)delete ev.dataset.pstep;else ev.dataset.pstep=e0.ps;if(e0.ef==null)delete dlg.dataset.evfit;else dlg.dataset.evfit=e0.ef;if(e0.pc==null)delete dlg.dataset.picc;else dlg.dataset.picc=e0.pc}}
  else{const im=ev&&ev.querySelector("img");if(im&&im.naturalWidth)kitPicFocus(ev,im)}}catch(e){console.error("kszTextFirst3",e)}}
 window.kszTextFirst3=kszTextFirst3;
