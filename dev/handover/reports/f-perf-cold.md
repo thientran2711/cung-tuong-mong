@@ -104,3 +104,13 @@ RV READY **review/f-perf-cold-r3 ec378264** = r2 + bead64a9 (fix) + ec378264 (me
 | r3 ec378264 | Fold | 200:7819k 304 | **200:591k** 304 | 200 304 | 0 / 29 | 34 |
 | r3 ec378264 | iPad | 200:7819k 304 | **200:591k** 304 | 200 | 0 / 29 | 34 |
 - perf-cold.js ALL PASS 18/18 (Fold + iPad × persistent / incognito / no-SW; offline reload + old save) · emoanim-lazy.js ALL PASS. rot.js unchanged from r2.
+
+## F-RV14 re-check of r3 ec378264 (fix bead64a9 + LIVE bd4e5a98 merge) — **PASS**
+| check | result |
+|---|---|
+| dup count (first visit, not-from-worker JSON, 60 s) | assets.json `200:591k 200:0k` (once + 304); no JSON with >1 full body (32 urls), 0 page errors |
+| perf.js Fold 4 Mbit persistent no-warm | firstLoad **62.78 MB** (r2 63.38, rv3 62.78) · title 129.6 s · playable **8.5 s** (r2 10.8, rv3 9.8) |
+| offline after visit 1, shell = index.html + assets.json (the new shortest fill window) | title up 1.9 s, KLOAD.phase "done", 0 broken pictures, 0 page errors |
+| offline after visit 1, shell = index.html only (before the first 591 KB lands) | still phase "check" (degraded, not broken: title, 0 broken pictures) — window now only the assets.json download; accepted |
+| perf-cold.js Fold | ALL PASS (persistent, incognito, no-SW) |
+Code-read note (rare · minor): the rest of the shell waits behind the assets.json fill (gate); a fetch that hangs without failing would hold the CDN JSON readers too — same exposure as before for assets.json itself; no timeout added, not blocking.
