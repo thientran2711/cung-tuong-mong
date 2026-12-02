@@ -181,7 +181,7 @@ function kg82Canvas(box,hRatio,hMax,hMin){const W=Math.max(240,Math.floor(box.cl
 #ov:has(> #kg82)>#kg82{max-height:calc(100dvh - var(--kg82top,12px) - ${KG82_FIT.gap}px)!important}
 :where(.kv2) #ov>#kg82.mg.kg82{max-width:calc(100% - ${2*KG82_FIT.gap}px)!important}
 :where(.kv2) #kg82 .kgbody.kgpic-on{grid-template-columns:minmax(150px,min(36%,${KG82_FIT.picMax}px)) minmax(0,1fr)!important}
-/* KIT §84.0b: the result frame (kg82ResFit) */:where(.kv2) #ov>#kg82.mg.kg82:has(.kgres:not([hidden])){width:var(--kgrw,560px)!important}:where(.kv2) #kg82:has(.kgres:not([hidden])) .kgbody.kgfig-on{grid-template-columns:var(--kgfw,120px) minmax(0,1fr)!important}:where(.kv2) #kg82:has(.kgres:not([hidden])) .kgbody.kgfig-on>.kgfig{min-height:var(--kgfh,240px)}`;document.head.appendChild(st)})();
+/* KIT §84.0b: the result frame (kg82ResFit) */:where(.kv2) #ov>#kg82.mg.kg82:has(.kgres:not([hidden])){width:var(--kgrw,560px)!important}:where(.kv2) #kg82:has(.kgres:not([hidden])) .kgbody.kgfig-on{grid-template-columns:var(--kgfw,120px) minmax(0,1fr)!important}:where(.kv2) #kg82:has(.kgres:not([hidden])) .kgbody.kgfig-on>.kgfig{min-height:var(--kgfh,240px)}:where(.kv2) #kg82:has(.kgres:not([hidden])) .kgbody.kgfig-on>.kginfo{align-self:center}/* keeper 17: a short result sits centred beside the M figure, no blank band at the top */`;document.head.appendChild(st)})();
 const KG82_SILK={};
 function kg82Silk(g,W,H,a,b){const key=[W,H,a,b].join("|");let c=KG82_SILK[key];
  if(!c){c=document.createElement("canvas");const r=Math.min(3,window.devicePixelRatio||1);c.width=W*r;c.height=H*r;const x=c.getContext("2d");x.setTransform(r,0,0,r,0,0);kg82Silk0(x,W,H,a,b);KG82_SILK[key]=c}
