@@ -85,3 +85,20 @@ KIT CHECK: reuses kitRing / jhcring guard as landed by B-UNION-1; no new kit par
 |---|---|---|---|---|---|
 | (B) | review/lb1-43-union-now8-l90 | 3ca517e2 | assemble.py list, CHANGE.txt, index.html, sw.js | list union (+jght.js after jnotefix.js); CHANGE keeps both; built files rebuilt | 548/548; only the hand-hunk list line «lost» on both sides |
 | (A) | review/lb1-43-union-l90 | 2e6e7338 | same | same; W8's extra assemble lines kept («thin G her week» in index.html = 1) | 549/549; only the list line «lost» |
+
+### LIVE moved to 3046dde8 (Foreman B 19:42Z) → second restack (built-only conflicts, rebuilt)
+- (B) review/lb1-43-union-now8-l90 **8275e429**, (A) review/lb1-43-union-l90 **28803352** (both = previous head + merge 3046dde8). Gate: 548/549 modules; only the list hand-hunk «lost».
+
+### LIVE-alone quickcheck (90fafe4f vs its previous build 8775d3af, full quickcheck.sh, alone on the box, 2504 s)
+- perf PASS: day lives 3/3, longTasks200 [52,39,54] (≤72), new median longTaskMax 4170 (live side runs 5255/3507/…): LIVE passes the absolute ceilings on this box in this run.
+- CORE GATES FAIL on LIVE itself: G4 93-press-keep («Tuyển chọn · Cúi đầu chờ xét · row text covered: DIV#kveil.kscrv», iPad); hooks 94-q-softlock (4) and 95-next-dead (FIX-6 4) also rc=1. → LIVE ticket, not union.
+
+### Perf bisect on LIVE 3046dde8 (dev/tools/quickcheck.js perf part, 3 new + 3 live INTERLEAVED per run, same box, alone; ~8 min/run)
+tasks = longTasks200 per run (all runs are day lives), max = longTaskMaxMs; ceilings day 72 / max 5000
+| build | new tasks | live tasks | new max | live max | tab new/live (median) | verdict line |
+|---|---|---|---|---|---|---|
+| (B) 8275e429 run 1 | 72,68,63 | 37,59,64 | 5608,4477,3626 | 5006,6134,4391 | 646/506 | PASS |
+| (B) 8275e429 run 2 | 89,91,68 | 48,61,69 | 5646,5351,4050 | 4731,3885,5874 | 589/524 | FAIL day 89,91 >72; max 5351 |
+| (B) minus act-art | 88,63,95 | 51,40,66 | 3861,3921,4359 | 4957,5319,5468 | 606/606 | FAIL day 88,95; buổi 8100 |
+| (B) minus frame-ratio | 60,88,73 | 49,74,58 | 6906,6019,8917 | 6938,5317,4566 | 600/530 | FAIL day 88,73; max 6906 |
+Reading so far: act-art and frame-ratio are NOT the cost (removing either leaves new ≈ (B)). LIVE also breaks the longTaskMax 5000 ceiling in 4 of 4 runs (5006–6938) → longTaskMax is box noise, not a union fault. The day-life count is the real gap: (B) median ~70–89 vs LIVE ~59.
