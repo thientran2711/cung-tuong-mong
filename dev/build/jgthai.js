@@ -108,7 +108,7 @@ function cauVua(p){p=p||S;const F=BAL.ag.cx2.fert,lk=(p.fert||0)>0;
 function cauNang(p){p=p||S;const g=BAL.tw.g,F=BAL.ag.cx2.fert,C=G().cau,nt=cauNt(),both=(p.pray||0)>0&&(p.fert||0)>0;
  const a={n:"Cầu con · nặng",t:nt?"Đêm Nguyên tiêu: thả đèn cầu con, rồi lên Phụng Tiên điện dâng lễ lớn.":"Dâng lễ lớn ở Phụng Tiên điện, uống bài thuốc của Thái y viện.",c:{bac:-C.bac,suc:-C.suc},o:odA(p,g.prayO+C.oB),w:{},l:{},dom:"Con cái",lock:both,...(both?{t:"đang có hiệu lực"}:{}),
   x:`${C.m} tháng dễ có thai hơn nhiều (lễ cầu tự cùng bài thuốc) · hỏng: chỉ còn bài thuốc, ${F.m} tháng`,
-  go:function(){p.pray=Math.max(p.pray||0,C.m);p.fert=Math.max(p.fert||0,C.m);const s=p===S?`Lễ cầu con xong: ${C.m} tháng tới vừa có lễ cầu tự vừa có bài thuốc, dễ có thai hơn nhiều.`:`${p.name} dâng lễ lớn cầu con ở Phụng Tiên điện: ${C.m} tháng tới dễ có thai hơn nhiều`;a.rs=s;try{this.rs=s}catch(e){}return s},
+  go:function(){p.pray=Math.max(p.pray||0,C.m);p.fert=Math.max(p.fert||0,C.m);const s=p===S?`Lễ cầu con xong: ${C.m} tháng tới vừa có lễ cầu tự vừa có bài thuốc, dễ có thai hơn nhiều.`:`${p.name} dâng lễ cầu con ở Phụng Tiên điện: ${C.m} tháng tới dễ có thai hơn`;a.rs=s;try{this.rs=s}catch(e){}return s},
   fail:function(){p.fert=Math.max(p.fert||0,F.m);const s=p===S?`Lễ chưa linh ứng; còn bài thuốc, ${F.m} tháng dễ có thai hơn.`:`${p.name} dâng lễ cầu con chưa linh ứng; còn bài thuốc, ${F.m} tháng`;a.rf=s;try{this.rf=s}catch(e){}return s}};
  return a}
 function cauActs(p){p=p||S;if(!p||p.preg||p.out)return[];return[cauNhe(p),cauVua(p),cauNang(p)]}

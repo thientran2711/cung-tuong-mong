@@ -128,8 +128,20 @@ function lkAfterAct(o,dlg){try{if(!S||S.dead||!o)return;const n=String(o.n||"");
  if(typeof wxOutActAny==="function"&&wxOutActAny(o,dlg))t+=lkOutdoor(S,{garden:S.place==="vuon"});
  if(/nấu|bếp|hầm canh|sắc thuốc|nướng/i.test(n)&&roll(lkB().env.khoi)){lkGive(S,"muoi",1,null,"khoi");lkGive(S,"khoi",1,null,"khoi");t+="Khói bếp ám mặt, ám áo. "}
  if(t)log(t)}catch(e){console.error("looks act",e)}}
-(function(){if(typeof runOpt!=="function")return;const r0=runOpt;runOpt=function(a){const r=r0.apply(this,arguments);if(r!==null)lkAfterAct(a);return r}})();
-(function(){if(typeof chooseM!=="function")return;const c0=chooseM;chooseM=function(i){const m=Q[0];const o=m&&m.opts&&m.opts[i];const r=c0.apply(this,arguments);if(o&&Q[0]!==m)lkAfterAct(o,1)/* a dialog option (WX-GARDEN-ACTS) */;return r}})();
+/* F-PNUM-2 (C-PLAY-1 number family, law 3 «the result names exactly what changed»): the looks an act leaves (tóc rối, móc chỉ, ám khói… = Sắc −N;
+   say nắng = Sức −8) used to land AFTER the act's own result card was drawn (this wrapper ran after runOpt / chooseM returned), so the card never named
+   them — pnum-scan: «Theo hầu chủ» Sắc 79 → 76 untold, selx «Ta sắc thuốc cho nàng…» Sắc −2 untold. Now the act's looks wait as PENDING and land at
+   the START of the tap's result card (resultShow / the selection card selxRes), so the card's one diff (j19 rkVal) names them; an act with no card
+   (refused, nav) still gets them right after, as before. Same rolls, same numbers (BAL.looks), same Sổ ghi line. */
+let LK_PEND=[];
+function lkFlush(){if(!LK_PEND.length)return;const L=LK_PEND;LK_PEND=[];for(const [o,dlg] of L)lkAfterAct(o,dlg)}
+window.lkFlush=lkFlush;
+(function(){if(typeof runOpt!=="function")return;const r0=runOpt;runOpt=function(a){const n=LK_PEND.length;LK_PEND.push([a,0]);let r;try{r=r0.apply(this,arguments)}catch(e){LK_PEND.splice(n,1);throw e}
+ const i=LK_PEND.findIndex(x=>x[0]===a&&!x[1]);if(i>=0){LK_PEND.splice(i,1);if(r!==null)lkAfterAct(a)}return r}})();
+(function(){if(typeof chooseM!=="function")return;const c0=chooseM;chooseM=function(i){const m=Q[0];const o=m&&m.opts&&m.opts[i];const t=o?[o,1]:null;if(t)LK_PEND.push(t);let r;try{r=c0.apply(this,arguments)}catch(e){const j=LK_PEND.indexOf(t);if(j>=0)LK_PEND.splice(j,1);throw e}
+ const j=t?LK_PEND.indexOf(t):-1;if(j>=0){LK_PEND.splice(j,1);if(Q[0]!==m)lkAfterAct(o,1)/* a dialog option (WX-GARDEN-ACTS) */}return r}})();
+(function(){if(typeof resultShow==="function"){const r0=resultShow;resultShow=function(){try{lkFlush()}catch(e){console.error("looks flush",e)}return r0.apply(this,arguments)}}
+ if(typeof selxRes==="function"){const x0=selxRes;selxRes=function(){try{lkFlush()}catch(e){console.error("looks flush",e)}return x0.apply(this,arguments)}}})();
 /* NPCs in Ngự hoa viên each buổi (the same place rule as jweather's NPC weather) */
 (function(){if(typeof placeWhere!=="function")return;const p0=placeWhere;placeWhere=function(){const r=p0.apply(this,arguments);try{const W=S.where||{};
  for(const v of (typeof liveRivals==="function"?liveRivals(true):rivals)||[]){if(!v||!v.alive||v.out||v.confined||W[v.id]!=="vuon")continue;lkOutdoor(v,{garden:true})}}catch(e){console.error("looks npc",e)}return r}})();
