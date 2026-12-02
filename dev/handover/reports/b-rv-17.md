@@ -74,3 +74,11 @@ Code read: K-REACH-CLIP measures above/below against the tried scroller's visibl
 | card-pick-keep.js — LIVE 3046dde8 ×1 (mutant) | Fold 4 FAIL (R1–R3 back to 0) = red ✔ · iPad same 0 lives |
 PRE-CHECK FINDING → keeper 26: the unit's own proof never reaches the identity card on iPad 1180x820 (0 lives, 3 of 3 runs, branch and LIVE) — the iPad half of the fix is unproven (law 12). Note the script needs the ROOT index.html (kboot sets __ctmBuilt), not dev/index.html as its usage line says → fix the usage line too.
 (REVIEW 14 add ~22:25Z, MAIN ruling (a) 20:55Z via Foreman B c7 — MAIN-AUDIT-1 row 15 iPad «Việc nhờ» two-person talk (kscn, jkitsel.js; LIVE showed two FULL figures 1.3×, box over both bodies): on r11 ec31c2c2 my kit-talk-two iPad 1180x820 run = 4 hosts, T1–T6 all 0, ALL PASS; LOOKED (shots in scratch, deleted): scene-talk (.kscn, the row-15 host) — Quý phi left FULL body + her box top-right; Quý nhân (her) right HALF body (legs cut by the host bottom) + her box directly under box 1 (gap 10), left of her figure; no box over any figure; figures at stage size (not 1.3×) ✔. stage-loinho (VIỆC «Lời nhờ», dealt hand) same layout, hand cards clear of both figures on iPad ✔. → «r11 Việc nhờ iPad OK». r11 change touches jkitsel.js (the kscn figure), so every Việc nhờ caller that opens the kscn talk reads this one kit part.)
+
+## CARRY CHECK 2 (~22:45Z) — LB-1 restacks on LIVE 89c2845f (sorted-line source delta, excl. built index.html / sw.js)
+| LB-1 sha | holds | reviewed source (base 3046dde8) | md5 | FF of 89c2845f | removed |
+|---|---|---|---|---|---|
+| review/lb1-51 24c3543c | K-PDLG-PIC r3 | b297c0b5 | a0f56e34 = a0f56e34 | yes | 0 |
+| review/lb1-52 a192aa13 | K-PIC-LADDER + K-END-FIT r5 (+ pend-cover) | 219bfe21 + 3130200b | 3f1a5b9d = 3f1a5b9d | yes | 0 |
+| review/lb1-50 de7c1442 | lb1-48 (mg-guide + newlife-4b + K-END-REVEAL; RV-16 verdicts) | b8688cb1 | 26996c67 = 26996c67 | yes | 0 |
+→ my REVIEW 12 / 15 verdicts (and RV-16's REVIEW 6 / 10) carry to these shas. Note for LB-1: lb1-51 and lb1-52 both touch jpdlg.js, KIT.md, dev/test/lib/pend-open.js — the second to land needs a restack on the first (pdlg-pic r3 still waits the QC-2b ×3 perf line).
