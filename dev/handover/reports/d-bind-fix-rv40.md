@@ -39,3 +39,10 @@ one-core-bind {"prints":1704,"mismatches":0} PASS · one-core-guard PASS (fails 
 3. Danh / Đức / Sủng typed string faces without pace: untouched by this branch. Pre-existing.
 
 Shots: none kept (JS runs only, scratch). No pushes except this report.
+
+## r2 DELTA — review/d-bind-fix f7e22667 (02/12 ~05:20Z): **PASS — verdict sha f7e22667**
+- Diff 037b70ae..f7e22667 = j72.js only (1 line): `const b0=+X.B.o.tamco||0; ap(X.B.o,{tamco:K}); … balSg(Math.round((+X.B.o.tamco||0)-b0))` → B's own real change.
+- 200-state JS run with the REAL fn text from j72.js:606 (random S / B tamco + carries), Fold 755x1000 + iPad 1180x820: shown = B's real rise **200 / 200** both devices (was 86 / 200); no fractional rise; pageerror 0.
+- one-core-bind {"prints":1703,"mismatches":0} (one print fewer: the delta is not a BAL print) · one-core-guard PASS · one-core-text PASS · one-core-khac PASS.
+- Recipient claim for the other 12 sites: files untouched since r1, where I checked each (S via apply / ap(a,…) a = actor) — holds.
+- FAIL 1 closed. Other r1 results stand (gates, test-change, parked findings).
