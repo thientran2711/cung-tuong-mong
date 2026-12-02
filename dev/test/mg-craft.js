@@ -10,7 +10,7 @@
    7 an old save (made before mg-craft) loads and the kinds still play
    8 no page errors. --measure prints only the bot table (kind | ease | skilled raw | random raw).
    Sonnet builders (ve, hoa) add their kind's own cases in KIND_CASES below. */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('playwright');const SA=require('./lib/s-ambient');/* KIT-MG-BACK: one ambient list + first-run screen lift (law 11) */const path=require('path');
 const A=process.argv.slice(2);const pos=A.filter(a=>!a.startsWith('--'));const opt=n=>{const a=A.find(x=>x.startsWith('--'+n+'='));return a?a.split('=')[1]:null};
 const URL0=pos[0]||'dev/index.html';const URL=/^(https?|file):/.test(URL0)?URL0:'file://'+path.resolve(URL0);
 const [VW,VH]=(pos[1]||'755x1000').split('x').map(Number);const RUNS=+(opt('runs')||2),SPEED=+(opt('speed')||2),MEASURE=A.includes('--measure');
@@ -33,7 +33,7 @@ const SRC0=k=>k==='td_cong'?`(TDS.busy=false,tdPlay("cong","self"))`:k==='hoa'?`
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:VW,height:VH}});await require('./lib/veil').guard(p);const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>{window.__ct=null;/* owner OD 21/11 ~00:50Z «guiding words stay» (canon overwrite of «no text in play»): the stitch board (Công) keeps its ONE kit guiding line (kg82Guide) + the «Mẫu» tag; any other word still fails */const GUIDE=/^(Mẫu|Chạm cuộn chỉ cùng sắc dải sáng|Chạm khung ngay!|Chạm khung khi kim chúc xuống)$/;const okT=t=>/^[^\p{L}]*$/u.test(t)||GUIDE.test(t);
   for(const f of['fillText','strokeText']){const o=CanvasRenderingContext2D.prototype[f];CanvasRenderingContext2D.prototype[f]=function(t){if(window.__ct&&!okT(String(t).trim()))window.__ct.add(String(t).trim());return o.apply(this,arguments)}}});
- await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
+ await p.goto(URL,{waitUntil:'domcontentloaded'});await SA.install(p);await SA.noLoad(p);await p.waitForTimeout(2500);
  const kinds0=await p.evaluate(()=>Object.keys(KG82_CRAFT).map(k=>[k,KG82_CRAFT[k].e,crOn(k),KG82_KIND[k].e]));
  const want=(opt('kinds')||'').split(',').filter(Boolean);
  for(const [k,e,on,cur] of kinds0)if(!on)console.log(`not built: ${k} (craft engine ${e} not registered; still on ${cur})`);
@@ -83,10 +83,10 @@ const SRC0=k=>k==='td_cong'?`(TDS.busy=false,tdPlay("cong","self"))`:k==='hoa'?`
    return r};
   /* the guided round: hand shows, no text, S untouched */
   window.__tut=async(src)=>{const r={};try{kg82Close()}catch(e){}try{(0,eval)(src)}catch(e){r.err=String(e.message||e);return r}await sleep(900);const box=kg82Box();const tb=box&&box.querySelector('#kgrtut');if(!tb){r.notut=1;return r}
-   const S0=JSON.stringify(Object.assign({},S,{pcx:undefined}));window.__ct=new Set();tb.click();let hand=false;const end=performance.now()+9000;
+   const S0=window.__sjAmb();window.__ct=new Set();tb.click();let hand=false;const end=performance.now()+9000;
    while(performance.now()<end&&KG82.tut){await sleep(80);if(document.querySelector('.kgt-hand.on'))hand=true;if(hand&&performance.now()>end-5000)break}
    r.hand=hand;r.words=[...new Set(__words(box))].concat([...window.__ct].map(t=>t+' «canvas»'));window.__ct=null;const bk=document.getElementById('kgtback');if(bk)bk.click();await sleep(200);
-   r.unsaved=JSON.stringify(Object.assign({},S,{pcx:undefined}))===S0;r.back=!!box.querySelector('.kgr-go');try{kg82Close()}catch(e){}return r}});
+   r.unsaved=window.__sjAmb()===S0;r.back=!!box.querySelector('.kgr-go');try{kg82Close()}catch(e){}return r}});
  await p.waitForTimeout(3000);
  const ev=(f,a)=>p.evaluate(f,a).catch(e=>({err:String(e.message).slice(0,160)}));
  const table=[];

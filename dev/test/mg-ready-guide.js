@@ -10,12 +10,12 @@
    4 a guided round played by following the hand ends by itself and returns to the rules screen (rhythm, aim, go, pattern, steps, lamp)
    5 «Sẵn sàng» starts the real play exactly as before (KG82.phase play / engine running)
    6 no page errors. Prints the before/after scan table (every kind × caller). */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('playwright');const SA=require('./lib/s-ambient');/* KIT-MG-BACK: one ambient list + first-run screen lift (law 11) */const path=require('path');
 const URL0=process.argv[2]||'dev/index.html';const URL=/^(https?|file):/.test(URL0)?URL0:'file://'+path.resolve(URL0);
 const [VW,VH]=(process.argv[3]||'755x1000').split('x').map(Number);
 const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:VW,height:VH}});await require('./lib/veil').guard(p);const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
+ await p.goto(URL,{waitUntil:'domcontentloaded'});await SA.install(p);await SA.noLoad(p);await p.waitForTimeout(2500);
  await p.evaluate(()=>{localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;Q.length=0;
   const m=document.getElementById('modal');if(m)m.hidden=true;S.suc=100;S.bac=999;S.ap=9;try{render()}catch(e){}
   /* the in-page checker: open(src) → the first screen, the idle check, the guided round, back, «Sẵn sàng» */
@@ -29,7 +29,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
    const clk=()=>{const c=document.querySelector('.kgame .kgclk');return !c||c.hidden};const tv=()=>{const e=document.querySelector('#kg82 [data-kg="time"]');return e?e.textContent:""};
    const idle=()=>KG82.phase!=='play'&&!KG82.run&&!box.querySelector('canvas')&&clk()&&!(o.j5&&!mgDone&&typeof mgStop==='function'&&mgStop);
    r.idle0=idle();const t0=tv();await sleep(1500);r.idle1=idle()&&tv()===t0;
-   if(r.tutBtn&&!o.noTut){const SJ=()=>JSON.stringify(Object.assign({},S,{pcx:undefined}))/* S.pcx = palace-chatter no-repeat memory, an ambient timer of the page, not the mini-game */,S0=SJ(),T0=JSON.stringify(KG82.tier),L0=KG82.lv;
+   if(r.tutBtn&&!o.noTut){const SJ=()=>window.__sjAmb()/* ambient fields (S.pcx palace chatter …): ONE list, lib/s-ambient.js */,S0=SJ(),T0=JSON.stringify(KG82.tier),L0=KG82.lv;
     box.querySelector('#kgrtut').click();await sleep(50);r.tutOn=!!KG82.tut&&!!document.querySelector('.kgt-bar');let hand=false,eng=false,clkT=true,end=performance.now()+(o.tutMs||15000);
     /* a player following the hand: taps the point / button the ghost hand shows (drags and holds are only watched) */
     let nx=0;const tap=()=>{const hh=KG82.hint&&KG82.hint();const pk=hh&&hh.soon?{x:hh.x,y:hh.y}:KG82.peek&&KG82.peek();const now=performance.now();if(!pk||now<nx)return;

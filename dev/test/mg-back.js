@@ -9,12 +9,12 @@
    3 other callers, rules screen (before «Sẵn sàng»): ✕ → straight to the caller's own result with 0/10 (or its lose result), no confirm; Chải chuốt (nothing spent before the end) goes straight back
    4 other callers, during play: ✕ → the caller's own 0/10 result screen; ✕ on that result = its «Đã hiểu» (onDone runs once)
    5 no page errors. Prints the scan table (caller | screen | ✕ goes to | cost/stake effect). */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('playwright');const SA=require('./lib/s-ambient');/* KIT-MG-BACK: one ambient list + first-run screen lift (law 11) */const path=require('path');
 const URL0=process.argv[2]||'dev/index.html';const URL=/^(https?|file):/.test(URL0)?URL0:'file://'+path.resolve(URL0);
 const [VW,VH]=(process.argv[3]||'755x1000').split('x').map(Number);const SHOT=process.argv[4]||'';
 const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:VW,height:VH},deviceScaleFactor:SHOT?2:1});await require('./lib/veil').guard(p);const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
+ await p.goto(URL,{waitUntil:'domcontentloaded'});await SA.install(p);await SA.noLoad(p);await p.waitForTimeout(2500);
  await p.evaluate(()=>{localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;Q.length=0;
   const m=document.getElementById('modal');if(m)m.hidden=true;S.suc=100;S.bac=999;S.ap=9;try{render()}catch(e){}
   const sleep=t=>new Promise(r=>setTimeout(r,t));
@@ -83,7 +83,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  console.log(JSON.stringify(cal));
  /* 6 free back before «Sẵn sàng» (rv-mg-back fixes 1+2): ✕ = closed, no confirm, S + khắc exactly as before the act began; 7 jsgame result ✕ asks first */
  const pre=await p.evaluate(async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));const R={};
-  const AMB=['pcx','log','logs','logSeq','stat','emp','where','roster','tb','knw','visit','emoSeen'];/* ambient (the living world ticks on timers): chatter memory, log lines, dialog counter, the Emperor's walk, who is where */
+  const AMB=window.__SAMB;/* ambient fields: ONE list, dev/test/lib/s-ambient.js (chatter memory, log lines, the Emperor's walk, who is where, jmoodknow stamp, jnhv hall memo) */
   const SJ=()=>{const o=Object.assign({},S);AMB.forEach(k=>delete o[k]);return JSON.stringify([o,used])};/* S.pcx = ambient chatter memory; log lines aside */
   const pick=async(i)=>{await sleep(150);const m=Q[0];if(!m||!m.opts)return false;const ix=typeof i==='function'?m.opts.findIndex(i):i;if(ix<0)return false;chooseM(ix);await sleep(200);return true};
   /* the recipe picker (jwkr, KIT 28.13e) in front of the material dialog: tap the first open tile */

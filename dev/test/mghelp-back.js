@@ -7,17 +7,17 @@
      3 nothing scored: onDone not called, no result screen, exam raws unchanged   4 S unchanged (JSON, minus ambient S.pcx)
      5 «Sẵn sàng» afterwards still starts the real round (phase play / board present)   6 no page errors
    Prints the scan table (caller | path | before (main 5e013076) | after). */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('playwright');const SA=require('./lib/s-ambient');/* KIT-MG-BACK: one ambient list + first-run screen lift (law 11) */const path=require('path');
 const URL0=process.argv[2]||'dev/index.html';const URL=/^(https?|file):/.test(URL0)?URL0:'file://'+path.resolve(URL0);
 const [VW,VH]=(process.argv[3]||'755x1000').split('x').map(Number);const SHOT=process.argv[4]||'';
 const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:VW,height:VH},deviceScaleFactor:SHOT?2:1});const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
+ await p.goto(URL,{waitUntil:'domcontentloaded'});await SA.install(p);await SA.noLoad(p);await p.waitForTimeout(2500);
  await p.evaluate(()=>{localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;Q.length=0;
   const m=document.getElementById('modal');if(m)m.hidden=true;S.suc=100;S.bac=999;S.ap=9;try{render()}catch(e){}
   const sleep=t=>new Promise(r=>setTimeout(r,t));window.__sleep=sleep;
   window.__clean=()=>{document.querySelectorAll('body>*>.kmst').forEach(e=>e.parentElement.remove());document.querySelectorAll('#klife,#kmrew').forEach(e=>e.remove())};
-  window.__SJ=()=>JSON.stringify(Object.assign({},S,{pcx:undefined,mg:undefined}));
+  window.__SJ=()=>window.__sjAmb(['mg']);/* ambient fields: lib/s-ambient.js; S.mg is the game itself */
   /* where the guided round lives: the game frame (#kg82) or a care game inside #modal */
   window.__tutBox=()=>{const t=KG82.tut;return t&&t.el?t.el:null};
   window.__rulesBtn=()=>{const L=[...document.querySelectorAll('.kgr-go')].filter(x=>x.offsetParent);return L[0]||null};
