@@ -138,3 +138,34 @@ Names that equal the first words of the line: 275 of 1522 (most are short acts t
 - Thưa: cha nhận nếu được giữ sách → «Cha nhận giữ sách»
 - Xin Hoàng thượng đừng liên lụy {v} → «Xin đừng liên lụy»
 - Giấu {n1} ngay trong đêm → «Giấu ngay trong đêm»
+## § SAMPLE P2 (30 random pairs, full → short; E2-SN-P2b, review/e2-event-short-names-p2b)
+- Gom giấy tờ cũ của ký thất → «Gom giấy tờ cũ»
+- Chép kinh sám hối, xin lại → «Chép kinh sám hối»
+- Dạy ông một cách quỳ mà vẫn giữ lưng thẳng → «Dạy quỳ thẳng lưng»
+- Vẽ chân dung tặng Thái hậu → «Vẽ tranh Thái hậu»
+- Thăm dò ý Hoàng thượng → «Thăm dò ý vua»
+- Xin lão viết lời khai gửi vào → «Xin lão viết khai»
+- Gửi lại một câu: chưa đủ → «Gửi câu chưa đủ»
+- Cáo bệnh ở yên trong cung → «Cáo bệnh ở cung»
+- Gửi danh sách trăm thân binh, kèm quê quán → «Gửi danh sách lính»
+- Dâng cháo lên Hoàng thượng → «Dâng cháo lên vua»
+- Biếu lễ, nhờ ông đặt thư lên án lúc khuya → «Biếu lễ đặt thư»
+- Nhờ người nói giúp ở triều → «Nhờ người nói giúp»
+- Viết thư hỏi cha cần gì nhất → «Hỏi cha cần gì»
+- Gom tất cả vào một bản trình → «Gom vào một bản»
+- Hỏi huynh tên ba người ấy → «Hỏi tên ba người»
+- Để nàng thấy một ông lão khác → «Cho thấy ông lão»
+- Cho Triệu biết bạc ấy là bạc gì → «Nói rõ nguồn bạc»
+- Cũng gửi lễ qua tay cha → «Gửi lễ qua cha»
+- Nhắn huynh đóng cửa phủ chờ → «Nhắn huynh đóng cửa»
+- Tụng kinh, làm việc thiện → «Tụng kinh làm phúc»
+- Nhờ cha nộp hết bạc vào Hộ bộ, xin triều lo → «Nộp bạc Hộ bộ»
+- Nhờ Ngự sử dâng thay → «Nhờ Ngự sử dâng»
+- Xin cha nhận một phần lỗi → «Xin cha nhận lỗi»
+- Nhận phần thiếu, xin tự bù, không truy ai → «Nhận thiếu tự bù»
+- Xin Hoàng thượng cho thuyền Đại Hy hộ tống sứ đoàn → «Xin thuyền hộ tống»
+- Viết thư cho thủy thủ, đóng ấn công chúa → «Viết thư đóng ấn»
+- Bảo Nham Lão đứng dậy, lão không có tội → «Bảo lão đứng dậy»
+- Không can, chỉ xin ngài giữ mình → «Xin ngài giữ mình»
+- Quỳ nhận em, dâng hết công trận → «Quỳ nhận em»
+- Gửi thư qua lái buôn kèm hàng → «Gửi thư lái buôn»
