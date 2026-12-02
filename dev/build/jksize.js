@@ -681,7 +681,12 @@ function kszStaleSnap3(dlg){try{const L=[...dlg.querySelectorAll(".opts>button,.
 function kszKeep3(root,fn){const SN=kszStaleSnap3(root);try{return fn()}finally{kszStaleMark3(root,SN)}}
 function kszStaleMark3(dlg,L){const t=performance.now();kszStale3=L.length?{dlg,L:L.map(([b,l,t0,r,bt])=>{const n=b.getBoundingClientRect();return Math.abs(n.left-l)+Math.abs(n.top-t0)+Math.abs(n.right-r)+Math.abs(n.bottom-bt)>2?[b,l,t0,r,bt]:null}).filter(Boolean),t}:null;if(kszStale3&&!kszStale3.L.length)kszStale3=null}
 (function(){let synth=0;
- document.addEventListener("pointerdown",e=>{kszRemap3=null;const S=kszStale3;if(!S||performance.now()-S.t>kszGrace3||!S.dlg.isConnected)return;const x=e.clientX,y=e.clientY;const hit=S.L.find(([b,l,t,r,bt])=>b.isConnected&&x>=l&&x<=r&&y>=t&&y<=bt);if(!hit)return;const el=document.elementFromPoint(x,y);if(el&&(el===hit[0]||hit[0].contains(el)))return;kszRemap3={b:hit[0],up:0}},true);
+ document.addEventListener("pointerdown",e=>{kszRemap3=null;const S=kszStale3;if(!S||performance.now()-S.t>kszGrace3||!S.dlg.isConnected)return;const x=e.clientX,y=e.clientY;const hit=S.L.find(([b,l,t,r,bt])=>b.isConnected&&x>=l&&x<=r&&y>=t&&y<=bt);if(!hit)return;const el=document.elementFromPoint(x,y);if(el&&(el===hit[0]||hit[0].contains(el)))return;
+  /* K-LOST-TAP-REAIM (E2 KIT REQUEST 01/12 23:52Z, law 2/3, Fold «Sáng nay» tier fan: tap «Vừa» → «Nặng» played): a tap that lies inside a LIVE option's CURRENT rect is HERS for
+     that option — never re-aimed to the option that used to sit there; only a tap on empty room (where a card WAS, nothing now) is delivered to the moved card */
+  const now=el&&el.closest&&el.closest(".opts>button,.k3btns>button,#mr>button,.kpopts button");if(now&&now.getClientRects().length&&!now.disabled)return;kszRemap3={b:hit[0],up:0}},true);
+ /* K-LOST-TAP-REAIM: the list scrolled after the re-fit (her own swipe, or a late scroll) = the old rects no longer say where anything was on her screen — drop them */
+ document.addEventListener("scroll",()=>{const S=kszStale3;if(S&&performance.now()-S.t>30)kszStale3=null},true);
  document.addEventListener("pointerup",()=>{const R=kszRemap3;if(!R)return;R.up=1;setTimeout(()=>{if(kszRemap3===R)kszRemap3=null},600)},true);
  /* the native click (aimed at what is under the finger NOW) is swallowed; the card she aimed at gets the click instead */
  document.addEventListener("click",e=>{if(synth)return;const R=kszRemap3;if(!R||!R.up)return;kszRemap3=null;e.stopImmediatePropagation();e.preventDefault();try{if(R.b.isConnected&&!R.b.disabled){synth=1;try{R.b.click()}finally{synth=0}}}catch(er){console.error("kszRemap3",er)}},true);
