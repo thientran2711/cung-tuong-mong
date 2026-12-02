@@ -62,3 +62,19 @@ KIT CHECK: report/gate scan only (law 10 + 11: scene picture while text scrolls 
 | first red try (.kpmain only) | 0 — only «rule» scrolled and it has no picture: shows the check needs a picture AND scroll, as written |
 FYI (not a FAIL): only 4 of ~29 cases carry a scene picture on a fresh life (SRV night1 / giftpick / plantpick / shop); the scan's reach grows with the case list it inherits.
 ### VERDICT: ★ PASS → LAND READY review/test-pic-scroll-scan-rv14 76619192 (FF of LIVE d2afcb94, test-only) → LB-1.
+
+## REVIEW 3 — K-GUARD-LIVE r2 review/kit-guard-live 76b6bba0 (B-KIT-D-6; REVIEW 1 FAIL 1 delta)
+PRIORITY #1 CHECK: REVIEW 1 above | FOREMAN_B_STATUS L1685 (D-6 r2) | claims B-RV-14.
+KIT CHECK: no UI part changed (jamove walk listener moved document → window capture); REVIEW 1 kit-std PASS + LOOKs stand.
+Delta beb7eb72 → 76b6bba0: dev/build/jamove.js (1 line: window capture) + dev/test/kit-guard-live.js check 11 (real card tap). Merge on LIVE e070cba6 (LIVE moved twice during the review: bd4e5a98 → d2afcb94 → e070cba6; rebuilt each time) = review/kit-guard-live-rv14 7d11c496 (built-only conflict, rebuilt; kit-guard-live 11/11 Fold + iPad again on e070cba6; nested-fn 1 = kaEfTag).
+| check | beb7eb72 / LIVE | r2 on LIVE (5a668a9b) |
+|---|---|---|
+| kit-guard-live Fold / iPad | — | PASS 11/11 · PASS 11/11 |
+| walkprobe (real «Ghé cung» click, Fold / iPad) | tab rv after the walk | tab act · tab act ✔ |
+| LOOK walk (my shots, real tap) Fold / iPad | «Hậu cung» lit over the arrival card | «Hành sự» lit, stage of the new place + «Kết quả · Đến cung nàng ta thăm» ✔ both |
+| scout «Tìm gặp · dò nơi ở» (no walk) | — | j21 scout never touches S.visit / S.place → no tab jump ✔ |
+| other behaviour rows (REVIEW 1) | — | unchanged code → still hold (r2 run: «Đã biết về» her line first, stage stranger tags «Người lạ», 0 page errors) |
+Note (not a FAIL): one iPad frame 0.7 s after a walk showed grey stranger silhouettes over figures; 4 s later in another run the stage was clean; the veil swap is j59's own LIVE code (j59unk; the export only preloads the 3 silhouettes) → not this unit.
+QC: B-QC-2 QC PASS r2 (qc-kit-guard-live-m2 6c0b3237: core 18 PASS, perf inside gate, kit-guard-live 11/11 ×2 both devices; one day-life 73>72 noise).
+Laws touched: 1 (cyKnows both ways) ✔ · 4 (dieAge from BAL) ✔ · 6 (real people named / unknown kept unknown) ✔ · 9 / 11 (kit name tag rule now holds everywhere; whole typeof-guard family 22 → 1) ✔ · 12 (Fold + iPad LOOKED) ✔.
+### VERDICT: ★ PASS → LAND READY review/kit-guard-live-rv14 7d11c496 (FF of LIVE e070cba6) → LB-1. LAND ORDER: K-EF-TAG (ka-eftag-rv12 943fa357, in the LB bundle) BEFORE this (nested-fn kaEfTag).
