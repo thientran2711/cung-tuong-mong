@@ -80,7 +80,7 @@ SNADD({
 "Giữ bản sao, cho nàng trả dần":"Cho nàng trả dần",
 "Giữ giấy biên nhận giúp nàng":"Giữ biên nhận hộ",
 "Giữ giấy nợ, đợi y làm quan":"Giữ giấy chờ quan",
-"Giữ kín, chờ bắt tận tay":"Giữ kín bắt quả tang",
+"Giữ kín, chờ bắt tận tay":"Giữ kín bắt quả",
 "Giữ lá bài, đáp lạnh nhạt":"Giữ bài lạnh nhạt",
 "Giữ lão cho phiên xử sau":"Giữ cho phiên sau",
 "Giữ lão, bắt lão chuộc lỗi":"Giữ lão chuộc lỗi",
