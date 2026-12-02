@@ -240,7 +240,7 @@ function sgServOdds(s){return bribeOdds(S,s)}/* 2f2 one core: Mặc cả = the M
 function sgPopPay(pi,tc){const f=()=>{if(!can(tc))return false;spend(tc);try{S.payOnPick=0}catch(e){}try{if(pi!=null&&S.visit){S.visit.tk=S.visit.tk||{};S.visit.tk[pi]=1}}catch(e){}return true};f.chk=()=>can(tc);return f}
 function sgJob(p){if(!p||typeof S==="undefined"||!S)return null;if(!p.j)p.j="act";
  if(p.j==="act"||p.j==="place"){const v=RV(p.v),k=p.k,a=ACT[k],G=SG.K[k];if(!v||!a||!G)return null;
-  const J={gk:k,G,t:G.t,v,name:NM(v),art:G.hide?NM(v):a.n,ask:G.ask(v),cost:fmt(a.c)||"không tốn bạc",p0:()=>sgOdds(v,k),line:w=>sgLine(v,k,w,fmt(a.c)||"không tốn bạc")};
+  const J={gk:k,G,t:G.t,v,name:NM(v),art:G.hide?NM(v):a.n,ask:G.ask(v),cost:fmt(actCSee(k,actCAt(k,S,v)))||"không tốn bạc",p0:()=>sgOdds(v,k),line:w=>sgLine(v,k,w,fmt(actCSee(k,actCAt(k,S,v)))||"không tốn bạc")};/* EV-FACE-RESCAN-4 law 3 + RV-D-32 merge (deed Đức, jcover actCSee): her price against v (jecon actCAt), not the last priced pair */
   if(p.j==="act"){J.pay=Object.assign(()=>true,{chk:()=>true});J.run=m=>sgRun(v.id,k,m)}
   else{J.pay=sgPopPay(p.pi,BAL.actK);J.run=m=>{SG.mod=m&&m.step?m:null;let r="";try{r=runAct(S,v,k)||""}finally{SG.mod=null}if(r)log(`${a.n}: ${r}`);render()}}
   return J}
@@ -249,7 +249,7 @@ function sgJob(p){if(!p||typeof S==="undefined"||!S)return null;if(!p.j)p.j="act
    run:m=>sgOver(m)}}
  if(p.j==="serv"){const s=servById(p.sid),G=SG.K.serv;if(!s)return null;const o=ownerOf(s),c=sgServCost(s);if(!o||o===S)return null;
   return{gk:"serv",G,t:G.t,v:{maid:s},name:s.name,art:"Mua chuộc",ask:`Mua chuộc ${s.name}, người hầu của ${NM(o)}: tự mặc cả, hay giao cho người làm?`,cost:`${c} bạc`,p0:()=>sgServOdds(s),
-   line:w=>`Mua chuộc ${s.name} · ${w} · thành: thành tai mắt của ngươi, tốn ${c} bạc · bại: không mất bạc; nàng có thể mách chủ, kẻ đi đưa lời sợ liên lụy`,/* 2f3: bạc only on success (bribeServ) */
+   line:w=>`Mua chuộc ${s.name} · ${w}${typeof covDeedT==="function"?covDeedT("sbribe"," · tốn: "):""} · thành: thành tai mắt của ngươi, tốn ${c} bạc · bại: không mất bạc; nàng có thể mách chủ: ${typeof bribeTellX==="function"?bribeTellX(o):""}, kẻ đi đưa lời sợ liên lụy`,/* EV-FACE-B-FIX: the master's real reaction (bribeServ → spyLearn) *//* 2f3: bạc only on success (bribeServ) */
    pay:Object.assign(()=>{if(S.bac<c||!can(BAL.servK))return false;spend(BAL.servK);return true},{chk:()=>S.bac>=c&&can(BAL.servK)}),run:m=>sgServ(s.sid,m)}}
  return null}
 

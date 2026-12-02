@@ -198,8 +198,13 @@ function mindOdds(p,tag){const T=TAG[tag];if(!T)return 0;const st=mindStr(p);ret
 function mindPick(O,p){O=(O||[]).filter(o=>o&&o[1]>0);if(!O.length)return null;if(O.length>1&&roll(BAL.mind.slip)){/* NPC-PURPOSE G3: a slip is a misjudgement among HER OWN near-best options, never a random act */const o=npwPick(O,x=>x[1]);if(o)return o[0]}
  const t=BAL.mind.temp;const W=O.map(o=>Math.pow(o[1],t));const s=W.reduce((a,b)=>a+b,0);let r=Math.random()*s;for(let i=0;i<O.length;i++){r-=W[i];if(r<=0)return O[i][0]}return O[O.length-1][0]}
 /* a target pick by affinity/oán: score(t) = base + hostility... (sites pass their own score); never argmax */
+/* EV-FACE-B-FIX-2 (law 4 + 7, as jagwhy npwShare): the true chance (0..100) that mindPick(O) returns x — the slip share (BAL.mind.slip, npwPick over the
+   same weights) + the rest by weight^BAL.mind.temp; a face that prints the odds of an NPC's own choice reads this, never a typed number */
+function mindShare(O,x){O=(O||[]).filter(o=>o&&o[1]>0);const i=O.findIndex(o=>o[0]===x);if(i<0)return 0;if(O.length===1)return 100;
+ const t=BAL.mind.temp;const W=O.map(o=>Math.pow(o[1],t));const p=W[i]/W.reduce((a,b)=>a+b,0);const sl=Math.min(BAL.mind.slip,BAL.odds.hi)/100;
+ const q=typeof npwShare==="function"?npwShare(O,y=>y[1],O[i])/100:p;return Math.round(100*(sl*q+(1-sl)*p))}
 function mindPickBy(L,score,p){return mindPick((L||[]).map(x=>[x,Math.max(BAL.mind.pickMin,score(x))]),p)}
-Object.assign(window,{mindW,mindOdds,mindPick,mindPickBy,MIND_TAG:TAG});
+Object.assign(window,{mindW,mindOdds,mindPick,mindShare,mindPickBy,MIND_TAG:TAG});
 /* SOC deed -> tag (j28 npcSocial weights) */
 const MIND_SOC={help:"help",visit:"help",mediate:"help",apologise:"help",warn:"social",ally:"social",follow:"social",serveTH:"greet",provoke:"harm",humiliate:"harm",
  flaunt:"harm",steal:"harm",drop:"flee",trip:"harm",spy:"spy",gossip:"scheme",rumor:"scheme",feign:"scheme",bribe:"bribe",bribeksp:"bribe",gift:"social",check:"spy",pray:"greet"};

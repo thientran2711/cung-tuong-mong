@@ -42,7 +42,10 @@ function spyO(a,t,ag){return oddsCl(Math.round(spyRaw(a,t,ag)))}
 function spyRoll(a,t,ag){return oddsCl(Math.round(spyRaw(a,t,ag)+lotB(a,"Mưu kế")))}
 /* consort act "Dò la" (everyone, two-way): the formula above; the servant penalty is inside it (no second sentPen) */
 (function(){const A0=ACT.spy;if(!A0)return;A0.o=(a,t)=>t?spyRoll(a,t):oSpy(a);/* the roll's own odds (lá số included; review/shown-odds-one-path) */A0.why=(a,t)=>spyFactors(a,t);
- A0.f=(a,t)=>{ap(a,{bac:-actBac("spy",a,t)})/* one core: the jecon §5 price the card shows (was a flat 15) */;const o=spyRoll(a,t);if(aRoll(o,a)){ap(a,{tamco:2});return spyFind(a,t)}relAdd(a,t,BAL.eff.jwhy.f);return `${NMc(a)} dò la ${NM(t)}: <span class="r">bị phát hiện</span>. `};})();
+ A0.f=spyActF;})();
+/* D-BIND-FIX (law 4): THE live «Dò la» rule (it replaces j8 ACT.spy.f); it reads the act's own keys BAL.eff.j8.spyTam / BAL.eff.j8.f, the keys every face prints
+   (j70thr «Dò la» names it with "previews: spyActF"; j17 AOUT.spy, jaudit «spy»); was a typed tamco:2 and BAL.eff.jwhy.f (same numbers, other keys) */
+function spyActF(a,t){ap(a,{bac:-actBac("spy",a,t)})/* one core: the jecon §5 price the card shows (was a flat 15) */;const o=spyRoll(a,t);if(aRoll(o,a)){ap(a,{tamco:BAL.eff.j8.spyTam});return spyFind(a,t)}relAdd(a,t,BAL.eff.j8.f);return `${NMc(a)} dò la ${NM(t)}: <span class="r">bị phát hiện</span>. `}
 /* NPC small act "người của X dò hỏi" (j28): same formula instead of a flat 40 */
 (function(){try{if(typeof SOC==="object"&&SOC.spy){SOC.spy.run=(v,t)=>{const ok=roll(spyRoll(v,t));if(ok)chSearch(v,typeof bestSent==="function"?bestSent(v):null,()=>evA(v,t,BAL.eff.jwhy.evRun[0]));else evA(v,t,BAL.eff.jwhy.evRun[1]);return `Người của ${v.name} dò hỏi giờ giấc của ${NM(t)}`}}}catch(e){}})();
 /* BIG #10 1a (rank dup «Quý nhân Quý nhân X»): a kgt row gets the bare name — the kit person row prints the rank itself (same as every other kgt row, j10 / j55) */
