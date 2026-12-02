@@ -37,13 +37,24 @@ function illMonthOdds(p){const i=illOf(p);if(!i)return null;const d=ILL[i.k];let
  const die3=(1-cure)*(1-(1-a)*(1-b)*(1-g));
  return{cure:Math.round(cure*100),worse:Math.round(worse*100),die3:Math.round(die3*100),deadly:!!d.die}}
 IC.odds=illMonthOdds;
+/* E2-REPEAT-2: her monthly death chance (%) from nguy kịch on the road she is on (st = the stage to read it at, default hers now; 0 below nguy kịch):
+   a cung nữ = jface fxIllMonth (not cured × BAL.illCure.die3 × d.die, the NPC maids' roll); else j13 illMonthOdds die3 */
+function illDieMo(p,st){const i=illOf(p);if(!i)return 0;const d=ILL[i.k];if(!d||!d.die)return 0;if((st||i.st)<3)return 0;
+ try{if(p===S&&typeof isSrv==="function"&&isSrv()){let c=0;try{c=careOdds(p)}catch(e){}const cure=cl(BAL.odb.jface.rbFxIllMonth+c-(d.slow?BAL.illCure.slow:0));return Math.round((100-cure)*cl(BAL.illCure.die3*d.die)/100)}}catch(e){}
+ if(st&&st!==i.st){const s0=i.st;i.st=st;try{return illMonthOdds(p).die3}finally{i.st=s0}}return illMonthOdds(p).die3}
+IC.dieMo=illDieMo;window.illDieMo=illDieMo;
 /* the danger line she reads on the illness card (words only, law 7) */
 function illDanger(p){const i=illOf(p);if(!i)return"";const d=ILL[i.k];
  if(i.mort)return `${illName(p)}. Thái y nói mạch yếu dần; thuốc thang chỉ giữ được thêm ít lâu.`;
  const o=illMonthOdds(p);if(!o)return"";const P=[`${illName(p)}.`];
  const cap=illSucCap(p),capW=cap<100?`Còn bệnh thì Sức tối đa chỉ ${cap}.`:"";
  /* r4: a cung nữ is left out of the monthly illness roll (j42 srvIllWorld): her illness neither heals nor worsens by itself — say so, not month odds */
- try{if(p===S&&typeof isSrv==="function"&&isSrv()){P.push(`Thân cung nữ không ai lo thuốc thang: bệnh không tự khỏi, cũng không tự nặng thêm.`);if(capW)P.push(capW);P.push(`Phải tự chạy chữa.`);return P.join(" ")}}catch(e){}
+ /* E2-REPEAT (illness note, law 6): a cung nữ IS in the fx monthly roll (jface fxIllMonth: «Ngươi: kiết lỵ trở nặng») — the line prints that road's true odds */
+ try{if(p===S&&typeof isSrv==="function"&&isSrv()){let c=0;try{c=careOdds(p)}catch(e){}const cure=cl(BAL.odb.jface.rbFxIllMonth+c-(d.slow?BAL.illCure.slow:0)),worse=i.st<3?Math.round((100-cure)*cl(BAL.odb.jface.rbFxIllMonth_2-c/2)/100):0;
+  P.push(`Thân cung nữ không ai lo thuốc thang: không chữa, mỗi tháng tự khỏi: ${chanceW(cure)}${i.st<3?` · trở ${STG[i.st+1]}: ${chanceW(worse)}`:""}.`);
+  /* E2-REPEAT-2 (foreman ruling): the fx road now really kills her (jface, as NPC maids) — the line is true and prints that road's monthly odds */
+  if(d.die)P.push(i.st>=3?`Nguy kịch thì có thể không qua khỏi; mỗi tháng không qua khỏi: ${chanceW(illDieMo(p))}.`:`Đến lúc nguy kịch, mỗi tháng không qua khỏi: ${chanceW(illDieMo(p,3))}.`);
+  if(capW)P.push(capW);P.push(`Phải tự chạy chữa.`);return P.join(" ")}}catch(e){}
  if(!o.deadly){P.push(`Bệnh này không nguy đến tính mạng, nhưng còn bệnh thì mỗi tháng hao Sức. Không chữa, mỗi tháng tự khỏi: ${chanceW(o.cure)}.`);if(capW)P.push(capW);return P.join(" ")}
  if(i.st<3)P.push(`Không chữa, mỗi tháng tự khỏi: ${chanceW(o.cure)} · trở ${STG[i.st+1]}: ${chanceW(o.worse)}.`);
  P.push(i.st>=3?`Mỗi tháng không qua khỏi: ${chanceW(o.die3)}.`:`Đến lúc nguy kịch, mỗi tháng không qua khỏi: ${chanceW(o.die3)}.`);
@@ -85,7 +96,9 @@ const SRV_WAYS=/^(Tĩnh dưỡng|Tự bốc thuốc|Sang Thái y viện xin thu�
 function illList(){const L=illCards();try{if(typeof isSrv==="function"&&isSrv())return L.filter(c=>c&&SRV_WAYS.test(c.n))}catch(e){}return L}
 IC.srvWays=SRV_WAYS;
 if(typeof srvCards==="function"){const s0=srvCards;srvCards=function(){const X=s0.apply(this,arguments);try{if(S&&illOf(S)&&Array.isArray(X))for(const c of illList())if(c&&!X.some(a=>a&&a.n===c.n)){c.dom="";X.push(c)}}catch(e){console.error("srv ill cards",e)}return X};window.srvCards=srvCards}
-function illDeck(){if(!S||!illOf(S)||!Array.isArray(deck)||typeof illCards!=="function")return;try{for(const c of illList())if(c&&!deck.some(a=>a&&a.n===c.n))deck.push(c)}catch(e){console.error("illDeck",e)}}
+function illDeck(){if(!S||!illOf(S)||!Array.isArray(deck)||typeof illCards!=="function")return;try{for(const c of illList()){if(!c)continue;const a=deck.find(a=>a&&a.n===c.n);
+ /* E2-REPEAT-2: a road already in the deck takes the fresh line + odds (the stage may have changed since the buổi began: nặng → nguy kịch adds the death risk) */
+ if(!a)deck.push(c);else{if(c.x!=null)a.x=c.x;if(c.oi!=null)a.oi=c.oi}}}catch(e){console.error("illDeck",e)}}
 IC.deck=illDeck;
 /* ONE illness card: the door's tier rows (ONE.tierRows: nhẹ · vừa · nặng, one way per tier by the ONE pick) over the deck cards; every row runs act(i) */
 function illOpen(){if(!S||S.dead||!illOf(S)||(typeof Q!=="undefined"&&Q.length))return false;IC.opened++;
