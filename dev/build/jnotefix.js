@@ -86,7 +86,7 @@ if(typeof PEND==="object")PEND.empSeq=function(){const E=S&&S.empSeq;if(!E||S.de
 /* N22 (2) biệt cung at the reign change (e2-n22-closures; trungsinh.md §3 B): when her fate is not already sure (not the new Emperor's mother, not Hoàng hậu,
    not in lãnh cung, not a maid) the Quốc tang card offers the equal road beside the fate roll (law 2: the bạc road — tuẫn táng — has an equal road):
    «Xin dời ra biệt cung» (pregnant: «Dưỡng thai nơi biệt cung») = an alive closure, no roll (law 3: what she gives up is named before). Stay first, exit last. */
-function bietHeirMine(){try{let h=S.heir&&S.heir.k&&S.heir.k.alive?S.heir:null;if(!h&&typeof allKids==="function"){const c=allKids().filter(([k])=>k.alive&&k.sex==="m").sort((a,b)=>b[0].age-a[0].age);if(c.length)h={k:c[0][0],v:c[0][1]}}return !!(h&&!h.v)}catch(e){return false}}
+function bietHeirMine(){try{const h=typeof empHeir==="function"?empHeir():null;return !!(h&&(!h.v||h.v===S))}catch(e){return false}}/* RV-E2-68: the ONE heir pick of the Quốc tang sequence (empHeir, kvOrder đích first), never a second copy */
 function bietOk(){try{return !!(S&&!S.dead&&!S.out&&!(typeof isSrv==="function"&&isSrv())&&S.rank<RANKS.length-1&&!bietHeirMine())}catch(e){return false}}
 function bietOpt(E,P){P=P||{};const preg=!!(S.preg&&!S.fake);const kids=(typeof mySons==="function"?mySons().length:0)+(typeof myDaus==="function"?myDaus().length:0);
  const n=preg?"Dưỡng thai nơi biệt cung":"Xin dời ra biệt cung";const pl=P.place||"Tây uyển";
@@ -94,17 +94,17 @@ function bietOpt(E,P){P=P||{};const preg=!!(S.preg&&!S.fake);const kids=(typeof 
   go:()=>{E.st=2;setTimeout(()=>{try{if(!S||S.dead||(P.own?!P.own():S.empSeq!==E))return;if(P.done)P.done();else S.empSeq=null;
    const pre=P.pre?P.pre():`Năm ${S.year}, ${E.nm} băng hà, thọ ${E.age} tuổi. `;
    const t=preg?`${pre}Ngươi đang mang long thai, dâng biểu xin dời ra biệt cung ở ${pl} dưỡng thai. Tân đế chuẩn tấu. Đứa trẻ chào đời nơi biệt cung, lớn lên xa mọi tranh đoạt; ngươi sống trọn đời bên con, giữa vườn mai và tiếng chuông chùa xa.`
-    :`${pre}Ngươi dâng biểu xin dời ra biệt cung ở ${pl}, ${P.live?"sớm hôm kinh kệ, cầu an cho Thái thượng hoàng":"rằm và mồng một thắp hương cho tiên đế"}. Tân đế chuẩn tấu.${kids?" Các con ngươi được phép ra vào thăm mẹ.":""} Hậu cung mới ai lên ai xuống không còn liên can đến ngươi; những năm còn lại trôi qua giữa vườn mai và tiếng chuông chùa xa.`;
+    :`${pre}Ngươi dâng biểu xin dời ra biệt cung ở ${pl}, ${P.live?`sớm hôm kinh kệ, cầu an cho ${P.live}`:"rằm và mồng một thắp hương cho tiên đế"}. Tân đế chuẩn tấu.${kids?" Các con ngươi được phép ra vào thăm mẹ.":""} Hậu cung mới ai lên ai xuống không còn liên can đến ngươi; những năm còn lại trôi qua giữa vườn mai và tiếng chuông chùa xa.`;
    over(n,t,preg?"Dưỡng thai nơi biệt cung":(P.fate||"Dời ra biệt cung sau quốc tang"),true)}catch(e){console.error("empSeq biet",e)}},0)}}}
 /* the same equal road at the OTHER reign ends (jreignend: nhường ngôi · bị phế · bị lật đổ — today's usual end; law 11, whole group): ONE card before the
    unchanged emperorDies flow, only when her fate is not already sure (bietOk); else the flow runs as before. Saved as S.reAsk (PEND «reAsk»). */
 function reEndAsk(ev){try{if(!bietOk()||typeof PEND!=="object"||!PEND.reAsk)return false;if(ev)log(ev);S.reAsk={t:S.turn};pushDil(mkP("reAsk",{}),reEndTi());try{showModal()}catch(e){}return true}catch(e){console.error("reEndAsk",e);return false}}
-function reEndTi(){return typeof reTx==="function"?reTx("Tiên đế băng hà"):"Hết một triều"}
+function reEndTi(){const R=S&&S.re&&S.re.end;return R&&typeof reTitle==="function"?reTitle(R):"Hết một triều"}/* RV-E2-68: the reign end's own title (jreignend reTitle) — he did not die («Tiên đế băng hà» was printed on nhường ngôi / phế / lật đổ) */
 function reEndPre(){const R=S.re&&S.re.end||{};const nm=typeof empName==="function"?empName():"Hoàng thượng";const t=`Năm ${S.year}, ${nm} băng hà, thọ ${R.age!=null?R.age:(S.emp&&S.emp.age)} tuổi. `;return typeof reTx==="function"?reTx(t):t}
 if(typeof PEND==="object")PEND.reAsk=function(){const A=S&&S.reAsk,R=S&&S.re&&S.re.end;if(!A||!R||R.done||S.dead)return null;let who=null;try{who=typeof pEmp==="function"?pEmp():null}catch(e){}
  const goOn=()=>{S.reAsk=null;setTimeout(()=>{try{if(!S||S.dead)return;emperorDies("")}catch(e){console.error("reAsk end",e)}},0)};
  const hk=R.hk?(typeof reTx==="function"?reTx(`Di chiếu truyền ngôi cho ${R.hk}.`):`Ngôi báu truyền cho ${R.hk}.`):"";
  return {who,art:"img/ev-quoc-tang.webp",t:`<p>${reEndPre()}</p>${hk?`<p>${hk}</p>`:""}<p>Hậu cung của tiên triều chờ chiếu định phận.</p>`,
   o:[{n:"Theo lục cung chờ chiếu",fx:{},x:"tiếp: số phận do chiếu mới và tân Thái hậu định (Thái phi, theo con ra phủ, về quê hay xuất gia)",go:goOn},
-     bietOpt({},{own:()=>!!S.reAsk&&!!(S.re&&S.re.end)&&!S.re.end.done,done:()=>{S.reAsk=null;try{S.re.end.done=1}catch(e){}},pre:reEndPre,fate:"Dời ra biệt cung khi đổi triều",place:"Bắc uyển",live:!!(S.re&&S.re.end&&S.re.end.k==="abd")})]}};
+     bietOpt({},{own:()=>!!S.reAsk&&!!(S.re&&S.re.end)&&!S.re.end.done,done:()=>{S.reAsk=null;try{S.re.end.done=1}catch(e){}},pre:reEndPre,fate:"Dời ra biệt cung khi đổi triều",place:"Bắc uyển",live:S.re&&S.re.end&&S.re.end.k==="abd"?"Thái thượng hoàng":"cựu hoàng"/* RV-E2-68: deposed / overthrown, he is alive too — no incense «cho tiên đế» */})]}};
 })();

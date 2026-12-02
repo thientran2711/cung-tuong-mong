@@ -67,8 +67,8 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'
   await p.evaluate(()=>{n22Close();tab='act';deal();render()});
   {const H=p.locator('button[data-tab="act"]').first();if(await H.count()){await H.click();await p.waitForTimeout(1200)}}
   await p.evaluate(()=>{const c=[...document.querySelectorAll('#panel button.ka')].find(b=>/Sống nốt đời nơi lãnh cung/.test(b.innerText));if(c)c.scrollIntoView({block:'center'})});await shot('2-lanhcung-act');
-  r=await p.evaluate(()=>{const c=coldActsOf(S).find(a=>a.n==='Sống nốt đời nơi lãnh cung');c.go();return{dead:!!S.dead,fate:S.fate}});
-  ok(r.dead&&/lãnh cung/.test(r.fate),`${tag} the card closes the life alive in lãnh cung`,r);await shot('2-lanhcung-end');
+  r=await p.evaluate(()=>{const c=coldActsOf(S).find(a=>a.n==='Sống nốt đời nơi lãnh cung');c.go();const T=(Q[0]&&Q[0].h)||'';return{dead:!!S.dead,fate:S.fate,kesT:S.kesT,phong:/Phòng được/.test(T)}});
+  ok(r.kesT!=='exile'&&r.kesT!=='death'&&!r.phong,`${tag} RV-E2-68: the alive lãnh cung closure is no mourning end screen and has no «Phòng được» death advice`,r);ok(r.dead&&/lãnh cung/.test(r.fate),`${tag} the card closes the life alive in lãnh cung`,r);await shot('2-lanhcung-end');
   /* 3. QUỐC TANG */
   const qt=async(set,want,pickName)=>{await p.evaluate(s=>{try{closeModal()}catch(e){}n22Life();S.rank=3;S.kids=[];S.heir=null;S.preg=0;S.fake=0;eval(s);S.empSeq=null;empDieSeq('');showModal();render()},set);
    await tap('Quỳ nghe tin dữ');const o2=await opts();ok(want.every(w=>o2.some(x=>x.includes(w)))&&(want.length>1||!o2.some(x=>/biệt cung/.test(x))),`${tag} Quốc tang [${set}] options`,o2);
@@ -105,7 +105,7 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'
   const ge=async(b0,i,want)=>p.evaluate(([b0,i,want])=>{try{closeModal()}catch(e){}n22Life();Q.length=0;const E=GE_CAT[b0].e[i];
    S.ge={b:b0,st:['o','o','o','o'],pull:[0,0,0,0],lt:0,d0:S.duc,done:1,res:{ok:1,i,sh:'t',ti:E[6],n:E[0],t:S.turn,life:1}};pushDil(mkP('geR',{}),'Hồi kết nhánh');showModal();render();return want},[b0,i,want]);
   await ge('pt_su',0);o=await opts();ok(o.some(x=>/Sống tiếp/.test(x))&&o.some(x=>/Khép kiếp này tại đây/.test(x)),`${tag} pt_su «Sứ giả hai trời»: Sống tiếp + Khép kiếp này tại đây`,o);await shot('4-grand-soft');
-  await tap('Khép kiếp này tại đây');r=await p.evaluate(()=>({dead:!!S.dead,fate:S.fate}));ok(r.dead&&/Sứ giả hai trời/.test(r.fate),`${tag} Khép kiếp này → alive close with the grand title`,r);await shot('4-grand-end');
+  await tap('Khép kiếp này tại đây');await p.waitForFunction(()=>!!S.dead,null,{timeout:8000}).catch(()=>{})/* RV-E2-68: the hand card applies after its flip (iPad flake) */;r=await p.evaluate(()=>({dead:!!S.dead,fate:S.fate}));ok(r.dead&&/Sứ giả hai trời/.test(r.fate),`${tag} Khép kiếp này → alive close with the grand title`,r);await shot('4-grand-end');
   await ge('pt_su',0);await tap('Sống tiếp');r=await p.evaluate(()=>!!S.dead);ok(!r,`${tag} Sống tiếp keeps the life`);
   await ge('pt_su',1);o=await opts();ok(o.some(x=>/Tạ ơn/.test(x))&&!o.some(x=>/Khép kiếp/.test(x)),`${tag} another stay ending keeps «Tạ ơn»`,o);
   await p.evaluate(()=>{try{closeModal()}catch(e){}});

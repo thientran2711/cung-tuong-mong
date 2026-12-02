@@ -39,7 +39,7 @@ function coldActsOf(p){const me=p===S,A=[],X=BAL.ag.par3.cold,odP=b=>odA(p,b),fr
  return A}
 function coldWkIn(p){try{coldStamp(p);return p.coldWk==null?0:Math.max(0,punNow()-p.coldWk)}catch(e){return 0}}/* tuần inside (the one lãnh cung stamp, jpun coldStamp: her and every NPC) */
 function coldLifeOk(p){try{return !!(p&&(p===S?S.out:p.out)&&!p.lcSettle&&coldWkIn(p)>=BAL.ag.par3.cold.lifeWk)}catch(e){return false}}
-function coldLifeEnd(){const md=S.maid&&S.maid.alive!==false&&!S.maid.coop?S.maid.name:"";const kids=(typeof mySons==="function"?mySons().length:0)+(typeof myDaus==="function"?myDaus().length:0);
+function coldLifeEnd(){if(typeof kitEndNext==="function")kitEndNext("leave");/* RV-E2-68: an alive closure she chose — never the mourning end screen (jend kesLife reads «lãnh cung» as exile = mourn) */const md=S.maid&&S.maid.alive!==false&&!S.maid.coop?S.maid.name:"";const kids=(typeof mySons==="function"?mySons().length:0)+(typeof myDaus==="function"?myDaus().length:0);
  return over("Một đời nơi lãnh cung",`${S.name} không dâng thêm một tờ biểu nào. Ngươi trồng mấy luống rau sau lãnh cung, vá áo, chép kinh${md?`, có ${md} ở bên`:""}; năm tháng trôi qua bên bức tường son bạc màu.${kids?" Con ngươi lớn lên nơi khác, thỉnh thoảng gửi vào một gói bánh.":""} Bên ngoài ai lên ai xuống, ngươi không hỏi nữa.`,"Sống trọn đời nơi lãnh cung",true)}
 /* the NPC side (law 1): she stays a real person in lãnh cung (law 6b), never released by the monthly roll again, still listed in the palace record */
 function p3Settle(v){v.lcSettle=1;v.coldLife=1;return `${v.name} thôi cầu xin, ở lại lãnh cung sống nốt quãng đời còn lại`}
