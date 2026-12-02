@@ -39,3 +39,13 @@ LOOK (my iPad 1180x820 shot, Hoàng hậu card, Giao tình tab): «Tìm gặp ·
 ### VERDICT: FAIL (1) → B-KIT-ROWS-21 (+ FOREMAN B; QC box after r5)
 1. iPad 1180x820 cut text (law 7 odds word + «no truncated text», law 10 one button size): with the 44 px picture slot the footer «Tìm gặp» button at 160 px leaves the oddsChip (meter + «Tùy duyên», does not break) wider than the body → it runs 17 px out of the button and is clipped (seeded: 6/8 footer buttons, Thông tin AND Giao tình; act-art-scan iPad OVF 2 with the go-live manifest). The r4 wrap fix only lets plain words break; K-PP-FOOT step (4) runs only when a TAB scrolls (kppfc false here). Fix in the kit, whole family (every person-card footer, every tab, every kind, Fold + iPad): a footer button whose content is wider than the button must fit (e.g. the compact step also on button overflow, the chip on its own line, or the sub-line dropping the place word first) — prove act-art-scan OVF 0 Fold + iPad WITH the branch ACTS.json routed, plus a button-content overflow check in kit-person-panel (FAIL on 91fea8b3).
 GO-LIVE NOTE (not a FAIL item): the two new ACTS.json keys «Tìm gặp»→den-gap, «Ghé cung»→den-tham must join the CDN manifest push (LB-1 note lists the 5 act-art entries only); without them every footer shows the §59 placeholder.
+
+## REVIEW 4 — TEST-ONLY review/test-td-dung-ring 3f2650f4 (B-KIT-PK-5 JOB 6; no QC seat, test-only)
+PRIORITY #1 CHECK: FOREMAN_B_STATUS L1670 (LIVE ticket mg-visual td_dung) | jtd.js:72 `if(dir)kg82FxRing(g,hx,…)` on LIVE | claims B-RV-14.
+KIT CHECK: test of the kit ring kg82FxRing (Đi đứng touch); no game code (dev/build diff vs LIVE: none; 1 line dev/test/mg-visual.js).
+| check | LIVE bd4e5a98 test | branch test on LIVE |
+|---|---|---|
+| mg-visual Fold 755x1000 | FAIL td_dung + FAIL banh (2) | td_dung ok · FAIL banh (1, same as LIVE = pre-existing, not this unit) · page errors 0 |
+| mg-visual iPad 1180x820 | — | td_dung ok · FAIL banh (1, pre-existing) · page errors 0 |
+| not weakened (mutation on LIVE jtd.js) | — | ring line removed → check FAILs ✔; fillRect half-screen box put back → FAILs ✔; the old literal `kg82FxRing(g,W/2+dir` no longer exists on LIVE (stale) ✔ |
+### VERDICT: ★ PASS → LAND READY review/test-td-dung-ring-rv14 36799df8 (FF of LIVE bd4e5a98, test-only) → LB-1. FYI ticket (pre-existing LIVE): mg-visual «play of banh (Nấu ăn) shows no word» FAILs on LIVE Fold + iPad.
