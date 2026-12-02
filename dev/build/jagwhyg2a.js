@@ -7,7 +7,7 @@ npwReg("svSteal",{grp:"G2a",who:c=>c.s?[c.s]:[],why:s=>{const B=npwB().sv,q=netQ
  return {s:q*B.greed+(100-(s.loyal||0))*B.loy,r:"tham bạc, lòng chưa gắn với chủ"}}});
 npwReg("svMarket",{grp:"G2a",who:c=>c.s?[c.s]:[],why:s=>{const B=npwB().sv,q=netQ(s,"greed");if(q<BAL.net.qOn)return null;return {s:q*B.market,r:"tham lời, lén mang hàng chợ đen"}}});
 npwReg("svSpy",{grp:"G2a",who:c=>c.s?[c.s]:[],why:s=>{const B=npwB().sv,q=netQ(s,"sharp");if(q<BAL.net.qOn)return null;return {s:q*B.spy+(s.loyal||0)*B.spyLoy,r:"lanh lợi, muốn lập công với chủ"}}});
-npwReg("svLeave",{grp:"G2a",who:c=>c.s?[c.s]:[],why:s=>{const B=npwB().sv;const st=(S.turn||0)-(S.lastPromo||0);
+npwReg("svLeave",{grp:"G2a",who:c=>c.s?[c.s]:[],why:(s,c)=>{const B=npwB().sv;const m=c&&c.p||S;/* F-LAW1-GAPS-A: his own mistress's stall (her or an NPC) */const st=(S.turn||0)-(m.lastPromo||0);
  return {s:Math.max(0,B.leaveLoy-(s.loyal||0))*B.leaveW+st*B.leaveStall,r:"chán cảnh cung chủ mãi không lên phẩm"}}});
 npwReg("svTalk",{grp:"G2a",who:c=>c.s?[c.s]:[],why:s=>{const B=npwB().sv,q=netQ(s,"talk");if(q<BAL.net.qOn)return null;return {s:q*B.talk,r:"lắm lời, thích kể chuyện"}}});
 /* ---- j42: the cung nữ road (the player serves m = srvM()) ---- */
