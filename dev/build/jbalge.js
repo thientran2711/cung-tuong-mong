@@ -234,9 +234,9 @@ BAL.endc={
   kcR1:"theo",kcR2:"theo",kcR3:"theo",kcR4:"roi",kcR5:"theo",kcR6:"quyen"},
  /* title plate tiers (kitTitlePlate 1..8): the cause title by direction, the legacy title by its source */
  tier:{giu:5,quyen:7,roi:5,theo:5,ht:7,tu:3,ge:8,rare:7,stat:4,none:2},
- /* legacy title rules (trùng sinh «danh hiệu»: kind · rich · schemer · talent · …): [key, stat (S[k], or "kids" = children alive), from, title, why];
+ /* legacy title rules (trùng sinh «danh hiệu»: kind · rich · schemer · talent · …): [key, stat (S[k], or "kids" = children alive), from, title, why, home title (a life that never entered; only where the title names the palace)];
     every rule met scores value/from, the best one wins; none met → none. A grand / rare title earned this life wins over every rule. */
- legacy:[["duc","duc",70,"Hiền danh lưu thế","Đức"],["bac","bac",600,"Phú giáp lục cung","Bạc"],["tamco","tamco",70,"Tâm cơ thâm trầm","Tâm cơ"],
+ legacy:[["duc","duc",70,"Hiền danh lưu thế","Đức"],["bac","bac",600,"Phú giáp lục cung","Bạc","Phú giáp một vùng"],["tamco","tamco",70,"Tâm cơ thâm trầm","Tâm cơ"],
   ["tai","tai",75,"Tài hoa hơn người","Tài"],["sung","sung",80,"Ân sủng một thời","Sủng"],["danh","danh",75,"Danh động kinh thành","Danh"],["kids","kids",3,"Con cháu đầy nhà","Con cái"]],
  none:{pal:"Vô danh trong sử cung",home:"Bóng hồng khuê các"},
  /* «Về sau» of an ending that has no jleave passage: years lived on [min,max] by direction, × (sucA + Sức/sucD) like BAL.leave; age never above BAL.leave.maxAge */
