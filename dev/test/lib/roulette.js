@@ -86,7 +86,7 @@ async function passNewLifePopups(page,opt){
     const km=page.locator('.kmend:visible').first();
     if(await km.count()){await km.tap({timeout:3000}).catch(()=>{});taps++;await page.waitForTimeout(700);continue}
     let hit=st.m?await pick('#modal button'):null;
-    if(!hit&&st.m)for(const x of await page.locator('#modal button').all()){if(await x.isVisible()&&/mclose|kit-x/.test((await x.getAttribute('class'))||(await x.getAttribute('id'))||'')){hit=x;break}}
+    if(!hit&&st.m)for(const x of await page.locator('#modal button').all()){if(await x.isVisible()&&/mclose|kit-x/.test(((await x.getAttribute('class'))||'')+' '+((await x.getAttribute('id'))||''))/* B-NEWLIFE-3: class AND id (was class||id: «Theo ma ma» #mclose class «main kbtn» was never found → stuck on Tiền truyện 4/4, origin cnv) */){hit=x;break}}
     if(!hit&&st.sc){hit=await pick('.kscn button,.khand button,.kmov:not(.km-out) button');if(!hit){const f=page.locator('.kscn button:visible,.khand button:visible,.kmov:not(.km-out) button:visible').first();if(await f.count())hit=f}}
     if(!hit&&!st.m&&!st.q){hitMax=false;break}
     if(hit){noHit=0;await hit.tap({timeout:3000}).catch(()=>{});taps++}
