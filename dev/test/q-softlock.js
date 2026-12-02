@@ -11,7 +11,7 @@
    usage: [QSL_SAVE=dump.json] node dev/test/q-softlock.js [index.html | URL] */
 const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const fs=require('fs'),path=require('path'),http=require('http');
 const {keepNotesSeen}=require('./lib/notes-seen');/* rv27: a wiped storage keeps the «Điều mới trong cung» record */
-const RT=require('./realtap.js');
+const RT=require('./realtap.js');const {takeTrays}=require('./lib/roulette');/* a reward tray on screen («Mâm thưởng … · Chạm để mở», .kmov / #kmrew) is ALIVE, not dead: a player taps it open and takes it (lib/roulette clearMoments, real taps) before «Sang buổi» is judged — B-RV-10 1/10 (B-KIT-PK-2 job 6 family) */
 const GAME=process.argv[2]||path.join(__dirname,'../../index.html');const DEVS={fold:[755,1000],ipad:[1180,820]};
 function serve(file){const root=path.dirname(path.resolve(file)),idx=path.basename(file);const T={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.css':'text/css'};
  return new Promise(res=>{const sv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u==='/')u='/'+idx;const f=path.join(root,u);if(!f.startsWith(root)){r.writeHead(403);return r.end()}fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});r.end(d)})});sv.listen(0,'127.0.0.1',()=>{sv.unref();res('http://127.0.0.1:'+sv.address().port+'/'+idx)})})}
@@ -44,7 +44,7 @@ const POST=t=>setTimeout(()=>{kitPanel({kind:'news',title:t,facts:['Một tin tr
   const t2=await rt.tap(await tabBtn('Hậu cung'),{label:'Hậu cung',screen:'person view'});await p.waitForTimeout(900);
   await p.evaluate(POST,'Thử tin 2');await p.waitForTimeout(1600);s=await st();
   ok(t2&&s.foc==='parked'&&s.modal&&s.t==='Thử tin 2',`${dev}: view parked by a tab change → the card shows on «${s.tab}» (${JSON.stringify(s)})`);
-  const t2b=await closeCard();await p.waitForTimeout(900);s=await st();
+  const t2b=await closeCard();await p.waitForTimeout(900);await takeTrays(p);s=await st();
   ok(t2b&&s.q===0&&!s.modal&&!s.next,`${dev}: one real tap closes it, «Sang buổi» enabled (${JSON.stringify(s)})`);
   /* 3 (continues from 2: the parked view of 2 is brought back with a real tap on «Hành sự», then its layer is taken away = stale) */
   let t3=await rt.tap(await tabBtn('Hành sự'),{label:'Hành sự',screen:'Hậu cung'});await p.waitForTimeout(1200);if(!(await p.evaluate(()=>!!(window.DF&&DF.F))))t3=await openView();const df3=await p.evaluate(()=>!!(window.DF&&DF.F));
@@ -68,7 +68,7 @@ const POST=t=>setTimeout(()=>{kitPanel({kind:'news',title:t,facts:['Một tin tr
    await p.evaluate(LS=>{localStorage.clear();for(const k in LS)localStorage.setItem(k,LS[k]);SLOT=1;const d=loadSlot(1);document.getElementById('title').hidden=true;deser(d);
     document.querySelectorAll('#kload,#kroul,#kroulw,#klife,.kroul,#dawn').forEach(e=>e.remove());render();if(Q.length)showModal()},LS);
    for(let i=0;i<12;i++){await p.waitForTimeout(700);s=await st();if(!s.modal&&!s.q)break;if(s.modal)await closeCard()}
-   s=await st();ok(s.q===0&&!s.next,`${dev}: old save (s8 y2) loads; every card can be closed; «Sang buổi/ngày mới» enabled (${JSON.stringify(s)})`)}
+   await takeTrays(p);s=await st();ok(s.q===0&&!s.next,`${dev}: old save (s8 y2) loads; every card can be closed; «Sang buổi/ngày mới» enabled (${JSON.stringify(s)})`)}
   else console.log('SKIP old save (set QSL_SAVE=<localStorage dump json>)');
   ok(errs.length===0,`${dev}: no page errors ${JSON.stringify(errs.slice(0,3))}`);await ctx.close()}
  await b.close();console.log(fails?`Q-SOFTLOCK FAIL (${fails})`:'Q-SOFTLOCK PASS');process.exit(fails?1:0)})();
