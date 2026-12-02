@@ -1297,3 +1297,4 @@ B-FRAME-1 (opus; OWNER ORDER 22:05Z job 5: one kit figure/info column ratio + ki
 - (02/12 01:11Z) CLAIM E2: RV-E2-73 (review review/e2-event-short-names a6649e23) | reports/e2-event-short-names-rv-e2.md | session_01DgYSWnnH6LgfhaU69tNCci (sonnet, Foreman E2 root-c4) | RUNNING. E2-EVENT-SHORT-NAMES lead session_01DgYSWmgS5EadMuDS3ZPQGd DONE RV READY / ARCHIVED.
 - (02/12 01:17Z) CLAIM E2: E2-N22-ENDCARD-3 (F-RV12 FAIL law 10 on end card: fold rebirth/Phúc duyên/Bảng vàng lines into kit rows on top of endcard-2; OD:L1229 one owner per card) | review/e2-n22-endcard-3 | session_01DgYSWkva6hjoEFAsdvSHJ4 (opus, Foreman E2 root-c4) | RUNNING.
 - (02/12 01:30Z) E2: E2-HOME-GUEST-6 session_01DgYSWpFLoc3xg88EN26hxp DONE RV READY fe988063 (+ qc in report) / ARCHIVED → RV-E2-71.
+- (02/12 01:44Z) CLAIM E2: FOREMAN E2 = session_01DgYSWpLqCewLfbYwtQmKZs (root-c5, depth 5) | RUNNING. FOREMAN E2 root-c4 session_01DgYSWoUPbT9fr2QrN1W6Fi handed over / stopped.
