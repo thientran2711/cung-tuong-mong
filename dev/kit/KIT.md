@@ -2845,6 +2845,15 @@ the first tap).** While any dialog is open (`#modal`, any visible `[role=dialog]
 body class `kdlg-on` — the act result card `#rtoast` and the `kitLine` pill `#kupdline` are PARKED (hidden, no `#kxcatch`). When the last dialog
 closes, a parked result card comes back with a fresh 7 s timer and its catcher. New floating cards join the same rule (add their id to the
 `kdlg-on` CSS in jk4). Test `dev/test/small-bugs-3.js` toast.
+**32.10b Nothing stands over a mini-game frame's ✕ (KIT-MG-BACK, B-KIT-D-5; LIVE mg-back FAIL 1 «✕ not on top»; law 11 whole family).** The
+mini-game ground `#ov` (every kg82 kind + the j5 lesson panel) is an open dialog for 32.10a from the moment it shows: `kitDialogOpen()` counts
+`#ov:not([hidden])` first — before, a frame still VEILED by kg82Veil (visibility hidden until its pictures decode, cap `BAL.mgVeilMs`) did not
+count, and its unveil changes only `style`, so a result card + its `#kxcatch` armed during the veil stayed over the ✕ (LIVE 3 of 5 kinds). The
+day-title card `#kdaytc` (§94b, z 12000, takes the tap) keeps standing over the day-change book / reward layer (by design) but is PARKED the same
+way while `#ov` is open: CSS `body:has(#ov:not([hidden])) #kdaytc` (no frame gap; its own timer still ends it). The place ring yields to `#ov` by
+§104.1d (KRING_OVER, review/kit-ring-all). A new floating layer joins 32.10a (any dialog) or, if it must stand over dialogs, at least this
+`#ov` line. Scan `node dev/test/mg-layer-scan.js <index.html> <WxH>` (5 caller kinds × result card before / after / ghost 400 ms / HELD, day
+title before / after, kitLine, top-bar toast): Fold 755x1000 + iPad 1180x820 before 13 / 40 covered → after 0 / 40 (×3).
 EXCEPTION (KIT 7.4 RESULT FIRST, OB-VERDICT-3, owner OD 26/11 ~18:15Z): the park rule itself is unchanged (`kitDialogOpen` / `kdlg-on`: the
 focus layer `.kfoc` still parks every floating card and still counts as an open layer — LC26 button-crawl G4). Only the RESULT CARD gets
 `.kres-front` (visible over the park) while it is HELD (7.4) or while the only open "dialog" is the focus layer (the stage view: before, every

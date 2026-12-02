@@ -32,8 +32,11 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
    return{open:!!d,phase:KG82.phase,rules:!!(box&&box.querySelector('.kgr-go')),res:!!(rs&&!rs.hidden&&rs.innerHTML.length>0)||!!document.getElementById('sgdo')||!!document.getElementById('toildone'),
     resTxt:rs&&!rs.hidden?rs.textContent.slice(0,140):'',title:(d&&d.querySelector('.kph')||{}).textContent||'',done:(window.__done||[]).slice(),run:!!KG82.run,tut:!!KG82.tut}};
   /* one caller through all of its screens: rules (✕ + «Chơi tiếp»), rules ✕ → give up, then again: Hướng dẫn ✕ visible, Sẵn sàng → play ✕ → give up → result ✕ */
+  /* the frame is veiled until its pictures decode (j82 kg82Veil, cap BAL.mgVeilMs = 1500 ms; file:// tests load no CDN picture → the full cap,
+     longer under CPU load): judge the ✕ once the frame shows, never on a still-veiled frame (B-KIT-D-5: LIVE «over #ov» FAIL 1 rows = veiled frame) */
+  window.__unveil=async()=>{const t0=performance.now();for(;;){const d=document.getElementById('kg82');if(!d||getComputedStyle(d).visibility!=='hidden')return;if(performance.now()-t0>(BAL.mgVeilMs||1500)+2000)return;await sleep(50)}};
   window.__cb=async(src,o)=>{o=o||{};const r={};const W=o.wait||900;
-   __clean();(0,eval)(src);await sleep(W);r.x_rules=__x();r.s0=__state();
+   __clean();(0,eval)(src);await sleep(W);await __unveil();r.x_rules=__x();r.s0=__state();
    /* «Chơi tiếp» */
    document.querySelector('#kg82 .kit-x[data-kitx=kgback]').click();await sleep(250);r.cf_rules=__cf();
    if(r.cf_rules){__no();await sleep(250);r.keep=__state().rules&&!__cf();
@@ -65,7 +68,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  const cal=await p.evaluate(async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));const o={};const has=k=>new RegExp("(^| )"+k+":").test(mgCalCode());
   try{__clean();o.dan0=has("dan");
    mgCalOpen();await sleep(500);o.list_x=__x();o.noThoi=!document.getElementById('mgcal-x');
-   document.querySelector('#kg82 [data-mgcal-k="dan"]').click();await sleep(800);o.rules_x=__x();
+   document.querySelector('#kg82 [data-mgcal-k="dan"]').click();await sleep(800);await __unveil();o.rules_x=__x();
    document.querySelector('#kg82 .kit-x[data-kitx=kgback]').click();await sleep(400);o.rules_back=/Tài nghệ các môn/.test(__state().title)&&!__cf();
    document.querySelector('#kg82 [data-mgcal-k="dan"]').click();await sleep(800);document.getElementById('kgrtut').click();await sleep(1200);o.tut_x=__x();
    /* E95 (owner OD 26/11 ~01:25Z): ✕ during «Hướng dẫn» = «Về luật chơi» (the same rules screen, nothing ended); a second ✕ on the rules screen → the kind list */
@@ -83,7 +86,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  console.log(JSON.stringify(cal));
  /* 6 free back before «Sẵn sàng» (rv-mg-back fixes 1+2): ✕ = closed, no confirm, S + khắc exactly as before the act began; 7 jsgame result ✕ asks first */
  const pre=await p.evaluate(async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));const R={};
-  const AMB=['pcx','log','logs','logSeq','stat','emp','where','roster','tb','knw','visit','emoSeen','__mkAt','__mkL'];/* ambient (the living world ticks on timers): chatter memory, log lines, dialog counter, the Emperor's walk, who is where */
+  const AMB=['pcx','log','logs','logSeq','stat','emp','where','roster','tb','knw','visit','emoSeen','__mkAt','__mkL','ag','nsM','hrec','adHap'];/* + B-KIT-D-5: S.ag = jagent NPC agents (their own day ticks), S.nsM / S.hrec = jnsieve news sieve month count + heard records (world clock), S.adHap = jagharm per-buổi happenings cache {b,L} (filled lazily by a render) — no spend of hers *//* ambient (the living world ticks on timers): chatter memory, log lines, dialog counter, the Emperor's walk, who is where */
   const SJ=()=>{const o=Object.assign({},S);AMB.forEach(k=>delete o[k]);return JSON.stringify([o,used])};/* S.pcx = ambient chatter memory; log lines aside */
   const pick=async(i)=>{await sleep(150);const m=Q[0];if(!m||!m.opts)return false;const ix=typeof i==='function'?m.opts.findIndex(i):i;if(ix<0)return false;chooseM(ix);await sleep(200);return true};
   /* the recipe picker (jwkr, KIT 28.13e) in front of the material dialog: tap the first open tile */
