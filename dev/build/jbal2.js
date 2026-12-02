@@ -1080,10 +1080,11 @@ BAL.pgRisk={freeKhac:6,khac:.25,rain:1,freeSuc:40,work:.05,lowSuc2:3,lowSuc2At:5
    (Hiểm / Tâm trait or Tâm cơ ≥ oilTc, then oilP %) → the blood never mixes.  foe (E2-BLOOD-PARITY, law 1): the foe-forced test,
    ONE gate for her child and every NPC mother's child (jroute rtNgFoe): child age ≥ foe.age, accuser = a rival with trait foe.rx AND danger band ≥ foe.band
    toward the mother, «accuse» motive gate; odds BAL.route.ngAuto, oil on an innocent child BAL.route.frameOil.  die: % the condemned mother is put to death (else lãnh cung).  Backlash when the blood mixes,
-   the same for her and every NPC accuser: accSung / accDanh, oán accOan, punish level accPun.  needEv: chứng cứ she needs to demand the test
+   the same for her and every NPC accuser on every road (E2-BACKLASH-PARITY, jroute rtNgBack): back = {sung, danh} lost by the accuser, oán the mother
+   takes toward the accuser, oanAcc = the accuser's grudge toward the mother (was rtNgWin's route.oan.ngWin 30), punish level pun (2 = giáng possible); an oiled bowl that mixed anyway = death sentence.  needEv: chứng cứ she needs to demand the test
    on a rival's child (her card; the 'lệch sổ' road uses BAL.preT.accEv, the same bar as NPC accusers).  seeMat / oilMat: Tai mắt she needs
    to hear of an NPC test / to learn the bowl was oiled. */
-BAL.ngh={alumTc:55,oilTc:60,accOan:40,accPun:1,needEv:2,seeMat:2,oilMat:4,foe:{age:2,rx:"Xảo quyệt",band:2}};
+BAL.ngh={alumTc:55,oilTc:60,back:{sung:-10,danh:-8,oan:40,oanAcc:30,pun:2},needEv:2,seeMat:2,oilMat:4,foe:{age:2,rx:"Xảo quyệt",band:2}};
 /* NPC AGENT LOOP (jagent, Foreman C AG1 + AG1b; owner OD:L1386 "every NPC plays the game like a player"; design dev/handover/reports/npc-agent.md §3).
    ONE CORE: every number of jagent.js. The deeds' own costs / odds / gains stay in BAL.tw (jtwoway) and j75 (npcEffortKind); here only the
    agent's WHEN and WHY: what each person needs, how much a deed is worth to her, and what she may do when she sees someone act.
@@ -2162,6 +2163,7 @@ Object.assign(BAL,{ptime:{on:1,kinds:{
  repMax:8,          /* the most unread reports of hers kept behind the «tin» icon (older ones count as read) */
  taskMin:1,         /* FAIL 4 item 2 (law 3): the least khắc «Giúp qua loa» (any receiver answer that does the deed) costs her; hết lòng is always one more (jptime ptRecvN) */
  ansK:2,            /* an order to her (maid road) waits as a notice; unanswered after ansK khắc = «Từ chối» with its cost (OD 18/11 ~21:15Z) */
+ seeK:1,            /* RV-E2-65 (FOREMAN E2 ruling, law 3 / OD L1916): an order that arrives AND reaches its deadline inside one act gets its deadline moved to now + seeK khắc, so she sees its card once before it can lapse */
  errRefuse:3,       /* «Việc chủ sai» (a harmless errand): Từ chối = Chủ tin −errRefuse (no one to tell on: 3 answers) */
  errHalfTin:1       /* «Việc chủ sai»: Giúp qua loa = the same công lao, done sloppily: Chủ tin −errHalfTin, n − 1 khắc */
 }});
@@ -2844,6 +2846,22 @@ BAL.pillow={get q(){return BAL.tier.prep.q[1]},nhe:{sung:1,get an(){return BAL.e
  vua:{sK:4,anD:2/* Ân tình ÷ anD in the Xin ân odds (the old «Xin ân cho gia đình» S.an/2) */,poor:60,trWk:4,fondLow:40,loy:10,need:{sv:3,kid:2.5,kidOk:1.5,poor:2,fam:1}},hid:{mis:8,see:15}};
 /* KIT 32.5d kitDlgReach (F-KHOST): the longest wait on a finite option animation before the reach guard looks anyway (ms) */
 BAL.kitReach={animMs:4000,ghostMs:2000};/* ghostMs (F-KHOST3): how long an open dialog may show a card that is no longer the queue's first before the guard repaints the queue */
+/* E2-HOME-GUEST (owner OD 30/11 ~18:30Z + MAIN 217 ruling (1)–(4)): visitors to HER palace are announced (one card, Nhẹ · Vừa · Nặng), leave after
+   (linger only with a stated reason), and anyone present at a secret act can witness it with odds (jhguest).
+   decl    = thiện cảm lost when she sends word she is ill (Nhẹ), × BAL.net.n.hgDecl by the visitor's nết (a proud one takes it worse)
+   recv    = thiện cảm of a plain «Tiếp chuyện» (no tea in her chest); with tea, «Mời trà, tiếp chuyện» gives that tea's own hosting value
+             (BAL.stip.teaHost: Long Tĩnh 3, Quân Sơn 5 — the tea's item card prints the same number; Trà mốc is never served) and spends 1 real tea
+   must    = must-visits nobody turns away (no «Cáo bệnh» / «Không tiếp» on any visit card, both ways: jhguest hgMustOf, j21 visitPal, jagday agShNpc):
+             queen = the Hoàng hậu; re = words of the visitor's reason that mean an order / edict; rude = Danh lost when the refusal is the only open
+             answer left on her own card (the day is full) and she still shuts the door (bất kính)
+   feast   = Bạc for the meal (Nặng); feastRel = thiện cảm gained; feastKh = khắc the meal takes; fact = odds the talk over the meal gives a real fact
+   lingerTc / lingerOan = a received guest stays one more khắc on her own reason when her Tâm cơ ≥ lingerTc or her oán toward her ≥ lingerOan
+   wit     = odds a person present sees / hears a secret act: base + tc × (witness Tâm cơ − doer Tâm cơ) + guest (a visitor sitting with her) ;
+             a guest who sees takes ev pieces (evA, capped by the doer's real deeds) and rum gossip (rumA); spyRel = thiện cảm lost when a guest
+             catches her sending a servant to pry (dò la is not a deed: gossip only) */
+BAL.hg={on:1,decl:4,recv:2,feast:10,feastRel:6,feastKh:1,fact:65,must:{queen:1,re:"vâng chỉ|phụng mệnh|ý chỉ|có lệnh|theo lệnh|truyền gọi",rude:{danh:3}},
+ lingerTc:60,lingerOan:30,wit:{base:50,tc:.4,guest:15},ev:1,rum:1,spyRel:5};
+BAL.net.n.hgDecl={"Kiêu ngạo":2,"Nóng nảy":1.5,"Khiêm nhường":.5,"Ân cần":.5,"_":1};
 /* CHILD HARM ROAD (CONC-UP4, owner OD 30/11 ~13:25Z; jkharm.js): NPC consorts plot against the Emperor's children with the real acts (j8 kpoison / pond /
    kframe / ksab, musk on a known pregnancy), prepared + landed through the NPC mind road (plan, tell, caught, evidence, sentence), her children included (law 1).
    w      threat of a child to a schemer: son / dau base; × eldest (eldest living son), × heir (Thái tử), × (1 + momRank × mother rank / 7), × apt when the
