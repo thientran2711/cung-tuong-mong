@@ -86,7 +86,7 @@ function wkrTile(kind,r,l){const ok=r.lv<=l,a=ARTS.find(x=>x.k===WK[kind].a);con
   `<span class="kshp">${r.lv?`${a.n} bậc ${r.lv}`:"mọi bậc"}</span>`+
   `<button type="button" class="kbtn kshgo" ${A} data-kwrgo="1"${ok?"":` disabled title="${why}"`}>${ok?"Làm":"Chưa mở"}</button></div>`}
 function wkrBody(){const k=KWR.k,kinds=wkKindsOf(k).filter(x=>WKR[x]);const kind=kinds.includes(KWR.kind)?KWR.kind:kinds[0];KWR.kind=kind;const l=wkLv(S,k),a=ARTS.find(x=>x.k===k);
- const tabs=kinds.length>1?`<div class="pctabs kcattabs kshtabs" role="tablist">${kitTabRowHTML(kinds.map(x=>({k:x,label:WK[x].n,n:wkrOpen(S,x).length,tip:"món mở được"})),kind,"data-kwrtab")}</div>`:"";
+ const tabs=kinds.length>1?`<div class="pctabs kcattabs kshtabs" role="tablist">${kitTabRowHTML(kinds.map(x=>({k:x,label:WK[x].n,n:wkrOpen(S,x).length,tip:"món mở được",keep:true/* D-N6-ROWS: count = OPENED; the locked recipes still show in the tab */})),kind,"data-kwrtab")}</div>`:"";
  return `<div class="kshop kwr"><div class="kshl"><span class="kshm">Chọn làm gì trước: mỗi món một hình, phẩm càng cao càng tinh xảo. ${a.n} bậc ${l}: mở ${wkrOpen(S,kind).length}/${WKR[kind].length} món.</span></div>${tabs}`+
   `<div class="kshg">${WKR[kind].map(r=>wkrTile(kind,r,l)).join("")}</div></div>`}
 function wkrRefresh(){const el=document.querySelector("#modal .kshop.kwr");if(!el)return;const g=el.querySelector(".kshg"),st=g?g.scrollTop:0;el.outerHTML=wkrBody();const g2=document.querySelector("#modal .kshop.kwr .kshg");if(g2)g2.scrollTop=st}
