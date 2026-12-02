@@ -1403,3 +1403,4 @@ FOR MAIN 195: road-dialogue ready for the BIG rv — every main-road chapter wit
 - (02/12 ~01:00Z) FOREMAN B ROOT 5: B-RING-1 rolled (ctx ~45 %) after round 2 → ring-all 470da408 at qc B-QC-2; keeper OK ask routed to keeper 17. B-RING-1 ARCHIVED; successor only if qc/keeper/RV send items back (handover END of reports/b-ring-1.md). Seats 11/12.
 
 ★ READY TO PUSH ba9c62c8 review/kit-q-raw-rv10 = kit-q-raw 39bc6b45 (LB-1 check: FF of LIVE 7b45d484 ✓, 0 removed files ✓, files j63.js KIT.md test/kit-q-raw.js index.html sw.js, no CHANGE.txt lines; B-RV-10 PASS + B-QC-2 PASS; X08 'Dạo này' = local-build artefact, LIVE fails same). Push as-is, no restack needed.
+- (02/12 01:12Z) B-ACT-ART-1: a33058d8 (LIVE 7b45d484) KEEPER OK ×2 → qc B-QC-2 queued (~01:35Z). UI-tour before/after PDFs + scan JSON in dev/handover/reports/act-art/. Before/after table in reports/b-act-art-1.md: Fold NO SLOT 58→34 (rest = KPPB footer + nav), PLACEHOLDER 21→12, OVF 0→0.

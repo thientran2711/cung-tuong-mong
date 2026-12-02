@@ -8,3 +8,13 @@ KIT CHECK: reuses kitActCompactOn + kpActArt (KIT §6.3 compact act card, pictur
 - 23:20Z KIT REQUEST K-ACT-ART-KPPB (person-card footer Tìm gặp / Ghé cung, no art slot) → keeper ACCEPTED (picture slot on .kppb; keeper 16 holds it).
 - 23:58Z ART REQUEST → FOREMAN_C_STATUS (6 rows).
 - 00:15Z restacked on LIVE 918e1419 = 8f447b4f; ui-tour-states from review/ui-tour-hands 74f365d1.
+- 01:10Z UI tour (review/ui-tour-hands sections own-fac, own-inv-viec, own-q72, tabs; Fold + iPad; real CDN art; branch ACTS.json routed until the go-live CDN push): dev/handover/reports/act-art/ui-tour-before-LIVE-7b45d484.pdf · ui-tour-after-a33058d8.pdf; act-art-scan JSON live-*/br-* (LIVE 918e1419 / branch 8f447b4f; touched files identical on a33058d8).
+
+## Before / after (act-art-scan, filled life + Hoàng hậu life, every tab, sub-tab, person-card tab, pet-care dialog)
+| device | build | act buttons | REAL | PLACEHOLDER | NO SLOT | OVF |
+|---|---|---|---|---|---|---|
+| Fold 755x1000 | LIVE 918e1419 | 140 | 61 | 21 | 58 | 0 |
+| Fold 755x1000 | branch | 136 | 90 | 12 | 34 | 0 |
+| iPad 1180x820 | LIVE 918e1419 | 139 | 60 | 21 | 58 | 2 |
+| iPad 1180x820 | branch | 101 | 69 | 7 | 25 | 1 |
+(counts per run differ with the random world; iPad branch walk saw fewer views.) Branch NO SLOT = only the person-card footer Tìm gặp / Ghé cung (K-ACT-ART-KPPB, built by keeper 16 on review/kit-act-art-kppb, lands after) + «Đi làm: Hành sự» (navigation, keeper agreed). PLACEHOLDER = the Foreman C art list. OVF = the pre-existing LIVE «Nhờ … trả ân» .pcb.kpanec (reported to Foreman B as a LIVE fault).
