@@ -2,7 +2,6 @@
 SNADD({
 "Báo Cung chính ty bị mất đồ":"Báo Cung chính ty",
 "Báo Hàn lâm viện đổi đề":"Báo đổi đề",
-"Báo Tổng quản canh cửa":"Báo Tổng quản gác",
 "Bảo nó hỏi mẹ vì sao nghĩ vậy":"Hỏi mẹ vì sao",
 "Bảo {n1} báo ngay Lễ bộ":"Báo ngay Lễ bộ",
 "Bảo {n1} giữ đơn thêm ít ngày":"Giữ đơn thêm ngày",
@@ -215,7 +214,7 @@ SNADD({
 "Nhờ hắn đưa {n1} vào thành":"Nhờ đưa vào thành",
 "Nhờ học sĩ Hàn lâm giảng câu ấy":"Học sĩ giảng câu",
 "Nhờ học trò của cha chép":"Nhờ học trò chép",
-"Nhờ một Ngự sử xin cho chủ sự ấy hồi tị":"Nhờ Ngự sử hồi tị",
+"Nhờ một Ngự sử xin cho chủ sự ấy hồi tị":"Ngự sử hồi tị",
 "Nhờ người dò kẻ đốt":"Nhờ dò kẻ đốt",
 "Nhờ sĩ lâm dâng sớ xin tha":"Sĩ lâm dâng sớ",
 "Nhờ {dad} viết thư giải nghĩa":"Viết thư giải nghĩa",

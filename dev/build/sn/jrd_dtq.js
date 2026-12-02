@@ -249,7 +249,6 @@ SNADD({
 "Nhờ huynh trưởng đưa thẳng vào Hình bộ":"Đưa thẳng Hình bộ",
 "Nhờ mẹ dâng sổ tên lính cũ làm chứng":"Nhờ mẹ dâng sổ",
 "Nhờ mẹ niêm bằng gia ấn":"Nhờ mẹ niêm ấn",
-"Nhờ một Ngự sử xin cho chủ sự ấy hồi tị":"Nhờ Ngự sử hồi tị",
 "Nhờ người chép lại bức thư giả":"Nhờ chép thư giả",
 "Nhờ người dò ba tờ sớ":"Dò ba tờ sớ",
 "Nhờ người trong Hàn lâm viện viết sớ biện":"Nhờ Hàn lâm viết",
