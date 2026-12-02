@@ -51,10 +51,17 @@ FC.chips=function(p,short){const L=FC.list(p);return L.length?kitChips(L.map(c=>
 FC.loss=function(p){return FC.list(p===undefined?S:p).reduce((s,c)=>s+(c.sac||0),0)};
 /* Sắc lost by every condition, including the ones she cannot see on someone else (rules side); for HER = all of hers */
 FC.lossAll=function(p){/* RV-197c (law 4): the face conditions with the SAME d.sac jface's effSac subtracts + the scar MEASURED from effSac (FC.scarLoss: j70 + jveil veil grades) — never the fixed 2/3 copy; the veil item's own effect is wear, not a condition */let n=0;try{KIT_FACEFX.each(p,(d,st)=>{if(d.sac)n+=Math.round(d.sac(p,st)||0)})}catch(e){}try{if(p&&p.scar)n+=FC.scarLoss(p,typeof scarOf==="function"?scarOf(p):null)}catch(e){}return n};
-FC.sacNow=function(p){p=p||S;return Math.max(0,(p.sac||0)-FC.lossAll(p))};
+/* F-PNUM (B21 / B25, law 3 + law 4 ONE CORE): the Sắc she PLAYS WITH = effSac (j8 base + what she wears − face conditions − scar: the one value every roll reads).
+   The HUD, the «gốc» chip, every result card (j19 rkVal / rsnap) and the mirror card read THIS one number, so a worn piece «mặc: Sắc +2» moves the bar
+   and a «Vụng về» face's −5 shows on the card that made it. Old saves / no effSac: base − conditions as before. */
+FC.wear=function(p){try{const w=typeof wearBonus==="function"?wearBonus(p||S):null;return w?Math.round(w.sac||0):0}catch(e){return 0}};
+FC.sacNow=function(p){p=p||S;if(p===S){try{if(typeof effSac==="function"){const v=effSac(p);if(isFinite(v))return Math.max(0,Math.round(v))}}catch(e){}return Math.max(0,(p.sac||0)-FC.lossAll(p))}
+ /* another person (F-RV11 #1, law 6 / KK87): what SHE can see of her — base + what she wears − only the conditions that show (FC.loss); a hidden poison
+    (no chip) never moves the Sắc shown on that person's card, while effSac (her real Sắc in rolls) still counts it */
+ return Math.max(0,Math.round((p.sac||0)+FC.wear(p))-FC.loss(p))};
 /* the ONE Sắc text for every place that prints a person's Sắc (law 11 scan dev/test/kk87-fcond-scan.js): «59 · gốc 71» while a condition takes some off.
    For someone else only what she can SEE counts (a hidden poison never shows on their number). */
-window.sacShow=function(p){try{p=p||S;const base=Math.round(p.sac||0);const L=p===S?FC.lossAll(p):FC.loss(p);return L>0?`${Math.max(0,base-L)} · gốc ${base}`:base}catch(e){return p&&p.sac}};
+window.sacShow=function(p){try{p=p||S;const base=Math.round(p.sac||0);const v=FC.sacNow(p);return v<base?`${v} · gốc ${base}`:v/* «gốc N» only when lower (KK87); a worn piece raises the one number */}catch(e){return p&&p.sac}};
 /* the tap: her cure card, else the kit rule panel */
 FC.open=function(p,id){try{if(!S||S.dead)return;p=KIT_FACEFX.person(p)||p;const c=FC.list(p).find(x=>x.id===id);if(!c)return;
  if(p===S&&c.card){if(c.card==="ill"&&typeof illOpen==="function"){if(illOpen()!==false)return}
@@ -93,11 +100,11 @@ if(typeof renderHud2==="function"){const r0=renderHud2;renderHud2=function(){con
    el.insertAdjacentHTML("beforeend",`<button class="hc hot" data-hx="fc-${c.id}" data-kcond="${c.id}" data-kcp="me">${esc0(c.n.replace(/\s*\(.*\)$/,""))}${c.left?` <b>${c.left} tuần</b>`:""}</button>`)/* top bar: short (name · weeks); the tier, the why and the cure are one tap away */}}catch(e){console.error("fc hud",e)}return r}}
 /* ---------- part B: the HUD Sắc = what she plays with now (S.sac − conditions), the reason on tap (HXNOW.sac) ---------- */
 function fcSac(){try{const c=$("hud-sac");if(c&&typeof kitStatSet==="function"&&S&&!S.dead){const L=FC.lossAll(S),v=FC.sacNow(S);
- kitStatSet(c,v,{title:L?`Sắc ${v} (gốc ${S.sac}, ${FC.list(S).filter(x=>x.sac).map(x=>`${x.n.toLowerCase()} −${x.sac}`).join(", ")}) · chạm để xem đủ`:`Sắc ${v} · chạm để xem đủ`});c.classList.toggle("kfcdown",L>0)}}catch(e){}}
+ const W=FC.wear(S);kitStatSet(c,v,{title:L||W?`Sắc ${v} (gốc ${S.sac}${W?`, đồ đang mặc +${W}`:""}${L?", "+FC.list(S).filter(x=>x.sac).map(x=>`${x.n.toLowerCase()} −${x.sac}`).join(", "):""}) · chạm để xem đủ`:`Sắc ${v} · chạm để xem đủ`});c.classList.toggle("kfcdown",v<Math.round(S.sac||0))}}catch(e){}}
 FC.hudSac=fcSac;/* jk3 k3Hud (module scope) writes S.sac on every render / renderHUD / renderHud2: this runs right after each of them */
 for(const f of ["render","renderHUD","renderHud2"])try{const f0=window[f];if(typeof f0==="function")window[f]=function(){const r=f0.apply(this,arguments);fcSac();return r}}catch(e){}
-try{if(typeof HXNOW==="object"){const h0=HXNOW.sac;HXNOW.sac=function(){const R=(h0?h0.apply(this,arguments):null)||[];if(!S)return R;const L=FC.list(S).filter(x=>x.sac);if(!L.length&&!FC.lossAll(S))return R;
-  const rows=[["Sắc gốc",`${S.sac}`,"t"]];for(const c of L)rows.push([c.n,`Sắc −${c.sac} · còn ${c.left||"?"} tuần`,"r"]);rows.push(["Sắc lúc này",`${FC.sacNow(S)}`,"t"]);return R.concat(rows)}}}catch(e){}
+try{if(typeof HXNOW==="object"){const h0=HXNOW.sac;HXNOW.sac=function(){const R=(h0?h0.apply(this,arguments):null)||[];if(!S)return R;const L=FC.list(S).filter(x=>x.sac),W=FC.wear(S);if(!L.length&&!FC.lossAll(S)&&!W)return R;
+  const rows=[["Sắc gốc",`${S.sac}`,"t"]];if(W)rows.push(["Đồ đang mặc",`Sắc +${W}`,"g"]);for(const c of L)rows.push([c.n,`Sắc −${c.sac} · còn ${c.left||"?"} tuần`,"r"]);rows.push(["Sắc lúc này",`${FC.sacNow(S)}`,"t"]);return R.concat(rows)}}}catch(e){}
 (function(){const st=document.createElement("style");st.id="kfcond";st.textContent=`.kchip.kcond{cursor:pointer}#hud-sac.kfcdown .kstv{text-decoration:underline dotted var(--bad,#c23b22);text-underline-offset:3px}`;document.head.appendChild(st)})();
 })();
 /* kit sample page §28.8f: the chip for every condition kind (sample data, the real kit function) */

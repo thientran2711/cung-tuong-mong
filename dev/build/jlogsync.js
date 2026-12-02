@@ -32,7 +32,7 @@ const RX={};for(const [k,l] of LK)RX[k]=kRx(`(?<![\\p{L}\\d])(?:${LAB[k]||esc(l)
 /* the bổng lộc line's total "… = +23 bạc" (its items "+35 bạc · −9 bạc" are parts of it, not counted) */
 const RXB=/=\s*([+\-−])(\d+)\s*bạc/gu;
 const plain=h=>String(h==null?"":h).replace(/^<span class="ld">[^<]*<\/span>/,"").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ");
-const val=k=>S?(S[k]||0):0;
+const val=k=>S?(typeof rkVal==="function"?rkVal(k):(S[k]||0)):0;/* F-PNUM: the bar's value (Sắc = the Sắc she plays with), same reader as snapReal / every result card */
 function lsSnap(){const o={};for(const [k] of LK)o[k]=val(k);return o}
 /* tokens of her stats in reading order; skips someone else's ("nàng Sủng -10") and promises ("ít nhất Sủng +3") */
 function lsToks(t){const out=[];for(const [k] of LK){const re=RX[k];re.lastIndex=0;let m;while((m=re.exec(t))){const pre=t.slice(Math.max(0,m.index-2),m.index);if(/\p{L}\s$/u.test(pre)&&!/(?:^|\s)(?:ta|ngươi)\s$/u.test(t.slice(Math.max(0,m.index-7),m.index)))continue;
