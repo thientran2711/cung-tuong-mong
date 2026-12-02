@@ -74,6 +74,10 @@ function kcFix(){if(!S||!S.kc)return;S.kgt=cl(Math.round(S.kgt||0),0,100);S.kap=
 function kcAf(m,n){if(m){m.af+=n;if(n<0)spAdd(m,"oan",Math.round(-n/2))}}
 function kcMonthsLeft(){return (KC.ty-S.year)*12+(KC.tm-S.month)}
 function kcTitle(){return `Tiểu thư ${KCDAD[S.origin.k][1]}`}
+/* E2-TUNU-ENTRY-2 (RV-E2-62 FAIL 1): the identity card with the home road picked (j32 rankPreHome, before «Nhận thân phận») speaks the home words already —
+   the same wrappers as at home (header, rkName, rkOfFace, pMe, kitName) so the word before the accept = the word after. kcMeWord = jroad8 ROAD8_LAB «me». */
+function kcPreHome(){try{return !!(S&&!S.kc&&typeof rankPreHome==="function"&&rankPreHome(S))}catch(e){return false}}
+function kcMeWord(){try{const d=typeof kc2D==="function"?kc2D():"";return (typeof placeW==="function"&&placeW("me",d==="dan"?"kc:dan":d?"kc:nc":"kc"))||"Tiểu thư"}catch(e){return"Tiểu thư"}}
 function kcEndTag(){return `${kcTitle()} · ngoài cung`}/* KC-TITLE-DUP: the end line names the title once (was «Tiểu thư ngoài cung · Tiểu thư …») */
 /* KC LORE: at home she is a Tiểu thư in every dialog and card (pMe() said "Đáp ứng", the palace rank she does not hold yet) */
 (function(){const p0=pMe;pMe=function(){const f=p0.apply(this,arguments);try{if(isKc()&&kcLore())f.rw="Tiểu thư"}catch(e){}return f}})();
@@ -92,17 +96,25 @@ function kcFreeFid(role,pref){const U=new Set(figUsed());const ch=(typeof BAL!==
 
 /* ---------- start: the identity card choice, then the home life ---------- */
 function kcPick(){return (S&&S.kcPick)||"cung"}
+/* E2-TUNU-ENTRY B4: the ranks the selection can really give her (selxRank: origin −1 / same / +1, clamped; a princess's +1 needs Sắc) in words, low → high */
+function kcSelRanks(){try{if(typeof selxRank!=="function")return[];const o={k:S.origin.k,r0:S.origin.r||0};const L=[-1,0,1].map(st=>selxRank({sac:st>0?BAL.selx.hoaThanSac:0},st,o));
+ return [...new Set(L)].sort((a,b)=>a-b).map(r=>RANKS[r].n)}catch(e){return[]}}
+function kcSelPromise(){const L=kcSelRanks();const w=L.length?L.join(" hay "):RANKS[(S.origin&&S.origin.r)||0].n;
+ if(typeof selxHoaThan==="function"&&selxHoaThan(S.origin.k))return{t:`sang Đại Hy ngay; lễ ra mắt định ngươi được phong ${w}`,k:""};
+ return{t:`vào cung ngay làm tú nữ; qua ba ngày tuyển chọn thì được phong ${w}`,k:typeof selxLossW==="function"?selxLossW():""}}
 function kcPathHTML(){const k=kcPick();const lock=!!window.__kcO;const r0=RANKS[(S.origin&&S.origin.r)||0].n;
  /* OB-KIEP (owner 25/11 ~22:40Z «đọc khó hiểu quá ... câu nào mình nói nó cũng hiểu»): every item is ONE plain sentence (no «,» inside an item: the
     kit splits a value at «;» and «,»); a loss / risk never sits under «thành» (the fallen house of a tội thần was shown as a gain); «Phúc duyên khi qua
     tuyển tú» says what it gives. The kit shows a long list one item per line (KIT §6.6). */
- const r1=(S.origin&&S.origin.r)?`được phong tối đa tới ${r0} (định ở kỳ tuyển chọn)`:`được phong ${r0}`;
+ /* E2-TUNU-ENTRY B4 (law 3 shown = applied; OD 23/11 ~22:53Z + ~23:25Z): «Vào cung ngay» = she enters as a TÚ NỮ, meets the three selection days, and only
+    the sắc phong gives her rank: origin −1 / same / +1 (cap BAL.selx.cap, jselx selxRank, ONE CORE) — or ban hoa (the life ends). Was «được phong Đáp ứng». */
+ const r1=kcSelPromise();
  const fall=!!(S.origin&&S.origin.k==="td"&&kcLore());
  const G=["hai năm ở nhà học tài nghệ để nâng Tư chất",fall?"một tỳ nữ hồi môn một lòng theo hầu":"hồi môn cùng một tỳ nữ hồi môn một lòng theo hầu",fall?"thế lực nhà cha đỡ lưng những năm còn ở nhà":"thế lực nhà cha đỡ lưng",
   "biết trước tin tức về các phi tần trong cung","qua tuyển tú có thể được phong tới Quý nhân","có thể gặp thanh mai trúc mã và mở ra những kết cục hiếm ngoài cung",
   "qua mỗi vòng tuyển tú được thêm Phúc duyên","vào cung mang theo hành trang những năm ở nhà (Danh, Tư chất, người đã biết)"];
  const B=["muộn hai năm mới vào cung (khi đã hai mươi tuổi)"].concat(fall?["nhà cha sụp đổ đúng ngày ngươi vào cung (hồi môn bị tịch thu)"]:[]);
- const O=[["cung","Vào cung ngay",`thành: vào cung ngay; ${r1}; có thêm khoảng hai năm trong cung để thăng phẩm · hỏng: không có hồi môn; không biết trước gì về các phi tần; không có cơ duyên ngoài cung`],
+ const O=[["cung","Vào cung ngay",`thành: ${r1.t}; có thêm khoảng hai năm trong cung để thăng phẩm · hỏng: không có hồi môn; không biết trước gì về các phi tần; không có cơ duyên ngoài cung${r1.k?` · kèm: ${r1.k}`:""}`],
   ["nha","Ở nhà chờ tuyển tú",`thành: ${G.join("; ")} · hỏng: ${B.join("; ")} · kèm: có thể bị trả thẻ bài (trượt tuyển tú) hay bị ép gả; kế mẫu và thứ muội có thể ngáng chân; có thể mất mạng khi còn ở nhà`]];
  return `<div class="kpsec kkcp"><h4 class="kpst">${typeof kitGloss==="function"?kitGloss("Con đường"):"Con đường"}</h4><div class="opts kcpo">`+
   O.map(([x,n,l])=>`<button type="button" class="opt${x===k?" ksel":""}" data-kcp="${x}" aria-pressed="${x===k}"${lock?" disabled":""}>${n}<small>${l}</small></button>`).join("")+`</div></div>`}
@@ -115,7 +127,7 @@ function kcCardHome(m){try{return !!(m&&m.nl&&S&&S.origin&&!S.srv&&!(typeof isSr
  try{if(home){const ti=$("mb")&&$("mb").querySelector(".kpidn .kti");if(ti)ti.textContent=kcTitle()}}catch(e){}
  try{if(!(m&&m.nl)||!S||typeof NLP==="undefined"||!NLP||!kcOk(S.origin.k))return;const mb=$("mb");if(!mb||mb.querySelector(".kkcp"))return;
  const w=document.createElement("div");w.innerHTML=kcPathHTML();const sec=w.firstElementChild;/* r3 (kit-fit, reviewer: name + age line lost on the identity card): j86 wraps the card body in .kpscroll with ONLY Nhận / Đổi pinned below it; the road cards belong in that scroll area (they sat between the two as a 300 px block and left it 106 px) */const sc=mb.querySelector(":scope > .kpscroll");const at=(sc||mb).querySelector(":scope > .kpick")||(sc?null:mb.querySelector(":scope > .kpopts"));if(at)at.parentNode.insertBefore(sec,at);else (sc||mb).appendChild(sec)}catch(e){console.error("jkc card",e)}}})();
-$("modal").addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button[data-kcp]");if(!b)return;e.preventDefault();e.stopPropagation();if(b.disabled||!S||typeof NLP==="undefined"||!NLP)return;S.kcPick=b.dataset.kcp;try{nlCard()}catch(x){console.error(x)}},true);
+$("modal").addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button[data-kcp]");if(!b)return;e.preventDefault();e.stopPropagation();if(b.disabled||!S||typeof NLP==="undefined"||!NLP)return;S.kcPick=b.dataset.kcp;/* E2-TUNU-ENTRY-2 (RV-E2-62 FAIL 1): the header follows the road at once (it kept «Tú nữ» while the card turned «Tiểu thư …») */try{render()}catch(x){console.error(x)}try{nlCard()}catch(x){console.error(x)}},true);
 (function(){const a0=nlAccept;nlAccept=function(){const was=typeof NLP!=="undefined"&&NLP;const W=window.COOPW;
  /* co-op: jcoopworld sends her new life right after the accept; hold it until the home life is built, then send that one */
  const hold=!!(W&&W.on&&was);if(hold)W.holdMe=true;let r;
@@ -193,8 +205,8 @@ function kcVisit(k){const ppl=[];for(const m of kcHere(k)){if(/^ban/.test(m.r)&&
 (function(){const g0=figFor;figFor=function(p,kind){try{if(p&&p.kind==="kc"&&S&&S.kc&&!p.man){const m=kcF(p.fid);if(m&&m.r!=="ty")return kcPor(m,kind==="por"?"por":"fig")}}catch(e){}return g0.apply(this,arguments)}})();
 (function(){const c0=consorts;consorts=function(){const L=c0.apply(this,arguments);return isKc()?L.filter(p=>p!==S):L}})();
 (function(){const r0=rivalsBuoi;rivalsBuoi=function(){if(isKc())return kcW(()=>r0.apply(this,arguments))||"";return r0.apply(this,arguments)}})();
-(function(){const r0=rkOfFace;rkOfFace=function(kind,o){if(o===S&&isKc())return["c0","Tiểu thư"];return r0.apply(this,arguments)}})();
-(function(){const r0=rkName;rkName=function(p){if(p===S&&isKc())return"Tiểu thư";return r0.apply(this,arguments)}})();
+(function(){const r0=rkOfFace;rkOfFace=function(kind,o){if(o===S&&(isKc()||kcPreHome()))return["c0","Tiểu thư"];return r0.apply(this,arguments)}})();
+(function(){const r0=rkName;rkName=function(p){if(p===S&&(isKc()||kcPreHome()))return"Tiểu thư";return r0.apply(this,arguments)}})();
 /* stage person tap: the person's acts are her cards (Gia tộc); the stage only names who is there */
 (function(){const t0=talkOpts;talkOpts=function(p){if(p&&p.kind==="kc")return isKc()?kcTalk(p):[];return t0.apply(this,arguments)}})();
 function kcTalk(p){const A=[];const m=kcF(p.fid);const all=deck.map((a,i)=>[a,i]).filter(([a])=>a.who===(m?m.id:"ftm"));
@@ -633,7 +645,7 @@ const KCTABS={act:"Khuê phòng",go:"Dư đồ",rv:"Gia tộc",staff:"Giao du",a
 const KCG={act:"khue",rv:"fam",staff:"soc",art:"art",kid:"mail"};
 (function(){const r0=render;render=function(){/* unknown keys at home: jroad8 */const r=r0.apply(this,arguments);
  try{if(typeof tabsFitR==="function")tabsFitR();if(isKc()){kcHud();document.querySelectorAll("#tokens > p.empty").forEach(e=>e.remove());/* the scene line already says "Không gặp ai" */
-}kcChipPaint()}catch(e){console.error(e)}return r}})();
+}else if(kcPreHome()){const r=$("me-r");if(r)r.textContent=kcTitle()}kcChipPaint()}catch(e){console.error(e)}return r}})();
 function kcHud(){const r=$("me-r");if(r)r.textContent=kcTitle();const e=$("hud-sung");if(e){const sm=e.querySelector("small");if(sm){if(sm.dataset.ko0==null)sm.dataset.ko0=sm.innerHTML;sm.innerHTML=sm.dataset.ko0.replace(/Sủng|Chủ tin/,"Gia thanh")}const sp=e.querySelector("span");if(sp)sp.textContent=S.kgt;const u=e.querySelector("u");if(u)u.style.width=S.kgt+"%";e.title=HX.kgt}}
 (function(){const r0=renderHud2;renderHud2=function(){const r=r0.apply(this,arguments);try{if(isKc())kcHud2()}catch(e){console.error(e)}return r}})();
 /* #hud2 = the state cells the k3 top bar reads (rule glosses on tap): her home numbers instead of the palace ones */
