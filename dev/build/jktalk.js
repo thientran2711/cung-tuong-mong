@@ -20,7 +20,10 @@
      dialog box (§93.3 kitDlgBox, kit ✕ kitXAdd); closing it goes back to the same line;
    - tap / Enter / Space = finish the typing line, the next tap = the next line («▸» while more remain); nothing is cut or shrunk (a long line scrolls inside its box);
    - calm / reduced motion = whole line at once. Geometry knobs KIT_TALK (layout px like KIT_STAGE); speed = BAL.kdlg.msWord (§95, law 4). */
-const KIT_TALK={bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,minH:64/* the least a dimmed box keeps when the speaker needs the room (its label + a line) */,pad:10,midMin:340/* iPad: the boxes go BETWEEN the figures when that gap is this wide */,faceK:.24/* face = the top share of a painted figure the boxes keep clear of (one page) */,holdMax:180000/* a held scene never outlives 3 min without its card */,dim:.68/* opacity of the box of the one NOT speaking (still readable) */,fade:200};
+const KIT_TALK={bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,minH:64/* the least a dimmed box keeps when the speaker needs the room (its label + a line) */,pad:10,midMin:340/* iPad: the boxes go BETWEEN the figures when that gap is this wide */,faceK:.24/* face = the top share of a painted figure the boxes keep clear of (one page) */,holdMax:180000/* a held scene never outlives 3 min without its card */,dim:.68/* opacity of the box of the one NOT speaking (still readable) */,fade:200,
+ /* r11 TWO-BOX OLD LAYOUT (owner OD 02/12 ~13:10Z + OD:L2289): the RIGHT person = HALF BODY at the bottom-right — her picture is k × the full-figure height and only
+    the top `show` share of it stands above the layer bottom (the layer clips the legs); [one page, two pages] */
+ half:{k:[1.18,1.42],show:[.56,.52]},maxW:[9999,760]/* box L widest [one page, two pages] (iPad: a short line never runs the whole stage) */};
 function ktalkIp(){try{return kitView().pages===2?1:0}catch(e){return document.documentElement.classList.contains("kv2")?1:0}}
 function ktalkStill(){try{return typeof kitHandStill==="function"?kitHandStill():(typeof kscnCalm==="function"&&kscnCalm())}catch(e){return false}}
 /* the speaker label = THE ONE kit rank + name entry (KIT 48.6 kitRankName → kitNameRank, OD L2429; keeper B-KIT-ROWS-5 15:55Z (5)): who = a person object
@@ -59,11 +62,18 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
   T.tap=()=>{if(T.dead||T.ended||T.fullOn)return false;if(T.cur&&!T.cur.done){T.cur.finish();return true}next();return true};
   /* the room is shared by need, not cut in two halves: the SPEAKER's box takes its whole line (up to the room less a dimmed sliver of the other), the other box the rest
      (a short room on iPad between the plaque and the hand: before, the half cap hid «Xem thêm» and cut the line); label + «Xem thêm» never scroll away (only the text scrolls) */
-  T.fit=()=>{const b=T.box;if(!b)return;const g=KIT_TALK.gap,H=Math.max(112,b.h),mn=KIT_TALK.minH;const nat=x=>{if(x.hidden)return 0;const m=x.style.maxHeight;x.style.maxHeight="none";const h=x.offsetHeight;x.style.maxHeight=m;return h};
+  /* r11 TWO-BOX OLD LAYOUT (box.two, from kitTalk.two): the LEFT person's box TOP-RIGHT (right of the full-body left figure, above the right figure's head); the RIGHT
+     person's box DIRECTLY UNDER it (top = left box bottom + gap), left of the half-body right figure — no gap, never over a figure (owner OD 02/12 ~13:10Z) */
+  T.fit2=()=>{const b=T.box,t=b.two,g=KIT_TALK.gap,mn=KIT_TALK.minH;B.l.style.maxHeight=Math.max(mn,Math.round(t.lBot-b.y))+"px";
+   const rt=B.l.hidden?b.y:B.l.offsetTop+B.l.offsetHeight+g;B.r.style.top=Math.round(rt)+"px";B.r.style.maxHeight=Math.max(mn,Math.round(b.y+b.h-rt))+"px"};
+  T.fit=()=>{const b=T.box;if(!b)return;if(b.two)return T.fit2();const g=KIT_TALK.gap,H=Math.max(112,b.h),mn=KIT_TALK.minH;const nat=x=>{if(x.hidden)return 0;const m=x.style.maxHeight;x.style.maxHeight="none";const h=x.offsetHeight;x.style.maxHeight=m;return h};
    const nl=nat(B.l),nr=nat(B.r);if(nl+nr+g<=H){B.l.style.maxHeight=B.r.style.maxHeight=H+"px";return}
    const cur=T.i>=0&&lines[T.i]&&lines[T.i].side==="r"?"r":"l",a=cur==="r"?B.r:B.l,o2=cur==="r"?B.l:B.r,na=cur==="r"?nr:nl,no=cur==="r"?nl:nr;
    const ha=Math.min(na,H-g-(no?Math.min(no,mn):0));a.style.maxHeight=ha+"px";o2.style.maxHeight=Math.max(Math.min(no,mn),H-g-ha)+"px"};
-  T.place=b=>{if(!b)return;T.box=b;const w=Math.round(b.w*KIT_TALK.bw[ip]),half=Math.max(56,Math.floor((b.h-KIT_TALK.gap)/2));
+  T.place=b=>{if(!b)return;T.box=b;if(b.two){const t=b.two;Object.assign(B.l.style,{left:Math.round(t.lx)+"px",top:Math.round(b.y)+"px",bottom:"",width:Math.round(t.lw)+"px"});
+    Object.assign(B.r.style,{left:Math.round(t.rx)+"px",bottom:"",width:Math.round(t.rw)+"px"});T.fit();
+    [B.l,B.r].forEach(x=>{const wv=x.querySelector(":scope>.ktalk-who");if(x.__ln&&x.__ln.side!=="n"&&!wv.textContent.trim())ktalkWhoSet(wv,x.__ln)});return T.named()}
+   B.l.style.bottom="";B.r.style.top="";const w=Math.round(b.w*KIT_TALK.bw[ip]),half=Math.max(56,Math.floor((b.h-KIT_TALK.gap)/2));
    Object.assign(B.l.style,{left:Math.round(b.x)+"px",top:Math.round(b.y)+"px",width:w+"px",maxHeight:half+"px"});
    Object.assign(B.r.style,{left:Math.round(b.x+b.w-w)+"px",bottom:Math.round((host.clientHeight||0)-(b.y+b.h))+"px",width:w+"px",maxHeight:half+"px"});T.fit();
    [B.l,B.r].forEach(x=>{const wv=x.querySelector(":scope>.ktalk-who");if(x.__ln&&x.__ln.side!=="n"&&!wv.textContent.trim())ktalkWhoSet(wv,x.__ln)});T.named()};
@@ -103,11 +113,24 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
      Its face cards stay the hand IN the held scene (OD 26/11 ~18:15Z «same scene»). A real person / group picker (kind "ring" / "group") keeps its own part, as
      K-TALK-CARD says. kitTalkHolds(m) is the ONE test (jkring reads it). */
 function kitTalkHolds(m){try{return !!(m&&m.evTalk===1&&typeof kitKind==="function"&&kitKind(m)==="hand")}catch(e){return false}}
-kitTalk.room=function(L){const g=L.g||{w:L.clientWidth,H:L.clientHeight},W=g.w,H=g.H,ip=ktalkIp(),R=L.getBoundingClientRect();let midL=0,midR=W,faceBot=0;
- (L.figs||[]).forEach((f,i)=>{const r=f.getBoundingClientRect(),ob=f.ob||{l:.1,r:.9,t:0,b:1},l=r.left-R.left+ob.l*r.width,rr=r.left-R.left+ob.r*r.width,t=r.top-R.top+ob.t*r.height,h=(ob.b-ob.t)*r.height;
-  if(i===0)midL=Math.max(midL,rr);else midR=Math.min(midR,l);faceBot=Math.max(faceBot,t+h*KIT_TALK.faceK)});
- const p=KIT_TALK.pad;if(ip&&midR-midL>=KIT_TALK.midMin)return{x:Math.round(midL+p),y:p,w:Math.round(midR-midL-2*p),h:H-2*p};
- const y=Math.round(Math.min(H*.5,Math.max(p,faceBot+6)));return{x:Math.round(W*.04),y,w:Math.round(W*.92),h:H-y-p}};
+/* r11 TWO-BOX OLD LAYOUT — the ONE geometry of the two boxes (every host: kitTalk.room for a kitScene, jkstage kstgTalkPlace for the §102 stage):
+   c = {W, y0, y1 (the room's top / bottom), l (left figure painted RIGHT edge), r (right figure painted LEFT edge), rt (right figure painted TOP = head)} layer px
+   → {x,y,w,h, two:{lx,lw,lBot,rx,rw}}: box L from l to the layer's right edge, its bottom above the right figure's head; box R from l to r, under box L */
+kitTalk.two=function(c){const p=KIT_TALK.pad,g=KIT_TALK.gap,x=Math.round(c.l+p),lw=Math.max(160,Math.min(KIT_TALK.maxW[ktalkIp()],Math.round(c.W-p-x))),rw=Math.max(160,Math.round(c.r-p-x));
+ return{x,y:Math.round(c.y0),w:lw,h:Math.max(KIT_TALK.minH*2,Math.round(c.y1-c.y0)),two:{lx:x,lw,lBot:Math.round((c.rt!=null?c.rt:c.y1)-g),rx:x,rw:Math.min(rw,lw)}}};
+/* the half-body place of the RIGHT figure (r11): fh = the full-figure height → {fh, top} of her picture in a layer of height H */
+kitTalk.half=function(fh,H){const ip=ktalkIp(),K=KIT_TALK.half,h=Math.round(fh*K.k[ip]);return{fh:h,top:Math.round(H-h*K.show[ip])}};
+/* the two figures of a scene hug the layer edges (painted left of the left person at pad, painted right of the right person at W − pad), as on the §102 stage —
+   the boxes get the whole room between them (a centred cx left a 110 px slit on Fold) */
+kitTalk.hug=function(L){try{const W=(L.g&&L.g.w)||L.clientWidth,p=KIT_TALK.pad;(L.figs||[]).slice(0,2).forEach((f,i)=>{const ob=f.ob||{l:.1,r:.9},fw=f.offsetWidth;if(!fw)return;
+  const x=i===0?Math.round(p-ob.l*fw):Math.round(W-p-ob.r*fw);if(Math.abs(x-f.offsetLeft)>1)f.style.left=x+"px"})}catch(e){}};
+kitTalk.room=function(L){const g=L.g||{w:L.clientWidth,H:L.clientHeight},W=g.w,H=g.H;let l=0,r=W,rt=null;kitTalk.hug(L);
+ /* the figures' LAYOUT place (offset box, layer px), never their entrance transform (a figure still walking in measured 50 px off) */
+ (L.figs||[]).forEach((f,i)=>{const fx=f.offsetLeft,fy=f.offsetTop,fw=f.offsetWidth,fh=f.offsetHeight,ob=f.ob||{l:.1,r:.9,t:0,b:1};
+  if(i===0)l=Math.max(l,fx+ob.r*fw);else{r=Math.min(r,fx+ob.l*fw);const t=fy+ob.t*fh;rt=rt==null?t:Math.min(rt,t)}});
+ const p=KIT_TALK.pad;return kitTalk.two({W,y0:p,y1:H-p,l,r,rt})};
+/* a figure that arrives late (picture decoded after the talk opened) changes its painted box: the two boxes re-lay on the new geometry (r11, Fold scene probe) */
+kitTalk.track=function(L,T){try{(L.figs||[]).forEach(f=>{if(f.complete&&f.naturalWidth)return;f.addEventListener("load",()=>setTimeout(()=>{try{if(!T.dead&&T.el.isConnected&&T.box&&T.box.two&&!T.box.held)T.place(kitTalk.room(L))}catch(e){}},160),{once:true})})}catch(e){}};
 kitTalk.play=function(Sc,o){o=o||{};const L=Sc.L,ppl=o.people||[];let ended=false;
  const lab=s=>{const q=ppl[s]||{};return q.person||q.who||q.name||""};
  const lines=(o.lines||[]).filter(l=>l&&String(l.text||"").trim()).map(l=>{const s=l.side===0||l.side===1?l.side:null;return{side:s===0?"l":s===1?"r":"n",fig:s,focus:!!l.focus&&s!=null,who:s==null?"":(lab(s)||l.who||""),text:String(l.text)}});
@@ -117,7 +140,7 @@ kitTalk.play=function(Sc,o){o=o||{};const L=Sc.L,ppl=o.people||[];let ended=fals
  const done=()=>{if(ended)return;ended=true;off();try{typeof kitScene.unfocus==="function"&&kitScene.unfocus(L)}catch(e){}try{o.onDone&&o.onDone()}catch(e){console.error("kitTalk.play onDone",e)}};
  const tap=e=>{if(ended||!T)return;if(e&&e.target&&e.target.closest&&e.target.closest(".kmend,button,.ktalk-full"))return;if(T.fullOn)return;if(T.ended)return done();T.tap()};
  const key=e=>{if(ended||!T||!T.ended||T.fullOn||!/^(Enter| )$/.test(e.key))return;const a=document.activeElement;if(a&&a.matches&&a.matches("input,textarea,select,button"))return;e.preventDefault();done()};
- T=kitTalk.open(L,{lines,box:o.box||kitTalk.room(L),light:lit,onLine,at:o.at|0});/* K-TALK-AT: lines already read stand in their boxes (+ «Xem thêm») */L.__ktalk=T;
+ T=kitTalk.open(L,{lines,box:o.box||kitTalk.room(L),light:lit,onLine,at:o.at|0});/* K-TALK-AT: lines already read stand in their boxes (+ «Xem thêm») */L.__ktalk=T;if(!o.box)kitTalk.track(L,T);
  L.addEventListener("click",tap);document.addEventListener("keydown",key);
  return{skip:()=>tap(),stop:()=>{ended=true;off();try{T.destroy()}catch(e){}lit(null)},get index(){return T?T.i:-1},talk:T}};
 kitTalk.hold=function(Sc,o){o=o||{};const L=Sc&&Sc.L;if(!L)return{release(){}};const card=o.card||null,T=L.__ktalk;let gone=false,sig="",raf=0,tmax=0,gObs=null;
@@ -134,7 +157,7 @@ kitTalk.hold=function(Sc,o){o=o||{};const L=Sc&&Sc.L;if(!L)return{release(){}};c
   const R=L.getBoundingClientRect(),b0=kitTalk.room(L);let y=b0.y,bt=b0.y+b0.h;
   if(k&&k.getClientRects().length){const kr=k.getBoundingClientRect();y=Math.max(y,Math.round(kr.bottom-R.top+6))}
   if(g&&g.getClientRects().length){const gr=g.getBoundingClientRect(),cs=[...g.querySelectorAll(":scope>button.kopt")],ot=cs.length?Math.min(...cs.map(c=>c.offsetTop)):0;bt=Math.min(bt,Math.round(gr.top+ot-R.top-KIT_TALK.pad))}
-  const b={x:b0.x,y,w:b0.w,h:Math.max(KIT_TALK.minH*2,bt-y)},s2=[b.x,b.y,b.w,b.h].join();if(s2!==sig){sig=s2;T.place(b)}}catch(e){console.error("kitTalk.hold",e)}};
+  const b={x:b0.x,y,w:b0.w,h:Math.max(KIT_TALK.minH*2,bt-y),two:b0.two,held:1},s2=[b.x,b.y,b.w,b.h].join();if(s2!==sig){sig=s2;T.place(b)}}catch(e){console.error("kitTalk.hold",e)}};
  const kick=()=>{if(!gone&&!raf)raf=requestAnimationFrame(check)};
  try{const M=document.getElementById("modal");if(M){mo.observe(M,{attributes:true,attributeFilter:["hidden","class"],childList:true,subtree:true});if(ro){const d=M.querySelector(".dlg");if(d)ro.observe(d)}}
   mo.observe(document.body,{childList:true});const r=document.getElementById("rtoast");if(r)mo.observe(r,{attributes:true,attributeFilter:["hidden","class"]});if(L.parentNode&&L.parentNode!==document.body)mo.observe(L.parentNode,{childList:true})}catch(e){console.error("kitTalk.hold",e)}
@@ -179,8 +202,9 @@ try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§95.6",title:"kit
 window.ktalkSample=ktalkSample;
 /* KIT PAGE §95.7: a REAL dialogue scene through the scene call (kitScene + kitTalk.play), then kitTalk.hold keeps it under the REAL card (Lời nhờ, evTalk:1 → Bàn bài) */
 function ktalkSceneSample(){try{if(typeof S==="undefined"||!S||typeof liveRivals!=="function"||typeof kitScene==="undefined")return;const v=liveRivals().find(r=>r.alive&&!r.out);if(!v)return;Q.length=0;
- const M=document.getElementById("modal");if(M)M.hidden=true;const Sc=kitScene.open({intro:0}),g=Sc.L.g,fh=Math.round(g.H*.86);
- Promise.all([Sc.fig(v,{cx:g.w*.2,top:g.H-fh,fh,z:2}),Sc.fig(S,{cx:g.w*.8,top:g.H-fh,fh,z:3})]).then(()=>{Sc.show();
+ const M=document.getElementById("modal");if(M)M.hidden=true;const Sc=kitScene.open({intro:0}),g=Sc.L.g,fh=Math.round(g.H*(((BAL.dlgs||{})[ktalkIp()?"ipad":"fold"]||{}).fh||.86))/* the dialogue scene's own figure height (BAL.dlgs, law 4) */,
+ hb=kitTalk.half(fh,g.H);
+ Promise.all([Sc.fig(v,{cx:g.w*.2,top:g.H-fh,fh,z:2}),Sc.fig(S,{cx:g.w*.8,top:hb.top,fh:hb.fh,z:3})]).then(()=>{Sc.show();
   kitTalk.play(Sc,{people:[{name:v.name,person:v,side:"L",box:"top"},{name:S.name,person:S,side:"R",box:"bottom"}],log:true,
    lines:[{side:null,text:"Chiều tà, gió thổi qua hành lang, mang theo mùi trầm nhè nhẹ."},{side:0,text:"Muội muội, đêm qua ta mất ngủ cả đêm. Lệnh bà Hoàng hậu giao ta chép kinh Phật trước lễ Vu Lan, mà tay ta đau chẳng cầm nổi bút."},
     {side:1,text:"Tỷ tỷ đừng lo lắng quá. Tỷ cứ nói rõ, muội giúp được gì thì giúp."},{side:0,text:"Nếu muội chịu chép thay ta vài quyển, ta xin ghi ơn muội suốt đời."}],
