@@ -17,3 +17,13 @@ Merge on LIVE 6c72039e = review/kit-ef-nbsp-rv16 c9f2eca8 (built-only conflict i
 Perf read (Foreman B c3 condition met: LIVE fails the same ceilings in the same run, medians within noise): QC-4's render +21 % does not repeat (+3.6 %); tab/buổi/tasks medians BETTER than LIVE; delta is one regex in kaPlain + NBSP in j19 marks — no per-frame work.
 Laws touched: 4 (no number typed; band marks from BAL as before) ✔ · 7 (cổ trang words unchanged) ✔ · 9 (kit unit rule) ✔ · 11 (every card face / row family via kaPlain + kNwMk) ✔ · 12 (Fold + iPad LOOKED) ✔.
 ### VERDICT: ★ PASS → LAND READY review/kit-ef-nbsp-rv16 c9f2eca8 (ancestor = LIVE 6c72039e) → FOREMAN B c3 + LB-1.
+
+## REVIEW 8 — TEST-ONLY review/test-coop-making-ring a35453c9 (B-COOP-N14-1; no QC seat, test-only)
+PRIORITY #1 CHECK: Foreman B c3 ruling 02/12 ~14:10Z (thin-g week-3 stall = lb1-42 ring-all × W8 harness gap) | LIVE lib/coop-clear.js SCN + MAKING | review/lb1-43 jhcring hcOpen (kitRing.cur.hc) | claims B-RV-16.
+KIT CHECK: no UI, no game code (dev/test/lib/coop-clear.js 2 lines + new dev/test/coop-making-ring.js); FF of LIVE 6c72039e.
+| check | result |
+|---|---|
+| coop-making-ring on lb1-43 66064adc build (has jhcring), Fold 755x1000 + iPad 1180x820 | ALL PASS 9/9: picker open (cls «kscn kring kring-yield», #next «Sang buổi» enabled under it) · OLD lib making/scn true (fault shown) · NEW false, no leak · control fake .kscn → NEW true · 0 page errors |
+| semantics on LIVE (no jhcring): hcV needs kitRing.cur.hc → always false → SL() == querySelector('.kscn'), leak count path same | unchanged by reading ✔ (probe on the LIVE build just waits for a picker that does not exist — expected) |
+| not weakened | every other .kscn, the card ring (kitRing.cur is single: card ring and hc picker exclusive), #modal.kstg stage still count; the «Tuần mới» kstg + picker week-3 stop still waits = correct (sent to the ring owner as a possible game gap, not this unit) |
+### VERDICT: ★ PASS → LAND READY review/test-coop-making-ring-rv16 a35453c9 (= author sha, FF of LIVE 6c72039e, test-only) → LB-1 / folds with lb1-43-union (it only matters once jhcring lands).
