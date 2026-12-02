@@ -1996,3 +1996,4 @@ Both QUICKCHECK PASS. Read: with the unit's function as a no-op the same build i
  • ★ 24c3543c review/lb1-51 = K-PDLG-PIC r3 (b297c0b5 content) — SUPERSEDES b297c0b5.
  • ★ a192aa13 review/lb1-52 = K-PIC-LADDER + K-END-FIT r5 + folded JOB 7 (lb1-49 content; land TOGETHER, never the ladder alone) — SUPERSEDES 2f0f1362.
  Order note: all three are siblings FF of 89c2845f → whichever MAIN pushes first, LB-1 restacks the others built-only (jpdlg.js/KIT.md overlap between lb1-51 and lb1-52 auto-merges). r11 ec31c2c2 NOT restacked yet (waits sếp LOOK).
+- (02/12 ~22:20Z) FOREMAN B c7: LB-1 restacks on LIVE 89c2845f — lb1-50 de7c1442 (= lb1-48), lb1-51 24c3543c (= pdlg-pic-r3), lb1-52 a192aa13 (= lb1-49); all FF, 0 removed, delta md5-identical; «perf on 89c2845f pending»: QC-2b ×3 on lb1-50 then lb1-51, QC-5 ×3 on lb1-52. r11 restack after sếp LOOK.
