@@ -19,3 +19,35 @@ Proof (served from LIVE 0f13127a, http.server :8801):
 Intermediate runs on db05d4d5's parents (strict stuck without the settle/no-hit fixes) failed tut-replay + ton-exact with stuck «Ngày thứ nhất — Nhập cung» — that is why (a)/(b) were added; not weakened, the assertion is stricter than before.
 
 ## JOB 2 — waits for B-RV-13 PASS of r2 (table of the 105 files first)
+
+## JOB 1 verdict
+B-RV-13 PASS → LAND READY review/test-newlife-pass-rv13 afd0e999 (Foreman B).
+
+## JOB 2 — scan table, part 1 (LIVE 0f13127a, http.server; Fold 755x1000@2 / iPad 1180x820@2; 420 s cap per run)
+Static family split of the 104 listed files (own «Nhận thân phận» copy): 66 boot through the co-op lobby (need the local wrangler worker; own harness, NOT yet run), 25 own-start with NO opening handling, 6 own-start opening-aware, 7 no start (static / not a boot).
+Runtime part 1 = 16 non-coop own-start tests (runs in scratch, never in git). «reaches checks» = its real assertions ran:
+| file | Fold | iPad | verdict |
+|---|---|---|---|
+| tutorial.js | NO («tour did not start», Q = «Ngày thứ nhất — Nhập cung») | NO | FALSE FAIL, never reaches checks |
+| word-clear-wit.js | NO (19/24, «door card open, title «Thân phận kiếp này»» = own pass left the identity card) | NO | never reaches checks |
+| temper-perception.js | NO (gate cases «i:-1, tapped:false», FAIL 2) | NO | never reaches checks |
+| modal-open-buoi.js | NO (DIAG b0 Q:[selxD] forever, runs to the cap) | NO | never reaches checks |
+| kc-roads/direct.js | YES (it reads the «Ngày thứ nhất — Nhập cung» card itself), rc 1 | YES rc 1 | opening-aware by design; rc 1 to be judged by its owner |
+| sangbuoi-held.js | YES but FALSE PASS risk: «card … stayed up through 25 taps — closed in page» (own pass force-closes cards) A/B PASS; hit the 420 s cap | same | own pass hides stuck cards = the law-11 blind spot |
+| dayq-noturn.js | YES (flips measured), cap 420 s | YES | ok, long |
+| playstop-dayq.js | YES, 1 FAIL (R?) | YES, ALL PASS | reaches |
+| chest-tap.js | YES PASS | YES, CHEST FAIL (hurry tap 1 miss «none») | reaches; iPad FAIL is its own subject, not the pass |
+| kit-hint-kem.js | YES FAIL (card-prose LEAK in «nhưng») | YES FAIL | reaches; real finding for its owner |
+| flip-newlife.js, look-dedupe.js, tmk-warn-witcard.js, kit-hint-all.js, emoseal-nonplay-scan.js | YES PASS | YES PASS | ok |
+| word-clear-sgres.js | not run (driver passed a URL; it needs a file path) | — | rerun with a path |
+Not yet run: ~9 more own-start tests (button-crawl, life-preload, ob-*, outside/route, kc-roads/route, save-*, robot-rt, m-fix-1, idcard-bar-overlap …) and the 66 co-op ones. Note: lib/boot-life.js bootLife (B-KIT-PK job 5) is a SECOND shared new-life boot already used by kit-hint-all — the migration must fold both into the one helper (or state why not).
+Result so far: 4/16 never reach their checks (3 of them FALSE FAIL, 1 stuck forever), 1 hides stuck cards (false PASS risk).
+
+## JOB 3 — ksz-late-tap.js re-aim (review/test-ksz-late-tap-reaim 787be39f, on afd0e999, test-only)
+Cause chain: (1) the tap-target list knew only .opts>button / #mb rows / #mclose; v3 frames close with their ✕ (.kit-x, #mclose «Đã hiểu» is hidden) → «none» on 10 kinds; (2) the event-card gate (jevcards evcPaint) shelved every probe card after the first of a kind (Q emptied) → probe cards now carry must:1; (3) a choice/night card is a v3 HAND: first tap SELECTS the card (big preview + ✓), the ✓ confirms → «hit» now = the card under the finger is the selected one (its name in the big preview), plus the old signals; nothing weakened (a mis-aimed tap selects another card or none = lost).
+| build | tried | lost | rows |
+|---|---|---|---|
+| before (c492ae23 test on LIVE 0f13127a) | 14 (of 144) | 14 | every row «none» |
+| LIVE 0f13127a, new test | 144 | 1 (choice/3opt iPad 1180x820 5/6) | reaches all 24 rows |
+| review/kit-lost-tap-reaim d41c5b0b, new test | 144 | 0 | all 24 rows 6/6 |
+So the re-aimed test now shows the d41c5b0b fix is real (LIVE loses 1 tap on the iPad hand, the fix 0).
