@@ -135,3 +135,16 @@ Object.assign(BAL.eff.j7,{comet:{rel:25,sung:-15,thu:-20}/* «Sao chổi» omen 
 Object.assign(BAL.eff.j9,{ducPushPond:-12/* «Đẩy xuống hồ sen» (pushPond, her and NPCs): the pusher's Đức; j9 rule, ACT cost getter + card */});
 Object.assign(BAL.eff.j99succ,{costB:{bac:-100,suc:-10},costC:{bac:-300,suc:-20}/* succession: «Buông rèm nhiếp chính» / «Tự lên ngôi Nữ đế» cost (succTry + PEND.succ0 card) */,danhB:8,danhBFail:-10/* «Buông rèm» succeeds / court refuses: her Danh */});
 Object.assign(BAL.eff.j68f,{fishSwapBac:-10,fishSwapSuc:2/* poisonedFish «Thay hết nước, đồ ăn»: Bạc for new water / food, Sức she keeps by being safe. Was c:{bac:-10,suc:-2} w:{suc:2} = Sức cost and gain cancel (law 3, MAIN 111 21:33Z): the Sức cost is dropped, net Sức +2 for Bạc -10 */});
+/* E2-J92-PARITY (laws 1/4/11, j92 + jwd92b her vs NPC on the same event; one key for both sides, were typed or one-sided):
+   wdNtSev = punishment level when a lost ngự tứ kept quiet comes out (her hide road + an NPC's, were typed 2 / 1); (monthly loss % = LIVE BAL.eff.j92.ntLoss, E2-ROLL-PCT; RV-E2-66 dropped the duplicate wdNtLoss);
+   warnMat / warnWatch = her tai mắt warning before a plant lands (per eyes, a watcher);
+   clearSpend / clearTrace / clearEv = defence odds: «Trình chứng cứ» bonus, traced planter, per piece on a lost-item case (typed 25 / 15 / 10);
+   wdConfessBand = an NPC confesses when her best defence odds are below BAL.odds.cut[this] (Hiểm or worse); wdFrameSev = the cleared framer's punishment. */
+Object.assign(BAL.eff.j92,{wdNtSev:2,warnMat:6,warnWatch:15,clearSpend:25,clearTrace:15,clearEv:10,wdConfessBand:1,wdFrameSev:2});
+/* E2-J92-PARITY-2 (law 4 / law 11, RV-E2-66 #4; values = the typed ones, no balance change): wdNtFind + eyes·wdNtFindMat = «Sai người tìm / sửa» odds for a lost ngự tứ (her card + an NPC's road);
+   wdFindDue = when a failed search comes out (wk + [0] + R([1])); wdAccuseSev = punishment level of a quốc-tang «hặc» that lands; wdFrameDue = her warning stage before a plant is cried (wk + [0] + R([1]));
+   wdGuessWit = below this wit an observer only guesses her rank fit; wdFrameItemPr = least price of an own piece used to frame; wdMindMalice = malice that puts giá họa in an NPC mind menu;
+   vpW = an NPC's «hặc sai phẩm» pull (ghen line, base + hostility/host + ghen/ghenDiv); sellLoy = sell % from the agent's loyalty (dflt with no agent, (loyal − base)/div). */
+Object.assign(BAL.eff.j92,{wdNtFind:50,wdNtFindMat:5,wdFindDue:[3,4],wdAccuseSev:2,wdFrameDue:[1,2],wdGuessWit:35,wdFrameItemPr:30,wdMindMalice:50,vpW:{ghen:70,base:.4,host:100,ghenDiv:150},sellLoy:{dflt:50,base:40,div:3}});
+/* RV-E2-74 (law 4 / law 11, values = the typed ones): wdSeenWk = tuần an NPC observer keeps a seen outfit fault as a cause to «hặc» (wdCause); wdAccuseSevVp = punishment level of a «hặc vượt phẩm» that lands (NHẸ = 0, owner OD 26/11 ~05:55Z). */
+Object.assign(BAL.eff.j92,{wdSeenWk:12,wdAccuseSevVp:0});
