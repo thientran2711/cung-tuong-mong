@@ -8,7 +8,7 @@
    usage: node dev/test/f-law1-gaps-b.js <index.html> [N=1500]            (gaps)
           node dev/test/f-law1-gaps-b.js <index.html> econ [lives=24] [months=48]   */
 const {chromium}=require('playwright');const path=require('path');
-(async()=>{const b=await chromium.launch();const pg=await (await b.newContext({viewport:{width:755,height:1000},reducedMotion:'reduce',serviceWorkers:'block'})).newPage();
+(async()=>{const b=await chromium.launch();let pg=await (await b.newContext({viewport:{width:755,height:1000},reducedMotion:'reduce',serviceWorkers:'block'})).newPage();
  const errs=[];pg.on('pageerror',e=>errs.push(e.message.slice(0,200)));await pg.route(/\.(webp|png|jpg|jpeg|mp3|ogg|mp4|webm)(\?.*)?$/,r=>r.abort());
  await pg.goto('file://'+path.resolve(process.argv[2]),{waitUntil:'domcontentloaded'});await pg.waitForFunction(()=>typeof start==='function');await pg.waitForTimeout(2000);
  const econ=process.argv[3]==='econ';
@@ -72,25 +72,26 @@ const {chromium}=require('playwright');const path=require('path');
   r.errs=errs;console.log(JSON.stringify(r,null,1));console.log(r.f.length||errs.length?'F-LAW1-GAPS-B FAIL':'F-LAW1-GAPS-B PASS');await b.close();process.exit(r.f.length||errs.length?1:0)}
  /* ---- economy: lives × months of real endTurn ---- */
  const LV=+(process.argv[4]||24),MO=+(process.argv[5]||48);const all=[];
- for(let life=0;life<LV;life++){if(life)await pg.reload({waitUntil:'domcontentloaded'}),await pg.waitForFunction(()=>typeof start==='function'),await boot();
+ let ctx0=pg.context();for(let life=0;life<LV;life++){if(life){await ctx0.close();ctx0=await b.newContext({viewport:{width:755,height:1000},reducedMotion:'reduce',serviceWorkers:'block'});pg=await ctx0.newPage();pg.on('pageerror',e=>errs.push(e.message.slice(0,200)));await pg.route(/\.(webp|png|jpg|jpeg|mp3|ogg|mp4|webm)(\?.*)?$/,r=>r.abort());
+   await pg.goto('file://'+path.resolve(process.argv[2]),{waitUntil:'domcontentloaded'});await pg.waitForFunction(()=>typeof start==='function');await pg.waitForTimeout(1500);await boot()}
   const r=await pg.evaluate(([life,MO])=>{__seed(0x1234567+life*7919);for(let i=0;i<60;i++){start();if(!isSrv())break}Q.length=0;quiet=true;
-   const cnt={pzNpc:0,scNpcTr:0,scNpcCure:0,notice:0,noticeClue:0,ex:[]};
+   let __tk=1.8e12+life*1e9;Date.now=()=>(__tk+=1);const cnt={pzNpc:0,scNpcTr:0,scNpcCure:0,notice:0,noticeClue:0,ex:[]};
    if(typeof pzNpcCure==="function"){const a=pzNpcCure;pzNpcCure=function(p){const k=a.apply(this,arguments);if(k)cnt.pzNpc++;return k};window.pzNpcCure=pzNpcCure}
    if(typeof scarNpcTr==="function"){const a=scarNpcTr;scarNpcTr=function(p){const k=a.apply(this,arguments);if(k)cnt.scNpcTr++;return k}}
    if(typeof scarNpcCure==="function"){const a=scarNpcCure;scarNpcCure=function(p){const k=a.apply(this,arguments);if(k)cnt.scNpcCure++;return k}}
    if(typeof fxNotice==="function"){const a=fxNotice;fxNotice=function(){const k=a.apply(this,arguments);if(k)cnt.notice++;if(k===2)cnt.noticeClue++;return k}}
-   const minB=[],items=[];let neg=0;
+   const ans=()=>{for(let k=0;k<8&&Q.length;k++){const q=Q.shift();try{if(q&&Array.isArray(q.opts)&&q.opts.length){const op=q.opts[q.opts.length-1];if(op.fx&&Object.keys(op.fx).length)apply(op.fx);if(typeof op.go==='function')op.go()}}catch(e){}}Q.length=0};/* answer pending cards with their last option (accw-fuzz harness) */let neg=0;
    for(let m=0;m<MO&&!S.dead;m++){
     if(m%4===0){const V=liveRivals(true).filter(x=>!x.coop);const x=V[m%Math.max(1,V.length)],y=V[(m+1)%Math.max(1,V.length)];
      try{if(x&&y&&x!==y){pzGive(x,1+(m%2),"thu",y);if(!x.scar&&m%8===0)scar70(x,2,y,"phan");if(m%12===0){invAdd(x,{k:"giaidoc"});invAdd(y,{k:"ngocdungcao"})}}}catch(e){cnt.ex.push(String(e.message).slice(0,80))}}
-    for(let w=0;w<3&&!S.dead;w++){Q.length=0;S.mg=null;try{endTurn()}catch(e){cnt.ex.push(m+':'+String(e&&e.message).slice(0,100))}}
+    {const t0=S.turn;for(let w=0;w<40&&!S.dead&&S.turn===t0;w++){__tk+=6e4;ans();S.mg=null;S.buoi=0;try{endTurn()}catch(e){cnt.ex.push(m+':'+String(e&&e.message).slice(0,100))}}}/* frozen clock: some endTurn calls are no-ops (time guard), so step until the month turns */
     const V=liveRivals(true);for(const v of V)if((v.bac||0)<0)neg++;
    }
    const V=rivals.filter(v=>v&&!v.coop);const live=V.filter(v=>v.alive&&!v.out);
    const inv=k=>V.reduce((n,v)=>n+((v.inv||[]).filter(e=>e.k===k).length),0);
    return{life,months:S.turn,dead:!!S.dead,npcAlive:live.length,npcTot:V.length,npcSucAvg:+(live.reduce((n,v)=>n+(v.suc||0),0)/Math.max(1,live.length)).toFixed(1),
     npcBacAvg:+(live.reduce((n,v)=>n+(v.bac||0),0)/Math.max(1,live.length)).toFixed(0),negBacMonths:neg,giaidoc:inv("giaidoc"),ngocdungcao:inv("ngocdungcao"),
-    stillPz:live.filter(v=>v.pz&&v.pz.until>wk()).length,stillScar:live.filter(v=>v.scar).length,cnt}},[life,MO]);all.push(r)}
+    stillPz:live.filter(v=>v.pz&&v.pz.until>wk()).length,stillScar:live.filter(v=>v.scar).length,cnt}},[life,MO]);all.push(r);console.error('life',life,JSON.stringify({dead:r.dead,m:r.months,al:r.npcAlive,neg:r.negBacMonths,ex:r.cnt.ex.length}))}
  const sum=k=>all.reduce((n,r)=>n+(typeof r[k]==="number"?r[k]:0),0);const c=k=>all.reduce((n,r)=>n+r.cnt[k],0);
  const S={lives:all.length,npcAliveAvg:+(sum('npcAlive')/all.length).toFixed(2),npcSucAvg:+(sum('npcSucAvg')/all.length).toFixed(1),npcBacAvg:+(sum('npcBacAvg')/all.length).toFixed(0),
   negBacMonths:sum('negBacMonths'),giaidocLeft:sum('giaidoc'),ngocdungcaoLeft:sum('ngocdungcao'),pzNpc:c('pzNpc'),scNpcTr:c('scNpcTr'),scNpcCure:c('scNpcCure'),notice:c('notice'),noticeClue:c('noticeClue'),
