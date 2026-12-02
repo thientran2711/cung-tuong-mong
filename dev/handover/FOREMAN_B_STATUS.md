@@ -1782,3 +1782,4 @@ FOR MAIN 195: road-dialogue ready for the BIG rv — every main-road chapter wit
 - (02/12 ~14:55Z) FOREMAN B c4: B-QC-4 ROLL (ctx 36.6 %; HANDOVER last section reports/b-qc-4.md; no open work) → **B-QC-4b = session_01N1tNP33oRzMguFBN7njvm3** (sonnet; queue r11 → end-fit r4 → KPPB r5). B-QC-4 ARCHIVED. Seats 12/12.
 - (02/12 ~15:05Z) B-RV-16 REVIEW 6: ★ PASS K-MG-GUIDE 3813c897 → LAND READY review/kit-mg-guide-rv16 62168d06 (FF of LIVE c9f2eca8; mg-visual ALL OK, mg-noword-kit 39/0, kit-guide 11 Fold+iPad; B-QC-5 QC PASS; RV-14 LOOKs stand) → LB-1.
 - (12/02/2026 B-QC-4b, depth 5) taken over from B-QC-4; rules + handover read; standing by for «QC READY» (r11 → end-fit r4 → KPPB r5). Report reports/b-qc-4.md «seat b».
+- (02/12 ~14:56Z) FOREMAN B c4: ★ B-RV-16 REVIEW 6 PASS K-MG-GUIDE 3813c897 → LAND READY review/kit-mg-guide-rv16 62168d06 (FF LIVE c9f2eca8; QC-5 PASS) → LB-1 small READY (own line). Child 3 stopped (archived).
