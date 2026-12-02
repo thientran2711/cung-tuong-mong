@@ -42,7 +42,9 @@ function coldLifeOk(p){try{return !!(p&&(p===S?S.out:p.out)&&!p.lcSettle&&coldWk
 function coldLifeEnd(){if(typeof kitEndNext==="function")kitEndNext("leave");/* RV-E2-68: an alive closure she chose — never the mourning end screen (jend kesLife reads «lãnh cung» as exile = mourn) */const md=S.maid&&S.maid.alive!==false&&!S.maid.coop?S.maid.name:"";const kids=(typeof mySons==="function"?mySons().length:0)+(typeof myDaus==="function"?myDaus().length:0);
  return over("Một đời nơi lãnh cung",`${S.name} không dâng thêm một tờ biểu nào. Ngươi trồng mấy luống rau sau lãnh cung, vá áo, chép kinh${md?`, có ${md} ở bên`:""}; năm tháng trôi qua bên bức tường son bạc màu.${kids?" Con ngươi lớn lên nơi khác, thỉnh thoảng gửi vào một gói bánh.":""} Bên ngoài ai lên ai xuống, ngươi không hỏi nữa.`,"Sống trọn đời nơi lãnh cung",true)}
 /* the NPC side (law 1): she stays a real person in lãnh cung (law 6b), never released by the monthly roll again, still listed in the palace record */
-function p3Settle(v){v.lcSettle=1;v.coldLife=1;return `${v.name} thôi cầu xin, ở lại lãnh cung sống nốt quãng đời còn lại`}
+/* E2-N22-CLOSURES-2 (law 6): her OWN state (v.lcSettle), never the life-sentence flag coldLife — her title stays (no «Phế phi»), a pardon / minh oan
+   from others still frees her (jpun coldFree clears lcSettle); only her own petitions stop (monthly roll here, p3Cold free cards) */
+function p3Settle(v){v.lcSettle=1;return `${v.name} thôi cầu xin, ở lại lãnh cung sống nốt quãng đời còn lại`}
 /* cold-faction (law 1 + 6): faction business from lãnh cung goes by LETTER only — the same cards for her and for an NPC inside (p3Cold).
    Two roads of equal worth (law 2): the food eunuch (Bạc BAL.ag.par3.cold.lt.bac, sure-ish) or her own kept maid (no bạc, odds by the maid's loyalty;
    caught → that maid's loyalty − lt.maidLoy). Deeds: Rời phe · Tố phe (j10 sellOut: members in lãnh cung are named too) · Xin vào phe (the leader answers: jrcv facJoin). */

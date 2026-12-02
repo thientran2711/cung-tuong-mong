@@ -119,7 +119,7 @@ function p3Cold(v){const X=BAL.ag.par3.cold;let N;try{N=agNeeds(v)}catch(e){N={}
  const W=[];for(const C of L){const free=(/được tha|phục vị|nhớ chuyện cũ/.test(C.x||"")||String(C.x||"").includes(evSg(BAL.ag.ev.one)))/* the evidence words come from the one helper (evSg), never a typed "+1" */;let u;
   if(C.n==="Xuất gia")u=(v.suc||0)<X.nunSuc&&best<X.nunO?agcU(v,N,100,{rest:BAL.ag.unit},{},"self"):0;
   else if(C.n==="Sống nốt đời nơi lãnh cung")u=(v.suc||0)>=X.nunSuc&&best<X.nunO?agcU(v,N,100,{rest:BAL.ag.unit},{},"self"):0;/* N22 (law 1): no hope of release, still strong → settles for life (weak → Xuất gia) */
-  else if(free)u=agcU(v,N,C.o==null?100:C.o,X.gFree,C.c||{},"self");
+  else if(free)u=v.lcSettle?0:agcU(v,N,C.o==null?100:C.o,X.gFree,C.c||{},"self");/* E2-N22-CLOSURES-2: one who settled for life asks no more (p3Settle) */
   else if(C.ag)u=agcU(v,N,C.o==null?100:C.o,C.ag,C.c||{},"social");/* cold-faction: a faction letter is worth what the same deed is worth outside (BAL.ag.par3.fac g*) */
   else{const g={};for(const k in C.w||{})g[k==="suc"?"rest":k]=(C.w[k]||0)*(X.gStay[k==="suc"?"rest":k]||0);u=agcU(v,N,C.o==null?100:C.o,g,C.c||{},"self")}
   if(u>0)W.push([C,u])}
