@@ -300,3 +300,10 @@ function kitPgRingInfo(t){try{const U=f=>typeof IMG_U==="function"?IMG_U("img/"+
   return nm+`<div class="kpbars"><div><span class="rlab">Ngươi với nàng:</span> ${feel(aff(S,v),oan(S,v))}</div><div><span class="rlab">Nàng với ngươi:</span> ${feel(aff(v,S),oan(v,S))}</div><div><span class="rlab">Ghen</span> <span class="ef ${(v.ghen||0)>30?"r":"n"}">${Math.round(v.ghen||0)}</span>${fbar(v.ghen||0,0,100,false)}</div></div>`};
  const g=G[t]||G[1];kitRing.open({people:g.ppl(),mode:"person",info,tabs:G.map((x,k)=>({label:x.label,on:k===t,bg:x.bg,fn:()=>kitPgRingInfo(k)}))})}catch(e){console.error("kitPgRingInfo",e)}}
 window.kitPgRingInfo=kitPgRingInfo;
+/* D-N6-ROWS (K-TAB-HIDE0 + K-CATMIN, KIT §28.13b / §31.11): the ONE tab-row builder skips a 0-count tab; a filter tab needs ≥ BAL.pane.catMin cards */
+KIT_SAMPLES.push({id:"§28.13b · §31.11",title:"kitTabRowHTML: tab 0 không vẽ (kitTab0) · tab lọc cần ≥ BAL.pane.catMin thẻ",
+ where:"Dữ liệu mẫu: Lễ vật 0, Thư từ 0 không hiện; «Tất cả» luôn ở đầu. Hàng lọc: loại chỉ có 1 thẻ không có tab, thẻ ấy nằm trong «Tất cả».",
+ html:()=>{const L=[{k:"all",label:"Tất cả",n:5},{k:"trang",label:"Trang sức",n:3},{k:"le",label:"Lễ vật",n:0},{k:"thu",label:"Thư từ",n:0},{k:"tp",label:"Tác phẩm",n:2}];
+  const cMin=(BAL.pane&&BAL.pane.catMin)||1,C={"giao-thiep":2,"nghi-ngoi":3,"buon-ban":1},nm=c=>(typeof KIT_CAT!=="undefined"&&KIT_CAT[c]?KIT_CAT[c][0]:c);
+  const F=[{k:"all",label:"Tất cả",n:"6/6"}].concat(Object.keys(C).filter(c=>C[c]>=cMin).map(c=>({k:c,label:nm(c),n:`${C[c]}/${C[c]}`})));
+  return `<div class="pctabs kcattabs" role="tablist">${kitTabRowHTML(L,kitTabCur(L,"le"),'data-kitsample="tab0"')}</div><div class="pctabs kcattabs" role="tablist">${kitTabRowHTML(F,"all",'data-kitsample="catmin"')}</div>`}});

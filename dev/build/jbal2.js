@@ -2864,5 +2864,5 @@ BAL.kidHarm={on:1,w:{son:3,dau:1,eldest:1.5,heir:1.5,momRank:.6,aptHi:70,apt:1.4
    toast held the next card for a moment) = 11–17 a month (robot lives F7/I11/I13); the button label «Chờ tin» still changes at once. */
 BAL.dqCue={cueMs:2500};
 /* D-N6-ROWS (MAIN 220 row 7, N6 OD L2893): a category FILTER tab (k3CatTabs «Hành sự» kind tabs and every .kcattabs filter row built the same way)
-   exists only when it holds at least catMin cards; a kind with fewer stays under «Tất cả» (8 → 6 tabs on a fresh life: «Y dược 1», «Buôn bán 1»). */
+   exists only when it holds at least catMin cards; a kind with fewer stays under «Tất cả» (e.g. 10 → 6 tabs on a test life: «Học tập · Tài nghệ 1», «Hầu hạ 1», «Chăm con 1», «Buôn bán 1»; which kinds have one card varies per life). */
 BAL.pane=Object.assign({},BAL.pane||{},{catMin:2});
