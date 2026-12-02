@@ -159,10 +159,11 @@ try{/* RV-163F (law 2 «same result = one road; a bạc road always has another 
 const tyM=a=>typeof econLoyalMaid==="function"?econLoyalMaid(a):a.maid;const tyBac=a=>(a.bac||0)>=BAL.ty.act.bac;
 A("tyrob","Giật y phục",{get c(){return S&&tyBac(S)?{bac:-BAL.ty.act.bac}:{}},ok:(a,t)=>(tyBac(a)||!!tyM(a))&&tyActOk(a,t),o:(a,t)=>tyActO(a,t,!tyBac(a)),
   get x(){return S&&tyBac(S)?"thuê người: y phục nàng về rương ngươi, nàng phải mặc trung y":`sai cung nữ thân tín (không tốn bạc · thiện cảm -${balAb(BAL.loyalCost)} · khó hơn): y phục nàng về rương ngươi, nàng phải mặc trung y`},
+  ducSure:()=>BAL.ty.act.duc/* EV-FACE-C-FIX: tyActDo takes it on every tap (now cover.ownDuc: taken once) → Tốn (jcover actCSee) */,
   f:(a,t)=>{if(tyBac(a)){ap(a,{bac:-BAL.ty.act.bac});return tyActDo(a,t,false)}return tyActDo(a,t,true)}});
- A("tyrobl","Sai cung nữ thân tín giật y phục",{c:{},ok:(a,t)=>!!tyM(a)&&tyActOk(a,t),o:(a,t)=>tyActO(a,t,true),get x(){return `không tốn bạc · cung nữ thân tín thiện cảm -${balAb(BAL.loyalCost)} · khó hơn`},f:(a,t)=>tyActDo(a,t,true)});/* internal only (old saves / plans); not offered: «Giật y phục» is the one road */
- AOUT.tyrob=aoLz(()=>`y phục nàng về rương ngươi, nàng mặc trung y, Danh -${BAL.ty.robDanh} · Đức ${balSg(BAL.ty.act.duc)}${S&&!tyBac(S)?` · cung nữ thân tín thiện cảm -${balAb(BAL.loyalCost)}`:""}`,()=>`về tay không · bị bắt: nàng nắm ${balAb(BAL.eff.j8.evCaught)} chứng cứ`);
- AOUT.tyrobl=aoLz(()=>`y phục nàng về rương ngươi · cung nữ thân tín thiện cảm -${balAb(BAL.loyalCost)} · Đức ${balSg(BAL.ty.act.duc)}`,()=>`về tay không · bị bắt: nàng nắm ${balAb(BAL.eff.j8.evCaught)} chứng cứ`);
+ A("tyrobl","Sai cung nữ thân tín giật y phục",{c:{},ok:(a,t)=>!!tyM(a)&&tyActOk(a,t),o:(a,t)=>tyActO(a,t,true),get x(){return `không tốn bạc · cung nữ thân tín thiện cảm -${balAb(BAL.loyalCost)} · khó hơn`},ducSure:()=>BAL.ty.act.duc,f:(a,t)=>tyActDo(a,t,true)});/* internal only (old saves / plans); not offered: «Giật y phục» is the one road */
+ AOUT.tyrob=aoLz(()=>`y phục nàng về rương ngươi, nàng mặc trung y, Danh -${BAL.ty.robDanh}${S&&!tyBac(S)?` · cung nữ thân tín thiện cảm -${balAb(BAL.loyalCost)}`:""}`,()=>`về tay không · bị bắt: nàng nắm ${balAb(BAL.eff.j8.evCaught)} chứng cứ`);
+ AOUT.tyrobl=aoLz(()=>`y phục nàng về rương ngươi · cung nữ thân tín thiện cảm -${balAb(BAL.loyalCost)}`,()=>`về tay không · bị bắt: nàng nắm ${balAb(BAL.eff.j8.evCaught)} chứng cứ`);
  const why=t=>{try{return tyOn(t)?"nàng đang mặc trung y":!(wdOf(t).y&&wdItem(wdOf(t).y))?"nàng không mặc y phục nào":""}catch(e){return""}};
  LACK.tyrob=t=>!tyBac(S)&&!tyM(S)?`cần Bạc ${BAL.ty.act.bac} để thuê người, hoặc cung nữ thân tín (Thiện cảm ${balAb(BAL.loy.low)}+)`:why(t);
  LACK.tyrobl=t=>!(typeof econLoyalMaid==="function"?econLoyalMaid(S):S.maid)?`cần cung nữ thân tín (Thiện cảm ${balAb(BAL.loy.low)}+)`:why(t);

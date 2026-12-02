@@ -650,6 +650,18 @@ Total: 7 new act pictures. Until they land the scan exits 1 on exactly these 7 G
 - **FYI (no look change) — F-KHOST3, review/f-khost3 (Foreman F c1 ruling 30/11 ~18:20Z, pure-fix exception):** for keeper B-KIT-ROWS-5. (1) jksize showModal wrapper: when the inner chain returns WITHOUT rebuilding #mb, the live v3 frame of the SAME card is put back exactly (`kszLiveSnap3` / `kszLiveKeep3`, KIT §32.8b KEEP RULE); a real rebuild is unchanged. (2) KIT 32.5d guard (jk4 `kdrGhost`): an open dialog that still shows a card no longer first in the queue for `BAL.kitReach.ghostMs` is repainted through showModal (jksize `kszShownMark` / `kszShownGhost`). No new part, no CSS; pixel-equal on Fold 755x1000 + iPad 1180x820 + cover 452x1158 for frames that rebuild. Scan `node dev/test/ksz-keep-scan.js`.
 
 
+## 01/12 K-HUD-SLOT2-FOLD (STORY-SPINE-E, from MAIN 219 LOOK 01/12 07:55Z (b)) — FOR FOREMAN B (kit keeper)
+| Date | Who | Part | Used in | Given to | Status |
+|---|---|---|---|---|---|
+| 01/12 | STORY-SPINE-E (Foreman D) | `kitHudSlotFit` (jk4 §32.1s2) at Fold 755: the «Việc tháng» slot must sit LEFT of «Sắc phong» in the mood row (MAIN ruling), not on its own `#hud-slots` line, and never wider than the top-bar frame | top bar, every screen (jss `kitHudSlotAdd("ss",{order:-1,hook:ssSlot,samples:ssSamples})`) | kit keeper | **OPEN** |
+
+Measured (Fold 755x1000 HOST, review/story-spine-b 4e443bb5, real HUD after lib/botlook restore; `dev/test/story-spine-chipstate.js` prints these):
+- header.hud = x4 y6 w636 h173; mood row `#hud-mood` (.kstm) = x13 w618 h20; children: seal 18 · «Tâm trạng» 56 · band word 64 · ksbar 244 · number 33 · «Sắc phong» slot 158 (`--khslot-w`), gap 7.
+- Room left for «Việc tháng» in that row with ksbar at `KIT_HUD_SLOT.barMin` 64: 618 − (18+56+64+33+158) − 6×7 − 64 ≈ **183 px**.
+- «Việc tháng» slot width the kit measures from the D samples (`--khslot-w-ss`) = **623 px** (> the 618 px line → runs ≈5 px past the line / against the frame; MAIN saw it past the frame). Live enemy-month value «Buổi thỉnh an đầu tiên · kẻ thù ra tay · còn 3 tuần» + oddsChip «Mong manh» ≈ 560 px at .76rem.
+- The D data is right: `ssSamples()` = the 3 longest real hồi titles any main arc can put in the chip (S.st.M = any j67 arc, e.g. «Vương gia Lư Tuân Lễ muốn làm người đưa lời · kẻ thù ra tay · còn 3 tuần» + odds) + «đã xong, chờ tháng sau»; order −1 = left of «sp». So the gap (≈183 px room vs 560–623 px text) is a LAYOUT decision for the kit (law 10: frame → layout → size), e.g. a two-line slot, a short chip value with the full text in the tap detail, or the mood bar moving so «Việc tháng» + «Sắc phong» share one row — kit keeper's choice; D will feed whatever value/samples shape the kit asks for.
+- Also: the slot width must be clamped to its row (623 > 618) on every device.
+- iPad 1180x820: the slot sits in the mood row left of «Sắc phong» (MAIN LOOK OK) — keep.
 ## 01/12 E2-N16-FIX (RV-E2-41 r2 on review/e2-n16-cards) — OPEN
 | Date | Who | Part | Used in | Given to | Status |
 |---|---|---|---|---|---|
@@ -673,3 +685,10 @@ Total: 7 new act pictures. Until they land the scan exits 1 on exactly these 7 G
 - **Ask (kit keeper only, law 9):** give the footer pair the act-art slot in ONE kit form (e.g. the §6.3 compact act card with its square picture, or a small picture slot on `.kppb`), keeping the footer two-up. Pictures already on the CDN: `act-tim-gap*` / `act-den-tham` (Tìm gặp — check), `act-den-noi-lam-viec` / `act-moi-den-cung` (Ghé cung — check); none → §59 placeholder + Foreman C art list.
 - **Not asked:** «Đi làm: Hành sự» (Mệnh truyện) is navigation to a tab, not an act.
 - Status: **BUILT (review/kit-act-art-kppb 1b071758, keeper B-KIT-ROWS-16)** — Fold 32 footer rows NONE → REAL (act-den-gap / act-nghe-len / act-den-tham); lands after review/kit-act-art-all.
+
+## 01/12 K-PLAQUE-KEM — plaque face Kèm (either-way) row (EV-FACE-C-FIX for FOREMAN D, RV-D-26 F1)
+- **Need:** the plaque `button.kpk-b` and its enlarged card (KIT §98.20b, `kitFaceOf`) show only odds · Tốn · Được · Mất; a «kèm ngay:» value (K-KEM-EITHER, `.kr-kem.kb-a` on the card rows) is folded into Mất. Example: «Nhờ giúp đỡ» → «<tên> có thể đem chuyện đi kể: Danh −−» (jrcv rcvSabKem, either-way side effect of every RCVK ask) reads as Mất on the plaque (Fold + iPad), Kèm on the card rows.
+- **Ask:** a Kèm place on the plaque face (reader `kitFaceOf` keeps `kem` apart from `mat`), so either-way pieces never read as the act's own loss.
+- **Meanwhile (D side, not wrong):** the piece rides as o.kem / a.kem (kit input); the plaque shows it under Mất with the «có thể» wording, the card rows under Kèm; the tap's result card shows «Mất Danh −2» when the receiver tells. Gate: `node dev/test/rcv-sab-face.js` part C.
+- **Seen (same plaque, iPad 1180x820):** the enlarged plaque card is narrow and its Mất row is cut at the bottom of the scroll box on a long Được text (kit layout, LIVE the same).
+- **Seen (RV-D-30, EV-FACE-C-FIX-2) — a GAIN binned as Mất:** the plaque puts ANY o.kem under red Mất, gains too. Fold real run: «Nhờ giúp đỡ» plaque Mất «… có thể đem chuyện đi kể: Danh −−, nàng ta chuộng giản dị: quý ta +» — the second piece is jtoil toilRival's kem (the target likes a plain dress: her regard UP), a gain, shown red under Mất. Pre-existing on LIVE whenever toil fires. Same ask: the plaque Kèm place reads each kem piece's own tone (gain green / loss red), as the card's `.kr-kem` row does.

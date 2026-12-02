@@ -50,8 +50,17 @@ function svtHasSecret(m,s,A){const nw=(m.schemes||0)>(s.svtL||0)||(m.dw||0)>(s.s
 function svtGz(){const k=j95key();if(!S.svtG||S.svtG.k!==k)S.svtG={k,g:{}};return S.svtG.g}
 function svtGreeted(a,m){try{return !!svtGz()[svtId(a)+">"+svtId(m)]}catch(e){return true}}
 /* BẤT KÍNH (OD ~07:58Z): speaking straight to the servant of a master who stands right there, without greeting her first */
-function svtEtq(a,m,s,at){if(!svtNear(a,m,at)||svtGreeted(a,m))return"";const B=BAL.svt.greet;const d=rkOf(m)-svtRk(a),k=d>0?B.up:d<0?B.dn:1;
- oanAdd(m,a,Math.round(B.oan*k));affAdd(m,a,-Math.round(B.aff*k));SVT.stat.greet++;
+/* EV-FACE-SVT (law 3 / 6, OD L2395: the option-card Được / Mất rows STAY; only the re-ask prompt is gone): svtEtqN = the ONE bất kính size — svtEtq
+   applies it, svtEtqX prints it on the OPEN act's face (j15 / j10 «Hỏi chuyện», j42 her cung-nữ «Trò chuyện» / «Biếu quà nhỏ») whenever it WILL apply
+   (the master stands at the same place and was not greeted this buổi). Covert acts (Mua chuộc, Dọa tố, Cài tai mắt, Hỏi lén, j70) owe no greeting →
+   never bất kính (their Đức is the jcover deed's, covDeedX). */
+function svtEtqN(a,m,at){if(!a||!m||!svtNear(a,m,at)||svtGreeted(a,m))return null;const B=BAL.svt.greet;const d=rkOf(m)-svtRk(a),k=d>0?B.up:d<0?B.dn:1;
+ return{oan:Math.round(B.oan*k),aff:Math.round(B.aff*k)}}
+function svtEtqX(s,at,a){try{if(!SVT.on()||!s)return"";a=a||S;let m=null;try{m=s===S?null:ownerOf(s)}catch(e){}if(!m||m===a||svtHouse(a)===m)return"";
+ try{if(typeof sameHouse==="function"&&sameHouse(svtHouse(a),m))return""}catch(e){}if(svtGuest(svtWho(a),m))return"";const E=svtEtqN(a,m,at);if(!E)return"";
+ return ` · kèm: ${m.name} đứng ngay đó, chưa chào là bất kính: ${pvQuy(m,-E.aff,`${m.name} quý ta`)}, ${pvOan(m,E.oan,`${m.name} oán ta`)}`}catch(e){return""}}
+function svtEtq(a,m,s,at){const E=svtEtqN(a,m,at);if(!E)return"";
+ oanAdd(m,a,E.oan);affAdd(m,a,-E.aff);SVT.stat.greet++;
  if(a===S)return `${m.name} đứng ngay đó mà ngươi không chào, lại gọi thẳng ${s.name} — ${m.name} cho là ngươi bất kính. `;
  if(m===S)return `${svtNm(a).replace(/,$/,"")} chẳng chào ngươi một tiếng mà gọi thẳng ${s===S?"ngươi":s.name} — thật là bất kính. `;return""}
 /* svTouch: the servant DID engage (talked / took the bạc / took the threat / became eyes): her master may come to know; the servant may let slip */
@@ -149,4 +158,4 @@ if(typeof PEND==="object")PEND.svtAsk=pp=>{if(!svtSrvMe()||S.dead)return null;co
     {const bt=typeof srvTellNow==="function"?srvTellNow(A.id):"";log(`Ngươi trò chuyện cùng ${a.name}, nghe được chuyện trong cung ${A.name}.${bt}${r?" "+r:""}`)}/* E2-SIMPLIFY-B: bẩm at once */}},
   {n:"Cúi đầu từ chối",fx:{},x:"giữ phận",go:()=>{const r=L?"":svtEtq(a,m,S);log(`Ngươi cúi đầu thưa: phận tôi tớ cung ${m.name}, không dám nói chuyện riêng.${r?" "+r:""}`)}}]}};
 (function(){if(typeof servMonth!=="function")return;const m0=servMonth;servMonth=function(){let ev=m0.apply(this,arguments)||"";try{ev+=svtMonth()}catch(e){}return ev}})();
-Object.assign(window,{SVT,svTouch,svTalk,svtPeer,svtGreetDo,svtNpcGreet,svtNpcGreetO,svtSeen,svtHouse,svtWrap,svtRefO,svtSeenO,svtLeakO,svtEtq,svtMonth,svtNear});
+Object.assign(window,{SVT,svTouch,svTalk,svtPeer,svtGreetDo,svtNpcGreet,svtNpcGreetO,svtSeen,svtHouse,svtWrap,svtRefO,svtSeenO,svtLeakO,svtEtq,svtEtqN,svtEtqX,svtMonth,svtNear});
