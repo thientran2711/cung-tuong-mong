@@ -13,12 +13,14 @@ const PART=(process.argv.find(a=>/^--part=/.test(a))||'').slice(7);
 const unesc=t=>t.replace(/\\(["\\`])/g,'$1').replace(/\\n/g,'\n');
 const rx=/\{n:(`(?:[^`\\]|\\.)*`|"(?:[^"\\]|\\.)*")(,sn:("(?:[^"\\]|\\.)*"))?/g,rxO=/\bO\((`(?:[^`\\]|\\.)*`|"(?:[^"\\]|\\.)*")/g;
 const words=t=>t.replace(/<[^>]*>|\$\{[^}]*\}|\{[A-Za-z]+\}/g,' ').split(/[\s,;:·—-]+/).filter(Boolean);
+/* not option cards: j70 context phrases of the night plot (a place/time clause, no act) */
+const EXEMPT=new Set(['ngày hội đông người, ai cũng lơ là','lúc nàng đang đau ốm, thuốc thang lẫn lộn','khi nàng đang mang thai','sau cơn mưa, bậc đá trơn','lúc nàng vắng ân sủng, ít người qua lại']);
 const seen=new Map();let total=0;
 for(const f of fs.readdirSync(B).filter(f=>/^j.*\.js$/.test(f)&&f!=='jsn.js')){const s=fs.readFileSync(path.join(B,f),'utf8');
  for(const re of [rx,rxO]){re.lastIndex=0;let m;while((m=re.exec(s))){total++;const t=unesc(m[1].slice(1,-1));const e=seen.get(t)||{f,n:0,sn:null};e.n++;if(m[3])e.sn=m[3].slice(1,-1);seen.set(t,e)}}}
 let need=0,missing=0,bad=[];const byf={};
 for(const [t,e] of seen){const w=words(t).length;const sn=e.sn||SN[t]||null;if(sn){const sw=sn.split(/\s+/).length;if(sw<2||sw>MAXW||/[0-9%]/.test(sn)||sn===t)bad.push([t,sn])}
- if(w>MAXW){if(PART&&partOf(e.f)!==PART)continue;need++;byf[e.f]=byf[e.f]||{need:0,miss:0};byf[e.f].need++;if(!sn){if(PART&&partOf(e.f)!==PART)continue;missing++;byf[e.f].miss++;if(LIST)console.log(e.f+'\t'+t)}}}
+ if(w>MAXW&&!EXEMPT.has(t)){if(PART&&partOf(e.f)!==PART)continue;need++;byf[e.f]=byf[e.f]||{need:0,miss:0};byf[e.f].need++;if(!sn){if(PART&&partOf(e.f)!==PART)continue;missing++;byf[e.f].miss++;if(LIST)console.log(e.f+'\t'+t)}}}
 console.log(`options ${total} (distinct ${seen.size}) · need a short name (>${MAXW} words) ${need} · MISSING ${missing} · authored ${Object.keys(SN).length} · BAD ${bad.length}`);
 if(BYF)for(const f of Object.keys(byf).sort((a,b)=>byf[b].miss-byf[a].miss))console.log(f.padEnd(16),String(byf[f].need).padStart(5),String(byf[f].miss).padStart(5));
 bad.slice(0,20).forEach(b=>console.log('BAD',b[0],'->',b[1]));
