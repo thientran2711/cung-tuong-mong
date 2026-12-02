@@ -58,3 +58,18 @@ QC-5 (stack on 90fafe4f): core 18 hooks PASS, perf ×5 medians inside ceilings (
 Laws touched: 9 ✔ · 10 (picture out / strip while content scrolls: 0/0) ✔ · 11 (scan over every framed dialog) ✔ · 12 ✔ · 4 (scan threshold = the kit strip, no typed px) ✔.
 ### VERDICT: ★ PASS → LAND READY TOGETHER: review/kit-pic-ladder 219bfe21 + review/kit-end-fit-r5 3130200b (both FF of LIVE 3046dde8; never 219bfe21 alone — alone iPad pmLad 1 fault). → LB-1.
 (REVIEW 12 note ~21:40Z: B-QC-5 on b297c0b5 — gates PASS (18 hooks), pdlg-pic-scan Fold 0/15·14·13 + iPad 0/8·7·8, no-card 0/6; perf 4 runs: run 1 FAIL buổi 4569/1314 not shared by LIVE, runs 2–4 PASS → formal QC FAIL by the 2/3 rule, Foreman B decides. RV read: the r3 delta over the perf-proven 598d5fac is TEST-ONLY (5 dev/test files), so the game code in b297c0b5 = 598d5fac's (×5 PASS + NO-OP proof, kitPersonDlg* 0 calls in the life) on the new base 3046dde8; one card-driven buổi outlier right after the gate run cannot come from test files. If Foreman B wants proof: NO-OP A/B on b297c0b5 itself (kitPersonDlgPic(){return}) ×3 interleaved, log buoiCards per run. My RV PASS stands on the RV gates; the land waits Foreman B's perf ruling.)
+
+(~22:20Z) ★ LIVE moved to 89c2845f (F-RV17 f-law1-gaps-b). Every LAND READY line above was on 3046dde8 → LB-1 restacks; verdicts carry when source delta = reviewed.
+
+## REVIEW 17 (PRE-CHECK, not RV READY yet — waits QC-4b) — K-CARD-KEEP review/kit-card-keep 95b7371b (keeper 26, TICKET 2)
+PRIORITY #1 CHECK: keeper 26 TICKET 2 (NEWLIFE-4 proof: identity card scrolls back to top) | KIT §56.19 / 32.x kitDlgReach / §37.2 kitModalEmptyPut | claims B-RV-17.
+KIT CHECK: changes kit parts in place (j3 kitModalEmptyPut + kitModalOwnLive, jk4 kitDlgReachOk scroller test, jk4 new §56.19b kitKeepTap / kitKeepAfter); KIT.md written in place (§32 reach line, §37.2, §56.19b). FF of LIVE 3046dde8 (now behind LIVE 89c2845f → restack needed).
+Code read: K-REACH-CLIP measures above/below against the tried scroller's visible part (correct: a road card below .kpscroll's end is reachable by it); K-EMPTY-OWN: a card with an enabled own button (not data-m / ✕ / pager) is live; §56.19b keep: record at pointerdown inside a scroller, restore on a showModal of the same card within KIT_KEEP.ms, her own scroll stops it. KIT_KEEP is a kit UI-timing constant like KIT_SCRV (not a game number) — law 4 OK.
+| my runs | result |
+|---|---|
+| empty-modal.js (branch) | PASS 20 |
+| kit-empty-under.js (branch) | ALL OK |
+| empty-scan.js fold,ipadAir (branch) | kitEmpty title ≥ 200 px everywhere |
+| card-pick-keep.js fold,ipadAir 2 — branch ×2 | Fold 8/8 PASS each run (R1 road ✓, R2 Độ khó, R3 Dung mạo keep; C1 pinned «Đổi thân phận» → top) · **iPad: «only 0 lives with a road card» in 2 of 2 runs → FAIL 1** |
+| card-pick-keep.js — LIVE 3046dde8 ×1 (mutant) | Fold 4 FAIL (R1–R3 back to 0) = red ✔ · iPad same 0 lives |
+PRE-CHECK FINDING → keeper 26: the unit's own proof never reaches the identity card on iPad 1180x820 (0 lives, 3 of 3 runs, branch and LIVE) — the iPad half of the fix is unproven (law 12). Note the script needs the ROOT index.html (kboot sets __ctmBuilt), not dev/index.html as its usage line says → fix the usage line too.
