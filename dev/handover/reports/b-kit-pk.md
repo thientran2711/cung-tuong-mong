@@ -262,3 +262,15 @@ FIX (kit, one line, jksize kszTextFirst3): on a button-only frame (ft = no .opts
 | n22-endcard-fit iPad ×3 | 48/48 | 48/48 × 3 |
 | end-fit-scan iPad / Fold | scroll 0, shrunk 0 | frames 18 / 17 · scroll 0 · shrunk 0 |
 | kit-std-scan REPORT_ONLY Fold+iPad | PASS | FAIL 1 = X08 tab:court «Trong cung: Chương 1…» ellipsis — LIVE 0f13127a same FAIL (ONLY=tabs Fold), branch rerun PASS → LIVE-flaky, not this unit |
+
+### JOB 5 — «Lời dặn» iPad big picture while text scrolls: whole framed-dialog family (law 10 + 11) — (11:40Z)
+| family | scan | LIVE 0f13127a Fold / iPad | after Fold / iPad |
+|---|---|---|---|
+| kit person dialog .kpdlg (tour coach cards «Lời dặn», tips, kesdlg) | ui-tour-states/pdlg-pic-scan.js | 3/14 · 4/8 | 0/15 · 0/7 (review/kit-pdlg-pic 258b12e8) |
+| life end card (.k3foot button-only v3 frame) | n22-endcard-fit (E2) | 29 · 22 FAIL | 48/48 ×5 · 48/48 ×3 (review/kit-end-fit-2 fcd0c877) |
+| v3 / T1–T7 framed dialogs in the kit-conform case list (panel sizes, place cards, chapter, notice/news/result/rule, servant-road PEND) | NEW dev/test/pic-scroll-scan.js (review/test-pic-scroll-scan 180f63c4, test only) | 0 of 26 · 0 of 25 (3–4 carry a picture) | 0 of 27 · 0 of 25 (on 258b12e8) |
+| v3 figure frames info column | end-fit-scan | scroll 0 | scroll 0 |
+TICKET (law 11, test harness, not fixed here): in the kit-conform-derived scans (kit-conform / end-fit-scan / pic-scroll-scan) the MAIN-LIFE PEND cards never open: pushDil+showModal leaves Q[0] queued and #modal hidden (probe: 73/73 hidden; a life-gate «klife» card sits on top; with KLIFE.off + #klife removed still hidden after 4.5 s) — only the servant-road PEND are measured. So those scans have no main-life event coverage (false PASS risk for every RV that relies on them).
+
+### JOB 6 — mg-visual td_dung «kit ring/glow on the bowl» LIVE FAIL → review/test-td-dung-ring 3f2650f4 (test only, LIVE 0f13127a)
+Root = STALE TEST: the static check wanted the literal kg82FxRing(g,W/2+dir…); jtd.js L72 draws the kit ring on the bowl at hx (the bowl moves since the Đi đứng rework), no fillRect box — game is right. Check now = «if(dir)kg82FxRing(g, …) and no fillRect(dir<0». mg-visual Fold LIVE: td_dung FAIL → ok; the one left (banh words) is fixed by K-MG-GUIDE 3813c897 (lib/kit-guide). Family: every other static source check in mg-visual passes on LIVE (none stale).
