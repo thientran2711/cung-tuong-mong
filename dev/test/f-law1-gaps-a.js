@@ -1,6 +1,6 @@
 /* F-LAW1-GAPS-A proof (law 1 two-way: her and an NPC follow ONE rule). Seeded Math.random + frozen clock (f-law1-rolls.js harness).
    mode "gaps" (default): her vs an NPC through the REAL functions, one JSON line:
-   - j21 bed book: her read kspRead(S, roll(BAL.odb.j21.rlFull)) (the court «Hỏi chuyện» at Kính sự phòng) vs the NPC's agent deed AGRUN["cx2:book"]
+   - j21 bed book: her ONE road kspBook(S) (the Nhẹ «Xem sổ thị tẩm» and the court «Hỏi chuyện», same act) vs the NPC's agent deed AGRUN["cx2:book"]
      → share of whole-book reads, Tổng quản regard gained, rows learned; the chooser offers it (cx2 provider) and not again while fresh;
      the NPC's later choice moves: haScoreT0(v, x, "sung") weight of the rival she read, before / after; the j78 fact the player can learn.
    - j29 servant nết month: one palace of twin servants (same nết, same lòng) for her and for an NPC, servTraitMonth N months →
@@ -35,16 +35,18 @@ const MODE=process.argv[3]||'gaps';
   /* ---------- j21 bed book ---------- */
   {const c=S.court.ksp;const nAll=consorts().filter(p=>!p.out).length;
    let herFull=0,npcFull=0,herAf=0,npcAf=0,npcRows=0;
-   for(let i=0;i<N;i++){const a0=c.af.me||0;const full=roll(BAL.odb.j21.rlFull);const h=kspRead(S,full);if(/fbook/.test(h)&&!/chỉ xem lướt/.test(h))herFull++;herAf+=(c.af.me||0)-a0;
+   /* her ONE road = the Nhẹ button «Xem sổ thị tẩm» (talk option run) and the court card «Hỏi chuyện» (courtAct hoi ksp): both kspBook(S) */
+   const opt=talkOpts({kind:"ksp"}).find(a=>a&&a.n==="Xem sổ thị tẩm");const herK={talk:talkK(opt),court:kspBookK()};
+   for(let i=0;i<N;i++){const a0=c.af.me||0;const h=i%2?opt.run():(courtAct("hoi","ksp"),(Q.shift()||{}).h||"");if(/fbook/.test(h)&&!/chỉ xem lướt/.test(h))herFull++;herAf+=(c.af.me||0)-a0;used=0;Q.length=0;
     const b0=c.af[v.id]||0;v.kfW=null;v.kf={};AGRUN["cx2:book"](v);const n=Object.keys(v.kf).length;npcRows+=n;if(n===nAll-1)npcFull++;npcAf+=(c.af[v.id]||0)-b0}
    const lo=liveRivals(true).filter(x=>x.alive&&!x.out&&!x.confined&&!x.queen).sort((a,b)=>a.sung-b.sung)[0];const N0=agNeeds(lo);lo.kfW=null;const bo=(AGREG.consort.cx2(lo,N0,"sung")||[]).find(o=>o.k==="cx2:book");const offered=bo?{who:lo.name,u:+bo.u.toFixed(2),at:bo.at(0)}:false;AGRUN["cx2:book"](lo);const offeredFresh=(AGREG.consort.cx2(lo,N0,"sung")||[]).some(o=>o.k==="cx2:book");
    /* the later choice: whom she weighs to strike for Sủng (a low consort: rivals she reads AHEAD of her weigh BAL.ag.cx2.book.aim more) */
    const tgts=others(lo).filter(x=>x===S||x.alive&&!x.out);const W=()=>{const T={};let s=0;for(const x of tgts){const w=haScoreT0(lo,x,"sung");T[x===S?"her":x.name]=+w.toFixed(1);s+=w}return{T,sum:+s.toFixed(1)}};
-   lo.kf={};lo.kfW=null;const before=W();kspLearn(lo,true);const after=W();lo.kf={};lo.kfW=null;kspLearn(lo,false);const top3=W();
+   lo.kf={};lo.kfW=null;const before=W();kspLearn(lo);const after=W();
    const top=Object.entries(after.T).sort((a,b)=>b[1]-a[1])[0][0];
-   lo.kf={};kspLearn(lo,true);const fact=(j78facts(lo)||[]).find(f=>/^kf:/.test(f.k));
-   out.j21={her:{fullShare:+(herFull/N).toFixed(3),afPerRead:+(herAf/N).toFixed(2),key:"BAL.odb.j21.rlFull="+BAL.odb.j21.rlFull},npc:{fullShare:+(npcFull/N).toFixed(3),afPerRead:+(npcAf/N).toFixed(2),rowsPerRead:+(npcRows/N).toFixed(2)},
-    chooser:{offered,offeredWhileFresh:offeredFresh,fresh:BAL.ag.cx2.book.fresh},laterChoice:{who:lo.name,herSung:lo.sung,before:before.T,after:after.T,topAfter:top,shareTopBefore:+(before.T[top]/before.sum).toFixed(3),shareTopAfter:+(after.T[top]/after.sum).toFixed(3),afterTop3Read:top3.T},
+   lo.kf={};kspLearn(lo);const fact=(j78facts(lo)||[]).find(f=>/^kf:/.test(f.k));
+   out.j21={her:{fullShare:+(herFull/N).toFixed(3),afPerRead:+(herAf/N).toFixed(2),khac:herK},npc:{fullShare:+(npcFull/N).toFixed(3),afPerRead:+(npcAf/N).toFixed(2),rowsPerRead:+(npcRows/N).toFixed(2)},
+    chooser:{offered,offeredWhileFresh:offeredFresh,fresh:BAL.ag.cx2.book.fresh},laterChoice:{who:lo.name,herSung:lo.sung,before:before.T,after:after.T,topAfter:top,shareTopBefore:+(before.T[top]/before.sum).toFixed(3),shareTopAfter:+(after.T[top]/after.sum).toFixed(3)},
     playerSees:fact?fact.txt.replace(/<[^>]+>/g,""):null}}
   /* ---------- j29 servant nết month ---------- */
   {const nets=[["greed","Tham lam"],["sharp","Lanh lợi"],["talk","Lắm lời"],["loyal","Trung thành"],["timid","Nhút nhát"]];

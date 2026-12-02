@@ -38,7 +38,7 @@ const AGC2={
  doctor:{act:"mời thái y tâm phúc",tag:"self",at:"tyv",ok:v=>!v.doctor},
  likes:{act:"hỏi Kính sự phòng sở thích của Hoàng thượng",tag:"scheme",at:"ksp",ok:v=>!(v.eK&&v.eK.flower)||(typeof eaOpen==="function"&&eaOpen(v))},
  old:{act:"hỏi chuyện cũ phế phi ở lãnh cung",tag:"scheme",at:"lc"},
- /* F-LAW1-GAPS-A (law 1): her «Hỏi chuyện» at Kính sự phòng (j21 courtAct hoi ksp) — read the bed book; once a while (what she read goes stale) */
+ /* F-LAW1-GAPS-A (law 1): her «Xem sổ thị tẩm» / «Hỏi chuyện» at Kính sự phòng (j21 kspBook, one road) — read the bed book; once a while (what she read goes stale) */
  book:{act:"hỏi Kính sự phòng xem sổ thị tẩm",tag:"scheme",at:"ksp",ok:v=>!(v.kfW!=null&&wk()-v.kfW<BAL.ag.cx2.book.fresh)}};
 /* the player's button each deed is (j2 talkOpts / deck, j9 topicOpts, j20) — checked by dev/test/ag-all.test.js (no NPC-only hidden act) */
 const AGC2BTN={maidTalk:"Tâm sự",maidSpy:"Sai đi dò la",bribeSrv:"Mua chuộc",plantSrv:"Cài người vào cung khác",flat:"Tâng bốc",true:"Nói thật lòng",show:"Phô tài",favor:"Xin ân điển",court:"Bàn chuyện triều chính",nurse:"Hầu thuốc Hoàng thượng",kidGreet:"Đưa con đến thỉnh an Hoàng thượng",
@@ -98,10 +98,10 @@ agRunReg("cx2:fert",v=>{const X=BAL.ag.cx2.fert;if(v.fert||!ag2Pay(v,X.c))return
 agRunReg("cx2:doctor",v=>{const X=BAL.ag.cx2.doctor;if(v.doctor||!ag2Pay(v,X.c))return"";v.doctor=1;return ag2Res(v,"doctor",1,`${v.name} mời được một thái y làm tâm phúc`)});
 agRunReg("cx2:likes",v=>{const X=BAL.ag.cx2.likes;if(!agcCan(v,X.c))return"";const lo=odA(v,X.o),ok=agTry(lo);if(!ok&&agSoft(lo)){ag2Soft(X.c);return ag2Res(v,"likes",0,"")}agcPay(v,X.c);if(ok){const u=Object.keys(LIKES).filter(k=>!(v.eK||{})[k]);const k=u.includes("flower")?"flower":u.length?pick(u):null;/* OD03 two-way: her discover() rule (jbalcore eaAsk) — the month art at BAL.steal.ea.disc, else a like; sure when no like is left */let e=false;try{if(typeof eaAsk==="function")e=eaAsk(v,!k)}catch(x){}if(!e&&k)(v.eK=v.eK||{})[k]=1}
  return ag2Res(v,"likes",ok,ok?`${v.name} dò được sở thích của Hoàng thượng ở Kính sự phòng`:`${v.name} hỏi Kính sự phòng nhưng chẳng được gì`)});
-/* F-LAW1-GAPS-A: the NPC's read = her read (j21 kspRead: the same odds BAL.odb.j21.rlFull for the whole book, else the top BAL.eff.j21.bookTop;
-   the eunuch warms to her +BAL.eff.j21.meTop; what she read stays in v.kf and steers her Sủng target, jagharm haScoreT0) */
-agRunReg("cx2:book",v=>{if(!v||v.out||!S.court||!S.court.ksp)return"";const full=roll(BAL.odb.j21.rlFull);const L=kspRead(v,full);const t=L[0];
- return ag2Res(v,"book",1,full?`${v.name} sang Kính sự phòng xem trọn sổ thị tẩm${t?`, biết ${agcNm(t)} đang được sủng nhất (Sủng ${t.sung})`:""}`:`${v.name} sang Kính sự phòng, chỉ xem lướt được ${L.length} người đầu sổ thị tẩm`)});
+/* F-LAW1-GAPS-A2: the NPC's read = her ONE road (j21 kspBook: the whole book, sure; the eunuch warms to her +BAL.eff.j21.meTop; her cost is
+   the talk's khắc, the NPC's this buổi of her day); what she read stays in v.kf and steers her Sủng target (jagharm haScoreT0) */
+agRunReg("cx2:book",v=>{if(!v||v.out||!S.court||!S.court.ksp)return"";const L=kspBook(v);const t=L[0];
+ return ag2Res(v,"book",1,`${v.name} sang Kính sự phòng xem trọn sổ thị tẩm${t?`, biết ${agcNm(t)} đang được sủng nhất (Sủng ${t.sung})`:""}`)});
 /* what an NPC knows of x's favour from the book (null = she has not read it): the Sủng she read and how many tuần ago */
 function kspKnown(v,x){const K=v&&v!==S&&v.kf&&v.kf[key(x)];return K?{s:K.s,ago:wk()-K.w}:null}
 /* law 1 visible: the player learns it the way she learns an NPC's other doings (j78 facts: spying, a news seller) */

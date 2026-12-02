@@ -1501,7 +1501,7 @@ BAL.ag.cx2={flat:{get o(){return BAL.odb.j2.odO_12},sd:5,w:{"sung":3},l:{"sung":
  show:{c:{"suc":-5},get o(){return BAL.odb.j2.odO_14},k:10,w:{"sung":4,"danh":1},l:{"danh":-2},g:{"sung":4,"danh":1}},favor:{min:30,get o(){return BAL.odb.j2.odO_15},sd:3,w:{"bac":60},ws:{"sung":3},poor:60,/* E2-N2-NIGHT-2 (law 3 name = result, MAIN 213 30/11; OD L2897 variant pick): Xin ân điển gives Ân sủng ws; only a doer short of bạc (bac < poor) is granted bạc w instead — j8 favorW, her card and every NPC alike */l:{"sung":-4},angry:40,g:{bac:6,sung:3}/* NPC pick weight: bạc need (short → bạc variant) + Sủng (ws), E2-N2-NIGHT-2 */},
  court:{c:{"suc":-5}/* TALK-MERGE law 2: NẶNG of the Emperor talk set → Sức 5 like the other NẶNG ways */,get o(){return BAL.odb.j2.odO_16},td:2,thi:3,w:{"sung":6,"danh":3}/* TALK-MERGE Q4: Sủng 4→6 */,l:{"sung":-2},g:{"sung":4,"danh":3}},vent:{pg:50,c:{"duc":-3},get rel(){return -BAL.eff.j2.go_3},g:{spite:5}},chest:{get o(){return BAL.odb.j2.odO_21},mat:5,get rel(){return -BAL.eff.j2.run},g:{spite:3,safe:3}},
  fert:{c:{"bac":-40},m:3,g:{kid:4}},doctor:{c:{"bac":-50},g:{safe:2,kid:3}},kidMed:{c:{"bac":-30},hp:80,get up(){return BAL.eff.j2.hpGo_2},g:{kid:4}},likes:{c:{"bac":-15},get o(){return BAL.odb.j2.odO_5},g:{"sung":2}},
- /* F-LAW1-GAPS-A: an NPC reads the bed book (her «Hỏi chuyện» at Kính sự phòng: time only, odds BAL.odb.j21.rlFull for the whole book);
+ /* F-LAW1-GAPS-A: an NPC reads the bed book (her ONE road «Xem sổ thị tẩm», j21 kspBook: time only, the whole book, sure);
     fresh = tuần before she reads again; aim = how much more she weighs a rival she READ to be ahead of her when she strikes for Sủng (jagharm haScoreT0) */
  book:{g:{"sung":1.5},fresh:4,aim:.5},
  old:{get o(){return BAL.odb.j2.odO_22},td:5,g:{spite:3,safe:2}},nurse:{c:{"suc":-10},get o(){return BAL.odb.j20.odO},y:5,w:{"sung":4,"an":2},l:{"suc":-5},best:40,g:{"sung":5}},help:{p:50,get bac(){return BAL.bacFee.lend},get fail(){return -BAL.eff.j9.run_5},g:{bac:4,safe:2}},
@@ -1726,7 +1726,7 @@ Object.assign(BAL,{odb:{
  j14:{odO:10,odO_2:15,odO_3:35,odO_4:10,odO_5:15,odO_6:70,rlColdMonth:8,rlColdMonth_2:30,rlColdMonth_3:10,rlColdMonth_4:25,rlColdMonth_5:3,rlColdMonth_6:5,rlServRanks:1.5},
  j2:{odO:35,odO_2:55,odO_3:42,odO_4:50,odO_5:80,odO_6:75,odO_7:40,odO_8:85,odO_9:92,odO_10:50,odO_11:70,odGoTo:40,odO_12:55,odO_13:45,odO_14:30,odO_15:35,odO_16:40,odO_17:45,odO_18:40,odO_19:70,odO_20:45,odO_21:45,odO_22:50,odO_23:40},
  j20:{odO:65,payCut:20/* F-ODDS-TYPED: Hoàng hậu khất bổng roll (j20 payCuts) = the chance shown in the pay rule (j20, jecon); was typed 20 in both */},
- j21:{rlFull:60,rlTop:4,odO:50,odO_2:40},
+ j21:{rlTop:4,odO:50,odO_2:40},/* rlFull (the court card's whole-book roll) gone: F-LAW1-GAPS-A2 one road, the whole book */
  j22:{rlTop:55,rlTop_2:40,rlPregMismatch:70,odO:55,odO_2:60,odO_3:55,odO_4:70},
  j24:{rlFail:30,odO:35,rbKnown:15},
  j25:{odKidActs:70},
