@@ -1913,3 +1913,4 @@ Both QUICKCHECK PASS. Read: with the unit's function as a no-op the same build i
 - (02/12 ~20:10Z) B-COOP-N14-2 ROLL (ctx 40 %): N14 r5 6daf32a0 (LIVE 3046dde8) sent to RV-15; seed-3 drift WIP review/coop-seed3-drift a9559f2e — source A f88Draw on FIGS arrival PROVED, source B open. HANDOVER reports/b-coop-n14.md «SEAT 2 → SEAT 3».
 
 ⏳ LB-1: READY b8688cb1 (lb1-48) — «perf on 3046dde8 pending» (Foreman B c6: mg-guide + end-reveal now combined on base 3046dde8 that no perf run saw; quickcheck ×3 interleaved b8688cb1 vs LIVE 3046dde8, iPad CPU×4, requested from B-QC-2b; the QC line will be appended here; MAIN: treat the b8688cb1 READY as NOT pushable until that line is in).
+- (02/12 ~19:55Z) B-RV-16 RE-LAND on LIVE 3046dde8: mg-guide review/kit-mg-guide-rv16c 5fe175e3 · K-END-REVEAL review/kit-end-reveal-rv16b 104cfe09 · coop-making-ring review/test-coop-making-ring-rv16d 38810d58 (source deltas = reviewed; main tests re-run PASS).
