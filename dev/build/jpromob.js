@@ -306,6 +306,6 @@ function pbTpNpc(){const P=pbSt();let ev="";if(!P.tpV){P.tpV=1;for(const v of ri
  try{if(S&&!S.dead&&BAL.promoR&&S.dieK==null)dieMk(S,`${h||""} ${fate||""}`)}catch(e){}
  try{if(S&&!S.dead&&BAL.promoR&&!S.out&&!(typeof isSrv==="function"&&isSrv())&&!(S.succ&&S.succ.on)&&!(typeof overAlive==="function"&&overAlive(fate,alive)))x=pbTp(S)}catch(e){console.error("pbTp",e)}
  const r=o0.apply(this,arguments);
- try{if(x){const m=Q.find(q=>q&&/(^|\s)end(\s|$)/.test(q.cls||""));if(m){m.h+=`<div class="kpsec kend-tp"><h4 class="kpst">Truy phong</h4>${kitRows([["Truy phong",pbTpLine(S,x),"t"]])}</div>`;if(Q[0]===m&&!$("modal").hidden)showModal()}}}catch(e){console.error("pbTp end",e)}
+ try{if(x){const m=Q.find(q=>q&&/(^|\s)end(\s|$)/.test(q.cls||""));if(m){/* law 10 (E2-N22-ENDCARD-3): one kit row in «Một kiếp nhìn lại» (j32 endRowsSet); an old card without the slot keeps its own section */if(!(typeof endRowsSet==="function"&&endRowsSet(m,"tp",[["Truy phong",pbTpLine(S,x),"t"]])))m.h+=`<div class="kpsec kend-tp"><h4 class="kpst">Truy phong</h4>${kitRows([["Truy phong",pbTpLine(S,x),"t"]])}</div>`;if(Q[0]===m&&!$("modal").hidden)showModal()}}}catch(e){console.error("pbTp end",e)}
  return r};window.over=over})();
 window.pbHhMeList=pbHhMeList;window.pbHhMeOpen=pbHhMeOpen;window.pbHhMeDo=pbHhMeDo;window.pbDeath=pbDeath;window.pbTp=pbTp;window.pbTpNpc=pbTpNpc;window.pbFullRows=pbFullRows;window.pbEmpKey=pbEmpKey;window.pbKnown=pbKnown;

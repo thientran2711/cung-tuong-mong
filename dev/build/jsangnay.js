@@ -66,12 +66,21 @@ function snBuild(){const B=BAL.sangNay;const rows=SN.rows.slice();const news=[],
  /* THE DAY'S FIRST REAL CHOICE lies UNDER the summary on the same screen (chain-audit §11 «the day's real choices as Bàn bài cards under it»):
     its own text as the last section, its own options as the card's options; a pick plays THAT card (snChoose below: its price, roll, result
     card and log line, its save route) and also closes «Sáng nay» — so a morning with one choice is 3 taps (pick ✓ + result) */
- const C=C0;if(C)sec.push({h:esc(C.t||""),html:snBody(C)});
+ const C=C0;if(C)sec.push(snHostSec(C));
  const m=kitPanel({kind:"news",title:"Sáng nay",view:1/* a list of matters: no person guessed from its words (news-layout rule) */,sections:(head?[{h:"",html:head}]:[]).concat(sec),btn:C?undefined:g&&g.n?"Nhận tất cả":"Đã rõ",cls:"ksn-card",
   onClose:()=>{try{if(g&&g.n)log(`Sáng nay nhận: ${SN.last&&SN.last.items||""}.`)}catch(e){}}},true);
- m.kind="news";m.__sn=1;if(C){m.opts=C.opts;m.ev=C.ev;m.__snC=C;SN.stat.host=(SN.stat.host||0)+1}
+ m.kind="news";m.__sn=1;if(C){snHost(m,C,g&&g.n?"Nhận tất cả":"Đã rõ");SN.stat.host=(SN.stat.host||0)+1}
  SN.last={news:news.length,fill:fill.length,rew:SN.rew.length,rows:rows.length,items:SN.rew.flatMap(s=>(s.items||[]).map(i=>i.n||i.name)).filter(Boolean).join(", ")+(g&&g.bac?`${g.n?", ":""}${g.bac} bạc`:"")};
  SN.stat.built++;SN.stat.news+=news.length;SN.stat.fill+=fill.length;SN.stat.rew+=SN.rew.length;SN.stat.rows+=rows.length;return m}
+/* E2-HOME-GUEST-6 (RV-E2-57 O3): the panel and the hosted card share ONE option set — the panel's options, its button and the hosted section are READ
+   from the hosted card at every draw (getters), never a copy taken at build: a card whose options are rebuilt before its draw (jhguest hgDedupe:
+   the hg face from her chest NOW; jev3 / jeitem / jselxsc / jtoilr rebuild m.opts too) shows on «Sáng nay» exactly what its tap runs. A hosted card
+   withdrawn or answered elsewhere (jhguest hgDrop / __hgAns) or gone from the queue leaves the panel: no section, no options, its own button. */
+function snLive(C){try{if(!C||C.__hgDrop||C.__hgAns)return false;if(Q.includes(C))return true;return !!(typeof DQ==="object"&&DQ&&Array.isArray(DQ.park)&&DQ.park.includes(C))}catch(e){return false}}
+function snHostSec(C){return{get h(){return snLive(C)?esc(C.t||""):""},get html(){return snLive(C)?snBody(C):""}}}
+function snHost(m,C,btn){m.__snC=C;const d=(k,g)=>Object.defineProperty(m,k,{configurable:true,enumerable:true,get:g,set(x){/* one set: it lives on the hosted card */if(k==="opts"&&snLive(C))C.opts=x}});
+ d("opts",()=>snLive(C)?C.opts:undefined);d("ev",()=>snLive(C)?C.ev:undefined);d("btn",()=>snLive(C)?undefined:btn)}
+window.snHosted=m=>m&&m.__sn&&snLive(m.__snC)?m.__snC:null;
 /* a card that can lie under the summary: a plain choice card (≥ 2 options) — never a scene / dialogue / life / look-up / night card */
 function snHostable(m){try{return !!(m&&!m.__sn&&Array.isArray(m.opts)&&m.opts.length>=2&&!m.dlg&&!m.nl&&!m.thin&&!m.faces&&!(m.kit&&(m.kit.scene||m.kit.look||m.kit.view))&&!/pcm/.test(m.cls||"")&&m.pid!=="nfch"&&m.pid!=="entpick"&&!dqIsNewsSafe(m))}catch(e){return false}}
 function dqIsNewsSafe(m){try{return typeof dqIsNews==="function"?dqIsNews(m):m.kind==="news"}catch(e){return false}}

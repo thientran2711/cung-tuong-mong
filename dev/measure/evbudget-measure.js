@@ -10,7 +10,8 @@
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
 const LIVES=+process.argv[2]||3,OUT=process.argv[3]||'/dev/stdout',WEEKS=+process.argv[4]||72,mode=process.env.MODE||'sens',SH=+process.env.SH||0;
 const M=__dirname,GAME=process.env.GAME||path.join(__dirname,'..','index.html');
-const PRE=`(function(){const O=['tt','dtq','muoi','cn','nc','td','ch','thd','cnv'];window.__hOi=${SH};const s0=start;start=function(){window.__forceOrigin=O[(window.__hOi++)%O.length];return s0.apply(this,arguments)}})();`;
+const ORIG=(process.env.ORIG||'tt,dtq,muoi,cn,nc,td,ch,thd,cnv').split(',').map(x=>`'${x}'`).join(',');/* ORIG env (E2-REPEAT repeat-scan): the origins to cycle */
+const PRE=`(function(){const O=[${ORIG}];window.__hOi=${SH};const s0=start;start=function(){window.__forceOrigin=O[(window.__hOi++)%O.length];return s0.apply(this,arguments)}})();`;
 const HOOK=`(function(){
  const H=window.__EB={lives:[],cur:null,errs:[]};
  const HD=Object.getOwnPropertyDescriptor(HTMLElement.prototype,"hidden");const realHid=()=>HD.get.call($("modal"));

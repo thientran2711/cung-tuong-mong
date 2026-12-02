@@ -223,10 +223,12 @@ PEND.ilback=pp=>{const x=ilFx(pp)||ilFind(pp.u);if(!x||x.at!=="mkt"||x.own!=="me
   :{n:"Chuộc về · vừa",showOut:true,fx:{bac:-pr},j67:`tốn: Bạc -${pr} · thành: ${nm} về lại rương`,go:()=>{ilGo(x,pp,"chuộc về",{bac:pr})();log(`Ngươi chuộc lại ${nm}: Bạc -${pr}.`)}}];
  /* a bare «Thôi» with no fx becomes the kit ✕ (kitCancelIx) and its loss never showed → a named card with its rows */
  O.push({n:"Thôi, không chuộc",showOut:true,fx:{},j67:`được: giữ bạc trong túi · mất: ${nm} còn ở ngoài cung · kèm: ít lâu sau có thể lại có người mang đến`,go:()=>{log(`Ngươi chưa chuộc ${nm}; món đồ còn ở ngoài cung.`)}});
- /* ILBACK-FIX (b): the eunuch's own quoted words, he names her by rank (kSay) */return{who:pEunCourt("ped"),t:`<p>Thái giám Nội vụ phủ khom người bẩm: “${kSay({srv:"m"},S,"{Goi}")}, ${kSay({srv:"m"},S,"{xung}")} dò được <b>${nm}</b>, đồ cũ của ${kSay({srv:"m"},S,"{goi}")}, đang ở ngoài cung. Người giữ chịu đem vào nếu được chuộc Bạc ${pr}.”</p>${ok?"":`<p class="past">Trong túi còn ${S.bac} lượng bạc, thiếu ${pr-S.bac}.</p>`}`,o:O}};
+ /* ILBACK-FIX (b): the eunuch's own quoted words, he names her by rank (kSay) */return{who:pEunCourt("ped"),t:`<p>Thái giám Nội vụ phủ khom người bẩm: “${kSay({srv:"m"},S,"{Goi}")}, ${kSay({srv:"m"},S,"{xung}")} dò được <b>${nm}</b>, đồ cũ của ${kSay({srv:"m"},S,"{goi}")}, ra khỏi cung đã ${Math.max(1,wk()-(x.w!=null?x.w:wk()))} tuần, nay đang ở ngoài cung. Người giữ chịu đem vào nếu được chuộc Bạc ${pr}.”</p>${ok?"":`<p class="past">Trong túi còn ${S.bac} lượng bạc, thiếu ${pr-S.bac}.</p>`}`,o:O}};
 /* confiscated: after the minimum wait she may atone to ask for it back (owner 13:20Z (5): back only through atonement, minimum wait) */
 PEND.ilconf=pp=>{const x=ilFx(pp)||ilFind(pp.u);if(!x||x.at!=="nvp"||x.why!=="conf"||x.own!=="me")return null;const nm=ilNm(x.e),s=BAL.il.confSuc;
- return{who:pEunCourt("ped"),t:`<p>Đã ${BAL.il.confW} tuần từ khi <b>${nm}</b> bị tịch thu. Thái giám Nội vụ phủ ngầm báo: chép kinh sám hối dâng lên, có thể xin lại.</p>`,o:[
+ /* E2-REPEAT-2 (law 2 / 6, repeat family): the REAL weeks since it was taken (x.w); it read «Đã 8 tuần» each time it came back (againW), 12 a year word for word */
+ const ago=x.w!=null?Math.max(BAL.il.confW,wk()-x.w):BAL.il.confW;
+ return{who:pEunCourt("ped"),t:`<p>Đã ${ago} tuần từ khi <b>${nm}</b> bị tịch thu. Thái giám Nội vụ phủ ngầm báo: chép kinh sám hối dâng lên, có thể xin lại.</p>`,o:[
   {n:"Chép kinh sám hối, xin lại",showOut:true,fx:{suc:-s},j67:`tốn: Sức -${s} · thành: ${nm} về lại rương`,go:()=>{ilGo(x,pp,"sám hối xin lại",null)();log(`Ngươi chép kinh sám hối, xin lại ${nm}.`)}},
   {n:"Thôi, chưa xin",showOut:true,fx:{},j67:`được: giữ sức · mất: ${nm} còn ở Nội vụ phủ · kèm: ít lâu sau lại xin được`,go:()=>{}}/* ILBACK-FIX (c) same family: a named card, not the ✕ */]}};
 /* Nội vụ phủ tray: her sold pieces that came back appear as one more tile (kitShop, same tile as every other) */
