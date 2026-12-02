@@ -20,7 +20,7 @@ const SBR=fs.readFileSync(__dirname+'/save-boundary-reload.js','utf8');const H=e
   ok(c.n===12&&c.t===12&&c.ms.lives5&&c.ms.lives10&&!c.ms.lives25&&c.pd===40&&c.oi>0&&c.rs===1,dev+' C old book seeded, no back pay',c);
   /* A milestone: 24 trọn → the 25th trọn ending pays lives25 once */
   const a=await p.evaluate(async()=>{const T=rbGet();T.t=24;store.set('ctm-rbtally',T);__sbr.newLife();await __sbr.settle();S.kpTron=1;const pd0=pdGet();die('Bệnh nặng không qua khỏi');
-   const m=Q.find(x=>x&&x.kend);const pd1=pdGet();const T2=rbGet();return{pd0,pd1,lifePd:S.pdLife,line:/Mốc luân hồi[^<]*«Hai mươi lăm kiếp trọn»/.test(m?m.h:''),ms:!!T2.ms.lives25,t:T2.t,want:BAL.rb.ms.lives[2][1]}});
+   const m=Q.find(x=>x&&x.kend);const pd1=pdGet();const T2=rbGet();return{pd0,pd1,lifePd:S.pdLife,line:/Mốc luân hồi(<\/span><span class="krv">[\s\S]{0,80})?«Hai mươi lăm kiếp trọn»/.test(m?m.h:'')/* E2-N22-ENDCARD-3: the milestone is a kit row (label · value) */,ms:!!T2.ms.lives25,t:T2.t,want:BAL.rb.ms.lives[2][1]}});
   ok(a.line&&a.ms&&a.t===25&&a.pd1-a.pd0>=a.want,dev+' A milestone paid + end-card line',a);
   const a2=await p.evaluate(async()=>{__sbr.newLife();await __sbr.settle();S.kpTron=1;const pd0=pdGet();die('Bệnh nặng không qua khỏi');const m=Q.find(x=>x&&x.kend);return{again:/Mốc luân hồi/.test(m?m.h:''),t:rbGet().t}});
   ok(!a2.again&&a2.t===26,dev+' A milestone not paid twice',a2);

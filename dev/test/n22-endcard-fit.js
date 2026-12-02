@@ -2,7 +2,7 @@
    Fold 755x1000 + iPad 1180x820 for every direction × alive / dead × the rebirth lines (min · max · dở dang), and «Chuyển kiếp» keeps the kit size.
    Cases: the 5 grand-ending forks alive («Về sau») and dead after them («Hậu thế»), lãnh cung alive, a plain death, a leave closure (jleave), a ruling
    empress (j99succ), two home lives (kc2End: giữ phận / theo người). Variants: min = Vừa, an easy origin, no milestone; max = Khó, «rất khó» origin (cnv),
-   a milestone reached, Truy phong on a death (the real jpromob path, pbTp answer forced), Bảng vàng; dd = a kiếp dở dang (jkiep −30 row).
+   a milestone reached, Truy phong on a death (the real jpromob path, pbTp answer forced; a servant life gets none, as in play), Bảng vàng; dd = a kiếp dở dang (jkiep −30 row).
    Per card: scrollers in the frame (none allowed), «Kéo xuống» cue, card picture height (0 = dropped), the button's height, the extra lines are kit rows
    of «Một kiếp nhìn lại» (no p.pdend / own Bảng vàng / Truy phong section), no horizontal overflow, no page error.
    usage: [DEV=Fold|iPad] node dev/test/n22-endcard-fit.js [url] [outdir-for-shots] [--report-only] (run DEV=Fold and DEV=iPad in parallel to halve the time)  → prints a table, exit 1 on FAIL (unless --report-only) */
@@ -47,12 +47,12 @@ const rows=[];let bad=0;
     const sc=[...d.querySelectorAll('*')].filter(e=>e.tagName!=='FIGURE'&&!e.closest('figure')&&e.clientHeight>0&&e.scrollHeight>e.clientHeight+2&&/auto|scroll/.test(getComputedStyle(e).overflowY)).map(e=>`${e.className.split(' ')[0]}:${e.scrollHeight}/${e.clientHeight}`);
     const cue=[...M.querySelectorAll('.kscue.on')].filter(x=>x.getClientRects().length).length;const ev=d.querySelector('.k3ev,figure.ksart');const bt=[...M.querySelectorAll('button')].find(x=>/Chuyển kiếp/.test(x.textContent));
     const L=[...d.querySelectorAll('.kend-life .krl')].map(x=>x.textContent.trim());const m=Q[0]||{};
-    return{e:window.__e,dir:S.endDir||'',pic:ev?Math.round(ev.getBoundingClientRect().height):0,artOff:!!m.artOff,sc,cue,btn:bt?Math.round(bt.getBoundingClientRect().height):-1,
+    return{e:window.__e,srv:!!(typeof isSrv==='function'&&isSrv()),dir:S.endDir||'',pic:ev?Math.round(ev.getBoundingClientRect().height):0,artOff:!!m.artOff,sc,cue,btn:bt?Math.round(bt.getBoundingClientRect().height):-1,
      pd:L.includes('Phúc duyên'),dd:L.includes('Kiếp dở dang'),ms:L.includes('Mốc luân hồi'),rk:L.includes('Bảng vàng'),tp:L.includes('Truy phong'),
      loose:d.querySelectorAll('p.pdend,.krk-end.kpsec,.kend-tp.kpsec,.kfacts .kft').length?[...d.querySelectorAll('p.pdend,.krk-end.kpsec,.kend-tp.kpsec,.kfacts .kft')].map(x=>x.textContent.slice(0,40)).filter(t=>/Phúc duyên|Bảng vàng|Truy phong|dở dang|Mốc/.test(t)):[],
      ov:document.documentElement.scrollWidth>innerWidth+1}});
    const er=errs.slice(e0);if(R.skip){rows.push([z.n,C.k,vk,'-','-','','-','-','-','no such ending on this build','-','SKIP','']);console.log(rows[rows.length-1].join(' | '));continue}
-   const ok=!R.none&&R.sc&&!R.e&&!R.sc.length&&!R.cue&&R.btn>0&&R.btn<=56&&(V.tron?R.pd:R.dd)&&(!V.ms||!V.tron||R.ms)&&(!V.tp||!C.dead||R.tp)&&!R.loose.length&&!R.ov&&!er.length;
+   const ok=!R.none&&R.sc&&!R.e&&!R.sc.length&&!R.cue&&R.btn>0&&R.btn<=56&&(V.tron?R.pd:R.dd)&&(!V.ms||!V.tron||R.ms)&&(!V.tp||!C.dead||R.tp||R.srv)&&!R.loose.length&&!R.ov&&!er.length;
    if(!ok)bad++;
    rows.push([z.n,C.k,vk,R.dir,R.pic,R.artOff?'drop':'',(R.sc||[]).join(' ')||'-',R.cue,R.btn,[R.pd&&'pd',R.dd&&'dd',R.ms&&'ms',R.tp&&'tp',R.rk&&'rk'].filter(Boolean).join('+'),(R.loose||[]).length,ok?'PASS':'FAIL',(R.e||'')+(er.join(' | ')).slice(0,160)]);
    console.log(rows[rows.length-1].join(' | '));
