@@ -236,7 +236,7 @@ function amCard2(o){if(!o||!Array.isArray(o.groups))return null;let W=null;
  return Object.assign({},o,{groups:L.length?[["",L]]:[],lines,note})}
 window.amCardPos=amCardPos;
 /* MAIN 169 LOOK note (a): a person-card button that walks her to the person ends on Hành sự (the stage where the pop-up lives), never with a person tab lit */
-const AM_PTABS=["court","rv","men","staff","kid","kvo","kin","hon","qt"];
+const AM_PTABS=["court","rv","men","staff","kid","kvo","kin","hon"];
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".pc button[data-see],.pc button[data-visit],.pc button[data-go],.pc button[data-kgmgo],.pc button[data-acask],.pc button[data-scout],.kppbtns button");if(!b||b.disabled)return;
  const t0=typeof tab!=="undefined"?tab:"";if(!AM_PTABS.includes(t0))return;const p0=S.place,v0=S.visit;
  setTimeout(()=>{try{if(!S.dead&&(S.place!==p0||S.visit!==v0)&&typeof goTab==="function")goTab("act")}catch(err){console.error("amove tab",err)}},0)},true);
