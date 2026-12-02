@@ -76,3 +76,17 @@ KIT CHECK: test tooling only (dev/test/ui-tour-states/sections.js, 2 lines: turn
 |---|---|
 | cap.js fold + ipad `--only hand-odds,hand-event` | errs [] both; TURNED page «lật bài: thẻ được chạm (phóng to)» caught 4 / 4 (both sections × both devices) — REVIEW 2 FYI fixed |
 ### VERDICT: ★ PASS → LB-1: LAND READY review/ui-tour-hands-2-rv11 02df34ef
+
+## REVIEW 7 — K-ACT-2COL review/kit-act-2col 7248ee63 (B-ACT-2COL-1; OD 01/12 ~22:00Z rulings 2 + 4; KEEPER OK keeper 15 (A+B) + keeper 17 (C, C2); B-QC-2 PASS on 64dccffb)
+KIT CHECK: one new kit part jkactcol.js kitActCols (KIT §6.2n-2, canon overwrite of «one act card per line» for act lists; reuses kitOptNarrow / kitOptCut, ONE SET = ONE SIZE grid) + jkpcard unwirePanel / kitPick refuses a #panel host (KIT §98.20s) + j63 kaUnitLab / kaTailNb (K-EF-UNIT). No private CSS (data-kac grid inside the kit part).
+7248ee63 = FF of LIVE b11f392e (committed build = a fresh build of the sources except the build-info line) → LAND READY as is.
+| check | result |
+|---|---|
+| act-cols-scan Fold / iPad | PASS: 7 / 13 lists, C1–C5 0, W 0, resize re-pick ok, errs [] (author LIVE before: Fold C1 1, iPad C1 1 + C5 1 Nợ ân) |
+| stage-board-leak-scan Fold / iPad | PASS: 51 / 51 views, L1 0, L2 0, W 0 (LIVE before: L1 Việc nhờ board in #panel) |
+| j63 family: kit-q-raw · kit-tier-rows · kit-hint-winloss | ALL PASS · ALL PASS · ALL PASS 864/864 |
+| one-core-guard | PASS |
+| kit-std-scan REPORT_ONLY ×3 | PASS ×2, X08 1 ×1 (fold court «Trong cung: Chương 1» ellipsis) — committed LIVE b11f392e the same: PASS ×1, X08 1 ×1 → flaky LIVE row, not this unit |
+LOOK (author's UI tour before = LIVE / after, Fold + iPad, real art; I looked at cmp-p30 fold/ipad, cmp-q72-ipad, cmp-noan-ipad): Tư trang › Việc «Mua đồ / Xin đồng minh» 2 columns, one size, titles one line, no cut text ✔; iPad Việc nhờ panel = act cards, the stage board no longer leaks into #panel ✔; Nợ ân «Nhờ … trả ân» text now inside the card («… La Lệ Hoa 1» glued) ✔. FYI (not this unit): Nợ ân act cards have an EMPTY picture frame before and after → kit-act-art-all family (owner 01/12 «mọi nút hành động phải có hình minh họa»).
+Laws: 9 (kit part, KIT.md + sample) ✔ · 10 (long rows or 2 columns picked by text, one set one size) ✔ · 11 (every act list family, scans both devices) ✔ · 3 (unit / number stay readable) ✔.
+### VERDICT: ★ PASS → LB-1: LAND READY review/kit-act-2col 7248ee63 (FF of LIVE b11f392e). Land order note (author): whichever of act-2col / kit-act-art-all lands second restacks and re-runs the other's scan.
