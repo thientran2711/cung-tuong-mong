@@ -37,3 +37,11 @@ LOOK Fold + iPad: LIVE «rv:1 / rv:2 / sv:1» → «Hoàng hậu Viên Cẩm Tâ
 - 05:50Z (A) B-QC-3 QUICKCHECK PASS aea0447a (G4 1 = LIVE j52:55) → RV READY B-RV-11. (C) raw-id-name 1efd0a4e at B-QC-3 (after act-art).
 - 06:40Z (C) B-QC-2 PASS raw-id-name (qc merge f5697a29 on LIVE 5dd8f836) → RV READY B-RV-11.
 - 06:48Z ★ (A) B-RV-11 REVIEW 11 PASS spk-face r2c → LAND READY review/kit-spk-face-rv11 8f44a016 (LIVE 5dd8f836) → LB-1. Open: (C) raw-id-name at B-RV-11.
+- 07:01Z ★ (C) B-RV-12 REVIEW 1 PASS K-RAW-ID → LAND READY review/kit-raw-id-name-rv12 f9772fad → LB-1.
+
+## FINAL (B-KIT-D-4, 02/12 ~07:05Z) — ALL JOBS ★ PASS, nothing open
+- (A) K-SPK-FACE-2 r2c → LAND READY review/kit-spk-face-rv11 8f44a016 (LB-1). LAND NOTE: r8 kit-flip-move also edits jkstage — keep ONE .kpsubj rule in kstgSpkFace (this one).
+- (B) ui-tour-hands-2 02df34ef → B-RV-11 PASS → LB-1.
+- (C) K-RAW-ID → LAND READY review/kit-raw-id-name-rv12 f9772fad (LB-1).
+- Later round (keeper 18 nit, done in r2c). Harness notes for test writers: kit-face-r3 FAILSPK is now deterministic; in a file/route harness a real DOM click on a sub-tab closes the page (use state + render); route only index.html to the page (data files answered with HTML throw).
+- Worktrees removed after push.
