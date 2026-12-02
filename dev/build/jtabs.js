@@ -19,7 +19,7 @@ const KTSUB={};
 function ktSubGet(key,list){let v=KTSUB[key];if(v==null){try{v=localStorage.getItem("ctm-ktsub-"+key)}catch(e){}}
  if(!list.some(x=>x.k===v)){const d=list.find(x=>x.doable>0)||list[0];v=d?d.k:""}return v}
 /* kitSubTabs(key,list,info): the kit tab bar. `info` = the ONE trailing info slot at the RIGHT END of the bar (owner 17/11 07:55Z: no info band under the tabs; "ⓘ Cách học" etc. live here) */
-function kitSubTabs(key,list,info){const cur=ktSubGet(key,list);
+function kitSubTabs(key,list,info){list=typeof kitTabShown==="function"?kitTabShown(list):list;/* D-N6-ROWS: a 0-count tab is not drawn (kit kitTab0, jk3) */const cur=ktSubGet(key,list);
  return{cur,html:`<div class="pctabs kcattabs ktsub" role="tablist" data-ktsub="${key}">${kitTabRowHTML(list.map(x=>({k:x.k,label:x.label,n:x.total!=null?`${x.doable}/${x.total}`:x.n,tip:x.total!=null?`làm được ${x.doable} trên ${x.total} việc`:""})),cur,`data-ktsv`)}${info?`<span class="pctinfo">${info}</span>`:""}</div>`}}
 /* kitSecHead(left,right): a section header row (title/ⓘ left, chips + ⓘ right) — info that belongs to ONE section sits in its header, not in a band under the tabs */
 function kitSecHead(left,right){return `<div class="ksech"><span class="ksechl">${left||""}</span><span class="ksechr">${right||""}</span></div>`}
@@ -49,12 +49,13 @@ function ktArtSkills(){const t2=whyTime(BAL.artLes.k),tv2=whyTime(BAL.btn.virLes
 function ktArtHTML(){try{vNormAll()}catch(e){}const SK=ktArtSkills();const G=[["duc","Tứ đức"],["cktt","Cầm kỳ thi họa"],["nc","Vũ · Y · Nữ công"]];
  let works="";try{works=ktWorksHTML()}catch(e){works=""}
  const list=G.map(([k,label])=>{const L=SK.filter(s=>s.g===k);const h=L.map(s=>s.acts.join("")).join("");return{k,label,n:null}});/* owner/MAIN 27/11 ~07:03Z: «Tứ đức 5/5» over 4 cells read as a count of môn — the cell tabs carry no count */
- if(works&&works.replace(/<[^>]+>/g,"").trim())list.push({k:"wk",label:"Tác phẩm",n:null});
+ /* D-N6-ROWS row 6b (MAIN 220): «Tác phẩm» lives in ONE place = the Tư trang item tab; Tài nghệ has no «Tác phẩm» sub-tab any more. Nothing lost:
+    each art's works card (what it makes, quality ladder, «Tự học, làm tác phẩm» once mastered) sits in that art's own frame (ktTnPop), and the
+    sub-tab head carries the kit link «Tác phẩm ›» that opens Tư trang › Túi đồ › Tác phẩm (ktTpJump) once she owns a work. */
  /* owner 17/11 07:55Z: NO info band under the tabs. "ⓘ Cách học" (or "ⓘ Tác phẩm") = the tab bar's trailing slot; Tứ đức · Đức chip · ⓘ luật Đức = the Tứ đức section header; only a real status chip (Danh sư) keeps a one-line row */
- const cur0=ktSubGet("art",list);const sub=kitSubTabs("art",list,kitInfo(cur0==="wk"?"Tác phẩm":"Cách học"));let h=sub.html+(S.master?`<div class="ktop"><span class="kchip g">Danh sư còn dạy ${S.master} tháng</span></div>`:"")+ktTnHead(sub.cur);
+ const sub=kitSubTabs("art",list,kitInfo("Cách học"));let h=sub.html+(S.master?`<div class="ktop"><span class="kchip g">Danh sư còn dạy ${S.master} tháng</span></div>`:"")+ktTnHead(sub.cur);
  /* owner 27/11 ~06:33Z (verbatim KIT.md §21e): each sub-tab shows ONLY one square kit cell per môn (picture + name + bậc), 2 columns (5 = 3+2, 4 = 2×2);
     tap a cell → ONE kit frame for that môn (bậc / tiến bộ, what it gives, Tự học / Học với thầy / Các lối, sách phổ … with their Tốn / Được rows) = ktTnPop */
- if(sub.cur==="wk")return h+`<div class="kskills ktn-grid">${ktWorksList().map(s=>ktTnCell(s,"wk")).join("")}</div>`;
  const L=SK.filter(s=>s.g===sub.cur).map(s=>Object.assign(s,{can:s.acts.some(a=>!/\sdisabled[\s>]/.test(a.slice(0,a.indexOf(">")+1)))}));
  /* cells keep the môn order (a cell never jumps place when a môn becomes doable) */
  return h+`<div class="kskills ktn-grid">${L.map(s=>ktTnCell(s,sub.cur)).join("")}</div>`}
@@ -65,7 +66,7 @@ const KTN_GAP=10;
 function ktTnRows(){try{const SK=ktArtSkills();return Math.max(1,...["duc","cktt","nc"].map(g=>Math.ceil(SK.filter(s=>s.g===g).length/2)))}catch(e){return 2}}
 /* the sub-tab head: Tứ đức keeps «ⓘ Tứ đức» + «ⓘ luật Đức»; every sub-tab carries «ⓘ Bảng tài nghệ» (jpma VIEW, was a loose act row under the list) as a link, so the tab holds ONLY the cells */
 function ktTnHead(cur){const lad=typeof pmLadBtn==="function"&&pmLadBtn()?`<button class="lnk ladi" data-pmlad="-1">ⓘ Bảng tài nghệ</button>`:"";
- const r=(cur==="duc"?`<button class="lnk ladi" data-v85tab="duc">ⓘ luật Đức</button>`:"")+lad;return cur==="duc"||r?kitSecHead(cur==="duc"?kitInfo("Tứ đức"):"",r):""}
+ const r=(cur==="duc"?`<button class="lnk ladi" data-v85tab="duc">ⓘ luật Đức</button>`:"")+lad+(ktTpN()?`<button class="lnk ladi" data-ktpjump="1" title="Tác phẩm đã làm: ở Tư trang">Tác phẩm ›</button>`:"");return cur==="duc"||r?kitSecHead(cur==="duc"?kitInfo("Tứ đức"):"",r):""}
 function ktTnFit(){try{const P=document.getElementById("panel");const g=P&&P.querySelector(".ktn-grid");if(!g)return;const gr=g.getBoundingClientRect(),pr=P.getBoundingClientRect();if(!gr.width)return;
  const ps=getComputedStyle(P);const roomH=Math.min(pr.bottom,innerHeight)-parseFloat(ps.paddingBottom||0)-gr.top-4;const R=ktTnRows();const w=(gr.width-KTN_GAP)/2,h=(roomH-KTN_GAP*(R-1))/R;
  const side=Math.max(120,Math.floor(Math.min(w,h)));g.style.setProperty("--ktnc",side+"px");g.style.setProperty("--ktng",KTN_GAP+"px")}catch(e){console.error("ktTnFit",e)}}
@@ -79,8 +80,14 @@ function ktTnFind(key){const [g,kind,k]=String(key).split(":");if(g==="wk")retur
 function ktTnPop(key){const s=ktTnFind(key);if(!s)return;s.can=undefined;
  /* owner 27/11 ~07:10Z: the môn name ONCE (the skill card's «ⓘ name» = its rule link), no rank subtitle; the frame title names the group */
  const grp={duc:"Tứ đức",cktt:"Cầm kỳ thi họa",nc:"Vũ · Y · Nữ công",wk:"Tác phẩm"}[String(key).split(":")[0]]||"Tài nghệ";
- kitModal({kind:"info",title:grp,sections:[{h:"",html:`<div data-tnpop="${ktEsc(key)}" class="ktn-pop">${kitSkillCard(Object.assign({},s,{kicker:"",barLabel:"Tiến độ"}))}</div>`}],btn:"Thôi"})}
+ const [g0,kd0,k0]=String(key).split(":");let wk="";if(g0!=="wk"&&kd0==="art"){try{const w=ktWorksList().find(x=>x.k===k0);if(w)wk=kitSkillCard(Object.assign({},w,{kicker:"",name:`Tác phẩm · ${w.name}`,barLabel:"Tiến độ",bar:false,prog:null}))}catch(x){console.error(x)}}/* D-N6-ROWS 6b: the art's works card (was the Tài nghệ «Tác phẩm» sub-tab) */
+ kitModal({kind:"info",title:grp,sections:[{h:"",html:`<div data-tnpop="${ktEsc(key)}" class="ktn-pop">${kitSkillCard(Object.assign({},s,{kicker:"",barLabel:"Tiến độ"}))}${wk}</div>`}],btn:"Thôi"})}
 window.ktTnPop=ktTnPop;
+/* D-N6-ROWS 6b: works she owns (the Tư trang «Tác phẩm» item tab) and the jump there: Tư trang › Túi đồ › Tác phẩm */
+function ktTpN(){try{return typeof kinvItems==="function"?kinvItems().filter(x=>x.cat==="tp").reduce((a,x)=>a+(x.qty||1),0):0}catch(e){return 0}}
+function ktTpJump(){try{if(typeof KINV!=="undefined")KINV.cur.tutrang="tp";localStorage.setItem("hclh-kinv-tutrang","tp")}catch(e){}try{KINV_SUB="tui";localStorage.setItem("hclh-inv-sub","tui")}catch(e){}tab="inv";const P=document.getElementById("panel");if(P)P.scrollTop=0;render()}
+window.ktTpJump=ktTpJump;window.ktTpN=ktTpN;
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-ktpjump]");if(!t)return;e.preventDefault();e.stopPropagation();ktTpJump()},true);
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tnmon]");
  if(t&&!e.target.closest("[data-ktsv]")){e.preventDefault();e.stopPropagation();try{ktTnPop(t.dataset.tnmon)}catch(x){console.error(x)}return}
  /* an act card in the môn frame: every act runner refuses while a frame is open (lessonMode / lessonVir / charity … gate on Q.length), so the frame

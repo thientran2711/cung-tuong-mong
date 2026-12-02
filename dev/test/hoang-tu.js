@@ -37,14 +37,14 @@ const MIME={html:'text/html',js:'text/javascript',json:'application/json',webp:'
  const R={};const keys=await p.evaluate(()=>typeof KG!=='undefined'&&KG.ht?KG.ht.keys:['kid']);
  for(const t of keys){await p.evaluate(t=>{tab=t;render()},t);await p.waitForTimeout(1500);await shot(t);R[t]=await meas();
   if(keys.length===1){await p.evaluate(()=>{const P=document.getElementById('panel');P.scrollTop=P.scrollHeight});await p.waitForTimeout(600);await shot(t+'-cuoi')}
-  if(SC!=='nokid'&&['kvo','kin','hon','qt'].includes(t)){await p.evaluate(()=>{const f=[...document.querySelectorAll('#panel .pface')];if(f.length>1)f[f.length-1].click()});await p.waitForTimeout(900);await shot(t+'-2');R[t+'-2']=await meas()}}
+  if(SC!=='nokid'&&['kvo','kin','hon'].includes(t)){await p.evaluate(()=>{const f=[...document.querySelectorAll('#panel .pface')];if(f.length>1)f[f.length-1].click()});await p.waitForTimeout(900);await shot(t+'-2');R[t+'-2']=await meas()}}
  if(SC==='kids'&&/_ht\.html/.test(PAGE)){
   await p.evaluate(()=>{tab='hon';PG.hon=0;render();const L=[...document.querySelectorAll('#panel .pface')];const i=L.findIndex(b=>/Hoàng tử|^/.test(b.textContent));render()});
   const ok=await p.evaluate(()=>{S.suc=100;used=0;const k=S.kids.find(x=>x.sex==='m'&&x.age>=16);if(!k)return 'no son';tab='hon';const L=document.querySelectorAll('#panel .pface');render();
    const b=document.querySelector('[data-ht="ban"]:not([disabled])')||(()=>{tab='kid';PG.kid=S.kids.indexOf(k);render();return document.querySelector('[data-ht="ban"]:not([disabled])')})();if(!b)return 'no btn';b.click();return 'ok'});
   await p.waitForTimeout(1500);await shot('banhon');R.banhon=Object.assign({click:ok},await meas());
   const pick=await p.evaluate(()=>{const o=document.querySelector('#modal button.ka')||__kopts()[0]||document.querySelector('#modal button[data-o]');if(!o)return 'no opt';__koptGo(o);return __koptText(o).slice(0,60)});
-  await p.waitForTimeout(1500);await clean();await p.evaluate(()=>{tab='qt';render()});await p.waitForTimeout(800);
-  R.ask=await p.evaluate(()=>{used=0;const b=document.querySelector('[data-ht="ask"]:not([disabled])');if(!b)return 'no ask';b.click();return 'ok'});await p.waitForTimeout(1200);await clean();await shot('qt-after-ask');
+  await p.waitForTimeout(1500);await clean();await p.evaluate(()=>{tab='hon';render();const g=[...document.querySelectorAll('#panel .pgrp')].find(x=>/kén rể|kén dâu/.test((x.querySelector('.psep')||{}).textContent||''));const f=g&&g.querySelector('.pface');if(f)f.click()});/* D-N6-ROWS: the matches live inside Hôn sự */await p.waitForTimeout(800);
+  R.ask=await p.evaluate(()=>{used=0;const b=document.querySelector('[data-ht="ask"]:not([disabled])');if(!b)return 'no ask';b.click();return 'ok'});await p.waitForTimeout(1200);await clean();await shot('hon-match-after-ask');
   R.state=await p.evaluate(()=>({sons:S.kids.filter(k=>k.sex==='m').map(k=>[k.name,k.age,pkState(k)]),hon:S.hon,qn:(S.qPool||[]).length,kn:(S.qPool||[]).filter(q=>q.kn).length}));R.pick=pick}
  console.log(JSON.stringify({TAG,R,errs}));await b.close()})().catch(e=>{console.error(e);process.exit(1)});
