@@ -1,24 +1,49 @@
-# F-LAW1-ROLLS — HANDOVER (seat F-ODB-SWEEP-2 session_01UV1SzjVzTK3kMEPeCR7wbF rolled over on context ~44 % before code; START_CTX ~6 %)
-Branch review/f-law1-rolls = review/f-odb-sweep 95893e0b (+ this file). The COORDINATOR opens the successor.
+# F-LAW1-ROLLS — report (seat F-LAW1-ROLLS-2, session_01UV1SzjhhQTXUp1RAL6rxLf; depth 5; START_CTX ~6 %)
+Successor of F-ODB-SWEEP-2 / F-LAW1-ROLLS (session_01UV1SzjVzTK3kMEPeCR7wbF, rolled on context before code; its handover + the order verbatim = this file @ 94b4ffc3).
+Branch review/f-law1-rolls = review/f-odb-sweep-rv 36e739e3 (FOREMAN F c5 02/12 02:32Z: build on it; it holds LIVE 726c4b1c) + this work.
 
-## Order (FOREMAN F c4, 02/12 ~01:47Z, verbatim)
-NEXT JOB (your law-1 list, claimed as F-LAW1-ROLLS): PRIORITY #1 CHECK first — FOREMAN E2 runs parity units (e2-j92-parity-2, blood/backlash parity): grep CLAIMS for each site; skip any E2 owns. Then make her and NPC follow ONE rule (law 1 two-way) for: j28 test.run her 60 / NPC 50; j70 j70Face + jtsb tsbHeal (her = doctor, NPC = roll 20); one-side-only rolls j29 servTraitMonth (her only), j10 servMonth / j54 h54* / jface / j8 (NPC only), j21 rlFull (her only). For each: decide the single rule (numbers are ours to pick, from BAL; keep the side that's designed/ruled in OD; never invent a new feature — if the other side has no such act at all, list it for MAIN instead). Before/after table, seeded rates her vs NPC, law 3 cards still tell the truth. Branch review/f-law1-rolls from review/f-odb-sweep 95893e0b. Claim CLAIMS.md + FOREMAN_F_STATUS first. Fold+iPad shots of any touched card; quickcheck. Report «F-LAW1-ROLLS RV READY <sha>». Watch your context.
+PRIORITY #1 CHECK: OD «thử lòng / scar / tsbHeal / heal70 / Kính sự phòng» → no ruling on these odds (OD:L91 items never free, same for NPCs; OD:L107 rash heals over weeks / Thái y, two-way) | main ba9c62c8: same sites as the base (heal70 j70:592, pzWeek jface:131, j54:103–105, j28:108) | review/*: E2-J92-PARITY-2 = j92/jwd92b only; FOREMAN D ev-face-* touches j70 other hunks (this work: 3 j70 lines edited in place, line count unchanged) | claims: F-LAW1-ROLLS row → this session.
+KIT CHECK: no UI part added or changed; the only card whose text changes («Chữa vết thương», j70scar) reuses ch70 / kitRows as before.
 
-## Done
-- CLAIM written (CLAIMS.md + FOREMAN_F_STATUS, handover 58df54a2).
-- PRIORITY #1 CHECK: OD grep «thử lòng / scar / tsbHeal / heal70 / Kính sự phòng» → no ruling on these odds (OD:L91 items never free, same for NPCs; OD:L107 rash heals over weeks / Thái y, two-way) | CLAIMS: none of these sites claimed; E2-J92-PARITY-2 = j92/jwd92b only; Foreman D ev-face-* touches j70 (other hunks — merge with care) | review/*: not grepped per site yet — do `git grep -n "heal70\|rlOk\|tsbHeal" $(git branch -r | grep review/)` first.
+## The one rule per roll (law 1) — before / after
+| site | before | after (ONE rule) | kept side |
+|---|---|---|---|
+| j70 heal70 (face wound, weekly) | her: +1 step with S.doctor, +1 with Y thuật ≥ yCareT; NPC: +1 when `p.doc` (DEAD field) OR a FREE weekly roll 20 (rlJ70Face); no doctor / Y thuật bonus | everyone: +1 with a thái y tâm phúc (`p.doctor` = her S.doctor, an NPC's agent act cx2:doctor), +1 with Y thuật ≥ yCareT, +1 while a treatment runs (s.tr). The free roll is gone: npcWhy("j70Face", roll 20) now makes the NPC take HER «Sang Thái y viện xin thuốc» road (Sức −BAL.fcond.xinSuc + BAL.eff.j70.sucC, s.tr = BAL.fcond.trW), only while no treatment runs | her card roads (KK87) |
+| j70 NPC cure (Ngọc dung cao) | pays BAL.ag.why.g2b.face.cureBac 120; why() needs bạc ≥ 120 | unchanged — already her price (120) and her «can pay» gate | — |
+| j70 her «Mời thái y chữa trị» | s.tr = 4 typed, «4 tuần» typed | s.tr = BAL.fcond.trW, the text prints it (law 4; the key the NPC road reads) | — |
+| j70 scarOf weeksLeft (her chip + «Để tự lành» Kèm) | = steps left (need − pg): with a thái y tâm phúc or Y thuật it said 8 tuần while it took 4 (law 3 lie) | = real tuần at heal70's fixed steps (scarWk70: 1 + doctor + Y thuật + running s.tr) | — |
+| jface pzWeek (poison, weekly) | NPC: free −1 tuần on roll 35 (FXF.docNpcHeal), and every week with Y thuật ≥ yCareT; her: no free cure (roads only) | no free weekly cure for anyone. The NPC takes her «Mời thái y bắt mạch» (bạc FXF.docMed) / «Sang Thái y viện xin thuốc giải» (Sức BAL.fcond.xinSuc) road once (roll FXF.docNpcHeal = her decision chance; z.dx, −BAL.fcond.pzW tuần). Y thuật works through her «Tự sắc thuốc giải» odds, as before | her pzcard roads (KK87b) |
+| j54 h54Gift (NPC mother → married daughter) | bạc −15 typed, Mẫu tử +8, no joy, no month gate | = her «Gửi thư, quà thăm con»: bạc −BAL.bacFee.h54Thu, h54ThuFx (Mẫu tử +8, a nhà match's joy +3, k.hL once a month) — one function for both | her card |
+| j54 h54Plead | NPC bạc −10 typed | −BAL.bacFee.h54Noi (her «Nhờ con nói giúp» fee, = 10) | her card |
+| j54 h54Sad (NPC's answer) | odA(p, 40 + fond/2) typed | odA(p, BAL.odb.j54.odO_2 + fond/2) = her «Xin Hoàng thượng răn dạy phò mã» key | her card |
+| j54 h54NpcArts teach (F-RV15 find, rmH54NpcArts_2) | NPC «tự dạy con»: no Sức, no Sức floor, no month gate; gain h54TeachG, Mẫu tử +2 | = her «Tự dạy con»: Sức −BAL.btn.h54Day.suc, needs Sức ≥ BAL.sucNeed.kid, once a month (k.hTt); same gain | her card |
+| j54 h54NpcArts tutor (rmH54NpcArts) | NPC sets k.hP when bạc ≥ fee×6 | unchanged — the same k.hP + H54.fee monthly through stipend as her «Mời thầy dạy nghệ»; the roll is only the NPC's decision cadence | — |
+| j28 SOC.test.run | 60 when t = her / 50 when t = an NPC | the body is DEAD on LIVE: jtwoway (lines 88–94) replaces SOC.test.run by twDo(v,t,"test") = TWD test, odds BAL.tw.g.test[2] = 55 for any target, the same deed as her «Thử lòng» button. The dead body now reads one key (rlOk 60); rlOk_2 dropped from jbal2 | live rule untouched |
+| jtsb tsbHeal | her S.doctor / NPC roll | DEAD (returns at once: j70 scarOf is a hoisted function in the one assembled script) — left as is | — |
 
-## Findings so far (successor: verify, then implement)
-1. j28.js:108 PERS «test» run(v,t): `t===S?roll(rlOk 60):roll(rlOk_2 50)` — same deed «v thử lòng t», only the TARGET differs. No OD ruling found. Proposed one rule: one key BAL.odb.j28.rlOk (pick 50 or 60; 60 = the her side; decide with seeded rate check), drop rlOk_2. NPC-only engine text, no card shows the odds → no law-3 card change.
-2. j70.js:592 heal70(p): weekly scar heal step +1 when: her = S.doctor (a lasting thái-y ally, j24:50 road reward); NPC = p.doc (DEAD field: never set anywhere) || npcWhy("j70Face", roll 20) — a free weekly coin with no cost. Her paid acts on the face card (j70:600–604): «Sang Thái y viện xin thuốc · vừa» → s.tr = BAL.fcond.trW (treated weeks, +1 for BOTH sides via s.tr), «Mua Ngọc dung cao · nặng» bạc -120 → s.cure, «Để tự lành · nhẹ».
-   Proposed one rule: NPC's weekly free roll-20 becomes the SAME act as hers: npcWhy("j70Face") → the NPC takes «Thái y viện» once (s.tr = BAL.fcond.trW, same cost as her card) — no free +1. The S.doctor ally bonus has no NPC state (p.doc dead): keep her ally bonus, LIST FOR MAIN («NPC thái-y ally» would be a new feature).
-   j70.js:593 NPC cure: npcWhy roll 8, pays BAL.ag.why.g2b.face.cureBac 120 = her «Mua Ngọc dung cao» 120 bạc → already one rule (both pay 120); only check NPC needs bac ≥ 120 (her card locks when poor) — add the same «can pay» gate if missing.
-3. jtsb.js:43 tsbHeal: returns at once when window.scarOf exists — j70.js:563 defines it → DEAD code on LIVE (legacy path). Proposed: leave, or delete the dead branch (no behaviour change); say so in the table.
-4. j21.js:26 «Hỏi Kính sự phòng» rlFull 60: her act only (court hỏi ksp). Check whether NPCs have any «hỏi Kính sự phòng» act (grep ksp in jagacts*/j8). If none → LIST FOR MAIN (no new feature).
-5. One-side-only rolls (j29.js:94–101 servTraitMonth her only: servant learn/market/spy/leave; j10.js:102–103 NPC spy/plant (her side = day-plan options jagacts2 per comment — check the her odds/price equal BAL.odb.j10.rlServMonth_2/_3 meaning); j54 h54Gift/Sad/Hoa_2 NPC only; jface.js:133 pzWeek NPC notices; j8.js:673/711 NPC monthly / rivalsMonth): for each find whether the other side has the same act (her card / NPC agent option). Same act exists → make both read one key/rule; none → list for MAIN.
-Sites and keys: dev/measure/odb-roll-lit-move.out.tsv on this branch.
+## Seeded rates her vs NPC (dev/test/f-law1-rolls.js, N = 1500, fixed seed; sev-2 wound / sev-2 poison; tuần to heal)
+| case | base her no road | base her Thái y viện | base NPC | after her no road | after her Thái y viện | after NPC |
+|---|---|---|---|---|---|---|
+| j70 plain | 8 | 4 | 6.77 (free, Sức 0) | 8 | 4 | 5.82 (pays Sức ~9.3 avg) |
+| j70 + thái y tâm phúc | 4 | 3 | 6.79 (no bonus) | 4 | 3 | 3.64 |
+| j70 + Y thuật ≥ yCareT | 4 | 3 | 6.79 (no bonus) | 4 | 3 | 3.64 |
+| j70 her card «còn N tuần» vs real | plain 8/8 ok; Thái y viện 8 vs 4; doctor 8 vs 4 / 8 vs 3; Y thuật 8 vs 4 / 8 vs 3 (5 of 6 wrong) | | | all 6 equal (8/4, 4/3, 4/3) | | |
+| jface poison plain | 4 (rest) | 2 | 3.15 (free) | 4 | 2 | 2.69 (her road, paid) |
+| jface poison + Y thuật | 4 | 2 | 2.00 (free every week) | 4 | 2 | 2.67 |
+| j28 thử lòng odds (live twDo) | 55 | | 55 | 55 | | 55 |
+(The harness sets her road's s.tr / z.dx directly, so her price is not counted there; it is the card's price, the same the NPC pays.)
 
-## Harness
-- Seeded rates her vs NPC: reuse dev/test/f-odb-sweep.js pattern (seed + frozen Date/crypto) — write dev/test/f-law1-rolls.js: per site, N trials her vs NPC through the real function, print rates before/after.
-- quickcheck: `CTM_LIVE_REF=origin/main bash dev/tools/quickcheck.sh HEAD` takes ~36 min → run_in_background with timeout 7200000; G4 96-noise-hygiene j52:55 is pre-existing. If the build changes text quoted in dev/test/npc-purpose-rows.json, rerun `node dev/measure/odb-roll-lit-rows.js`-style fix (fp/done must follow the new code text) — j70 j70Face rows ARE in that file.
-- Shots: only if a card changes (j70 face card): Fold 755x1000 + iPad 1180x820, outside git.
+## LIST FOR MAIN (the other side has no such act — no new feature built)
+1. j21 «Hỏi Kính sự phòng» rlFull 60 (her: the whole bed book or the top 3): NPCs have no «read the bed book» knowledge act (they read sủng directly; their KSP acts are «đút lót» and «hỏi sở thích Hoàng thượng», other deeds). An NPC «xem sổ thị tẩm» would be new.
+2. j29 servTraitMonth (her only): servLearn / svSpy / svTalk tell + blab / svMarket / svLeave fire only for her palace; NPC mistresses have no «know my servant's nết» model, no market card, and their servants never ask to leave for a higher palace nor blab (Danh −). svSteal already hits both. Two-way = new NPC acts.
+3. jface rlPzWeek (she notices poison on an NPC's lips) and the j70 scar notice: NPCs have no «notice poison / a wound on someone» clue act.
+4. Her other cure roads — jface «Tự sắc thuốc giải» (Y thuật odds), «Uống thuốc giải trong rương»; j70 «Xin Thái hậu ban Tuyết liên», «Che mạng»: the NPC chooser takes only the thái y road (+ Ngọc dung cao); an NPC using an item / Thái hậu favour / a veil for her wound would be new.
+## Already one rule (no change)
+- j10 servMonth _2/_3 (NPC bribe / plant, legacy path only when the agent day is off): the same bribeServ / plantServ as her day-plan «Mua chuộc / Cài người»; the monthly roll is only the NPC's decision cadence.
+- j54 h54Hoa / _2 (NPC offers a daughter to the envoy): the same h54Hoa(k,p) as hers; the roll is only the NPC's decision cadence.
+- j8 npcMonthly (lessons, shop, gifts, ally — legacy !agd path, «the same lesson as hers») and rivalsMonth / _2 / _3 (Thái hậu gift, Hoàng hậu confiscate / reward): p runs over her AND the NPCs with the same core (confJewel, BAL.tw.reward).
+
+## Checks
+- npc-purpose-scan: PASS (419 rows) — the j70Face / h54* «done» texts are unchanged, no fingerprint edit needed.
+- Shots (Fold 755x1000 + iPad 1180x820, outside git): see below.
+- quickcheck: see below.
