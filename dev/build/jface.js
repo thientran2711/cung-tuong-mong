@@ -78,7 +78,7 @@ KIT_FACEFX.person=function(ref){try{if(ref==null||typeof S==="undefined"||!S)ret
 .kfx>img.kslap.s1,.kfxf>img.kslap.s1{opacity:.42}.kfx>img.kslap.s2,.kfxf>img.kslap.s2{opacity:.68;filter:saturate(1.3) brightness(.93)}.kfx>img.kslap.s3,.kfxf>img.kslap.s3{opacity:.88;filter:saturate(1.55) brightness(.8)}.kfx>img.kswell,.kfxf>img.kswell{opacity:.85;filter:none}`;document.head.appendChild(st)})();
 
 /* ---------- shared helpers ---------- */
-const FXF={ill:[0,2,4,6],weakSuc:25,kidHp:[35,20],doc:[0,4,7],docWk:[0,3,4],slowWk:9,docMed:40,docNpcHeal:35,docNotice:30,
+const FXF={ill:[0,2,4,6],weakSuc:25,kidHp:[35,20],doc:[0,4,7],docWk:[0,3,4],slowWk:9,docMed:40,docNpcHeal:35,
  tat:3,tatWk:2,tatDuc:-2,tatRel:-20,penQuy:BAL.rl.jface.penQuy,penWk:[0,1,2],phatDuc:-1,phatRel:-15,cd:3};
 function fxSeen(p){return KIT_FACEFX.seen(p)}                        /* the one "seen" rule: herself, or she knows / has seen the person (group rule) */
 function fxLive(p){return KIT_FACEFX.live(p)}
@@ -117,7 +117,8 @@ function pzGive(p,sev,how,by,weeks){if(!p||!fxLive(p))return;sev=cl(sev|0,1,2);c
  p.pz={sev,until:u,how:how||"",by:fxKey(by),at:wk(),dx:0,nt:0}}
 function pzOf(p){if(!p||!fxLive(p))return null;if(p.pz&&p.pz.until>wk())return p.pz;const i=typeof illOf==="function"?illOf(p):null;if(i&&i.k==="docman")return{sev:i.st>=2?2:1,ill:1};return null}
 function fxTogether(p){try{return typeof together!=="function"||!!together(S,p)}catch(e){return false}}
-function fxObservant(){try{return eyes(S)>=3||((S.arts&&S.arts.y)||0)>=yCareT()||!!S.doctor}catch(e){return false}}
+function fxObservantOf(o){try{return !!o&&(eyes(o)>=3||((o.arts&&o.arts.y)||0)>=yCareT()||!!o.doctor)}catch(e){return false}}
+function fxObservant(){return fxObservantOf(S)}
 KIT_FACEFX.add({id:"doc",z:12,ready:true,                  /* owner approved (pilot 2) */
  state:p=>pzOf(p),
  seen:(p,st)=>fxSeen(p),                                /* the face itself shows to anyone who sees her; what it MEANS needs an eye (chip) */
@@ -129,15 +130,46 @@ KIT_FACEFX.add({id:"doc",z:12,ready:true,                  /* owner approved (pi
 (function(){try{const P=ACT.slowpoison,f0=P.f;P.f=function(a,t){const s0=t?(t.sick||0):0;const r=f0.apply(this,arguments);try{if(t&&(t.sick||0)>s0)pzGive(t,1,"độc ngấm dần",a,FXF.slowWk)}catch(e){}return r}}catch(e){}})();
 /* weekly: wears off; Thái y medicine / Y thuật / NPC care heal faster; she may NOTICE it on someone she sees — a clue for the evidence system */
 function pzWeek(p){const z=p&&p.pz;if(!z)return;if(z.until<=wk()){p.pz=null;fxLog(p,p===S?"Môi ngươi đã hồng trở lại, độc tan hết.":`${fxName(p)} đã khỏe lại, sắc môi hồng như cũ.`);return}
- /* F-LAW1-ROLLS (law 1, one rule = her pzcard roads): no free weekly cure for anyone (the NPC's old roll FXF.docNpcHeal and passive Y thuật −1 tuần are gone; her Y thuật works through «Tự sắc thuốc giải»); the NPC takes HER «Mời thái y / Sang Thái y viện» road, once (bạc if she can pay, else Sức; z.dx, −BAL.fcond.pzW tuần) */if(p!==S&&!z.dx&&roll(FXF.docNpcHeal)){if((p.bac||0)>=FXF.docMed)ap(p,{bac:-FXF.docMed});else ap(p,{suc:-BAL.fcond.xinSuc});z.dx=1;z.until=Math.max(wk()+1,z.until-BAL.fcond.pzW)}
- if(p!==S&&!z.nt&&fxObservant()&&fxSeen(p)&&(fxTogether(p)||roll(BAL.odb.jface.rlPzWeek))){z.nt=1;let t=`Ngươi để ý môi ${fxName(p)} tím tái, sắc mặt xám, giống người trúng độc.`;
-  const by=z.by&&typeof byKey==="function"?byKey(z.by):null;if(by&&by!==S&&roll(FXF.docNotice+(S.doctor?20:0))){evA(S,by,BAL.eff.jface.evPzWeek);t+=` Ngươi lần theo thang thuốc, ra dấu vết người của ${by.name}: Chứng cứ về ${by.name} ${balSg(BAL.eff.jface.evPzWeek)}.`}try{log(t)}catch(e){}}}
+ /* F-LAW1-ROLLS + F-LAW1-GAPS-B (law 1, one rule = her pzcard roads): no free weekly cure for anyone; the NPC takes one of HER roads (PZRD), the one it can pay (law 2: tier by cost), at her card's cadence (FXF.cd), deciding at her decision chance FXF.docNpcHeal */
+ if(p!==S&&!z.dx&&(z.na==null||wk()-z.na>=FXF.cd)&&roll(FXF.docNpcHeal)){z.na=wk();pzNpcCure(p)}}
+/* ---- F-LAW1-GAPS-B: the poison cure roads, ONE table for her card and the NPC chooser (same price, same odds, same effect) ---- */
+const PZRD={item:{c:{}},doc:{c:{get bac(){return -FXF.docMed}}},xin:{c:{get suc(){return -BAL.fcond.xinSuc}}},self:{c:{get suc(){return -BAL.fcond.selfSuc}}}};
+function pzHasItem(p){return ((p&&p.inv)||[]).some(e=>e.k==="giaidoc"&&!e.h)}
+function pzCan(p,k){if(k==="item")return pzHasItem(p);const c=PZRD[k].c;return (!c.bac||(p.bac||0)>=-c.bac)&&(!c.suc||(p.suc||0)>=-c.suc)}
+function pzSelfO(p){return oddsCl(BAL.odb.jface.selfO+((p.arts&&p.arts.y)||0)*BAL.odb.jface.selfY)}
+/* the road's real effect (the price is paid by her card's c / by pzNpcCure): returns the person a thái y traced (doc road), else null */
+function pzFx(p,k,ok){const z=p.pz;if(!z)return null;
+ if(k==="item"){takeItem(p,"giaidoc");p.pz=null;return null}
+ if(k==="self"){if(ok)z.until=Math.max(wk()+1,z.until-BAL.fcond.selfW);else z.until+=BAL.fcond.selfW;return null}
+ z.dx=1;z.until=Math.max(wk()+1,z.until-BAL.fcond.pzW);
+ if(k==="doc"){const by=z.by&&typeof byKey==="function"?byKey(z.by):null;if(by&&by!==p&&roll(BAL.odb.jface.rbOk+(p.doctor?BAL.odb.jface.docAdd:0))&&evA(p,by,BAL.eff.jface.evOk)>0)return by}return null}
+/* the NPC picks among her roads by what it can pay (law 2): the antidote in its own chest first (used up, law 6), its own Y thuật when skilled, the bạc thái y, the Sức road, else the brew; nothing payable = it rests (her «Nằm nghỉ») */
+function pzNpcRoad(p){const y=(p.arts&&p.arts.y)||0;let yc=99;try{yc=yCareT()}catch(e){}
+ for(const k of ["item",y>=yc?"self":null,"doc","xin","self"])if(k&&pzCan(p,k))return k;return null}
+function pzNpcCure(p){const k=pzNpcRoad(p);if(!k)return null;ap(p,{bac:PZRD[k].c.bac||0,suc:PZRD[k].c.suc||0});const ok=k==="self"?aRoll(pzSelfO(p),p):1;const by=pzFx(p,k,ok);
+ try{if(by===S)log(`Thái y bắt mạch cho ${fxWho(p)}, nhận ra vị độc, lần ra người của ngươi: chứng cứ về ngươi ${balSg(BAL.eff.jface.evOk)}.`)}catch(e){}return k}
+/* ---- F-LAW1-GAPS-B (law 1 + law 6a): ONE notice rule for poison (p.pz) and a wound (p.scar), her AND every consort as the observer.
+   An observant eye (Mắt ≥ 3, Y thuật ≥ yCareT or a thái y tâm phúc) that sees the person (together, or a passing glance BAL.odb.jface.rlPzWeek) notices it once;
+   if the harm has a real author, she/it may trace it (BAL.odb.jface.pzNt, + docAdd with a thái y tâm phúc): real evidence in the ONE evidence store (evA),
+   which the holder can use like any other (Trình Thái hậu, Uy hiếp…). Fails = nothing found. ---- */
+function fxNoticeOf(p,kind){if(!p)return null;if(kind==="pz")return p.pz&&p.pz.until>wk()?p.pz:null;return p.scar&&p.scar.sev?p.scar:null}
+function fxNotice(o,p,kind){const z=fxNoticeOf(p,kind);if(!o||!z||o===p||!fxLive(o)||!fxLive(p))return 0;const me=o===S,ok=me?null:String(o.id);
+ if(me?z.nt:(z.nk&&z.nk[ok]))return 0;if(!fxObservantOf(o))return 0;
+ const seen=me?fxSeen(p)&&(fxTogether(p)||roll(BAL.odb.jface.rlPzWeek)):((typeof together!=="function"||together(o,p))||roll(BAL.odb.jface.rlPzWeek));if(!seen)return 0;
+ if(me)z.nt=1;else (z.nk=z.nk||{})[ok]=1;
+ const by=z.by&&typeof byKey==="function"?byKey(z.by):null,ev=kind==="pz"?BAL.eff.jface.evPzWeek:BAL.eff.jface.evScarNt;let hit=null;
+ if(by&&by!==o&&by!==p&&roll(BAL.odb.jface.pzNt+(o.doctor?BAL.odb.jface.docAdd:0))&&evA(o,by,ev)>0)hit=by;/* law 6a: evA keeps only proof of a REAL deed (deedCap); nothing new = nothing found */
+ try{if(me){let t=kind==="pz"?`Ngươi để ý môi ${fxName(p)} tím tái, sắc mặt xám, giống người trúng độc.`:`Ngươi để ý trên mặt ${fxName(p)} có vết thương chưa lành.`;
+   if(hit)t+=` Ngươi lần theo ${kind==="pz"?"thang thuốc":"vết thương"}, ra dấu vết người của ${hit.name}: Chứng cứ về ${hit.name} ${balSg(ev)}.`;log(t)}
+  else if(hit===S)log(`${fxWho(o)} để ý ${kind==="pz"?`môi ${fxWho(p)} tím tái`:`vết thương trên mặt ${fxWho(p)}`}, lần ra dấu vết của ngươi: chứng cứ về ngươi ${balSg(ev)}.`)}catch(e){}
+ return hit?2:1}
+function fxNoticeWeek(){const O=[S].concat(typeof liveRivals==="function"?liveRivals(true):[]);for(const p of KIT_FACEFX.everyone()){if(!p)continue;for(const kind of ["pz","scar"])if(fxNoticeOf(p,kind))for(const o of O)fxNotice(o,p,kind)}}
 PEND.pzcard=pp=>{const z=S&&S.pz;if(!z||z.until<=wk())return null;const o=[];const y=(S.arts&&S.arts.y)||0;
- o.push(ch70("Mời thái y bắt mạch, giải độc · nặng",{c:{bac:-FXF.docMed},wt:[G70("rõ là độc gì, mau tan")],ok:()=>{z.dx=1;z.until=Math.max(wk()+1,z.until-BAL.fcond.pzW);let t="Thái y bắt mạch, nói ngươi trúng độc, kê thang giải độc.";
-  const by=z.by&&typeof byKey==="function"?byKey(z.by):null;if(by&&by!==S&&roll(BAL.odb.jface.rbOk+(S.doctor?20:0))){evA(S,by,BAL.eff.jface.evOk);t+=` Thái y nhận ra vị độc, lần ra người của ${by.name} từng mua: Chứng cứ về ${by.name} ${balSg(BAL.eff.jface.evOk)}.`}return t}}));
- o.push(ch70("Sang Thái y viện xin thuốc giải · nặng",{c:{suc:-BAL.fcond.xinSuc},wt:[G70("rõ là độc gì, mau tan")],ok:()=>{z.dx=1;z.until=Math.max(wk()+1,z.until-BAL.fcond.pzW);return "Ngươi tự sang Thái y viện, thái y bắt mạch, kê thang giải độc."}}));/* KK87b law 2: the matching Sức road of the bạc road */
- o.push((o=>{/* ITEM-USE (a) (owner OD 30/11 ~19:00Z, law 11): the antidote is a PRICE (Tốn), named, never a red Kèm risk */o.x=(o.x?o.x+" · ":"")+`tốn: 1 ${itm("giaidoc").n}`;return o})(ch70("Uống thuốc giải trong rương · nặng",{need:[{t:kitWhyItem("thuốc giải"),ok:(S.inv||[]).some(e=>e.k==="giaidoc"&&!e.h),w:kitWhenItem()}],wt:[G70("độc tan ngay")],ok:()=>{takeItem(S,"giaidoc");S.pz=null;return "Ngươi uống thuốc giải, môi hồng trở lại."}})));
- o.push(ch70("Tự sắc thuốc giải độc · vừa",{p:oddsCl(30+y*15),c:{suc:-3},wt:[G70("độc tan sớm hơn")],lt:[R70("uống sai vị, lâu khỏi hơn")],ok:()=>{z.until=Math.max(wk()+1,z.until-1);return "Ngươi tự sắc cam thảo, lục đậu giải độc."},no:()=>{z.until++;return "Thuốc không hợp, độc lâu tan hơn."}}));
+ o.push(ch70("Mời thái y bắt mạch, giải độc · nặng",{c:{bac:PZRD.doc.c.bac},wt:[G70("rõ là độc gì, mau tan")],ok:()=>{let t="Thái y bắt mạch, nói ngươi trúng độc, kê thang giải độc.";
+  const by=pzFx(S,"doc",1);if(by)t+=` Thái y nhận ra vị độc, lần ra người của ${by.name} từng mua: Chứng cứ về ${by.name} ${balSg(BAL.eff.jface.evOk)}.`;return t}}));
+ o.push(ch70("Sang Thái y viện xin thuốc giải · nặng",{c:{suc:PZRD.xin.c.suc},wt:[G70("rõ là độc gì, mau tan")],ok:()=>{pzFx(S,"xin",1);return "Ngươi tự sang Thái y viện, thái y bắt mạch, kê thang giải độc."}}));/* KK87b law 2: the matching Sức road of the bạc road */
+ o.push((o=>{/* ITEM-USE (a) (owner OD 30/11 ~19:00Z, law 11): the antidote is a PRICE (Tốn), named, never a red Kèm risk */o.x=(o.x?o.x+" · ":"")+`tốn: 1 ${itm("giaidoc").n}`;return o})(ch70("Uống thuốc giải trong rương · nặng",{need:[{t:kitWhyItem("thuốc giải"),ok:pzHasItem(S),w:kitWhenItem()}],wt:[G70("độc tan ngay")],ok:()=>{pzFx(S,"item",1);return "Ngươi uống thuốc giải, môi hồng trở lại."}})));
+ o.push(ch70("Tự sắc thuốc giải độc · vừa",{p:pzSelfO(S),c:{suc:PZRD.self.c.suc},wt:[G70("độc tan sớm hơn")],lt:[R70("uống sai vị, lâu khỏi hơn")],ok:()=>{pzFx(S,"self",1);return "Ngươi tự sắc cam thảo, lục đậu giải độc."},no:()=>{pzFx(S,"self",0);return "Thuốc không hợp, độc lâu tan hơn."}}));
  o.push(ch70("Nằm nghỉ chờ khỏi · nhẹ",{wt:[G70(`giữ lại ${FXF.docMed} lượng bạc và sức lực`)],k:[R70(`còn ${fxLeft(z.until)} tuần`)],ok:()=>"Ngươi nằm nghỉ, uống nước cháo loãng."}));
  o.reverse();/* KK87 law 2: nhẹ first */return{who:pMe(),t:`<p>Môi ngươi tím tái, da xám đi.</p>`+(typeof kitRows==="function"?kitRows([["Vì sao",z.dx?(z.how||"trúng độc"):"chưa rõ vì đâu: mời thái y bắt mạch mới biết","t"],["Mất",`Sắc −${FXF.doc[z.sev]}`,"r"],["Còn",`chừng ${fxLeft(z.until)} tuần`,"t"]]):""),o}};
 
@@ -274,5 +306,6 @@ function slapReport(p){const z=p&&p.slap;if(!z||z.rep||z.until<=wk())return;cons
 /* ---------- weekly pass, the same for everyone ---------- */
 (function(){const e0=endTurn;endTurn=function(){const w0=S&&!S.dead?wk():null;const r=e0.apply(this,arguments);try{if(S&&!S.dead&&w0!=null&&wk()!==w0){
   for(const p of KIT_FACEFX.everyone()){if(!p)continue;if(p.pz)pzWeek(p);try{slapReport(p)}catch(e){}if(p.ill&&p.ill.until!=null&&p!==S&&p.ill.until<=wk()){p.ill=null;fxLog(p,`${fxName(p)} đã khỏi bệnh.`)}if(p.slap&&p.slap.until<=wk()){p.slap=null;if(p===S)log("Dấu tay trên má ngươi đã lặn.")}if(p.pen&&p.pen.until<=wk())p.pen=null;if(p.expr&&p.expr.until<=wk())p.expr=null}
+  try{fxNoticeWeek()}catch(e){console.error(e)}
   if(S.pz&&S.pz.until>wk()&&!Q.some(m=>m.pid==="pzcard")&&(typeof evCooldown!=="function"||evCooldown("pzcard",FXF.cd))){const d=mkP("pzcard",{});if(d){Q.push({t:"Trúng độc",h:d.t,opts:d.o,who:pMe(),pid:d.pid,pp:d.pp});if($("modal").hidden)showModal()}}}}catch(x){console.error(x)}return r}})();
-window.faceExpr=faceExpr;window.pzGive=pzGive;window.slapGive=slapGive;window.penGive=penGive;
+window.faceExpr=faceExpr;window.pzGive=pzGive;window.fxNotice=fxNotice;window.pzNpcCure=pzNpcCure;window.pzNpcRoad=pzNpcRoad;window.slapGive=slapGive;window.penGive=penGive;
