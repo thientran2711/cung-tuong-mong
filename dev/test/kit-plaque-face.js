@@ -3,7 +3,7 @@
    A. EVERY plaque (button.kpk-b) of every person pop-up card (#popw, jkpcard §98.20), every place, every tab — read beside the card it stands for:
       F1 the lifted plaque face lacks one of its own places: odds word (when the card rolls) / Tốn / Được / Mất  (law 3 «before: Tốn / Được / Mất + odds word»)
       F2 a «Được» (card or plaque) holds the tier odds list («nhẹ Rất vững · vừa chưa làm được»), not a gain (btn-count-3011 §v2 ②.c)
-      F3 the card names a loss (Mất / Bại / Kèm) but the plaque's Mất says nothing
+      F3 the card names a loss (Mất / Bại / Kèm) but the plaque's Mất says nothing and it has no Kèm row (K-PLAQUE-KEM)
       F4 the card names a gain (Thành / Được) but the plaque's Được says nothing
    B. EVERY ring / focus plaque act (jdf dfActs = the «Từng người» ring plaques, 19 of them on Fold had no card behind): F5 an act without Được / Mất fields.
    C. EVERY ONE-door tier with ≥ 2 open kept ways (pop-up tier card rows, every live rival, card doors P5–P14 + talk doors):
@@ -40,7 +40,7 @@ async function run(sz){const [W,H]=sz.split('x').map(Number);const b=await chrom
       const k=plq.find(x=>T(x.querySelector('.kfoc-t b'))===n);if(!k)continue;C.plaques++;const f=face(k);
       const miss=["Tốn","Được","Mất"].filter(l=>!(l in f.rows));if(cf.odds&&!f.od)miss.push("odds");if(miss.length){bad("F1",`${pl} ${pp.kind} «${n}»: plaque lacks ${miss.join("/")} («${f.txt.slice(0,60)}»)`);}
       if(TIERODDS.test(f.rows["Được"]||""))bad("F2",`${pl} ${pp.kind} plaque «${n}» Được «${(f.rows["Được"]||"").slice(0,60)}»`);
-      if(cf.loss.length&&"Mất" in f.rows&&/^không$/.test(f.rows["Mất"]))bad("F3",`${pl} ${pp.kind} «${n}»: card loss «${cf.loss.join(", ").slice(0,60)}», plaque Mất «không»`);
+      if(cf.loss.length&&"Mất" in f.rows&&/^không$/.test(f.rows["Mất"])&&!f.rows["Kèm"]/* K-PLAQUE-KEM: a card Kèm piece stands in the plaque's own Kèm row */)bad("F3",`${pl} ${pp.kind} «${n}»: card loss «${cf.loss.join(", ").slice(0,60)}», plaque Mất «không»`);
       if(cf.gain.length&&"Được" in f.rows&&/^không$/.test(f.rows["Được"]))bad("F4",`${pl} ${pp.kind} «${n}»: card gain «${cf.gain.join(", ").slice(0,60)}», plaque Được «không»`)}}
     popIdx=null;try{renderStage()}catch(e){}}}
   /* C. tier ranges: every live rival × every tier door (pop-up mode), state with the doors open */
