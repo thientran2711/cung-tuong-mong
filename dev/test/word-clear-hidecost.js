@@ -1,7 +1,7 @@
 /* WORD-CLEAR (c): door faces on person cards that hide a member cost (Sức / Bạc / Danh / Đức) — report only. usage: node dev/test/word-clear-hidecost.js [index.html] */
 const {newLife,assertIdle}=require('./lib/roulette');const {chromium}=require('./lib/dlgs-off').pw('off');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:755,height:1000},deviceScaleFactor:1,hasTouch:true,isMobile:true})).newPage();
- await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());await p.goto('"file://"+require("path").resolve(process.argv[2]||require("path").join(__dirname,"..","index.html"))');
+ await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());await p.goto('file://'+require("path").resolve(process.argv[2]||require("path").join(__dirname,"..","index.html")));
  for(let i=0;i<300;i++){if(await p.evaluate(()=>typeof start==='function'&&!!window.__ctmBuilt).catch(()=>false))break;await sleep(300)}
  const all={};
  for(let boot=0;boot<4;boot++){
