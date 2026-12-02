@@ -219,7 +219,7 @@ function kmEmpAct(a,kind){const why=kmEmpWhy(a,kind);if(why)return null;a.kmEmpD
    if(!me)newsAdd(a,"emp",`${nm} cùng Hoàng thượng dạo ngự hoa viên.`);return{ok,txt:`${nm} cùng Hoàng thượng dạo ngự hoa viên. ${sgOf(a,BAL.empDay.walkSung)}${seen.length?` · ${kitNameList(seen)} thấy cả, ghen +${BAL.empDay.walkGhen}`:""}.`}}
   return{ok,txt:`Hoàng thượng cười, bảo hôm nay còn bận, hẹn dịp khác.`}}
  if(ok){const E=BAL.empDay,g=E.kmSung+Math.min(E.kmArt,Math.floor(((a.arts&&a.arts[kind])||0)/E.kmArtDiv));ap(a,{sung:g,an:E.kmAn});if(!me)newsAdd(a,"emp",`${nm} ${kind==="ky"?"hầu cờ":"đánh đàn hầu"} Hoàng thượng.`);
-  return{ok,g,txt:`${nm} ${kind==="ky"?"hầu Hoàng thượng một ván cờ":"gảy đàn cho Hoàng thượng nghe"}; ngài vui. ${sgOf(a,g)} · Ân tình +${E.kmAn}.`}}
+  return{ok,g,txt:lwOf(a,`${nm} ${kind==="ky"?"hầu Hoàng thượng một ván cờ":"gảy đàn cho Hoàng thượng nghe"}; ngài vui. ${sgOf(a,g)} · Ân tình +${E.kmAn}.`)}}
  ap(a,{sung:BAL.eff.jgift.sungKmEmpAct});return{ok,txt:`Hoàng thượng ${kind==="ky"?"xem":"nghe"} một lúc rồi ngáp dài, cho lui. ${sgOf(a,BAL.eff.jgift.sungKmEmpAct)}.`}}
 /* tonight: the walk raises her tablet chance */
 (function(){const n0=nightCh;nightCh=function(p){const r=n0.apply(this,arguments);try{const q=p||S;if(q&&q.kmWalk===wk()&&r>0)return cl(r+BAL.empDay.walkNight,0,70)}catch(e){}return r}})();
