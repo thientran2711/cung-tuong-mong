@@ -36,7 +36,8 @@ const [,,URL,OUT,SIZES]=process.argv;fs.mkdirSync(OUT,{recursive:true});const sl
    return {ok:false,log}};
   let started=false;
   const fresh=async()=>{if(!started){const r=await tapStart();res.start=r;started=r.ok;if(started){const R=require('./lib/roulette');R.assertIdle(await R.passNewLifePopups(p,{max:80}),'temper-perception')}/* the REAL-tap start ends at the first life card: the shared pass takes the entry cards and ends the playable opening (cases ran inside it: i:-1) */}await p.evaluate(()=>{SLOT=3;/* each case starts with no person card up (the previous case's focus card is closed, as her ✕ would) */try{if(typeof DF==='object'&&DF&&DF.F){const o=DF.F;DF.F=null;DF.tk=null;DF.p=null;o.destroy()}}catch(e){}popIdx=null;
-   Q.length=0;const m=document.getElementById('modal');if(m)m.hidden=true;for(let i=0;i<3;i++){try{nextBuoi()}catch(e){}Q.length=0}
+   Q.length=0;const m=document.getElementById('modal');if(m)m.hidden=true;/* NEWLIFE-2: the old 3x nextBuoi()+Q.length=0 turned the buổi (3rd call = the NIGHT: endTurn queues the choice card, Q.length=0 threw it away) and left the night flow holding the day (nfDayHeld: every door «hết khắc buổi này», used 0): the run died on the buổi the shared pass left (0 → ok, 3 → held). The case needs a fresh day-clock, not the turn: state-prep it like the rest of this test. */
+   used=0;S.buoi=0;S.j76carry=0;if(S.nfX&&S.nfX.st!=='done'){S.nfX=null;S.nfC=-1;S.nfP=null}
    Q.length=0;m.hidden=true;const w=document.getElementById('dawn');if(w){w.hidden=true;w.innerHTML='';w.classList.remove('on')}document.body.classList.remove('kbk-open');
    const t=document.getElementById('rtoast');if(t)t.classList.remove('on');S.mood.v=0;S.emo=null;S.tp=null;S.confined=0;S.suc=100;render()});await sleep(600)};
   const done=async(nm,r)=>{console.error('case',nm,r&&r.ok,JSON.stringify(r).slice(0,900));const hs=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);res[nm]=Object.assign({hscroll:hs},r);if(hs||!r||r.ok!==true)bad++;
@@ -73,6 +74,7 @@ const [,,URL,OUT,SIZES]=process.argv;fs.mkdirSync(OUT,{recursive:true});const sl
     if(W<1100){/* touch device (Fold): a finger swipe (CDP touch events → pointer events, as on the phone) */const T=pt=>[{x:pt,y:g.y,id:1}];await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:T(a)});
      for(let k=1;k<=12;k++){await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:T(a+(z-a)*k/12)});await sleep(16)}await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})}
     else{/* pointer device (iPad landscape = trackpad / mouse): a mouse drag */await p.mouse.move(a,g.y);await p.mouse.down();for(let k=1;k<=12;k++){await p.mouse.move(a+(z-a)*k/12,g.y);await sleep(16)}await p.mouse.up()}await sleep(900)}
+   /* NEWLIFE-2: a player taps the figure once the stage swipe has settled (j59 anim done, no kload cover) */for(let w=0;w<30;w++){if(await p.evaluate(()=>!document.getElementById('stage').__j59anim&&!document.querySelector('.kload:not([hidden])')))break;await sleep(300)}await sleep(600);
    const ok=await rt.tap(`#tokens .tok[data-p="${i}"]`,{screen:'visit',label:'rival'});await sleep(1000);
    const btn=await p.evaluate(()=>{const b=[...document.querySelectorAll('.opt[data-o]')].find(x=>/Khiêu khích/.test(x.textContent));return b?{t:b.textContent.replace(/\s+/g," ").trim().slice(0,160),o:b.dataset.o}:null});
    return {i,sw,pgs,tap:ok,btn}};
