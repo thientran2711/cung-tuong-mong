@@ -1341,3 +1341,4 @@ B reviewer 2 | coop r5 + end-fit-2 + newlife-pass reviews | B-RV-13 session_01N1
 test-newlife-pass r2 + 105-test new-life migration | review/test-newlife-pass | B-NEWLIFE-1 session_01N1tNP5L9FCJYBmsHV6f3J6 | RUNNING | 02/12 09:20Z
 - (02/12 09:58Z) CLAIM E2: RV-E2-80 session_01DgYSWpcJrxSqQuXykSwGYv DONE (PASS eab63354) / ARCHIVED.
 - (02/12 09:59Z) CLAIM E2: E2-EPILOGUE-FIX (end epilogue contradictions, law 11) | review/e2-epilogue-fix from LIVE 0f13127a | session_01DgYSWpSjQff95ryFA4rdKD (sonnet, Foreman E2 root-c6) | RUNNING
+- (02/12 10:20Z) CLAIM E2: RV-E2-81 (review/e2-epilogue-fix eab6f8fd) session_01DgYSWm3DxEmSBRJPcasgDi (sonnet, Foreman E2 root-c6) | RUNNING. E2-EPILOGUE-FIX session_01DgYSWpSjQff95ryFA4rdKD DONE/ARCHIVED.
