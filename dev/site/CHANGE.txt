@@ -58,3 +58,4 @@ Hàng Tốn trên thẻ lựa chọn nay ghi rõ cả cái giá về lòng ngư�
 Tên thẻ bài nay luôn đứng trên vạch kẻ dưới tên, dòng cuối không còn chạm hay lấn qua vạch.
 Thanh trên cùng nay đi theo đúng buổi và số khắc của ba ngày tuyển tú, không còn đứng mãi ở Buổi sáng; cung nữ mới vào chưa qua tuyển chọn thì chưa ghi là người hầu của ai; số kiếp ghi trong sổ nên hai máy nối sổ mây cùng đọc một kiếp.
 
+Cung nữ chưa được chia về cung nào thì chưa hiện nút «Về phòng» nữa, không còn nút bấm mà chẳng đi đâu.
