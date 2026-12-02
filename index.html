@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>
-window.CTM_BI={"s":"7aba78e5+","t":"2026-12-02T19:56Z","c":"veil-keep-top: K2 judges only a card that is really up (retry when a first-life layer closes it)","b":"a74d34673c38","h":[{"s":"7dc093a5+","t":"2026-12-02T20:26Z","c":"F-RV16 follow-up (F c7): bed-book regard at most once per BAL.eff.j21.meTopWk tuần per reader, her + NPC one rule (court.ksp.afW); a repeat…"},{"s":"ba063a19+","t":"2026-12-02T16:11Z","c":"D-ODDS-JSS: ssSamples slot-width odds = longest KIT_ODDS word, not a typed word(50)"},{"s":"8775d3af+","t":"2026-12-02T16:00Z","c":"Khi Hoàng thượng nhường ngôi, Ngài chọn một người theo mình du ngoạn thiên hạ: ngươi và phi tần khác được xét cùng một lẽ (Sủng, phẩm vị, n…"},{"s":"8a053050+","t":"2026-12-02T14:53Z","c":"F-PERF-COLD-2 r4: shell fill fetches abort after 8 s without a byte; readers wait 20 s at most; perf-cold hang case"},{"s":"66a9f766+","t":"2026-12-02T14:43Z","c":"Việc trong cung không còn lặp y nguyên: bị vu oan, bị chủ quở mắng, được chủ thưởng nay có lúc ngơi và mỗi lần một cớ thật (món đồ thật tro…"},{"s":"6c72039e+","t":"2026-12-02T12:45Z","c":"Merge kit-lost-tap-reaim (K-LOST-TAP-REAIM) on LIVE e070cba6; rebuild"},{"s":"e070cba6+","t":"2026-12-02T12:36Z","c":"Land B test-only td-dung-ring + pic-scroll-scan on LIVE d2afcb94"},{"s":"2eb20fe0+","t":"2026-12-02T08:21Z","c":"D-PLAY-B-FIX2: jnseq §5 lookbehind via kRx (G4 30 webkit)"},{"s":"0f13127a+","t":"2026-12-02T06:42Z","c":"F bundle-1 on LIVE 1dfa1331: psync-2 + redtests + n22-omen + odds-ladder (built files rebuilt)"},{"s":"84d825e2","t":"2026-12-02T06:42Z","c":"F-PSYNC-2 r3: merge LIVE 48a27e70 (rebuilt)"}]};
+window.CTM_BI={"s":"ef390bd2+","t":"2026-12-02T23:13Z","c":"veil-keep-top: K2 judges only a card that is really up (retry when a first-life layer closes it)","b":"38146c840663","h":[{"s":"89c2845f+","t":"2026-12-02T20:26Z","c":"F-RV17: merge review/f-law1-gaps-b 1284dc5a onto LIVE 3046dde8 (+gaps-a2-r7); jss.js:367 = LIVE's D-ODDS-JSS fix (same width word), built f…"},{"s":"7dc093a5+","t":"2026-12-02T20:26Z","c":"F-RV16 follow-up (F c7): bed-book regard at most once per BAL.eff.j21.meTopWk tuần per reader, her + NPC one rule (court.ksp.afW); a repeat…"},{"s":"ba063a19+","t":"2026-12-02T16:11Z","c":"D-ODDS-JSS: ssSamples slot-width odds = longest KIT_ODDS word, not a typed word(50)"},{"s":"8775d3af+","t":"2026-12-02T16:00Z","c":"Khi Hoàng thượng nhường ngôi, Ngài chọn một người theo mình du ngoạn thiên hạ: ngươi và phi tần khác được xét cùng một lẽ (Sủng, phẩm vị, n…"},{"s":"8a053050+","t":"2026-12-02T14:53Z","c":"F-PERF-COLD-2 r4: shell fill fetches abort after 8 s without a byte; readers wait 20 s at most; perf-cold hang case"},{"s":"66a9f766+","t":"2026-12-02T14:43Z","c":"Việc trong cung không còn lặp y nguyên: bị vu oan, bị chủ quở mắng, được chủ thưởng nay có lúc ngơi và mỗi lần một cớ thật (món đồ thật tro…"},{"s":"6c72039e+","t":"2026-12-02T12:45Z","c":"Merge kit-lost-tap-reaim (K-LOST-TAP-REAIM) on LIVE e070cba6; rebuild"},{"s":"e070cba6+","t":"2026-12-02T12:36Z","c":"Land B test-only td-dung-ring + pic-scroll-scan on LIVE d2afcb94"},{"s":"2eb20fe0+","t":"2026-12-02T08:21Z","c":"D-PLAY-B-FIX2: jnseq §5 lookbehind via kRx (G4 30 webkit)"},{"s":"0f13127a+","t":"2026-12-02T06:42Z","c":"F bundle-1 on LIVE 1dfa1331: psync-2 + redtests + n22-omen + odds-ladder (built files rebuilt)"}]};
 /* KWAIT — ONE TABLE for every loading / waiting / progress / reconnect line the player sees (owner 17/11 "tranh luân hồi đang bày các thân phận,
    mình đổi cách nói ... văn chương hơn ... hơi hướng cổ trang"; task review/loading-words). Wording per dev/kit/VANPHONG.md: short, literary,
    no %, no English, no tech words (tải, kết nối, mạng, server, build, MB, tệp, bộ nhớ đệm, trình duyệt). The long road to the server is "đường xa".
@@ -35354,11 +35354,16 @@ const SCRD={ty:{c:{get bac(){return -BAL.fcond.tyBac},get suc(){return BAL.eff.j
 function scarPay(p,k){const c=SCRD[k].c;return (!c.bac||(p.bac||0)>=-c.bac)&&(!c.suc||(p.suc||0)>=-c.suc)}
 function scarLotusO(p){return oddsCl(BAL.odb.j70.lotusO+(p.th||0)/2)}
 function scarNdcIx(p){return ((p&&p.inv)||[]).findIndex(e=>e.k==="ngocdungcao"&&!e.h)}
-function scarNpcTr(p){const s=p.scar;if(!s)return null;const k=scarPay(p,"ty")?"ty":scarPay(p,"xin")?"xin":null;if(!k)return null;ap(p,{bac:SCRD[k].c.bac||0,suc:SCRD[k].c.suc||0});s.tr=BAL.fcond.trW;return k}
-function scarNpcCure(p){const s=p.scar;if(!s||s.cure)return null;
- if(scarNdcIx(p)>=0){useItem(p,scarNdcIx(p));return "ndc"}
- if(scarPay(p,"buy")){ap(p,{bac:SCRD.buy.c.bac});s.cure=1;return "buy"}
- if(!S.thDead){if(aRoll(scarLotusO(p),p)){s.cure=1;return "lotus"}ap(p,{th:BAL.eff.j70.thLotus});return "lotusNo"}return null}
+/* F-LAW2-CURE (law 2 ONE FLAT SET + law 1 one rule): her «Chữa vết thương» = NHẸ (tự lành / the veil) · VỪA ONE button over ty (bạc) / xin (Sức) · NẶNG ONE button
+   over ndc (Ngọc dung cao in the chest) / buy (bạc) / lotus (Thái hậu). scarTrRoad / scarCureRoad = the road that runs NOW, the SAME function for her button's face
+   (jev3 cure fold) and the NPC: a bạc road heavier than BAL.ev3.purseCap of the purse yields to a payable road without bạc (cureHeavy, jface). */
+function scarTrRoad(p){const ty=scarPay(p,"ty"),xin=scarPay(p,"xin");return ty&&!cureHeavy(p,-SCRD.ty.c.bac,xin)?"ty":xin?"xin":ty?"ty":null}
+function scarCureRoad(p){if(scarNdcIx(p)>=0)return "ndc";const lo=!S.thDead,buy=scarPay(p,"buy");return buy&&!cureHeavy(p,-SCRD.buy.c.bac,lo)?"buy":lo?"lotus":buy?"buy":null}
+function scarNpcTr(p){const s=p.scar;if(!s)return null;const k=scarTrRoad(p);if(!k)return null;ap(p,{bac:SCRD[k].c.bac||0,suc:SCRD[k].c.suc||0});s.tr=BAL.fcond.trW;return k}
+function scarNpcCure(p){const s=p.scar;if(!s||s.cure)return null;const k=scarCureRoad(p);
+ if(k==="ndc"){useItem(p,scarNdcIx(p));return "ndc"}
+ if(k==="buy"){ap(p,{bac:SCRD.buy.c.bac});s.cure=1;return "buy"}
+ if(k==="lotus"){if(aRoll(scarLotusO(p),p)){s.cure=1;return "lotus"}ap(p,{th:BAL.eff.j70.thLotus});return "lotusNo"}return null}
 window.scarNpcCure=scarNpcCure;window.scarNpcTr=scarNpcTr;
 /* recovery, the same weekly rule for everyone */
 function heal70(p){const s=p.scar;if(!s)return;let st=1;const me=p===S;/* F-LAW1-ROLLS (law 1, one rule): a thái y tâm phúc (her S.doctor, an NPC's cx2:doctor) and Y thuật ≥ yCareT add a step for EVERYONE; the NPC's old free weekly +1 roll is now HER «Sang Thái y viện xin thuốc» road (same Sức, s.tr = BAL.fcond.trW) */if(!me&&!(s.tr>0)&&npcWhy("j70Face",{p},()=>roll(BAL.odb.j70.rlJ70Face)))scarNpcTr(p);if(p.doctor)st++;if(p.arts&&p.arts.y>=yCareT())st++;if(s.tr>0){st++;s.tr--}s.pg+=st;
@@ -35370,6 +35375,8 @@ function heal70(p){const s=p.scar;if(!s)return;let st=1;const me=p===S;/* F-LAW1
 PEND.j70scar=pp=>{const s=S&&S.scar;if(!s)return null;const sc=scarOf(S);const o=[];
  o.push(ch70("Mời thái y chữa trị · vừa",{c:{bac:-BAL.fcond.tyBac,suc:BAL.eff.j70.sucC}/* = SCRD.ty (the NPC road reads the same keys); written out so the printed Sức key is the one this option reads (G1) */,wt:[G70(`${BAL.fcond.trW} tuần tới mỗi tuần lành thêm một bước`)],k:[R70(`thuốc đắng, Sức ${balSg(BAL.eff.j70.sucC)}`)],ok:()=>{s.tr=BAL.fcond.trW/* F-LAW1-ROLLS law 4: the one key the NPC road reads too */;return "Thái y kê đơn, mỗi ngày bôi thuốc."}}));
  o.push(ch70("Sang Thái y viện xin thuốc · vừa",{c:{suc:-BAL.fcond.xinSuc+BAL.eff.j70.sucC}/* = SCRD.xin */,wt:[G70(`${BAL.fcond.trW} tuần tới mỗi tuần lành thêm một bước`)],ok:()=>{s.tr=BAL.fcond.trW;return "Ngươi tự sang Thái y viện, xin được thuốc bôi vết thương."}}));/* KK87 law 2: the matching Sức road of the bạc road */
+ /* F-LAW2-CURE (law 1: the NPC already uses the Ngọc dung cao in its chest, scarNpcCure «ndc»; law 6: the real item, used up): her chest road of the NẶNG button */
+ if(!s.cure&&s.sev>=2&&scarNdcIx(S)>=0)o.push((o=>{o.x=(o.x?o.x+" · ":"")+`tốn: 1 ${itm("ngocdungcao").n}`;return o})(ch70("Thoa Ngọc dung cao trong rương · nặng",{wt:[G70(`lành không để sẹo, sớm ${BAL.eff.j70.ndcW} tuần`)],ok:()=>{const i=scarNdcIx(S);return i>=0?useItem(S,i):""}})));
  if(!s.cure&&s.sev>=2)o.push(ch70("Mua Ngọc dung cao · nặng",{c:{bac:SCRD.buy.c.bac},wt:[G70("lành không để sẹo")],k:[R70("giá rất đắt")],ok:()=>{s.cure=1;return "Ngươi có được hộp Ngọc dung cao, vết thương sẽ lành không sẹo."}}));
  if(!s.cure&&s.sev>=2&&!S.thDead)o.push(ch70("Xin Thái hậu ban Tuyết liên · nặng",{p:scarLotusO(S),wt:[G70("lành không để sẹo")],lt:[R70(`Thái hậu với ngươi ${balSg(BAL.eff.j70.thLotus)}`)],ok:()=>{s.cure=1;return "Thái hậu thương tình, ban cho một đóa Tuyết liên."},no:()=>{apply({th:BAL.eff.j70.thLotus});return "Thái hậu bảo Tuyết liên để dành cho việc lớn."}}));
  o.push(ch70(s.veil?"Bỏ mạng che mặt · nhẹ":"Che mạng khi ra ngoài · nhẹ",{wt:[G70(s.veil?"không còn vướng víu":`người ta ít thấy vết thương, phần Sắc mất còn ${Math.round(s.d*2/3)}`)],k:[R70(s.veil?`Sắc mất trở lại ${s.d}`:"Hoàng thượng thấy lạ, ít hứng thú hơn lúc không che")],ok:()=>{s.veil=s.veil?0:1;return s.veil?"Ngươi đeo mạng che mặt.":"Ngươi bỏ mạng che mặt."}}));
@@ -48521,9 +48528,14 @@ function pzFx(p,k,ok){const z=p.pz;if(!z)return null;
  if(k==="self"){if(ok)z.until=Math.max(wk()+1,z.until-BAL.fcond.selfW);else z.until+=BAL.fcond.selfW;return null}
  z.dx=1;z.until=Math.max(wk()+1,z.until-BAL.fcond.pzW);
  if(k==="doc"){const by=z.by&&typeof byKey==="function"?byKey(z.by):null;if(by&&by!==p&&roll(BAL.odb.jface.rbOk+(p.doctor?BAL.odb.jface.docAdd:0))&&evA(p,by,BAL.eff.jface.evOk)>0)return by}return null}
-/* the NPC picks among her roads by what it can pay (law 2): the antidote in its own chest first (used up, law 6), its own Y thuật when skilled, the bạc thái y, the Sức road, else the brew; nothing payable = it rests (her «Nằm nghỉ») */
-function pzNpcRoad(p){const y=(p.arts&&p.arts.y)||0;let yc=99;try{yc=yCareT()}catch(e){}
- for(const k of ["item",y>=yc?"self":null,"doc","xin","self"])if(k&&pzCan(p,k))return k;return null}
+/* F-LAW2-CURE (law 2 ONE FLAT SET + law 1 one rule): her pzcard = NHẸ «Nằm nghỉ» · VỪA «Tự sắc» (self) · NẶNG ONE button over the roads doc (bạc) / item (her chest) / xin (Sức).
+   pzNang(p) = the NẶNG road that runs for p NOW — the SAME function picks her button's face (jev3 cure fold) and the NPC's road:
+   the bạc thái y when payable and not heavier than BAL.ev3.purseCap of the purse while another road stands (it also traces the poisoner, and keeps the antidote as a guard),
+   else the antidote in the chest (used up, law 6), else the Sức road; nothing payable = null (the button shows the bạc road locked). */
+function cureHeavy(p,bac,alt){const cap=BAL.ev3&&BAL.ev3.purseCap!=null?BAL.ev3.purseCap:1;return !!alt&&bac>0&&bac>cap*Math.max(0,(p&&p.bac)||0)}
+function pzNang(p){const can=k=>pzCan(p,k);if(can("doc")&&!cureHeavy(p,FXF.docMed,can("item")||can("xin")))return "doc";for(const k of ["item","xin","doc"])if(can(k))return k;return null}
+/* the NPC takes the heaviest tier it can pay (best for it), the road inside the tier by pzNang; nothing payable = it rests (her «Nằm nghỉ») */
+function pzNpcRoad(p){return pzNang(p)||(pzCan(p,"self")?"self":null)}
 function pzNpcCure(p){const k=pzNpcRoad(p);if(!k)return null;ap(p,{bac:PZRD[k].c.bac||0,suc:PZRD[k].c.suc||0});const ok=k==="self"?aRoll(pzSelfO(p),p):1;const by=pzFx(p,k,ok);
  try{if(by===S)log(`Thái y bắt mạch cho ${fxWho(p)}, nhận ra vị độc, lần ra người của ngươi: chứng cứ về ngươi ${balSg(BAL.eff.jface.evOk)}.`)}catch(e){}return k}
 /* ---- F-LAW1-GAPS-B (law 1 + law 6a): ONE notice rule for poison (p.pz) and a wound (p.scar), her AND every consort as the observer.
@@ -48725,9 +48737,9 @@ PEND.rashcard=pp=>{const r=S&&S.rash;if(!r)return null;const x=rshOf(S);const o=
   if(S.vl)o.push(ch70(`Tháo ${itm(S.vl.k).n} · nhẹ`,{wt:[G70("không còn vướng víu")],k:[R70(`Sắc mất trở lại ${RASH.d[r.sev]}`)],ok:()=>{vlOff(S);return "Ngươi tháo mạng che mặt."}}));
   else if(L.length){const b=L.slice().sort((a,c)=>vlG(c.e)-vlG(a.e))[0];const it=itm(b.e.k);o.push(ch70(`Đeo ${it.n} · nhẹ`,{wt:[G70(`Sắc mất còn ${Math.round(RASH.d[r.sev]*VL.cover[vlG(b.e)])}`)],ok:()=>{const j=S.inv.indexOf(b.e);return j>=0&&vlWear(S,j)?`Ngươi đeo ${it.n}.`:""}}))}
   else o.push({n:"Tìm mạng che mặt · nhẹ",fx:{},x:"chưa có mạng: tự tay kết, đặt mua hay xin ban",j67:"tốn: không tốn gì · thành: tự tay kết, đặt mua hay xin ban",go:()=>pushDil(mkP("vlget"),"Mạng che mặt")})}
- o.push(ch70("Tự sắc thuốc thảo mộc · vừa",{p:oddsCl(35+y*15),c:{suc:-3},wt:[G70("hai tuần tới mỗi tuần lặn nhanh thêm")],lt:[R70("uống sai vị, mẩn lâu thêm một tuần")],ok:()=>{r.tr=2;return "Ngươi tự sắc thuốc kim ngân, cúc hoa."},no:()=>{r.until++;return "Thuốc không hợp, mẩn lâu thêm."}}));
- o.push(ch70("Mời thái y kê thuốc · nặng",{c:{bac:-RASH.medBac},wt:[G70("hai tuần tới mỗi tuần lặn nhanh thêm")],ok:()=>{r.tr=2;return "Thái y kê thuốc bôi, thuốc uống."}}));
- o.push(ch70("Sang Thái y viện xin thuốc · nặng",{c:{suc:-F.xinSuc},wt:[G70("hai tuần tới mỗi tuần lặn nhanh thêm")],ok:()=>{r.tr=F.xinTr;return "Ngươi tự sang Thái y viện, xin được thang thuốc bôi."}}));
+ o.push(ch70("Tự sắc thuốc thảo mộc · vừa",{p:oddsCl(F.rashO+y*F.rashY),c:{suc:-F.rashSuc},wt:[G70(`${F.rashTr} tuần tới mỗi tuần lặn nhanh thêm`)],lt:[R70("uống sai vị, mẩn lâu thêm một tuần")],ok:()=>{r.tr=F.rashTr;return "Ngươi tự sắc thuốc kim ngân, cúc hoa."},no:()=>{r.until++;return "Thuốc không hợp, mẩn lâu thêm."}}));
+ o.push(ch70("Mời thái y kê thuốc · nặng",{c:{bac:-RASH.medBac},wt:[G70(`${F.rashTr} tuần tới mỗi tuần lặn nhanh thêm`)],ok:()=>{r.tr=F.rashTr;return "Thái y kê thuốc bôi, thuốc uống."}}));
+ o.push(ch70("Sang Thái y viện xin thuốc · nặng",{c:{suc:-F.xinSuc},wt:[G70(`${F.xinTr} tuần tới mỗi tuần lặn nhanh thêm`)],ok:()=>{r.tr=F.xinTr;return "Ngươi tự sang Thái y viện, xin được thang thuốc bôi."}}));
  const rows=[["Vì sao",r.how||"không rõ vì đâu","t"],["Mất",`Sắc −${x.lost}${x.veiled?" (đang che)":""}`,"r"],["Còn",`${x.weeksLeft} tuần nữa mới lặn`,"t"]];
  return{who:pMe(),t:`<p>Mặt ngươi nổi mẩn đỏ (${x.name}).</p>${typeof kitRows==="function"?kitRows(rows):""}`,o}};
 /* ---------- causes ---------- */
@@ -117809,7 +117821,7 @@ if(typeof bestow==="function"){const b0=bestow;bestow=function(p){const isS=p===
    Places: top-bar state chips (hud2 «fc-<id>» → K3_STATE), every person card (KIT_FACEFX pcard hook + j70 scar hook use KIT_FCOND.chip),
    the mirror reveal card (jtoil «Tình trạng» row), the HUD Sắc cell + its tap panel (HXNOW.sac). Numbers: BAL.fcond + each condition's own table. */
 (function(){if(typeof KIT_FACEFX!=="object"||!KIT_FACEFX)return;
-Object.assign(BAL,{fcond:{xinSuc:6,xinTr:2,trW:4/* weeks of the thái y treatment roads (same as «Mời thái y» s.tr) */,pzW:2/* tuần the thái y poison roads (Mua / Xin thuốc giải độc) take off the poison */,selfSuc:3,selfW:1/* «Tự sắc thuốc giải»: Sức paid, tuần off (or on, when it fails) — F-LAW1-GAPS-B, was typed */,tyBac:30/* «Mời thái y chữa trị» (wound): bạc (was typed 30), her and NPCs */}});/* «Sang Thái y viện xin thuốc» (the matching nặng road of «Mời thái y», law 2): Sức paid, tuần healed sooner */
+Object.assign(BAL,{fcond:{xinSuc:6,xinTr:2,trW:4/* weeks of the thái y treatment roads (same as «Mời thái y» s.tr) */,pzW:2/* tuần the thái y poison roads (Mua / Xin thuốc giải độc) take off the poison */,selfSuc:3,selfW:1/* «Tự sắc thuốc giải»: Sức paid, tuần off (or on, when it fails) — F-LAW1-GAPS-B, was typed */,tyBac:30/* «Mời thái y chữa trị» (wound): bạc (was typed 30), her and NPCs */,rashO:35,rashY:15,rashSuc:3,rashTr:2/* F-LAW2-CURE (law 4): «Tự sắc thuốc thảo mộc» (rash) odds = rashO + Y thuật × rashY, Sức paid; rashTr = tuần the rash roads speed up (were typed) */}});/* «Sang Thái y viện xin thuốc» (the matching nặng road of «Mời thái y», law 2): Sức paid, tuần healed sooner */
 const FC={};window.KIT_FCOND=FC;
 const T=h=>String(h==null?"":h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
 const nmOf=p=>{try{return p===S?"ngươi":fxName(p)||"người ấy"}catch(e){return"người ấy"}};
@@ -117819,9 +117831,9 @@ const SCARHOW={phan:"phấn trộn độc",canh:"bát canh nóng hắt vào mặ
 /* per condition: name (with its tier word), why (what she can know), weeks left, cure roads in words, her cure card */
 const INFO={
  rash:(p,x)=>({n:`Nổi mẩn (${x.name})`,why:p.rash&&p.rash.how?p.rash.how:"không rõ vì đâu",left:x.weeksLeft,
-  cure:["Để tự khỏi · nhẹ","Đeo mạng che mặt · nhẹ: bớt Sắc mất","Tự sắc thuốc thảo mộc · vừa","Mời thái y kê thuốc · nặng (bạc) hoặc sang Thái y viện xin thuốc · nặng (Sức)"],card:"rashcard",title:"Nổi mẩn"}),
+  cure:["Để tự khỏi, hoặc đeo mạng che mặt nếu có trong rương · nhẹ","Tự sắc thuốc thảo mộc · vừa","Thuốc thái y · nặng: mời thái y kê thuốc (bạc), không đủ bạc thì sang Thái y viện xin (Sức)"],card:"rashcard",title:"Nổi mẩn"}),
  doc:(p,z)=>{const known=!!(z.dx||z.ill);return{n:known?"Trúng độc":"Môi tím tái",why:known?(z.how||"trúng độc"):"chưa rõ vì đâu: mời thái y bắt mạch mới biết",left:z.until?left(z.until):null,
-  cure:["Nằm nghỉ chờ khỏi · nhẹ","Tự sắc thuốc giải độc · vừa","Mời thái y bắt mạch, giải độc · nặng (bạc) hoặc uống thuốc giải trong rương · nặng"],card:"pzcard",title:"Trúng độc"}},
+  cure:["Nằm nghỉ chờ khỏi · nhẹ","Tự sắc thuốc giải độc · vừa","Giải độc · nặng: mời thái y (bạc), hoặc uống thuốc giải trong rương, hoặc sang Thái y viện xin (Sức)"],card:"pzcard",title:"Trúng độc"}},
  ill:(p,st)=>st.ill?{n:fxIllName(st.ill),why:"lâm bệnh",left:null,cure:["Tĩnh dưỡng · nhẹ","Tự bốc thuốc · nhẹ","Sang Thái y viện xin thuốc · vừa"],card:p===S?"ill":null,title:"Bệnh"}
   :{n:st.weak?"Sắc mặt nhợt nhạt":"Người ốm yếu, xanh xao",why:st.kid?"thân thể còn yếu":"Sức cạn kiệt",left:null,cure:["Nghỉ ngơi cho lại Sức"]},
  tat:(p,z)=>{const by=whoBy(z.by);const sv=(typeof slapSev==="function"?slapSev(p):1)||1;return{n:`Má in dấu tay (${BAL.slap.nm[sv]})`,why:`${by?(by===S?"ngươi":by.name):"có người"} tát${z.why?" ("+z.why+")":""}`,left:left(z.until),
@@ -117837,7 +117849,7 @@ FC.list=function(p){const out=[];p=KIT_FACEFX.person(p)||p;if(!p)return out;
  KIT_FACEFX.each(p,(d,st)=>{try{if(!INFO[d.id]||!KIT_FACEFX.seenOf(d,p,st))return;if(d.chip&&!d.chip(p,st))return;if(d.id==="ill"&&st.ill&&p!==S&&["consort","player"].includes(KIT_FACEFX.kind(p)))return;
   const i=INFO[d.id](p,st);if(!i)return;i.id=d.id;i.sac=d.sac?Math.round(d.sac(p,st)||0):0;out.push(i)}catch(e){}});
  try{if(typeof scarOf==="function"&&p.scar&&(p===S||(typeof knows==="function"&&knows(p)))){const s=scarOf(p);if(s)out.push({id:"scar",n:`Hủy dung (${s.name})`,why:SCARHOW[p.scar.how]||"vết thương trên mặt",left:s.weeksLeft,sac:FC.scarLoss(p,s),
-  cure:["Để tự lành · nhẹ","Che mạng khi ra ngoài · nhẹ: bớt Sắc mất","Mời thái y chữa trị · vừa","Ngọc dung cao · nặng (bạc) hoặc xin Thái hậu ban Tuyết liên · nặng: lành không sẹo"],card:"j70scar",title:"Chữa vết thương"})}}catch(e){}
+  cure:["Để tự lành, hoặc đeo mạng che mặt nếu có trong rương · nhẹ","Chữa thuốc · vừa: mời thái y (bạc), không đủ bạc thì sang Thái y viện xin (Sức)","Lành không sẹo · nặng: Ngọc dung cao trong rương, hoặc mua (bạc), hoặc xin Thái hậu ban Tuyết liên"],card:"j70scar",title:"Chữa vết thương"})}}catch(e){}
  return out};
 /* RV-197c (law 4): the scar's Sắc loss = what effSac takes for it (j70 + jveil veil grades), measured, never a second formula */
 FC.scarLoss=function(p,s){try{if(typeof effSac==="function"&&p&&p.scar){const sc=p.scar;let a;try{p.scar=null;a=effSac(p)}finally{p.scar=sc}return Math.max(0,Math.round(a-effSac(p)))}}catch(e){}return s&&s.sacLost||0};
@@ -117880,7 +117892,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;c
 const DOCRX=/thái y|Thái y viện|Ngọc dung/;
 const DOCN={rash:["thuốc trị mẩn","khỏi mẩn sớm"],doc:["thuốc giải độc","độc mau tan"],scar:["thuốc trị vết thương","vết thương mau lành"]};
 FC.docOpts=function(){const A=[];try{if(!S||S.dead)return A;for(const c of FC.list(S)){const N=DOCN[c.id];if(!N||!c.card||c.card==="ill")continue;const d=typeof mkP==="function"?mkP(c.card,{}):null;if(!d||!d.o)continue;
-  for(const o of d.o){if(!o||!DOCRX.test(o.n||""))continue;const tier=((o.n.match(/· (nhẹ|vừa|nặng)/)||[])[1])||"";const pay=o.fx&&o.fx.bac<0;
+  for(const o of d.o){if(!o||!DOCRX.test(o.n||"")||/trong rương/.test(o.n||""))continue;/* F-LAW2-CURE: the card's ONE tier button runs the road picked now; a chest road is no physician purchase */const tier=((o.n.match(/· (nhẹ|vừa|nặng)/)||[])[1])||"";const pay=o.fx&&o.fx.bac<0;
    const n=/Ngọc dung/.test(o.n)?`Mua thuốc Ngọc dung cao${tier?" · "+tier:""}`:`${pay?"Mua":"Xin"} ${N[0]}${tier?" · "+tier:""}`;
    const a={n,c:Object.assign({},o.fx||{}),o:100,inner:1,dom:"Sức khỏe",fc:c.id,x:`${/Ngọc dung/.test(o.n)?"lành không sẹo":N[1]}: ${o.x||""}`,go:o.go};if(o.off){a.off=o.off;a.lock=true;a.t=o.off.why}if(o.lock){a.lock=true;a.t=o.t||a.t}A.push(a)}}}catch(e){console.error("fc docOpts",e)}const TR=a=>({"nhẹ":0,"vừa":1,"nặng":2})[(a.n.match(/· (nhẹ|vừa|nặng)$/)||[])[1]]||0;return A.sort((a,b)=>a.fc!==b.fc?0:(TR(a)-TR(b))||(/^Mua/.test(b.n)-/^Mua/.test(a.n)))};/* per condition: nhẹ · vừa · nặng (law 2), in a tier Mua (bạc) first, then its matching Xin (Sức) road */
 FC.pulseNote=function(){try{if(!S)return"";const L=FC.list(S).filter(c=>DOCN[c.id]);const P=[];
@@ -119941,7 +119953,7 @@ let EV3_MUTE=0;
 function ev3Mute(n,fn){if(!(n>0))return fn();const sv=EV3_MUTE;EV3_MUTE=n;try{return fn()}finally{EV3_MUTE=sv}}
 (function(){if(typeof popNum!=="function")return;const p0=popNum;popNum=function(k,v,i){if(EV3_MUTE>0&&k==="bac"&&v<0&&-v<=EV3_MUTE){EV3_MUTE-=-v;return}return p0.apply(this,arguments)}})();
 function ev3Strip(x){return String(x||"").replace(/(<span class="r">)?Bạc -\d+(<\/span>)?(, )?/g,"").replace(/,? ?<span class="r"><\/span>/g,"").replace(/ · kèm: (?=( · |$))/g,"").replace(/ · $/,"")}
-function ev3Name(o,v,tier,vars){const g0=v.go,nm=ev3Pl(v.n);o.ev3={tier:tier==null?null:tier,pick:nm,vars:vars.map(x=>ev3Pl(x.n))};
+function ev3Name(o,v,tier,vars){const g0=v.go,nm=ev3Pl(v.n).replace(/ · (nhẹ|vừa|nặng)(?: \(mệt\))?$/,"")/* F-LAW2-CURE: the road, not its tier word */;o.ev3={tier:tier==null?null:tier,pick:nm,vars:vars.map(x=>ev3Pl(x.n))};
  const cb=v.fx&&v.fx.bac<0?0:(v.ev3bac||0);if(cb>0){o.fx=Object.assign({},o.fx||{},{bac:-cb});o.x=ev3Strip(o.x);if(o.ev3bac!=null)o.ev3bac=0;o.ev3pay=cb}
  o.go=function(){if(cb>0)S.bac=(S.bac||0)+cb;/* the fx took it: the act takes its own price now */try{if(vars.length>1)log(`<span class="past">Ngươi liệu theo cách: ${nm}.</span>`)}catch(e){}return ev3Mute(cb,()=>g0?g0.apply(this,arguments):undefined)};return o}
 /* (A) fold every bạc twin into its way's button (in place: the way's index is kept, the twins after it leave the list) */
@@ -120051,6 +120063,31 @@ function ev3Hand(m,O){const pid=m&&m.pid;if(!pid||O.length-(ev3Cx(m,O)>=0?1:0)<=
  for(const [t,res,pk] of G){const L=O.filter(c=>!used.has(c)&&res.some(r=>r.test(ev3Pl(c.n))));if(!L.length)continue;L.forEach(c=>used.add(c));R.push(ev3Tier(null,t,L,pk?(X=>pk(X,m)):null))}
  return R.concat(O.filter(c=>!used.has(c)))}
 function ev3Cx(m,O){try{return typeof kitCancelIx==="function"?kitCancelIx({opts:O,mustChoose:m&&m.mustChoose}):-1}catch(e){return -1}}
+/* ---------- F-LAW2-CURE (FOREMAN F, law 2 ONE FLAT SET, found by F-RV17): the cure family — «Trúng độc» (jface PEND.pzcard), «Chữa vết thương» (j70 PEND.j70scar,
+   after jveil's veil road) and «Nổi mẩn» (jrash PEND.rashcard) had 2–3 buttons inside one tier (3 × «· nặng» / 2 × «· nhẹ» + 2 × «· vừa» + 2 × «· nặng» / 2 + 2).
+   Each card becomes ONE flat set NHẸ · VỪA · NẶNG through ev3Tier (name null: the button keeps the NAME of the road that runs now, with its own Tốn / Được / Mất / odds,
+   law 3; the result log names it «Ngươi liệu theo cách: …», OD L2897). Every road stays a real variant of its tier (keep every FEATURE); the road that runs is picked by
+   the SAME function the NPC chooser uses (law 1): pzNang (jface), scarTrRoad / scarCureRoad (j70); rash NẶNG = the bạc thái y unless it is heavy (cureHeavy), else its Sức road.
+   NHẸ: «Đeo <mạng>» runs when a veil lies in her chest unworn, else the wait-it-out road; «Tháo / Tìm mạng» stay on Tư trang's veil block (jveil vlInvHTML). Done at PEND
+   level, so the Thái y viện page (jfcond FC.docOpts reads mkP(card).o) shows the same ONE button per tier. ---------- */
+const EV3_TIER_RE=/ · (nhẹ|vừa|nặng)(?: \(mệt\))?$/;/* j68 evChoice adds « (mệt)» to a Sức road she can hardly pay */
+function ev3TierOf(c){const m=ev3Pl(c&&c.n).match(EV3_TIER_RE);return m?({"nhẹ":0,"vừa":1,"nặng":2})[m[1]]:null}
+function ev3CureFold(O,pickT){if(!ev3On()||!Array.isArray(O)||!O.length)return O;const T=[[],[],[]],rest=[];
+ O.forEach(c=>{if(!c)return;const t=ev3TierOf(c);if(t==null)rest.push(c);else T[t].push(c)});
+ const R=[];for(let t=0;t<3;t++){const L=T[t];if(!L.length)continue;if(L.length===1){R.push(L[0]);continue}const pk=pickT[t];R.push(ev3Tier(null,t,L,pk?(X=>pk(X)):null,true)||L[0])}
+ return R.concat(rest)}
+const ev3Find=(L,re)=>L.find(c=>re.test(ev3Pl(c.n)));
+/* NHẸ of the face cards: the veil from her chest when one lies there unworn, else the wait road */
+const ev3NheFace=L=>ev3Find(L,/^Đeo /)||ev3Find(L,/^(Để tự|Nằm nghỉ)/)||L[0];
+(function(){if(typeof PEND==="undefined")return;
+ const wrap=(pid,pickT,prep)=>{const p0=PEND[pid];if(!p0)return;PEND[pid]=function(){const d=p0.apply(this,arguments);try{if(d&&Array.isArray(d.o)){if(prep)prep(d.o);d.o=ev3CureFold(d.o,pickT)}}catch(e){console.error("ev3 cure "+pid,e)}return d}};
+ /* jveil's veil road on the wound card has no tier word: it is the card's NHẸ */
+ const veilNhe=O=>O.forEach(c=>{const n=ev3Pl(c.n);if(/^(Đeo|Tháo) |^Tìm mạng che mặt$/.test(n)&&ev3TierOf(c)==null)c.n=n+" · nhẹ"});
+ wrap("pzcard",[ev3NheFace,null,L=>{const k=typeof pzNang==="function"?pzNang(S):null;return ev3Find(L,{doc:/^Mời thái y/,item:/^Uống thuốc giải/,xin:/^Sang Thái y viện/}[k]||/^Mời thái y/)||L[0]}]);
+ wrap("j70scar",[ev3NheFace,L=>ev3Find(L,scarTrRoad(S)==="xin"?/^Sang Thái y viện/:/^Mời thái y/)||L[0],
+  L=>ev3Find(L,{ndc:/^Thoa Ngọc dung cao/,buy:/^Mua Ngọc dung cao/,lotus:/^Xin Thái hậu/}[scarCureRoad(S)]||/^Mua Ngọc dung cao/)||L[0]],veilNhe);
+ wrap("rashcard",[ev3NheFace,null,L=>{const ty=ev3Find(L,/^Mời thái y/),xin=ev3Find(L,/^Sang Thái y viện/);const pay=c=>c&&ev3Can(c);
+  return pay(ty)&&!cureHeavy(S,RASH.medBac,pay(xin))?ty:pay(xin)?xin:ty||xin}])})();
 /* ===== BAL.cd — THE CARD DECK numbers (N15 phase 1; owner OD 27/11 ~02:10Z → ~02:47Z). ONE CORE (law 4): jcard.js reads only these keys. ===== */
 BAL.cd={
  carry:10,draw:3,season:3/* months */,perAct:1,
@@ -124125,7 +124162,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="a74d34673c38";window.CTM_BUILD=BUILD;
+const BUILD="38146c840663";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
