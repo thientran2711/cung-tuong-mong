@@ -1299,3 +1299,4 @@ B-FRAME-1 (opus; OWNER ORDER 22:05Z job 5: one kit figure/info column ratio + ki
 - (02/12 01:30Z) E2: E2-HOME-GUEST-6 session_01DgYSWpFLoc3xg88EN26hxp DONE RV READY fe988063 (+ qc in report) / ARCHIVED → RV-E2-71.
 - (02/12 01:44Z) CLAIM E2: FOREMAN E2 = session_01DgYSWpLqCewLfbYwtQmKZs (root-c5, depth 5) | RUNNING. FOREMAN E2 root-c4 session_01DgYSWoUPbT9fr2QrN1W6Fi handed over / stopped.
 - (02/12 ~01:55Z) CLAIM E2: FOREMAN E2 root-c5 session_01DgYSWpLqCewLfbYwtQmKZs confirmed live (depth 5); seats unchanged 9/12 | RUNNING.
+- (02/12 01:47Z) CLAIM F: F-LAW1-ROLLS (law 1 one rule her=NPC: j28 test.run 60/50, j70 j70Face + jtsb tsbHeal doctor vs roll 20, one-side rolls j29 servTraitMonth / j10 servMonth / j54 h54* / jface pzWeek / j8 npcMonthly·rivalsMonth / j21 rlFull) | review/f-law1-rolls from review/f-odb-sweep 95893e0b | session_01UV1SzjVzTK3kMEPeCR7wbF (opus, FOREMAN F c4) | RUNNING. Not E2's (E2-J92-PARITY-2 = j92/jwd92b only).
