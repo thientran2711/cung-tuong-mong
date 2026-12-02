@@ -35,3 +35,6 @@ grep word|chanceW|chanceLvl|chanceLo|kitOdds|oddsChip(<digits>…) in dev/build/
 
 ## quickcheck (bash dev/tools/quickcheck.sh, alone, 0d8e1690 vs LIVE 918e1419)
 CORE GATES: only G4 96-noise-hygiene FAIL = TEXT-HYGIENE static «leak why j52.js:55 data-why (cần §, có §)» — the known LIVE fault (j52 untouched; F-G4-HYG) + noise-day ADVISORY. All other core hooks done. Open 2440 ms 0 errors; old save loads (buổi ok, 0 errors). The perf/selection tail was cut by the 30-min background limit (selection rerolls) — the worker's run of the same tree measured perf new/live 274/275 ms; a text-only diff, so no perf risk.
+
+## LIVE moved (02/12): 918e1419 → 7b45d484 (f-pnum-rv3)
+Merged LIVE onto review/f-odds-typed-rv: built-only conflict (index.html, sw.js → --theirs, build_site.sh rebuilt; no source overlap — f-pnum touches j18/j19/j2/j24/j25/j63/j65/j8/j87/jaudit…, j19 merges clean and keeps BAL.birthHot). On the merge: f-odds-typed.js Fold + iPad PASS (static typed odds 0, 0 page errors); my spy + mutation script 6/6 OK. quickcheck not re-run on the merge (one run = ~30 min, cut at the limit; the content quickcheck above is on 0d8e1690) — foreman may run it before FF if wanted.
