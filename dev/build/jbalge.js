@@ -27,6 +27,10 @@ BAL.ge={
  seat:["NDE","THH","HH","TM"],  /* one per world: taken by anyone → every other ending needing it turns fail-only */
  /* summits that close the life with an epilogue under D4 "rec" (the game cannot simulate the life after) */
  exitSum:["FREE","NUN","FOLLOW","NDE","THH","NV","KING","ANNEX","TM","REUNION"],
+ /* N22 gentle closures (MAIN 220 01/12 21:15Z widen: every road ≥1 death-free GENTLE ending, report e2-n22-closures §1): a giữ phận · ân ending of a road
+    whose only gentle closure is missing (pt_su) or can be locked by a lost chapter (pt_tang / ch_benh) OFFERS the close: «Sống tiếp» (D4 rec) or
+    «Khép kiếp này tại đây» (alive closure, its own epilogue). ids = <branch>_<n>, n = 1..4 in GE_CAT order. */
+ exitEnd:["pt_su_1","pt_tang_1","ch_benh_1"],/* bd_soi / bd_hen: no giữ phận · ân ending survives their lost chapter (the lose road keeps an alive uy closure) — flagged, not filled here */
  exitFork:[2,3],       /* leave-palace (owner OD 24/11 ~06:05Z): Ngã rẽ 1 «rời cung» (2) / «theo người» (3) = she leaves the palace → the life closes (jleave «Về sau»), whatever the summit */
  title:{tier:8,carry:"prev"},   /* D5; tier 8 = the top kit plate until K-GE-2 (2-tone Thiên mệnh plate) ships */
  pt:30,                /* leaderboard points of a grand ending (Bảng Thiên mệnh) */
@@ -208,4 +212,37 @@ BAL.ge={
  target:{inChar:[.30,.60],random:[0,.20],open11:[1,2.6],shade:.70},
  /* the funnel target: open endings by chapter for a consistent player (measured, reported) */
  funnel:{4:4,8:[2,3],11:[1,2]}
+};
+/* ================= BAL.endc — THE END CARD of every life (N22 unit (1) A, owner 01/12 ~21:00Z / ~21:20Z OD; worker E2-N22-ENDCARD, review/e2-n22-endcard) =================
+   ONE table (law 4) for: (1) the end picture BY DIRECTION (owner 21:20Z: «cái kết nào rơi vô những cái hướng nào thì mình sẽ bỏ cái hình của cái chỗ đó»):
+     dir key → {art: the card picture, bg: the full-screen kitEndScreen picture, next: the file Foreman C END-DIR-ART delivers — when it lands, set art/bg to it};
+     directions = GE_CAT Ngã rẽ 1 (0 giu giữ phận · 1 quyen nắm quyền · 2 roi rời cung · 3 theo theo người · 4 ht theo Hoàng thượng) + tu (death / fail, its own picture);
+   (2) the two titles (cause title + legacy title) and (3) the time-skip epilogue «Về sau» / «Hậu thế» (jendcard.js words; numbers here). */
+BAL.endc={
+ dir:{giu:{art:"img/ev-le-xuan.webp",bg:"img/end-bg-grand.webp",next:"img/end-dir-giu.webp",n:"Giữ phận"},
+      quyen:{art:"img/ev-tan-phong.webp",bg:"img/end-bg-throne.webp",next:"img/end-dir-quyen.webp",n:"Nắm quyền"},
+      roi:{art:"img/ev-nhap-cung.webp",bg:"img/end-bg-leave.webp",next:"img/end-dir-roi.webp",n:"Rời cung",nh:"Rời quê"/* the «Về sau» heading of a HOME life (never entered the palace; rv67 #2) */},
+      theo:{art:"img/ev-hoa-than.webp",bg:"img/end-bg-rare.webp",next:"img/end-dir-theo.webp",n:"Theo người"},
+      ht:{art:"img/ev-vi-hanh.webp",bg:"img/end-bg-fate.webp",next:"img/end-dir-ht.webp",n:"Theo Hoàng thượng"},
+      tu:{art:"img/ev-tang-le.webp",bg:"img/end-bg-death.webp",next:"img/end-dir-tu.webp",n:"Mệnh tận",live:"Lãnh cung"/* an ALIVE tu ending's «Về sau» heading when it has no name of its own (rv67 #3) */}},
+ fork:["giu","quyen","roi","theo","ht"],/* GE_CAT e[3] → dir */
+ /* the rare endings (j97 R97L arc id → dir): the 47 road rare endings + bd_/pt_ roads; a road's late rare ending «<id>_11» takes its road's dir unless listed;
+    an id not listed → giu (n22-endcard-scan lists all 103) */
+ rare:{tt_co:"quyen",tt_oan:"giu",tt_tranh:"giu",tt_mat:"quyen",dtq_bien:"giu",dtq_vu:"giu",dtq_binh:"quyen",dtq_huynh:"giu",muoi_tuoc:"quyen",muoi_lau:"giu",muoi_doi:"giu",muoi_no:"giu",
+  cn_chu:"giu",cn_tinh:"giu",cn_ban:"giu",cn_than:"giu",nc_gian:"quyen",nc_su:"giu",nc_tuc:"giu",nc_vuong:"roi",td_an:"quyen",td_ke:"quyen",td_song:"giu",td_tha:"giu",
+  ch_co:"giu",ch_benh:"quyen",ch_ho:"giu",ch_bi:"giu",thd_tho:"giu",thd_sach:"giu",thd_tro:"giu",thd_hoc:"giu",cnv_chu:"giu",cnv_ban:"giu",cnv_mat:"giu",cnv_ma:"quyen",
+  s_than:"giu",s_thu:"quyen",s_hoa:"giu",s_su:"giu",s_dich:"giu",s_tinh:"giu",s_thay:"quyen",s_ban:"quyen",st_the:"quyen",st_con:"giu",st_dong:"quyen",
+  bd_san:"giu",bd_soi:"giu",bd_tuyet:"giu",bd_hen:"giu",pt_hai:"giu",pt_su:"giu",pt_tang:"giu",pt_dang:"giu",
+  bd_soi_11:"quyen",ch_co_11:"quyen",cnv_ma_11:"quyen",td_ke_11:"quyen",tt_co_11:"giu",nc_vuong_11:"giu",ch_benh_11:"giu",dtq_binh_11:"giu",muoi_tuoc_11:"giu",
+  /* the home road's rare endings (jkc KCRARE, before she entered): theo người unless she went her own way */
+  kcR1:"theo",kcR2:"theo",kcR3:"theo",kcR4:"roi",kcR5:"theo",kcR6:"quyen"},
+ /* title plate tiers (kitTitlePlate 1..8): the cause title by direction, the legacy title by its source */
+ tier:{giu:5,quyen:7,roi:5,theo:5,ht:7,tu:3,ge:8,rare:7,stat:4,none:2},
+ /* legacy title rules (trùng sinh «danh hiệu»: kind · rich · schemer · talent · …): [key, stat (S[k], or "kids" = children alive), from, title, why, home title (a life that never entered; only where the title names the palace)];
+    every rule met scores value/from, the best one wins; none met → none. A grand / rare title earned this life wins over every rule. */
+ legacy:[["duc","duc",70,"Hiền danh lưu thế","Đức"],["bac","bac",600,"Phú giáp lục cung","Bạc","Phú giáp một vùng"],["tamco","tamco",70,"Tâm cơ thâm trầm","Tâm cơ"],
+  ["tai","tai",75,"Tài hoa hơn người","Tài"],["sung","sung",80,"Ân sủng một thời","Sủng"],["danh","danh",75,"Danh động kinh thành","Danh"],["kids","kids",3,"Con cháu đầy nhà","Con cái"]],
+ none:{pal:"Vô danh trong sử cung",home:"Bóng hồng khuê các"},
+ /* «Về sau» of an ending that has no jleave passage: years lived on [min,max] by direction, × (sucA + Sức/sucD) like BAL.leave; age never above BAL.leave.maxAge */
+ yrs:{giu:[8,36],quyen:[10,40],roi:[10,40],theo:[10,40],ht:[8,30],tu:[4,24]}
 };

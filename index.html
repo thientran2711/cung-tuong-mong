@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>
-window.CTM_BI={"s":"fd976f8a+","t":"2026-12-02T04:48Z","c":"Khách tới thăm cung ngươi nay mỗi người chỉ một thẻ «Có khách tới thăm» trong một buổi, không còn hiện hai thẻ cho cùng một lần thăm; khách…","b":"38090430ee32","h":[{"s":"576b8ac3+","t":"2026-12-02T04:04Z","c":"rebuilt (build label only)"},{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"},{"s":"96862c84+","t":"2026-12-01T22:31Z","c":"Trang sức, ngọc bội nay chỉ ghi đúng điều khi đeo thật có: Sắc; chữ «Danh +» khi đeo đã bỏ vì đeo không hề thêm Danh."},{"s":"f2ac6d0d+","t":"2026-12-01T22:51Z","c":"B-RV-10: rebuild site after kit-hint-winloss-u3 merge on LIVE 98fc3b0d"},{"s":"2d89118c+","t":"2026-12-01T20:50Z","c":"Trích huyết nghiệm thân nay một lẽ cho ngươi và phi tần khác: kẻ thù của mẹ nào cũng có thể đòi nghiệm máu đứa con ấy, ai tố mà máu hòa thì…"},{"s":"52cec8a9+","t":"2026-12-01T19:58Z","c":"f-pfig restack 4: known people never grey, mood seal never asks a missing still, /hello 429 held, favicon (f6686b07 on LIVE; built rebuilt)"},{"s":"e263f52e+","t":"2026-12-01T18:47Z","c":"B-RV-9: kit-tier-rows holder-phrase check follows K-EVID-EXACT exact count (test only)"}]};
+window.CTM_BI={"s":"1dfa1331+","t":"2026-12-02T05:48Z","c":"LE-3 bundle 4: restack on LIVE 5dd8f836 (f-g4-hyg-2; built-only; rebuilt)","b":"75756688fcbe","h":[{"s":"fd976f8a+","t":"2026-12-02T04:48Z","c":"Khách tới thăm cung ngươi nay mỗi người chỉ một thẻ «Có khách tới thăm» trong một buổi, không còn hiện hai thẻ cho cùng một lần thăm; khách…"},{"s":"576b8ac3+","t":"2026-12-02T04:04Z","c":"rebuilt (build label only)"},{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"},{"s":"96862c84+","t":"2026-12-01T22:31Z","c":"Trang sức, ngọc bội nay chỉ ghi đúng điều khi đeo thật có: Sắc; chữ «Danh +» khi đeo đã bỏ vì đeo không hề thêm Danh."},{"s":"f2ac6d0d+","t":"2026-12-01T22:51Z","c":"B-RV-10: rebuild site after kit-hint-winloss-u3 merge on LIVE 98fc3b0d"},{"s":"2d89118c+","t":"2026-12-01T20:50Z","c":"Trích huyết nghiệm thân nay một lẽ cho ngươi và phi tần khác: kẻ thù của mẹ nào cũng có thể đòi nghiệm máu đứa con ấy, ai tố mà máu hòa thì…"},{"s":"52cec8a9+","t":"2026-12-01T19:58Z","c":"f-pfig restack 4: known people never grey, mood seal never asks a missing still, /hello 429 held, favicon (f6686b07 on LIVE; built rebuilt)"}]};
 /* KWAIT — ONE TABLE for every loading / waiting / progress / reconnect line the player sees (owner 17/11 "tranh luân hồi đang bày các thân phận,
    mình đổi cách nói ... văn chương hơn ... hơi hướng cổ trang"; task review/loading-words). Wording per dev/kit/VANPHONG.md: short, literary,
    no %, no English, no tech words (tải, kết nối, mạng, server, build, MB, tệp, bộ nhớ đệm, trình duyệt). The long road to the server is "đường xa".
@@ -1352,7 +1352,7 @@ const NIGHTS=["Rèm the buông xuống, nến đỏ cháy đến canh tư. Sáng
 const R=n=>Math.floor(Math.random()*n), pick=a=>a[R(a.length)];
 const $=id=>document.getElementById(id);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(STORE_LIFE.test(k)&&typeof window.saveOk==="function")window.saveOk(k)}catch(e){/* save-fail-warn: a refused write of a store that carries her progress across lives (luân hồi, next life, life log) is told like a slot save */if(STORE_LIFE.test(k)&&typeof window.saveBlocked==="function")window.saveBlocked(k)}}};
-const STORE_LIFE=/^(cung-luanhoi|cung-kiep|ctm-nextlife|cung-colms|ctm-ge|ctm-gech|ctm-kct)$/;/* r2: + Bộ sưu tập, Thiên mệnh titles (+ chosen list), kit costume titles: carried to later lives */
+const STORE_LIFE=/^(cung-luanhoi|cung-kiep|ctm-nextlife|cung-colms|ctm-ge|ctm-gech|ctm-kct|ctm-rbtally)$/;/* r2: + Bộ sưu tập, Thiên mệnh titles (+ chosen list), kit costume titles: carried to later lives */
 let S,rivals,used=0,deck=[],tab="act",Q=[],rid=0,quiet=true,popIdx=null,popMsg="";
 /* time: 3 buổi a tuần, 4 khắc a buổi; 'used' = khắc spent this buổi */
 const BUOI=["Buổi sáng","Buổi chiều","Buổi tối"];let advLock=false;
@@ -5449,7 +5449,19 @@ function coldActsOf(p){const me=p===S,A=[],X=BAL.ag.par3.cold,odP=b=>odA(p,b),fr
  A.push({n:"Chép kinh, giữ đức",t:"Ngày ngày chép kinh Kim Cương.",c:{...X.sutra.c},o:100,k:2,w:{...X.sutra.w}},{n:"Trồng rau",t:"Cuốc đất sau sân, trồng rau mà ăn.",c:{},o:100,k:2,w:{...X.veg.w}},{n:"Thêu khăn bán",t:"Nhờ lính gác đem ra ngoài bán.",c:{...X.embro.c},o:odP(BAL.odb.j14.odO_6),k:2,w:{...X.embro.w},l:{}},
   ...coldFacActs(p),
   {n:"Xuất gia",t:"Cắt tóc đi tu, rời bỏ hồng trần.",c:{},o:100,fix:1,k:4,w:{},x:"kết thúc kiếp này, yên ổn",go:()=>me?over("Xuất gia",`${S.name} cạo tóc, vào chùa Bảo Hoa tu hành, sống nốt quãng đời thanh tịnh.`,"Xuất gia"):p3Nun(p)/* owner 24/11 ~07:25Z: her own choice to leave = done, no confirm card */});
+ /* N22 (2) lãnh cung for life = an ALIVE closure that STAYS (e2-n22-closures; trungsinh.md §3 B): after BAL.ag.par3.cold.lifeWk tuần inside, no roll — the equal road of
+    the bạc ones (chết rét, phát điên). Its own matter (staying), beside the door «Rời cung» (Xuất gia · trốn · phế). Law 1: an NPC with no hope settles the same way (p3Settle). */
+ if(coldLifeOk(p))A.push({n:"Sống nốt đời nơi lãnh cung",t:"Không cầu phục vị, không cầu ra cung; chỉ xin những năm còn lại được yên.",c:{},o:100,fix:1,k:X.lifeK,w:{},x:"kết thúc kiếp này, sống trọn đời yên ổn trong lãnh cung · kèm: từ bỏ mọi đường phục vị",
+  go:()=>me?coldLifeEnd():p3Settle(p)});
  return A}
+function coldWkIn(p){try{coldStamp(p);return p.coldWk==null?0:Math.max(0,punNow()-p.coldWk)}catch(e){return 0}}/* tuần inside (the one lãnh cung stamp, jpun coldStamp: her and every NPC) */
+function coldLifeOk(p){try{return !!(p&&(p===S?S.out:p.out)&&!p.lcSettle&&coldWkIn(p)>=BAL.ag.par3.cold.lifeWk)}catch(e){return false}}
+function coldLifeEnd(){if(typeof kitEndNext==="function")kitEndNext("leave");/* RV-E2-68: an alive closure she chose — never the mourning end screen (jend kesLife reads «lãnh cung» as exile = mourn) */const md=S.maid&&S.maid.alive!==false&&!S.maid.coop?S.maid.name:"";const kids=(typeof mySons==="function"?mySons().length:0)+(typeof myDaus==="function"?myDaus().length:0);
+ return over("Một đời nơi lãnh cung",`${S.name} không dâng thêm một tờ biểu nào. Ngươi trồng mấy luống rau sau lãnh cung, vá áo, chép kinh${md?`, có ${md} ở bên`:""}; năm tháng trôi qua bên bức tường son bạc màu.${kids?" Con ngươi lớn lên nơi khác, thỉnh thoảng gửi vào một gói bánh.":""} Bên ngoài ai lên ai xuống, ngươi không hỏi nữa.`,"Sống trọn đời nơi lãnh cung",true)}
+/* the NPC side (law 1): she stays a real person in lãnh cung (law 6b), never released by the monthly roll again, still listed in the palace record */
+/* E2-N22-CLOSURES-2 (law 6): her OWN state (v.lcSettle), never the life-sentence flag coldLife — her title stays (no «Phế phi»), a pardon / minh oan
+   from others still frees her (jpun coldFree clears lcSettle); only her own petitions stop (monthly roll here, p3Cold free cards) */
+function p3Settle(v){v.lcSettle=1;return `${v.name} thôi cầu xin, ở lại lãnh cung sống nốt quãng đời còn lại`}
 /* cold-faction (law 1 + 6): faction business from lãnh cung goes by LETTER only — the same cards for her and for an NPC inside (p3Cold).
    Two roads of equal worth (law 2): the food eunuch (Bạc BAL.ag.par3.cold.lt.bac, sure-ish) or her own kept maid (no bạc, odds by the maid's loyalty;
    caught → that maid's loyalty − lt.maidLoy). Deeds: Rời phe · Tố phe (j10 sellOut: members in lãnh cung are named too) · Xin vào phe (the leader answers: jrcv facJoin). */
@@ -5473,7 +5485,7 @@ function coldMonth(){let ev="";
   if(typeof kietDue==="function")kietDue();if(S.suc<=0&&!(typeof kietSave==="function"&&kietSave())){die("Chết rét, chết đói trong lãnh cung");return ev}}
  for(const v of rivals){if(!v.alive||!v.out)continue;ap(v,{suc:-4});if(typeof kietNpcDue==="function")kietNpcDue(v);if(v.suc<=0&&!(typeof kietNpcSave==="function"&&kietNpcSave(v))){v.alive=false;dieMk(v,"disgrace");continue}
   if(typeof p3On==="function"&&p3On()){ev+=p3Cold(v);continue}/* AG-ALL-2e: she chooses among her own lãnh cung cards (coldActsOf), not a flat roll */
-  if((roll(3)||(v.th>=netTh("th","than2")&&roll(5)))&&roomFor("consort")&&coldStayOk(v)/* punish-reason stay */&&twCanPay(v,"cold")&&(twPay(v,"cold"),roll(odA(v,35+eyes(v)*6+(v.tamco||0)/5)))){/* two-way law: her release petition costs Sức (BAL.tw.cold) and rolls her odds; the NPC pays and rolls the same */coldFree(v);v.lastPromo=S.turn;oanAdd(v,S,BAL.ag.par3.cold.oanFree)/* review/oan-pace: through the one oán door (bounded step, BAL.oanPace) and the one number (was a typed 20 = BAL.ag.par3.cold.oanFree) */;ev+=`${v.name} được tha khỏi lãnh cung, phục vị ${RANKS[v.rank].n}. `;if(v.coldBy!=null){const b=byKey(v.coldBy);if(b)oanAdd(v,b,BAL.eff.j14.coldMonth)}}}
+  if(!v.lcSettle&&(roll(3)||(v.th>=netTh("th","than2")&&roll(5)))&&roomFor("consort")&&coldStayOk(v)/* punish-reason stay */&&twCanPay(v,"cold")&&(twPay(v,"cold"),roll(odA(v,35+eyes(v)*6+(v.tamco||0)/5)))){/* two-way law: her release petition costs Sức (BAL.tw.cold) and rolls her odds; the NPC pays and rolls the same */coldFree(v);v.lastPromo=S.turn;oanAdd(v,S,BAL.ag.par3.cold.oanFree)/* review/oan-pace: through the one oán door (bounded step, BAL.oanPace) and the one number (was a typed 20 = BAL.ag.par3.cold.oanFree) */;ev+=`${v.name} được tha khỏi lãnh cung, phục vị ${RANKS[v.rank].n}. `;if(v.coldBy!=null){const b=byKey(v.coldBy);if(b)oanAdd(v,b,BAL.eff.j14.coldMonth)}}}
  return ev}
 
 /* ================= SERVANT RANKS ================= */
@@ -6977,7 +6989,7 @@ function birthRisk(p){const me=p===S;const ag=p.age||20;let r=9+(p.suc<40?4:0)+M
 function deathChain(fate){const L=[];const f=String(fate||"");
  if(/Khó sinh/.test(f)){const w=S.birthWhy||[];L.push(`Mỗi lần sinh nở đều nguy đến tính mạng. Lần này: ${w.length?w.join(", "):"vận rủi"}.`);if(S.midBribe){const x=byKey(S.midBribe);L.push(`Bà đỡ đã nhận bạc của ${x?x.name:"kẻ giấu mặt"}.`)}L.push(`Phòng được: thái y tâm phúc, học Y thuật bậc ${yCareT()}, giữ Sức trên 40, cung nữ trung thành đỡ đẻ.`)}
  else if(/độc/.test(f)){const by=S.framedBy&&byKey(S.framedBy);L.push(by?`Kẻ ra tay: ${by.name}.`:"Kẻ ra tay chưa rõ.");L.push("Phòng được: người thử món, thuốc giải trong rương, thái y tâm phúc, cung nữ trung thành canh bếp.")}
- else if(/lãnh cung|Chết rét/.test(f)){L.push(`Vào lãnh cung vì: ${S.coldWhy||"bị phế"}.`);L.push("Phòng được: giữ chứng cứ gỡ tội, nhờ người đưa thư kêu oan, giữ Sức trước mùa đông.")}
+ else if(/lãnh cung|Chết rét/.test(f)){L.push(`Vào lãnh cung vì: ${S.coldWhy||"bị phế"}.`);if(!/Sống trọn đời/.test(f)/* RV-E2-68: the alive lãnh cung closure (j14 coldLifeEnd) has nothing to «prevent» */)L.push("Phòng được: giữ chứng cứ gỡ tội, nhờ người đưa thư kêu oan, giữ Sức trước mùa đông.")}
  else if(/Ban chết/.test(f)){L.push("Mưu kế bại lộ trước Hoàng thượng.");L.push("Phòng được: sai người tin cẩn, bớt dấu vết, đợi thêm chứng cứ.")}
  else if(/Bệnh|Sức 0/.test(f)){L.push("Sức cạn dần mà không chữa.");L.push("Phòng được: mời thái y sớm, nghỉ ngơi, bớt việc nặng.")}
  else if(/tiên đế băng|Tuẫn táng|Thái phi/.test(f)){L.push("Hoàng thượng băng hà; số phận theo con trai và ngôi vị lúc ấy.")}
@@ -7002,16 +7014,22 @@ function lifeSave(fate){const p=lifeLog();const kids=S.kids.filter(k=>k.alive).l
 /* over(h,t,fate[,alive]): the end card. "Mệnh tận" only when she died; a living ending (thoái vị, xuất cung, xuất gia…) says "Kết cục".
    Callers may pass alive=true/false; otherwise it is read from the fate wording (kit owner #2, group fix for every ending). */
 function overAlive(fate,a){if(a===true||a===false)return a;return /thoái vị|xuất cung|ra khỏi cung|xuất gia|về quê|ẩn cư|an hưởng|còn sống|trốn khỏi cung|tự do|nhường ngôi/i.test(String(fate||""))&&!/chết|qua đời|tự vẫn|băng hà|ban chết|xử tử/i.test(String(fate||""))}
-/* owner 16/11 (Q12, D32): every ending card shows the fitting ALREADY-APPROVED event picture (no new art); ev-quoc-tang ONLY when the Emperor's death is what ends the life.
-   First match wins; h = card title, fate = the record line. Crowning endings (Hoàng thái hậu / Mẫu hậu) = the edict, not the mourning. */
-const END_ART=[[/^(Hoàng thái hậu|Mẫu hậu|Mẫu nghi)/,"tan-phong"],[/^Thái phi|tuẫn táng|Tiên đế băng|Hoàng thượng băng hà|Quốc tang|băng hà/,"quoc-tang"],
- [/độc/,"dau-doc"],[/hỏa hoạn|cháy|lửa/,"hoa-hoan"],[/ban chết|tư thông|đánh đòn|xử trảm|thắt cổ|bạch lăng/,"hinh-phat"],
- [/^Phế|đuổi|lãnh cung|Lãnh cung|điên dại|Tuổi xuân/,"lanh-cung"],[/^(Xuất giá|Được ban hôn|Thành thân|Vào vương phủ|Được Vương gia)/,"hoa-than"],[/xuất gia|Xuất gia/,"te-le"],
- [/^Cao chạy/,"nhap-cung"],[/^(Xuất cung|Ma ma|Một đời an nhiên)/,"le-xuan"]];
-function endArt(h,t,fate,live){const s=String(h||""),f=String(fate||""),x=String(t||"");let k="";
- for(const [re,id] of END_ART){if(re.test(s)||re.test(f)||(id==="quoc-tang"&&re.test(x))){k=id;break}}
- if(!k)k=live?"le-xuan":"tang-le";return `https://ctm-img.victoria-tntt.workers.dev/img/ev-${k}.webp`}
+/* END PICTURE BY DIRECTION (owner 01/12 ~21:20Z, OD; N22 unit (1) A, review/e2-n22-endcard): ONE picture per ending direction (BAL.endc.dir: giữ phận · nắm quyền ·
+   rời cung · theo người · theo Hoàng thượng · tu = death / fail), replacing the old per-ending regex list (END_ART). The direction is read by jendcard endDirOf.
+   endArt(h,t,fate,live[,dir]) keeps its name and arguments (callers: over() below). */
+function endArt(h,t,fate,live,dir){try{const B=BAL.endc;const d=dir||(typeof endDirOf==="function"?endDirOf(h,t,fate,live):(live?"giu":"tu"));return (B.dir[d]||B.dir[live?"giu":"tu"]).art}catch(e){return live?"https://ctm-img.victoria-tntt.workers.dev/img/ev-le-xuan.webp":"https://ctm-img.victoria-tntt.workers.dev/img/ev-tang-le.webp"}}
 window.endArt=endArt;
+/* law 10 (E2-N22-ENDCARD-3, F-RV12 FAIL 1–2): every line the later modules add to the life end card — Phúc duyên (j52 / j69 / jdiff / jkiep), Mốc luân hồi
+   (jrebirth), Truy phong (jpromob), Bảng vàng (jrank) — is a KIT ROW at the end of «Một kiếp nhìn lại» (kitRows, law 9), never a paragraph or a section of its
+   own, so the card fits Fold 755x1000 + iPad 1180x820 with no «Kéo xuống». ONE slot (END_XR), ONE writer: endRowsSet(card, key, rows) keeps each module's rows
+   under its key and repaints the slot in the fixed order of END_XK. */
+const END_XR="<!--kend-xr--><!--/kend-xr-->",END_XK=["pd","ms","tp","rk"];
+function endRowsSet(m,k,rows){try{if(!m||!m.h)return false;if(m.h.indexOf("<!--kend-xr-->")<0)return false;m.xr=m.xr||{};m.xr[k]=rows||[];
+ const all=[];END_XK.forEach(x=>(m.xr[x]||[]).forEach(r=>all.push(r)));const inner=all.length?kitRows(all).replace(/^<span class="kb kpkb">/,"").replace(/<\/span>$/,""):"";
+ m.h=m.h.replace(/<!--kend-xr-->[\s\S]*?<!--\/kend-xr-->/,()=>"<!--kend-xr-->"+inner+"<!--/kend-xr-->");return true}catch(e){console.error("endRowsSet",e);return false}}
+window.endRowsSet=endRowsSet;
+/* the same words, ignoring case, tags, punctuation and spaces («Đại kết cục · X» = «Đại kết cục: X») */
+function endSame(a,L){const n=x=>String(x||"").replace(/<[^>]+>/g,"").toLowerCase().replace(/[\s·:;,.!?«»"'()\-–—]+/g,"");const A=n(a);return !!A&&L.some(x=>n(x)===A)}
 function over(h,t,fate,alive){if(S.dead)return"";const live=overAlive(fate,alive);S.dead=true;S.fate=fate;
  /* the poetic name of this ending (jend KIT_END.names, one table): the card title, the ink caption, the Sổ luân hồi line */
  const nm=typeof endName==="function"?endName(h,t,fate,live):String(h||"");S.kend=nm;const NC=(window.KIT_END&&KIT_END.names&&KIT_END.names.close)||null;record(fate);lifeSave(fate);const ms=mySons().length,md=myDaus().length;const ch=deathChain(fate);
@@ -7020,11 +7038,14 @@ function over(h,t,fate,alive){if(S.dead)return"";const live=overAlive(fate,alive
  const TR=lifeTopRank(S);/* ONE CORE: the rank she really held */
  /* LEAVE-THE-PALACE = ENDING (owner OD 24/11 ~06:05Z, jleave.js): a life that leaves the palace gets its «Về sau» — his nết × her state × how she left */
  let ep=null;try{ep=typeof lpvEpiFor==="function"?lpvEpiFor(h,t,fate,live):null}catch(e){console.error("lv",e)}
+ /* N22 A (jendcard): the direction of this ending (picture), its two titles, and the «Về sau» / «Hậu thế» passage of an ending jleave does not write */
+ let dir=live?"giu":"tu",ec=null,TT=[];try{if(typeof endDirOf==="function"){dir=endDirOf(h,t,fate,live,ep);S.endDir=dir;TT=endTitles(h,t,fate,live,nm,dir);if(!ep)ec=endEpiFor(h,t,fate,live,dir)}}catch(e){console.error("endc",e)}
+ const ttR=TT.length&&typeof endTitlesRow==="function"?endTitlesRow(TT):null;
  /* a life that ended at home before she ever entered (jkc tiểu thư road): no «Sống trong cung / Phẩm cao nhất / Con cái» rows — she had none of them */
  const pre=!!(S.kc&&!S.kc.inPal);
- const epH=ep?`<div class="kpsec kend-after"><p><b>Về sau · ${ep.ti}.</b> ${ep.txt}</p></div>`:"";/* rows go into «Kiếp này» below (iPad 1180x820: the card must fit with no clip) */
- Q=[{t:nm||"Kiếp này",kend:1,endH:h,cls:"end",art:endArt(h,t,fate,live),who:pMe(),h:`${String(h||"").replace(/<[^>]+>/g,"").trim()!==nm?`<h3>${h}</h3>`:""}<p>${t}</p>${epH}${chR.length?`<div class="kpsec kend-why">${kitRows(chR)}</div>`:""}
-  <div class="kpsec kend-life"><h4 class="kpst">Một kiếp nhìn lại</h4>${kitRows((pre?[["Thân phận",`${S.name} · ${S.origin.n}`,"t"]]:[["Thân phận",`${S.name} · ${S.origin.n}`,"t"],["Năm tháng",`${S.year} năm · ${S.age} tuổi`,"t"],["Phẩm cao nhất",TR.n,"t"],["Con cái",TR.st!=="rank"&&!ms&&!md?"không":`${ms} hoàng tử, ${md} công chúa`,"t"]]).concat([[live?"Kết cục":"Mệnh tận",fate,"t"]]).concat(ep?lpvRows(ep):[]))}</div>
+ const ex=ep||ec;const epH=ex?`<div class="kpsec kend-after"><p><b>${ex.kind==="post"?ex.ti:`Về sau · ${ex.ti}`}.</b> ${ex.txt}</p></div>`:"";/* rows go into «Kiếp này» below (iPad 1180x820: the card must fit with no clip) */
+ Q=[{t:nm||"Kiếp này",kend:1,endH:h,cls:"end",art:endArt(h,t,fate,live,dir),who:pMe(),h:`${String(h||"").replace(/<[^>]+>/g,"").trim()!==nm?`<h3>${h}</h3>`:""}<p>${t}</p>${epH}${chR.length?`<div class="kpsec kend-why">${kitRows(chR)}</div>`:""}
+  <div class="kpsec kend-life"><h4 class="kpst">Một kiếp nhìn lại</h4>${kitRows((ttR?[ttR]:[]).concat(pre?[["Thân phận",`${S.name} · ${S.origin.n}`,"t"]]:[["Thân phận",`${S.name} · ${S.origin.n}`,"t"],["Năm tháng",`${S.year} năm · ${S.age} tuổi`,"t"],["Phẩm cao nhất",TR.n,"t"],["Con cái",TR.st!=="rank"&&!ms&&!md?"không":`${ms} hoàng tử, ${md} công chúa`,"t"]]).concat(live&&endSame(fate,[nm,h,t])?[]:[[live?"Kết cục":"Mệnh tận",fate,"t"]])/* E2-N22-ENDCARD-3 (FOREMAN E2 c5 ruling): an ALIVE «Kết cục» row whose words are already the card's title / heading / first line is not printed twice; «Mệnh tận» stays (the death word) */.concat(ep?lpvRows(ep):[])/* E2-N22-ENDCARD-3 (law 10, Fold fit): no «Về sau» summary row under an endc passage — its years / age / children are the passage's own words, printed just above */).replace(/<\/span>$/,END_XR+"</span>")}</div>
   <p class="past kend-close">${NC?`${NC[live?"live":"dead"]} ${NC.tail}`:""}</p>`,btn:"Chuyển kiếp",onClose:start}];
  showModal();render();return""}
 /* the highest rank this life reached — only while she HOLDS a rank (not the origin ceiling at home / during the selection, not a maid's 0) */
@@ -9599,13 +9620,21 @@ function pdCheck(){if(!S||S.dead||NLP)return;const w=S.pdw;if(!w||typeof w!=="ob
 (function(){const r0=render;render=function(){try{pdCheck()}catch(e){}return r0.apply(this,arguments)}})();
 (function(){const e0=endTurn;endTurn=function(){const r=e0.apply(this,arguments);try{pdCheck()}catch(e){}return r}})();
 if(typeof contestEnd==="function")(function(){const c0=contestEnd;contestEnd=function(){const r=c0.apply(this,arguments);try{if(S&&!S.dead&&!NLP&&/xong: Ngươi/.test(String(r||"")))pdAdd(PD_V.tg,"thắng Tranh ghế","tg")}catch(e){}return r}})();
+/* the life end card's Phúc duyên = ONE kit row in «Một kiếp nhìn lại» (j32 endRowsSet, law 9/10; E2-N22-ENDCARD-3): m.pdP = the ending bonuses
+   [[why, +n], …] (j52 kết cục, j69 thân phận khó, jdiff kiếp khó), m.pdDo = the jkiep dở dang penalty, m.msSum = the jrebirth milestone pay (its own row);
+   ONE «Tổng» = the balance now (F-RV12 note c: never two Tổng on one card). Returns false on a card without the row slot (old save). */
+function pdEndPaint(m){try{if(!m||typeof endRowsSet!=="function")return false;const D=m.pdDo;
+ if(D)return endRowsSet(m,"pd",[["Kiếp dở dang",[D.why,`mất Phúc duyên kiếp này${D.lost?` (${D.lost})`:""}, trừ thêm ${D.pen}`,`Tổng <b>${pdGet()}</b>`,"kiếp sau không được đổi thân phận"],"r"]]);
+ const P=m.pdP||[];const life=Math.max(0,(S.pdLife||0)-(m.msSum||0));
+ return endRowsSet(m,"pd",[["Phúc duyên",[`<b class="g">+${life}</b>${P.length?` (${P.map(([w,n])=>`${w} +${n}`).join(", ")})`:""}`,`Tổng <b>${pdGet()}</b>`,`đổi thân phận cần ${PD_COST}`],"t"]])}catch(e){console.error("pdEndPaint",e);return false}}
+window.pdEndPaint=pdEndPaint;
 /* ending bonus and the end-card line */
 (function(){const o0=over;over=function(h,t,fate){if(!S||S.dead)return o0.apply(this,arguments);try{pdCheck()}catch(e){}
  const r=o0.apply(this,arguments);
- try{const m=Q[0];if(m&&m.cls==="end"&&!m.pd){m.pd=1;const hh=String(m.endH||(m.h.match(/<h3>([\s\S]*?)<\/h3>/)||[])[1]||h||"").replace(/<[^>]+>/g,"").trim();const hn=S.kend||hh;/* key = the engine heading (j32 endH); shown = the poetic name (jend endName) */
+ try{const m=Q[0];if(m&&(m.kend||m.cls==="end")&&!m.pd){m.pd=1;const hh=String(m.endH||(m.h.match(/<h3>([\s\S]*?)<\/h3>/)||[])[1]||h||"").replace(/<[^>]+>/g,"").trim();const hn=S.kend||hh;/* key = the engine heading (j32 endH); shown = the poetic name (jend endName) */
   const b=PD_END[hh]!=null?PD_END[hh]:PD_GOOD.includes(hh)?10:5;pdSet(pdGet()+b);S.pdLife=(S.pdLife||0)+b;log(`<span class="pdl">+${b} Phúc duyên: kết cục «${hn}».</span>`);
-  const line=`<p class="pdend">Kiếp này được <b class="g">+${S.pdLife} Phúc duyên</b> (kết cục «${hn}»: +${b}) · Tổng: <b>${pdGet()}</b>. Đổi thân phận kiếp sau cần ${PD_COST}.</p>`;
-  const NC=window.KIT_END&&KIT_END.names&&KIT_END.names.close;m.h=(NC?m.h.replace(NC.tail,NC.tailPd):m.h)+line;
+  const NC=window.KIT_END&&KIT_END.names&&KIT_END.names.close;if(NC)m.h=m.h.replace(NC.tail,NC.tailPd);
+  m.pdP=[["kết cục",b]];/* the ending's name is the card title */if(!pdEndPaint(m))m.h+=`<p class="pdend">Kiếp này được <b class="g">+${S.pdLife} Phúc duyên</b> (kết cục «${hn}»: +${b}) · Tổng: <b>${pdGet()}</b>. Đổi thân phận kiếp sau cần ${PD_COST}.</p>`;
   if(!$("modal").hidden||Q[0]===m)showModal()}}catch(e){console.error(e)}
  return r}})();
 /* title: the balance under the slots */
@@ -38906,10 +38935,10 @@ else if(typeof nlCardHTML==="function")(function(){const c0=nlCardHTML;nlCardHTM
   return h.replace(/(<div class="pcb rows">|<span class="kb kpkb">)/,c+"$1")}catch(e){return h}}})();
 /* end of life: compensation for hard origins */
 if(typeof pdGet==="function")(function(){const o0=over;over=function(h,t,fate){const was=!S||S.dead;const r=o0.apply(this,arguments);
- try{if(was)return r;const m=Q.find(x=>x&&x.cls==="end"&&x.pd);const k=S.origin&&S.origin.k;const tier=OHARD69[k]||0;const b=OBON69[tier];
+ try{if(was)return r;const m=Q.find(x=>x&&(x.kend||x.cls==="end")&&x.pd);const k=S.origin&&S.origin.k;const tier=OHARD69[k]||0;const b=OBON69[tier];
   if(m&&b&&!m.pd69){m.pd69=1;pdSet(pdGet()+b);S.pdLife=(S.pdLife||0)+b;
    log(`<span class="pdl">+${b} Phúc duyên: thân phận ${tier>1?"rất khó":"khó"} (${S.origin.n}).</span>`);
-   m.h=m.h.replace(/(<p class="pdend">Kiếp này được <b class="g">)\+\d+( Phúc duyên<\/b> \(kết cục [^)]*: \+\d+)\)( · Tổng: <b>)\d+(<\/b>)/,
+   if(m.pdP&&typeof pdEndPaint==="function"){m.pdP.push([`thân phận ${tier>1?"rất khó":"khó"}`,b]);pdEndPaint(m)}else m.h=m.h.replace(/(<p class="pdend">Kiếp này được <b class="g">)\+\d+( Phúc duyên<\/b> \(kết cục [^)]*: \+\d+)\)( · Tổng: <b>)\d+(<\/b>)/,
     (_,a,c,d,e)=>`${a}+${S.pdLife}${c}; thân phận ${tier>1?"rất khó":"khó"}: +${b})${d}${pdGet()}${e}`);
    if(Q[0]===m)showModal()}}catch(e){console.error(e)}
  return r}})();
@@ -39403,6 +39432,11 @@ BAL.kiet={on:1,warn:15,reset:30,floor:1,npcP:50,road:{nhe:{c:{},p:70,w:{suc:10},
  sl:{c:{danh:-4},p:65,w:{suc:22},fw:{suc:4}},nang:{c:{danh:-10},p:75,w:{suc:34},fw:{suc:6}}}};
 /* D49 collection milestones (jcol): [items, Phúc duyên once per life (OD L46: ~+5/+10/+20/+35), danh hiệu (VANPHONG cổ trang)]; keep = lives remembered in the once-only ledger */
 BAL.col={ms:[[20,5,"Tích bảo"],[50,10,"Tàng bảo"],[100,20,"Bách bảo"],[200,35,"Vạn bảo các chủ"]],keep:80};
+/* N22 D «Đã gặp» (jrebirth, owner 01/12 21:00Z): milestones across lives, Phúc duyên paid ONCE ever at the ending that reaches it (OD L46 sizes ~+5/+10/+20/+35).
+   lives = lives ended TRỌN (jkiep; a kiếp dở dang never counts), ends = distinct endings reached in trọn lives; [count, Phúc duyên, name (VANPHONG)].
+   rows = how many «Đã gặp» ending rows the Sổ luân hồi shows (most met first). */
+BAL.rb={ms:{lives:[[5,10,"Năm kiếp trọn"],[10,20,"Mười kiếp trọn"],[25,35,"Hai mươi lăm kiếp trọn"],[50,50,"Năm mươi kiếp trọn"]],
+ ends:[[8,10,"Tám kết cục"],[16,20,"Mười sáu kết cục"],[32,35,"Ba mươi hai kết cục"]]},rows:12};
 /* TÂN QUÂN LẬP UY (jreign, owner 16/11 D5): the Emperor's side story + her faction road. Months from the accession: at[c] opens chapter c+1;
    the outcome is decided decideAfter months after chapter 6 opens (waits up to decideWait more months for her Chương 6 Hồi 1);
    when she is ≥3 beats behind (busy months, cấm túc) up to catchUp beats come in one month. Court grip p: +drift a month, noise [% a month, ±max], −qs a month while
@@ -40006,7 +40040,8 @@ Object.assign(BAL.mgTier.occ,{tuyen:[1,0]});
    fav = thiện cảm moved with the asking royal per reaction (+ / − / none); days = the playable opening days (OD 24/11 ~07:05Z: day 1 enter + rooms, day 2 yard + contest, day 3 the kept wait → edict; 1 day = 1 tuần = 16 khắc);
    lodge = the tú nữ lodging (OD 24/11 ~08:20Z FINAL: «Dưỡng Tú viện», a viện not a cung — selection-time lodging ONLY, not in PAL / seats, PAL_GONE untouched;
    x/y = its Dư đồ spot; so = its 3 sở (level 2), one room each of room.perRoom girls on beds of room.perBed; sanh = the shared Tiền sảnh where the ma ma teaches). */
-Object.assign(BAL,{selx:{intake:{min:3,max:5},yard:{n:12,perRound:4,kept:4},coop:{npcKept:3},room:{perRoom:4,perBed:2},
+Object.assign(BAL,{selx:{/* N22 (2) failed tuyển tú (e2-n22-closures): ban hoa offers Về quê (the life closes, today's epilogue) or Xin ở lại làm cung nữ (the life goes on as a
+ maid of a low palace, j42 srvInit via jkc2 kc2Place tier 0); stayCn.bacCap = the most bạc she keeps from home (a maid's chest, as jkc2 kc2EnterSrv) */stayCn:{on:true,bacCap:25,/* law 1 mirror (E2-N22-CLOSURES-2): a not-kept NPC tú nữ stays as a cung nữ with chance base + low (house rank 0) + near (score within nearPh phần of the cut) + tr[her trait], clamped [min,max]; she then serves a consort of rank ≤ maxRk with a free maid seat, else waits in the Nội vụ phủ pool */npc:{base:15,low:20,near:15,nearPh:5,tr:{"Tham vọng":25,"Xảo quyệt":15,"Kiêu ngạo":-15,"Khiêm nhường":5,"Ân cần":5,"Kín đáo":0},min:5,max:70,maxRk:3}},intake:{min:3,max:5},yard:{n:12,perRound:4,kept:4},coop:{npcKept:3},room:{perRoom:4,perBed:2},
  /* D-SELX-FAIR (26/11, measured dev/measure/selx-tune.js + selx-fair.js; law 1): w.duc .15 → .05 (her fresh Đức is 30 at every start while the girls are
     drawn on the consort scale, ≈ 48: at .15 that gap alone put an average player under the base rate of yard.kept / yard.n), w.tai .1 → .15 (talent counts like
     Sắc), w.mini 1.5 → 2 and w.dd / w.hx .75 → 1 (the three tests decide more than the luck, keeping the accepted ratio mini ½ · đối đáp ¼ · hành xử ¼, OD 23/11 ~23:47Z (c)); the same formula for every girl. Kept-rate «Cúi đầu» .18 → .45 · board «Giỏi» .42 → .83
@@ -40907,7 +40942,7 @@ BAL.ag.par3={on:1,
  /* N7b: «Ban cho kẻ hầu» (jseason ssBan) — an NPC gives a surplus allotment piece to her close maid while that maid's lòng is under below */
  ban:{below:70,g:{"safe":1,"ally":1}},
  cutRisk:30,cold:{sonAge:8,beg:{bac:20,anD:2,sungD:4},out:{bac:10,dad:50,affD:3,facD:10,dadD:5},ev:{mat:6,tcD:5},poem:{an:30,anD:2,thi:8},son:{fondD:2},/* odds bases: BAL.odb.j14.odO…odO_6, evidence need: BAL.coldEvNeed (ONE CORE, merge r2) */
-  sutra:{c:{"suc":-3},w:{"duc":3}},veg:{w:{"suc":6}},embro:{c:{"suc":-5},w:{"bac":10}},nunSuc:10,nunO:10,oanFree:20,
+  sutra:{c:{"suc":-3},w:{"duc":3}},veg:{w:{"suc":6}},embro:{c:{"suc":-5},w:{"bac":10}},nunSuc:10,nunO:10,/* N22 (2) lãnh cung for life (e2-n22-closures): «Sống nốt đời nơi lãnh cung» opens after lifeWk tuần inside (36 = one year; sure, alive close); an NPC with no hope of release (best < nunO) and Sức ≥ nunSuc settles there for life */lifeWk:36,lifeK:1,oanFree:20,
   /* cold-faction: a faction letter from lãnh cung (j14 coldActsOf, her card = an NPC's): road A the food eunuch (Bạc bac, odds base euO), road B her own kept maid (no bạc, odds base maidO + the maid's loyalty / loyD; caught → that maid loyalty − maidLoy). Law 2 (review): maid odds 30+70/2=65 at BAL.loy.trust … 80 at loyalty 100 = never above the eunuch's 80, so the free road pays in odds + the maid's risk, the eunuch road in bạc */
   lt:{bac:12,euO:80,maidO:30,loyD:2,maidLoy:15},gFree:{"sung":30},gStay:{"duc":1,"rest":1,"bac":1}},charity:{g:{"duc":3,"danh":2}},restLat:{sucBelow:50,g:{"rest":2}},tyGift:{g:{"spite":1,"safe":1}},work:{g:{"danh":2,"ally":1}},
  /* 2e part 3 (AG-ALL-2e2): NPC↔NPC talk topics (P3T) — worth = the liking she would win from the listener */
@@ -43194,6 +43229,10 @@ BAL.ge={
  seat:["NDE","THH","HH","TM"],  /* one per world: taken by anyone → every other ending needing it turns fail-only */
  /* summits that close the life with an epilogue under D4 "rec" (the game cannot simulate the life after) */
  exitSum:["FREE","NUN","FOLLOW","NDE","THH","NV","KING","ANNEX","TM","REUNION"],
+ /* N22 gentle closures (MAIN 220 01/12 21:15Z widen: every road ≥1 death-free GENTLE ending, report e2-n22-closures §1): a giữ phận · ân ending of a road
+    whose only gentle closure is missing (pt_su) or can be locked by a lost chapter (pt_tang / ch_benh) OFFERS the close: «Sống tiếp» (D4 rec) or
+    «Khép kiếp này tại đây» (alive closure, its own epilogue). ids = <branch>_<n>, n = 1..4 in GE_CAT order. */
+ exitEnd:["pt_su_1","pt_tang_1","ch_benh_1"],/* bd_soi / bd_hen: no giữ phận · ân ending survives their lost chapter (the lose road keeps an alive uy closure) — flagged, not filled here */
  exitFork:[2,3],       /* leave-palace (owner OD 24/11 ~06:05Z): Ngã rẽ 1 «rời cung» (2) / «theo người» (3) = she leaves the palace → the life closes (jleave «Về sau»), whatever the summit */
  title:{tier:8,carry:"prev"},   /* D5; tier 8 = the top kit plate until K-GE-2 (2-tone Thiên mệnh plate) ships */
  pt:30,                /* leaderboard points of a grand ending (Bảng Thiên mệnh) */
@@ -43375,6 +43414,39 @@ BAL.ge={
  target:{inChar:[.30,.60],random:[0,.20],open11:[1,2.6],shade:.70},
  /* the funnel target: open endings by chapter for a consistent player (measured, reported) */
  funnel:{4:4,8:[2,3],11:[1,2]}
+};
+/* ================= BAL.endc — THE END CARD of every life (N22 unit (1) A, owner 01/12 ~21:00Z / ~21:20Z OD; worker E2-N22-ENDCARD, review/e2-n22-endcard) =================
+   ONE table (law 4) for: (1) the end picture BY DIRECTION (owner 21:20Z: «cái kết nào rơi vô những cái hướng nào thì mình sẽ bỏ cái hình của cái chỗ đó»):
+     dir key → {art: the card picture, bg: the full-screen kitEndScreen picture, next: the file Foreman C END-DIR-ART delivers — when it lands, set art/bg to it};
+     directions = GE_CAT Ngã rẽ 1 (0 giu giữ phận · 1 quyen nắm quyền · 2 roi rời cung · 3 theo theo người · 4 ht theo Hoàng thượng) + tu (death / fail, its own picture);
+   (2) the two titles (cause title + legacy title) and (3) the time-skip epilogue «Về sau» / «Hậu thế» (jendcard.js words; numbers here). */
+BAL.endc={
+ dir:{giu:{art:"https://ctm-img.victoria-tntt.workers.dev/img/ev-le-xuan.webp",bg:"https://ctm-img.victoria-tntt.workers.dev/img/end-bg-grand.webp",next:"https://ctm-img.victoria-tntt.workers.dev/img/end-dir-giu.webp",n:"Giữ phận"},
+      quyen:{art:"https://ctm-img.victoria-tntt.workers.dev/img/ev-tan-phong.webp",bg:"https://ctm-img.victoria-tntt.workers.dev/img/end-bg-throne.webp",next:"https://ctm-img.victoria-tntt.workers.dev/img/end-dir-quyen.webp",n:"Nắm quyền"},
+      roi:{art:"https://ctm-img.victoria-tntt.workers.dev/img/ev-nhap-cung.webp",bg:"https://ctm-img.victoria-tntt.workers.dev/img/end-bg-leave.webp",next:"https://ctm-img.victoria-tntt.workers.dev/img/end-dir-roi.webp",n:"Rời cung",nh:"Rời quê"/* the «Về sau» heading of a HOME life (never entered the palace; rv67 #2) */},
+      theo:{art:"https://ctm-img.victoria-tntt.workers.dev/img/ev-hoa-than.webp",bg:"https://ctm-img.victoria-tntt.workers.dev/img/end-bg-rare.webp",next:"https://ctm-img.victoria-tntt.workers.dev/img/end-dir-theo.webp",n:"Theo người"},
+      ht:{art:"https://ctm-img.victoria-tntt.workers.dev/img/ev-vi-hanh.webp",bg:"https://ctm-img.victoria-tntt.workers.dev/img/end-bg-fate.webp",next:"https://ctm-img.victoria-tntt.workers.dev/img/end-dir-ht.webp",n:"Theo Hoàng thượng"},
+      tu:{art:"https://ctm-img.victoria-tntt.workers.dev/img/ev-tang-le.webp",bg:"https://ctm-img.victoria-tntt.workers.dev/img/end-bg-death.webp",next:"https://ctm-img.victoria-tntt.workers.dev/img/end-dir-tu.webp",n:"Mệnh tận",live:"Lãnh cung"/* an ALIVE tu ending's «Về sau» heading when it has no name of its own (rv67 #3) */}},
+ fork:["giu","quyen","roi","theo","ht"],/* GE_CAT e[3] → dir */
+ /* the rare endings (j97 R97L arc id → dir): the 47 road rare endings + bd_/pt_ roads; a road's late rare ending «<id>_11» takes its road's dir unless listed;
+    an id not listed → giu (n22-endcard-scan lists all 103) */
+ rare:{tt_co:"quyen",tt_oan:"giu",tt_tranh:"giu",tt_mat:"quyen",dtq_bien:"giu",dtq_vu:"giu",dtq_binh:"quyen",dtq_huynh:"giu",muoi_tuoc:"quyen",muoi_lau:"giu",muoi_doi:"giu",muoi_no:"giu",
+  cn_chu:"giu",cn_tinh:"giu",cn_ban:"giu",cn_than:"giu",nc_gian:"quyen",nc_su:"giu",nc_tuc:"giu",nc_vuong:"roi",td_an:"quyen",td_ke:"quyen",td_song:"giu",td_tha:"giu",
+  ch_co:"giu",ch_benh:"quyen",ch_ho:"giu",ch_bi:"giu",thd_tho:"giu",thd_sach:"giu",thd_tro:"giu",thd_hoc:"giu",cnv_chu:"giu",cnv_ban:"giu",cnv_mat:"giu",cnv_ma:"quyen",
+  s_than:"giu",s_thu:"quyen",s_hoa:"giu",s_su:"giu",s_dich:"giu",s_tinh:"giu",s_thay:"quyen",s_ban:"quyen",st_the:"quyen",st_con:"giu",st_dong:"quyen",
+  bd_san:"giu",bd_soi:"giu",bd_tuyet:"giu",bd_hen:"giu",pt_hai:"giu",pt_su:"giu",pt_tang:"giu",pt_dang:"giu",
+  bd_soi_11:"quyen",ch_co_11:"quyen",cnv_ma_11:"quyen",td_ke_11:"quyen",tt_co_11:"giu",nc_vuong_11:"giu",ch_benh_11:"giu",dtq_binh_11:"giu",muoi_tuoc_11:"giu",
+  /* the home road's rare endings (jkc KCRARE, before she entered): theo người unless she went her own way */
+  kcR1:"theo",kcR2:"theo",kcR3:"theo",kcR4:"roi",kcR5:"theo",kcR6:"quyen"},
+ /* title plate tiers (kitTitlePlate 1..8): the cause title by direction, the legacy title by its source */
+ tier:{giu:5,quyen:7,roi:5,theo:5,ht:7,tu:3,ge:8,rare:7,stat:4,none:2},
+ /* legacy title rules (trùng sinh «danh hiệu»: kind · rich · schemer · talent · …): [key, stat (S[k], or "kids" = children alive), from, title, why, home title (a life that never entered; only where the title names the palace)];
+    every rule met scores value/from, the best one wins; none met → none. A grand / rare title earned this life wins over every rule. */
+ legacy:[["duc","duc",70,"Hiền danh lưu thế","Đức"],["bac","bac",600,"Phú giáp lục cung","Bạc","Phú giáp một vùng"],["tamco","tamco",70,"Tâm cơ thâm trầm","Tâm cơ"],
+  ["tai","tai",75,"Tài hoa hơn người","Tài"],["sung","sung",80,"Ân sủng một thời","Sủng"],["danh","danh",75,"Danh động kinh thành","Danh"],["kids","kids",3,"Con cháu đầy nhà","Con cái"]],
+ none:{pal:"Vô danh trong sử cung",home:"Bóng hồng khuê các"},
+ /* «Về sau» of an ending that has no jleave passage: years lived on [min,max] by direction, × (sucA + Sức/sucD) like BAL.leave; age never above BAL.leave.maxAge */
+ yrs:{giu:[8,36],quyen:[10,40],roi:[10,40],theo:[10,40],ht:[8,30],tu:[4,24]}
 };
 /* ================= jnwq: NO WORD GAMES, family C (owner 16/11 07:20Z + 07:25Z, s11, review/nw-quiz) =================
    The four vấn đáp / quiz kinds of the promotion exam (jexam EXK: le, tc, xa, thq) are now SKILL games of the same subject, winnable by what is SHOWN
@@ -44214,13 +44286,13 @@ $("modal").addEventListener("click",e=>{const b=e.target.closest&&e.target.close
 if(typeof pdAdd==="function")(function(){const a0=pdAdd;pdAdd=function(n,why,k){const m=DIFF[diffOf()].pd;if(n&&m!==1){n=Math.round(n*m);if(window.__dOv)window.__dOv.a+=n}else if(n&&window.__dOv)window.__dOv.a+=n;return a0.call(this,n,why,k)}})();
 (function(){const o0=over;over=function(h,t,fate){if(!S||S.dead)return o0.apply(this,arguments);const L0=S.pdLife||0;const m=DIFF[diffOf()].pd;window.__dOv={a:0};let r;
  try{r=o0.apply(this,arguments)}finally{const a=window.__dOv?window.__dOv.a:0;window.__dOv=null;
-  try{const end=(S.pdLife||0)-L0-a;const ex=m!==1&&end>0?Math.round(end*(m-1)):0;const M=Q.find(x=>x&&x.cls==="end");
+  try{const end=(S.pdLife||0)-L0-a;const ex=m!==1&&end>0?Math.round(end*(m-1)):0;const M=Q.find(x=>x&&(x.kend||x.cls==="end"));
    if(ex){pdSet(pdGet()+ex);S.pdLife=(S.pdLife||0)+ex;log(`<span class="pdl">+${ex} Phúc duyên: kiếp ${DIFF[diffOf()].n.toLowerCase()}.</span>`)}
    if(M&&!M.dfx){M.dfx=1;
     /* end card: a kit row "Độ khó" right under "Thân phận" (j32 kitRows) */
     const row=kitRows([["Độ khó",diffName(),"t"]]).replace(/^<span class="kb kpkb">/,"").replace(/<\/span>$/,"");
     M.h=M.h.replace(/(<span class="kr"><span class="krl">Thân phận<\/span><span class="krv"><span class="ef [a-z]+">[^<]*<\/span><\/span><\/span>)/,`$1${row}`);
-    if(ex)M.h=M.h.replace(/(<p class="pdend">Kiếp này được <b class="g">)\+\d+( Phúc duyên<\/b> \(kết cục [^)]*)\)( · Tổng: <b>)\d+(<\/b>)/,(_,p1,p2,p3,p4)=>`${p1}+${S.pdLife}${p2}; kiếp ${diffName().toLowerCase()}: +${ex})${p3}${pdGet()}${p4}`);
+    if(ex&&M.pdP&&typeof pdEndPaint==="function"){M.pdP.push([`kiếp ${diffName().toLowerCase()}`,ex]);pdEndPaint(M)}else if(ex)M.h=M.h.replace(/(<p class="pdend">Kiếp này được <b class="g">)\+\d+( Phúc duyên<\/b> \(kết cục [^)]*)\)( · Tổng: <b>)\d+(<\/b>)/,(_,p1,p2,p3,p4)=>`${p1}+${S.pdLife}${p2}; kiếp ${diffName().toLowerCase()}: +${ex})${p3}${pdGet()}${p4}`);
     if(Q[0]===M)showModal()}}catch(e){console.error(e)}}
  return r}})();
 /* her own card in the game (showSelf / any pcard of hers): chip "Kiếp này: Khó" */
@@ -44797,7 +44869,8 @@ function kpPenalty(base){const now=pdGet();const lost=Math.max(0,now-base);const
 (function(){const o0=over;over=function(h,t,fate){if(!S||S.dead)return o0.apply(this,arguments);const tron=kpCheck();const why=tron?"":kpWhy();const base=pdGet()-(S.pdLife||0);
  const r=o0.apply(this,arguments);
  try{if(!tron){const P=kpPenalty(base);S.kpDo=1;window.__kpDo=(window.__kpDo||0)+1;const line=`<p class="pdend r"><b>Kiếp dở dang:</b> ${why}. Không nhận Phúc duyên của kiếp này${P.lost?` (${P.lost})`:""}, trừ thêm ${P.pen} · Tổng: <b>${P.after}</b>. Kiếp sau không được đổi thân phận.</p>`;
-  const m=Q.find(x=>x&&x.cls==="end");if(m){m.h=m.h.replace(/<p class="pdend">[\s\S]*?<\/p>/,"")+line;if(Q[0]===m)showModal()}
+  const m=Q.find(x=>x&&(x.kend||x.cls==="end"));if(m){m.pdDo={why,lost:P.lost,pen:P.pen};/* law 10: one kit row «Kiếp dở dang» in place of the Phúc duyên row (j52 pdEndPaint) */
+   if(!(m.pdP&&typeof pdEndPaint==="function"&&pdEndPaint(m)))m.h=m.h.replace(/<p class="pdend">[\s\S]*?<\/p>/,"")+line;if(Q[0]===m)showModal()}
   kpLifeNote(`Kiếp dở dang: ${why}`);log(`<span class="r">Kiếp dở dang: ${why}.</span>`)}}catch(e){console.error(e)}
  return r}})();
 /* abandoning a living, unfinished life from the title screen (Kiếp mới over a live slot) */
@@ -61823,7 +61896,7 @@ function pbTpNpc(){const P=pbSt();let ev="";if(!P.tpV){P.tpV=1;for(const v of ri
  try{if(S&&!S.dead&&BAL.promoR&&S.dieK==null)dieMk(S,`${h||""} ${fate||""}`)}catch(e){}
  try{if(S&&!S.dead&&BAL.promoR&&!S.out&&!(typeof isSrv==="function"&&isSrv())&&!(S.succ&&S.succ.on)&&!(typeof overAlive==="function"&&overAlive(fate,alive)))x=pbTp(S)}catch(e){console.error("pbTp",e)}
  const r=o0.apply(this,arguments);
- try{if(x){const m=Q.find(q=>q&&/(^|\s)end(\s|$)/.test(q.cls||""));if(m){m.h+=`<div class="kpsec kend-tp"><h4 class="kpst">Truy phong</h4>${kitRows([["Truy phong",pbTpLine(S,x),"t"]])}</div>`;if(Q[0]===m&&!$("modal").hidden)showModal()}}}catch(e){console.error("pbTp end",e)}
+ try{if(x){const m=Q.find(q=>q&&/(^|\s)end(\s|$)/.test(q.cls||""));if(m){/* law 10 (E2-N22-ENDCARD-3): one kit row in «Một kiếp nhìn lại» (j32 endRowsSet); an old card without the slot keeps its own section */if(!(typeof endRowsSet==="function"&&endRowsSet(m,"tp",[["Truy phong",pbTpLine(S,x),"t"]])))m.h+=`<div class="kpsec kend-tp"><h4 class="kpst">Truy phong</h4>${kitRows([["Truy phong",pbTpLine(S,x),"t"]])}</div>`;if(Q[0]===m&&!$("modal").hidden)showModal()}}}catch(e){console.error("pbTp end",e)}
  return r};window.over=over})();
 window.pbHhMeList=pbHhMeList;window.pbHhMeOpen=pbHhMeOpen;window.pbHhMeDo=pbHhMeDo;window.pbDeath=pbDeath;window.pbTp=pbTp;window.pbTpNpc=pbTpNpc;window.pbFullRows=pbFullRows;window.pbEmpKey=pbEmpKey;window.pbKnown=pbKnown;
 /* ================= jhudsp: HUD «Sắc phong X/Y tuần» DATA (owner 26/11 ~22:58Z, corrected: X = weeks ALREADY PASSED since the last kỳ, Y = weeks of the whole gap to the next kỳ) =================
@@ -72586,17 +72659,28 @@ function rkEndInner(lid){const it=rkQ().find(x=>x.lid===lid),res=rkRes(lid);let 
   :`Đang ghi lên ${RK_T.screen}.`;
  /* kit section header + kit rows (KIT 9), the same as the rows above it on the end card */
  return `<h4 class="kpst">${RK_T.screen}</h4>${kitRows([[`${RK_T.unit} kiếp này`,s!=null?`<b>${s}</b>`:"",""],["Thứ hạng",line,"t"]])}${rkCoop()?"":`<button class="kbtn alt krk-eb" data-krk-open="lives" data-lid="${lid}">${RK_T.open}</button>`}<!--krk-e-->`}
-function rkEndPaint(lid){document.querySelectorAll(`.krk-end[data-lid="${lid}"]`).forEach(e=>e.innerHTML=rkEndInner(lid));
- try{const m=Q.find(x=>x&&x.cls==="end"&&x.rkLid===lid);if(m)m.h=m.h.replace(/<div class="krk-end kpsec"[\s\S]*?<!--krk-e--><\/div>/,`<div class="krk-end kpsec" data-lid="${lid}">${rkEndInner(lid)}</div>`)}catch(e){}}
+/* law 10 (E2-N22-ENDCARD-3, F-RV12 FAIL 1): on the life end card «Bảng vàng» is ONE kit row of «Một kiếp nhìn lại» (j32 endRowsSet) — score · place ·
+   the «Xem Bảng vàng» button — never a section of its own; the row's value is the .krk-end span the send / answer repaints. Old cards keep the section. */
+function rkEndVal(lid){const it=rkQ().find(x=>x.lid===lid),res=rkRes(lid);let sc=null;try{const L=it?it.life:(RK.ends[lid]||null);if(L)sc=CTM_RANK.score(L).score}catch(e){}
+ const s=res&&res.score!=null?res.score:sc;
+ const line=res&&res.rank?`Kiếp này đứng hạng <b>${res.rank}</b> trên ${res.of} kiếp.`
+  :res&&res.refused?`${RK_T.screen} không nhận kiếp này.`
+  :navigator.onLine===false?`Mạng đứt: kiếp này đã ghi lại, có mạng sẽ gửi lên ${RK_T.screen}.`
+  :`Đang ghi lên ${RK_T.screen}.`;
+ return `${s!=null?`${RK_T.unit} <b>${s}</b> · `:""}${line.replace(/^Kiếp này đứng/,"đứng")}${rkCoop()?"":` <button class="kbtn alt krk-eb" data-krk-open="lives" data-lid="${lid}">${RK_T.open}</button>`}<!--krk-e-->`}
+function rkEndRow(lid){return [RK_T.screen,`<span class="krk-end" data-lid="${lid}">${rkEndVal(lid)}</span>`,"t"]}
+function rkEndPaint(lid){document.querySelectorAll(`.krk-end[data-lid="${lid}"]`).forEach(e=>e.innerHTML=e.tagName==="SPAN"?rkEndVal(lid):rkEndInner(lid));
+ try{const m=Q.find(x=>x&&(x.kend||x.cls==="end")&&x.rkLid===lid);if(m){if(m.xr&&m.xr.rk&&typeof endRowsSet==="function")endRowsSet(m,"rk",[rkEndRow(lid)]);
+  else m.h=m.h.replace(/<div class="krk-end kpsec"[\s\S]*?<!--krk-e--><\/div>/,`<div class="krk-end kpsec" data-lid="${lid}">${rkEndInner(lid)}</div>`)}}catch(e){}}
 /* ---------- hooks into the game ---------- */
 (function(){const e0=endTurn;endTurn=function(){const r=e0.apply(this,arguments);try{rkTrack()}catch(e){}return r}})();
 if(typeof nlAccept==="function")(function(){const a0=nlAccept;nlAccept=function(){const sd=typeof NLP!=="undefined"&&NLP?NLP.seed:0;const r=a0.apply(this,arguments);
  try{if(S&&sd){S.rkSeed=sd>>>0;S.rkT0=Date.now();S.rk=null;rkTrack()}}catch(e){}return r}})();
 (function(){const o0=over;over=function(h,t,fate){const was=!S||S.dead;const r=o0.apply(this,arguments);if(was)return r;
- try{if(!S||!S.dead||(typeof NLP!=="undefined"&&NLP))return r;rkTrack();const m=Q.find(x=>x&&x.cls==="end"&&!x.rkLid)||null;
+ try{if(!S||!S.dead||(typeof NLP!=="undefined"&&NLP))return r;rkTrack();const m=Q.find(x=>x&&(x.kend||x.cls==="end")&&!x.rkLid)||null;
   const endk=(((m&&m.h||"").match(/<h3>([\s\S]*?)<\/h3>/)||[])[1]||h||"").replace(/<[^>]+>/g,"").trim();
   const sum=rkSummary(endk,S.fate||fate);const lid=rkPush(sum);RK.ends[lid]=sum;
-  if(m){m.rkLid=lid;m.h+=`<div class="krk-end kpsec" data-lid="${lid}">${rkEndInner(lid)}</div>`;if(!$("modal").hidden&&Q[0]===m)showModal()}
+  if(m){m.rkLid=lid;if(!(typeof endRowsSet==="function"&&endRowsSet(m,"rk",[rkEndRow(lid)])))m.h+=`<div class="krk-end kpsec" data-lid="${lid}">${rkEndInner(lid)}</div>`;if(!$("modal").hidden&&Q[0]===m)showModal()}
   setTimeout(rkFlush,300)}catch(e){console.error(e)}return r}})();
 /* other players' characters are not people of this life: the stranger mask of j61 ("<tước> ???") never touches the board or its end-card line */
 if(typeof k61Node==="function")(function(){const n0=k61Node;k61Node=function(n){try{const el=n&&(n.nodeType===1?n:n.parentNode);if(el&&el.closest&&el.closest("#krkov,.krk-end"))return}catch(e){}return n0.apply(this,arguments)}})();
@@ -78080,6 +78164,8 @@ function geApply(s,res){const id=s.b+"_"+(res.i+1);const out=[];
 /* ---------- the result event (kit dialog; serialisable) ---------- */
 function geExit(s,res){const A=GB().after;if(!res.ok)return false;if(A==="close")return true;if(A==="stay")return false;return GB().exitSum.includes(C(s).e[res.i][5])||(GB().exitFork||[]).includes(C(s).e[res.i][3])}/* leave-palace (OD 24/11 ~06:05Z): a summit whose Ngã rẽ 1 leaves the palace closes the life */
 /* bang-words: ending texts carry the road's land tokens ({kha} {land} {quan} {dien} …) — filled by the one filler (j67 fill67), never shown raw */
+/* N22 (e2-n22-closures): the giữ phận endings that OFFER an alive close (BAL.ge.exitEnd), only on a won ending that does not close by itself */
+function geSoft(s,res){try{return !!(res&&res.ok&&(GB().exitEnd||[]).includes(s.b+"_"+(res.i+1)))}catch(e){return false}}
 function geF(x){try{return typeof fill67==="function"&&/\{\w+\}/.test(x||"")?fill67(x,(S&&S.st&&S.st.M)||{}):x}catch(e){return x}}
 window.geF=geF;
 const GE_ART=new Set(["bd_hen-1-a", "bd_hen-1-t", "bd_hen-2-a", "bd_hen-2-t", "bd_hen-3-a", "bd_hen-3-t", "bd_hen-4-a", "bd_hen-4-t", "bd_san-1-a", "bd_san-1-t", "bd_san-2-a", "bd_san-2-t", "bd_san-3-a", "bd_san-3-t", "bd_san-4-a", "bd_san-4-t", "bd_soi-1-a", "bd_soi-1-t", "bd_soi-2-a", "bd_soi-2-t", "bd_soi-3-a", "bd_soi-3-t", "bd_soi-4-a", "bd_soi-4-t", "bd_tuyet-1-a", "bd_tuyet-1-t", "bd_tuyet-2-a", "bd_tuyet-2-t", "bd_tuyet-3-a", "bd_tuyet-3-t", "bd_tuyet-4-a", "bd_tuyet-4-t", "ch_benh-1-a", "ch_benh-1-t", "ch_benh-2-a", "ch_benh-2-t", "ch_benh-3-a", "ch_benh-3-t", "ch_benh-4-a", "ch_benh-4-t", "ch_bi-1-a", "ch_bi-1-t", "ch_bi-2-a", "ch_bi-2-t", "ch_bi-3-a", "ch_bi-3-t", "ch_bi-4-a", "ch_bi-4-t", "ch_co-1-a", "ch_co-1-t", "ch_co-2-a", "ch_co-2-t", "ch_co-3-a", "ch_co-3-t", "ch_co-4-a", "ch_co-4-t", "ch_ho-1-a", "ch_ho-1-t", "ch_ho-2-a", "ch_ho-2-t", "ch_ho-3-a", "ch_ho-3-t", "ch_ho-4-a", "ch_ho-4-t", "cn_ban-1-a", "cn_ban-1-t", "cn_ban-2-a", "cn_ban-2-t", "cn_ban-3-a", "cn_ban-3-t", "cn_ban-4-a", "cn_ban-4-t", "cn_chu-1-a", "cn_chu-1-t", "cn_chu-2-a", "cn_chu-2-t", "cn_chu-3-a", "cn_chu-3-t", "cn_chu-4-a", "cn_chu-4-t", "cn_than-1-a", "cn_than-1-t", "cn_than-2-a", "cn_than-2-t", "cn_than-3-a", "cn_than-3-t", "cn_than-4-a", "cn_than-4-t", "cn_tinh-1-a", "cn_tinh-1-t", "cn_tinh-2-a", "cn_tinh-2-t", "cn_tinh-3-a", "cn_tinh-3-t", "cn_tinh-4-a", "cn_tinh-4-t", "cnv_ban-1-a", "cnv_ban-1-t", "cnv_ban-2-a", "cnv_ban-2-t", "cnv_ban-3-a", "cnv_ban-3-t", "cnv_ban-4-a", "cnv_ban-4-t", "cnv_chu-1-a", "cnv_chu-1-t", "cnv_chu-2-a", "cnv_chu-2-t", "cnv_chu-3-a", "cnv_chu-3-t", "cnv_chu-4-a", "cnv_chu-4-t", "cnv_ma-1-a", "cnv_ma-1-t", "cnv_ma-2-a", "cnv_ma-2-t", "cnv_ma-3-a", "cnv_ma-3-t", "cnv_ma-4-a", "cnv_ma-4-t", "cnv_mat-1-a", "cnv_mat-1-t", "cnv_mat-2-a", "cnv_mat-2-t", "cnv_mat-3-a", "cnv_mat-3-t", "cnv_mat-4-a", "cnv_mat-4-t", "dtq_bien-1-a", "dtq_bien-1-t", "dtq_bien-2-a", "dtq_bien-2-t", "dtq_bien-3-a", "dtq_bien-3-t", "dtq_bien-4-a", "dtq_bien-4-t", "dtq_binh-1-a", "dtq_binh-1-t", "dtq_binh-2-a", "dtq_binh-2-t", "dtq_binh-3-a", "dtq_binh-3-t", "dtq_binh-4-a", "dtq_binh-4-t", "dtq_huynh-1-a", "dtq_huynh-1-t", "dtq_huynh-2-a", "dtq_huynh-2-t", "dtq_huynh-3-a", "dtq_huynh-3-t", "dtq_huynh-4-a", "dtq_huynh-4-t", "dtq_vu-1-a", "dtq_vu-1-t", "dtq_vu-2-a", "dtq_vu-2-t", "dtq_vu-3-a", "dtq_vu-3-t", "dtq_vu-4-a", "dtq_vu-4-t", "fail", "muoi_doi-1-a", "muoi_doi-1-t", "muoi_doi-2-a", "muoi_doi-2-t", "muoi_doi-3-a", "muoi_doi-3-t", "muoi_doi-4-a", "muoi_doi-4-t", "muoi_lau-1-a", "muoi_lau-1-t", "muoi_lau-2-a", "muoi_lau-2-t", "muoi_lau-3-a", "muoi_lau-3-t", "muoi_lau-4-a", "muoi_lau-4-t", "muoi_no-1-a", "muoi_no-1-t", "muoi_no-2-a", "muoi_no-2-t", "muoi_no-3-a", "muoi_no-3-t", "muoi_no-4-a", "muoi_no-4-t", "muoi_tuoc-1-a", "muoi_tuoc-1-t", "muoi_tuoc-2-a", "muoi_tuoc-2-t", "muoi_tuoc-3-a", "muoi_tuoc-3-t", "muoi_tuoc-4-a", "muoi_tuoc-4-t", "nc_gian-1-a", "nc_gian-1-t", "nc_gian-2-a", "nc_gian-2-t", "nc_gian-3-a", "nc_gian-3-t", "nc_gian-4-a", "nc_gian-4-t", "nc_su-1-a", "nc_su-1-t", "nc_su-2-a", "nc_su-2-t", "nc_su-3-a", "nc_su-3-t", "nc_su-4-a", "nc_su-4-t", "nc_tuc-1-a", "nc_tuc-1-t", "nc_tuc-2-a", "nc_tuc-2-t", "nc_tuc-3-a", "nc_tuc-3-t", "nc_tuc-4-a", "nc_tuc-4-t", "nc_vuong-1-a", "nc_vuong-1-t", "nc_vuong-2-a", "nc_vuong-2-t", "nc_vuong-3-a", "nc_vuong-3-t", "nc_vuong-4-a", "nc_vuong-4-t", "pt_dang-1-a", "pt_dang-1-t", "pt_dang-2-a", "pt_dang-2-t", "pt_dang-3-a", "pt_dang-3-t", "pt_dang-4-a", "pt_dang-4-t", "pt_hai-1-a", "pt_hai-1-t", "pt_hai-2-a", "pt_hai-2-t", "pt_hai-3-a", "pt_hai-3-t", "pt_hai-4-a", "pt_hai-4-t", "pt_su-1-a", "pt_su-1-t", "pt_su-2-a", "pt_su-2-t", "pt_su-3-a", "pt_su-3-t", "pt_su-4-a", "pt_su-4-t", "pt_tang-1-a", "pt_tang-1-t", "pt_tang-2-a", "pt_tang-2-t", "pt_tang-3-a", "pt_tang-3-t", "pt_tang-4-a", "pt_tang-4-t", "td_an-1-a", "td_an-1-t", "td_an-2-a", "td_an-2-t", "td_an-3-a", "td_an-3-t", "td_an-4-a", "td_an-4-t", "td_ke-1-a", "td_ke-1-t", "td_ke-2-a", "td_ke-2-t", "td_ke-3-a", "td_ke-3-t", "td_ke-4-a", "td_ke-4-t", "td_song-1-a", "td_song-1-t", "td_song-2-a", "td_song-2-t", "td_song-3-a", "td_song-3-t", "td_song-4-a", "td_song-4-t", "td_tha-1-a", "td_tha-1-t", "td_tha-2-a", "td_tha-2-t", "td_tha-3-a", "td_tha-3-t", "td_tha-4-a", "td_tha-4-t", "thd_hoc-1-a", "thd_hoc-1-t", "thd_hoc-2-a", "thd_hoc-2-t", "thd_hoc-3-a", "thd_hoc-3-t", "thd_hoc-4-a", "thd_hoc-4-t", "thd_sach-1-a", "thd_sach-1-t", "thd_sach-2-a", "thd_sach-2-t", "thd_sach-3-a", "thd_sach-3-t", "thd_sach-4-a", "thd_sach-4-t", "thd_tho-1-a", "thd_tho-1-t", "thd_tho-2-a", "thd_tho-2-t", "thd_tho-3-a", "thd_tho-3-t", "thd_tho-4-a", "thd_tho-4-t", "thd_tro-1-a", "thd_tro-1-t", "thd_tro-2-a", "thd_tro-2-t", "thd_tro-3-a", "thd_tro-3-t", "thd_tro-4-a", "thd_tro-4-t", "tt_co-1-a", "tt_co-1-t", "tt_co-2-a", "tt_co-2-t", "tt_co-3-a", "tt_co-3-t", "tt_co-4-a", "tt_co-4-t", "tt_mat-1-a", "tt_mat-1-t", "tt_mat-2-a", "tt_mat-2-t", "tt_mat-3-a", "tt_mat-3-t", "tt_mat-4-a", "tt_mat-4-t", "tt_oan-1-a", "tt_oan-1-t", "tt_oan-2-a", "tt_oan-2-t", "tt_oan-3-a", "tt_oan-3-t", "tt_oan-4-a", "tt_oan-4-t", "tt_tranh-1-a", "tt_tranh-1-t", "tt_tranh-2-a", "tt_tranh-2-t", "tt_tranh-3-a", "tt_tranh-3-t", "tt_tranh-4-a", "tt_tranh-4-t"]);/* GE06 (GAPART1): painted grand-ending pictures img/ge-<branch>-<n>-<t|a>.webp + img/ge-fail.webp */
@@ -78088,6 +78174,11 @@ PEND.geR=()=>{const s=S&&S.ge;if(!s||!s.res)return null;const res=s.res,e=D(s).e
  const rows=[];if(res.fx&&Object.keys(res.fx).length)rows.push([res.ok?"Được":"Mất",fmt(res.fx),res.ok?"g":"r"]);(res.ex||[]).forEach(x=>rows.push(["",x,"t"]));
  const R=rows.length&&typeof kitRows==="function"?`<div class="kpsec">${kitRows(rows)}</div>`:"";
  if(res.ok){const ex=geExit(s,res);
+  const shut=()=>{if(!S.dead)over(`Đại kết cục · ${res.ti}`,geF(res.sh==="t"?e.t:e.a),`Đại kết cục: ${res.ti}`,true)};
+  /* N22 gentle closure (BAL.ge.exitEnd): a giữ phận ending that may close the life — stay first, the close last (F-TIER-B5, law 2) */
+  if(!ex&&geSoft(s,res))return {who:pMe(),mustChoose:1,art:geArt(s,res),t:`<b>Đại kết cục · ${esc(res.ti)}</b><br>${geF(res.sh==="t"?e.t:e.a)}<br><span class="past">Thiên hạ truyền tai: ${esc(S.name)} đã thành “${esc(res.ti)}”.</span>${R}`,
+   o:[{n:"Sống tiếp",fx:{},x:"thành: kiếp này còn tiếp trong cung",go:()=>{}},
+      {n:"Khép kiếp này tại đây",fx:{},x:`thành: kết thúc kiếp này trong an ổn, với danh “${esc(res.ti)}”`,go:()=>{if(!S.dead&&typeof kitEndNext==="function")kitEndNext("grand");shut()}}]};
   return {who:pMe(),mustChoose:1,art:geArt(s,res),t:`<b>Đại kết cục · ${esc(res.ti)}</b><br>${geF(res.sh==="t"?e.t:e.a)}<br><span class="past">Thiên hạ truyền tai: ${esc(S.name)} đã thành “${esc(res.ti)}”.</span>${R}`,
    o:[{n:"Tạ ơn",fx:{},x:ex?"kết thúc kiếp này":"",go:()=>{if(ex&&!S.dead&&typeof kitEndNext==="function")kitEndNext("grand");if(ex&&!S.dead&&typeof lpvGe==="function")lpvGe(C(s).e[res.i],geBond());if(ex&&!S.dead)over(`Đại kết cục · ${res.ti}`,geF(res.sh==="t"?e.t:e.a),`Đại kết cục: ${res.ti}`,true)}}]}}
  return {who:pMe(),mustChoose:1,art:geArt(s,res),t:`<b>Kết cục · ${esc(res.fail)}</b><br>${res.quiet?"Cuộc đời ngươi vẫn tiếp tục như thế.":geF(e.ft)}${R}`,o:[{n:"Tiếp tục",fx:{},x:"",go:()=>{}}]}};
@@ -83749,7 +83840,9 @@ function kcEnd(id){const N="Nàng";const E={tu:["Xuất gia",`${N} cắt tóc �
  kcR6:["Nữ thương Giang Nam",`${N} giữ sổ muối nhà mình, thuyền buôn đi khắp Giang Nam. Người ta gọi nàng là Diêm thương nương tử.`]}[id];
  if(KCRARE[id]){try{RARE97.meet(id,KCRARE[id][1])}catch(e){}S.r97=(S.r97||[]).concat([{a:id,tag:KCRARE[id][1],ti:E[0]}])}
  kcEndDo(E[0],E[1],E[0])}
-function kcEndDo(h,t,fate,alive){if(S.dead)return;S.kc.end=h;Q=Q.filter(m=>m.cls==="end"||m.nl);try{lifeLog&&0}catch(e){}over(h,t+` <span class="past">(${kcEndTag()})</span>`,fate,alive);/* alive: jleave Trả thẻ bài endings pass true (a married/teaching/nun life is not a «Chết vì»); other callers unchanged */try{showModal()}catch(e){}}
+/* a home ending is a LIVING closure (gả / ở vậy / xuất gia / ✦ rare) unless its fate says she died (the drowning «Chết đuối khi bỏ trốn»): over() must not read
+   «Mệnh tận» from a fate line that only names the ending (N22 rv67 #2, review/e2-n22-endcard-2) */
+function kcEndDo(h,t,fate,alive){if(S.dead)return;S.kc.end=h;Q=Q.filter(m=>m.cls==="end"||m.nl);try{lifeLog&&0}catch(e){}if(alive!==true&&alive!==false)alive=!/chết|qua đời|tự vẫn|ban chết|xử tử/i.test(String(fate||""));over(h,t+` <span class="past">(${kcEndTag()})</span>`,fate,alive);/* alive: jleave Trả thẻ bài endings pass true (a married/teaching/nun life is not a «Chết vì»); other callers unchanged */try{showModal()}catch(e){}}
 function kcDie(why){if(S.dead)return;S.kc.end="chết";die(why)}
 /* r2-r1 (FAIL 4): a life that ends at home by any path (a palace-side die() inside a world call, an act, an event …) still says so:
    S.kc.end is set before the end card. The end card's "Đầu thai kiếp sau" starts a NEW life (start(): a new S with no S.kc) — that is
@@ -89130,7 +89223,7 @@ function kc2EnterNc(tier,sc,raw){const K=S.kc;const top=(S.origin&&S.origin.r)||
 
 /* ---------- endings at home (life ends: the jkc end card, with this road's words) ---------- */
 try{Object.assign(PD_END,{"Ở lại quê nhà":12,"Làm thiếp nhà phú hộ":5,"Làm người ở nhà lý trưởng":3,"Công chúa ở lại cố quốc":12})}catch(e){}
-function kc2End(h,t){if(S.dead)return;S.kc.end=h;Q=Q.filter(m=>m.cls==="end"||m.nl);over(h,t+` <span class="past">(${kcTitle()} · ${S.kc.kd==="dan"?"chờ tuyển":"chờ hòa thân"})</span>`,h);try{showModal()}catch(e){}}
+function kc2End(h,t){if(S.dead)return;S.kc.end=h;Q=Q.filter(m=>m.cls==="end"||m.nl);over(h,t+` <span class="past">(${kcTitle()} · ${S.kc.kd==="dan"?"chờ tuyển":"chờ hòa thân"})</span>`,h,true/* every kc2 home ending is a living closure (N22 rv67 #2) */);try{showModal()}catch(e){}}
 (function(){if(typeof kpWhy!=="function")return;const w0=kpWhy;kpWhy=function(){if(S&&S.kc&&S.kc.kd&&!S.kc.inPal)return `mới ${S.turn||0}/${KIEP.mo} tháng ở nhà, chưa vào cung`;return w0.apply(this,arguments)}})();
 (function(){if(typeof lifeSave!=="function")return;const l0=lifeSave;lifeSave=function(f){const r=l0.apply(this,arguments);try{if(S&&S.kc&&S.kc.kd&&!S.kc.inPal){const p=lifeLog();if(p[0]&&p[0].n===S.name&&p[0].kc===1&&!p[0].kc2){p[0].kc2=1;p[0].f=String(p[0].f||"").replace("Tiểu thư ngoài cung",S.kc.kd==="dan"?"Thôn nữ chờ tuyển":"Công chúa chờ hòa thân");store.set("cung-luanhoi",p)}}}catch(e){}return r}})();
 /* the Chọn sổ rows say who the sổ is through j74 slotWho (one place, kd lives included); the old #slots .slot text patch is gone with the old rows */
@@ -89949,7 +90042,7 @@ function entReveal(){if(!S||S.dead||S.entIn||!S.entV)return;S.entIn=1;const srv=
    - selxGirls(): the other BAL.selx.yard.n − 1 tú nữ of this life (real people, law 6b; newRival + drawFace, own standing BAL.selx.npcRank).
    - selxContest(girls, herMarks): THE CONTEST (OD 24/11 ~06:15Z): every tú nữ AND her scored by the one formula on the same 3 tests, ranked; the top
      BAL.selx.yard.kept kept, the rest ban hoa — her included (not in the top = ban hoa = the life ends). Only the 3 tests count (OD ~06:20Z).
-   - selxBanHoa(): HER ban hoa = the life ends (over, alive), short epilogue line by her origin, then a new life (existing over flow).
+   - selxBanHoa(): HER ban hoa = a choice card (N22 e2-n22-closures): Về quê = the life ends (over, alive), short epilogue line by her origin, then a new life (existing over flow).
    - selxIntake(): tú nữ per intake (also j27 tuyenTu). selxRoomPlan(girls): lodging rooms of BAL.selx.room.perRoom, beds of perBed.
    New lives only (S.selx2); old saves untouched. */
 const SELX_V=1;
@@ -90019,7 +90112,30 @@ const SELX_EPI={tt:"Ngươi về lại phủ Tể tướng. Cha ngươi gả ng�
  _:"Ngươi bị ban hoa, rời cung về nhà. Kiếp này trôi qua ngoài cung cấm, bình lặng và xa xôi."};
 function selxEpi(k){return SELX_EPI[k]||SELX_EPI._}
 function selxBanHoa(){if(!S||S.dead)return"";const k=S.origin&&S.origin.k;S.selx2=Object.assign(S.selx2||{},{ban:1});
- return over("Ban hoa",selxEpi(k),"Bị ban hoa, xuất cung",true)}
+ /* N22 (2) failed tuyển tú (e2-n22-closures): the ban hoa is a CHOICE now — Về quê (the life closes, today's epilogue) · Xin ở lại làm cung nữ (the life goes on).
+    Co-op and the balance bots keep the one-step close (as jroute: a bot takes the new road only with window.__n22Go). */
+ if(selxBanAskOn()){S.selx2.banAsk=1;S.selx2.days=0;Q=Q.filter(m=>!(m&&(m.pid==="selxD"||m.pid==="kc2Sel")));/* the selection days end here for her (no more beats of a contest she has left) */pushDil(mkP("selxBan",{}),"Ban hoa");try{if(!window.__bot)showModal()}catch(e){}return""}
+ return selxBanGo()}
+function selxBanAskOn(){try{return !!(BAL.selx.stayCn&&BAL.selx.stayCn.on&&!(window.COOPW&&COOPW.on)&&(!window.__bot||window.__n22Go)&&typeof kc2Place==="function"&&typeof srvInit==="function")}catch(e){return false}}
+function selxBanGo(){if(!S||S.dead)return"";const k=S.origin&&S.origin.k;if(S.selx2)S.selx2.banAsk=0;return over("Ban hoa",selxEpi(k),"Bị ban hoa, xuất cung",true)}
+/* «Xin ở lại làm cung nữ»: the selection's own maid road (jkc2 kc2Place tier 0 → j42 srvInit: a real low-palace consort as her mistress, law 6b); her body and
+   gifts stay hers (as kc2EnterSrv), her chest keeps at most BAL.selx.stayCn.bacCap bạc; the consort «Nhập cung» card and the selection beats are dropped */
+function selxStayCn(){if(!S||S.dead)return"";const Z=S.selx2||(S.selx2={}),X=S.selx||(S.selx={});const keep={age:S.age,sac:S.sac,tai:S.tai,duc:S.duc,tamco:S.tamco},bac=S.bac||0;
+ Q=Q.filter(m=>!(m&&(m.t==="Nhập cung"||m.pid==="selxD"||m.pid==="kc2Sel"||m.pid==="selxBan")));
+ if(S.kc){S.kc.inPal=1;S.kc.yIn=S.year;S.kpTron=1}S.out=0;S.pal=null;
+ try{kc2Place(0,true)}catch(e){console.error("selxStayCn",e)}
+ if(!S.srv)return selxBanGo();/* no consort to serve (should not happen): the ban hoa closes the life as before */
+ Object.assign(S,keep);S.bac=Math.min(bac,BAL.selx.stayCn.bacCap);
+ Z.ban=0;Z.banAsk=0;Z.cn=1;Z.done=1;Z.days=0;X.kept=false;X.done=1;
+ try{const m=srvM();log(`Bị ban hoa, ngươi xin ở lại cung làm cung nữ, hầu ${m?rkName(m)+" "+m.name:"một vị phi tần"}.`)}catch(e){}
+ try{tab="act";if(!window.__bot){showModal();render()}}catch(e){}return""}
+if(typeof PEND==="object")PEND.selxBan=()=>{if(!S||S.dead||!S.selx2||!S.selx2.banAsk)return null;const C=BAL.selx.stayCn,lost=Math.max(0,(S.bac||0)-C.bacCap);
+ /* law 3: the real losses of the maid start (j42 srvInit sets Sủng / Danh from the ONE maid table BAL.start.o.cnv; the chest keeps bacCap) */
+ const M0=(BAL.start&&BAL.start.o&&BAL.start.o.cnv)||{},dl=[];const d=(k,n)=>{const v=(M0[k]==null?S[k]:M0[k])-(S[k]||0);if(v<0)dl.push(`${n} ${v}`)};d("sung","Sủng");d("danh","Danh");if(lost>0)dl.push(`Bạc −${lost}`);
+ return {who:typeof pMe==="function"?pMe():null,mustChoose:1,art:"https://ctm-img.victoria-tntt.workers.dev/img/ev-nhap-cung-cn.webp",
+  t:`<p>Thái giám xướng tên những người được ban hương nang; tên ngươi không có trong đó. Một cành hoa được đặt vào tay ngươi: ban hoa, theo lệ là được về nhà.</p><p>Ma ma khẽ nói: tú nữ không được chọn, nếu muốn, có thể xin ở lại cung làm cung nữ.</p>`,
+  o:[{n:"Xin ở lại làm cung nữ",fx:{},x:`thành: kiếp này còn tiếp, vào hầu một vị phi tần trong cung · kèm: mất danh phận tú nữ, bắt đầu từ thân cung nữ${dl.length?` · kèm: ${dl.join(" · ").replace(/-/g,"−")}`:""}`,go:()=>{selxStayCn()}},
+     {n:"Về quê",fx:{},x:"thành: về nhà, kiếp này khép lại ngoài cung cấm",go:()=>{selxBanGo()}}]}};/* stay first, exit last (as every N22 set; RV-E2-68 nit) */
 /* ---------- WIRING (SELSCENE-3): the direct road «Vào cung ngay» (jkc2 kc2SelDo) for NEW lives (S.selx2; old saves keep the S.selx ceiling path) ----------
    Until the scene layer lands (yard / hall / three tests), the one mini-game of the selection is the «mini» mark and đối đáp / hành xử count as the
    middle mark (selxScore default). Result: ban hoa → the life ends (selxBanHoa); kept → origin rank −1 / 0 / +1, cap Tần / hòa thân cap Phi (selxRank).
@@ -90033,13 +90149,29 @@ const SELX_SELW="buổi hôm nay định ngươi được phong cao hơn, đúng
    kept as a record of a real person (law 6b: name, face, house — never vanishes) */
 function selxNpcOut(L){const Z=S.selx2;Z.out=Z.out||[];for(const x of L){if(x.v===S||x.v.__done)continue;x.v.__done=1;
   if(x.kept){x.v.rank=selxRank(x.v,x.step,{k:"_",r0:x.v.r0});selxHuong(x.v);rivals.push(x.v);try{palFix()}catch(e){}}/* RV-SELX13 5 (law 6b): selxRoomCap already kept only the girls the palace can take */
-  else Z.out.push({id:x.v.id,name:x.v.name,face:x.v.face,hue:x.v.hue,sc:x.sc,ban:1})}Z.girls=[]}
+  else{const o={id:x.v.id,name:x.v.name,face:x.v.face,hue:x.v.hue,sc:x.sc,ban:1};try{const w=selxNpcStay(x,L);if(w){x.cn=1;Object.assign(o,w)}}catch(e){console.error("selxNpcStay",e)}Z.out.push(o)}}Z.girls=[]}
+/* N22 law 1 mirror (E2-N22-CLOSURES-2): a not-kept NPC tú nữ has HER choice too — Về quê or Xin ở lại làm cung nữ — weighed by her own needs (BAL.selx.stayCn.npc:
+   a low house has little to go home to, a near miss still hopes to be seen, her nature), one real roll. One who stays becomes a REAL palace maid (law 6b):
+   a servant record with her own name and age in the household of a low consort with a free maid seat (j10 capOf / hhHas), else in the Nội vụ phủ pool
+   (j29 npool) where any household may take her. Returns {cn:1, sid, mid | pool} for Z.out (where she went), or null (she goes home). */
+function selxNpcStayP(x,L){const C=BAL.selx.stayCn,N=C&&C.npc;if(!N)return 0;const K=(L||[]).filter(y=>y.kept),cut=K.length?Math.min(...K.map(y=>y.sc)):null;
+ const p=N.base+((x.v.r0|0)===0?N.low:0)+(cut!=null&&cut-x.sc<=N.nearPh?N.near:0)+((N.tr||{})[x.v.trait]||0);return Math.max(N.min,Math.min(N.max,p))}
+function selxNpcStay(x,L){const C=BAL.selx.stayCn;if(!C||!C.on||!C.npc||typeof mkServ!=="function"||typeof roomFor==="function"&&!roomFor("maid"))return null;
+ if(!roll(selxNpcStayP(x,L)))return null;
+ const s=mkServ("maid");s.name=x.v.name;if(x.v.age)s.age=x.v.age;s.tuNu=1;s.from="selx";
+ const M=liveRivals(true).filter(m=>m&&m.alive!==false&&!m.out&&(m.rank|0)<=C.npc.maxRk&&(()=>{try{if(!m.staff)m.staff=[];return hhHas(m)[0]<capOf(m)[0]}catch(e){return false}})());
+ if(M.length){const m=pick(M);m.staff.push(s);try{log(`${x.v.name} bị ban hoa, xin ở lại cung làm cung nữ, vào hầu ${rkName(m)} ${m.name}.`)}catch(e){}return{cn:1,sid:s.sid,mid:m.id}}
+ if(typeof npool==="function"){s.kept=1;s.keptT=S.turn;npool().maid.push(s);try{log(`${x.v.name} bị ban hoa, xin ở lại cung làm cung nữ, chờ Nội vụ phủ chia về một cung.`)}catch(e){}return{cn:1,sid:s.sid,pool:1}}
+ return null}
+/* where a ban hoa tú nữ went (for the podium / any reader): «về quê» or «ở lại làm cung nữ» + her mistress if she is still found serving */
+function selxOutWhere(o){if(!o||!o.cn)return"về quê";const sv=typeof servById==="function"?servById(o.sid):null,m=sv&&typeof ownerOf==="function"?ownerOf(sv):null;
+ return m&&m!==S?`ở lại làm cung nữ, hầu ${rkName(m)} ${m.name}`:"ở lại làm cung nữ"}
 /* DAY 1 (OD 24/11 ~07:05Z): the other tú nữ exist from the start of the selection — the same girls she lodges with, meets in the yard and competes with;
    rooms in BAL.selx.lodge (Dưỡng Tú viện, one sở per room, OD ~08:20Z) by selxRoomPlan; stored as ids so a save holds one copy of each girl */
 function selxDay1(){const Z=S.selx2;if(!Z||Z.girls&&Z.girls.length)return;Z.girls=selxGirls();Z.rooms=selxRoomPlan(Z.girls).map(r=>({so:r.so,ids:r.girls.map(v=>v===S?"me":v.id),beds:r.beds.map(b=>b.map(v=>v===S?"me":v.id))}))}
 /* the visible ranking, like the hội thi results: the kit podium (j90 kitPodiumShow), score in «phần», kept / ban hoa under each name */
 function selxPodShow(L){if(typeof kitPodiumShow!=="function"||window.__bot||typeof document==="undefined")return null;
- return kitPodiumShow(L.map(x=>({who:x.v,place:x.place,score:`${x.sc} phần`,sub:x.kept?"ban hương nang":"ban hoa",you:x.v===S?"Ngươi":undefined})),{title:"Điện tuyển",sub:(()=>{const c=selxCut(L);return `Giữ ${typeof selxNumW==="function"?selxNumW(BAL.selx.yard.kept):BAL.selx.yard.kept} người điểm cao nhất${c&&c.cut!=null?` · mốc giữ ${c.cut} phần`:""}`})()/* D-SELX-FAIR: the cut line under the title */,next:"Tiếp",unknown:v=>!(typeof selxMet==="function"?selxMet(v):true)/* KIT 26.4 (kit-batch2 1ba60626, MAIN 117 Q5): NAMED is not MET — a girl not greeted stands as the grey silhouette with her name, no cuMeet */})}
+ return kitPodiumShow(L.map(x=>({who:x.v,place:x.place,score:`${x.sc} phần`,sub:x.kept?"ban hương nang":x.cn?"ban hoa · ở lại làm cung nữ":"ban hoa",you:x.v===S?"Ngươi":undefined})),{title:"Điện tuyển",sub:(()=>{const c=selxCut(L);return `Giữ ${typeof selxNumW==="function"?selxNumW(BAL.selx.yard.kept):BAL.selx.yard.kept} người điểm cao nhất${c&&c.cut!=null?` · mốc giữ ${c.cut} phần`:""}`})()/* D-SELX-FAIR: the cut line under the title */,next:"Tiếp",unknown:v=>!(typeof selxMet==="function"?selxMet(v):true)/* KIT 26.4 (kit-batch2 1ba60626, MAIN 117 Q5): NAMED is not MET — a girl not greeted stands as the grey silhouette with her name, no cuMeet */})}
 /* FIRSTCARD: a princess's audience words (the same words as the hòa thân home road, jkc2 kc2EnterNc) */
 const SELX_WHY_HT={up:"Hoàng thượng thấy dung nhan, phong cao hơn hòa ước",eq:"Được phong đúng như hòa ước",dn:"Lễ ra mắt chưa đủ, phong thấp hơn hòa ước một bậc"};
 const SELX_WHY={up:"Được ban hương nang; được phong cao hơn thân phận",eq:"Được ban hương nang; được phong đúng thân phận",dn:"Được ban hương nang, nhưng phong thấp hơn thân phận một bậc"};
@@ -95531,7 +95663,8 @@ function p3Nun(v){v.alive=false;dieMk(v,"nun");v.nun=1;return `${v.name} cạo t
 function p3Cold(v){const X=BAL.ag.par3.cold;let N;try{N=agNeeds(v)}catch(e){N={}}const L=coldActsOf(v).filter(C=>!C.lock&&agcCan(v,C.c));const best=Math.max(0,...L.filter(C=>/được tha|phục vị|nhớ chuyện cũ/.test(C.x||"")).map(C=>C.o||0));
  const W=[];for(const C of L){const free=(/được tha|phục vị|nhớ chuyện cũ/.test(C.x||"")||String(C.x||"").includes(evSg(BAL.ag.ev.one)))/* the evidence words come from the one helper (evSg), never a typed "+1" */;let u;
   if(C.n==="Xuất gia")u=(v.suc||0)<X.nunSuc&&best<X.nunO?agcU(v,N,100,{rest:BAL.ag.unit},{},"self"):0;
-  else if(free)u=agcU(v,N,C.o==null?100:C.o,X.gFree,C.c||{},"self");
+  else if(C.n==="Sống nốt đời nơi lãnh cung")u=(v.suc||0)>=X.nunSuc&&best<X.nunO?agcU(v,N,100,{rest:BAL.ag.unit},{},"self"):0;/* N22 (law 1): no hope of release, still strong → settles for life (weak → Xuất gia) */
+  else if(free)u=v.lcSettle?0:agcU(v,N,C.o==null?100:C.o,X.gFree,C.c||{},"self");/* E2-N22-CLOSURES-2: one who settled for life asks no more (p3Settle) */
   else if(C.ag)u=agcU(v,N,C.o==null?100:C.o,C.ag,C.c||{},"social");/* cold-faction: a faction letter is worth what the same deed is worth outside (BAL.ag.par3.fac g*) */
   else{const g={};for(const k in C.w||{})g[k==="suc"?"rest":k]=(C.w[k]||0)*(X.gStay[k==="suc"?"rest":k]||0);u=agcU(v,N,C.o==null?100:C.o,g,C.c||{},"self")}
   if(u>0)W.push([C,u])}
@@ -110949,6 +111082,169 @@ try{if(typeof start==="function"&&typeof kitDayTitleShow==="function"){const s0=
  ["selxEdict","selxSelDo","kcEnter","kc2Enter"].forEach(wrap)})();
 /* D-ENDRANK (same group): at home (never entered) her portrait / plate word is never a consort rank (kcInit S.rank=0 read «Đáp ứng»); jkc says «Tiểu thư» only with kcLore */
 (function(){if(typeof pMe!=="function")return;const p0=pMe;pMe=function(){const f=p0.apply(this,arguments);try{if(rankStage(S)==="home"&&RANKS.some(x=>x.n===f.rw))f.rw="Tiểu thư"}catch(e){}return f};window.pMe=pMe})();
+/* ================= jendcard: THE END CARD — two titles + time-skip epilogue + picture BY DIRECTION (N22 unit (1) A; worker E2-N22-ENDCARD, review/e2-n22-endcard) =================
+   Owner (verbatim, 01/12 ~21:20Z, OD): «Có bao nhiêu cái kết thì bây giờ mình tổng hợp nó lại theo những cái nào mà giống cái kết nào tựa nhau thì mình vẽ cái hình tượng trưng
+   cho nó ... hướng kết là giữ phận, nắm quyền, rời cung và theo người ... cái kết nào rơi vô những cái hướng nào thì mình sẽ bỏ cái hình của cái chỗ đó».
+   Owner (01/12 ~21:00Z / ~21:05Z): GO on reports/trungsinh.md §3 A — a two-title end card + a 3–4 sentence time-skip epilogue; MAIN 21:15Z: on ALL 176 + 47 endings + every alive closure.
+   This file adds NO screen and NO kit part: j32 over() (the ONE life end card, jend kitEndScreen) asks it for
+     endDirOf(h,t,fate,live,ep)   → the direction key of the ending (BAL.endc.dir: giu · quyen · roi · theo · ht · tu)
+     endTitles(h,t,fate,live,nm,dir) → [cause title, legacy title] (kit title plates in kit rows, K-GE-3)
+     endEpiFor(h,t,fate,live,dir)  → the «Về sau» time-skip of an ending that jleave does not write (in-palace, theo Hoàng thượng, lãnh cung for life),
+                                     or the «Hậu thế» of a life that died after earning a grand / rare ending; null otherwise.
+   Leave endings keep jleave's «Về sau» (lpvEpiFor, reused, law 13). Numbers = BAL.endc / BAL.leave (law 4). Words cổ trang (VANPHONG), no %.
+   Drawn once per life and kept on S.ecEp (saved), like S.lvEp. ===== */
+(function(){
+const EB=()=>BAL.endc;
+const strip=s=>String(s==null?"":s).replace(/<[^>]+>/g,"").trim();
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* ---------- (1) direction ---------- */
+/* closure heads (the h over() receives, KIT_END.names keys) whose direction is not read from a jleave kind */
+const HEAD_DIR={"Thái phi":"giu","Ma ma":"giu","Một đời an nhiên":"giu","Lãnh cung":"tu","Tuổi xuân tàn trong lãnh cung":"tu",
+ "Tân đế đăng cơ":"quyen","Ban hoa":"roi",
+ /* sibling N22 units, mapped here so they land right whichever merges first (FOREMAN E2 00:15Z; MAIN rec in reports/e2-n22-closures.md §5):
+    review/e2-n22-closures «Một đời nơi lãnh cung» (she chose to live on quietly) + «Xin dời ra biệt cung» → giữ phận;
+    review/e2-n22-theo-ht «Theo Hoàng thượng · <title>» → ht by HT_RE (head + fate «Cùng Thái thượng hoàng du ngoạn: …») */
+ "Một đời nơi lãnh cung":"giu","Xin dời ra biệt cung":"giu",
+ /* j99succ — ALL 13 heads of SUCC_END (rv67 #1: no ruling empress falls to «rời cung»); a SUCC_END head missing here → quyen by succDir, never a fall-through */
+ "Hoàng thái hậu":"quyen","Mẫu hậu Hoàng thái hậu":"quyen","Thái hoàng thái hậu":"quyen","Thái hậu bị giam lỏng":"tu",
+ "Nhiếp chính Thái hậu":"quyen","Thái hậu chấp chính":"quyen","Nhị thánh lâm triều":"quyen","Bị ép trả rèm":"tu",
+ "Nữ đế":"quyen","Nữ đế thoái vị":"giu"/* Thái thượng hoàng, lives on in the palace by the lotus lake */,"Thiên cổ nhất đế":"quyen","Nữ đế bị phế":"tu","Mưu nghịch bất thành":"tu",
+ /* home-life endings (jkc / jkc2, she never entered the palace; rv67 #2) */
+ "Ở lại quê nhà":"giu","Nữ phu tử":"giu","Công chúa ở lại cố quốc":"giu","Làm người ở nhà lý trưởng":"giu",
+ "Làm thiếp nhà phú hộ":"theo","Chính thất hầu phủ":"theo","Gả xa":"theo","Làm thiếp nhà quyền quý":"theo","Vợ quan thanh liêm":"theo",
+ "Bỏ trốn":"theo"};/* the 6 home rare endings (kcR1–R6) read BAL.endc.rare via S.r97 (one table) */
+/* the opening pool of an ending whose words differ from its direction's (Từ Ninh cung under guard is not lãnh cung) */
+const HEAD_OPEN={"Thái hậu bị giam lỏng":"giam","Bị ép trả rèm":"giam"};
+const succDir=H=>{try{if(typeof SUCC_END==="object")for(const k in SUCC_END)if(SUCC_END[k]&&SUCC_END[k].h===H)return HEAD_DIR[H]||"quyen"}catch(e){}return""};
+const isHome=()=>{try{return !!(S&&S.kc&&!S.kc.inPal)}catch(e){return false}};
+window.END_HEAD_DIR=HEAD_DIR;
+const KIND_DIR={phu:"roi",que:"roi",tu:"roi",tron1:"roi",vuong:"roi",other:"roi",day:"giu",hon:"theo",thiep:"theo",tron:"theo",hoa:"theo",dan:"tu",duoi:"tu"};
+const HT_RE=/du ngoạn|theo Hoàng thượng|cùng Hoàng thượng rời|Thái thượng hoàng/i;
+function geHit(){try{const g=S&&S.ge,r=g&&g.res;if(!r||!r.ok||typeof GE_CAT!=="object"||!GE_CAT[g.b])return null;const e=GE_CAT[g.b].e[r.i];return e?{b:g.b,i:r.i,sh:r.sh,ti:r.ti,fork:e[3],e}:null}catch(e){return null}}
+function rareHit(){try{const L=S&&S.r97;return L&&L.length?L[L.length-1]:null}catch(e){return null}}
+const forkDir=f=>EB().fork[f]||"giu";
+/* a rare ending's direction (BAL.endc.rare; «<road>_11» → its road's unless listed; unknown → giu) */
+const rareDir=a=>{const T=EB().rare;return T[a]||T[String(a||"").replace(/_11$/,"")]||"giu"};
+function endDirOf(h,t,fate,live,ep){const H=strip(h),F=strip(fate);
+ if(!live)return"tu";
+ if(/^Đại kết cục/.test(H)){const g=geHit();if(g)return forkDir(g.fork)}
+ if(HT_RE.test(`${H} · ${F}`))return"ht";
+ /* a rare ending's own exit (j97 r97 exit): jend's over() wrapper is OUTSIDE j32 over(), so S.kesT = KIT_END.next ("rare") is already set here (rv67 #5: live, scan row «rare exit · neutral head») */
+ if(S&&S.kesT==="rare"){const r=rareHit();if(r)return rareDir(r.a)}
+ if(isHome()){const r=rareHit();if(r&&/^kcR\d/.test(r.a||"")&&EB().rare[r.a])return EB().rare[r.a]}
+ if(HEAD_DIR[H])return HEAD_DIR[H];{const d=succDir(H);if(d)return d}
+ if(/lãnh cung/i.test(`${H} · ${F}`))return"tu";
+ /* biệt cung after the reign change (E2-N22-CLOSURES unit (2), «Dời ra biệt cung sau quốc tang» / «Dưỡng thai nơi biệt cung»): she stays, set apart → giữ phận */
+ if(/biệt cung/i.test(`${H} · ${F}`))return"giu";
+ const k=ep&&ep.k?ep.k:(typeof lpvKindOf==="function"?lpvKindOf(h,fate,t,live):"");if(k&&KIND_DIR[k])return KIND_DIR[k];
+ let ty="";try{ty=typeof kesLife==="function"?kesLife(h,fate,live):""}catch(e){}
+ return ty==="exile"?"tu":ty==="throne"?"quyen":ty==="leave"?"roi":"giu"}
+window.endDirOf=endDirOf;window.endRareDir=rareDir;
+const dirRow=d=>EB().dir[d]||EB().dir.giu;
+/* ---------- (2) titles ---------- */
+function statVal(k){if(k==="kids")return (S.kids||[]).filter(x=>x&&x.alive).length;const v=S[k];return typeof v==="number"?v:0}
+function legacyOf(skip){const B=EB(),g=geHit(),r=rareHit();
+ if(g&&g.ti&&g.ti!==skip)return{name:g.ti,tier:B.tier.ge,sh:g.sh,src:"ge",why:`Đại kết cục kiếp này · ${GE_CAT[g.b].n}`};
+ if(r&&r.ti&&r.ti!==skip)return{name:r.ti,tier:B.tier.rare,src:"rare",why:`Cơ duyên hiếm · ${r.tag||""}`.replace(/ · $/,"")};
+ let best=null,bs=0;const hm=isHome();for(const [k,st,from,n0,w,nh] of B.legacy){const n=hm&&nh?nh:n0;/* a home life's own title where the palace one names the palace (RV-E2-72) */const v=statVal(st);if(v>=from&&v/from>bs&&n!==skip){bs=v/from;best={name:n,tier:B.tier.stat,src:k,why:`${w} ${v}`}}}
+ if(best)return best;const home=!!(S.kc&&!S.kc.inPal);return{name:B.none[home?"home":"pal"],tier:B.tier.none,src:"none",why:home?"chưa từng vào cung":"không để lại dấu gì lớn"}}
+function endTitles(h,t,fate,live,nm,dir){const B=EB(),H=strip(h),g=/^Đại kết cục/.test(H)?geHit():null;
+ const c={name:strip(nm)||H||B.dir.tu.n,tier:g?B.tier.ge:(B.tier[dir]||B.tier.none),sh:g?g.sh:"",src:"cause",why:`${dirRow(dir).n} · ${strip(fate)}`};
+ return [c,legacyOf(c.name)]}
+window.endTitles=endTitles;
+/* the kit row «Danh hiệu» (first row of «Một kiếp nhìn lại»): the two kit title plates side by side (iPad 1180x820: the card must fit with no clip, so no extra section) */
+function endTitlesRow(T){if(!T||!T.length)return null;
+ const pl=x=>typeof kitTitlePlate==="function"?kitTitlePlate({id:"endc-"+x.src,name:x.name,tier:x.tier,sh:x.sh||""},{id:false,cls:"kend-tp"}):`«${esc(x.name)}»`;
+ return ["Danh hiệu",T.map(pl).join(" "),"t kend-ti"]}/* ONE value: the plates wrap as a pair, never a stray «·» opening a line (kitRows) */
+window.endTitlesRow=endTitlesRow;
+
+/* ---------- (3) epilogue words (cổ trang; {me} her name, {k} eldest living child, {n} children alive, {y} years, {a} age, {t2} legacy title) ---------- */
+const OPEN={
+ quyen:["Từ ngày ấy, ấn tín ở trong tay ngươi; lời ngươi nói ra, lục cung không ai dám trái.","Ngươi ngồi sau rèm châu nghe chính sự; triều thần tâu việc gì cũng phải ngoảnh về phía ngươi.","Cung điện của ngươi đèn sáng đến khuya; sổ sách, ấn tín, người ra kẻ vào đều qua tay ngươi."],
+ giu:["Ngươi ở lại cung, giữ phận mình như giữ ngọn đèn trước gió.","Ngươi không tranh thêm, cũng không lùi bước; ngày tháng trong cung trôi đi như nước dưới cầu.","Cung của ngươi yên ắng, sớm tụng kinh, chiều chăm hoa; người mới vào cung gọi ngươi là bậc tiền bối."],
+ ht:["Hoàng thượng truyền ngôi cho Thái tử, rồi cùng ngươi rời kinh thành trên một cỗ xe không cờ.","Ngươi theo người du ngoạn thiên hạ: mùa xuân ngắm hoa Giang Nam, mùa thu nghe sóng Động Đình.","Không còn chầu triều, không còn lục cung; chỉ còn hai người và những con đường chưa đi."],
+ tu:["Cửa lãnh cung khép lại sau lưng ngươi; năm này qua năm khác chỉ có tiếng gió lùa qua song.","Ngươi sống những ngày còn lại trong gian phòng lạnh, áo cũ, cơm nguội, không ai đoái hoài.","Người đưa cơm thay mấy lượt; chẳng ai trong cung còn nhớ ngươi từng được sủng."],
+ roi:["Ngươi rời bức tường son, bắt đầu một cuộc đời không ai ghi vào sổ cung.","Ngoài cung, ngày dài hơn và đêm yên hơn; ngươi sống như người thường."],
+ giam:["Cửa Từ Ninh cung khóa then từ bên ngoài; cấm quân thay ca canh giữ ngày đêm.","Ngươi vẫn mang danh Thái hậu, nhưng mỗi bước ra khỏi điện đều có người theo sau.","Thân tín của ngươi bị đổi đi hết; người hầu mới chỉ cúi đầu, không ai nói với ngươi một câu thật lòng."],
+ theo:["Ngươi theo người ấy đi, không ngoái lại nhìn cửa cung.","Từ nay nhà ngươi là nơi có người ấy; gian phòng nhỏ mà ấm."]};
+const KIDS={y:["{k} lớn lên khôn ngoan; mỗi lần đến thỉnh an đều quỳ rất lâu trước mặt ngươi.","Con cháu ngươi {n} người, ngày mừng thọ quỳ kín cả thềm điện.","Ngươi tự tay dạy {k} đọc sách, dạy cả điều nên tránh trong cung."],
+ ht:["{k} ở lại kinh thành gánh việc nước; thư nhà gửi theo mỗi trạm dịch.","Mỗi năm một lần, {k} sai người tìm cha mẹ giữa đường xa để dâng áo ấm."],
+ n:["Ngươi không có con; mấy cung nữ cũ là người thân duy nhất bên ngươi.","Không con cái, ngươi nhận nuôi mấy đứa trẻ mồ côi trong cung, dạy chúng chữ và nghề.","Không có con nối dõi, ngươi coi những người hầu trung thành như ruột thịt."],
+ ytu:["{k} bị cấm gặp ngươi; mỗi năm chỉ một lá thư lén gửi qua người đưa cơm.","Ngươi chỉ nghe tin {k} qua lời người đưa cơm, rồi ngồi lặng đến tối."],
+ /* guarded Thái hậu (giam lỏng / bị ép trả rèm, HEAD_OPEN giam): the eldest child may be the very Emperor who shut her in — no «bị cấm gặp» (RV-E2-72, law 6) */
+ ygiam:["{k} ít khi đến thỉnh an; mỗi lần đến chỉ đứng ngoài rèm nói vài câu lễ nghi rồi lui.","Ngày mừng thọ, con cháu đến lạy trước điện; cấm quân đứng chật hai bên thềm."],
+ yout:["{k} thỉnh thoảng sai người mang quà ra thăm; ngươi giữ từng lá thư trong rương.","Con cháu {n} người, ngày tết về đông đủ trong gian nhà nhỏ."],
+ nht:["Hai người không có con; nơi nào dừng chân, nơi ấy là nhà.","Không con cái theo hầu, chỉ có một lão thái giám già đánh xe cho hai người."],
+ ntu:["Không con cái, không người thân đến thăm; chỉ có con mèo hoang nằm bên bậc cửa.","Không ai đứng ra xin cho ngươi; ngươi đã không còn ai trên đời này."],
+ nout:["Ngươi không có con; láng giềng tốt bụng là người thân duy nhất."]};
+const SKIP={_:["{y} năm sau, ngươi mất năm {a} tuổi, ra đi trong giấc ngủ một đêm cuối thu.","Ngươi sống thêm {y} năm nữa, đến năm {a} tuổi mới nhắm mắt.","Năm {a} tuổi, sau {y} năm như thế, ngươi trút hơi thở cuối cùng giữa tiếng chuông chiều."],
+ tu:["{y} năm sau, ngươi mất năm {a} tuổi, bên ngọn đèn dầu đã cạn.","Ngươi chịu đựng thêm {y} năm; năm {a} tuổi, một sáng mùa đông người ta thấy ngươi đã lạnh."],
+ ht:["{y} năm sau, hai người dừng chân ở một thôn nhỏ ven sông; năm {a} tuổi ngươi mất ở đó, tay vẫn nắm tay người.","Đi hết {y} năm đường xa, ngươi mất năm {a} tuổi, được chôn bên một rặng mai không tên."]};
+const LEG={ge:["Sử sách chép ngươi là “{t2}”; người đời sau còn kể mãi.","Danh “{t2}” theo ngươi vào sử sách, con cháu đọc đến còn ngẩn người."],
+ rare:["Người trong cung còn nhắc danh “{t2}” của ngươi nhiều năm sau.","Danh “{t2}” được ghi vào sổ cung, kẻ đến sau đọc mà kính phục."],
+ duc:["Người đời nhớ ngươi là bậc hiền đức; tên ngươi được khắc lên bia một ngôi chùa."],bac:["Của cải ngươi để lại nuôi được ba đời con cháu."],
+ tamco:["Người ta kể về ngươi bằng giọng dè chừng: một nữ nhân tâm cơ chẳng ai đoán thấu."],tai:["Thơ và nét chữ của ngươi được chép lại, truyền tay trong giới văn nhân."],
+ sung:["Người đời sau vẫn kể chuyện ân sủng ngươi từng có, như kể một giấc mộng."],danh:["Tên ngươi còn được nhắc trong kinh thành nhiều năm sau."],kids:["Con cháu đầy nhà, giỗ ngươi năm nào cũng đông đủ."],
+ none:["Sử cung chép tên ngươi chỉ một dòng; rồi cũng chẳng mấy ai còn nhớ.","Ngươi đi qua đời này lặng lẽ như một cánh hoa rơi trong vườn cung."]};
+const POST={giu:["Cung cũ của ngươi được giữ nguyên; mỗi năm đến ngày giỗ lại có người thắp hương.","Những người ngươi từng che chở còn ở lại cung, kể cho kẻ mới đến nghe về ngươi."],
+ quyen:["Những phép tắc ngươi đặt ra, lục cung còn giữ đến mấy đời vua sau.","Ấn tín ngươi từng cầm được cất vào kho, không ai dám dùng lại."],
+ roi:["Người ngoài cung kể về ngươi như kể một truyền thuyết.","Nơi ngươi từng đi qua, người ta dựng một tấm bia nhỏ."],
+ theo:["Người ấy giữ trọn lời hẹn, đến cuối đời vẫn nhắc tên ngươi.","Câu chuyện của ngươi và người ấy thành khúc hát trong dân gian."],
+ ht:["Thiên hạ kể mãi chuyện vị phi theo Hoàng thượng đi khắp non sông."],tu:["Ngươi đi rồi, nhưng chuyện về ngươi còn ở lại."]};
+const POST0=["Ngươi đi rồi, nhưng chuyện về ngươi còn ở lại.","Hương tàn khói lạnh, mà người đời chưa quên ngươi.","Mộ ngươi cỏ đã xanh, tên ngươi vẫn còn người nhắc."];/* the legacy line (LEG) names the title once */
+/* HOME LIFE (rv67 #2): a life that closed at home before she ever entered (jkc / jkc2; S.kc && !S.kc.inPal) and that jleave's lpvKc passage does not write —
+   no palace word (cung · lục cung · Hoàng thượng · tường son) in any of these lines */
+const OPEN_H={giu:["Ngươi ở lại quê nhà; sớm hôm bên cha mẹ, chiều ra bờ ruộng dâu.","Ngày tháng nơi quê cũ trôi chậm như nước dưới chân cầu tre.","Chuyện tuyển tú năm nào chỉ còn là câu kể bên bếp lửa mỗi tối mùa đông."],
+ theo:["Kiệu hoa đưa ngươi về nhà chồng; chuyện tuyển tú năm nào chỉ còn là câu kể cho con cháu.","Từ nay nhà ngươi là nơi có người ấy; gian phòng nhỏ mà ấm.","Ngươi theo người ấy đi, không ngoái lại nhìn ngõ nhà cũ."],
+ roi:["Ngươi rời quê nhà ra đi; đường xa dặm dài, không quay về căn nhà cũ nữa.","Ngươi đi một con đường không nữ nhân nào trong họ từng đi."],
+ quyen:["Sổ sách, thuyền buôn, người làm công đều qua tay ngươi; cả vùng phải nể mặt.","Lời ngươi nói ra, cả họ không ai dám trái; việc lớn việc nhỏ đều hỏi ý ngươi."],
+ tron:["Ngươi theo người ấy xuống phương Nam; hai người sống trong ngôi nhà nhỏ bên sông, không ai biết họ là ai.","Từ đêm ấy, ngươi không còn là tiểu thư nhà ai; chỉ là vợ của một người thường."],
+ thiep:["Ngươi về làm thiếp, ở gian phòng phía tây, sau chính thất.","Nhà ấy cũng có hậu viện, có thứ bậc; ngươi là người đến sau cùng."],
+ o:["Ngươi ở nhà lý trưởng trừ nợ; sớm gánh nước, tối xay lúa.","Nợ nhà trả dần từng mùa; ngươi quen với tiếng chủ nhà gọi từ lúc gà chưa gáy."],
+ co:["Ngươi ở lại cố quốc, giữa non nước quen thuộc từ thuở nhỏ.","Người khác đi hòa thân thay ngươi; mỗi năm ngươi thắp hương cầu bình an cho người ấy."]};
+/* a home ending's own opening (else its direction's): jleave's Trả thẻ bài lines are reused where they fit with no partner name (law 13: LPV_OPEN_KC tu / day / hoa) */
+const HOME_OPEN={"Bỏ trốn cùng người thương":"tron","Làm thiếp nhà phú hộ":"thiep","Làm thiếp nhà quyền quý":"thiep","Làm người ở nhà lý trưởng":"o","Công chúa ở lại cố quốc":"co",
+ "Xuất gia":"kc:tu","Nữ phu tử":"kc:day","Hòa thân thay công chúa":"kc:hoa"};
+const homeOpen=(H,dir)=>{const k=HOME_OPEN[H]||"";if(/^kc:/.test(k)){try{const L=LPV_OPEN_KC[k.slice(3)];if(L&&L.length)return L}catch(e){}}return OPEN_H[k]||OPEN_H[dir]||OPEN_H.giu};
+const KIDS_H={y:["{k} lớn lên khỏe mạnh; ngày tết dắt cháu về quỳ lạy ngươi.","Con cháu ngươi {n} người, ngày mừng thọ đông kín sân nhà.","Ngươi tự tay dạy {k} đọc sách, dạy cả điều nên tránh ở đời."],
+ n:["Ngươi không có con; mấy đứa cháu trong họ là người thân bên ngươi lúc tuổi già.","Không con cái, ngươi nhận nuôi một đứa trẻ mồ côi trong làng, dạy nó chữ và nghề."]};
+const LEG_H={ge:["Người trong vùng còn nhắc danh “{t2}” của ngươi nhiều năm sau."],rare:["Người trong vùng còn nhắc danh “{t2}” của ngươi nhiều năm sau.","Danh “{t2}” được chép vào gia phả, con cháu đọc mà kính phục."],
+ sung:["Người trong vùng vẫn kể chuyện ngươi thuở xuân thì, như kể một giấc mộng."],
+ none:["Gia phả chép tên ngươi một dòng; rồi cũng chẳng mấy ai còn nhớ.","Ngươi đi qua đời này lặng lẽ như một cánh hoa rơi bên giậu cúc quê nhà."]};
+const pk=L=>L[Math.floor(Math.random()*L.length)];
+const fill=(x,o)=>String(x).replace(/\{(\w+)\}/g,(m,k)=>o[k]!=null?o[k]:m);
+function endEpiFor(h,t,fate,live,dir){if(!S)return null;if(S.ecEp&&S.ecEp.f===fate)return S.ecEp;
+ const B=EB(),L=BAL.leave,leg=legacyOf(strip(typeof endName==="function"?endName(h,t,fate,live):h));
+ const kids=(S.kids||[]).filter(x=>x&&x.alive),k0=kids[0],o={me:S.name,n:kids.length,k:k0?(k0.name||"con ngươi"):"",t2:leg.name};
+ let ep=null;
+ if(live){const age=S.age||20,suc=typeof S.suc==="number"?S.suc:60,R=B.yrs[dir]||B.yrs.giu,H=strip(h),home=isHome();
+  const y=Math.max(1,Math.round((R[0]+Math.floor(Math.random()*(R[1]-R[0]+1)))*(L.sucA+suc/L.sucD)));const a=Math.max(age+1,Math.min(L.maxAge,age+y));o.y=a-age;o.a=a;
+  const P=home?[pk(homeOpen(H,dir)),pk(kids.length?KIDS_H.y:KIDS_H.n),pk(SKIP._),pk(LEG_H[leg.src]||LEG[leg.src]||LEG_H.none)]
+   :[pk(OPEN[HEAD_OPEN[H]]||OPEN[dir]||OPEN.giu),pk(kids.length?(dir==="ht"?KIDS.ht:HEAD_OPEN[H]==="giam"?KIDS.ygiam:dir==="tu"?KIDS.ytu:dir==="roi"||dir==="theo"?KIDS.yout:KIDS.y):(dir==="ht"?KIDS.nht:dir==="tu"?KIDS.ntu:dir==="roi"||dir==="theo"?KIDS.nout:KIDS.n)),pk(SKIP[dir]||SKIP._),pk(LEG[leg.src]||LEG.none)];
+  /* the heading: the direction's name; an ALIVE «tu» ending (lãnh cung for life, giam lỏng) never says the death word «Mệnh tận» (rv67 #3) → the ending's own name */
+  const ti=dir==="tu"?(strip(typeof endName==="function"?endName(h,t,fate,live):"")||H||B.dir.tu.live):home?(dirRow(dir).nh||dirRow(dir).n):dirRow(dir).n;
+  ep={f:fate,k:"endc",kind:"after",ti,dir,age:a,yrs:o.y,kids:kids.length,home:home?1:0,txt:P.map(x=>fill(x,o)).join(" ")}}
+ else{const g=geHit(),r=rareHit();if(!g&&!r)return null;const gd=g?forkDir(g.fork):rareDir(r.a);
+  const P=[pk(POST0),pk(POST[gd]||POST.tu),pk(LEG[leg.src]||LEG.none)];
+  ep={f:fate,k:"endc",kind:"post",ti:"Hậu thế",dir:gd,txt:P.map(x=>fill(x,o)).join(" ")}}
+ S.ecEp=ep;return ep}
+window.endEpiFor=endEpiFor;
+/* the kit rows j32 prints under «Một kiếp nhìn lại» for an endc passage (jleave lpvRows prints its own) */
+function endEpiRows(ep){if(!ep||ep.kind!=="after")return[];return [["Về sau",`${ep.yrs} năm sau · mất năm ${ep.age} tuổi · ${ep.kids?`${ep.kids} người con`:"không con"}`,"t"]]}
+window.endEpiRows=endEpiRows;
+/* ---------- (4) the full-screen picture (kitEndScreen bg) by direction: the life end card and the Hồi kết nhánh result ---------- */
+function curDir(){try{const m=typeof Q!=="undefined"?Q[0]:null;if(!m||!S)return"";
+ if(m.pid==="geR"){const g=S.ge&&S.ge.res;if(!g)return"";if(!g.ok)return"tu";const h=geHit();return h?forkDir(h.fork):""}
+ if(m.kend&&S.dead&&S.endDir)return S.endDir;
+ if(m.endDir&&/\bkes-t-rare\b/.test(String(m.cls||"")))return m.endDir}catch(e){}return""}
+const KE=window.KIT_END;if(KE&&typeof KE.bg==="function"){const b0=KE.bg;KE.bg=function(t){const d=curDir();const r=d&&EB()&&EB().dir[d];return r&&r.bg?r.bg:b0.apply(this,arguments)}}
+/* a rare ending's result card (jend marks it kes-t-rare): its direction (BAL.endc.rare); no painted picture of its own → the direction picture */
+if(typeof r97Take==="function"){const r0=r97Take;r97Take=function(){const before=new Set(typeof Q!=="undefined"?Q:[]);const r=r0.apply(this,arguments);
+ try{const A=typeof th67==="function"?th67(arguments[0]):null;const d=A&&A.a?rareDir(A.a):"";
+  if(d)(Q||[]).forEach(m=>{if(m&&!before.has(m)&&/\bkes-t-rare\b/.test(String(m.cls||""))){m.endDir=d;if(!m.art)m.art=dirRow(d).art}})}catch(e){console.error("endc",e)}return r};window.r97Take=r97Take}
+/* the Hồi kết nhánh result card: a grand ending with no scene picture of its own (jge GE_ART) shows its direction picture; a fail = tu */
+if(typeof PEND==="object"&&typeof PEND.geR==="function"){const g0=PEND.geR;PEND.geR=function(){const d=g0.apply(this,arguments);try{if(d&&!d.art){const r=S.ge&&S.ge.res,h=geHit();const k=r&&r.ok&&h?forkDir(h.fork):"tu";d.art=dirRow(k).art}}catch(e){console.error("endc",e)}return d}}
+})();
 /* ===== §97 kitScreenVeil · SCREEN-CHANGE VEIL (owner OD 24/11 ~10:20Z, owner bug; review/kit-screenveil) — dev/build/jscrv.js (LAST module) =====
    Owner (verbatim, short): "nó chỉ xuất hiện những cái khung của cái màn đó trước, còn hình nhân vật hay là hình cái phòng nó hiện sau á. Tôi cực kỳ ghét
    cái đó nha. Thà là cho nguyên cái màn hình nó màu trắng rồi hiện cái dòng chữ ... đang vào phòng, hay là đang vào điện, hay là đang về cung".
@@ -113294,7 +113590,7 @@ function punDay(){if(!S||S.dead)return;try{for(const v of (rivals||[]))if(v&&v.a
 (function(){if(typeof endTurn!=="function")return;const e0=endTurn;endTurn=function(){const d0=S?wk():null;const r=e0.apply(this,arguments);/* NOTICE-ORDER (law 11): the day really turned — jnf's first «Sang ngày mới» press only turns the card (flip + choice) and returns; that held press is not a new day */try{if(S&&wk()!==d0)punDay()}catch(e){console.error("punDay",e)}return r}})();
 /* an NPC leaves lãnh cung (every NPC release road): one rank below the rank she held when she went in, never Đáp ứng from any height */
 function coldFree(v,full){const T=coldTitleOf(v),from=v.coldFrom!=null?v.coldFrom:(v.coldR!=null?v.coldR:(v.queen?7:(v.rank|0)));const want=full?Math.max(from,T==null?0:T):(T==null?from:T);
- if(v.queen)v.queen=false;v.out=false;v.coldWk=null;v.coldR=null;v.coldFrom=null;v.coldX=null;v.coldLife=0;const r=coldBack(v,want);if(r>=7){v.rank=6;v.queen=true}else v.rank=r;return rkOf(v)}
+ if(v.queen)v.queen=false;v.out=false;v.coldWk=null;v.coldR=null;v.coldFrom=null;v.coldX=null;v.coldLife=0;v.lcSettle=0;/* E2-N22-CLOSURES-2: a pardon ends her settled life too */const r=coldBack(v,want);if(r>=7){v.rank=6;v.queen=true}else v.rank=r;return rkOf(v)}
 /* ================= PUNISH-TIER (review/punish-tier, owner OD 26/11 ~20:35Z + MAIN recs, verbatim in OD; numbers BAL.charge.tier / tu / rep / conf) =================
    The CRIME decides the penalty, the SAME for every rank; the evidence only decides whether it sticks.
    nhẹ = phạt bổng / cấm túc ngắn (no rank change) · vừa = giáng 1 bậc (seat frees) · nặng = giáng 1 bậc + lãnh cung (seat frees: holders /
@@ -113325,7 +113621,7 @@ let PUNT=null;
 /* lãnh cung: x "nang" = one rank down + inside · "phe" = phế vị + chung thân · "keep" = no crime, title kept (her: j14 cold; an NPC: the same state) */
 function punCold(p,x,why,by,quiet){x=x==="keep"||x==="phe"?x:"nang";const a=punWho(by);const r0=punFromToday(p),r=p.queen?7:r0,title=coldTitle(r,x,rkOf(p));
  if(p===S){if(S.out||S.dead)return;const pt=PUNT;PUNT={x:x==="phe"?"tu":x,title,from:r,life:x==="phe"};try{cold(/^Ngươi/.test(why)?why:`Ngươi ${punPlain(why)}`,a,x)}finally{PUNT=pt}return}
- if(p.out||p.alive===false)return;if(a&&a!==p)p.coldBy=key(a);if(p.queen)p.queen=false;p.coldFrom=r;p.rank=Math.min(6,title);p.coldR=title;p.coldX=x;p.coldLife=x==="phe"?1:0;p.out=true;p.coldWk=punNow();punMark(p,r);
+ if(p.out||p.alive===false)return;if(a&&a!==p)p.coldBy=key(a);if(p.queen)p.queen=false;p.coldFrom=r;p.rank=Math.min(6,title);p.coldR=title;p.coldX=x;p.coldLife=x==="phe"?1:0;p.lcSettle=0;p.out=true;p.coldWk=punNow();punMark(p,r);
  if(!quiet)log(`<span class="g">${p.name} ${punPlain(why)}, ${punColdTxt(r,title,x)}.</span>`)}
 function punColdTxt(r,title,x){const rn=k=>k>=7?"Hoàng hậu":RANKS[k].n;return x==="phe"?"được tha tội chết, bị phế vị, đày lãnh cung chung thân":title<r?`bị giáng xuống ${rn(title)} rồi đày vào lãnh cung`:`bị đày vào lãnh cung`}
 /* VỪA: one rank down (her and an NPC; Đáp ứng / a second rank punishment the same day = cấm túc, D1) */
@@ -118557,7 +118853,7 @@ function empHeir(){let h=null;try{h=S.heir&&S.heir.k&&S.heir.k.alive?{k:S.heir.k
  if(!h&&typeof kvOrder==="function"){const o=kvOrder().slice().sort((a,b)=>a.k.bt-b.k.bt);const x=o.find(z=>z.dich)||o[0];if(x)h={k:x.k,v:x.v}}
  if(!h&&typeof allKids==="function"){const c=allKids().filter(([k])=>k.alive&&k.sex==="m").sort((a,b)=>b[0].age-a[0].age);if(c.length)h={k:c[0][0],v:c[0][1]}}}catch(e){}return h}
 function empDieSeq(ev){try{if(!NB().emp||typeof S!=="object"||!S||S.dead||(window.COOPW&&COOPW.on)||(S.succ&&S.succ.on)||S.empSeq)return false;
- const R=S.re&&S.re.end;if(R&&!R.done)return false;/* nhường ngôi / bị phế / bị lật đổ (jreignend): he does not die — its own words */
+ const R=S.re&&S.re.end;if(R&&!R.done)return reEndAsk(ev);/* nhường ngôi / bị phế / bị lật đổ (jreignend): he does not die — its own words; N22: her equal road (reEndAsk) */
  if(typeof PEND!=="object"||!PEND.empSeq)return false;
  if(ev)log(ev);const h=empHeir();
  S.empSeq={st:0,nm:typeof empName==="function"?empName():"Hoàng thượng",age:S.emp&&S.emp.age,why:(S.mort&&S.mort.empWhy)||"",h:h?h.k.name:"",hv:h?(h.v&&h.v!==S?h.v.name:"me"):""};
@@ -118568,7 +118864,45 @@ function succLine(E){if(!E.h)return "Tiên đế không có hoàng tử nối ng
 if(typeof PEND==="object")PEND.empSeq=function(){const E=S&&S.empSeq;if(!E||S.dead)return null;let who=null;try{who=typeof pEmp==="function"?pEmp():null}catch(e){}
  if(!E.st)return{who,art:"https://ctm-img.victoria-tntt.workers.dev/img/ev-quoc-tang.webp"/* approved D32 art (j32 END_ART) */,t:`<p>${E.nm} băng hà, thọ ${E.age} tuổi.</p><p>Nguyên do: ${E.why||"ngài lâm bệnh nặng rồi băng hà"}.</p>`,o:[{n:"Quỳ nghe tin dữ",fx:{},x:"tiếp: lệnh quốc tang và di chiếu",go:()=>{E.st=1;pushDil(mkP("empSeq",{}),"Quốc tang")}}]};
  return{who,art:"https://ctm-img.victoria-tntt.workers.dev/img/ev-quoc-tang.webp",t:`<p>Chuông Cảnh Dương gióng liền chín hồi; cả nước để quốc tang. Hậu cung bỏ hết trâm hoa, mặc đồ trắng, quỳ khóc ở linh cữu tiên đế.</p><p>${succLine(E)}</p>`,
-  o:[{n:"Theo lục cung để tang",fx:{},x:"tiếp: số phận của ngươi sau ngày tiên đế băng hà",go:()=>{E.st=2;/* after this tap has closed its card (the ending repaints the dialog) */setTimeout(()=>{try{if(!S||S.dead||S.empSeq!==E)return;S.empSeq=null;emperorDies("")}catch(e){console.error("empSeq end",e)}},0)}}]}};
+  o:[{n:"Theo lục cung để tang",fx:{},x:bietHeirMine()||S.rank>=RANKS.length-1||(typeof isSrv==="function"&&isSrv())?"tiếp: số phận của ngươi sau ngày tiên đế băng hà":empFateX(0)/* her fate is sure there (own son / đích mẫu) */,go:()=>{E.st=2;/* after this tap has closed its card (the ending repaints the dialog) */setTimeout(()=>{try{if(!S||S.dead||S.empSeq!==E)return;S.empSeq=null;emperorDies("")}catch(e){console.error("empSeq end",e)}},0)}}]
+   .concat(bietOk()?[bietOpt(E)]:[])}};
+/* N22 (2) biệt cung at the reign change (e2-n22-closures; trungsinh.md §3 B): when her fate is not already sure (not the new Emperor's mother, not Hoàng hậu,
+   not in lãnh cung, not a maid) the Quốc tang card offers the equal road beside the fate roll (law 2: the bạc road — tuẫn táng — has an equal road):
+   «Xin dời ra biệt cung» (pregnant: «Dưỡng thai nơi biệt cung») = an alive closure, no roll (law 3: what she gives up is named before). Stay first, exit last. */
+/* E2-N22-CLOSURES-2 (laws 3 + 7, RV-E2-68 FIX 2): the ONE fate line of «Theo lục cung để tang» / «Theo lục cung chờ chiếu» — only the fates that can
+   happen to her (the jmort mortFate order: her son → theo con ra phủ; a daughter or rank ≥ phiRank → Thái phi; low rank + young → về quê or xuất gia;
+   else xuất gia; mort off → Thái phi), and when a tuẫn táng can really strike (warned, jttw ttwWarned): the odds word of being SPARED before «thành»,
+   the death after «hỏng». The chance = the very rolls of the day: path A j3 emperorDies od(j3SpareB(mother)+ttwPz) when another woman's son takes the
+   throne; path B jmort mortFate BAL.mort.fate.tuanP (childless favourite, not saved by Đức / Thái hậu; jttw ttwSpare min(cap, pz)) — off at the
+   jreignend ends (reign=1: tuanP is set to 0 there). Words via word() (BAL.odds.cut), never a number. */
+function empFateX(reign){const Fm=BAL.mort&&BAL.mort.on!==false&&BAL.mort.fate;const sons=typeof mySons==="function"?mySons():[],daus=typeof myDaus==="function"?myDaus():[];
+ const t=sons.length?`Thái phi, theo ${sons[0].name} ra vương phủ`:!Fm||daus.length||S.rank>=Fm.phiRank?`lui về làm Thái phi${reign?"":" của tiên đế"}`:S.rank<=Fm.homeRank&&S.age<Fm.homeAge?"được cho xuất cung về quê, hoặc cạo tóc vào chùa làm ni cô":"cạo tóc vào chùa làm ni cô";
+ const warned=typeof ttwWarned!=="function"||ttwWarned();let spare=1;if(warned)try{const h=empHeir(),v=h&&h.v&&h.v!==S?h.v:null,pz=typeof ttwPz==="function"?ttwPz():0;
+  if(v&&v.alive&&!v.out)spare*=od(j3SpareB(v)+pz)/100;
+  const TT=BAL.mort&&BAL.mort.ttw;if(!reign&&Fm&&!sons.length&&!daus.length&&(S.sung||0)>=Fm.tuanSung&&!((S.duc||0)>=Fm.tuanDuc||(!S.thDead&&(S.th||0)>=netTh("th","than"))))spare*=1-Fm.tuanP/100*(1-Math.min(TT&&TT.cap||0,pz)/100)}catch(e){console.error("empFateX",e)}
+ if(spare>=1)return `tiếp: ${t}`;const o=oddsCl(Math.round(spare*100));
+ return `${word(o)} · thành: được tha, ${t} · hỏng: bị ép ${reign?"tự vẫn":"tuẫn táng theo tiên đế"}`}
+function bietHeirMine(){try{const h=typeof empHeir==="function"?empHeir():null;return !!(h&&(!h.v||h.v===S))}catch(e){return false}}/* RV-E2-68: the ONE heir pick of the Quốc tang sequence (empHeir, kvOrder đích first), never a second copy */
+function bietOk(){try{return !!(S&&!S.dead&&!S.out&&!(typeof isSrv==="function"&&isSrv())&&S.rank<RANKS.length-1&&!bietHeirMine())}catch(e){return false}}
+function bietOpt(E,P){P=P||{};const preg=!!(S.preg&&!S.fake);const kids=(typeof mySons==="function"?mySons().length:0)+(typeof myDaus==="function"?myDaus().length:0);
+ const n=preg?"Dưỡng thai nơi biệt cung":"Xin dời ra biệt cung";const pl=P.place||"Tây uyển";
+ return {n,fx:{},x:`thành: rời hậu cung, sống trọn đời nơi biệt cung ${pl}${preg?", sinh con ở đó":""}, không ai còn tính chuyện cũ · kèm: bỏ tước Thái phi và mọi chỗ đứng trong hậu cung mới · kết thúc kiếp này`,
+  go:()=>{E.st=2;setTimeout(()=>{try{if(!S||S.dead||(P.own?!P.own():S.empSeq!==E))return;if(P.done)P.done();else S.empSeq=null;
+   const pre=P.pre?P.pre():`Năm ${S.year}, ${E.nm} băng hà, thọ ${E.age} tuổi. `;
+   const t=preg?`${pre}Ngươi đang mang long thai, dâng biểu xin dời ra biệt cung ở ${pl} dưỡng thai. Tân đế chuẩn tấu. Đứa trẻ chào đời nơi biệt cung, lớn lên xa mọi tranh đoạt; ngươi sống trọn đời bên con, giữa vườn mai và tiếng chuông chùa xa.`
+    :`${pre}Ngươi dâng biểu xin dời ra biệt cung ở ${pl}, ${P.live?`sớm hôm kinh kệ, cầu an cho ${P.live}`:"rằm và mồng một thắp hương cho tiên đế"}. Tân đế chuẩn tấu.${kids?" Các con ngươi được phép ra vào thăm mẹ.":""} Hậu cung mới ai lên ai xuống không còn liên can đến ngươi; những năm còn lại trôi qua giữa vườn mai và tiếng chuông chùa xa.`;
+   over(n,t,preg?"Dưỡng thai nơi biệt cung":(P.fate||"Dời ra biệt cung sau quốc tang"),true)}catch(e){console.error("empSeq biet",e)}},0)}}}
+/* the same equal road at the OTHER reign ends (jreignend: nhường ngôi · bị phế · bị lật đổ — today's usual end; law 11, whole group): ONE card before the
+   unchanged emperorDies flow, only when her fate is not already sure (bietOk); else the flow runs as before. Saved as S.reAsk (PEND «reAsk»). */
+function reEndAsk(ev){try{if(!bietOk()||typeof PEND!=="object"||!PEND.reAsk)return false;if(ev)log(ev);S.reAsk={t:S.turn};pushDil(mkP("reAsk",{}),reEndTi());try{showModal()}catch(e){}return true}catch(e){console.error("reEndAsk",e);return false}}
+function reEndTi(){return typeof reTx==="function"?reTx("Tiên đế băng hà"):"Hết một triều"}
+function reEndPre(){const R=S.re&&S.re.end||{};const nm=typeof empName==="function"?empName():"Hoàng thượng";const t=`Năm ${S.year}, ${nm} băng hà, thọ ${R.age!=null?R.age:(S.emp&&S.emp.age)} tuổi. `;return typeof reTx==="function"?reTx(t):t}
+if(typeof PEND==="object")PEND.reAsk=function(){const A=S&&S.reAsk,R=S&&S.re&&S.re.end;if(!A||!R||R.done||S.dead)return null;let who=null;try{who=typeof pEmp==="function"?pEmp():null}catch(e){}
+ const goOn=()=>{S.reAsk=null;setTimeout(()=>{try{if(!S||S.dead)return;emperorDies("")}catch(e){console.error("reAsk end",e)}},0)};
+ const hk=R.hk?(typeof reTx==="function"?reTx(`Di chiếu truyền ngôi cho ${R.hk}.`):`Ngôi báu truyền cho ${R.hk}.`):"";
+ return {who,art:"https://ctm-img.victoria-tntt.workers.dev/img/ev-quoc-tang.webp",t:`<p>${reEndPre()}</p>${hk?`<p>${hk}</p>`:""}<p>Hậu cung của tiên triều chờ chiếu định phận.</p>`,
+  o:[{n:"Theo lục cung chờ chiếu",fx:{},x:empFateX(1),go:goOn},
+     bietOpt({},{own:()=>!!S.reAsk&&!!(S.re&&S.re.end)&&!S.re.end.done,done:()=>{S.reAsk=null;try{S.re.end.done=1}catch(e){}},pre:reEndPre,fate:"Dời ra biệt cung khi đổi triều",place:"Bắc uyển",live:S.re&&S.re.end&&S.re.end.k==="abd"?"Thái thượng hoàng":"cựu hoàng"/* RV-E2-68: deposed / overthrown, he is alive too — no incense «cho tiên đế» */})]}};
 })();
 /* ================= jev3: EV-CHOICE3 — every event / dialogue card = ONE flat set of at most 3 (Foreman D, brief dev/handover/briefs/ev-choice3.md) =================
    Laws: START_CORE ★ law 2 (ONE MATTER = ONE FLAT SET ≤3, one button per tier NHẸ · VỪA · NẶNG, never 2–3 buttons inside one tier, look-alikes with the same
@@ -119623,6 +119957,74 @@ function smVisitorIn(m){try{if(!smOn()||!m||m.t!=="Có người đến"||!m.who|
  S.visit.people.unshift(m0!==null&&typeof isSrv==="function"&&isSrv()?{kind:"srv",sk:v.queen?"hh":v===m0?"mis":"rv",ref:v,name:(v.queen?"Hoàng hậu ":"")+v.name,ini:v.name.split(" ").pop()[0],col:RCOL[rkOf(v)],info:`${rkName(v)}${v===m0?" · chủ nhân của ngươi":""} · ${netTxt(v)}`}:rp(v));try{if(typeof renderStage==="function")renderStage()}catch(e){}return true}catch(e){console.error("jsummon visitor",e);return false}}
 (function(){if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){try{if(Q[0])smVisitorIn(Q[0])}catch(e){}return s0.apply(this,arguments)};window.showModal=showModal})();
 Object.assign(window,{smOn,smShow,smLate,smGone,smLateCost,smFold,smTalkPick,smVisitorIn});
+/* ================= jrebirth: N22 D — FAST REBIRTH + «ĐÃ GẶP» (E2-N22-REBIRTH, owner 01/12 ~21:00Z, MAIN CHÍNH 220; brief dev/handover/briefs/e2-n22.md) =================
+   Owner (verbatim, OD law 15): «D fast rebirth (one tap end card → identity card, skip seen intro) + «Đã gặp N lần» page with Phúc duyên milestones;
+   KEEP the −30 early-quit as it is». Table before code: dev/handover/reports/e2-n22-rebirth.md (handover branch).
+   1. ONE TAP: the end card's «Chuyển kiếp» (j32 btn, onClose = start) leads straight to the identity card (j52 nlCard): the Luân hồi roulette (jk2b
+      kitRoulette) is skipped on a rebirth from the end card once she has seen it on this device. «Bắt đầu kiếp mới» from the title keeps it.
+      The klife picture gate (jload) is a loading guard, not an intro: untouched. Co-op lives: untouched (the room's own flow).
+   2. SEEN INTRO: the Tiền truyện panels (joi, 4 on the direct road / 3 on a home road) of an origin she already met in an earlier life collapse to the
+      LAST panel (it holds the real tiles: Xuất thân · Cao nhất kỳ này · Sắp qua · Xét theo, and the «Vào cung» gate).
+   3. «Đã gặp» section in Sổ luân hồi (pastHTML: title page + Nhật ký tab): lives closed / lives trọn / endings met, one kit row per ending
+      «Đã gặp N lần», the milestone rows. Store «ctm-rbtally» (across lives, never capped like the 40-line lifeLog).
+   4. Milestones (BAL.rb, law 4) pay Phúc duyên ONCE ever, at the ending that reaches them, one line on the end card. Only TRỌN lives count (jkiep):
+      a kiếp dở dang is counted in «Đã gặp» but never toward a milestone. The −30 early-quit rule (jkiep KIEP.pen) is not touched.
+   Old books: the tally is seeded from Sổ luân hồi (lives, trọn, origins met); milestones already passed are marked reached, no back pay (j52 precedent). */
+const RB_KEY="ctm-rbtally";
+function rbCoop(){try{return !!((window.COOPW&&COOPW.on)||(typeof S!=="undefined"&&S&&S.coopRoom))}catch(e){return false}}
+function rbTxt(x){return String(x||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim()}
+function rbSeed(){const T={v:1,n:0,t:0,e:{},ms:{},oi:{},rs:0};let L=[];try{L=typeof lifeLog==="function"?lifeLog():[]}catch(e){}
+ if(!L.length){try{L=store.get("cung-kiep")||[]}catch(e){}}
+ T.n=L.length;T.t=L.filter(x=>!/dở dang|Bỏ ngang/i.test(String(x&&x.f||""))).length;T.rs=T.n?1:0;
+ L.forEach(x=>{try{const o=(typeof ORIGINS!=="undefined"?ORIGINS:[]).find(g=>g.n===(x&&x.o)||g.on===(x&&x.o));if(o)T.oi[o.k]=1}catch(e){}});
+ rbMsMark(T,false);return T}
+function rbGet(){let T=null;try{T=store.get(RB_KEY)}catch(e){}if(!T||typeof T!=="object"||T.v!==1){T=rbSeed();rbSet(T)}T.e=T.e||{};T.ms=T.ms||{};T.oi=T.oi||{};return T}
+function rbSet(T){try{store.set(RB_KEY,T)}catch(e){}}
+function rbEnds(T){return Object.keys(T.e).filter(k=>T.e[k].t>0).length}
+/* milestones reached now and not yet marked: marked; pay → Phúc duyên (seed: no back pay). Returns [[name,pd],…] newly reached */
+function rbMsMark(T,pay){const B=BAL.rb.ms,got=[];const chk=(kind,have)=>B[kind].forEach(([c,pd,nm])=>{const id=kind+c;if(have>=c&&!T.ms[id]){T.ms[id]=1;if(pay)got.push([nm,pd])}});
+ chk("lives",T.t);chk("ends",rbEnds(T));return got}
+/* ---------- 1. one tap: the end card closes into the identity card, no roulette ---------- */
+(function(){if(typeof kitRoulette!=="function")return;const r0=kitRoulette;kitRoulette=function(o){let fast=false;try{fast=!!window.__rbFast&&!rbCoop()&&rbGet().rs}catch(e){}
+ window.__rbFast=0;try{const T=rbGet();if(!T.rs){T.rs=1;rbSet(T)}}catch(e){}
+ if(fast){try{o&&o.done&&o.done()}catch(e){}return}return r0.apply(this,arguments)}})();
+/* ---------- 3+4. the tally at the ending, milestones, the end-card line ---------- */
+(function(){const o0=over;over=function(h,t,fate,alive){if(typeof S==="undefined"||!S||S.dead)return o0.apply(this,arguments);
+ let tron=true;try{tron=typeof kpCheck==="function"?!!kpCheck():true}catch(e){}
+ const r=o0.apply(this,arguments);
+ try{const m=Q.find(x=>x&&(x.kend||x.cls==="end"));const key=rbTxt((m&&m.endH)||h)||rbTxt(fate)||"Kiếp này";const nm=rbTxt(S.kend)||key;
+  if(!rbCoop()&&!S.rbDone){S.rbDone=1;const T=rbGet();T.n++;if(tron)T.t++;const e=T.e[key]||(T.e[key]={nm,n:0,t:0});e.nm=nm;e.n++;if(tron)e.t++;
+   const got=tron?rbMsMark(T,true):[];rbSet(T);
+   if(got.length){const sum=got.reduce((a,x)=>a+x[1],0);pdSet(pdGet()+sum);S.pdLife=(S.pdLife||0)+sum;
+    got.forEach(([n2,pd])=>{try{log(`<span class="pdl">+${pd} Phúc duyên: mốc luân hồi «${n2}».</span>`)}catch(x){}});
+    if(m&&typeof endRowsSet==="function"&&typeof pdEndPaint==="function"&&m.pdP){m.msSum=(m.msSum||0)+sum;/* law 10 (E2-N22-ENDCARD-3): one kit row under the Phúc duyên row; the ONE «Tổng» stays on that row */
+     endRowsSet(m,"ms",[["Mốc luân hồi",got.map(([n2,pd])=>`«${n2}»: <b class="g">+${pd} Phúc duyên</b>`),"g"]]);pdEndPaint(m)}
+    else if(m){const L=`<p class="pdend">Mốc luân hồi ${got.map(([n2,pd])=>`«${n2}»: <b class="g">+${pd} Phúc duyên</b>`).join(", ")} · Tổng: <b>${pdGet()}</b>.</p>`;/* right under the life's Phúc duyên line (j52), else at the end */const i=m.h.lastIndexOf('<p class="pdend">');const j=i<0?-1:m.h.indexOf('</p>',i);m.h=j<0?m.h+L:m.h.slice(0,j+4)+L+m.h.slice(j+4)}}}
+  if(m&&Q[0]===m)showModal()}catch(e){console.error("rebirth",e)}
+ return r}})();
+/* the end card's «Chuyển kiếp» = start() while the life just ended and the title is not up (the title's «Bắt đầu kiếp mới» calls start() with the title open) */
+(function(){const s0=start;start=function(){try{const T=$("title");window.__rbFast=(typeof S!=="undefined"&&S&&S.dead&&(!T||T.hidden)&&!rbCoop())?1:0}catch(e){window.__rbFast=0}return s0.apply(this,arguments)}})();
+/* ---------- 2. seen intro: an origin met in an earlier life keeps only the last Tiền truyện panel ---------- */
+(function(){const a0=nlAccept;nlAccept=function(){const was=typeof NLP!=="undefined"&&NLP;const r=a0.apply(this,arguments);
+ try{window.__rbFast=0;if(was&&S&&!S.dead&&!rbCoop()&&S.origin){const k=S.origin.k,T=rbGet();const P=Q.filter(m=>m&&m.oiP);
+  if(T.oi[k]&&P.length>1){const last=P.reduce((a,m)=>m.oiP>a.oiP?m:a);const head=Q[0];Q=Q.filter(m=>!m.oiP||m===last);last.t=String(last.t||"").replace(/ · \d+\/\d+$/,"");
+   if(head&&head.oiP)showModal()}
+  if(!T.oi[k]){T.oi[k]=1;rbSet(T)}}}catch(e){console.error("rebirth intro",e)}return r}})();
+/* ---------- 3. «Đã gặp» in Sổ luân hồi (kit rows only) ---------- */
+function rbBookHTML(){const T=rbGet();const B=BAL.rb;const E=Object.keys(T.e).map(k=>T.e[k]).sort((a,b)=>b.n-a.n);
+ const rows=[["Kiếp đã khép lại",`<b>${T.n}</b>`,""],["Kiếp trọn",`<b>${T.t}</b>`,""],["Kết cục đã gặp",`<b>${E.length}</b> loại`,E.length?"g":""]];
+ E.slice(0,B.rows).forEach(e=>rows.push([`«${kpEsc(e.nm)}»`,`Đã gặp ${e.n} lần`,""]));
+ if(E.length>B.rows)rows.push(["Còn nữa",`${E.length-B.rows} kết cục khác`,""]);
+ const ms=(kind,have,unit)=>{const L=B.ms[kind];const done=L.filter(([c])=>T.ms[kind+c]);const nx=L.find(([c])=>!T.ms[kind+c]);
+  if(done.length)rows.push(["Mốc đã đạt",done.map(x=>`«${x[2]}»`).join(", "),"g"]);
+  if(nx)rows.push(["Mốc tới",`«${nx[2]}»: ${have}/${nx[0]} ${unit} · +${nx[1]} Phúc duyên`,""])};
+ ms("lives",T.t,"kiếp trọn");ms("ends",rbEnds(T),"kết cục trong kiếp trọn");
+ rows.push(["Ghi chú","Mốc chỉ tính kiếp trọn; mỗi mốc được Phúc duyên một lần."]);
+ return `<h3>Đã gặp</h3>`+kitRows(rows)}
+if(typeof pastHTML==="function")(function(){const p0=pastHTML;pastHTML=function(){const h=p0.apply(this,arguments);try{return h+rbBookHTML()}catch(e){console.error("rebirth book",e);return h}}})();
+window.rbBookHTML=rbBookHTML;
+/* old book: seed the tally the first time this build runs (no back pay) */
+try{rbGet()}catch(e){}
 /* ================= KIT §6.2n-2 · kitActCols — SHORT ACT LISTS IN TWO COLUMNS (owner OD 01/12 ~22:00Z ruling 2, MAIN 220 order 22:05Z job 3; law 10 «long rows or 2 columns, picked by text»;
    canon overwrite of «one act card per line» in KIT §6.2n / §6.3 / §43 for act lists) =================
    Owner (verbatim): «cái chỗ ở cái ô tư trang á, cái việc á, mình có thể chia làm 2 cột được không? Mấy cái nút này nó cũng nhỏ gọn mà, nó đâu có cần thiết phải chia
@@ -121713,7 +122115,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="38090430ee32";window.CTM_BUILD=BUILD;
+const BUILD="75756688fcbe";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
