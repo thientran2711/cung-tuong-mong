@@ -77,3 +77,25 @@ LIVE e3831aa9 `QCARD-SCAN LOST 20 · kinds 2` (Sáng nay 18, Tin đồn trong cu
 dev/test/ui-tour-states/cap.js (from review/ui-tour-states-0112) fold + ipad, sections cnv,tabs: 46 / 58 shots, 0 page errors; header on a filled consort life reads the clock normally both sizes (tabs-001). The tool's «cnv» section takes no shots (it clears the selection cards), so the touched cung nữ frames (pre-selection Nội vụ phủ stage + header, selection-day top bar) are my own real-art shots (rv3-nvp/card-755/1180). Touched frames are the top bar and the stage of a place: no card / act-button / list layout changed. Shots outside git (scratchpad).
 816ab3e0 (FF of LIVE 918e1419), alone, 3510 s: `QUICKCHECK FAIL · CORE GATES FAIL · G4 96-noise-hygiene` — again only the LIVE j52.js:55 text-hygiene item (static: «new (not frozen) 1», identical on LIVE). Perf line: `render 640/601 ms, tab 1080/947, buổi 5842/5692, tasks>200ms 143/118` + absolute ceilings (day longTasks200 > 72, longTaskMaxMs 9549 > 5000) that the LIVE build also exceeds in the same runs. Perf new/live across my 3 runs: tasks>200ms 107/109, 142/126, 143/118 — noisy box, no gate on the ratio fired; the unit adds only O(1) work per render (hudClock, srvPendPlace) and a renderHUD per selection beat (selection days only, not the measured palace day). Flagged for the foreman, not counted as a fail.
 **VERDICT: PASS — review/f-psync-rv 816ab3e0, FF of LIVE 918e1419.**
+
+## REVIEW 12/02 — review/f-psync-2 c35ef35e (F-PSYNC-2: no «Về phòng» while unplaced) — FAIL (1 item, family)
+Order: F c5 (session_01UV1SziczcU5ExAMSnxjCuk). START_CTX of this seat ≈ 4 %; now ≈ 33 % (rollover at 44 %).
+Tested on a local merge c35ef35e onto review/f-psync-rv2 3d6cfd34 (built-only conflict, rebuilt; FF of LIVE ba9c62c8). Not pushed (FAIL).
+
+### What the branch does — PASS
+| Check | Fold 755x1000 | iPad 1180x820 |
+|---|---|---|
+| unplaced (cards up / no cards): homeWay()=null, #k3room hidden, no visible «Về phòng» button anywhere, Dư đồ [data-go=home] 0 | yes | yes |
+| k3RoomTap() + homeGo() while unplaced: S.place stays nvp | yes | yes |
+| OLD mid-selection save made on LIVE main, loaded on the merge: unplaced, no «Về phòng», place nvp | yes | yes |
+| consort life away (nvp): homeWay «Về phòng · 2 khắc» unchanged | yes | yes |
+| psync-header.js on the merge | ALL PASS (STATIC 0, new F-PSYNC-2 rows ok both sizes) | |
+Law 9: no new part (one gate + hidden flag). Every caller scanned (homeGo / homeWay / k3Home / «Về phòng» / data-go="home" in dev/build/j*.js): jk3 #k3room + k3RoomTap, jplrule homeGo, jstagehere chipGo + stay notice (read homeWay → off), j27 map focus (reads the DOM spot, none), jpm kpmArrive → k3Home (page switch only, no walk), jk3 KIT_SAMPLES §75 (kit sample page, not play). CHANGE.txt: a blank line now sits between two entries (only line 1 is read by buildinfo.py — harmless nit).
+
+### FAIL — the same dead «Về phòng» on PLACED cung nữ (law 3 + law 11 «every Về phòng entry point»)
+jplrule homeWay() returns null for every servant / Kính sự life by design («null = no walk at all (lãnh cung, servant / Kính sự modes)»), but jk3 k3Shell shows #k3room whenever alive (only the new homeUnplaced gate hides it). So a PLACED cung nữ standing anywhere but her room sees «Về phòng»; k3RoomTap → homeWay null → k3Home() (page flag only) → she does not move.
+Proof (iPad 1180x820, probe vp3: cnv life, selection done, place set to nvp): `#k3room` visible, label «Về phòng»; click → S.place stays «nvp». IDENTICAL on LIVE (main worktree, same probe) → pre-existing, same family as the owner's shot (plaque + dead tap).
+Fix asked (one rule, foreman picks the meaning):
+ (a) give the servant life a real way home in homeWay (her palace = srvMisHome / «home», same walk + spill rule as consorts), or
+ (b) hide #k3room (and every homeWay reader) whenever homeWay() is null AND she is away (generalise homeUnplaced to «no way home»).
+ Check the Kính sự / kc home-road life (mode «kc») the same way. psync-header (or a home-way test) must cover placed-away for srv (+kc) on both sizes.
