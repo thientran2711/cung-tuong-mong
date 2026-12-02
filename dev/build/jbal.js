@@ -137,7 +137,6 @@ Object.assign(BAL,{route:{
  ngDeath:50 /* roll: blood test lost (her or an NPC mother) = death (else cold palace) */,
  npcAlum:25 /* roll: an NPC mother (Tâm cơ under 55) puts alum in the bowl */,
  demandWin:{danh:5,th:5} /* she demands a rival's blood test and the blood does not mix */,
- demandFail:{sung:-10,danh:-8} /* she demands a rival's blood test and the blood mixes (false accusation) */,
  frame:{bac:-50,duc:-10} /* cost: have oil dropped in the rival's bowl */,
  alum:{bac:-20,duc:-4} /* cost: slip alum into her own bowl */,
  spy:{suc:-5} /* cost: spy on the accuser's bowl */,
@@ -147,8 +146,8 @@ Object.assign(BAL,{route:{
  npcNun:.8 /* % a month: a consort out of favour (out, no child, Sủng < 10) asks to take the veil (rtNpcMonth; was typed) */,
  heatW:[15,35,60,80] /* Lời ra tiếng vào: the cut points of its words (rtHeatW: Yên ắng < [0] ≤ Có kẻ xì xào < [1] … ≥ [3] Sắp vỡ lở) (review/one-core-arcs) */,
  seen:{rel:5} /* a rival who sees her with the man but likes her (thiện cảm ≥ aff) keeps quiet; thiện cảm +rel */,
- oan:{report:40,threat:25,ngWin:30,demand:40,frame:50} /* oán the rival takes: reported to Cung Chính ti / threatened / lost the blood test / her false
-   accusation of the rival's child / caught framing the rival */,
+ oan:{report:40,threat:25,demand:40,frame:50} /* oán the rival takes: reported to Cung Chính ti / threatened / her false
+   accusation of the rival's child / caught framing the rival (a failed blood-test accuser: BAL.ngh.back, E2-BACKLASH-PARITY) */,
  threatEv:2 /* evidence on the rival gained by threatening her (printed in the choice) */
 }});
 Object.assign(BAL,{orig:{ /* jorigins.js: Bac Dich (bd) origin numbers */

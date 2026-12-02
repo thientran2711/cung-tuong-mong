@@ -66,7 +66,7 @@ function h54Hoa(k,p,paid){const me=p===S;if(!paid)ap(p,H54.hoa);k.hW={kind:"hoa"
 function h54Titles(){let ev="";const D=h54Daus();const old=D.slice().sort((a,b)=>b[0].age-a[0].age)[0];
  for(const [k,p] of D){const q=p===queenP()||p===S&&S.rank>=7;let t=q||k.fond>=88?2:(old&&old[0]===k&&k.age>=12)||(k.fond>=72&&k.age>=10)?1:0;
   if(t>(k.hT||0)){k.hT=t;const d=t===2?5:3;if(h54Live(p))ap(p,{danh:d});const why=t===2?(q?"con của Hoàng hậu":"được Hoàng thượng hết mực yêu thương"):(old&&old[0]===k&&k.age>=12?"trưởng nữ của Hoàng thượng":"được Hoàng thượng yêu thương");
-   const line=`Thánh chỉ: phong ${h54Gn(k)} làm ${H54T[t]} (${why}).${h54Live(p)?` ${p===S?"Ngươi":p.name} Danh +${d}.`:""} `;if(p===S)ev+=`<span class="g">${line}</span>`;else log(line)}}
+   const line=`Thánh chỉ: phong ${h54Gn(k)} làm ${H54T[t]} (${why}).${h54Live(p)?lwOf(p,` ${p===S?"Ngươi":p.name} Danh +${d}.`):""} `;if(p===S)ev+=`<span class="g">${line}</span>`;else log(line)}}
  return ev}
 /* ---- arts: natural growth, tutors (paid with the stipend), mothers teaching; j53's Văn helps Thi and Kỳ ---- */
 function h54TeachG(p,k,a){return 4+((p.arts||{})[a]||0)}

@@ -55,7 +55,7 @@ A("thathu","Thả thú dữ làm hại dung nhan",{c:{bac:-BAL.actBac.thathu,get
  f:(a,t)=>{ap(a,{duc:-BAL.actDuc.thathu});/* review ag-all-2 r2 A5: the keeper's bạc only when the beast is loosed (econPayWin below) */a.schemes=(a.schemes||0)+1;const c=caught(a,t,false,"mua chuộc người giữ thú thả thú dữ vào cung "+NM(t));if(c)return c;
   if(!aRoll(tsbThuO(a,t),a)){const e=roll(50);if(e)/*evok: thathu act*/evA(t,a,BAL.eff.jtsb.evF);return `Con thú dữ lọt vào cung ${NM(t)} bị người canh chặn kịp, đuổi đi trước khi kịp gây chuyện${e?`; kẻ thả thú bị bắt, khai là người của ${NM(a)} (chứng cứ ${balSg(BAL.eff.jtsb.evF)})`:""}. `}
   econPayWin(a,"thathu",t,BAL.actBac.thathu);const sev=tsbSev();const L=tsbScar(t,sev,a);if(t===S){try{feedback("hit")}catch(e){}}
-  return `<span class="r">Một con thú dữ không rõ từ đâu lọt vào cung ${NM(t)}, làm tổn dung nhan ${NM(t)} (hủy dung ${L.n}): Sắc -${L.d} tới khi lành, ${sgOf(t,-L.sung)}, Danh -${L.danh}.</span> `}});
+  return lwOf(t,`<span class="r">Một con thú dữ không rõ từ đâu lọt vào cung ${NM(t)}, làm tổn dung nhan ${NM(t)} (hủy dung ${L.n}): ${lwOther(`Sắc -${L.d}`)} tới khi lành, ${sgOf(t,-L.sung)}, Danh -${L.danh}.</span> `)}});
 AOUT.thathu=["nàng bị hủy dung (vết cào 1 đến 3 nét), Sắc giảm tới khi lành",`thú bị đuổi đi; nàng có thể nắm ${balAb(BAL.eff.jtsb.evF)} chứng cứ`];
 try{ACTDOM.thathu="Mưu kế";if(typeof ACAUGHT!=="undefined")ACAUGHT.push("thathu")}catch(e){}
 
@@ -102,7 +102,7 @@ function tsbBulNpc(a,t,kind){/* an NPC target decides by the same odds (NPC rule
 
  if(r.n>=2&&(typeof chOK==="function"?chOK(t,a,"uh"):evG(t,a)>=1)&&npcWhy("bulTell",{a,t})){const q=queenP();if(q&&q!==a&&q!==t){/* STEP 4 O2 family: she brings the pieces of the ức hiếp charge (D4: its own pieces, not the total) and the Hoàng hậu punishes by that charge (chPunish: cấm túc + bồi bạc, her notice WHO / WHY / EVIDENCE) */const n=chHave(t,a,"uh");const or=tsbRepO(t,a);evA(t,a,-n,"uh");if(!roll(or)){oanAdd(a,t,BAL.eff.jtsb.go_2);return `${tsbCap(tsbNm(t))} đem chứng cứ trình Hoàng hậu, Hoàng hậu gạt đi. `}/* rv F1: the same odds as her «Báo lên» (tsbRepO) */const px=CHX;CHX={a:t,t:a,c:"uh",n};try{chPunish(a,"uh","bị trình Hoàng hậu theo chứng cứ",t)}finally{CHX=px}affAdd(q,t,BAL.eff.jtsb.tsbBulNpc);return `${tsbCap(tsbNm(t))} bị ${tsbNm(a)} ép nộp của nhiều lần, đem chứng cứ trình Hoàng hậu: ${tsbNm(a)} bị quở phạt. `}}
  if(aRoll(od,a)){const n=tsbTake(a,t,want2,kind);if(kind==="uyhiep")evA(a,t,BAL.eff.jtsb.evTsbBulNpc);oanAdd(t,a,BAL.eff.jtsb.tsbBulNpc_2);return `${tsbCap(tsbNm(t))} sợ ${tsbNm(a)}, đành nộp ${n}. `}
- if(aRoll(od,a)){ap(t,{danh:BAL.eff.jtsb.danhTsbBulNpc,suc:BAL.eff.jtsb.sucTsbBulNpc});oanAdd(t,a,BAL.eff.jtsb.tsbBulNpc_3);return `${tsbCap(tsbNm(t))} không chịu nộp, bị ${tsbNm(a)} làm nhục giữa đường: Danh ${balSg(BAL.eff.jtsb.danhTsbBulNpc)}, Sức ${balSg(BAL.eff.jtsb.sucTsbBulNpc)}. `}
+ if(aRoll(od,a)){ap(t,{danh:BAL.eff.jtsb.danhTsbBulNpc,suc:BAL.eff.jtsb.sucTsbBulNpc});oanAdd(t,a,BAL.eff.jtsb.tsbBulNpc_3);return lwOf(t,`${tsbCap(tsbNm(t))} không chịu nộp, bị ${tsbNm(a)} làm nhục giữa đường: Danh ${balSg(BAL.eff.jtsb.danhTsbBulNpc)}, Sức ${balSg(BAL.eff.jtsb.sucTsbBulNpc)}. `)}
  ap(a,{danh:BAL.eff.jtsb.danhBulRefuse});oanAdd(t,a,BAL.eff.jtsb.tsbBulNpc_4);evA(t,a,BAL.eff.jtsb.evTsbBulNpc_2);return `${tsbCap(tsbNm(t))} không chịu nộp của cho ${tsbNm(a)}, còn kể khắp nơi. `}
 
 /* ---------------- the planned harm: NPC -> anyone: scheduled with an omen (thathu, phonghoa) ---------------- */
