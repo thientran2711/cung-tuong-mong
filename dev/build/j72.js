@@ -56,12 +56,18 @@ function q72Host(k,X){if(!X||!X.A)return false;if(q72Home(X.A)===k&&["th","hh","
 function q72PlOk(k,X){try{if(k==="home"||!k)return true;if(!places().some(p=>p.k===k))return false;if(q72Host(k,X))return true;if(typeof accessOf!=="function")return true;const a=accessOf(S,k);return a.ok||a.kind==="hour"||/sáng/.test(a.why||"")}catch(x){return true}}
 function q72EmpNear(){try{if(S.where&&S.where.emp&&S.where.emp===S.place&&S.place!=="home")return true;return (S.nightLog||[]).some(w=>wk()-w<=1)}catch(e){return false}}
 /* relation tokens and changes, coloured explicitly */
-function q72Tok(a,n){if(!a||!n)return"";if(a.k==="hh")return (n>0?G72:R72)(`Hoàng hậu với ngươi ${n>0?"+":""}${n}`);
+/* EV-FACE-RESCAN-2 (law 3 + law 4): q72See = the dry run of q72Rel — Hoàng hậu = apply({hh}) (mood + pace + the Empress's own affAdd chain with
+   the daily ghét cap, jstatpace hhSee), a fallen consort = relAdd → affPreview, a household row (off / rsv) = its −100..100 clamp, the rest = j68 relSee.
+   q72Tok(a,n) prints that dry run before the tap (0 ⇒ no token); q72Rel returns the same number, and the logs AFTER the tap print it with raw=1. */
+function q72See(a,n){try{if(!a||!n)return n;if(a.k==="hh")return typeof spSee==="function"?Math.round(spSee("hh",n)):n;if(a.k==="fallen")return a.o&&typeof affPreview==="function"?affPreview(a.o,S,n):n;
+ if(a.k==="off"||a.k==="rsv"){const h=a.o||{};const v=h.af&&typeof h.af==="object"?h.af[key(S)]||0:0;return cl(v+n,-100,100)-v}if(a.k==="ak"||a.k==="fam")return 0;return typeof relSee==="function"?relSee(a.k==="ksp"?Object.assign({},a,{k:"eun"}):a,n):n}catch(e){return n}}
+function q72Tok(a,n,raw){if(!a||!n)return"";if(!raw){n=q72See(a,n);if(!n)return""}if(a.k==="hh")return (n>0?G72:R72)(`Hoàng hậu với ngươi ${n>0?"+":""}${n}`);
  if(a.k==="off")return (n>0?G72:R72)(`${a.o.name} thiện cảm với ngươi ${n>0?"+":""}${n}`);
  if(a.k==="fallen")return (n>0?G72:R72)(`${a.n} ${n>0?"thân":"mất thiện cảm"} ${n>0?"+":""}${n}`);
  if(a.k==="rsv")return (n>0?G72:R72)(`Thiện cảm ${a.n} với ngươi ${n>0?"+":""}${n}`);
- if(a.k==="ak"||a.k==="fam")return"";if(a.k==="ksp")return evRelTok(Object.assign({},a,{k:"eun"}),n);return evRelTok(a,n)}
-function q72Rel(a,n){if(!a||!n)return;try{if(a.k==="hh"){apply({hh:n});return}if(a.k==="off"){const h=a.o;h.af=h.af||{};h.af[key(S)]=cl((h.af[key(S)]||0)+n,-100,100);return}
+ if(a.k==="ak"||a.k==="fam")return"";if(a.k==="ksp")return evRelTok(Object.assign({},a,{k:"eun"}),n,1);return evRelTok(a,n,1)}
+function q72Rel(a,n){if(!a||!n)return 0;const d=q72See(a,n);q72Rel0(a,n);return d}
+function q72Rel0(a,n){try{if(a.k==="hh"){apply({hh:n});return}if(a.k==="off"){const h=a.o;h.af=h.af||{};h.af[key(S)]=cl((h.af[key(S)]||0)+n,-100,100);return}
  if(a.k==="fallen"){relAdd(S,a.o,n);return}if(a.k==="rsv"){const s=a.o;s.af=s.af||{};s.af[key(S)]=cl((s.af[key(S)]||0)+n,-100,100);return}if(a.k==="ak"||a.k==="fam")return;
  if(a.k==="ksp"){evRelDo(Object.assign({},a,{k:"eun"}),n);return}evRelDo(a,n)}catch(x){}}
 /* the nợ ân ledger: >0 they owe her, <0 she owes them */
@@ -99,7 +105,7 @@ function q72Txt(t,X){if(typeof t==="function"){try{t=t(X)}catch(e){t=""}}const s
 function q72StepPl(st,X){if(st&&st.plf){try{return st.plf(X)}catch(e){return null}}if(!st||!st.pl)return null;if(st.pl==="A")return q72Home(X.A);if(st.pl==="B")return q72Home(X.B);return st.pl}
 function q72Title(X){return q72Txt(X.T.t,X)}
 /* tokens of an outcome (for offer lines and the list) */
-function q72OutTok(o,X,which){if(!o)return[];const t=q72Fx(o.fx);if(o.r)t.push(q72Tok(X.A,o.r));if(o.rb&&X.B)t.push(q72Tok(X.B,o.rb));
+function q72OutTok(o,X,which,R){if(!o)return[];const t=q72Fx(o.fx);/* R = the real changes already made (q72End, after the tap) */if(R){if(R.r)t.push(q72Tok(X.A,R.r,1));if(R.rb&&X.B)t.push(q72Tok(X.B,R.rb,1))}else{if(o.r)t.push(q72Tok(X.A,o.r));if(o.rb&&X.B)t.push(q72Tok(X.B,o.rb))}
  const d=o.d==null?(which==="ok"?1:0):o.d;if(d)t.push(q72DTok(X.A,d));if(o.x)t.push(...[].concat(q72Txt(o.x,X)).map(s=>which==="ok"?G72(s):R72(s)));
  if(o.pun)t.push(R72("bị cấm túc 1–3 tháng"));if(o.ev){const E=o.ev==="B"?X.B:X.A;if(E)t.push(R72(`${E.n} nắm Chứng cứ về ngươi ${balSg(BAL.eff.j72.evQ72End)}`))/* previews: q72End */}if(o.cc&&typeof ccLine==="function")t.push(R72(ccLine(S)));return t.filter(Boolean)}
 function q72OkDef(X){return X.T.ok||{}}
@@ -156,7 +162,7 @@ PEND.q72o=pp=>{try{const x=pp.x;const X=q72X(x);if(!X)return null;const T=X.T;co
   const accX=`${est>=95?"":word(est)+" · "}${accG.length?`được ngay: ${accG.join(", ")} · `:""}${accK.length?`kèm ngay: ${accK.join(", ")} · `:""}thành: ${ok.join(", ")||"êm chuyện"} · hỏng: ${no.join(", ")}${bad.length?` · kèm: nếu bại lộ: ${bad.join(", ")}`:""}`;
   const decL=[q72Tok(X.A,dec)].filter(Boolean).concat(owe?[R72("nợ ân vẫn còn")]:[]);const decX=`giữ sức, không mắc thêm ân tình${decL.length?` · tốn: ${decL.join(", ")}`:""}`;/* sideq-trim: the loss is the asker's real regard (q72Rel); family-by-letter and princes have none → no invented «… phật ý» */
   const o=[{n:"Nhận lời",fx:{},x:accX,go:()=>{const q=q72();if(q.a.length>=Q72CFG.max){log("Ngươi đang bận quá nhiều việc, đành khất.");return}x.t0=wk();x.dl=wk()+(T.dl||6);q.a.push(x);q.n.acc++;if(T.acc)try{T.acc(X)}catch(e){}q72Enter(x,X);log(`Ngươi nhận lời ${q72Short(X.A)}: ${q72Title(X)}. Hạn ${T.dl||6} tuần. ${T.acc?q72Txt(T.accX||"",X):""}`)}},
-   {n:"Khéo từ chối",fx:{suc:BAL.cv.rest},x:decX,go:()=>{const q=q72();q.n.dec++;q72Rel(X.A,dec);log(`Ngươi khéo khước từ ${q72Short(X.A)} (${q72Title(X)}). ${q72Tok(X.A,dec)?plain(q72Tok(X.A,dec))+".":""}`)}}];
+   {n:"Khéo từ chối",fx:{suc:BAL.cv.rest},x:decX,go:()=>{const q=q72();q.n.dec++;const dd=q72Rel(X.A,dec);const tk=q72Tok(X.A,dd,1);log(`Ngươi khéo khước từ ${q72Short(X.A)} (${q72Title(X)}). ${tk?plain(tk)+".":""}`)}}];
   return{who:X.A.f,t:h,o}}catch(e){console.error(e);return null}};
 function q72Enter(x,X){const st=X.T.s[x.st];if(st&&st.w)x.wt=wk()+st.w}
 
@@ -165,20 +171,20 @@ function q72Go(x,X,to,txt){if(txt)x.log.push(txt);if(to==="stay")return;if(to===
 function q72End(x,res,X,late){const q=q72();const i=q.a.indexOf(x);if(i>=0)q.a.splice(i,1);X=X||q72X(x);
  if(!X){q.h.unshift({tid:x.tid,res:"gone",w:wk(),t:T72I[x.tid]?T72I[x.tid].t:"",n:""});q.h.length=Math.min(q.h.length,12);return""}
  const T=X.T;const o=res==="ok"?q72OkDef(X):res==="bad"?(T.bad||q72NoDef(X)):q72NoDef(X);let ev="";
- q72Ap(o.fx);if(o.r)q72Rel(X.A,o.r);if(o.rb&&X.B)q72Rel(X.B,o.rb);const d=o.d==null?(res==="ok"?1:0):o.d;if(d)q72DebtAdd(X.A,d);
+ q72Ap(o.fx);const RR={r:o.r?q72Rel(X.A,o.r):0,rb:o.rb&&X.B?q72Rel(X.B,o.rb):0};const d=o.d==null?(res==="ok"?1:0):o.d;if(d)q72DebtAdd(X.A,d);
  if(o.fn){try{ev+=o.fn(X,x)||""}catch(e){console.error(e)}}
  if(o.pun){try{punish(S,q72Txt(o.pun,X),1)}catch(e){}}
  if(o.ev){const E=o.ev==="B"?X.B:X.A;if(E&&(E.k==="rv"||E.k==="hh"))evA(E.o,S,BAL.eff.j72.evQ72End)}
  if(o.cc&&typeof ccStep==="function"){try{ev+=ccStep(S)||""}catch(e){}}
  if(res==="ok"&&o.ch&&T72I[o.ch])q.ch.push({tid:o.ch,at:wk()+4+R(5),rk:x.rk,ri:x.ri,bk:x.bk,bi:x.bi,p:x.p});
  q.n[res]=(q.n[res]||0)+1;
- const tok=q72OutTok(o,X,res==="ok"?"ok":"no").map(plain).join(", ");
+ const tok=q72OutTok(o,X,res==="ok"?"ok":"no",RR).map(plain).join(", ");
  const head=res==="ok"?`Xong việc ${q72Short(X.A)} nhờ (${q72Title(X)})`:res==="bad"?`<span class="r">Bại lộ:</span> việc ${q72Short(X.A)} nhờ (${q72Title(X)})`:`<span class="r">${late?"Lỡ hẹn":"Không thành"}:</span> việc ${q72Short(X.A)} nhờ (${q72Title(X)})`;
  let end=q72Txt(res==="ok"?T.okT:res==="bad"?T.badT:T.noT,X);
  if(!end&&res!=="bad"){const l=q72Tone(X,res==="ok"?"askOk":"askNo",res==="ok"?"q72:ok":"q72:no");if(l)end=`${X.A.n} ${l}${/[.”]$/.test(l)?"":"."}`}
  log(`${head}. ${end?end+" ":""}${tok?tok+".":""} ${ev}`.trim());
  q.h.unshift({tid:x.tid,res,w:wk(),t:q72Title(X),n:X.A.n,pn:q72PgN(X.A),f:X.A.f,lg:x.log.slice(-4),end,tok});if(q.h.length>12)q.h.length=12;
- if(late&&!window.__bot&&!quiet)Q.push({t:"Lỡ hẹn",btn:"Đã hiểu",who:X.A.f,h:`<p>Đã quá hạn việc ${q72Short(X.A)} nhờ: <b>${q72Title(X)}</b>.</p>${end?`<p>${end}</p>`:""}<p>${q72OutTok(o,X,"no").join(" · ")||"Không mất gì."}</p>`});
+ if(late&&!window.__bot&&!quiet)Q.push({t:"Lỡ hẹn",btn:"Đã hiểu",who:X.A.f,h:`<p>Đã quá hạn việc ${q72Short(X.A)} nhờ: <b>${q72Title(X)}</b>.</p>${end?`<p>${end}</p>`:""}<p>${q72OutTok(o,X,"no",RR).join(" · ")||"Không mất gì."}</p>`});
  return ev}
 /* one step act from the list: do-step (place, khắc, odds) or a branch option */
 function q72Why(x,X,st,o){if(S.dead)return"đã hết kiếp";if(Q.length)return"đang có việc chờ";if(S.out)return"đang ở lãnh cung";
@@ -216,7 +222,7 @@ function q72CallFx(a){const k=a.k;if(k==="emp")return{fx:{sung:3,an:2},t:"Hoàng
  if(k==="off")return{fx:{danh:2},rel:10,t:`${a.o.name} nói tốt cho ngươi ở triều`};if(k==="ak")return{fx:{danh:3},t:`${a.n} khen ngươi trước phụ hoàng`};if(k==="fam")return{fx:{bac:40},t:"nhà gửi bạc vào cho ngươi"};if(k==="fallen")return{fx:{mat:1},t:`${a.n} kể ngươi nghe những chuyện cũ trong cung`};return{fx:{danh:1},t:"người ấy giúp ngươi một việc nhỏ"}}
 function q72Debtors(){const q=q72();const L=[];for(const k in q.d){if(q.d[k]<=0)continue;const [kind,...r]=k.split(":");const id=r.join(":");const a=q72A(kind==="fam"?"fam":kind,kind==="rv"||kind==="hh"||kind==="fallen"||kind==="sv"||kind==="rsv"?+id:id||undefined);if(a)L.push([a,q.d[k],k])}return L}
 function q72Call(k){const q=q72();if(Q.length||!can(BAL.btn.q72.k))return;const e=q72Debtors().find(z=>z[2]===k);if(!e)return;const [a]=e;if(!evCooldown("q72call:"+k,Q72CFG.cdCall))return;
- const b=rsnap();spend(BAL.btn.q72.k);const r=q72CallFx(a);q72Ap(r.fx);if(r.gi&&typeof goodsGive==="function")goodsGive(S,r.gi,{from:"story",who:a.n});if(r.rel)q72Rel(a,r.rel);q.d[k]--;if(!q.d[k])delete q.d[k];log(`Ngươi nhờ ${a.n} trả ân: ${r.t}. ${q72Fx(r.fx).map(plain).join(", ")}${r.rel?", "+plain(q72Tok(a,r.rel)):""}. Nợ ân của ${q72Short(a)} với ngươi -1.`);resultShow(`Nhờ ${q72Short(a)} trả ân`,b,true);render()}
+ const b=rsnap();spend(BAL.btn.q72.k);const r=q72CallFx(a);q72Ap(r.fx);if(r.gi&&typeof goodsGive==="function")goodsGive(S,r.gi,{from:"story",who:a.n});const rr=r.rel?q72Rel(a,r.rel):0;q.d[k]--;if(!q.d[k])delete q.d[k];log(`Ngươi nhờ ${a.n} trả ân: ${r.t}. ${q72Fx(r.fx).map(plain).join(", ")}${rr?", "+plain(q72Tok(a,rr,1)):""}. Nợ ân của ${q72Short(a)} với ngươi -1.`);resultShow(`Nhờ ${q72Short(a)} trả ân`,b,true);render()}
 /* she asks around at the place she stands: someone here may need help */
 function q72Ask(){const q=q72();if(Q.length||!can(BAL.btn.q72.k)||!q72On())return;if(evCooldownLeft("q72ask",Q72CFG.cdAsk)>0)return;evCooldown("q72ask",Q72CFG.cdAsk);
  const b=rsnap();spend(BAL.btn.q72.k);let x=null;if(q72CanOffer(true))x=q72Choose(q72Cands(S.place),S.place);
@@ -347,7 +353,7 @@ window.q72Bot=function(){if(!S||S.dead||Q.length||!q72On())return false;const q=
  T7("th_kinh_om","craft",{r:"th",rf:()=>thIll(),t:"Chép kinh cầu an khi Thái hậu lâm bệnh",h:X=>`“Ai gia mắc ${thIllN()} đã mấy hôm, đêm nằm không yên. {Goi} chép cho ai gia một quyển kinh Dược Sư.”`,dl:5,
   s:[G("home","Chép kinh Dược Sư","tai",55,2,{suc:-6}),G("A","Dâng kinh, ngồi hầu Thái hậu","duc",80,1)],ok:{fx:{duc:2,th:4},r:6},no:{r:-5}});
  T7("hh_hau_th","social",{r:"hh",rf:()=>thIll(),t:"Chia phiên hầu Thái hậu cùng Hoàng hậu",h:"“Thái hậu ốm, bổn cung hầu mấy đêm liền đã kiệt sức. {Goi} chia phiên với bổn cung.”",dl:3,
-  s:[G("tn","Hầu Thái hậu một đêm (chỉ buổi tối)","y",70,2,{suc:-8},"r",{bu:B4L,pass:1})],ok:{fx:{th:5},r:8,fn:X=>roll(35)?easeTH():""},no:{r:-5},tr:"Hầu bệnh chu đáo có thể làm bệnh Thái hậu nhẹ đi (khoảng một phần ba)."});
+  s:[G("tn","Hầu Thái hậu một đêm (chỉ buổi tối)","y",70,2,{suc:-8},"r",{bu:B4L,pass:1})],ok:{fx:{th:5},r:8,fn:X=>roll(BAL.odb.j72.rlFn)?easeTH():""},no:{r:-5},tr:"Hầu bệnh chu đáo có thể làm bệnh Thái hậu nhẹ đi (khoảng một phần ba)."});
  T7("emp_om","social",{r:"doc",rf:()=>empIll(),t:"Hầu thuốc khi long thể bất an",h:X=>`“Hoàng thượng mắc ${illN(S.emp)}, không chịu uống thuốc của thần. {Nc} được ngài thương, xin hầu ngài uống thuốc.”`,dl:3,
   s:[G("home","Sắc lại thuốc cho dễ uống","y",60,1),G("",`Hầu Hoàng thượng uống thuốc`,"sung",65,1,{},"r",{emp:1,pl:null})],ok:{fx:{sung:4,an:2},r:6,fn:easeEmp,x:"long thể nhẹ đi một bậc"},no:{r:-4}});
  T7("emp_kinh_th","craft",{r:"th",rf:()=>empIll(),t:"Chép kinh cầu an cho Hoàng thượng",h:"“Hoàng thượng ốm, ai gia lòng như lửa đốt. Các phi tần đều phải chép kinh cầu an, {goi} cũng vậy.”",dl:4,
@@ -355,7 +361,7 @@ window.q72Bot=function(){if(!S||S.dead||Q.length||!q72On())return false;const q=
  T7("rv_thuoc","craft",{r:"rv",rf:v=>ill(v),t:"Xin thuốc cho {A} đang mắc bệnh",h:X=>`“{Xung} mắc ${illN(X.A.o)} mấy hôm, người của {xung} xin thuốc mãi không được. {Goi} xin giúp {xung} ở Thái y viện.”`,dl:3,
   s:[G("tyv","Xin thuốc ở Thái y viện","danh",75,1,{bac:-15}),G("A","Mang thuốc sang cung {A}","",100,1)],ok:{r:12,fn:X=>ease(X.A.o,X.A.n),x:"bệnh của nàng nhẹ đi một bậc"},no:{r:-5}});
  T7("rv_tham_om","social",{r:"rv+",b:"rv",bf:o=>ill(o),t:"Cùng {A} thăm {B} đang ốm",h:X=>`“{B} mắc ${illN(X.B.o)}, chẳng ai đến thăm. {Goi} đi cùng {xung} nhé, mang ít thuốc bổ.”`,dl:3,
-  s:[G("home","Chuẩn bị thuốc bổ","y",80,1,{bac:-10}),G("B","Thăm {B}","duc",85,1)],ok:{r:6,rb:10,fn:X=>{relAdd(X.A.o,X.B.o,BAL.eff.j72.fn);return roll(30)?ease(X.B.o,X.B.n):""}},no:{r:-4},tr:"Thuốc bổ có thể làm bệnh của nàng nhẹ đi (khoảng một phần ba)."});
+  s:[G("home","Chuẩn bị thuốc bổ","y",80,1,{bac:-10}),G("B","Thăm {B}","duc",85,1)],ok:{r:6,rb:10,fn:X=>{relAdd(X.A.o,X.B.o,BAL.eff.j72.fn);return roll(BAL.odb.j72.rlFn_2)?ease(X.B.o,X.B.n):""}},no:{r:-4},tr:"Thuốc bổ có thể làm bệnh của nàng nhẹ đi (khoảng một phần ba)."});
  T7("th_tham","social",{r:"th",b:"rv",bf:o=>ill(o),t:"Thay Thái hậu thăm {B} đang ốm",h:X=>`“{B} mắc ${illN(X.B.o)}. Ai gia mỏi chân, {goi} thay ai gia mang thuốc sang.”`,dl:3,
   s:[G("tyv","Lấy thuốc ở Thái y viện","",100,1),G("B","Thăm {B}","duc",85,1)],ok:{r:5,rb:10,d:0,fn:X=>ease(X.B.o,X.B.n),x:"bệnh của {B} nhẹ đi một bậc"},no:{r:-4}});
  T7("hh_om","social",{r:"hh",rf:o=>ill(o),t:"Hầu thuốc khi Hoàng hậu ốm",h:X=>`“Bổn cung mắc ${illN(X.A.o)}, người hầu vụng về. {Goi} có lòng thì sang hầu thuốc giúp bổn cung.”`,dl:3,
@@ -496,7 +502,7 @@ window.q72Bot=function(){if(!S||S.dead||Q.length||!q72On())return false;const q=
  T7("lc_ao","pro",{r:"fallen",w:c=>["Thu","Đông"].includes(c.sea)?2:0,t:"Mang áo ấm vào lãnh cung cho {A}",h:"“Gió lạnh lùa qua song cửa Trường Môn viện. Nếu còn chút tình xưa, xin gửi cho ta tấm áo bông.”",dl:4,
   s:[G("home","Chuẩn bị áo bông","",100,1,{bac:-15}),G("lc","Mang áo vào lãnh cung","tamco",55,1,{},"b")],ok:{fx:{duc:4},r:15,fn:X=>{ap(X.A.o,{suc:BAL.eff.j72.sucFn_3});return lwOf(X.A.o,`${X.A.n} Sức ${balSg(BAL.eff.j72.sucFn_3)}.`)}},no:{r:-5},bad:{fx:{danh:-3,th:-3}},badT:"Người gác bắt gặp, chuyện đến tai Thái hậu."});
  T7("lc_thu","risk",{r:"fallen",rf:v=>(v.rel||0)>=0,t:"Chuyển thư kêu oan của {A} lên Hoàng thượng",h:"“Ta bị đày vào đây, không ai nghe ta nói. Nếu còn thương ta, chuyển giúp bức thư này đến tay Hoàng thượng.”",dl:4,
-  s:[G("lc","Nhận thư ở lãnh cung","tamco",60,1,{},"b"),G("","Dâng thư lên Hoàng thượng","sung",40,1,{},"e",{emp:1})],ok:{r:20,d:2,fn:X=>{if(roll(25)&&roomFor("consort")&&coldStayOk(X.A.o)){coldFree(X.A.o);return `Hoàng thượng đọc thư, cho ${X.A.n} ra khỏi lãnh cung.`}return "Hoàng thượng đọc thư, im lặng hồi lâu."},x:"có thể (khoảng một phần tư) Hoàng thượng tha nàng ra"},no:{r:-5,fx:{sung:-2}},bad:{fx:{danh:-3,th:-3}},badT:"Người gác bắt gặp ngươi ra vào lãnh cung."});
+  s:[G("lc","Nhận thư ở lãnh cung","tamco",60,1,{},"b"),G("","Dâng thư lên Hoàng thượng","sung",40,1,{},"e",{emp:1})],ok:{r:20,d:2,fn:X=>{if(roll(BAL.odb.j72.rlFn_3)&&roomFor("consort")&&coldStayOk(X.A.o)){coldFree(X.A.o);return `Hoàng thượng đọc thư, cho ${X.A.n} ra khỏi lãnh cung.`}return "Hoàng thượng đọc thư, im lặng hồi lâu."},x:"có thể (khoảng một phần tư) Hoàng thượng tha nàng ra"},no:{r:-5,fx:{sung:-2}},bad:{fx:{danh:-3,th:-3}},badT:"Người gác bắt gặp ngươi ra vào lãnh cung."});
  T7("ak_me","social",{r:"ak",rf:(k,z)=>!!z.mom&&(k.fond||50)<40,t:"Chuyển lời {A} xin lỗi mẫu thân",h:X=>`“Con lỡ lời làm mẫu thân (${X.A.mom.name}) giận, mấy hôm nay không cho con vào thỉnh an. {Nc} nói giúp con một lời.”`,dl:3,
   s:[G("",X=>`Sang cung ${X.A.mom.name} nói giúp`,"tai",55,1,{},"r",{plf:X=>q72Home({k:"rv",o:X.A.mom})})],ok:{fx:{danh:1},fn:X=>{X.A.o.fond=cl((X.A.o.fond||40)+BAL.eff.j72.fondFn,0,100);relAdd(S,X.A.mom,BAL.eff.j72.fn_7);return `${X.A.n} và mẫu thân làm lành (quyến luyến ${balSg(BAL.eff.j72.fondFn)}); ${X.A.mom.name} thân với ngươi ${balSg(BAL.eff.j72.fn_7)}.`},x:`mẹ con nàng làm lành (${balSg(BAL.eff.j72.fondFn)})`},no:{}});
 
@@ -516,7 +522,7 @@ window.q72Bot=function(){if(!S||S.dead||Q.length||!q72On())return false;const q=
  T7("dt_che","love",{r:"svm",rf:s=>!!loverOf(s)&&liveRivals(true).some(v=>(v.evm&&v.evm.me)>0),t:"Che chuyện tình của {A}",h:"“Có người đang dò chuyện riêng của cung mình, nô tỳ sợ chuyện của nô tỳ bị lôi ra làm cớ hại {N}. {Nc} dạy nô tỳ phải làm sao.”",dl:3,
   s:[C("Chuyện của {A}",O("Bảo hai người tạm thôi gặp nhau một thời gian",{r:-4,w:{tamco:1}}),O("Lo lót người tuần đêm giữ kín",{c:{bac:-20},r:8}))],ok:{r:8},no:{r:-4}});
  T7("xc_mai","love",{r:"svm",rf:s=>(s.age||0)>=24&&!s.lover&&!s.q72fi,b:"man:thị vệ",t:"Mai mối {A} với {B}",h:X=>`“Nô tỳ năm nay ${X.A.o.age}, sắp đến tuổi xuất cung mà chưa có ai. Nô tỳ thầm để ý {B}. {Nc} dò ý giúp nô tỳ.”`,dl:4,
-  p:X=>({tru:!(X.B.o.trysts>0)&&roll(70)}),s:[G("B","Dò ý {B}","tai",55,1),C(X=>X.p.tru?"Ngươi biết sự thật: {B} cũng có ý với {A}":"Ngươi biết sự thật: {B} không có ý với {A}",O("Báo thật cho {A}",{}))],
+  p:X=>({tru:!(X.B.o.trysts>0)&&roll(BAL.odb.j72.rlTru)}),s:[G("B","Dò ý {B}","tai",55,1),C(X=>X.p.tru?"Ngươi biết sự thật: {B} cũng có ý với {A}":"Ngươi biết sự thật: {B} không có ý với {A}",O("Báo thật cho {A}",{}))],
   ok:{r:10,fn:X=>{if(X.p.tru){X.A.o.q72fi=X.B.o.id;return `${X.A.n} và ${X.B.n} thành đôi hẹn ước.`}return ""},ch:"xc_uoc"},no:{r:-3}});
  T7("xc_uoc","love",{fu:1,r:"svm",rf:s=>!!fiM(s),t:"Xin Tổng quản ghi hẹn ước cho {A}",h:X=>`“${fiM(X.A.o).name} muốn đợi nô tỳ đến ngày xuất cung rồi cưới. {Nc} xin Tổng quản ghi tên cho hai người được không ạ?”`,dl:6,
   s:[G("ksp","Xin Tổng quản ghi hẹn ước","danh",55,1,{bac:-20})],ok:{r:20,fx:{duc:2},fn:X=>{const m=fiM(X.A.o);if(m)m.af=(m.af||0)+5;return m?`${m.name} cảm kích ngươi.`:""}},no:{r:-6}});
@@ -597,7 +603,7 @@ window.q72Bot=function(){if(!S||S.dead||Q.length||!q72On())return false;const q=
  T7("fam_cn","fam",{r:"rsv",rf:(s,z)=>S.origin.k==="cn"&&(s.loyal||50)<BAL.loy.mid,t:"Đồng liêu cũ ở Càn Thanh cung nhờ giúp",h:X=>`“{Goi} còn nhớ nô tỳ không? Ngày trước hai ta cùng bưng trà ở Càn Thanh cung. Giờ nô tỳ hầu ${X.A.own.name}, bị mắng suốt; {goi} nể tình cũ, xin Tổng quản thưởng cho nô tỳ chút ít.”`,dl:4,
   s:[G("ksp","Xin Tổng quản","danh",55,1,{bac:-15})],ok:{r:18,fx:{mat:1}},no:{r:-6}});
  T7("fam_ch","fam",{r:"th",rf:()=>S.origin.k==="ch",b:"rvk",bf:o=>liveRivals(true).some(u=>u!==o&&aff(u,o)<netTh(u,"ky")),t:"Thái hậu (cô ngươi) nhờ che chở {B}",h:"“{B} là con nhà thế giao với họ nhà ai gia. Nó hiền quá, bị người ta bắt nạt. Con là cháu ai gia, để mắt giúp nó.”",dl:5,
-  s:[G("B","Sang thăm {B}","",90,1),G("home","Mời {B} sang chơi, dạy nàng phòng thân","tamco",65,1)],ok:{r:8,rb:12,fn:X=>{ap(X.B.o,{tamco:BAL.eff.j72.tamcoFn});return lwOf(X.B.o,`${X.B.n} Tâm cơ ${balSg(BAL.eff.j72.tamcoFn)}.`)}},no:{r:-5}});
+  s:[G("B","Sang thăm {B}","",90,1),G("home","Mời {B} sang chơi, dạy nàng phòng thân","tamco",65,1)],ok:{r:8,rb:12,fn:X=>{const b0=+X.B.o.tamco||0;ap(X.B.o,{tamco:BAL.eff.j72.tamcoFn});/* D-BIND-FIX RV-D-40: B's own paced rise (her pace, not the player's) = the real change */return lwOf(X.B.o,`${X.B.n} Tâm cơ ${balSg(Math.round((+X.B.o.tamco||0)-b0))}.`)}},no:{r:-5}});
  T7("fam_thd","fam",{r:"fam",rf:()=>S.origin.k==="thd",t:"Thư cha: xin sách cho trường làng",h:"“Con ơi, trường làng ta thiếu sách đã lâu. Cha nghe nói trong cung có kho sách thừa. Con xin giúp cha mấy bộ.”",dl:5,
   s:[G("","Xin Hoàng thượng ban sách","tai",55,1,{},"r",{emp:1})],ok:{fx:{duc:3,danh:3}},no:{}});
  T7("fam_td","fam",{r:"fam",rf:()=>S.origin.k==="td"&&S.bac>=50,t:"Tin nhà: người hầu cũ của nhà ngươi túng quẫn",h:"“Tiểu thư, lão bộc ngày trước của nhà ta nay già yếu ở Giang Nam, không còn ai thân thích. Tiểu thư còn nhớ ông thì gửi chút bạc.”",dl:5,

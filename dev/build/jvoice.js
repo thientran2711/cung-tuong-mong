@@ -37,11 +37,25 @@ function mood(sw,lw,sp,ls,o){if(o&&o.m)return o.m;const b=V();let n=null;
   try{if(lw.me){if(sw.k==="emp")n=(S.sung||0)-b.sungMid;else if(sw.k==="th")n=(S.th||0)-b.favMid;else if(sw.k==="hh")n=(S.hh||0)-b.favMid;else if(sw.o)n=aff(sw.o,S)}
    else if(sw.me&&lw.o)n=aff(S,lw.o);else if(sw.o&&lw.o)n=aff(sw.o,lw.o)}catch(e){}
   if(n==null)return"cool";return n>=b.warm?"warm":n<=b.cold?"cold":"cool"}
+/* D-PLAY-B B53 (law 6b who-knows-whom): the cung nữ's NAME is spoken only by one who really knows it — her own chủ, a consort who knows her (j61
+   npcKnows), Hoàng thượng once he has noticed her (Sủng > 0 or a night: S.srv.fav), Thái hậu once she has her favour; her colleagues (cung nữ,
+   thái giám) keep her name. Anyone else calls her «ngươi» (LIVE: «Chỉ là trẫm thấy Thạch Bạch Lộ lạ mặt» — a stranger named in full) */
+function knowsMaid(sp){try{const s=who(sp);if(!/^(emp|th|hh|con)$/.test(s.k))return true;if(typeof srvM==="function"&&sp===srvM())return true;
+  if(s.k==="emp")return (S.sung||0)>0||!!(S.srv&&S.srv.fav);if(s.k==="th")return (S.th||0)>0;
+  if(sp&&typeof sp==="object"&&typeof npcKnows==="function"&&(rivals||[]).includes(sp))return npcKnows(sp,S);return false}catch(e){return true}}
+/* D-PLAY-B B52 (law 6b + OD 29/11 «never ??? — unknown = role word»): a servant / eunuch / official whose NAME she does not know (j61 k61Named) is
+   never called by that name in a quote — the line would print the stranger mask «Tổng quản thái giám ???, nô tỳ…» — but by the word the palace
+   uses (VANPHONG 2.2): thái giám «công công», ma ma «ma ma», cung nữ «tỷ tỷ» (from a servant) / «ngươi» (from a master), thái y «thái y»,
+   quan «đại nhân», nam nhân by the role she sees (j61 k61RoleW, the k61Desc source: «vương gia», «thái y», «thị vệ», «sứ thần», «họa sư», «nhạc sư»;
+   D-PLAY-B-FIX RV-D-29 FAIL 2), «công tử» only for a man with no role. Only a real person of the world is checked (k61All); "" = she knows the name, keep it. */
+function unnamedAddr(sw,ls){try{if(!ls||typeof ls!=="object"||ls===S||typeof k61Named!=="function"||!k61All().includes(ls)||k61Named(ls))return"";const k=k61Kind(ls);
+  if(k==="tq"||k==="eun")return"công công";if(k==="mama")return"ma ma";if(k==="phys")return"thái y";if(k==="off")return"đại nhân";if(k==="man")return(typeof k61RoleW==="function"&&k61RoleW(ls))||"công tử";
+  if(k==="maid")return /^(srv|eun|guard)$/.test(sw.k)?"tỷ tỷ":"ngươi";return"ngươi"}catch(e){return""}}
 function kAddr(sp,ls,o){o=o||{};const s=who(sp),l=who(ls),m=mood(s,l,sp,ls,o),T=title(l);let goi="",xung="";
   /* listener: the three above */
   if(l.k==="emp")goi="Hoàng thượng";else if(l.k==="th")goi=s.k==="emp"?"mẫu hậu":"Thái hậu";
   else if(l.k==="hh"&&!(s.k==="emp"||s.k==="th"))goi="Hoàng hậu nương nương";
-  else if(l.k==="srv"||l.k==="eun"||l.k==="off"||l.k==="guard")goi=o.name||l.name||"ngươi";
+  else if(l.k==="srv"||l.k==="eun"||l.k==="off"||l.k==="guard")goi=(o.name&&o.name!==l.name?o.name:"")||(l.me&&!knowsMaid(sp)?"ngươi":unnamedAddr(s,ls))||l.name||"ngươi";
   else{/* a consort (the player, a rival, the Empress heard by Emperor / Thái hậu) */
     const H=l.k==="hh";
     /* owner 16/11 ~21:05Z (verbatim rule, OD): Hoàng thượng calls a consort ONLY "nàng" (low Sủng) or "ái phi" (Sủng >= BAL.voice.aiPhi) —
@@ -83,7 +97,7 @@ const TAG=/^\[([a-z,]+)\]\s*/;
 function fits(line,band){const m=TAG.exec(line);return !m||m[1].split(",").includes(band)}
 const untag=x=>String(x).replace(TAG,"");
 function older(a,b){try{return (a&&a.age||0)>=(b&&b.age||0)}catch(e){return true}}
-function kSay(sp,ls,s,o){if(s==null)return s;s=String(s);if(!/\{(?:[Gg]oi|[Xx]ung|[Tt]en)\}/.test(s))return s;const a=kAddr(sp,ls,o);
+function kSay(sp,ls,s,o){if(s==null)return s;s=String(s);if(!/\{(?:[Gg]oi|[Xx]ung|[Tt]en)\}/.test(s))return s;const a=(typeof window!=="undefined"&&window.kAddr||kAddr)(sp,ls,o);/* the exported core, so a later wrap (jnseq §5 pre-edict register) reaches every kSay line */
   return s.replace(/\{goi\}/g,a.goi).replace(/\{Goi\}/g,cap(a.goi)).replace(/\{xung\}/g,a.xung).replace(/\{Xung\}/g,cap(a.xung)).replace(/\{ten\}/g,a.ten).replace(/\{Ten\}/g,cap(a.ten))}
 /* ---- VOICE BY TÍNH TÌNH (owner 17/11 06:05Z): kTone(x) → the Tính tình nết of a person, or null (an unnamed servant).
    The Emperor / Thái hậu are mapped by BAL.voice.tone; a male-only nết by BAL.voice.tone.alias. Never draws a nết for a nameless literal. ---- */

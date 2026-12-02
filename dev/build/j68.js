@@ -38,7 +38,11 @@ function A6(kind,id){try{
  if(kind==="man"){const m=(S.men||[]).find(x=>x.id===id);if(!m)return null;return{o:m,n:m.name,f:pMan(m),k:"man"}}
 }catch(x){}return null}
 /* relation tokens and effects, coloured explicitly (never through the 'nàng' heuristic) */
-function relTok(a,n){if(!a||!n)return"";const nm=a.k==="th"?"Thái hậu với ngươi":a.k==="emp"?"Sủng":a.n;
+/* EV-FACE-RESCAN-2 (law 3 + law 4, whole relation-token family j68 relTok / j72 q72Tok): a token BEFORE the tap prints the dry run of the
+   real change — Thái hậu = apply({th}) (mood + pace, spSee), a consort's fall = relAdd → affAdd(her, me) (daily ghét cap, affPreview) — so a cap that
+   takes 0 today shows nothing instead of a number the tap never takes. Direct writes (servant, kid, man, doctor, eunuch) land as written. */
+function relSee(a,n){try{if(!a||!n)return n;if(a.k==="th")return typeof spSee==="function"?Math.round(spSee("th",n)):n;if(a.k==="rv"&&n<0&&a.o&&typeof affPreview==="function")return affPreview(a.o,S,n);if(a.k==="man")return Math.round(n/2)/* relDo: af += n/2 */;return n}catch(e){return n}}
+function relTok(a,n,raw){if(!a||!n)return"";if(!raw){n=relSee(a,n);if(!n)return""}const nm=a.k==="th"?"Thái hậu với ngươi":a.k==="emp"?"Sủng":a.n;
  if(a.k==="rv")return n>0?G6(`${nm} ${pvQuy(a.o,n,"thiện cảm")}`):R6(`${nm} thiện cảm ${n}`);
  if(a.k==="sv"||a.k==="maid")return (n>0?G6:R6)(`Thiện cảm ${nm} ${n>0?"+":""}${n}`);
  if(a.k==="kid")return (n>0?G6:R6)(`${nm} quyến luyến ${n>0?"+":""}${n}`);
@@ -46,9 +50,9 @@ function relTok(a,n){if(!a||!n)return"";const nm=a.k==="th"?"Thái hậu với n
  if(a.k==="th")return (n>0?G6:R6)(`Thái hậu với ngươi ${n>0?"+":""}${n}`);
  if(a.k==="emp")return (n>0?G6:R6)(`Sủng ${n>0?"+":""}${n}`);
  if(a.k==="doc"||a.k==="eun")return (n>0?G6:R6)(`${nm} ${n>0?"nể ngươi":"mếch lòng"} ${n>0?"+":""}${n}`);return""}
-function relDo(a,n){if(!a||!n)return;try{
+function relDo(a,n){if(!a||!n)return 0;const d=relSee(a,n);try{
  if(a.k==="rv")relAdd(S,a.o,n);else if(a.k==="sv"||a.k==="maid")a.o.loyal=cl((a.o.loyal||0)+n,0,100);else if(a.k==="kid")a.o.fond=cl((a.o.fond||0)+n,0,100);
- else if(a.k==="man")a.o.af=(a.o.af||0)+Math.round(n/2);else if(a.k==="th")apply({th:n});else if(a.k==="emp")apply({sung:n});else if((a.k==="doc"||a.k==="eun")&&a.o){a.o.af=a.o.af||{};if(typeof a.o.af==="object")a.o.af.me=(a.o.af.me||0)+n}}catch(x){}}
+ else if(a.k==="man")a.o.af=(a.o.af||0)+d;else if(a.k==="th")apply({th:n});else if(a.k==="emp")apply({sung:n});else if((a.k==="doc"||a.k==="eun")&&a.o){a.o.af=a.o.af||{};if(typeof a.o.af==="object")a.o.af.me=(a.o.af.me||0)+n}}catch(x){}return d}
 function fx6(o){return Object.entries(o||{}).filter(([k,v])=>v&&(NAMES[k]||k==="an")).map(([k,v])=>{const n=k==="an"?"Ân tình":NAMES[k];const vv=k==="sung"?sg(v):v;return (vv>0?G6:R6)(k==="sung"?sgStat(v,n)/* SG-CARD marker */:statTxt(k,vv,n))})}
 function ap6(o){o=Object.assign({},o||{});if(o.an){S.an=cl((S.an||0)+o.an,0,100);delete o.an}apply(o)}
 /* one choice. s: {c immediate fx, p odds, w/l fx on success/fail, r/lr [[actor,n]] relation on success/fail, wt/lt/k extra tokens, ok/no callbacks, wl/ll log lines} */
@@ -172,7 +176,7 @@ function evMissed(m){try{const ak=evActorKey(m)||"";const v=ak.startsWith("r:")?
   if(v&&v.alive&&typeof affAdd==="function"&&BAL.e68miss)affAdd(v,S,-BAL.e68miss.aff);
   try{log(line)}catch(e){}try{if(typeof kitNotice==="function")kitNotice({id:"e68miss:"+ak+":"+wk(),line})}catch(e){}}catch(e){console.error("evMissed",e)}}
 function evRelease(){if(!S||S.dead||Q.length||S.mg||!EVHOLD.length)return;const sc=evS();const now=wk();EVHOLD=EVHOLD.filter(h=>{if(now-h.at>E68S.stale||!e68Fits(h.m)){if(now-h.at>E68S.stale)evMissed(h.m);else evDropInfo(h.m);return false}return true});
- if(!EVHOLD.length||sc.bk===bk6()||(sc.day===now&&sc.dn>=E68S.day)||!roll(65))return;const h=EVHOLD.shift();h.m.__held=1;Q.push(h.m);showModal()}
+ if(!EVHOLD.length||sc.bk===bk6()||(sc.day===now&&sc.dn>=E68S.day)||!roll(BAL.odb.j68.rlEvRelease))return;const h=EVHOLD.shift();h.m.__held=1;Q.push(h.m);showModal()}
 (function(){const s0=showModal;showModal=function(){try{evGate()}catch(x){console.error(x)}return s0.apply(this,arguments)}})();
 /* flight-e68-season: a pending j68 card rebuilt from a save (deserQ) must still fit its template now (else dropped, as a stale hold) */
 (function(){if(typeof deserQ!=="function")return;const d0=deserQ;deserQ=function(){const r=d0.apply(this,arguments);try{return Array.isArray(r)?r.filter(m=>e68Fits(m)):r}catch(e){return r}}})();

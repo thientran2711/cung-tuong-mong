@@ -86,10 +86,11 @@ if(typeof luxOf==="function"){const lx0=luxOf;luxOf=function(p){const x=lx0.appl
 function petSniffO(t){let b=0,P0=null;for(const P of tsbPets(t)){const T=petT(P);if(!T.sniff||!petOk(P)||(P.sn||-99)>tsbWk()-8)continue;const o=Math.round(T.sniff*(P.care>=60?1:.7));if(o>b){b=o;P0=P}}return[b,P0]}
 function petSniff(a,t){if(!t)return"";const [o,P]=petSniffO(t);if(!P||!roll(o))return"";P.sn=tsbWk();try{PETSTAT.sniff++}catch(e){}const T=petT(P);
  return `<span class="${t===S?"g":"n"}">Món ăn dâng lên cho ${NM(t)} vừa đặt xuống, ${T.n.replace(/^./,c=>c.toLowerCase())} đánh hơi rồi xù lông, nhất định không chịu lại gần; ${t===S?"ngươi":NM(t)} sinh nghi, sai đổ đi. Mưu hại qua đồ ăn không thành.</span> `}
-function petWrapAct(k,cost){try{const A0=ACT[k];if(!A0||A0.__pet)return;const f0=A0.f;A0.f=function(a,t){try{const m=petSniff(a,t);if(m){cost(a);return m}}catch(e){}return f0.apply(this,arguments)};A0.__pet=1}catch(e){}}
-petWrapAct("poison",a=>{a.schemes=(a.schemes||0)+1;ap(a,{duc:-10})});
-petWrapAct("slowpoison",a=>{a.schemes=(a.schemes||0)+1;ap(a,{bac:-40})});
-petWrapAct("kpoison",a=>{a.schemes=(a.schemes||0)+1;ap(a,{duc:-20})});
+function petWrapAct(k,cost){try{const A0=ACT[k];if(!A0||A0.__pet)return;const f0=A0.f;A0.f=function(a,t){try{const m=petSniff(a,t);if(m){cost(a,t);return m}}catch(e){}return f0.apply(this,arguments)};A0.__pet=1}catch(e){}}
+/* D-DATA-D-FIX (RV-D-36 FAIL 1, law 3/4/11): a sniffed scheme pays what its card face shows, from the one core — this wrapper is OUTSIDE jecon, so the target-priced part is paid here (actBac = econSchemePrice incl. rank/guard mul + her frozen price) */
+petWrapAct("poison",(a,t)=>{a.schemes=(a.schemes||0)+1;ap(a,{bac:-actBac("poison",a,t),duc:-BAL.actDuc.poison})/* + the thạch tín bạc (jbal2 BAL.poisonBac, priced by jecon) the face shows */});
+petWrapAct("slowpoison",(a,t)=>{a.schemes=(a.schemes||0)+1;ap(a,{bac:-actBac("slowpoison",a,t)})});
+petWrapAct("kpoison",a=>{a.schemes=(a.schemes||0)+1;ap(a,{duc:BAL.eff.j8.kpoisonCost})});
 /* guard: sneaking into her palace (plant items, musk) is harder with a watchdog (thathu/phonghoa read it through tsbGuard) */
 ["plant","musk"].forEach(k=>{try{const A0=ACT[k];if(!A0||A0.__petg)return;const o0=A0.o;A0.o=function(a,t){const o=o0.apply(this,arguments);try{const g=petGuard(t);if(g)return oddsCl(Math.round(o-g*.8))}catch(e){}return o};A0.__petg=1}catch(e){}});
 /* the wild-beast act: a hunting dog keeps beasts out */
@@ -142,13 +143,13 @@ function petMonth(){if(!S||S.dead)return;const on=tsbOn()&&!(typeof isSrv==="fun
  const mw=on&&!petCardQ("tsbPetGift")?npcWhy("petMan",{},()=>roll(BAL.ag.why.g2pet.manP)):null;if(mw){const m=mw.who;petCard("tsbPetGift",{src:"man",m:m.id,t:npwPick(["hoami","uyenuong","meo","sao","tho"],k=>petLack(S,k))||"meo"},"Quà gửi lén")}/* npc-purpose G2c: the man whose tình runs deepest sends what she lacks */
  /* autumn hunt (tháng chín, once a year): the Emperor brings back animals for the consorts who rode with him (Sủng ≥ 50) */
  if(S.month===9&&S.petHunt!==S.year){S.petHunt=S.year;const L=me.filter(p=>!p.out&&(p.sung||0)>=50).sort((x,y)=>(y.sung||0)-(x.sung||0)).slice(0,2);
-  for(const p of L){const rare=(p.sung||0)>=75&&roll(5);const ts=rare?["bachloc"]:[pick(["camke","sutu"]),pick(["cuuvi","camke","ngoctho"])].filter((x,i,a)=>a.indexOf(x)===i);
+  for(const p of L){const rare=(p.sung||0)>=75&&roll(BAL.odb.jpet.rlRare);const ts=rare?["bachloc"]:[pick(["camke","sutu"]),pick(["cuuvi","camke","ngoctho"])].filter((x,i,a)=>a.indexOf(x)===i);
    if(p===S){if(on&&!petCardQ("tsbPetHunt"))petCard("tsbPetHunt",{ts},"Thu săn")}else petGive(p,ts[0],PET_SRCN.hunt,"hunt")}}
  /* foreign tribute (tháng giêng, once a year, one time in two): the most favoured consort gets a rare animal */
- if(S.month===1&&S.petTrib!==S.year){S.petTrib=S.year;if(roll(50)){const p=me.filter(p=>!p.out).sort((x,y)=>(y.sung||0)-(x.sung||0))[0];
-  if(p){const t=(p.sung||0)>=75&&roll(7)?"thanhlong":pick(["linhmieu","lyngu","camke","cuuvi","thienma","phuong"]);if(p===S){if(on&&!petCardQ("tsbPetGift"))petCard("tsbPetGift",{src:"trib",t},"Cống phẩm")}else petGive(p,t,PET_SRCN.trib,"trib")}}}
+ if(S.month===1&&S.petTrib!==S.year){S.petTrib=S.year;if(roll(BAL.odb.jpet.rlPetMonth)){const p=me.filter(p=>!p.out).sort((x,y)=>(y.sung||0)-(x.sung||0))[0];
+  if(p){const t=(p.sung||0)>=75&&roll(BAL.odb.jpet.rlT)?"thanhlong":pick(["linhmieu","lyngu","camke","cuuvi","thienma","phuong"]);if(p===S){if(on&&!petCardQ("tsbPetGift"))petCard("tsbPetGift",{src:"trib",t},"Cống phẩm")}else petGive(p,t,PET_SRCN.trib,"trib")}}}
  /* NPC buys a common pet through the eunuchs when she has silver to spare */
- for(const v of petNpcs())if(!(typeof p3On==="function"&&p3On())&&!tsbPets(v).length&&(v.bac||0)>=150&&roll(3)){const t=pick(petPool(0,1).filter(k=>PET[k].pr));if(roll(70)){ap(v,{bac:-PET[t].pr});petAdd(v,t,PET_SRCN.buy,"buy")}}
+ for(const v of petNpcs())if(!(typeof p3On==="function"&&p3On())&&!tsbPets(v).length&&(v.bac||0)>=150&&roll(BAL.odb.jpet.rlPetMonth_2)){const t=pick(petPool(0,1).filter(k=>PET[k].pr));if(roll(BAL.odb.jpet.rlPetMonth_3)){ap(v,{bac:-PET[t].pr});petAdd(v,t,PET_SRCN.buy,"buy")}}
  /* monthly effects + upkeep, same rule for everyone */
  for(const p of me)petMonthOf(p)}
 function petMonthOf(p){const L=tsbPets(p);if(!L.length)return;const me=p===S;let up=0;
@@ -159,15 +160,15 @@ function petMonthOf(p){const L=tsbPets(p);if(!L.length)return;const me=p===S;let
   if(T.spy&&roll(T.spy)){const v=liveRivals(true).filter(x=>x!==p&&bandVT(x,p)>=1).sort((x,y)=>danger(y,p)-danger(x,p))[0];if(v&&evA(p,v,BAL.eff.jpet.evPetMonthOf)){if(me)log(`<span class="g">${T.n} nhại lại câu ${v.name} lỡ nói khi ghé cung: ngươi nắm thêm ${balAb(BAL.eff.jpet.evPetMonthOf)} chứng cứ của nàng.</span>`)}}
   if(T.leak&&roll(T.leak)){if(T.spy&&(p.schemes||0)>0){const v=liveRivals(true).filter(x=>x!==p&&bandVT(x,p)>=1)[0];if(v){/*evok: schemes>0*/evA(v,p,BAL.eff.jpet.evPetMonthOf_2);if(me)log(`<span class="r">${T.n} nhại lời ngươi trước mặt người của ${v.name}: nàng nắm ${balAb(BAL.eff.jpet.evPetMonthOf_2)} chứng cứ của ngươi.</span>`)}}
    else if(!T.spy){if(me){apply({danh:BAL.rl.jpet.danhPetMonthOf});log(`${T.n} nhại lời ngươi trước khách, thành chuyện cười (Danh ${balSg(BAL.rl.jpet.danhPetMonthOf)}).`)}else ap(p,{danh:BAL.rl.jpet.danhPetMonthOf})}}
-  if(T.noise&&roll(40)){const hk=typeof houseOf==="function"?houseOf(p):null;const v=liveRivals(true).find(x=>x!==p&&hk&&houseOf(x)===hk);if(v)oanAdd(v,p,BAL.eff.jpet.petMonthOf)}
-  if(T.bite&&roll(40)){if(me)tsbLoyal(-BAL.eff.jpet.loyalPetMonthOf);else if(p.maid)p.maid.loyal=cl((p.maid.loyal||0)-BAL.eff.jpet.loyalPetMonthOf,0,100)}
-  if(T.fox){if(roll(40)){if(me)apply({th:-1});else p.th=(p.th||0)-1}if(roll(15)){if(me){apply({danh:BAL.rl.jpet.danhPetMonthOf_2});log(`Lời đồn ngươi nuôi hồ ly trong cung lan ra (Danh ${balSg(BAL.rl.jpet.danhPetMonthOf_2)}).`)}else ap(p,{danh:BAL.rl.jpet.danhPetMonthOf_2})}}});
+  if(T.noise&&roll(BAL.odb.jpet.rlPetMonthOf)){const hk=typeof houseOf==="function"?houseOf(p):null;const v=liveRivals(true).find(x=>x!==p&&hk&&houseOf(x)===hk);if(v)oanAdd(v,p,BAL.eff.jpet.petMonthOf)}
+  if(T.bite&&roll(BAL.odb.jpet.rlPetMonthOf_2)){if(me)tsbLoyal(-BAL.eff.jpet.loyalPetMonthOf);else if(p.maid)p.maid.loyal=cl((p.maid.loyal||0)-BAL.eff.jpet.loyalPetMonthOf,0,100)}
+  if(T.fox){if(roll(BAL.odb.jpet.rlPetMonthOf_3)){if(me)apply({th:-1});else p.th=(p.th||0)-1}if(roll(BAL.odb.jpet.rlPetMonthOf_4)){if(me){apply({danh:BAL.rl.jpet.danhPetMonthOf_2});log(`Lời đồn ngươi nuôi hồ ly trong cung lan ra (Danh ${balSg(BAL.rl.jpet.danhPetMonthOf_2)}).`)}else ap(p,{danh:BAL.rl.jpet.danhPetMonthOf_2})}}});
  if(up){const has=me?S.bac:(p.bac||0);if(has>=up){if(me)apply({bac:-up});else ap(p,{bac:-up})}else{L.forEach(P=>{P.care=(P.care||0)-25;/* the care numbers (jpetcare) are the truth: hunger shows on No */if(P.full!=null){P.full=Math.max(0,P.full-25);P.joy=Math.max(0,(P.joy||0)-10);P.care=Math.round((P.full+(P.clean||0)+P.joy)/3)}});if(me)log(`<span class="r">Không đủ bạc nuôi thú (cần ${up} lượng): thú nuôi đói kém.</span>`)}}}
 function petWeek(){for(const p of [S].concat(petNpcs())){const L=tsbPets(p);if(!L.length)continue;const me=p===S;
   if(p.out){for(let i=L.length-1;i>=0;i--)petLose(p,i,"Nội vụ phủ thu lại khi vào lãnh cung");if(me)log(`<span class="r">Vào lãnh cung, thú nuôi của ngươi bị Nội vụ phủ thu lại hết.</span>`);continue}
   const winter=S.month>=10;
   for(let i=L.length-1;i>=0;i--){const P=L[i],T=petT(P);let dc=T.dc||8;if(T.pond&&rkOf(p)<3)dc+=5;if(T.weak&&winter)dc+=6;
-   if(me){P.care=(P.care||0)-(tsbMaid(S)?Math.ceil(dc/2):dc)}else{P.care=cl((P.care||0)-dc+((p.bac||0)>=(T.up||0)?dc+2:0)-(roll(4)?30:0),0,100)}
+   if(me){P.care=(P.care||0)-(tsbMaid(S)?Math.ceil(dc/2):dc)}else{P.care=cl((P.care||0)-dc+((p.bac||0)>=(T.up||0)?dc+2:0)-(roll(BAL.odb.jpet.rlCare)?30:0),0,100)}
    if(petOk(P)){if(T.suc){if(me)S.suc=cl(S.suc+T.suc,0,sucCap(S));else p.suc=cl((p.suc||0)+T.suc,0,sucCap(p))}}
    if(T.al&&p.asthma){if(me)S.suc=cl(S.suc+BAL.rl.jpet.sucAsthma,0,sucCap(S));else p.suc=cl((p.suc||0)+BAL.rl.jpet.sucAsthma,0,sucCap(p))}
    if(me&&P.care<30&&!P.warn){P.warn=1;if(tsbOn()&&!petCardQ("tsbPetW"))petCard("tsbPetW",{i},"Thú nuôi biếng ăn")}
@@ -187,7 +188,7 @@ function petCard(pid,pp,title){const d=mkP(pid,pp);if(!d)return false;if(d.kit&&
 (function(){const d0=deserQ;deserQ=function(L){const out=d0.apply(this,arguments);try{out.forEach(q=>{if(q.pid&&/^tsbPet/.test(q.pid)){const d=mkP(q.pid,q.pp);if(d){q.kit=d.kit;if(q.kit&&!q.kit.facts)q.kit.facts=[String(d.t||"").replace(/<[^>]+>/g,"")];q.stage=undefined}}})}catch(e){}return out}})();
 PEND.tsbPetGift=pp=>{if(!S)return null;pp.t=petK(pp.t);const T=PET[pp.t];if(!T)return null;const O=[];
  if(pp.src==="man"){const m=typeof manById==="function"?manById(pp.m):null;if(!m)return null;const risk=typeof lộRisk==="function"?lộRisk("home"):25;
-  O.push({n:"Nhận",fx:{},x:`${word(100-risk)} · ${petLine(pp.t)} · hắn vui, tình ý +5 · hỏng: có người dò ra nguồn quà, Danh ${balSg(BAL.eff.jpet.danhGo)}, một phi tần nắm ${balAb(BAL.eff.jpet.evGo)} chứng cứ của ngươi`,go:()=>{deedAdd(S,"mangift",null,deedW("mangift"),`lén nhận quà của ${m.name}`);petTake(pp.t,`${m.name} gửi tặng`,"man");m.tinh=cl((m.tinh||0)+5,0,100);if(!roll(BAL.odb.jpet.rbGo-risk)){apply({danh:BAL.eff.jpet.danhGo});const v=liveRivals(true).sort((x,y)=>(y.mat||0)-(x.mat||0))[0];if(v)/*evok: mangift deed*/evA(v,S,BAL.eff.jpet.evGo);log(`<span class="r">Có người dò ra ${T.n.replace(/^./,c=>c.toLowerCase())} là quà ${m.name} gửi; lời ra tiếng vào.</span>`)}else log(`Ngươi lặng lẽ nhận ${T.n.replace(/^./,c=>c.toLowerCase())} ${m.name} gửi tặng.`)}});
+  O.push({n:"Nhận",fx:{},x:`${word(100-risk)}${typeof covDeedT==="function"?covDeedT("mangift"," · tốn: "):""} · ${petLine(pp.t)} · hắn vui, tình ý +5 · hỏng: có người dò ra nguồn quà, Danh ${balSg(BAL.eff.jpet.danhGo)}, một phi tần nắm ${balAb(BAL.eff.jpet.evGo)} chứng cứ của ngươi`,go:()=>{deedAdd(S,"mangift",null,deedW("mangift"),`lén nhận quà của ${m.name}`);petTake(pp.t,`${m.name} gửi tặng`,"man");m.tinh=cl((m.tinh||0)+5,0,100);if(!roll(BAL.odb.jpet.rbGo-risk)){apply({danh:BAL.eff.jpet.danhGo});const v=liveRivals(true).sort((x,y)=>(y.mat||0)-(x.mat||0))[0];if(v)/*evok: mangift deed*/evA(v,S,BAL.eff.jpet.evGo);log(`<span class="r">Có người dò ra ${T.n.replace(/^./,c=>c.toLowerCase())} là quà ${m.name} gửi; lời ra tiếng vào.</span>`)}else log(`Ngươi lặng lẽ nhận ${T.n.replace(/^./,c=>c.toLowerCase())} ${m.name} gửi tặng.`)}});
   O.push({n:"Trả lại",fx:{},x:`thành: giữ mình trong sạch, không ai dò được gì · Mất: hắn buồn, tình ý -5`,go:()=>{m.tinh=cl((m.tinh||0)-5,0,100);log(`Ngươi trả lại món quà của ${m.name}.`)}});
   return{t:`<p>Một thái giám quen việc lén đưa đến cung ngươi ${T.n.replace(/^./,c=>c.toLowerCase())} (${T.d}); kèm mảnh giấy ghi tên ${m.name}.</p>`,o:O,headArt:petArtOf(pp.t,"","qua-tang"),kit:petPicK(pp.t),title:"Quà gửi lén"}}
  const who={emp:"Hoàng thượng",th:"Thái hậu",hh:"Hoàng hậu",trib:"Hoàng thượng"}[pp.src]||"Hoàng thượng";
@@ -211,7 +212,7 @@ function petTarget(t){const L=tsbPets(t);if(!L.length)return -1;let j=0;L.forEac
 function petHarmO(a,t){const j=petTarget(t);const P=tsbPets(t)[j];const T=petT(P);return oddsCl(Math.min(Math.round(odA(a,50+(a.tamco||0)/5+(T.easy?15:0)-T.tr*4)-tsbGuard(t)),90))}
 A("thaopet","Hại thú nuôi của nàng",{c:{bac:-BAL.actBac.thaopet},ok:(a,t)=>(a.bac||0)>=BAL.actBac.thaopet&&tsbPets(t).length>0,o:(a,t)=>petHarmO(a,t),x:"nàng mất con thú quý nhất (thả đi hay làm hại)",
  f:(a,t)=>{const j=petTarget(t);const P=tsbPets(t)[j];if(!P)return actNone(a);/* fix-kframe-heir: no pet left → no cost */ap(a,{bac:-BAL.actBac.thaopet});const T=petT(P);const c=caught(a,t,false,`sai người hại ${T.n.replace(/^./,c=>c.toLowerCase())} của ${NM(t)}`);if(c)return c;const o=petHarmO(a,t);
-  if(!aRoll(o,a)){const e=roll(40);if(e)/*evok: pet harm act (runAct deed)*/evA(t,a,BAL.eff.jpet.evF);return `Kẻ lạ lảng vảng bên chuồng thú của ${NM(t)} bị kẻ hầu chặn lại${e?`; hắn khai là người của ${NM(a)} (chứng cứ ${balSg(BAL.eff.jpet.evF)})`:""}. `}
+  if(!aRoll(o,a)){const e=roll(BAL.odb.jpet.rlE);if(e)/*evok: pet harm act (runAct deed)*/evA(t,a,BAL.eff.jpet.evF);return `Kẻ lạ lảng vảng bên chuồng thú của ${NM(t)} bị kẻ hầu chặn lại${e?`; hắn khai là người của ${NM(a)} (chứng cứ ${balSg(BAL.eff.jpet.evF)})`:""}. `}
   const fly=/hoami|sao|vet|uyenuong|camke|phuong|thanhlong|bachloc|kylan|cuuvi|hac|thienma/.test(P.t);const n=petLose(t,j,fly?"bị thả đi (chưa rõ ai làm)":"bị hại (chưa rõ ai làm)");
   if(T.tr>=3&&roll(BAL.rl.jpet.rareP)){/* a rare animal the court knows: the loss is noticed */if(t===S)apply({danh:BAL.rl.jpet.danhRare})}
   return `<span class="r">${tsbCap(n)} của ${NM(t)} ${fly?"sổ lồng bay mất, tìm không thấy":"bỗng lăn ra bỏ ăn rồi chết, không rõ vì sao"}.</span> `}});
