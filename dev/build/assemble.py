@@ -30,6 +30,10 @@ js+='\n'+cdn('jcoophl.js',open(d+'build/jcoophl.js',encoding='utf-8').read())
 js+='\n'+cdn('jsrvguard.js',open(d+'build/jsrvguard.js',encoding='utf-8').read())
 # jnolock (review/hardlock-choice r3): the ONE no-dead-card rule (laws 2/3/14; replaces jdeadcard); the OUTERMOST showModal / chooseM wrappers, so every inner one sees the same roads
 js+='\n'+cdn('jnolock.js',open(d+'build/jnolock.js',encoding='utf-8').read())
+# jsn (review/e2-event-short-names): the short act names for the option card FRONT; the loader + one table file per source file (dev/build/sn/*.js), after jnolock (outermost showModal wrapper)
+js+='\n'+cdn('jsn.js',open(d+'build/jsn.js',encoding='utf-8').read())
+import glob
+for _f in sorted(glob.glob(d+'build/sn/*.js')):js+='\n'+open(_f,encoding='utf-8').read()
 # jreg (review/story-frame): every registry pass also covers the entries later modules added (regEach); sweep at the script end + after load timers
 js+='\ntry{regSweep();setTimeout(regSweep,0)}catch(e){console.error(e)}\n'
 open(d+'build/all.js','w',encoding='utf-8').write(js)

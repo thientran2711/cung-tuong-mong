@@ -1,0 +1,28 @@
+/* sn shard jemoact.js (E2-EVENT-SHORT-NAMES) */
+SNADD({
+"Cáo bệnh không lên triều":"Cáo bệnh nghỉ triều",
+"Cãi nhau với cung nhân khác":"Cãi cung nhân khác",
+"Cãi nhau với đồng liêu":"Cãi nhau đồng liêu",
+"Dâng sớ hặc phe đối đầu":"Dâng sớ hặc phe",
+"Gặp ác mộng, sốt nhẹ":"Gặp ác mộng",
+"Gửi thư nhà kể khổ":"Gửi thư kể khổ",
+"Khóc quấy, ném đồ chơi":"Khóc quấy ném đồ",
+"Kể xấu tình địch với cung nữ":"Kể xấu tình địch",
+"Lo âu cáo bệnh về nhà":"Cáo bệnh về nhà",
+"Lơ là việc các cung":"Lơ là việc cung",
+"Mất ngủ, thức phê tấu chương":"Thức phê tấu chương",
+"Mất ngủ, tụng kinh cầu an":"Tụng kinh cầu an",
+"Mắng cung nữ cung khác":"Mắng cung nữ khác",
+"Mở tiệc mời đồng liêu":"Mở tiệc đồng liêu",
+"Mở tiệc đãi bằng hữu":"Mở tiệc đãi bạn",
+"Ngâm thơ ngắm hoa đến khuya":"Ngâm thơ ngắm hoa",
+"Nói xấu người được sủng":"Nói xấu người sủng",
+"Nô đùa làm Hoàng thượng cười":"Nô đùa mua vui",
+"Thêu túi thơm dâng Hoàng thượng":"Thêu túi dâng vua",
+"Trang điểm lộng lẫy chờ ngự giá":"Trang điểm chờ giá",
+"Tụng kinh cho lòng lắng lại":"Tụng kinh lắng lòng",
+"Vui vẻ nâng đỡ người quen":"Nâng đỡ người quen",
+"Đóng cửa phủ, cáo bệnh":"Cáo bệnh đóng cửa",
+"Đổ lỗi cho cung nữ hỗn hào":"Đổ lỗi cung nữ",
+"Ấm ức cáo bệnh về nhà":"Cáo bệnh về nhà"
+});

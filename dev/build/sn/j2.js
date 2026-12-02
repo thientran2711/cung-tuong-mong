@@ -1,0 +1,25 @@
+/* sn shard j2.js (E2-EVENT-SHORT-NAMES) */
+SNADD({
+"Bài thuốc dễ thụ thai":"Dùng bài thuốc",
+"Cài đồ vào rương nàng":"Cài đồ vào rương",
+"Cầu xin ngự y cho ${ka.name}":"Cầu ngự y",
+"Cầu xin ngự y cho con…":"Cầu ngự y",
+"Cắm hoa dâng Hoàng thượng":"Cắm hoa dâng vua",
+"Dâng canh ở ngự thư phòng":"Dâng canh cho vua",
+"Hỏi sở thích Hoàng thượng":"Dò sở thích vua",
+"Luyện cầm kỳ thi họa":"Luyện tứ nghệ",
+"Lục rương tìm chứng cứ":"Lục rương tìm chứng",
+"Mời làm thái y tâm phúc":"Mời thái y thân",
+"Phát chẩn cho cung nhân":"Phát chẩn cung nhân",
+"Thêu khăn bán ra ngoài":"Thêu khăn đem bán",
+"Tụng kinh, làm việc thiện":"Tụng kinh làm phúc",
+"Vẽ chân dung tặng Thái hậu":"Vẽ tranh Thái hậu",
+"Xin Hoàng hậu che chở":"Cầu Hoàng hậu",
+"Xin Thái hậu đỡ lời":"Xin Thái hậu giúp",
+"Xin xăm ở Phật đường":"Xin xăm Phật đường",
+"Đàn khúc Phượng cầu hoàng":"Đàn khúc cầu hoàng",
+"Đánh cờ với Hoàng thượng":"Đánh cờ cùng vua",
+"Đánh đàn ở ngự hoa viên":"Đàn ở ngự viên",
+"Đưa con đến thỉnh an Hoàng thượng":"Đưa con thỉnh an",
+"Đọc binh thư, sử sách":"Đọc binh thư sử"
+});
