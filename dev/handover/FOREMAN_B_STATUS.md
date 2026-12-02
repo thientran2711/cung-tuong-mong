@@ -1425,3 +1425,4 @@ FOR MAIN 195: road-dialogue ready for the BIG rv — every main-road chapter wit
   E2: N22 (1)(5) end card + theo HT · EVENT-SHORT-NAMES · bundle 4 (LE-3).
   C: ACT-ART pictures + END-DIR-ART + N23 toilette room — C uploads the mock-stage images to CDN (C boxes reach it) and E2/B wire the room after the LOOK; C-LOOK-1 every LOOK gate.
   MAIN: N25 ledger (worker running), landing every READY, 8 AM report. N24 DONE (tour sent 01/12).
+- (02/12 ~02:15Z) B-KIT-D-3 ROLL (ctx ≈ 42 %, line 43 %): ★ ui-tour-hands PASS; kit-q-raw PASS; NEW review/ui-tour-hands-2 e37e33af (RV-11 nit). OPEN: spk-face B-RV-11 FAIL 1 → WIP review/kit-spk-face-r2 3a7cd613 (nameless-face speaker fallback + FAILSPK test, test FLAKY, not verified). FINAL HANDOVER at end of reports/b-kit-d-3.md — FOR FOREMAN B: open the successor.
