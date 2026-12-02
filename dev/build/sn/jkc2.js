@@ -1,0 +1,26 @@
+/* sn shard jkc2.js (E2-EVENT-SHORT-NAMES) */
+SNADD({
+"Bán vải ở chợ huyện":"Bán vải chợ huyện",
+"Dạy Xuân Đào đường kim":"Dạy Đào đường kim",
+"Dệt thêm vải làm sính lễ cho huynh":"Dệt vải sính lễ",
+"Giặt áo cùng Xuân Đào":"Giặt áo Xuân Đào",
+"Gánh nước, quét nhà cho bà Tư":"Quét nhà bà Tư",
+"Góp bạc cưới vợ cho huynh trưởng":"Góp bạc cưới vợ",
+"Gửi lễ vật cho sứ thần":"Gửi lễ sứ thần",
+"Hái lá thuốc cho mẹ":"Hái thuốc cho mẹ",
+"Học chữ với sư cụ":"Học chữ sư cụ",
+"Học lễ nghi với bà Tư":"Học lễ bà Tư",
+"Học lễ nghi Đại Hy với ma ma sứ đoàn":"Học lễ ma ma",
+"Hỏi tin người đi phu về":"Hỏi tin người phu",
+"Làm không công cho nhà lý trưởng":"Làm không công",
+"Lễ chùa cầu bình an":"Lễ chùa cầu an",
+"Nghe bà Tư kể chuyện trong cung":"Nghe bà Tư kể",
+"Ra chợ nghe dân nói":"Nghe dân ngoài chợ",
+"Soi bóng nước, chải tóc":"Soi nước chải tóc",
+"Thêu khăn biếu bà lý trưởng":"Biếu khăn bà lý",
+"Tiếp sứ thần Đại Hy":"Tiếp sứ thần",
+"Trả bớt nợ nhà lý trưởng":"Trả nợ lý trưởng",
+"Tự học lễ nghi Đại Hy theo sách":"Tự học theo sách",
+"Đánh cờ với sứ thần":"Đánh cờ sứ thần",
+"Đợi sứ thần Đại Hy":"Đợi sứ thần"
+});

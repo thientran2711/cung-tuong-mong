@@ -7,6 +7,7 @@ SNADD({
 "Ghi tên, bỏ bạc mời thầy kèm trước":"Mời thầy kèm trước",
 "Không bày tiệc, nghỉ ngơi":"Nghỉ không bày tiệc",
 "Lặng lẽ cầu cho gia đình":"Cầu cho gia đình",
+"Thi tài ngày Thất tịch":"Thi tài Thất tịch",
 "Tự tay làm lễ vật (theo Họa, Tài, người hầu)":"Tự làm lễ vật",
 "Vào thi (tự chơi phần thi)":"Vào thi tự chơi"
 });

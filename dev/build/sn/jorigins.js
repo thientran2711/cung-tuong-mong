@@ -1,6 +1,7 @@
 /* sn shard jorigins.js (E2-EVENT-SHORT-NAMES) */
 SNADD({
 "Chỉ cho quản mã cách chữa":"Chỉ cách chữa",
+"Công chúa Bắc Địch hòa thân":"Công chúa hòa thân",
 "Cưỡi ngựa theo ngự giá":"Cưỡi theo ngự giá",
 "Dâng bài ca thảo nguyên cầu thọ":"Dâng bài ca",
 "Dâng bức thêu chữ Thọ do chính tay làm":"Dâng bức Thọ",

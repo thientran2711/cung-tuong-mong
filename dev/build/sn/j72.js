@@ -27,6 +27,7 @@ SNADD({
 "Sai người mặc cả, chuộc rẻ hơn":"Mặc cả chuộc rẻ",
 "Thêu bằng chỉ thường, lấy khéo tay bù":"Thêu chỉ thường",
 "Thêu cho nàng đôi gối uyên ương":"Thêu gối uyên ương",
+"Thư nhà (do ${S.maid.name} mang vào)":"Thư nhà mang vào",
 "Thưa thật với Hoàng hậu":"Thưa thật Hoàng hậu",
 "Trả về chủ cũ, xin chủ nương tay":"Trả chủ cũ",
 "Tự ra vườn ngự tìm":"Tự ra vườn ngự",
