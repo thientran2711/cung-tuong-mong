@@ -744,3 +744,9 @@ PRIORITY #1 CHECK: HANDOVER r26 (above, 6eab75e8) | main LIVE 90fafe4f (unchange
 KIT CHECK: reuses the v3 fit pass (kszPicStep3 / kszEvLaw10 / kszEvStrip3 / kszTextFirst3), kitDpFit, the kit strip (K-PIC-LADDER = kitPicSteps / kitPicLadder); no new frame / chip / button.
 - (02/12 ~18:25Z) seat taken. Scratch build kit-pic-ladder 37a47c35 + kit-end-fit-2 d5192fed (built-only conflict, rebuilt) = local fea471cc (not pushed); pic-scroll-scan Fold + iPad running.
 - (02/12 ~18:45Z) K-PIC-LADDER gate (b) PROVEN: pic-scroll-scan on scratch 37a47c35 + kit-end-fit-2 d5192fed (fea471cc local): Fold 755x1000 framed dialogs 84 · picture over scrolling content 0 (EXIT 0); iPad 1180x820 81 · 0 (EXIT 0). (Was: LIVE Fold 1 / iPad 2 → branch alone Fold 0 / iPad 1 pmLad.) kit-std-scan Fold+iPad new vs LIVE running.
+- (02/12 ~19:10Z) K-PIC-LADDER gates on scratch (37a47c35 + K-END-FIT r4 d5192fed = QC-4b PASS):
+  | gate | scratch | LIVE 90fafe4f |
+  | pic-scroll-scan Fold / iPad | 84 frames · 0 / 81 · 0 PASS | (b59d1b4b: 1 / 2) |
+  | kit-std-scan Fold+iPad (REPORT_ONLY) | X01–X23 all 0 PASS, page errors 0 | PASS, page errors 0 |
+  | quickcheck INTERLEAVED 7+7 (CPU ×4) | QUICKCHECK PASS: median render 316/250, tab 476/458, buổi 2125/2284, tasks>200 50/47 | per-run render new 234–355 · live 205–370; buổi new 1898–7474 · live 1362–5878 |
+  render median +26 % but inside the per-run spread of LIVE (live run 2 = 370 > every new run but one); gate PASS, no ceiling FAIL. LOOK shots running (psx.js = pic-scroll-scan + PSHOT screenshots, untracked scratch).
