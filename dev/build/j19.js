@@ -57,7 +57,7 @@ function kitParse(str){str=String(str||"").trim();if(typeof kitNoUnk==="function
             (the plaque reads the note back as a range, kitFaceOf). o.note = extra note text (the variants' names). A single line comes back unchanged. */
 /* a variant given as KIT ROW HTML (a member whose line is already the kit block: .kodds meter + .kb rows Tốn / Thành / Được / Bại / Mất / Kèm / Ghi chú) → the same
    line grammar, each piece with its own colour (<span class="g|r">); a raw line comes back unchanged */
-const KLO=new Map(),KLR=new Map();/* perf (quickcheck long tasks): one read per distinct line / line set — a paint folds the same doors many times */
+const KLO=new Map(),KLR=new Map();try{if(typeof lifeStore==="function")lifeStore("KLO KLR kit line read memo (keys = line html of that life)",()=>{KLO.clear();KLR.clear()})}catch(e){}/* perf (quickcheck long tasks): one read per distinct line / line set — a paint folds the same doors many times */
 function kitLineOf(h){h=String(h==null?"":h);if(!/class="(kb|kr |kr-|kodds)/.test(h)||typeof document==="undefined")return h;{const c=KLO.get(h);if(c!=null)return c}const r=kitLineOf0(h);if(KLO.size>600)KLO.clear();KLO.set(h,r);return r}
 function kitLineOf0(h){const t=document.createElement("template");t.innerHTML=h;const R=t.content;
  const T=e=>e.textContent.replace(/\s+/g," ").trim(),out=[];const od=R.querySelector(".kodm b,.kodds b")||R.querySelector(".oc");if(od&&T(od))out.push(T(od));

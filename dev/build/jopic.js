@@ -419,7 +419,7 @@ function kitOptCut(b){const R=b.getBoundingClientRect();const bd=b.querySelector
    (1) Nothing changed since the last pick (list width, the cards, their classes, text and heights under the picked tier) → keep the pick, touch nothing.
    (2) A real re-pick keeps the scroll position of the list and its scrolling ancestors. */
 function kitOptTierSig(g,bs){return Math.round(g.clientWidth)+"|"+(g.dataset.kol||"")+(g.dataset.kot||"")+"|"+bs.map(b=>(typeof kfCls==="function"?kfCls(b):b.className)+":"+b.textContent.length+":"+b.offsetHeight)/* layout height: the press scale (.kfdown) is not a size change (button-crawl-fix-4) */.join(",")}
-const KOT_MEMO=new Map(),KOT_MEMO_MAX=200;window.KOT_MEMO=KOT_MEMO;
+const KOT_MEMO=new Map(),KOT_MEMO_MAX=200;window.KOT_MEMO=KOT_MEMO;try{if(typeof lifeStore==="function")lifeStore("KOT_MEMO option layout memo (keys = option text of that life) + the kit presentation logs __kotLog __kitNoGain __kitKem __khLog",()=>{KOT_MEMO.clear();for(const k of ['__kotLog','__kitNoGain','__kitKem','__khLog'])if(Array.isArray(window[k]))window[k].length=0})}catch(e){}
 function kitOptMemoKey(g,bs){try{return Math.round(g.clientWidth)+"|"+innerWidth+"x"+innerHeight+"|"+(parseFloat(getComputedStyle(document.documentElement).fontSize)||16)+"|"+bs.map(b=>b.className.replace(/\bk(?:od(?:row|w|stk)|apic\w*)\b/g,"").replace(/\s+/g," ").trim()+":"+(b.querySelector(":scope > .kaart")?1:0)+":"+b.textContent).join("¦")}catch(e){return""}}
 function kitOptTier(g){try{if(g.classList.contains("khand"))return;/* KIT §101: a hand of cards (jkhand) lays itself out */const bs=kitOptCards(g);if(!bs.length||g.__kotBusy)return;if(g.__kotSig&&g.dataset.kot&&g.__kotSig===kitOptTierSig(g,bs)){kitOptPersonEqSoon(g);g.style.setProperty("--k3c",g.dataset.kol);/* kszBtnGridLive3 rewrote --k3c from its own width rule: the picked layout wins (OD 21/11 ~04:00Z #49b, iPad 2 columns) */return g.dataset.kol+g.dataset.kot}
  const SC=[];for(let e=g;e&&e.nodeType===1;e=e.parentElement)if(e.scrollTop>0)SC.push([e,e.scrollTop]);
@@ -613,7 +613,7 @@ try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§6.2k",title:"Dò
    open the Dư đồ with the place pulsing). how = {who: person object | name, where: place key | name, hours: text, cost: text, note: text, go: fn, goK: khắc, map: fn («Xem Dư đồ»),
    here: she already stands at `where` (row «Ở đâu» says so), goN / goX: the button's own name and result line when «go» is not a walk (F-TUT, law 3)}.
    The data comes from the caller (the goal list knows its target); the kit only draws it. One look everywhere (.kglink), registry by id (no inline code). */
-const KGL=window.KGL=window.KGL||{n:0,m:{}};
+const KGL=window.KGL=window.KGL||{n:0,m:{}};try{if(typeof lifeStore==="function")lifeStore("KGL.m link id -> how (people of that life)",()=>{KGL.m={}})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 /* F-TUT: ids carry a per-page-load stamp, so a card restored from the sổ (its html keeps the OLD ids) never hits another link's entry;
    a link whose entry is gone (registry is memory-only) is rebuilt from its own words by the caller's hook window.kitGoalLinkMiss(el) */
 KGL.s=KGL.s||Math.random().toString(36).slice(2,6);

@@ -382,7 +382,7 @@ window.kaWalkKn=kaWalkKn;
    «Lệ phi Tô Mạn: Sủng −5 (42 → 37), thiện cảm −3» (a stranger / a deed that lands later: «chưa rõ — tai mắt sẽ báo»), and for an NPC's
    deed on HER (two-way, law 1) one «Ai làm» row «Lệ phi Tô Mạn: nói xấu ngươi bên gối · thành» — only when the span's Sổ ghi names that person
    (law 6: what she cannot know stays hidden). ok may be a function (read when the card is built). */
-const KA_AIM=[];
+const KA_AIM=[];try{if(typeof lifeStore==="function")lifeStore("KA_AIM her last aimed acts (people of that life)",()=>{KA_AIM.length=0})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 const KA_AIMK=[["sung","Sủng"],["danh","Danh"],["suc","Sức"],["loyal","thiện cảm"]];
 function kaAim(v,o){try{if(!S||!v)return null;const b0={};for(const [k] of KA_AIMK)if(typeof v[k]==="number")b0[k]=v[k];b0.rank=v.rank;b0.confined=v.confined||0;b0.out=!!v.out;b0.alive=v.alive!==false;
   const x=Object.assign({seq:S.logSeq||0,t:Date.now(),v,b0},o||{});KA_AIM.push(x);if(KA_AIM.length>40)KA_AIM.splice(0,KA_AIM.length-40);return x}catch(e){return null}}
@@ -477,7 +477,7 @@ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.targ
    noteAdd (j21: «every line written in her Sổ is something she learned»), kitKnow (jnotice KNOW-NOTICE) and intelAdd (j78 tin / secrets), also when the act's own card
    already told it (shown) — so the result card lists those lines under «Được» and never says «ta không được gì» after a talk taught a nết,
    a secret or a tin. rsnap() marks where the act starts (before.kak); one line per key, the richer text (higher pri) wins. */
-const KAK={L:[],base:0,on:0};
+const KAK={L:[],base:0,on:0};try{if(typeof lifeStore==="function")lifeStore("KAK act-knowledge lines (name people of that life)",()=>{KAK.base+=KAK.L.length;KAK.L=[]})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function kaKnowHook(){if(KAK.on)return;KAK.on=1;const add=(k,p,t)=>{KAK.L.push({k,p,t});if(KAK.L.length>400){KAK.L.splice(0,200);KAK.base+=200}};
  if(typeof noteAdd==="function"){const n0=noteAdd;noteAdd=function(id,t){const r=n0.apply(this,arguments);try{let v=null;try{v=typeof RV==="function"&&id!=null?RV(+id):null}catch(e){}
   add("n:"+id,-1,`Sổ ghi thêm${v&&typeof knowWho==="function"?" về "+knowWho(v):""}: ${String(t).replace(/<[^>]+>/g,"")}`)}catch(e){}return r}}
