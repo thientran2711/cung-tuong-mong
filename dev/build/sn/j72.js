@@ -32,7 +32,7 @@ SNADD({
 "Trả về chủ cũ, xin chủ nương tay":"Trả chủ cũ",
 "Tự ra vườn ngự tìm":"Tự ra vườn ngự",
 "Viết thư báo đúng như vậy":"Viết thư báo thật",
-"Xin Tổng quản cho nàng về hầu cung ngươi":"Xin về hầu cung",
+"Xin Tổng quản cho nàng về hầu cung ngươi":"Xin Tổng quản điều nàng",
 "Đề thêm tên ngươi bên cạnh":"Đề thêm tên ngươi",
 "Để hắn bán xong, chia ít lời":"Chia ít lời"
 });

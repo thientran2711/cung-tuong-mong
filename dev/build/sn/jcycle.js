@@ -4,5 +4,5 @@ SNADD({
 "Hầu chuyện, xem lén sổ nguyệt sự":"Hầu chuyện",
 "Khai lùi ngày nguyệt sự":"Khai lùi ngày",
 "Xem lén sổ nguyệt sự":"Xem lén sổ",
-"Xin Kính sự phòng chép lại cho đúng":"Xin chép lại đúng"
+"Xin Kính sự phòng chép lại cho đúng":"Xin Kính sự phòng chép lại"
 });

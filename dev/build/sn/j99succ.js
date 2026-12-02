@@ -22,7 +22,7 @@ SNADD({
 "Tự lên ngôi Nữ đế":"Lên ngôi Nữ đế",
 "Tự tay phê tấu chương":"Tự phê tấu chương",
 "Tự thân ra trận đốc chiến":"Ra trận đốc chiến",
-"Xin tân đế ân xá phi tần tiên đế":"Xin vua ân xá",
+"Xin tân đế ân xá phi tần tiên đế":"Xin tân đế ân xá",
 "Ép ${foe?fN:\"họ\"} tuẫn táng theo tiên đế":"Ép tuẫn táng",
 "Đại xá thiên hạ, giảm thuế ba năm":"Đại xá giảm thuế",
 "Để Hoàng đế tự quyết":"Để vua tự quyết",

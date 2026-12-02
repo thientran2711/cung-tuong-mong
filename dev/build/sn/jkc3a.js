@@ -49,7 +49,7 @@ SNADD({
 "Viết thơ bán ở thư phường lấy tiền mua sách":"Bán thơ lấy tiền",
 "Viết thư kể chuyện nhà":"Viết thư kể chuyện",
 "Về nhà viết một bài hay hơn":"Viết bài hay hơn",
-"Xin cha chuộc huynh trước, rồi mới bàn binh":"Chuộc huynh trước",
+"Xin cha chuộc huynh trước, rồi mới bàn binh":"Xin cha chuộc huynh",
 "Xin cha dâng một phần, giữ một phần":"Xin cha chia phần",
 "Xin cha dâng sớ cầu viện":"Xin cha cầu viện",
 "Xin cha tự dâng, cho học trò đứng tên cùng":"Xin cha dâng chung",

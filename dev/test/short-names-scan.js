@@ -3,7 +3,7 @@
    (full line longer than SN.maxWords words) and have none: no inline `sn:"…"` and no entry in the table dev/build/jsn.js (SN={"<full line>":"<short>"}).
    Also checks every authored short name: 2–4 words, no digit / %, not equal to the full line.
    usage: node dev/test/short-names-scan.js [--list] [--by-file]   exit 1 while missing > 0 or an authored name is bad. */
-const fs=require('fs'),path=require('path');const B=path.join(__dirname,'..','build');const MAXW=4;
+const fs=require('fs'),path=require('path');const B=path.join(__dirname,'..','build');const MAXW=4;/* 4 Vietnamese words: a two-syllable title (Thái hậu, Hoàng hậu, Tổng quản, Ngự sử…) counts as ONE word (RV-E2-77: «Xin Thái hậu cử người») */const TITLE2=/(Thái hậu|Hoàng hậu|Hoàng thượng|Tổng quản|Ngự sử|Nội vụ phủ|Nội vụ|Hộ bộ|Binh bộ|Lễ bộ|Lại bộ|Thái y viện|Thái y|Thái giám|Cung nữ|Cô mẫu|Tổ mẫu|Nhũ mẫu|Ma ma|Nhà ngoại|Đô hộ|Bạc Đồ|Hàn lâm|Đại Lý tự khanh|Đại Lý|Tự khanh|Thứ sử|Thái bộc|Thầy kiện|Quản sự|Quản gia|Kim Hựu Thành|Tố Nga|Xuân Đào|Lâm Khải|Đạt Lỗ|Tịnh Viên|Thận hình ty|Kính sự phòng|Thượng cung cục|Ngự thiện phòng|Hồng Lư tự|Thị bạc ty|Thiên văn đài|Phụ thân|Mẫu thân|Tân đế|Sứ đoàn|Đồng liêu|Lương y|Đại nho|Thị giảng|Học sĩ|Phó tướng|Lái buôn|Khâm thiên|Lương Châu|Trấn thủ|Phật đường|Đức Thọ|Chưởng sự|Chưởng viện|Diễu binh|Triều đình|Sứ quán|Từ bộ|Giang Nam|Ngự tiền|Hình nhân|Đại Hy|Bà đỡ)/gi;
 const LIST=process.argv.includes('--list'),BYF=process.argv.includes('--by-file');
 const SN={},SHARD={};/* dev/build/sn/<src>.js = SNADD({...JSON...}); one table per source file */
 try{for(const f of fs.readdirSync(path.join(B,'sn')).filter(f=>/\.js$/.test(f))){const s=fs.readFileSync(path.join(B,'sn',f),'utf8');const m=/SNADD\((\{[\s\S]*\})\)\s*;?\s*$/.exec(s);if(!m){console.log('BAD SHARD FORMAT',f);process.exitCode=1;continue}let o;try{o=JSON.parse(m[1])}catch(e){console.log('BAD SHARD JSON',f,e.message);process.exitCode=1;continue}SHARD[f]=Object.keys(o).length;for(const k in o){if(k in SN&&SN[k]!==o[k])console.log('CONFLICT',k,'|',SN[k],'|',o[k]);else SN[k]=o[k]}}}catch(e){}
@@ -21,7 +21,7 @@ const seen=new Map();let total=0;
 for(const f of fs.readdirSync(B).filter(f=>/^j.*\.js$/.test(f)&&f!=='jsn.js')){const s=fs.readFileSync(path.join(B,f),'utf8');
  for(const re of [rx,rxO]){re.lastIndex=0;let m;while((m=re.exec(s))){total++;const t=unesc(m[1].slice(1,-1));const e=seen.get(t)||{f,n:0,sn:null};e.n++;if(m[3])e.sn=m[3].slice(1,-1);seen.set(t,e)}}}
 let need=0,missing=0,bad=[];const byf={};
-for(const [t,e] of seen){const w=words(t).length;const sn=e.sn||SN[t]||null;if(sn){const sw=sn.split(/\s+/).length;if(sw<2||sw>MAXW||/[0-9%,;:]/.test(sn)||sn===t||DANGLE.test(sn)||BAREHAU.test(sn))bad.push([t,sn])}
+for(const [t,e] of seen){const w=words(t).length;const sn=e.sn||SN[t]||null;if(sn){const sw=sn.replace(TITLE2,m=>m.replace(/\s+/g,'_')).split(/\s+/).length;if(sw<2||sw>MAXW||/[0-9%,;:]/.test(sn)||sn===t||DANGLE.test(sn)||BAREHAU.test(sn))bad.push([t,sn])}
  if(w>MAXW&&!EXEMPT.has(t)){if(PART&&partOf(e.f)!==PART)continue;need++;byf[e.f]=byf[e.f]||{need:0,miss:0};byf[e.f].need++;if(!sn){if(PART&&partOf(e.f)!==PART)continue;missing++;byf[e.f].miss++;if(LIST)console.log(e.f+'\t'+t)}}}
 console.log(`options ${total} (distinct ${seen.size}) · need a short name (>${MAXW} words) ${need} · MISSING ${missing} · authored ${Object.keys(SN).length} · BAD ${bad.length}`);
 if(BYF)for(const f of Object.keys(byf).sort((a,b)=>byf[b].miss-byf[a].miss))console.log(f.padEnd(16),String(byf[f].need).padStart(5),String(byf[f].miss).padStart(5));

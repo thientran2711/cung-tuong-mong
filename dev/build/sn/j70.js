@@ -31,7 +31,7 @@ SNADD({
 "Mua người trong cung nàng":"Mua người cung nàng",
 "Mua thạch tín ở Thái y viện":"Mua thạch tín",
 "Mua xạ hương ở chợ ngoài cung":"Mua xạ hương",
-"Nhờ Nội vụ phủ cử bà đỡ của mình":"Nhờ cử bà đỡ",
+"Nhờ Nội vụ phủ cử bà đỡ của mình":"Nhờ Nội vụ cử bà đỡ",
 "Phe cánh liên thủ vu cáo":"Liên thủ vu cáo",
 "Phá việc học của con nàng":"Phá việc học",
 "Son phấn hỏng tặng làm quà":"Tặng son phấn hỏng",
