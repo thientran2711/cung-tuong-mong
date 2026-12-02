@@ -146,7 +146,7 @@ function kg82ResFit(){try{if(typeof KIT_SIZE!=="object"||typeof kitFigColW!=="fu
    mg.style.setProperty("--kgfw",kitFigColW(Math.max(bd,Mh))+"px")}
   const F=KIT_SIZE.frame,inf=mg.querySelector(".kginfo");let pick="XL";
   for(const k of ["S","M","L","XL"]){mg.style.setProperty("--kgrw",F[k].w.kv2+"px");const iw=inf?inf.clientWidth:999;
-   if(iw>=210&&mg.scrollHeight<=mg.clientHeight+1&&(!inf||inf.scrollHeight<=inf.clientHeight+1)){pick=k;break}}
+   if(iw>=KIT_SIZE.infoMin&&mg.scrollHeight<=mg.clientHeight+1&&(!inf||inf.scrollHeight<=inf.clientHeight+1)){pick=k;break}}
   mg.style.setProperty("--kgrw",F[pick].w.kv2+"px");mg.dataset.kgres=pick}catch(e){console.error("kg82ResFit",e)}};
  requestAnimationFrame(()=>requestAnimationFrame(go))}catch(e){console.error("kg82ResFit",e)}}
 window.kg82ResFit=kg82ResFit;
