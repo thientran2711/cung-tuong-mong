@@ -1306,3 +1306,4 @@ B-FRAME-1 (opus; OWNER ORDER 22:05Z job 5: one kit figure/info column ratio + ki
 - (02/12 ~02:20Z) CLAIM B: B-KIT-D-4 = session_01N1tNP5rxtkgsDik5Sjo8m8 (opus) | review/kit-spk-face-r2 + review/ui-tour-hands-2 | RUNNING. B-KIT-D-3 session_01N1tNP3num6of4eadD8FoTL ROLLED / ARCHIVED.
 W8 coop thin-g re-land + N14 coop part H (MAIN SPLIT 01:55Z) | review/coop-thin-g-relive-r3 → F | FOREMAN F c5 session_01UV1SziczcU5ExAMSnxjCuk | WAITING B handover of B-COOP-THING-8 | 02/12 02:30Z
 - (02/12 02:31Z) CLAIM E2: RV-E2-75 (review review/e2-event-short-names-2 a8a056e7) | reports/e2-event-short-names-2-rv-e2.md | session_01DgYSWm6VA1ADCk9WZDjmqJ (sonnet, Foreman E2 root-c5) | RUNNING. E2-SN-FIX-A/B/C DONE / ARCHIVED.
+- (02/12 ~02:37Z) CLAIM B: B-KIT-ROWS-18 (kit keeper) = session_01N1tNP3eSGnsWNeZzeHmCQw (opus) | card r7 answers + KPPB + K-END-FIT + K-LOST-TAP-REAIM | RUNNING. B-KIT-ROWS-17 session_01N1tNP2okLYQDipwQ28fxmL ROLLED / ARCHIVED.
