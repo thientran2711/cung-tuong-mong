@@ -174,3 +174,15 @@ OPEN = K-END-FIT only: review/kit-end-fit 2d585066 (= e7b4ee78 + merge LIVE fd1d
 ## B-KIT-PK-4 = session_01N1tNP2Msr44o95BAdjgDCL; depth 1, START_CTX ~5% (roll at 45%)
 PRIORITY #1 CHECK: HANDOVER seat 3 → seat 4 (above) read in full; FOREMAN_B_STATUS 05:15-05:25Z; CLAIMS L1319/L1325/L1327 (this seat holds K-END-FIT + KIT-MG-BACK); LIVE main fd1d6205; review/kit-end-fit 2d585066, review/kit-frame-ratio-2 957cccea, review/e2-n22-endcard-3 exist; review/kit-mg-back not yet.
 KIT CHECK: reuses kszLivePick3_0 / kszTextStep3 / kszFigFill3 / kszFeetFit / KIT_SIZE.fig.NL3/NM3 (dev/kit/KIT_CHECKLIST.md).
+### K-END-FIT (A) figure size — ROOT + where it is fixed (02/12 ~06:45Z)
+Re-measure on LIVE fd1d6205 (+E2 endcard-3): n22-endcard-fit on 2d585066 Fold 48/48 + iPad 48/48. Figure probe (dev/test/_ecprobe.js = n22 test + px print, not committed): EVERY end card, Fold AND iPad, XL too, had `__kszShrink` 0.30 (the floor): XL3 body 118 px, NL3 61 px — same on LIVE+E2 (not this branch).
+ROOT: jktop K-TOPBAR caps every `#modal>.dlg` at `max-height:100%!important`; kszFeetFit read it with `parseFloat("100%")` = 100 px cap → floor. Family (end-fit-scan, figure frames of every kit-conform dialog case): LIVE Fold 3/17 frames shrunk (SRV night1 / giftpick / plantpick XL, cap 100%), iPad 3/17 same; frames with cap `none` were at class.
+B-FRAME-1's review/kit-frame-ratio-2 37e62471 already reads a % cap against its box (+ narrow frames never shrink) = the same line. My duplicate (kszCapPx, pushed as fd27cd46 on review/kit-end-fit, SUPERSEDED) was dropped.
+→ review/kit-end-fit-2 5408d1b6 = frame-ratio-2 37e62471 + merge review/kit-end-fit 2d585066 (carries LIVE fd1d6205; built-only conflict, rebuilt) + end-fit-scan counts «figure below its class (shrunk)» (exit 1) + KIT 56.32c (5).
+| Fold end card figure (48 cards) | LIVE+E2 / 2d585066 | kit-end-fit-2 (+E2) |
+|---|---|---|
+| XL cards body px (class XL3 393) | 118 (×0.30) all | 579-621 (×1.47-1.58, 56.17 fill) |
+| stacked NL cards (lanh-cung max/dd, nhi-thanh max) body | 61 (×0.30) | 205-212 = narrow NL3 class 205 (×1.00) |
+| n22-endcard-fit Fold | 48/48 | 48/48 |
+| iPad XL cards body | 118 (×0.30) | 393+ (class; probe on my interim build 42/42 ×1.00) |
+LOOK: Fold death max + nhi-thanh max, class-only vs fill side by side: fill = figure fills the column (56.17, no short figure floating), class-only left empty space under her → fill kept (B-FRAME-1's rule).
