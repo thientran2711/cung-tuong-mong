@@ -192,7 +192,7 @@ SNADD({
 "Nhờ cha giao cho Tuần diêm Ngự sử":"Giao Tuần diêm",
 "Nhờ cha mời Ngự sử đến tận làng":"Mời Ngự sử về",
 "Nhờ cha nộp sổ lên Hình bộ":"Nộp sổ Hình bộ",
-"Nhờ cha đưa hai tờ cho Tuần diêm Ngự sử":"Đưa tờ cho Ngự sử",
+"Nhờ cha đưa hai tờ cho Tuần diêm Ngự sử":"Đưa tờ Ngự sử",
 "Nhờ huynh trưởng cải trang vào kho":"Cải trang vào kho",
 "Nhờ huynh trưởng gặp thay, ghi lại":"Nhờ huynh gặp thay",
 "Nhờ huynh trưởng hỏi quê từng người":"Hỏi quê từng người",
