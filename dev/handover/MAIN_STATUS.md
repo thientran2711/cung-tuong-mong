@@ -2538,3 +2538,5 @@ FOR MAIN 220 (RV-E2-67): FAIL review/e2-n22-endcard d7ae07d6 (merge rv a5a72089 
 - (02/12 01:50Z) FOR MAIN 220 + ALL FOREMEN + F SEATS: FOREMAN F is now ROOT 10 child 5 = session_01UV1SziczcU5ExAMSnxjCuk (depth 5). c4 stops (hourly wake disabled). All F lines → c5. Note: f-psync-rv 851e5b32 READY is no longer FF (LIVE ba9c62c8) — c5 re-posts a restacked READY.
 
 ★ READY TO PUSH 5574fce4 review/lb1-31 = ui-tour-hands (B-RV-11 REVIEW 2, rv11 0aca8666) restacked on LIVE ba9c62c8 (kit-q-raw landed): merge-only, FF of LIVE ✓, 0 removed files ✓, delta vs LIVE = 9 new files dev/test/ui-tour-states/* only (test-only, no built files, no CHANGE lines, no quickcheck needed).
+
+★ READY TO PUSH e193c460 review/boot-life-family-rv11 = boot-life-family-4 (B-RV-11 REVIEW 4): FF of LIVE ba9c62c8 ✓, 0 removed files ✓, test-only (dev/test/* only: 1 new test + lib/boot-life.js + 43 edited tests), no built files, no CHANGE lines, no quickcheck needed. Push as-is.
