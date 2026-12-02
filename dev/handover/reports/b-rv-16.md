@@ -84,3 +84,16 @@ Delta: lib/pend-open.js openShown tracks the queued card (__poCard) → shown / 
 | seeded greedy-Empress life (author) | embezzle «dropped: … j68 evGate» (iPad) / not buildable (Fold, dropped inside showModal) — reason named, never a false red | — |
 REVIEW 9 FAIL 1 fixed: 6/6 of my runs + 8/8 of the author's green, held only for a real hold, the red proof still red.
 ### VERDICT: ★ PASS → LAND READY review/test-mainlife-pend-cover-rv16 fed07492 (= author sha, FF of LIVE b59d1b4b, test-only). LAND NOTE (Foreman B c4): this test turns LIVE pic-scroll-scan red (real law-10 faults PEND.shop / vlget / vlcraft / vlout / pmLad) until the picture-ladder kit unit lands; LB-1 folds them together — nothing lands red alone. kit-conform (core gate G3) stays green.
+
+## REVIEW 12 (DRAFT — RV gates done + LOOKED; verdict waits B-QC-5's ×5 rerun, Foreman B c4 condition) — K-PDLG-PIC r2 review/kit-pdlg-pic 598d5fac (B-KIT-PK-6)
+PRIORITY #1 CHECK: reports/b-kit-pk.md SEAT 6 (1) perf isolate | B-QC-5 «PASS WITH ADVISORY» (not taken as PASS, Foreman B c4) | claims B-RV-16.
+KIT CHECK: reuses kitPersonDlg / kitPersonDlgFit; new step kitPersonDlgPic + size table --kpdpmin/--kpdpmax on .kpdlg, KIT §32.2d (keeper's kit, documented). FF of LIVE b59d1b4b; delta jpdlg.js + KIT.md + pdlg-pic-scan.js.
+| check | LIVE b59d1b4b (LIVE's own copy of the scan) | branch 598d5fac |
+|---|---|---|
+| pdlg-pic-scan Fold | **3/14 LAW10** (Mục tiêu · Chơi thế nào · Được mất: 139 px picture, .kpdt 384/307 · 624/307 · 371/307) | 0/15 |
+| pdlg-pic-scan iPad | **3/7 LAW10** (same 3) | 0/8 (1st parallel run «NO CARD REACHED» = harness load flake, rerun alone 0/8) |
+| LOOK iPad «Chơi thế nào» | picture 139 px over text cut at «Dư đồ…» | picture out, text from the top (long text still scrolls inside .kpdt, kit ladder step 3) ✔ |
+| LOOK Fold «Mục tiêu chương» (fits) | picture kept | picture kept (same) ✔ |
+| quickcheck ×5 interleaved iPad CPU×4 (mine, same box) | — | script **PASS**; medians new/LIVE render 294/306 · tab 471/452 · buổi 2019/2042 · tasks>200 46/39 · **longTaskMax 4371/2777** |
+| per-run longTaskMax new · LIVE | 4076 · 1796 · 2388 · 3618 · 2777 | 3937 · 4894 · 4371 · 4294 · 5397 |
+Read: the law-10 fix is real and LOOKED. Perf: the script passes, but longTaskMax new > LIVE again (3rd sighting after QC-5's 2/3); the author's counters say the unit code runs 0 times in the perf life (then the gap would be order/box) — not yet shown on my side. Verdict after QC-5's ×5 (Foreman B c4: both ×5 clean on longTaskMax → verdict).
