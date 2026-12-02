@@ -62,7 +62,7 @@ function statVal(k){if(k==="kids")return (S.kids||[]).filter(x=>x&&x.alive).leng
 function legacyOf(skip){const B=EB(),g=geHit(),r=rareHit();
  if(g&&g.ti&&g.ti!==skip)return{name:g.ti,tier:B.tier.ge,sh:g.sh,src:"ge",why:`Đại kết cục kiếp này · ${GE_CAT[g.b].n}`};
  if(r&&r.ti&&r.ti!==skip)return{name:r.ti,tier:B.tier.rare,src:"rare",why:`Cơ duyên hiếm · ${r.tag||""}`.replace(/ · $/,"")};
- let best=null,bs=0;for(const [k,st,from,n,w] of B.legacy){const v=statVal(st);if(v>=from&&v/from>bs&&n!==skip){bs=v/from;best={name:n,tier:B.tier.stat,src:k,why:`${w} ${v}`}}}
+ let best=null,bs=0;const hm=isHome();for(const [k,st,from,n0,w,nh] of B.legacy){const n=hm&&nh?nh:n0;/* a home life's own title where the palace one names the palace (RV-E2-72) */const v=statVal(st);if(v>=from&&v/from>bs&&n!==skip){bs=v/from;best={name:n,tier:B.tier.stat,src:k,why:`${w} ${v}`}}}
  if(best)return best;const home=!!(S.kc&&!S.kc.inPal);return{name:B.none[home?"home":"pal"],tier:B.tier.none,src:"none",why:home?"chưa từng vào cung":"không để lại dấu gì lớn"}}
 function endTitles(h,t,fate,live,nm,dir){const B=EB(),H=strip(h),g=/^Đại kết cục/.test(H)?geHit():null;
  const c={name:strip(nm)||H||B.dir.tu.n,tier:g?B.tier.ge:(B.tier[dir]||B.tier.none),sh:g?g.sh:"",src:"cause",why:`${dirRow(dir).n} · ${strip(fate)}`};
@@ -87,6 +87,8 @@ const KIDS={y:["{k} lớn lên khôn ngoan; mỗi lần đến thỉnh an đều
  ht:["{k} ở lại kinh thành gánh việc nước; thư nhà gửi theo mỗi trạm dịch.","Mỗi năm một lần, {k} sai người tìm cha mẹ giữa đường xa để dâng áo ấm."],
  n:["Ngươi không có con; mấy cung nữ cũ là người thân duy nhất bên ngươi.","Không con cái, ngươi nhận nuôi mấy đứa trẻ mồ côi trong cung, dạy chúng chữ và nghề.","Không có con nối dõi, ngươi coi những người hầu trung thành như ruột thịt."],
  ytu:["{k} bị cấm gặp ngươi; mỗi năm chỉ một lá thư lén gửi qua người đưa cơm.","Ngươi chỉ nghe tin {k} qua lời người đưa cơm, rồi ngồi lặng đến tối."],
+ /* guarded Thái hậu (giam lỏng / bị ép trả rèm, HEAD_OPEN giam): the eldest child may be the very Emperor who shut her in — no «bị cấm gặp» (RV-E2-72, law 6) */
+ ygiam:["{k} ít khi đến thỉnh an; mỗi lần đến chỉ đứng ngoài rèm nói vài câu lễ nghi rồi lui.","Ngày mừng thọ, con cháu đến lạy trước điện; cấm quân đứng chật hai bên thềm."],
  yout:["{k} thỉnh thoảng sai người mang quà ra thăm; ngươi giữ từng lá thư trong rương.","Con cháu {n} người, ngày tết về đông đủ trong gian nhà nhỏ."],
  nht:["Hai người không có con; nơi nào dừng chân, nơi ấy là nhà.","Không con cái theo hầu, chỉ có một lão thái giám già đánh xe cho hai người."],
  ntu:["Không con cái, không người thân đến thăm; chỉ có con mèo hoang nằm bên bậc cửa.","Không ai đứng ra xin cho ngươi; ngươi đã không còn ai trên đời này."],
@@ -134,7 +136,7 @@ function endEpiFor(h,t,fate,live,dir){if(!S)return null;if(S.ecEp&&S.ecEp.f===fa
  if(live){const age=S.age||20,suc=typeof S.suc==="number"?S.suc:60,R=B.yrs[dir]||B.yrs.giu,H=strip(h),home=isHome();
   const y=Math.max(1,Math.round((R[0]+Math.floor(Math.random()*(R[1]-R[0]+1)))*(L.sucA+suc/L.sucD)));const a=Math.max(age+1,Math.min(L.maxAge,age+y));o.y=a-age;o.a=a;
   const P=home?[pk(homeOpen(H,dir)),pk(kids.length?KIDS_H.y:KIDS_H.n),pk(SKIP._),pk(LEG_H[leg.src]||LEG[leg.src]||LEG_H.none)]
-   :[pk(OPEN[HEAD_OPEN[H]]||OPEN[dir]||OPEN.giu),pk(kids.length?(dir==="ht"?KIDS.ht:dir==="tu"?KIDS.ytu:dir==="roi"||dir==="theo"?KIDS.yout:KIDS.y):(dir==="ht"?KIDS.nht:dir==="tu"?KIDS.ntu:dir==="roi"||dir==="theo"?KIDS.nout:KIDS.n)),pk(SKIP[dir]||SKIP._),pk(LEG[leg.src]||LEG.none)];
+   :[pk(OPEN[HEAD_OPEN[H]]||OPEN[dir]||OPEN.giu),pk(kids.length?(dir==="ht"?KIDS.ht:HEAD_OPEN[H]==="giam"?KIDS.ygiam:dir==="tu"?KIDS.ytu:dir==="roi"||dir==="theo"?KIDS.yout:KIDS.y):(dir==="ht"?KIDS.nht:dir==="tu"?KIDS.ntu:dir==="roi"||dir==="theo"?KIDS.nout:KIDS.n)),pk(SKIP[dir]||SKIP._),pk(LEG[leg.src]||LEG.none)];
   /* the heading: the direction's name; an ALIVE «tu» ending (lãnh cung for life, giam lỏng) never says the death word «Mệnh tận» (rv67 #3) → the ending's own name */
   const ti=dir==="tu"?(strip(typeof endName==="function"?endName(h,t,fate,live):"")||H||B.dir.tu.live):home?(dirRow(dir).nh||dirRow(dir).n):dirRow(dir).n;
   ep={f:fate,k:"endc",kind:"after",ti,dir,age:a,yrs:o.y,kids:kids.length,home:home?1:0,txt:P.map(x=>fill(x,o)).join(" ")}}
