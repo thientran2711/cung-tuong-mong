@@ -1,13 +1,17 @@
+IMAGES TO ATTACH WITH THIS PROMPT (exactly two, in this order):
+IMAGE1 = M09_anh_mau.png (the style sample girl: drawing style, skin and light ONLY)
+IMAGE2 = ANH2_KieuKy_s10.png (Kiêu kỳ s10: this woman's face ONLY)
+
 PROMPT ID: CTC-STD-KK06-A18-SPRING-R05-V098-8H
 CHARACTER: KK06; FAMILY: Proud; SEASON: Spring; RANK: Fei / Consort, 5/8; AGE: 18.
 
-FRESH GENERATION: create one new image from this complete text; never edit an old render. IMAGE1 (the style sample girl) supplies only drawing style, painted skin and soft neutral light, never her face, anatomy, hairstyle, pose, outfit, book or palette.
+FRESH GENERATION: create one new image from this complete text; never edit an old render. IMAGE1 (the style sample girl, M09_anh_mau.png) supplies only drawing style, painted skin and soft neutral light, never her face, anatomy, hairstyle, pose, outfit, book or palette.
 
 ANATOMY:
 Natural graceful adult proportions, about EIGHT anatomical head units from skull crown to soles. Judge actual skull/face-to-body balance separately from the bun and ornaments; never shrink the bun instead of the head. A healthy slender feminine body with natural shoulders, waist and hips, never skinny, pinched, frail or bony; ordinary neck, coherent ribcage/pelvis and proportional limbs. Rank changes neither the body frame nor age. Exactly two connected arms and two hands.
 
 INDIVIDUAL FACE / IDENTITY:
-A long soft diamond face with high curved cheeks and a slender rounded chin. Medium-spaced brown eyes are tapered at both ends. Fine straight brows, a long slender nose and a broad mouth with a delicate upper lip and fuller lower lip give her a separate character. No automatic beauty mark, mole, scar or tattoo is added. Keep this same individual feature arrangement at every rank and season. Never copy SS07 or another woman. No second reference is required; identity is specified by this individual text fingerprint.
+TWO REFERENCES: IMAGE2 (this woman, ANH2_KieuKy_s10.png) supplies only her face structure: face shape, eyes, nose, lips and brows, rendered with soft, smooth, healthily full cheeks (never hollow, gaunt or bony) and the requested AGE; never copy its smile or expression, hair, outfit, colours, pose or held object. Her face: a long refined OVAL face with HIGH defined cheekbones, a narrow elegant jaw and a small firm chin raised only a little (the head almost level) so she looks slightly DOWN along her straight nose, the whole face clearly visible; long narrow PHOENIX eyes with sharply UP-SWEPT outer corners, fully open and bright; long slender brows rising in a HIGH proud arch toward the temples; a straight slim high-bridged nose; THIN well-defined lips held firm; a proud noblewoman who knows she stands above everyone; never warm, never shy, never playful. Both eyes look straight at the viewer together: the two irises centred in the eyes and perfectly aligned at the same height, never cross-eyed, never wall-eyed, never looking in two directions.
 Both eyes look at the viewer together, irises aligned and clearly visible. Mouth FULLY CLOSED: both lips touch along one continuous seam, NO teeth, white slit or dark opening. Keep only this identity's existing marks; no automatic forehead mark, new mole or cosmetics. Soften cheek/jaw painted transitions, never hollow or gaunt, without changing the individual geometry or flattening personality.
 
 AGE READABILITY:
