@@ -39,6 +39,8 @@ const KIT_SIZE={
  pane:{w:{kv1:200,kv2:300},maxR:.4,gap:10},
  /* KIT 56.13 (reviewer, ROOT-55): the painted figure (robe, hem, sleeve) keeps at least this many px from the left edge of its frame / the screen: whole but never touching */
  edge:12,
+ /* KIT §84.0b: the smallest info column a frame with a figure / plate keeps (kitFrameSize person frames, kg82ResFit) */
+ infoMin:210,
  /* KIT §105 kitNightStrip (K-NIGHT-STRIP, owner 29/11 19:25Z): the tuần's nights as one row of equal square boxes in the night result.
     box = side px (≥ 40 so the day label + mark read on Fold), gap px, cols = boxes per row (one row of 10 fits Fold 755 + iPad 1180); narrowCols = a narrow host's {cols} (2×5 like §58) */
  nstrip:{box:40,gap:4,cols:10,narrowCols:5}};
@@ -61,7 +63,7 @@ function kitBtnUnify(root){const bs=[...root.querySelectorAll(".kszopts>.kszb")]
    same at every size of a layout, so only the info area grows). A person frame needs an info area ≥ 210 px. Long story without a person → XL. */
 function kitFrameSize(dlg){const m=kitSzMode(),F=KIT_SIZE.frame;const fig=dlg.querySelector(".kszfig");
  for(const k of ["S","M","L","XL"]){dlg.dataset.ksz=k;dlg.style.setProperty("--kszw",F[k].w[m]+"px");const body=dlg.querySelector(".kszbody");if(!body)return k;
-  const R=dlg.querySelector(".kszright"),ll=dlg.querySelector(".kszll");if(fig&&R&&R.clientWidth<210)continue;const cap=F[k].cap[m]-(ll?ll.offsetHeight+10:0);
+  const R=dlg.querySelector(".kszright"),ll=dlg.querySelector(".kszll");if(fig&&R&&R.clientWidth<KIT_SIZE.infoMin)continue;const cap=F[k].cap[m]-(ll?ll.offsetHeight+10:0);
   const need=Math.max(R?R.scrollHeight:body.scrollHeight,fig?fig.offsetHeight:0)+22;if(need<=cap)return k}
  return"XL"}
 function kitFrameApply(dlg){kitBtnUnify(dlg);kszFigFit(dlg);const k=kitFrameSize(dlg);dlg.dataset.ksz=k;dlg.style.removeProperty("--kszw");return k}
