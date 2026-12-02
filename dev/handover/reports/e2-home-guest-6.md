@@ -50,3 +50,12 @@ dev/build/jhguest.js (header 15–16, hgShown, hgReg O1, hgDeedOf / hgDeedOff, h
 
 ## RV READY
 review/e2-home-guest-6 **fe988063** (FF from 6fd75dda). Open item outside this unit: KIT REQUEST jksize §56.20 (above), filed by FOREMAN E2.
+
+## QUICKCHECK RESULT (fe988063 vs origin/main 66db13f1 as fetched here, 2254 s)
+perf + old save **PASS**: open 2365 ms · old save from LIVE loads and plays a buổi · median of 3 new/live: render 242/230 ms, tab 314/326 ms, buổi 1317/1527 ms, tasks>200 ms 19/20, worst task 1568/2664 ms.
+CORE GATES: FAIL on 4 hooks, none traced to this diff:
+- 90-button-crawl: 1 dead button on the pre-palace selection screen (selx «Dưỡng Tú viện · Cất đồ, ra Tiền sảnh»): jhguest / jsangnay do nothing there (hgOn needs her palace roster; snOn only inside endTurn); a stand-alone A/B re-run could not be done from file:// (crawler needs the hook's http server) — for the reviewer / lander: re-run the hook alone A/B.
+- 92b-look-family FAIL 1 = the known LIVE flake (FOREMAN list, RV-E2-49 / -57).
+- 94-q-softlock FAIL (2) under gate load → re-run ALONE: **r6 PASS · base 6fd75dda PASS** (Fold + iPad, real taps).
+- 95-next-dead FIX-6 FAIL 4 = LIVE's (RV-E2-57 A/B: identical on LIVE 705128c6).
+All other hooks PASS (kit-std-scan, noise-hygiene, dialog-fixed, coop one-world, dead-card …).
