@@ -89,18 +89,36 @@ function fireServ(p,s,quietly){const me=p===S;const cost=BAL.house.swapBac;if(p.
 /* save-unseen-lists r4 (LAW 11 / 6c): «Hàng chợ đen» (made at the month step) is BUILT by a registered generator (the servant as id + the piece key):
    written into the sổ and made again on load; nothing happens until she answers */
 const svMarketCard=rcpReg("svMarket",(s,k)=>{if(!s||!IT[k])return null;const c={shop:1,t:"Hàng chợ đen",who:pServ(s),h:`<p>${s.name} lén mang đến <b>${itm(k).n}</b>, mua từ chợ đen ngoài cung.</p>`,opts:[{n:"Mua",fx:{bac:-Math.round((itm(k).pr||40)*.7)},x:"rẻ hơn hàng rong · đồ cấm, bị lục ra là tội",go:()=>{invAdd(S,{k});servLearn(s,"Mang hàng chợ đen")}},{n:"Không mua",fx:{},x:"không dính líu"}]};Q.push(c);return c});
-/* trait events each month: upsides and downsides happen, and show the trait */
-function servTraitMonth(){let ev="";for(const p of consorts()){for(const s of (p.staff||[]).slice()){if(s.spyFor)continue;const me=p===S;
-  if(netIs(s,"greed")){if(npcWhy("svSteal",{s},()=>roll(BAL.odb.j29.rlSvSteal))){/* npc-purpose G2a: a greedy, not loyal servant chooses to steal; roll = the chance comes */const n=5+R(10);ap(p,{bac:-n});if(me&&roll(BAL.odb.j29.rlServTraitMonth)){servLearn(s,"Bắt được ăn cắp");ev+=`${s.name} lấy trộm ${n} lượng bạc. `}}
-   if(me&&npcWhy("svMarket",{s},()=>roll(BAL.odb.j29.rlSvMarket))){const L=Object.keys(IT).filter(k=>itm(k).il);const k=npwPick(L,k=>S.bac>=Math.round((itm(k).pr||40)*.7)?(itm(k).pr||40):0)/* npc-purpose G2a: he brings the dearest thing she can pay for */;if(k)svMarketCard(s,k)}}
-  if(netIs(s,"sharp")){if(me&&npcWhy("svSpy",{s},()=>roll(BAL.odb.j29.rlSvSpy))){const v=npwPick(liveRivals(true).filter(x=>traitsOf(x).some(t=>!trKnown(x).includes(t))),x=>1+Math.max(0,danger(x,S)))/* npc-purpose G2a: he spies on the one who threatens his mistress most */;if(v){const t=learnTrait(v,`${s.name} dò được`);if(t){servLearn(s,"Mang tin về");ev+=`${s.name} dò được nết của ${v.name}: ${t}. `}}}
+/* trait events each month: upsides and downsides happen, and show the trait.
+   F-LAW1-GAPS-A (law 1, owner 02/12 ~13:25Z): ONE model for her palace and every NPC mistress's — the same npcWhy kinds, odds (BAL.odb.j29),
+   prices and keys (BAL.eff.j29). What a mistress learns of a servant's nết: hers = s.kn (servLearn, the Sổ / notice), an NPC's = s.netK (svLearnBy);
+   an NPC acts on it (a known thief is sent back to Nội vụ phủ, fireServ — her own «Đổi người»). Real people / items (law 6): a servant who asks
+   to leave really moves to the higher palace (a full house sends its least-kept servant back, capTrim); a black-market piece really lands in the buyer's rương. */
+function svLearnBy(p,s,why){if(!s)return;if(p===S)return servLearn(s,why);s.netK=1}
+/* x learns one nết of t (her: learnTrait → S.trK + Sổ; an NPC: x.trK) — nothing to learn while every consort's nết is open (BAL.news.netOpen), both sides */
+function trKnownBy(x,t){if(x===S)return trKnown(t);if(t!==S&&nsNetOpen())return traitsOf(t).slice();x.trK=x.trK||{};return x.trK[key(t)]||[]}
+function learnTraitBy(x,t,why){if(x===S)return learnTrait(t,why);const T=traitsOf(t).filter(n=>!trKnownBy(x,t).includes(n));if(!T.length)return"";x.trK=x.trK||{};(x.trK[key(t)]=x.trK[key(t)]||[]).push(T[0]);return T[0]}
+function svMktPrice(k){return Math.round((itm(k).pr||40)*BAL.eff.j29.mktF)}
+/* svLeave: the higher palace that takes him — rank above his mistress's, the most favoured weighs most; a full house keeps him and sends its
+   least-kept servant of that role back (j10 capTrim(v, him): a real person, rehomed — srvRehome; her house shows the Nội vụ phủ notice) */
+function svLeaveTo(p,s){const L=others(p).filter(x=>x&&(x===S?!S.dead&&!S.out:x.alive&&!x.out)&&rkOf(x)>rkOf(p));
+ return L.length?npwPick(L,x=>rkOf(x)-rkOf(p)+(x.sung||0)*BAL.ag.why.sv.leaveSung):null}
+function servTraitMonth(){let ev="";const E=BAL.eff.j29,O=BAL.odb.j29;for(const p of consorts()){for(const s of (p.staff||[]).slice()){if(s.spyFor||s.svM===S.turn)continue;s.svM=S.turn;/* one nết month per servant (a servant who moved palace is not run twice) */const me=p===S;
+  if(netIs(s,"greed")){if(npcWhy("svSteal",{s,p},()=>roll(O.rlSvSteal))){/* npc-purpose G2a: a greedy, not loyal servant chooses to steal; roll = the chance comes */const n=Math.min(Math.max(0,p.bac||0),E.stealB+R(E.stealR));ap(p,{bac:-n});if(roll(O.rlServTraitMonth)){svLearnBy(p,s,"Bắt được ăn cắp");if(me)ev+=`${s.name} lấy trộm ${n} lượng bạc. `}}
+   if(npcWhy("svMarket",{s,p},()=>roll(O.rlSvMarket))){const L=Object.keys(IT).filter(k=>itm(k).il);const k=npwPick(L,k=>(p.bac||0)>=svMktPrice(k)?(itm(k).pr||40):0)/* npc-purpose G2a: he brings the dearest thing she can pay for */;
+    if(k){if(me)svMarketCard(s,k);else if((p.bac||0)>=svMktPrice(k)*E.mktKeep){/* her «Mua» (the card above): bạc, the piece in her rương, his nết known; an NPC buys only what leaves her bạc for living */const c=svMktPrice(k);ap(p,{bac:-c});invAdd(p,{k});svLearnBy(p,s,"Mang hàng chợ đen")}}}}
+  if(netIs(s,"sharp")){if(npcWhy("svSpy",{s,p},()=>roll(O.rlSvSpy))){const v=npwPick(others(p).filter(x=>x&&(x===S||x.alive&&!x.out)&&traitsOf(x).some(t=>!trKnownBy(p,x).includes(t))),x=>1+Math.max(0,danger(x,p)))/* npc-purpose G2a: he spies on the one who threatens his mistress most */;if(v){const t=learnTraitBy(p,v,`${s.name} dò được`);if(t){svLearnBy(p,s,"Mang tin về");if(me)ev+=`${s.name} dò được nết của ${v.name}: ${t}. `}}}
    /* ambition: if her rank has stalled a year he may ask to serve a higher palace */
-   if(me&&S.turn-(S.lastPromo||0)>=12&&s.loyal<75&&npcWhy("svLeave",{s},()=>roll(BAL.odb.j29.rlSvLeave))){const v=npwPick(liveRivals(true).filter(x=>rkOf(x)>S.rank),x=>rkOf(x)-S.rank+(x.sung||0)*BAL.ag.why.sv.leaveSung)/* npc-purpose G2a: the highest, most favoured palace */;if(v){S.staff.splice(S.staff.indexOf(s),1);(v.staff=v.staff||[]).push(s);ev+=`${s.name} xin chuyển sang hầu ${v.name}, cung có phẩm cao hơn. `}}}
-  if(netIs(s,"talk")&&me&&npcWhy("svTalk",{s})){const v=npwPick(liveRivals(true),x=>1+(x.sung||0))/* npc-purpose G2a: talk is of the favoured */;const tk=npwPick(["tell","blab"],k=>k==="tell"?(s.loyal||0)*BAL.ag.why.sv.tellLoy:(100-(s.loyal||0))*BAL.ag.why.sv.blabLoy);if(v){if(tk==="tell"&&roll(BAL.odb.j29.rlServTraitMonth_2)){const t=learnTrait(v,`${s.name} nghe đồn`);if(t)ev+=`${s.name} kể: ${v.name} là người ${t}. `}else if(tk==="blab"&&roll(BAL.odb.j29.rlServTraitMonth_3)){ap(S,{danh:BAL.eff.j29.danhServTraitMonth});ev+=`${s.name} lỡ miệng kể chuyện trong cung ngươi ra ngoài. Danh ${balSg(BAL.eff.j29.danhServTraitMonth)}. `}}if(roll(BAL.odb.j29.rlServTraitMonth_4))servLearn(s,"Nghe chuyện nàng kể")}
-  if(netIs(s,"loyal")&&me&&roll(BAL.odb.j29.rlServTraitMonth_5))servLearn(s,"Thấy hắn tận tụy");
-  if(netIs(s,"timid")&&me&&roll(BAL.odb.j29.rlServTraitMonth_6))servLearn(s,"Thấy hắn rụt rè");
-  /* rivals manage by the same rules: a harsh mistress fires low-loyalty servants */
-  if(!me&&s.loyal<30&&roll(["Kiêu ngạo","Xảo quyệt"].some(t=>hasT(p,t))?25:8))ev+=fireServ(p,s,true)||""}}
+   if(S.turn-(p.lastPromo||0)>=E.leaveStall&&(s.loyal||0)<BAL.ag.why.sv.leaveLoy&&npcWhy("svLeave",{s,p},()=>roll(O.rlSvLeave))){const v=svLeaveTo(p,s)/* npc-purpose G2a: the highest, most favoured palace with room */;
+    if(v){p.staff.splice(p.staff.indexOf(s),1);(v.staff=v.staff||[]).push(s);s.netK=0;try{OWN_C.delete(s)}catch(e){}try{capTrim(v,s)}catch(e){}
+     if(me)ev+=`${s.name} xin chuyển sang hầu ${v.name}, cung có phẩm cao hơn. `;else if(v===S)ev+=`${s.name}, kẻ hầu của ${p.name}, xin chuyển sang hầu ngươi (nết chưa rõ). `;else if(S.news)newsAdd(p,"svLeave",`${s.name} bỏ cung ${p.name}, xin sang hầu ${v.name}`,false)}}}
+  if(netIs(s,"talk")&&npcWhy("svTalk",{s,p})){const v=npwPick(others(p).filter(x=>x&&(x===S||x.alive&&!x.out)),x=>1+(x.sung||0))/* npc-purpose G2a: talk is of the favoured */;const tk=npwPick(["tell","blab"],k=>k==="tell"?(s.loyal||0)*BAL.ag.why.sv.tellLoy:(100-(s.loyal||0))*BAL.ag.why.sv.blabLoy);
+   if(v){if(tk==="tell"&&roll(O.rlServTraitMonth_2)){const t=learnTraitBy(p,v,`${s.name} nghe đồn`);if(t&&me)ev+=`${s.name} kể: ${v.name} là người ${t}. `}
+    else if(tk==="blab"&&roll(O.rlServTraitMonth_3)){ap(p,{danh:E.danhServTraitMonth});if(me)ev+=`${s.name} lỡ miệng kể chuyện trong cung ngươi ra ngoài. Danh ${balSg(E.danhServTraitMonth)}. `;else if(S.news)newsAdd(p,"svBlab",`${s.name} lỡ miệng kể chuyện trong cung ${p.name} ra ngoài; Danh ${p.name} ${balSg(E.danhServTraitMonth)}`,false)}}if(roll(O.rlServTraitMonth_4))svLearnBy(p,s,"Nghe chuyện nàng kể")}
+  if(netIs(s,"loyal")&&roll(O.rlServTraitMonth_5))svLearnBy(p,s,"Thấy hắn tận tụy");
+  if(netIs(s,"timid")&&roll(O.rlServTraitMonth_6))svLearnBy(p,s,"Thấy hắn rụt rè");
+  /* rivals manage by the same rules: a harsh mistress fires low-loyalty servants, and a servant she KNOWS steals (s.netK, the nết learned above) */
+  if(!me&&p.staff.includes(s)&&((s.loyal||0)<E.fireLoy||s.netK&&netIs(s,"greed"))&&roll(["Kiêu ngạo","Xảo quyệt"].some(t=>hasT(p,t))?E.fireHarsh:E.fireSoft))ev+=fireServ(p,s,true)||""}}
  return ev}
 /* a trung servant takes the blame when her sent man is caught, at the cost of his own life or freedom */
 (function(){const c0=servCaught;servCaught=function(p,s){if(p===S){const t=(S.staff||[]).find(x=>netIs(x,"loyal")&&x!==s&&x.loyal>=60);if(t&&roll(BAL.odb.j29.rlTop_3)){S.staff.splice(S.staff.indexOf(t),1);servLearn(t,"Nhận tội thay");return `${t.name} đứng ra nhận hết tội thay chủ, bị đưa vào Thận Hình ti. `}}return c0.apply(this,arguments)}})();
