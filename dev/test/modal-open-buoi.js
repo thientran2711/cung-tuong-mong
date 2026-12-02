@@ -19,7 +19,7 @@ const {chromium}=(require('./lib/bigpage'),require('./lib/dlgs-off').pw('tap'));
  for(let run=0;run<(+N||1);run++){
   const {ctx,p,errs}=await mk();
   await p.evaluate(()=>{SLOT=3;document.getElementById('title').hidden=true;try{store.set(NL_KEY,null)}catch(e){}start()});
-  {const R=require('./lib/roulette');R.assertIdle(await R.passNewLifePopups(p,{max:60}),'modal-open-buoi')}/* ONE shared new-life pass: identity card + the playable opening ended (its card [selxD] stayed up forever in the own copy) */
+  {const R=require('./lib/roulette');R.assertIdle(await R.newLife(p,{max:60}),'modal-open-buoi')}/* ONE shared new-life pass: identity card + the playable opening ended (its card [selxD] stayed up forever in the own copy) */
   /* a player: taps the morning panel, a visible scene's button, Thôi / the first option / the close button of a dialog */
   const drain=async()=>{for(let i=0;i<160;i++){const d=await p.evaluate(()=>{const M=document.getElementById('modal');
     const dw=document.getElementById('dawn');if(dw&&!dw.hidden&&dw.classList.contains('on')){const bt=[...dw.querySelectorAll('button')].find(b=>b.offsetParent);if(bt){bt.click();return 'dawn'}}

@@ -13,7 +13,7 @@ const out=o=>console.log(JSON.stringify(o));
   await p.goto(BASE,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof deser==='function',null,{timeout:300000});await p.evaluate(()=>{const k=document.getElementById('kload');if(k)k.remove()});await p.addStyleTag({content:'#kroul,#kroulw,.kroul{display:none!important}'});await p.waitForTimeout(800);return p}
  async function newLife(p,slot){await p.evaluate(s=>{SLOT=s;window.__forceOrigin='tt';document.getElementById('title').hidden=true;start();showModal()},slot||1);
   /* the entry cards (Tiền truyện, Tuyển chọn, Nhập cung, Mệnh truyện) are queued a moment after start() (Luân hồi waits for the figures): wait for them, then tap them away */
-  await p.waitForFunction(()=>Q.length>0,null,{timeout:30000}).catch(()=>{});{const R=require('./lib/roulette');R.assertIdle(await R.passNewLifePopups(p,{max:80}),'tutorial')}/* ONE shared new-life pass (lib/roulette): entry cards + the playable opening ended, stuck = exit 1 */}
+  await p.waitForFunction(()=>Q.length>0,null,{timeout:30000}).catch(()=>{});{const R=require('./lib/roulette');R.assertIdle(await R.newLife(p,{max:80}),'tutorial')}/* ONE shared new-life pass (lib/roulette): entry cards + the playable opening ended, stuck = exit 1 */}
  /* tap the entry cards away like a player: a button inside #modal / .kmov / .kmend (never the tour card); stops when nothing is left for 2 s */
  const shot=(p,n)=>p.screenshot({path:`${OUT}/${TAG}-${n}.jpg`,type:'jpeg',quality:82});
  const metrics=p=>p.evaluate(()=>{const R=e=>{if(!e||e.hidden)return null;const r=e.getBoundingClientRect();return r.width?{x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height),b:Math.round(r.bottom),r:Math.round(r.right)}:null};
@@ -82,7 +82,7 @@ const out=o=>console.log(JSON.stringify(o));
   /* the cards arrive a moment after the load (Q empty at the click), so keep tapping until the ask shows or 25 s pass */
   const askUp=()=>p.evaluate(()=>{const k=document.getElementById('ktut');return !!k&&!k.hidden&&!!document.querySelector('#ktut [data-ktut=yes]')});
   /* the saved sổ is still inside its entry (week 1), so the load replays the cards: Tiền truyện, Tuyển chọn, Nhập cung (kit scene: 'Tạ ơn'), Mệnh truyện. Tap them away like a player (a button inside #modal / .kmov / .kmend, never the tour card) */
-  {const R=require('./lib/roulette');R.assertIdle(await R.passNewLifePopups(p,{max:80}),'tutorial')}
+  {const R=require('./lib/roulette');R.assertIdle(await R.newLife(p,{max:80}),'tutorial')}
   const asked=await until(p,()=>{const k=document.getElementById('ktut');return !!k&&!k.hidden&&!!document.querySelector('#ktut [data-ktut=yes]')},15000);await p.waitForTimeout(800);await shot(p,'so-cu-hoi');
   const st=await p.evaluate(()=>({loaded:!!S&&S.tuan===1,name:S&&S.name,on:KTUT.on}));out({TAG,old:st,asked});if(!asked||!st.loaded||st.on)fail('old sổ');
   await p.evaluate(()=>document.querySelector('#ktut [data-ktut=no]').click());await p.waitForTimeout(1500);

@@ -66,7 +66,7 @@ for(const f of walk(DIR,[]).sort()){const rel=path.relative(DIR,f).split(path.se
  if(/\.js$/.test(rel)&&/lib\/dlgs-off|require\(['"]\.\/dlgs-off/.test(s)){const m=s.match(/\.pw\(['"](off|tap)['"]/);g=m?m[1]:/\.off\(|\bOFF\b/.test(s)?'off':'tap'}
  else if(rel==='lib/dlgs-off.js'){g='helper';why='the helper itself'}
  if(!g&&/\.js$/.test(rel)){for(const [re,k] of GUARD_LIB)if(re.test(s)){g=k;break}
-  if(!g&&/lib\/roulette/.test(s)&&/autoDismissRoulette|passNewLifePopups/.test(s))g='lib:roulette'}
+  if(!g&&/lib\/roulette/.test(s)&&/autoDismissRoulette|passNewLifePopups|\bnewLife\(/.test(s))g='lib:roulette'}
  if(!g&&EXEMPT[rel]){g='exempt';why=EXEMPT[rel]}
  if(!g&&!/\.js$/.test(rel)){g='exempt';why='not a JS test (doc / data / python)'}
  if(!g&&!SL.test(s)&&!TURN.test(s)){g='exempt';why='not reached: names no side-line card / builder and drives no turn (own cards only)'}
