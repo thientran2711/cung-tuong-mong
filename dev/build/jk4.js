@@ -1178,13 +1178,22 @@ window.kitCatchOn=kitCatchOn;window.kitCatchOff=kitCatchOff;
    dialog's option buttons and its tap catcher ate the first tap) =================
    While any dialog is open (#modal, every [role=dialog] layer: reward box, game frame, book, item sheet, podium…) the floating cards — the act
    result card #rtoast and the one-line pill #kupdline (kitLine) — are PARKED: hidden, no tap catcher. When the last dialog closes, a parked
-   result card comes back with a fresh timer (its lines are also in Sổ ghi). One body class `kdlg-on`, set by kitDialogOpen(). */
-function kitDialogOpen(){for(const d of document.querySelectorAll('#modal,[role="dialog"]')){if(d.closest("#rtoast,#kupdline"))continue;
+   result card comes back with a fresh timer (its lines are also in Sổ ghi). One body class `kdlg-on`, set by kitDialogOpen().
+   32.10b (KIT-MG-BACK): the day-title card #kdaytc parks while a mini-game frame (#ov) is open — see the CSS line below. */
+function kitDialogOpen(){/* 32.10b: the mini-game ground #ov open = a dialog open, also while its frame is still VEILED (j82 kg82Veil: visibility hidden until its
+   pictures decode, then only its style changes — no hidden / class mutation re-ran this sync, so a result card + catcher armed during the veil
+   stayed over the frame's ✕; mg-layer-scan LIVE 3 / 5 kinds covered) */
+ {const ov=document.getElementById("ov");if(ov&&!ov.hidden&&ov.getClientRects().length)return true}
+ for(const d of document.querySelectorAll('#modal,[role="dialog"]')){if(d.closest("#rtoast,#kupdline"))continue;
   if(d.id==="modal"){if(!d.hidden&&getComputedStyle(d).display!=="none")return true;continue}
   if(d.closest("#modal"))continue;if(!d.getClientRects().length)continue;const cs=getComputedStyle(d);if(cs.visibility==="hidden"||+cs.opacity===0)continue;return true}return false}
 window.kitDialogOpen=kitDialogOpen;
 (function(){let pend=0,on=false;const css=document.createElement("style");css.id="kit-dlg-park";
- css.textContent="body.kdlg-on #rtoast,body.kdlg-on #kupdline{visibility:hidden!important;pointer-events:none!important;transition:none!important}";document.head.appendChild(css);
+ css.textContent="body.kdlg-on #rtoast,body.kdlg-on #kupdline{visibility:hidden!important;pointer-events:none!important;transition:none!important}"+
+  /* 32.10b (KIT-MG-BACK, law 11): the day-title card #kdaytc (z 12000, takes the tap) stands over the day-change book / reward layer by design, but
+     NEVER over a mini-game frame (#ov: every kg82 kind + the j5 lesson panel) — while #ov is open it is parked the same way (not drawn, no tap; its
+     own timer still ends it). CSS :has() = no frame gap: the frame's ✕ «Quay lại» is reachable from the first frame on. */
+  "body:has(#ov:not([hidden])) #kdaytc{visibility:hidden!important;pointer-events:none!important;transition:none!important}";document.head.appendChild(css);
  const sync=()=>{pend=0;const d=kitDialogOpen();if(d===on)return;on=d;document.body.classList.toggle("kdlg-on",d);const t=document.getElementById("rtoast");
   if(d){if(typeof kitCatchOff==="function")kitCatchOff();return}
   if(t&&t.classList.contains("on")&&!t.hidden){clearTimeout(window.__rtT);window.__rtT=setTimeout(()=>t.classList.remove("on"),7000);
