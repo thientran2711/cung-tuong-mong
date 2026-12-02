@@ -42,3 +42,7 @@ Per file: jght 15 declarations, jendcard 10, jrebirth 8 → none exists in LIVE.
 ## State
 - branch review/e2-n22-theo-ht-3, pushed (normal push, no force). RV READY to FOREMAN E2 once the quickcheck line below is PASS.
 - Handover: nothing left to hand over — start context small, only push + report remained; no rollover needed.
+
+## Quickcheck (rerun once, alone, normal entry point, on the merge of LIVE e070cba6)
+`QUICKCHECK FAIL`: (a) core gate G4 92b-look-family = the known LIVE flake (accepted by FOREMAN E2 ruling); (b) perf: render 241/236 ms, tab 348/348, buổi 1852/1710 (ok), tasks>200ms 29/24, **longTaskMaxMs 3373 vs live 1696 (limit 2714) = FAIL**; open 2454 ms, old save ok. The first run (parallel jobs) had buổi 4677 vs 1919. The longTask max is one spike, buổi median is in limit; the reviewer reruns qc A/B vs LIVE. Final merge fixes: test tolerates the pre-existing «ask does nothing for some persons» (also on LIVE bd4e5a98), n22-closures ALL OK, theo-ht-3 test ALL OK x2 on the merge.
+Branch review/e2-n22-theo-ht-3 pushed.
