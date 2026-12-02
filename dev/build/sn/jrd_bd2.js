@@ -128,7 +128,7 @@ SNADD({
 "Thưa: việc ấy xin để Lễ bộ":"Thưa để Lễ bộ",
 "Thưa: việc ấy xin để Đại Lý tự":"Thưa để Đại Lý",
 "Thưa: xin Hộ bộ tự định":"Thưa để Hộ bộ",
-"Thưa: xin kết nghĩa, và xin chàng làm thị vệ của cung thần thiếp":"Xin kết nghĩa",
+"Thưa: xin kết nghĩa, và xin chàng làm thị vệ của cung thần thiếp":"Xin chàng kết nghĩa",
 "Thưa: xin nghe Thái y viện":"Thưa nghe Thái y",
 "Thưa: xin đưa hài cốt lão tướng về Tật Lăng":"Xin đưa hài cốt",
 "Thưa: án là của Binh bộ":"Thưa án Binh bộ",
