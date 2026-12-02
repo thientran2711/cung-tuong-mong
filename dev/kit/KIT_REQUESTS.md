@@ -686,6 +686,12 @@ Measured (Fold 755x1000 HOST, review/story-spine-b 4e443bb5, real HUD after lib/
 - **Not asked:** «Đi làm: Hành sự» (Mệnh truyện) is navigation to a tab, not an act.
 - Status: **BUILT (review/kit-act-art-kppb 1b071758, keeper B-KIT-ROWS-16)** — Fold 32 footer rows NONE → REAL (act-den-gap / act-nghe-len / act-den-tham); lands after review/kit-act-art-all.
 
+## 01/12 K-FAN-DIM-PLACE — the #modal option fan moves a DIMMED tier to the end (E2-TUNU-ENTRY-2, RV-E2-62 FAIL 5; laws 2 / 9)
+- **Seen (real taps, Fold 755x1000, review/e2-tunu-entry-2):** «Dò hỏi ma ma» tier card (jselxday selxAsk: three options with ONE `set:"selxAsk"` and `ftier` 0/1/2, titles «… · nhẹ / · vừa / · nặng»). When «Hỏi thẳng ma ma · nhẹ» is dimmed (kitOffIf: the ma ma would only repeat what she knows), the hand on screen reads L→R **«Giúp ma ma việc vặt rồi hỏi · vừa» · «Dúi bạc vào tay ma ma · nặng» · «Hỏi thẳng ma ma · nhẹ» (mờ)** — the tier order Nhẹ · Vừa · Nặng is broken. When the dimmed one is nặng it is last anyway, so the fault only shows on a dimmed nhẹ / vừa.
+- **Repro:** `B11ONLY=1 node dev/test/e2-tunu-taps.js dev <shots> fold` → row «fold B11 lo on-screen order L→R: Giúp ma ma v | Dúi bạc vào | Hỏi thẳng ma(mờ)» (life muoi «Vào cung ngay», day 1 Đông sở, Giáo tập ma ma regard S.selx2.ma = −9, then the door «Dò hỏi ma ma về các vị chí tôn»). Rows «mid» / «hi» show the right order (nặng dimmed, last).
+- **Ask (kit keeper only, law 9):** KIT §98.20c «a dimmed tier stays in its place» is written for kitPick boards; the #modal option fan (kitHand §101 / jopic option cards) sorts dimmed cards to the end. Options that share one `set` key with `ftier` keep their `ftier` order whether dimmed or not, in every host (fan, hand, plaque board). No game code changed for this.
+- Host: review/e2-tunu-entry-2 (no kit code touched). Status: **OPEN**.
+
 ## 01/12 K-PLAQUE-KEM — plaque face Kèm (either-way) row (EV-FACE-C-FIX for FOREMAN D, RV-D-26 F1)
 - **Need:** the plaque `button.kpk-b` and its enlarged card (KIT §98.20b, `kitFaceOf`) show only odds · Tốn · Được · Mất; a «kèm ngay:» value (K-KEM-EITHER, `.kr-kem.kb-a` on the card rows) is folded into Mất. Example: «Nhờ giúp đỡ» → «<tên> có thể đem chuyện đi kể: Danh −−» (jrcv rcvSabKem, either-way side effect of every RCVK ask) reads as Mất on the plaque (Fold + iPad), Kèm on the card rows.
 - **Ask:** a Kèm place on the plaque face (reader `kitFaceOf` keeps `kem` apart from `mat`), so either-way pieces never read as the act's own loss.
