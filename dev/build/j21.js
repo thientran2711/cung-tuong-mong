@@ -20,22 +20,22 @@ function agoW(w){const d=wk()-w;return d<=0?"tuần này":d===1?"tuần trước
    lãnh cung), kspAf = the Kính sự phòng eunuch warms to the reader (+BAL.eff.j21.meTop), kspLearn = what an NPC reader keeps (x.kf[key] = {s,n,w},
    the same fact her S.kf keeps; jagharm haScoreT0 reads it when she picks whom to strike for Sủng) */
 function kspRows(full){const P=consorts().filter(p=>!p.out).sort((a,b)=>b.sung-a.sung);return full===false?P.slice(0,BAL.eff.j21.bookTop):P}/* full === false: a visitor's gossip (j24) tells only the top BAL.eff.j21.bookTop */
-function kspAf(x){try{const c=S.court&&S.court.ksp;if(c&&c.af){const id=x===S?"me":x.id;c.af[id]=(c.af[id]||0)+BAL.eff.j21.meTop}}catch(e){}}
+function kspAf(x,g){try{const c=S.court&&S.court.ksp;if(c&&c.af){const id=x===S?"me":x.id;c.af[id]=(c.af[id]||0)+(g==null?BAL.eff.j21.meTop:g)}}catch(e){}}
 function kspLearn(x){const m0=S.turn*3;const L=kspRows().filter(p=>p!==x);x.kf=x.kf||{};for(const p of L)x.kf[key(p)]={s:p.sung,n:(p.nightLog||[]).filter(w=>w>=m0).length,w:wk()};x.kfW=wk();return L}
-function kspRead(x){kspAf(x);if(x===S)return favorBook();return kspLearn(x)}
+function kspRead(x,g){kspAf(x,g);if(x===S)return favorBook();return kspLearn(x)}
 /* F-LAW1-GAPS-A2 (F-RV15 blocking, laws 1 + 2): ONE road to the bed book = the Nhẹ button «Xem sổ thị tẩm» of the Kính sự phòng flat set
    (jone hs-soksp): the whole book, sure, its talk cost BAL.time.cost.talk khắc. The court card «Hỏi chuyện» at Kính sự phòng is the same act
    (same cost, same result; it was a worse duplicate: 2 khắc + a roll for the whole book), and the NPC's deed cx2:book is this act too. */
 function kspBookK(){return BAL.time.cost.talk}
-function kspBook(x){return kspRead(x)}
+function kspBook(x,g){return kspRead(x,g)}/* g = the eunuch's regard gained (BAL.eff.j21.meTop; callers that print it pass it) */
 function favorBook(full){kn();const P=consorts().filter(p=>!p.out).sort((a,b)=>b.sung-a.sung);const L=kspRows(full);const m0=S.turn*3;
  const last=P.map(p=>[p,Math.max(-1,...(p.nightLog||[]))]).sort((a,b)=>b[1]-a[1])[0];
  const rows=L.map(p=>{const n=(p.nightLog||[]).filter(w=>w>=m0).length;if(p!==S){S.kf[p.id]={s:p.sung,n,w:wk()};noteAdd(p.id,`Sủng ${p.sung}, ${n} đêm tháng này${p.preg&&!p.hidden?", "+pregTxt(p):""}`)}
   return `<div class="fbrow">${mdH(p===S?pMe():pv(p),"xs")}<b>${p===S?"Ngươi":p.name}</b><span class="past">${rkName(p)}</span><span class="ef g">Sủng ${p.sung}</span><span class="ef n">${n} đêm tháng này</span>${p.preg&&!p.hidden?`<span class="ef r">${pregTxt(p)}</span>`:""}</div>`}).join("");
  return `<div class="fbook"><b>Sổ thị tẩm${full===false?` (chỉ xem lướt được ${BAL.eff.j21.bookTop} người đầu)`:""}:</b>${rows}${last&&last[1]>=0?`<p class="past">Lần lật thẻ gần nhất: ${last[0]===S?"ngươi":last[0].name} (${agoW(last[1])}).</p>`:""}</div>`}
 /* Kính sự phòng: the book is shown, not just 'thành' */
-(function(){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);if(p&&p.kind==="ksp"){const i=A.findIndex(a=>a.n==="Xem sổ thị tẩm");if(i>=0)A[i]=Object.assign({},A[i],{go:null,run:()=>{/* E-N2-NIGHT: the old «Hỏi chuyện» (court card) merged here, its outcome kept: the Tổng quản warms to her (kspBook: one rule with the NPC's read) */return kspBook(S)},x:`thấy Sủng và số đêm của từng người · Tổng quản quý ngươi +${BAL.eff.j21.meTop}`})}return A}})();
-(function(){const c0=courtAct;courtAct=function(a,k){if(a==="hoi"&&k==="ksp"&&S.court&&!S.dead&&!Q.length&&can(kspBookK())){spend(kspBookK());Q.unshift({t:"Thái giám Kính sự phòng kể",who:pEunCourt("ksp"),h:kspBook(S)});log("Hỏi Kính sự phòng: xem trọn sổ thị tẩm.");showModal();render();return}return c0.apply(this,arguments)}})();
+(function(){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);if(p&&p.kind==="ksp"){const i=A.findIndex(a=>a.n==="Xem sổ thị tẩm");if(i>=0)A[i]=Object.assign({},A[i],{go:null,run:()=>{/* E-N2-NIGHT: the old «Hỏi chuyện» (court card) merged here, its outcome kept: the Tổng quản warms to her (kspBook: one rule with the NPC's read) */return kspBook(S,BAL.eff.j21.meTop)},x:`thấy Sủng và số đêm của từng người · Tổng quản quý ngươi +${BAL.eff.j21.meTop}`})}return A}})();
+(function(){const c0=courtAct;courtAct=function(a,k){if(a==="hoi"&&k==="ksp"&&S.court&&!S.dead&&!Q.length&&can(kspBookK())){spend(kspBookK());Q.unshift({t:"Thái giám Kính sự phòng kể",who:pEunCourt("ksp"),h:kspBook(S,BAL.eff.j21.meTop)});log("Hỏi Kính sự phòng: xem trọn sổ thị tẩm.");showModal();render();return}return c0.apply(this,arguments)}})();
 /* every talk result also shows what was learned (the lines it logged) */
 (function(){const t1=talk;talk=function(oi){const b=S?S.logSeq||0:0;const p=S&&curPeople()[popIdx];const r=t1.apply(this,arguments);try{if(p&&p.ref&&p.ref.id!=null){kn();k61MetSet(p.ref)}const n=(S.logSeq||0)-b;if(n>0&&popMsg){const L=S.logs.slice(0,n).map(plain).filter(x=>!/^[^.]{1,40}\. (Thành|Hỏng)\./.test(x)&&!popMsg.includes(x));if(L.length)popMsg+=`<br><span class="past">${L.join(" ")}</span>`;renderStage()}}catch(e){}return r}})();
 /* acting on someone means having met her */
