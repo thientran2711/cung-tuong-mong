@@ -157,7 +157,7 @@ const et0=endTurn;endTurn=function(){let p=null;try{if(S&&!S.dead){const w=wk();
  PREV=p;return et0.apply(this,arguments)};
 /* the stranger rule (j61 / j63 kaNamed): a consort she has not met is never named */
 function whoOf(id,nm){const v=(typeof rivals!=="undefined"?rivals:[]).find(x=>x.id===id);if(!v)return nm||"";let ok=true;try{ok=typeof kaNamed!=="function"||kaNamed(v)}catch(e){}
- return ok?`${RANKS[v.rank]?RANKS[v.rank].n+" ":""}${v.name}`:""}
+ return ok?`${RANKS[v.rank]?RANKS[v.rank].n+" ":""}${v.name}`:""}window.whoOf=whoOf;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function lonelyOf(p){if(!p||p.bedded||p.srv)return null;const nw=p.nw||{},tk=p.tk;
  if(p.out)return{k:"lonely",line:"Lãnh cung đêm dài, chỉ có tiếng mõ canh và gió lùa."};
  if(nw.cause==="custom")return{k:"custom",line:`Hôm ấy là ${nw.day||"ngày lệ"}: theo lệ, Hoàng thượng nghỉ ở cung Hoàng hậu.`};

@@ -192,7 +192,7 @@ function emo2Turn(q,e,ev,t){if(!emo2On()||!q||!e)return;const B=BAL.emo2;const v
   if(roll(mckOdds(B.slap[s]+emo2Tr(p,B.tr)))){const o=MCK.ev;MCK.ev="slap";try{emoSet(p,"buon",B.slapV[s],`bị ${by?emoName(by):"người ta"} tát`,by?emoKey(by):null)}finally{MCK.ev=o}EMO2.n.slap++}}catch(e){}return r}})();
 /* the old mood ladders (Emperor / Thái hậu bars, vent-act groups) read the two new moods */
 (function(){if(typeof emoLv==="function"){const l0=emoLv;emoLv=function(k){return BAL.emo2&&BAL.emo2.lv[k]!=null?BAL.emo2.lv[k]:l0.apply(this,arguments)}}
- if(typeof eaGrpK==="function"){const g0=eaGrpK;eaGrpK=function(k){return k==="khoc"?"buon":k==="hon"?"gian":g0.apply(this,arguments)}}})();
+ /* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): the eaGrpK wrapper (khoc→buon, hon→gian) is removed: jemoact eaGrpK is private (the guard never ran) and already maps both */})();
 /* sulking AT someone: friendly acts toward that person are refused while it lasts (the jemo motive gate, one more line) */
 (function(){const wrap=()=>{if(window.__emo2Gate||typeof motiveOK!=="function"||!window.__emoGate)return;window.__emo2Gate=1;const g0=motiveOK;
   motiveOK=function(a,t,kind){const g=g0.apply(this,arguments);try{if(!emo2On()||!a||!t||a===S||typeof a!=="object"||!g.ok)return g;const e=emoGet(a),tk=emoKey(t);let h=e.k==="hon"&&e.t!=null&&e.t===tk?e:null;if(!h&&mkOn()){const now=mkNow();h=(a.mk||[]).find(m=>m.k==="hon"&&m.t===tk&&m.k1>now)||null}

@@ -22,7 +22,7 @@ const kz=p=>{let z=p.ky;if(!z||typeof z!=="object")z=p.ky={m:0,cd:-1,seen:{},got
 function band(p){try{if(p===S&&typeof isSrv==="function"&&isSrv())return 0}catch(e){}const r=p.queen?7:(p.rank|0),T=KB().bandR;return r>=T[1]?3:r>=T[0]?2:1}
 const nm=p=>p===S?"ngươi":(p&&p.name)||"vị ấy";
 /* ---------- WHO is really here: the ONE location record (j95), else its views ---------- */
-function placeOfId(id,home){try{const R=S.roster;if(R&&R.P&&R.P[id]&&typeof j95kh==="function"){const e=R.P[id][j95kh()];if(e)return e[0]}}catch(e){}return home||null}
+function placeOfId(id,home){try{const R=S.roster;if(R&&R.P&&R.P[id]&&typeof j95kh==="function"){const e=R.P[id][j95kh()];if(e)return e[0]}}catch(e){}return home||null}window.placeOfId=placeOfId;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function kyPpl(k){const L=[];const W=S.where||{};
  for(const v of liveRivals(true))if(!v.confined&&placeOfId("v"+v.id,W[v.id])===k)L.push({kind:"rv",ref:v});
  if(S.emp&&placeOfId("emp",W.emp)===k)L.push({kind:"emp"});
@@ -39,6 +39,7 @@ function kyPpl(k){const L=[];const W=S.where||{};
 function meHere(k){const a=S.kyAt;return !!(a&&a.b===bk()&&a.k&&a.k[k])}
 function face(w){try{if(!w)return null;if(w.kind==="rv")return w.ref===S?pMe():pv(w.ref);if(w.kind==="emp")return pEmp();if(w.kind==="th")return pTH();if(w.kind==="man")return pMan(w.ref);
  if(w.kind==="court")return w.c==="ty"?pDoc():pEunCourt(w.c);if(w.kind==="el"||w.kind==="sv")return pServ(w.ref);if(w.kind==="kid")return kidFace(w.ref);if(w.kind==="maid")return pMaid();if(w.kind==="own"&&!w.hide&&w.ref)return w.ref===S?pMe():pv(w.ref)}catch(e){kerr("face",e)}return null}
+window.kyWName=wName;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): jdlgs reads her walker names; `wName` itself is a different helper in jworld, so the export has its own name */
 function wName(w){if(!w)return"";if(w.kind==="emp")return"Hoàng thượng";if(w.kind==="th")return"Thái hậu";return (w.ref&&w.ref.name)||""}
 /* ---------- REAL objects / facts ---------- */
 const loCases=()=>{try{return typeof loL==="function"?loL():[]}catch(e){return[]}};
@@ -145,7 +146,7 @@ function kyArrive(F,k,src){try{if(!S||S.dead||!k||!KB()||!KB().on)return;if(F===
  if(p<100&&!(Math.random()*100<p)){z.m++;return}
  z.m=0;z.cd=wk()+KB().cd[band(F)];const c=pickE(list);z.seen[c.id]=wk();z.got.push(c.id);
  if(F===S){KY.stat.hit++;KY.stat.ids[c.id]=(KY.stat.ids[c.id]||0)+1;fireMe(c)}else{KY.stat.npcHit[band(F)]=(KY.stat.npcHit[band(F)]||0)+1;fireNpc(c)}}catch(e){kerr("arrive",e)}}
-KY.arrive=kyArrive;KY.band=band;KY.elig=elig;KY.DEF=DEF;
+KY.arrive=kyArrive;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): her own arrivals call KY.arrive, so a wrapper (jevc event-chain gate) really runs */KY.band=band;KY.elig=elig;KY.DEF=DEF;
 /* ---------- numbers of an option (BAL × V[band]) ---------- */
 function sc(o,b){const V=KB().V[b]||1,r={};for(const k in o||{})r[k]=Math.round(o[k]*V);return r}
 function seenOd(c){const B=KB();let o=B.seenOd-(B.hard[c.b]||0);if(c.E.o&&c.oi!=null&&c.E.o[c.oi].seenW==="thi")o+=Math.round(((c.F.arts||{}).thi||0)*B.thiOd);return oddsCl(o)}
@@ -290,9 +291,9 @@ const PLACE_ACT=[[/Thái hậu|Đức Thọ/,"tn"],[/Hoàng hậu|Càn Ninh/,"kn
 function actPlace(n){n=String(n||"");for(const [re,k] of PLACE_ACT)if(re.test(n))return k;return null}
 KY.actPlace=actPlace;
 function popNow(){try{if(Q.length&&Q[0]&&Q[0].ky&&typeof showModal==="function")showModal()}catch(e){}}
-if(typeof goTo==="function"){const g0=goTo;goTo=window.goTo=function(k){const p0=S&&S.place;const r=g0.apply(this,arguments);try{if(S&&S.place===k&&k!=="home"&&p0!==k){kyArrive(S,k,"walk");popNow()}}catch(e){kerr("goTo",e)}return r}}
-if(typeof srvGoTo==="function"){const s0=srvGoTo;srvGoTo=window.srvGoTo=function(k){const p0=S&&S.place;const r=s0.apply(this,arguments);try{if(S&&S.place&&S.place!=="home"&&S.place!==p0){kyArrive(S,S.place,"walk");popNow()}}catch(e){kerr("srvGoTo",e)}return r}}
-if(typeof act==="function"){const a0=act;act=window.act=function(i){const a=typeof deck!=="undefined"&&deck?deck[i]:null;const was=a&&a.done;const r=a0.apply(this,arguments);try{if(a&&!was&&a.done){const k=actPlace(a.n);if(k){kyArrive(S,k,"act");popNow()}}}catch(e){kerr("act",e)}return r}}
+if(typeof goTo==="function"){const g0=goTo;goTo=window.goTo=function(k){const p0=S&&S.place;const r=g0.apply(this,arguments);try{if(S&&S.place===k&&k!=="home"&&p0!==k){KY.arrive(S,k,"walk");popNow()}}catch(e){kerr("goTo",e)}return r}}
+if(typeof srvGoTo==="function"){const s0=srvGoTo;srvGoTo=window.srvGoTo=function(k){const p0=S&&S.place;const r=s0.apply(this,arguments);try{if(S&&S.place&&S.place!=="home"&&S.place!==p0){KY.arrive(S,S.place,"walk");popNow()}}catch(e){kerr("srvGoTo",e)}return r}}
+if(typeof act==="function"){const a0=act;act=window.act=function(i){const a=typeof deck!=="undefined"&&deck?deck[i]:null;const was=a&&a.done;const r=a0.apply(this,arguments);try{if(a&&!was&&a.done){const k=actPlace(a.n);if(k){KY.arrive(S,k,"act");popNow()}}}catch(e){kerr("act",e)}return r}}
 function npcPass(){try{if(!S||S.dead||!KB()||!KB().on)return;if(typeof worldOn==="function"&&!worldOn())return;const W=S.where||{};
  for(const v of liveRivals(true)){if(v.confined||v.coop)continue;const bd=band(v);KY.stat.npcB[bd]=(KY.stat.npcB[bd]||0)+1;const k=placeOfId("v"+v.id,W[v.id]);if(k)kyArrive(v,k,"npc")}}catch(e){kerr("npc",e)}}
 KY.npcPass=npcPass;

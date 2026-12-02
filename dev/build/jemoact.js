@@ -149,9 +149,9 @@ window.eaRootInfo=function(p,g){try{let T=null;try{T=eaTemper(p)}catch(e){}const
 /* ---------- small helpers ---------- */
 function myMaids(){const L=[];try{if(S.maid&&S.maid.name)L.push(S.maid);for(const s of S.staff||[])if(s&&s.role==="maid"&&s!==S.maid&&s.alive!==false)L.push(s)}catch(e){}return L.slice(0,BAL.ea.maidN)}
 function maidOf(p){if(p===S)return myMaids();return (p&&p.staff||[]).filter(s=>s&&s.role==="maid"&&s.alive!==false)}
-function staffOf(p){if(p===S){const L=(S.staff||[]).slice();if(S.maid&&!L.includes(S.maid))L.push(S.maid);return L}return (p&&p.staff)||[]}
+function staffOf(p){if(p===S){const L=(S.staff||[]).slice();if(S.maid&&!L.includes(S.maid))L.push(S.maid);return L}return (p&&p.staff)||[]}window.staffOf=staffOf;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function loyAdd(s,n){if(s)s.loyal=clp((s.loyal||0)+n,0,100)}
-function nm(p){try{return p===S?"ngươi":p===S.emp?"Hoàng thượng":p===S.thO?"Thái hậu":(typeof whoOf==="function"&&p.id!=null?whoOf(p.id,p.name):p.name)||""}catch(e){return p&&p.name||""}}
+function nm(p){try{return p===S?"ngươi":p===S.emp?"Hoàng thượng":p===S.thO?"Thái hậu":(typeof whoOf==="function"&&p.id!=null&&whoOf(p.id,p.name)||p.name)||""/* K-GUARD-LIVE: whoOf now runs (rank + name); its "" for a person not named yet keeps the old p.name, never an empty name */}catch(e){return p&&p.name||""}}
 function Nm(p){const s=nm(p);return s.charAt(0).toUpperCase()+s.slice(1)}
 function liveC(){try{return liveRivals(true).filter(v=>!v.coop)}catch(e){return[]}}
 function byKey(k){try{return typeof emoByKey==="function"?emoByKey(k):null}catch(e){return null}}

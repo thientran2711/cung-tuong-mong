@@ -108,7 +108,7 @@ function dlgsMk(id,act,fill,at){try{const sp=dlgsGet(id);return sp?dlgsResolve(s
 DLGS.R.push({test:m=>/^kyngo:/.test(m.evId||"")&&typeof KY!=="undefined"&&KY.cur&&m.evId==="kyngo:"+KY.cur.id&&!KY.cur.__dlg,fn:m=>{const c=KY.cur;c.__dlg=1;const w=c.W;if(!w)return null;
  /* law 6b: a hidden person (th_tham plotter, hide:1) is never shown or named; a W that is she herself is no second figure; kind maid (vat_minh) = her own cung nữ */
  if(w.hide||w.ref===S)return dlgsMk("ky:"+c.id,{},t=>t,null);if(w.kind==="maid"&&!w.ref){if(!S.maid)return null;return dlgsMk("ky:"+c.id,{W:{k:"maid",o:S.maid,n:S.maid.name,f:null}},t=>String(t).replace(/\{W\}/g,S.maid.name),null)}
- const n=c.wn||(typeof wName==="function"?wName(w):(w.ref&&w.ref.name)||"");const W={k:w.kind==="el"?"mama":w.kind,o:w.ref||w,n,f:null};
+ const n=c.wn||(typeof kyWName==="function"?kyWName(w):(w.ref&&w.ref.name)||"");const W={k:w.kind==="el"?"mama":w.kind,o:w.ref||w,n,f:null};
  return dlgsMk("ky:"+c.id,{W},t=>String(t).replace(/\{W\}/g,n),null)}});
 /* j70 unit id: composed seed "j70:<seed id>"; old route "j70:<method>:<route>" (old route ids repeat across methods: tsv ×5, bup/thay/chu/son ×2) */
 function dlgsJ70Id(p){const r=String(p.r||"");return /^j70c-/.test(r)?"j70:"+r:"j70:"+p.m+":"+r}

@@ -111,7 +111,7 @@ function amEmpOpts(p,A){const gate=!!(A[0]&&A[0].k61);/* a stranger (j61 gate: g
  try{if(a&&typeof a.cause==="function"&&typeof popMsg==="string"&&popMsg!==s0&&/class="[gr]">(thành|hỏng)</.test(popMsg)){const ok=/class="g">thành</.test(popMsg);const c=a.cause(ok);
    if(c){popMsg=popMsg.replace(/(<span class="[gr]">(?:thành|hỏng)<\/span>\.)/,`$1 ${c}`);log(`${txt(a.n)}: ${c}`);try{render()}catch(e){}}}}catch(e){console.error("amove cause",e)}return r}})();
 /* ---- (5) the Hậu cung cards: info only + two general buttons (the hook KK51-P's card calls: amCardBtns(v)) ---- */
-function amRetitle(h,t){return String(h||"").replace(/^(<button[^>]*>)([\s\S]*?)(<small>)/,`$1${t}$3`)}
+function amRetitle(h,t){return String(h||"").replace(/^(<button[^>]*>)([\s\S]*?)(<small>)/,`$1${t}$3`)}window.amRetitle=amRetitle;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function amOff(t,why){return pbtn('data-amoff="1"',t,"",why)}
 function amCardBtns(v,kind){if(kind)return amCardPos(v,kind);try{
  if(v==="emp"){const B=typeof courtMeet==="function"?courtMeet("emp"):[];const go=B.find(b=>/data-(kgmgo|acask)=/.test(b));
@@ -237,7 +237,8 @@ function amCard2(o){if(!o||!Array.isArray(o.groups))return null;let W=null;
 window.amCardPos=amCardPos;
 /* MAIN 169 LOOK note (a): a person-card button that walks her to the person ends on Hành sự (the stage where the pop-up lives), never with a person tab lit */
 const AM_PTABS=["court","rv","men","staff","kid","kvo","kin","hon","qt"];
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".pc button[data-see],.pc button[data-visit],.pc button[data-go],.pc button[data-kgmgo],.pc button[data-acask],.pc button[data-scout],.kppbtns button");if(!b||b.disabled)return;
+/* K-GUARD-LIVE r2 (B-RV-14 REVIEW 1 FAIL 1): the walking handlers (j21 data-see / data-scout / data-visit …) are DOCUMENT capture listeners registered before this file → they moved her first and p0/v0 read the NEW place. WINDOW capture runs before every document listener → the tab / place / visit are read before any walk */
+window.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".pc button[data-see],.pc button[data-visit],.pc button[data-go],.pc button[data-kgmgo],.pc button[data-acask],.pc button[data-scout],.kppbtns button");if(!b||b.disabled)return;
  const t0=typeof tab!=="undefined"?tab:"";if(!AM_PTABS.includes(t0))return;const p0=S.place,v0=S.visit;
  setTimeout(()=>{try{if(!S.dead&&(S.place!==p0||S.visit!==v0)&&typeof goTab==="function")goTab("act")}catch(err){console.error("amove tab",err)}},0)},true);
 /* the greyed info button «Tìm gặp / Ghé cung» never fires anything */

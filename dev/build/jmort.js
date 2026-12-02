@@ -36,7 +36,7 @@ const cw=()=>window.COOPW&&COOPW.on,host=()=>!cw()||COOPW.seat==="a";
 const pw=()=>S&&S.reign&&typeof S.reign.power==="number"?S.reign.power:50;
 ILL.laobenh={n:"Bệnh già",slow:1,die:0};ILL.trongbenh={n:"Trọng bệnh",slow:1,die:0};
 function kidSet(){const K=new Set();try{allKids().forEach(([k])=>K.add(k))}catch(e){}return K}
-function ageOf(p){return p===S?S.age:p===S.thO?S.thAge:p.age}
+function ageOf(p){return p===S?S.age:p===S.thO?S.thAge:p.age}window.ageOf=ageOf;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function grpOf(p,K){return p===S?"me":p===S.emp?"emp":K.has(p)?"kid":"adult"}
 function nm(p){return p===S.emp?"Hoàng thượng":p===S.thO?"Thái hậu":p.name||"người hầu"}
 /* give p a lifespan once */

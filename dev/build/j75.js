@@ -15,7 +15,7 @@
 (function(){
 const NTW=()=>wk();
 function ntTaken(){const n=S&&S.ntk;return n&&n.w===NTW()?n:null}
-function ntTake(who){if(!S)return;const me=who===S||who==="me";S.ntk={w:NTW(),who:me?"me":(who&&who.id),nm:me?"ngươi":(who&&who.name)||""}}
+function ntTake(who){if(!S)return;const me=who===S||who==="me";S.ntk={w:NTW(),who:me?"me":(who&&who.id),nm:me?"ngươi":(who&&who.name)||""}}window.ntTake=ntTake;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function ntTried(a){const t=S&&S.ntTry;return !!(t&&t.w===NTW()&&t.ids.includes(a===S?"me":a&&a.id))}
 function ntTry(a){if(!S)return;if(!S.ntTry||S.ntTry.w!==NTW())S.ntTry={w:NTW(),ids:[]};const k=a===S?"me":a&&a.id;if(!S.ntTry.ids.includes(k))S.ntTry.ids.push(k)}
 function ntReason(a){const n=ntTaken();if(n)return `Đêm nay Hoàng thượng đã ở cung ${n.who==="me"?"ngươi":n.nm}`;if(ntTried(a||S))return a&&a!==S?`${a.name} đã thử giành đêm nay`:"Đêm nay ngươi đã thử giành một lần rồi";return ""}
