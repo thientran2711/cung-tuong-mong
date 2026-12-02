@@ -33,3 +33,6 @@ KIT CHECK: no UI part made or changed (text only, inside existing kit cards / op
 ## Tests
 node dev/test/f-odds-typed.js <index.html> <outdir> — Fold 755x1000 + iPad 1180x820 PASS:
 values of every new key = the old typed number; roll() spied: sabotage shown = rolled (Tâm cơ as is and 60), tdProbe rolls BAL.odb.j55.probeSeen; AOUT pushp word = chanceW(BAL.gthai.pond[tier]); Bổng lộc / Ban thưởng / Gửi quà texts: no '%', no code comment; dtq hint on the side scale (build check: the hint is shown through the chapter system now); hiệu line = the jdh2 rule; Gửi quà Nhẹ has no ladder word; Ban thưởng card in the kit dialog on screen, no overflow, 0 page errors; static: 0 typed odds left (bar the law-3 item). Shots looked at (Ban thưởng card both devices), kept outside git.
+
+## quickcheck 514a0f67
+QUICKCHECK PASS part: open 2427 ms, old save ok, perf new/live render 274/275 ms, buổi 1628/1911 ms. CORE G4 96-noise-hygiene FAIL = text-hygiene static «j52.js:55 data-why … (cần §, có §)», the same FAIL on origin/main (j52 untouched; owned by F-G4-HYG) + noise-day advisory.
