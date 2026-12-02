@@ -74,7 +74,7 @@ async function closeResult(page){
    o.buoi buổi passed (default 3: the day-one card is pushed again until its buổi is over), queue emptied, #modal hidden, scene layers removed, render().
    o.opening 'play' keeps the opening (a test of the opening itself). Only the playable opening is force-ended; a card the pass cannot tap (loop hit max, or a card with no button) returns stuck:true + title and idle:false, nothing is hidden or dequeued. Returns {taps, opening:'none'|'ended'|'kept', idle, stuck, title} so a caller can assert it. */
 async function passNewLifePopups(page,opt){
-  const o=Object.assign({max:40,pri:['Nhận thân phận','Vào cung ngay','Vào cung','Đã hiểu','Tiếp','Nhận','Đóng','Lui'],opening:'end',buoi:3},opt||{});
+  const o=Object.assign({max:40,pri:['Nhận thân phận','Vào cung ngay','Vào cung','Đã hiểu','Tiếp','Nhận việc','Tạ ơn','Nhận','Đóng','Lui'],opening:'end',buoi:3},opt||{});
   await dismissRoulette(page);let taps=0;
   const pick=async loc=>{const bt=await page.locator(loc).all();const vis=[];for(const x of bt)if(await x.isVisible().catch(()=>false))vis.push(x);
    for(const t of o.pri)for(const x of vis)if((((await x.textContent().catch(()=>''))||'').trim()).startsWith(t))return x;return null};
@@ -83,6 +83,9 @@ async function passNewLifePopups(page,opt){
     if(await DLG.tap(page)==='x'){taps++;await page.waitForTimeout(250);continue}
     const st=await page.evaluate(()=>({q:Q.length,m:!document.getElementById('modal').hidden,sc:!!document.querySelector('.kscn button,.khand button,.kmov:not(.km-out) button')}));
     if(!st.q&&!st.m&&!st.sc){/* a tap can push the next card a beat later (the day-one card): empty must hold over a settle before it counts as passed */if(++quiet>=2){hitMax=false;break}await page.waitForTimeout(700);continue}quiet=0;
+    /* B-NEWLIFE-4: the act's RESULT toast holds the next card by design (jverdict.js result-first, RF.held; «Tiếp» on screen, hit-testable) — a player taps «Tiếp». */
+    const rt=page.locator('.rtoast.kres-hold .kres-next:visible').first();
+    if(await rt.count()){await rt.tap({timeout:3000}).catch(()=>{});taps++;await page.waitForTimeout(500);continue}
     const km=page.locator('.kmend:visible').first();
     if(await km.count()){await km.tap({timeout:3000}).catch(()=>{});taps++;await page.waitForTimeout(700);continue}
     let hit=st.m?await pick('#modal button'):null;
@@ -116,7 +119,7 @@ async function passNewLifePopups(page,opt){
   await page.waitForTimeout(600);
   const idle=!stuck&&await page.evaluate(()=>!Q.length&&document.getElementById('modal').hidden&&!(typeof selxDaysOn==='function'&&selxDaysOn())).catch(()=>false);
   /* B-NEWLIFE-3: a game card can be pushed ~1.5 s AFTER the queue went empty (LIVE c9f2eca8: «Điều mới trong cung» / «Việc tháng» → tut-replay «replay did not start»): idle must hold over a longer settle, else pass again (max 3 rounds) */
-  if(idle&&!(o._d>=2)){await page.waitForTimeout(2200);
+  if(idle&&!(o._d>=4)){await page.waitForTimeout(2200);
    const late=await page.evaluate(()=>!!Q.length||!document.getElementById('modal').hidden||!!document.querySelector('.kscn button,.khand button,.kmov:not(.km-out) button')).catch(()=>false);
    if(late){const r2=await passNewLifePopups(page,Object.assign({},opt||{},{_d:(o._d||0)+1,opening:'end'}));return Object.assign({},r2,{taps:taps+r2.taps,opening:r==='none'?r2.opening:r})}}
   return {taps,opening:r,idle,stuck,title:stuck?left.join(' | '):''};
