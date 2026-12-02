@@ -97,3 +97,14 @@ KIT CHECK: reuses kitPersonDlg / kitPersonDlgFit; new step kitPersonDlgPic + siz
 | quickcheck ×5 interleaved iPad CPU×4 (mine, same box) | — | script **PASS**; medians new/LIVE render 294/306 · tab 471/452 · buổi 2019/2042 · tasks>200 46/39 · **longTaskMax 4371/2777** |
 | per-run longTaskMax new · LIVE | 4076 · 1796 · 2388 · 3618 · 2777 | 3937 · 4894 · 4371 · 4294 · 5397 |
 Read: the law-10 fix is real and LOOKED. Perf: the script passes, but longTaskMax new > LIVE again (3rd sighting after QC-5's 2/3); the author's counters say the unit code runs 0 times in the perf life (then the gap would be order/box) — not yet shown on my side. Verdict after QC-5's ×5 (Foreman B c4: both ×5 clean on longTaskMax → verdict).
+
+## REVIEW 13 — TEST-ONLY review/coop-week-wait-seatlag 2aa088cf (B-COOP-N14-2; = W8 3dfba227 + dev/test/coop-week-wait.js; no QC seat, test-only)
+PRIORITY #1 CHECK: reports/b-coop-n14.md (W8×N14 «both at buổi 3» FAIL 4/4 root = seat lag) | FOREMAN_B c5 order 16:47Z | claims B-RV-16.
+KIT CHECK: no UI, no game code (1 test file, +9/−4).
+Delta: (1) toBuoi — when the seats stand on DIFFERENT buổi (the room stepped one seat while the other still reads an old-buổi card), clear ONLY the seat behind (player taps, never a press, bound 100 × 300 ms) until it catches up; the same-buổi path is unchanged; (2) A1 / A2 «the room steps one week» wait for BOTH seats (same 20 s / 30 s bounds; host copy in flight).
+| run (my own local W8 worker, `wrangler dev --local :8788`, build 3dfba227 + test) | result |
+|---|---|
+| COOP_SWAP=0 (Fold hosts) | 34/34 ok — PASS |
+| COOP_SWAP=1 (iPad hosts) | 34/34 ok — PASS |
+Not weakened: every assertion line is unchanged (both at buổi b, same week, nothing queued; room steps one week, one date); the new waits are bounded and end in those same checks, so a seat that never catches up / never steps still FAILs; nothing presses for a lagging seat (no hidden extra buổi). The W8×N14 proof (where the old test failed 4/4) is the author's and runs again in UNION-1 (A).
+### VERDICT: ★ PASS → LAND READY review/coop-week-wait-seatlag-rv16 2aa088cf (= author sha, on W8 3dfba227, test-only) → folds into lb1-43-union (A) (Foreman B c5).
