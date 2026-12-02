@@ -20,7 +20,17 @@ const WEDW=["Thân vương Dụ","Thị lang bộ Lễ họ Trương","Tham tư�
 function isSrv(){return !!(S&&S.srv&&!S.srv.risen)}
 function srvM(){return S&&S.srv?RV(S.srv.mid):null}
 function bid(){return wk()*B4N+(S.buoi||0)}
-function srvTitle(){if(!S||!S.srv)return"";if(S.srv.lau>0)return"Cung nữ Tân Giả khố";const m=srvM();const n=S.srv.mama?"Ma ma":SRK.maid[S.srv.rk]||"Cung nữ";return m?`${n} của ${m.name}`:n}
+/* F-PSYNC (C-PLAY-1 B34, law 11): a cung nữ (cnv) life gets a provisional mistress at srvInit, but the selection (jkc2 kc2Sel → kc2Place) decides
+   where she really serves; until it is done (S.selx && !S.selx.done) no header / plate / road row names a mistress (it would read «… của Hoàng hậu …»
+   and then the selection gives her to someone else). srvMShown() = the mistress every display mirrors. */
+function srvPend(){return !!(S&&S.srv&&S.origin&&S.origin.k==="cnv"&&(S.selx?!S.selx.done:(!!window.__kc2New||(typeof NLP!=="undefined"&&!!NLP))))}/* pending = the selection not done yet, or a new cnv life still on the roulette (start() runs srvInit + deal there) */
+function srvMShown(){return srvPend()?null:srvM()}
+/* F-PSYNC B34 rv3 (foreman F c3 decision): before the selection she is not yet anyone's maid, so she does not stand in the provisional mistress's palace:
+   she waits at Nội vụ phủ (the office that places new cung nhân). The selection's kc2Place → srvInit puts her in her real place (home / Tân Giả khố).
+   Called when the selection starts (jkc2) and on every render (an older save that sits mid-selection in «home»). Idempotent. */
+(function(){if(typeof placeOf!=="function")return;const p0=placeOf;placeOf=function(k){try{if(k==="nvp"&&isSrv())return{k:"nvp",n:"Nội vụ phủ",fn:"chia cung nhân mới",d:"Thái giám Nội vụ phủ ghi tên cung nhân mới, chờ chia về các cung.",sc:"nvp"}}catch(e){}return p0.apply(this,arguments)};window.placeOf=placeOf})();/* F-PSYNC B34 rv3: a maid's places() has no Nội vụ phủ (jact adds it for consorts only) → the waiting room before the selection has its own name, not the «Tẩm cung» fallback */
+function srvPendPlace(){try{if(srvPend()&&S.place==="home"){S.place="nvp";S.visit=srvVisitOf("nvp")}}catch(e){}}
+function srvTitle(){if(!S||!S.srv)return"";if(S.srv.lau>0)return"Cung nữ Tân Giả khố";const m=srvMShown();const n=S.srv.mama?"Ma ma":SRK.maid[S.srv.rk]||"Cung nữ";return m?`${n} của ${m.name}`:n}
 function srvRkN(){return S.srv.lau>0?"Cung nữ Tân Giả khố":S.srv.mama?"Ma ma":SRK.maid[S.srv.rk]||"Cung nữ"}
 /* maid-8tabs: the consort panels open on her road too (Ân oán, Chí tôn …): her own title there is her servant rung, never «Đáp ứng» (as jkc says «Tiểu thư») */
 (function(){const r0=rkName;rkName=function(p){if(p===S&&isSrv())return srvRkN();return r0.apply(this,arguments)}})();
@@ -89,7 +99,7 @@ function srvAf(s,n){S.srv.af[s.sid]=cl((S.srv.af[s.sid]||0)+n,-100,100)}
 /* role-parity-drift (19/11, law 1): the list shows 10 people; with live servants she meets many more at places (S.srv.met grows), and a friend met
    late fell past the 10th row — «Nhờ dò tin» / «Trò chuyện» / «Biếu quà» with her were gone for the player while an NPC maid asks any friend.
    Same 10 rows, ordered: her own palace first, then the people she knows by liking (friends before strangers), so a friend is never pushed off. */
-function srvColleagues(){const m=srvM();const L=(m&&m.staff||[]).slice();const af=(S.srv&&S.srv.af)||{};const M=[];
+function srvColleagues(){const m=srvMShown();/* F-PSYNC B34 rv3: no colleagues of the provisional house before the selection */const L=(m&&m.staff||[]).slice();const af=(S.srv&&S.srv.af)||{};const M=[];
  for(const sid of S.srv.met||[]){const s=servById(sid);if(s&&!L.includes(s)&&!M.includes(s))M.push(s)}
  /* review r1 (law 6a): a plain liking sort put every ill-wisher (af<0) last, so past 10 rows srvFramedEvent («Bị vu oan», picks from af<0 here) never fired.
     Groups: friends (from BAL.srvx.friendAf) → ill-wishers → the rest; inside a group the stronger tie first; ties keep meeting order (stable sort). */
@@ -139,8 +149,8 @@ function srvInit(){const L=liveRivals(true);if(!L.length)return;const m=pick(L.f
 
 /* ---------- places and people ---------- */
 (function(){const p0=placeOf;placeOf=function(k){if(k==="tgk")return{k,n:"Tân Giả khố",d:"Nơi cung nhân bị phạt giặt giũ ngày đêm.",sc:"tgk"};
- if(k==="home"&&isSrv()){const m=srvM();return{k,n:`Phòng cung nữ · ${m?palName(palaceOf(m)):""}`,d:"Dãy phòng nhỏ sau hậu điện, nơi cung nữ ăn ngủ.",sc:"maid"}}return p0.apply(this,arguments)}})();
-function srvVisitOf(k){const ppl=[];let msg="";const m=srvM();const W=S.where||{};const P=(sk,o)=>ppl.push(Object.assign({kind:"srv",sk},o));
+ if(k==="home"&&isSrv()){const m=srvMShown();/* F-PSYNC B34 (F-RV9): no palace before the selection */return{k,n:`Phòng cung nữ${m?" · "+palName(palaceOf(m)):""}`,d:"Dãy phòng nhỏ sau hậu điện, nơi cung nữ ăn ngủ.",sc:"maid"}}return p0.apply(this,arguments)}})();
+function srvVisitOf(k){const ppl=[];let msg="";const m=srvMShown();/* F-PSYNC B34 rv3: no «chủ nhân của ngươi» / «cùng cung» before the selection */const W=S.where||{};const P=(sk,o)=>ppl.push(Object.assign({kind:"srv",sk},o));
  const rvP=v=>P(v.queen?"hh":v===m?"mis":"rv",{ref:v,name:(v.queen?"Hoàng hậu ":"")+v.name,ini:v.name.split(" ").pop()[0],col:RCOL[rkOf(v)],info:`${rkName(v)}${v===m?" · chủ nhân của ngươi":""} · ${netTxt(v)}`});
  const svP=(s,o)=>{P("sv",{ref:s,sid:s.sid,name:s.name,ini:s.name.split(" ").pop()[0],col:"#b9a48a",info:`${srkName(s)} · ${o===m?"cùng cung":o?"người của "+o.name:"Nội vụ phủ"}`});if(o!==m&&!S.srv.met.includes(s.sid))S.srv.met.push(s.sid)};
  if(k==="tgk")return{k,people:ppl,talked:false,tk:{},msg:"Nước giặt lạnh buốt, chậu gỗ chất cao. Quản sự cầm roi đứng canh."};
@@ -225,7 +235,7 @@ function srvErrList(m){const L=[{k:"tyv",n:"Sang Thái y viện lấy thuốc ch
  const fr=liveRivals(true).filter(v=>v!==m&&aff(m,v)>=0&&palaceOf(v)!==palaceOf(m));if(fr.length){const v=pick(fr);L.push({k:palaceOf(v),n:`Mang quà sang cung ${v.name}`,v:v.id})}
  return L}
 function srvErrPick(){return pick(srvErrList(srvM()))}
-function srvCards(){const m=srvM();const X=[];if(!m)return X;const B=bid();const home=srvMisHome();
+function srvCards(){const m=srvMShown();/* F-PSYNC B34 rv3: no «Theo hầu chủ» / mistress acts before the selection */const X=[];if(!m)return X;const B=bid();const home=srvMisHome();
  const med={n:"Mua thuốc bổ",t:"Mua chén thuốc bổ của tiểu thái giám bán rong.",k:SRVA.med.k,c:SRVA.med.c,o:100,fix:1,w:SRVA.med.w,once:"med"};
  if(S.srv.lau>0){
   X.push({n:"Giặt đồ",t:"Vò từng chậu y phục của cung nhân trong nước lạnh.",k:2,c:{suc:-10},o:100,w:{},x:`6 lần giặt: được về sớm 1 tuần (nay ${S.srv.lw||0}/6)`,rep:1,go:()=>{S.srv.lw=(S.srv.lw||0)+1;if(S.srv.lw>=6){S.srv.lw=0;S.srv.lau=Math.max(1,S.srv.lau-1);log("Quản sự gật đầu: bớt một tuần phạt.")}}});
@@ -492,14 +502,14 @@ function srvHud(){const e=$("hud-sung");if(!e)return;const sm=e.querySelector("s
  else if(sm&&sm.innerHTML!==sm.dataset.o0){sm.innerHTML=sm.dataset.o0;e.title=""}}
 (function(){const h0=renderHUD;renderHUD=function(){const r=h0.apply(this,arguments);try{srvHud()}catch(e){console.error(e)}return r}})();
 (function(){const r0=renderHud2;renderHud2=function(){const r=r0.apply(this,arguments);try{if(isSrv())srvHud2()}catch(e){console.error(e)}return r}})();
-function srvHud2(){const el=$("hud2");if(!el)return;const col=el.classList.contains("col");const m=srvM();
+function srvHud2(){const el=$("hud2");if(!el)return;const col=el.classList.contains("col");const m=srvMShown();/* F-PSYNC B34 (F-RV9): no «Chủ:» chip before the selection */
  const c=(k,l,v,cls)=>`<button class="hc ${cls||""}${["buoi","date","srk"].includes(k)?" keep":""}" data-hx="${k}">${l}${v!==""&&v!=null?` <b>${v}</b>`:""}</button>`;
- el.innerHTML=`<button class="h2t" data-h2t="1" aria-label="${col?"Mở rộng":"Thu gọn"}">${col?"▾":"▴"}</button>`+c("date",`T${S.month}/${S.year} · ${TUAN[S.tuan]}`,"")+c("buoi",`${BUOI[S.buoi||0].replace("Buổi ","")} · còn`,`${BAL.time.khac-used} khắc`)+c("srk",srvRkN(),"",S.srv.lau>0?"hot":"")+(typeof illOf==="function"&&illOf(S)?c("ill",illName(S),"","hot"):"")/* ILLNESS-CURE r4: her illness shows here too (the consort hud2 «ill» chip; the top bar k3 reads it) */
+ el.innerHTML=`<button class="h2t" data-h2t="1" aria-label="${col?"Mở rộng":"Thu gọn"}">${col?"▾":"▴"}</button>`+c("date",`T${S.month}/${S.year} · ${TUAN[S.tuan]}`,"")+c("buoi",`${BUOI[hudClock().b].replace("Buổi ","")} · còn`,`${hudClock().left} khắc`)+c("srk",srvRkN(),"",S.srv.lau>0?"hot":"")+(typeof illOf==="function"&&illOf(S)?c("ill",illName(S),"","hot"):"")/* ILLNESS-CURE r4: her illness shows here too (the consort hud2 «ill» chip; the top bar k3 reads it) */
   +c("tin","Chủ tin",S.tin,S.tin<BAL.tinLv.lo?"hot":S.tin>=BAL.tinLv.hi?"ok":"")+c("nt","Hoàng thượng để ý",S.nt,S.nt>=BAL.ntRise.at?"ok":"")+c("sac","Sắc",(window.sacShow?sacShow(S):S.sac))+c("tai","Tài",S.tai)+c("tamco","Tâm cơ",S.tamco)+c("duc","Đức",S.duc)
   +c("merit","Công lao",`${kitNeed(S.srv.mp,srvMpNeed(S.srv.rk))}`)+c("wage","Lương tháng",`${CNV_WAGE[S.srv.rk]} bạc`)+c("age","Tuổi",`${S.age} · xuất cung ${S.srv.mama?BAL.srvAge.mama:BAL.srvAge.ask}`)
   +(S.srv.lau>0?c("lau","Tân Giả khố",`${S.srv.lau} tuần`,"hot"):"")+(S.srv.sec?c("sec","Biết chuyện của chủ",S.srv.sec,"hot"):"")+(S.srv.spyFor!=null?c("spy","Tai mắt cho người khác","","hot"):"")+(m?c("mis",`Chủ: ${m.name}`,netTxt(m)):"")}
-(function(){const r0=render;render=function(){/* maid-8tabs: every consort tab is hers too (jroad8 guards unknown keys) */const r=r0.apply(this,arguments);try{if(isSrv()&&tab==="go")srvMapFix()}catch(e){console.error(e)}return r}})();
-function srvMapFix(){const m=srvM(),mk=m&&palaceOf(m);document.querySelectorAll('#panel .mspot[data-go="home"]').forEach(b=>b.remove());
+(function(){const r0=render;render=function(){/* maid-8tabs: every consort tab is hers too (jroad8 guards unknown keys) */srvPendPlace();const r=r0.apply(this,arguments);try{if(isSrv()&&tab==="go")srvMapFix()}catch(e){console.error(e)}return r}})();
+function srvMapFix(){const m=srvMShown(),mk=/* F-PSYNC B34 (F-RV9): no «cung chủ» tag before the selection */m&&palaceOf(m);document.querySelectorAll('#panel .mspot[data-go="home"]').forEach(b=>b.remove());
  document.querySelectorAll("#panel button.mspot[data-go]").forEach(b=>{const k=b.dataset.go;if(k===mk){b.classList.add("srvmine");if(S.place==="home")b.classList.add("here");const l=b.querySelector(".mlab");if(l&&!l.querySelector(".srvtag"))l.insertAdjacentHTML("beforeend",' <i class="srvtag">cung chủ</i>');b.disabled=false;return}
   const h=window.placeEnterHook(S,k);if(h&&!h.ok&&!b.disabled){b.disabled=true;b.classList.add("off","srvno");b.title=`${b.title.split(":")[0]}: ${h.why}`;let mt=b.querySelector(".mmeta");if(!mt){mt=document.createElement("span");mt.className="mmeta";b.appendChild(mt)}mt.innerHTML=`<em>${h.why}</em>`}})}
 (function(){const p0=renderPanel0;renderPanel0=function(){if(!isSrv()||!["staff","story","act"].includes(tab))return p0.apply(this,arguments);
@@ -510,7 +520,7 @@ function srvMapFix(){const m=srvM(),mk=m&&palaceOf(m);document.querySelectorAll(
 function srvUpTxt(){const nx=SRK.maid[S.srv.rk+1]||"";let L=[];try{if(typeof tsSrvRows==="function")L=tsSrvRows()}catch(e){L=[]}
  const mpOk=L.length?!!L[0][0]:Math.floor(S.srv.mp)>=srvMpNeed(S.srv.rk);const oth=L.slice(1).filter(x=>!x[0]).map(x=>String(x[1]).replace(/^(Đỗ|Đang|Khảo)/,w=>w.toLowerCase()));
  if(oth.length)return ` · ${mpOk?"đủ công lao; ":""}lên ${nx} còn cần: ${mpOk?"":`công lao đủ ${srvMpNeed(S.srv.rk)}; `}${oth.join("; ")}`;return mpOk?` · đủ cả: cuối tháng lên ${nx}`:` · đủ thì lên ${nx}`}
-function srvRows(){const m=srvM();const need=srvMpNeed(S.srv.rk),mx=srvMax();const row=(a,b)=>[a,b,"t"];/* KIT §51: kit table rows (pcard group → kitRows) */
+function srvRows(){const m=srvMShown();const need=srvMpNeed(S.srv.rk),mx=srvMax();const row=(a,b)=>[a,b,"t"];/* KIT §51: kit table rows (pcard group → kitRows) */
  return [row("Thân phận",srvTitle()),row("Công lao",`${kitNeed(S.srv.mp,need)}${S.srv.rk>=mx?` · bậc cao nhất cung ${m?m.name:""} cho phép`:srvUpTxt()}`),row("Lương tháng",`${CNV_WAGE[S.srv.rk]} bạc · đang có ${S.bac}`),
   row("Hoàng thượng để ý",amOn()?`${S.nt}/100 · ngài nhớ việc ngươi làm gần ngài trong ${BAL.ag.emp.met.keep} tuần; càng để ý, càng dễ được ngài cho gọi đến hầu`:`${S.nt}/100 · từ ${BAL.ntRise.at}, mỗi lần để ý ngươi ngài hỏi tên, phong ${RANKS[0].n}: ${chanceW(ntRiseOdds())}`),row("Ban gả",S.srv.rk>=BAL.srvRk.dai?`Danh ${kitNeed(S.danh,BAL.danhG.srvWed)} · ${S.danh>=BAL.danhG.srvWed?`đủ: mỗi tháng ${m?m.name:"chủ"} có thể ban gả (càng tin ngươi càng dễ)${S.srv.lau>0?"; đang ở Tân Giả khố thì chưa":""}`:"đủ thì mỗi tháng chủ có thể ban gả (càng tin ngươi càng dễ)"}`:`cần ${SRK.maid[BAL.srvRk.dai]}, Danh ${BAL.danhG.srvWed}`),
   row("Xuất cung",S.srv.mama?"ma ma: ở đến "+(BAL.srvAge.mama)+" tuổi":`${kitNeed(S.age,BAL.srvAge.ask)} tuổi · từ ${SRK.maid[BAL.srvRk.cs]} trở lên, đỗ khảo hạch, được ở lại làm ma ma`),
@@ -523,7 +533,7 @@ function srvLadderHTML(){const K=BAL.srvRk,r=S.srv.lau>0?-1:S.srv.mama?K.mama:(S
   d:(i===K.dai?"Tức Đại cung nữ · ":"")+(i>mx&&i>r?"Cung chủ phẩm này chưa cho lên tới bậc này":`${CNV_WAGE[i]} bạc mỗi tháng`)}));
  T.push({k:"Ở lại",n:"Ma ma",c:S.srv.mama?"g":"",on:!!S.srv.mama,d:`Đến ${BAL.srvAge.ask} tuổi, từ ${SRK.maid[K.cs]} trở lên, đỗ khảo hạch Nội vụ phủ thì ở lại làm ma ma đến ${BAL.srvAge.mama} tuổi; không thì xuất cung`});
  return `<div class="kpsec"><h4 class="kpst">Thang bậc cung nữ</h4>${kitTiers(T)}</div>`}
-function srvRoadHTML(){const m=srvM();return `<div class="story"><h3>Thân phận cung nữ</h3><p style="margin:0 0 4px">Ngươi là ${srvTitle()}${m?` (${rkName(m)}, tính ${netTxt(m)})`:""}. Leo lên bằng công lao và lòng tin của chủ; được Hoàng thượng để mắt thì thành phi tần.</p></div>${kitRows(srvRows())}${srvLadderHTML()}`}/* tut-followups: srvRows returns kit rows (§51) since the kit table switch; the road tab printed the raw array */
+function srvRoadHTML(){const m=srvMShown();return `<div class="story"><h3>Thân phận cung nữ</h3><p style="margin:0 0 4px">Ngươi là ${srvTitle()}${m?` (${rkName(m)}, tính ${netTxt(m)})`:""}. Leo lên bằng công lao và lòng tin của chủ; được Hoàng thượng để mắt thì thành phi tần.</p></div>${kitRows(srvRows())}${srvLadderHTML()}`}/* tut-followups: srvRows returns kit rows (§51) since the kit table switch; the road tab printed the raw array */
 /* owner 21/11 ~03:22Z mark #35 (verbatim in OD): «cái đồng liêu này mình đưa qua bên hậu cung … cung nhân thì mình sẽ đổi thành là đồng liêu … cái khung của nhân vật
    … phải để hiển thị những cái thông tin, những cái khung đó cho giống chứ». Hậu cung › Đồng liêu = the SAME person-tab layout as Cung nhân (j15 staffTabHTML):
    kit pager strip (faces, ‹ ›, n/N) + ONE kit person card (pcard) for the chosen colleague, with her act buttons (data-cnv, srvStaffAct) in card groups.
@@ -547,7 +557,7 @@ function srvStaffTabHTML(){const L0=srvColleagues();const m=srvM();if(!L0.length
 /* rv maid-8tabs (owner 21/11 ~03:20Z mark #34 verbatim: «chủ kín đáo, thật thà, ham vui … Tôi bấm vào thì nó hiện những cái thông tin của người chủ đó»): the removed strip
    printed her chủ's nature (netTxt); her chủ's card keeps it — a cung nữ knows the nature of the one she serves (same as k61Own: her chủ is known) */
 (function(){const t0=trKnown;trKnown=function(v){try{if(typeof isSrv==="function"&&isSrv()&&v&&v===srvM())return traitsOf(v).slice()}catch(e){}return t0.apply(this,arguments)}})();
-function srvCourtRow(){const m=srvM();if(!m)return null;const t=S.tin|0;return{k:"mis",who:`${rkName(m)} ${shortN(m.name)}`,f:pv(m),mood:[`Chủ tin ${t}`,t<BAL.tinLv.lo?"r":t>=BAL.tinLv.hi?"g":"n"],att:null,ref:m}}
+function srvCourtRow(){const m=srvMShown();/* F-PSYNC B34 (F-RV9) */if(!m)return null;const t=S.tin|0;return{k:"mis",who:`${rkName(m)} ${shortN(m.name)}`,f:pv(m),mood:[`Chủ tin ${t}`,t<BAL.tinLv.lo?"r":t>=BAL.tinLv.hi?"g":"n"],att:null,ref:m}}
 (function(){const k0=kitCourtRows;kitCourtRows=function(){const R=k0.apply(this,arguments);try{if(isSrv()&&!S.dead){const r=srvCourtRow();if(r)R.unshift(r)}}catch(e){console.error("srvCourtRow",e)}return R}})();
 (function(){const o0=kitCourtOpen;kitCourtOpen=function(k){if(k!=="mis")return o0.apply(this,arguments);try{if(Q.length&&!/pcm/.test(Q[0].cls||""))return;const m=srvM();const i=typeof rvPgOf==="function"?rvPgOf(m):rivals.indexOf(m);/* strip position (j27) */if(i>=0)PG.rv=i;
  const b=document.querySelector('[data-tab="rv"]');if(b)b.click();else{tab="rv";render()}}catch(e){console.error("kitCourtOpen mis",e)}}})();
@@ -566,7 +576,7 @@ function srvStaffAct(k,s){if(!can(1))return null;const m=srvM();
 function stfPoisonOk(a,m,x){try{const t=ownerOf(x);const bac=a===S?S.bac:(a.bac||0);return !!(m&&t&&t!==m&&x.role==="maid"&&x!==a&&hostility(m,t)>=netThK(m,"host","hostLo")&&bac>=-srvCa("poison",a,m).bac&&!(a===S&&S.srv.lau>0))}catch(e){return false}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cnv]");if(!b)return;e.stopPropagation();e.preventDefault();if(b.disabled||!isSrv()||S.dead||Q.length)return;
  const s=servById(+b.dataset.sid);if(!s)return;const bf=rsnap();const r=srvStaffAct(b.dataset.cnv,s);if(r!=null)resultShow(b.firstChild.textContent,bf,r);render()},true);
-(function(){const s0=selfCardHTML;selfCardHTML=function(){if(!isSrv())return s0.apply(this,arguments);const m=srvM();
+(function(){const s0=selfCardHTML;selfCardHTML=function(){if(!isSrv())return s0.apply(this,arguments);const m=srvMShown();
  return pcard({f:pMe(),col:"#b9a48a",name:S.name,rank:srvTitle(),lines:[`${S.age} tuổi · ${S.origin.n}`,`Sắc ${S.sac} · Tài ${S.tai} · Tâm cơ ${S.tamco} · Đức ${S.duc}`,`Sức ${S.suc} · Bạc ${S.bac} · Danh ${S.danh}`,`Chủ tin ${S.tin} · Hoàng thượng để ý ${S.nt}`],note:m?`Chủ: <b>${rkName(m)} ${m.name}</b>, tính ${netTxt(m)}.`:"",groups:[["Đường đi",srvRows()]].concat(typeof kcuHonorRows==="function"&&kcuHonorRows(1).length?[["Danh hiệu thi tài",kcuHonorRows(5)]]:[]),empty:""})}})();
 /* the Chọn sổ rows say who the sổ is through j74 slotWho (one place, srv lives included); the old #slots .slot text patch is gone with the old rows */
 (function(){const st=document.createElement("style");st.textContent=`.mspot .srvtag{font-style:normal}`;document.head.appendChild(st)})();
