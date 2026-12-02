@@ -69,9 +69,11 @@ function kaModelStr(str){str=String(str||"").replace(/(nàng |hắn )?thù -(\d+
 const KA_NOTHING=/^(chắc chắn · )?(không (được )?(không )?mất( không được)? gì|không được không mất|không mất không được|không được gì|không mất gì)( thêm)?\.?$/i;
 const KA_RISK=/^(có thể bị|bị người của nàng phát giác|bị lộ|bị khám|Đức \d+ → \d+|dễ lộ|có khi bị)/i;
 /* place every value in its row by meaning */
-function kaRows(M){const R={why:[],ton:[],duoc:[],mat:[],kem:[],note:[],one:true};
- /* kaEfTag(html): add .kef1 to a pre-built «<span class="ef X">…</span>» item whose text is a stat unit (used by kitRows info rows, j79) */
+/* kaEfTag(html): add .kef1 to a pre-built «<span class="ef X">…</span>» item whose text is a stat unit (used by kitRows info rows, j79).
+   K-EF-TAG (B-KIT-D-5 JOB E, keeper 19): it sat INSIDE kaRows' body (a nested declaration) → undefined for j79 kitRows, whose `typeof kaEfTag`
+   guard silently skipped it: info-row stat items never got .kef1 (KIT K-EF-UNIT «info rows tag their stat items the same way»). Top level now. */
 function kaEfTag(x){x=String(x);return /^\s*<span class="ef [^"]*"/.test(x)&&!/kef1/.test(x.slice(0,60))&&kaUnit(x)?x.replace(/^(\s*<span class="ef [^"]*)"/,'$1 kef1"'):x}
+function kaRows(M){const R={why:[],ton:[],duoc:[],mat:[],kem:[],note:[],one:true};
 /* kit-thanh-bai: every Được / Mất / Kèm value carries its block b: "t" THÀNH, "b" BẠI, "a" gained either way ("được ngay"); Cần / Tốn / Ghi chú carry none (Tốn = paid either way, shown once above both blocks).
     A sure act (no roll, nothing under "hỏng") has ONE block: every b collapses to "t". */
  /* K-Q-RAW-ZERO (B-RV-10 REVIEW 2 FYI, LIVE family; law 3): a piece that moves 0 WITHOUT a sign («Hoàng hậu thiện cảm 0», a liking at its floor) is a zero
