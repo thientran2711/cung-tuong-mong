@@ -4,14 +4,14 @@
    JS heap + DOM nodes + listeners sampled every EVERY buổi. Prints one row per sample and the slope (MB per 100 buổi) over the second half.
    usage: node dev/test/flight-mem.js [dev=fold] [buoi=300] [every=20] */
 'use strict';
-const {chromium}=require('./lib/dlgs-off').pw('tap')/* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; review road-dialogue r1, law 11) */;const D=require('./lib/device');const {procs}=require('../measure/renderer-mem-lib');
+const {chromium}=require('./lib/boot-life').pw(require('./lib/dlgs-off').pw('tap'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) *//* play bot: a side-line / road dialogue scene is tapped through like a player (lib/dlgs-off; review road-dialogue r1, law 11) */;const D=require('./lib/device');const {procs}=require('../measure/renderer-mem-lib');
 const A=Object.fromEntries(process.argv.slice(2).map(s=>{const i=s.indexOf('=');return i<0?[s,'1']:[s.slice(0,i),s.slice(i+1)]}));
 const DEV=A.dev||'fold',NB=+(A.buoi||300),EV=+(A.every||20);const sleep=t=>new Promise(r=>setTimeout(r,t));
 (async()=>{const srv=await D.serveRoot(process.env.GAME_ROOT);
  const b=await chromium.launch({proxy:process.env.HTTPS_PROXY?{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1'}:undefined});
  const ctx=await D.newDeviceContext(b,DEV);const p=await ctx.newPage();const errs=[];let crash=0;p.on('pageerror',e=>errs.push(e.message));p.on('crash',()=>crash++);
  const cdp=await ctx.newCDPSession(p);await D.openDirect(p,srv.url);await sleep(5000);
- await p.evaluate(()=>{document.getElementById('title').hidden=true;for(let i=0;i<10;i++){try{nlNew()}catch(e){}start();if(S&&S.name)break}Q.length=0;render()});
+ await p.evaluate(()=>{document.getElementById('title').hidden=true;for(let i=0;i<10;i++){try{nlNew()}catch(e){}__lifeStart();if(S&&S.name)break}Q.length=0;render()});
  const rows=[];let done=0;
  while(done<NB&&!crash){const r=await p.evaluate(async n=>{const out={buoi:0,stuck:0};const sl=t=>new Promise(r=>setTimeout(r,t));
    

@@ -12,14 +12,14 @@
      scout        j21 scout · kmEmp j21/jgift kmEmpAct (weather moves it)   shown = the button's formula
    rolled = the first roll the act's own code makes (side rolls — caught, refuse, confess, belief, punish — forced to "no").
    usage: node dev/test/shown-odds-spend.test.js [dev/index.html] [seed]   (exit 1 on any mismatch; FAILS on live a2ce736a, PASSES here) */
-const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const path=require('path');
+const {chromium}=require('./lib/boot-life').pw(require('./lib/dlgs-off').pw('off'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const path=require('path');
 const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.html'));const SEED=+(process.argv[3]||1);/* roster seed (crypto too): the same lives every run; sweep with a 2nd arg */
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  p.setDefaultTimeout(240000);await p.route(/^https?:/,r=>r.abort());
  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof deser==='function');
  const R=await p.evaluate(async(SEED)=>{
   let seed=SEED;const rng=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};Math.random=rng;try{crypto.getRandomValues=a=>{for(let i=0;i<a.length;i++)a[i]=Math.floor(rng()*4294967296);return a}}catch(e){}
-  SLOT=2;document.getElementById('title').hidden=true;start();Q.length=0;window.__agOff=1;window.__feelOff=1;window.render=function(){};
+  SLOT=2;document.getElementById('title').hidden=true;__lifeStart();Q.length=0;window.__agOff=1;window.__feelOff=1;window.render=function(){};
   window.__j70inst=1;/* j70 'Ra tay ngay' (the plot dialog's do-now path runs doAct with this flag) */try{if(BAL.steal&&BAL.steal.mg)BAL.steal.mg.on=false}catch(e){}/* jsmg's night game off: the act itself */
   S.rank=Math.max(S.rank,5);if(!S.inv.some(e=>!e.h)){const ik=Object.keys(IT).find(x=>IT[x]&&IT[x].pr>0&&IT[x].pr<100);if(ik)S.inv.push({k:ik,q:1})}
   S.bac=99999;S.suc=100;S.sung=60;S.danh=60;S.tamco=60;S.duc=60;

@@ -1,10 +1,10 @@
 /* review/balance-core unit checks (nobc: LIVE start values + no growth curve, D «A + drop growth/start»): start arts table, one course ladder, old-save migration,
    night odds from BAL.steal.m, rungDown, Emperor's month art, mode losses. usage: node dev/test/balance-core.js <index.html> → PASS/FAIL, exit 1 on FAIL */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('./lib/boot-life').pw(require('playwright'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;const path=require('path');
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:1000,height:755}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
  await p.route(/\.(webp|png|jpg|jpeg|mp3|ogg|mp4|webm)(\?.*)?$/,r=>r.abort());await p.goto('file://'+path.resolve(process.argv[2]),{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
  const R=await p.evaluate(()=>{window.render=function(){};const out=[];const ok=(n,c,d)=>out.push([n,!!c,d===undefined?"":JSON.stringify(d)]);
-  const go=k=>{window.__forceOrigin=k;for(let i=0;i<60;i++){try{localStorage.clear()}catch(e){}start();if(S.origin.k===k)break}Q.length=0;S.mg=0};
+  const go=k=>{window.__forceOrigin=k;for(let i=0;i<60;i++){try{localStorage.clear()}catch(e){}__lifeStart();if(S.origin.k===k)break}Q.length=0;S.mg=0};
   /* nobc (D «A + drop growth/start»): start VALUES are LIVE's (j2 start base + ORIGINS o, NPCs j8 rstats); start ARTS = BAL.orig.art row on the one ladder */
   for(const O of ORIGINS){const k=O.k;go(k);if(S.origin.k!==k)continue;const b=O.o||{},tai=30+(b.tai||0),sac=40+(b.sac||0),tc=10+(b.tamco||0);
    ok(`${k}: Sắc/Tài/Tâm cơ/Đức = LIVE start (base + origin o)`,S.sac>=sac&&S.sac<=Math.min(100,sac+54)&&S.tai>=tai&&S.tai<=Math.min(100,tai+49)&&S.tamco>=tc&&S.tamco<=tc+19&&S.duc===30+(b.duc||0),{sac:S.sac,tai:S.tai,tamco:S.tamco,duc:S.duc});
