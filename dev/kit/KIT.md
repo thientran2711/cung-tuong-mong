@@ -350,7 +350,7 @@ Rules
   Columns — act cards `.cards`: 3 at ≥1200px, 2 at 600–1199px, 1 under 600px. `.pcb` / `.rbtn`: auto-fill min 230/260px, 1 under 600px.
   Dialog `.opts`: auto-fill min 250px (1 column in the dialog), 1 under 600px.
 - CSS is scoped to `button.ka`, `.kb`, `.kr*`, and to `.cards/.pcb/.opts/.rbtn:has(> button.ka)`; other kit parts are untouched.
-- A gain that rounds to 0 is never shown as a gain: "Sắc +0" becomes "Sắc không đổi" in Ghi chú.
+- A piece that moves 0 is never a result (K-Q-RAW-ZERO, B-RV-10 REVIEW 2 FYI, law 3): signed ("Sắc +0") OR without a sign ("Hoàng hậu thiện cảm 0", "Hoàng hậu → ta: thiện cảm 0" — a liking at its floor) becomes "… không đổi" in Ghi chú, under every label (thành / được / hỏng / kèm / kèm ngay); it is never coloured by its word (before: «thiện cảm 0» read green and sat in the Bại row of a plain raw-`x` Q card). A ROLLED card whose only failure piece moved 0 keeps its Bại row worded «không mất gì», neutral — the same as K-HINT-ZERO-ROW of the hint path. Under «tốn:» K-TON-ZERO still drops it. One helper `kaZero` in kaRows (j63); census hook `window.__kaZero` (unsigned zeros met, test only). Test `dev/test/kit-q-raw.js` (unit every label × signed/unsigned + real modal Fold + iPad; LIVE 98fc3b0d FAIL 22 → 0).
 - Not converted on purpose: the tiny map hotspot chips (`.mspot .acb`, j41) stay chips so the map is not covered; their odds use `oddsChip`.
 - Text integrity (owner 15/11 "act card text broken", review/act-text): values are split at TOP LEVEL only — `kSplitTop(str, /sep/y)` (j19)
   never splits inside ( ) « » [ ] “ ” or a tag; `effList`, `kaModelStr`, `kaModel` all use it, so "(chơi 5 phần ra Khá, 9 phần ra Tinh xảo)"
