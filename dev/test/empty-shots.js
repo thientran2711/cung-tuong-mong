@@ -12,7 +12,6 @@ const STATES={
  kvo:{t:'Hoàng tự › Kế vị',s:`${NOKIDS}tab='kvo';render()`},
  kin:{t:'Hoàng tự › Hoàng tự trong cung',s:`${NOKIDS}tab='kin';render()`},
  hon:{t:'Hoàng tự › Hôn sự',s:`${NOKIDS}tab='hon';render()`},
- qt:{t:'Hoàng tự › Quý tộc kén rể',s:`${NOKIDS}tab='qt';render()`},
  invbag:{t:'Tư trang › Túi đồ (nhóm trống)',s:`tab='inv';try{KINV_SUB='tui'}catch(e){}render();const b=[...document.querySelectorAll('#panel button')].find(x=>/Thuốc men/.test(x.textContent));b&&b.click()`},
  invpet:{t:'Tư trang › Thú cưng',s:`S.pets=[];tab='inv';KINV_SUB='thu';render()`},
  invviec:{t:'Tư trang › Việc',s:`tab='inv';KINV_SUB='viec';render()`},

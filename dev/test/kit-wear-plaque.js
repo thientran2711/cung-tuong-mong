@@ -58,7 +58,7 @@ const BOARDS={real:null,lift:'lift',B1:[T('Trò chuyện','nhẹ'),T('Giúp đ�
     if(!who||seen.has(who))continue;seen.add(who);k++;await p.waitForTimeout(1600);await measure(who,'pop',pl+i)}}
   await p.evaluate(()=>{try{kitPick.destroy()}catch(e){}popIdx=null;renderStage()});
   /* PANEL host: the single person card of a Hậu cung pane (jkpcard scan) */
-  for(const t of ['rv','staff','court','kin','qt']){const ok=await p.evaluate(t=>{try{kitPick.destroy()}catch(e){}Q.length=0;document.getElementById('modal').hidden=true;tab=t;render();return [...document.querySelectorAll('#panel .pc')].filter(x=>x.getClientRects().length).length},t);
+  for(const t of ['rv','staff','court','kin','hon']){const ok=await p.evaluate(t=>{try{kitPick.destroy()}catch(e){}Q.length=0;document.getElementById('modal').hidden=true;tab=t;render();return [...document.querySelectorAll('#panel .pc')].filter(x=>x.getClientRects().length).length},t);
    if(ok!==1){tab.push([dev,'panel',t,'-',ok+' cards (plaques hang on a single card only)','-']);continue}await p.waitForTimeout(1600);
    const who=await p.evaluate(()=>{const pc=[...document.querySelectorAll('#panel .pc')].filter(x=>x.getClientRects().length)[0];return (pc.querySelector('.pcname')||{}).textContent||'?'});await measure(t+' '+who.trim(),'panel',t)}
   try{await p.evaluate(()=>{try{kitPick.destroy()}catch(e){}popIdx=null;renderStage()})}catch(e){}

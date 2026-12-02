@@ -2909,6 +2909,9 @@ BAL.kidHarm={on:1,w:{son:3,dau:1,eldest:1.5,heir:1.5,momRank:.6,aptHi:70,apt:1.4
    card is REALLY held: the hold has lasted cueMs and no act result toast (#rtoast.on) is on screen. Before, it flashed after almost every act (the result
    toast held the next card for a moment) = 11–17 a month (robot lives F7/I11/I13); the button label «Chờ tin» still changes at once. */
 BAL.dqCue={cueMs:2500};
+/* D-N6-ROWS (MAIN 220 row 7, N6 OD L2893): a category FILTER tab (k3CatTabs «Hành sự» kind tabs and every .kcattabs filter row built the same way)
+   exists only when it holds at least catMin cards; a kind with fewer stays under «Tất cả» (e.g. 10 → 6 tabs on a test life: «Học tập · Tài nghệ 1», «Hầu hạ 1», «Chăm con 1», «Buôn bán 1»; which kinds have one card varies per life). */
+BAL.pane=Object.assign({},BAL.pane||{},{catMin:2});
 /* E2-REPEAT (play-test B59 / B61, law 2 «one button, many real results», law 6): jrepeat's ONE repeat rule for recurring event cards.
    cd = tuần a card family stays away after it fired (cnvFrame «Bị vu oan», cnvScold «… quở mắng», srvRew «Chủ thưởng»; the mistress's own
    weekly-card cd BAL.ag.why.srvWk.cdM still applies on top); vMem = how many last variants are not reused while another fits;
