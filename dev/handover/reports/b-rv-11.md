@@ -104,3 +104,18 @@ Merge on LIVE 48a27e70 = **review/kit-newlife-leak-rv11 6bb9ff08** (built-only c
 | one-core-guard · life-store-scan | PASS · LIFE 62 / ALLOW 30 / OPEN 725 (census) |
 OD rule 6: no frame look changed; the only visible change is the chest card's odds word in virtue lives (now = its pick screen). FYI (LIVE, not this unit): the chest pane tags the rival figure «Hoàng hậu / Rương của Hoàng hậu Phùng Hải Lan» and shows a «Rương» text placeholder frame.
 ### VERDICT: ★ PASS → LB-1: LAND READY review/kit-newlife-leak-rv11 6bb9ff08
+
+## REVIEW 9 — coop relive r4 review/coop-thin-g-relive-r3 3aae3041 (B-COOP-THING-8; fix of B-RV-10 REVIEW 3: rankless person after Chuyển kiếp)
+KIT CHECK: reuses kitTitle (KIT 48.2 non-consort tag rule) inside j8 rkName; no new part. (Unit carries the whole coop-thin-g relive chain: 146 files vs LIVE, reviewed piecemeal by B-RV-9/10.)
+Merge on LIVE 48a27e70 = local review/coop-relive-rv11 (built-only conflict → rebuilt). Two local Workers (wrangler dev :8787 / :8788, THINMAX 13).
+| check | result |
+|---|---|
+| coop/worker npm test | ALL OK |
+| rankless-scan · rank-fill-scan · scene-owner-scan (page part ALONE, owed) · room-clock-scan · qwait-copy · one-core-guard | PASS · PASS · PASS · PASS 13 · 7/7 · PASS |
+| coop-week-wait ×4 (owed) | 34/34 ×4 |
+| coop-presence-reload ×2 (owed) | 35/35 ×2 |
+| coop-e2e (owed) | 143/143 |
+| coop-thin-g level 13 ×10 (5 swap 0 + 5 swap 1, 2 lanes) | 9/10 30–31/31; «G10 her person keeps a rank» ok ×10; **tg1-3 (swap 1): G10 «no page error … 10 s of her new life» + «no page errors» FAIL** |
+tg1-3 errors (HOST page, right after her Chuyển kiếp): repeated `thin F6 exTick TypeError: Cannot read properties of undefined (reading 's') at promoReqP ← exBase ← exElig` — j8 promoReqP reads `RANKS[rkOf(p)+1]` (nx.s) for a person whose rkOf is undefined: her new-life person in the host's store while the F6 exam tick runs (same window as REVIEW 3's rkName, other reader).
+### VERDICT: FAIL (1) → B-COOP-THING-8 (+ FOREMAN B ROOT 5)
+1. REVIEW 3 asked to «root-cause the window … and fix the family (every rkOf / RANKS[...] reader … during the rebirth hand-off)». r4 fixed rkName (+ the solo pcard family, good), but the host still holds HER new-life person with no rank while its F6 exam tick (exElig → exBase → promoReqP) runs → page errors (1 of 10 runs, swap 1). Fix the ROOT: her new person must have a rank (Tú nữ / her origin rank) from the moment the host stores it (no rankless window), and audit the readers that tick on her during the hand-off (promoReqP / jexam RANKS[r+1] / j25 RANKS[r+1] / jpromob …: ~100 `RANKS[…]` reads in j*.js) with a scan row: rebirth on the host → every per-tick rank reader called on her new person, 0 throws. Then thin-g ×10 both swaps 0 page errors. Also owed with r5 (OD rule 6, rkName now prints a post word where it threw before): UI-tour before/after of a servant / court person card «Đã biết» Fold + iPad. All other owed gates now PASS (table) — on r5 I re-run thin-g ×10 + the new scan + rankless only.
