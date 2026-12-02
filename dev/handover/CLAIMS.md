@@ -1379,3 +1379,4 @@ K-AUDIT1-XL moved: B-KIT-END-1 rolled before starting → session_01N1tNP2drXEDn
 F-LAW2-FAM2 (law-2 family round 2: j8 pillow, jsign kiet, jveil vlget, j13 illCards, jkpick; + jrash NPC rash law-1 gap) | review/f-law2-fam2 | session_01UV1SzhzRSPZCo3eeSvfQcQ | RUNNING | 02/12 22:02Z (FOREMAN F c7)
 K-UNION-PERF (union perf: KIT-MG-BACK body:has + K-SPK-FACE-2 getComputedStyle) | review/kit-union-perf | session_01N1tNP3mFoFEwk1Abobe561 (B-KIT-PK-7, Foreman B c7) | RUNNING | 02/12 22:12Z
 K-AUDIT1-ROWS (C) coach band moved: B-KIT-PK-7 rolled → session_01N1tNP2vnkrKmK5QaGEF3Wu (B-KIT-PK-8, Foreman B c7) | review/kit-coach-band | RUNNING | 02/12 22:58Z
+KEEPER line (veil-keep fixes, KPPB r5 restack, SRV law-10, look-family ✕, press-keep families) moved: B-KIT-ROWS-26 rolled → session_01N1tNP6wuLXhTUJ8fLgfyAQ (B-KIT-ROWS-27, Foreman B c7) | review/kit-veil-keep, review/kit-act-art-kppb-5 | RUNNING | 02/12 23:46Z
