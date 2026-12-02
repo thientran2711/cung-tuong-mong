@@ -48,7 +48,7 @@ const URL=process.argv[2];if(!URL){console.error('usage: node dev/test/logsync-o
     lsSync("Thử");
     const n=(S.logSeq||0)-seq0,L=S.logs.slice(0,n).reverse(),P=L.map(strip);
     const raw=strip(r||""),rt=toks(raw).filter(t=>t.k===c.k||true);
-    const R0=lsReplay(L,start);const chain=Object.keys(K).filter(k=>R0.v[k]!==(S[k]||0)).map(k=>`${k}: replay ${R0.v[k]} ≠ header ${S[k]||0}`);
+    const hv=k=>typeof rkVal==="function"?rkVal(k):(S[k]||0);/* LE-3: header = the bar's value (LIVE F-PNUM rkVal: Sắc = effSac), the same reader jlogsync lsSnap uses */const R0=lsReplay(L,start);const chain=Object.keys(K).filter(k=>R0.v[k]!==hv(k)).map(k=>`${k}: replay ${R0.v[k]} ≠ header ${hv(k)}`);
     const res={n:c.n,who,line:raw.slice(0,200),shown:P.join(" ⏎ ").slice(0,400),chain};
     if(who==="npc"){const mine=rt.filter(t=>t.k in nA&&nA[t.k]);res.npcReal=Object.fromEntries(Object.entries(nA).filter(([,v])=>v));
      res.a=mine.filter(t=>!t.mk||t.d!==nA[t.k]).map(t=>`${t.raw}${t.mk?"":" (unmarked)"} vs real ${t.k} ${nA[t.k]}`);
