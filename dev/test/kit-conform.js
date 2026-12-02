@@ -102,7 +102,7 @@ const VPS=(SIZES||'755x1000').split(',');
   for(const id of ids){if(+MAXP&&n>=+MAXP)break;
    const r=await PO.openShown(p,id=>{const v=liveRivals(true)[0];const iix=S.inv.findIndex(e=>e&&e.k==="tramngoc");for(const pp of [{v:v&&v.id,ix:iix},{ix:iix},{v:v&&v.id},{}]){let d=null;try{d=PEND[id](Object.assign({},pp))}catch(e){d=null}if(!d||!(d.o||d.t))continue;try{Q.length=0;pushDil(mkP(id,pp),id);showModal();if(Q.length)return true}catch(e){}}return false},id);PL.push([id,r]);
    if(r==='shown'){n++;await check('PEND:'+id)}else if(r!=='none')await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true})}
-  {const t=PO.tally(PL);COV[sz].main=t;console.log(sz,`MAIN-LIFE PEND: shown ${t.shown} · held ${t.held} · not buildable ${t.none}`+(t.held?' · HELD (harness did not reach them): '+t.heldIds.slice(0,8).join(' | '):''))}
+  {const t=PO.tally(PL);COV[sz].main=t;console.log(sz,`MAIN-LIFE PEND: shown ${t.shown} · held ${t.held} · encounter scene ${t.scene} · ring ${t.ring} · dropped ${t.dropped} · not buildable ${t.none}`+(t.otherIds.length?' · not a frame: '+t.otherIds.join(' | '):'')+(t.held?' · HELD (harness did not reach them): '+t.heldIds.slice(0,8).join(' | '):''))}
   /* servant road: a servant life, its PEND dialogs */
   const srvOk=await p.evaluate(()=>{for(let i=0;i<120;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(typeof isSrv==='function'&&isSrv())return true}return false});
   if(srvOk){await PO.clearOpen(p,30000);await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true;render()});let m=0;const SL=[];
