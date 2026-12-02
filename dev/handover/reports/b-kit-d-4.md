@@ -1,0 +1,11 @@
+depth 1, START_CTX ~3%
+# B-KIT-D-4 report (worker, child of FOREMAN B ROOT 5 session_01N1tNP6sPj2Jv9G79ieQpWh; session_01N1tNP5rxtkgsDik5Sjo8m8; roll line ~43 %, ceiling 60 %)
+PRIORITY #1 CHECK: reports/b-kit-d-3.md FINAL HANDOVER + b-rv-11.md REVIEW 1/2 | LIVE b11f392e (ls-remote 02:35Z) | review/kit-spk-face-r2 3a7cd613, review/ui-tour-hands-2 e37e33af | claims B-KIT-D-4
+
+## (A) spk-face r2 — root of the «flaky» FAILSPK (02/12 ~02:35Z)
+- Not a timer race only: the new C4 nameless check printed `process.env.KDBG` INSIDE the page → ReferenceError inside its try → it could NEVER count. Fixed (KDBG passed into the page).
+- Cached / decoded speaker pictures skip kitFigLate entirely (kstgLate returns early) → the old setInterval hook only failed figures whose picture was still loading = network-dependent. Now DETERMINISTIC: hook installed right after the game script is up (before start / any frame); every .kstg-sp picture goes kstgLate → kitFigLate whatever the network did, its REAL fail callback is queued and the probe runs the queue before reading the frame.
+- With the deterministic hook, r2 3a7cd613 still failed (C4 3 Fold sample: thbirthday, adStroll, rg c1b): (1) kitWhoPerson resolves the {rk:"th"} / {rk:"emp"} face to the Thái hậu / emperor state object → pr non-null but kszRankName gives [title, ""] → the named branch drew nothing; (2) «story already names that face» counted the story's own faces row that the dialogue bubble HIDES. r2b fix (jkstage kstgSpkFace, one helper): a title-only person takes the nameless branch (frame figure picture + its .kt3 tag; no frame figure → the .who picture + rw via kitNameRank), dedupe only vs a faces row the player sees. rg c1b = a NORMAL-play event stage (no failure needed): Thái hậu speaks, no face/name on LIVE → now face + «Thái hậu» in the box (looked, Fold).
+- Restacked on LIVE b11f392e = review/kit-spk-face-r2 (pushed after scans). Scans running (one at a time): FAILSPK r1 ×3, r2 ×3, LIVE ×1, SILSPK r2, kit-stage r2, kit-face-r3 normal r2.
+
+## (B) ui-tour-hands-2 — restacked on LIVE b11f392e = 02df34ef (delta = sections.js 2 lines). Keeper 17 glance asked 02:40Z.
