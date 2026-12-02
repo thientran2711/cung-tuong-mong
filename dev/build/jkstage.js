@@ -98,15 +98,23 @@ function kstgLate(dl,im){try{if(!im||(im.complete&&im.naturalWidth)||im.__kstL==
    household maid «Cầm Nhi»). The speaker then gets the SAME §102.7b faces row as on an event stage; re-checked when a figure picture fails late (kstgLate) */
 function kstgSpkFace(mb,m,two){const spF=mb&&mb.querySelector(":scope>.kstg-sp"),stands=!!(two&&spF&&!spF.classList.contains("kstg-nofig"));
  try{const pm=mb.querySelector(".kpmain"),w0=m&&m.who&&typeof m.who==="object"?m.who:null;let pr=w0&&typeof kitWhoPerson==="function"?kitWhoPerson(w0):w0;if(pr&&pr.src&&!pr.kind&&!pr.name)pr=null;
+  /* r2b (B-KIT-D-4): a person known ONLY by title (Thái hậu / Hoàng thượng: kitWhoPerson gives the state object, kszRankName → [title, ""]) has no own name — the
+     named branch drew nothing for them (thbirthday / adStroll / rg c1b: no face, no name); they take the nameless branch below (frame figure picture + its tag) */
+  if(pr&&pr!==S){try{if(typeof kszRankName==="function"&&!String(kszRankName(pr)[1]||"").trim())pr=null}catch(e){}}
   /* r2 (B-RV-11 REVIEW 1, law 11 / OD L2429): a dialogue whose .who is a NAMELESS face object ({src} only: PEND thbirthday, adStroll — kstgFigs sets who=null)
      has the FRAME figure as its speaker (.kszfig img + its .kt3 tag «Thái hậu» / «Hoàng thượng»): when that figure cannot stand, the faces row shows that picture + tag —
      the same speaker kstgFigs resolves (who → kitWhoPerson → else the frame figure); never HER */
   let fb=null;if(!pr){try{const k=mb.querySelector(".kszfig"),im=k&&k.querySelector("img"),src=im&&im.getAttribute("src")||"",tg=(spF&&spF.querySelector(".kt3"))||(k&&k.querySelector(".kt3"));
    const sq=x=>String(x||"").replace(/^.*img\//,"");let me="";try{me=typeof kitFigOf==="function"?kitFigOf(S):""}catch(e){}
-   if(src&&tg&&tg.textContent.trim()&&!(me&&sq(src)===sq(me)))fb={src,cap:tg.innerHTML}}catch(e){}}
+   if(src&&tg&&tg.textContent.trim()&&!(me&&sq(src)===sq(me)))fb={src,cap:tg.innerHTML};
+   /* no frame figure: the .who face object's own picture + its title (rw) through the kit name tag */
+   if(!fb&&w0&&w0.src&&(w0.rw||w0.nm)&&!(me&&sq(w0.src)===sq(me)))fb={src:w0.src,cap:typeof kitNameRank==="function"?kitNameRank(w0.rw||"",w0.nm||"",w0.col):`<b>${w0.nm||w0.rw}</b>`}}catch(e){}}
+  /* r2b (B-KIT-D-4): «the story already names that face» counts only a faces row the player SEES — a dialogue bubble hides the story's own faces row
+     (.kpmain.ksay>.faces display:none), so a «Thái hậu» there named nobody (PEND thbirthday / adStroll, rg c1b: no face, no name) */
+  const caps=()=>pm?[...pm.querySelectorAll(":scope>.faces:not(.kstg-spk)")].filter(f=>!two&&!pm.classList.contains("ksay")&&!(f.isConnected&&getComputedStyle(f).display==="none")).flatMap(f=>[...f.querySelectorAll(":scope>figure figcaption")]):[];
   const old=pm&&pm.querySelector(":scope>.faces.kstg-spk");if(stands||!pm||pr===S||(!pr&&!fb)||(!w0&&!fb)){if(old)old.remove()}else if(!old&&!pr){const T=x=>String(x||"").replace(/<[^>]+>/g,"").replace(/\s+/g,"");const tt=T(fb.cap);
-   if(!(tt&&[...pm.querySelectorAll(":scope>.faces>figure figcaption")].some(c=>T(c.innerHTML).includes(tt)))){const d=document.createElement("div");d.className="faces kstg-spk";d.innerHTML=`<figure>${pframe({src:fb.src,rw:""})}<figcaption>${fb.cap}</figcaption></figure>`;pm.prepend(d)}}else if(!old){const [r,nm]=typeof kszRankName==="function"?kszRankName(pr):["",pr.name||""];const fo=w0.src?w0:(typeof pFor==="function"?pFor(pr):w0);
-   const T=x=>String(x||"").replace(/<[^>]+>/g,"").replace(/\s+/g,"");const have=[...pm.querySelectorAll(":scope>.faces>figure figcaption")].some(c=>nm&&T(c.innerHTML).includes(T(nm)));
+   if(!(tt&&caps().some(c=>T(c.innerHTML).includes(tt)))){const d=document.createElement("div");d.className="faces kstg-spk";d.innerHTML=`<figure>${pframe({src:fb.src,rw:""})}<figcaption>${fb.cap}</figcaption></figure>`;pm.prepend(d)}}else if(!old){const [r,nm]=typeof kszRankName==="function"?kszRankName(pr):["",pr.name||""];const fo=w0.src?w0:(typeof pFor==="function"?pFor(pr):w0);
+   const T=x=>String(x||"").replace(/<[^>]+>/g,"").replace(/\s+/g,"");const have=caps().some(c=>nm&&T(c.innerHTML).includes(T(nm)));
    if(!have&&nm){const d=document.createElement("div");d.className="faces kstg-spk";d.innerHTML=`<figure>${pframe(Object.assign({},fo,{rw:""}))}<figcaption>${typeof kitNameRank==="function"?kitNameRank(r,nm,fo.col):`<b>${nm}</b>`}</figcaption></figure>`;pm.prepend(d)}}}catch(e){console.error("kstg spk face",e)}}
 function kstgFigs(dl,mb){try{const m=typeof Q!=="undefined"&&Q&&Q[0]||null;let who=m&&m.who&&typeof m.who==="object"?m.who:null;
  /* KK36 (vlnvp: the speaker slot showed HER): a FACE object (pEunCourt / pMaid style {src,nm}) is resolved to the real person it names (kitWhoPerson, jksize) — his own figure + tag */
