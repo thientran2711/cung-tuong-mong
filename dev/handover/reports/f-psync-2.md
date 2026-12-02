@@ -47,3 +47,9 @@ psync-header: ALL PASS (24 ok): srv away/tab/after-tab, Kính sự, consort away
 Shots (/home/user/wt/psync2-shots *-r2.png, looked): iPad placed cung nữ — no plaque; Fold pending — no plaque.
 quickcheck (uncapped, 2059 s): stage 2 PASS (open 2132 ms, old save ok, perf render 254/240, tab 387/364, buổi 1380/1649). Overall FAIL = core gate G4 96-noise-hygiene text-hygiene static «new 1» = j52.js:55 `data-why="thiếu Phúc duyên (cần §, có §)"` — same line on base rv, not touched here (another seat's string; foreman call).
 START_CTX ≈ 3 %, now ≈ 20 % of the window (no rollover needed).
+
+## Fix round 3 (F-RV9 FAIL r2: Fold, placed cung nữ away, tab Dư đồ — plaque shown, tap = nothing) — review/f-psync-2 e15d89687
+Cause: k3Home() only sets K3SH.home / closes a person card; on the Dư đồ tab (tab==="go") the map panel stays up, so the no-way plaque did nothing. Fix (jk3 k3Shell, same gate): the no-way plaque shows only while a person card is open, or a tab OTHER than the map covers her room (K3SH.home false, tab!=="go"). Unplaced still hidden always.
+psync-header: + «Fold placed-away + Dư đồ tab → plaque hidden» (r3); the tab-back probe now uses a non-map tab. ALL PASS (25 ok). Built on LIVE main 48a27e70 (FF-OK, merge-base check).
+quickcheck e15d89687: 1st run stage 2 FAIL perf only (longTaskMaxMs 3086 vs limit 2722 — one outlier, open 3031 ms); rerun stage 2 PASS (open 1997 ms, old save ok, render 222/261, tab 331/323, buổi 1427/1785). Core gate G4 96-noise-hygiene FAIL = text-hygiene static j52.js:55 «§», identical on base, not ours.
+Coordinator now F c6 (session_01UV1SzkkBGLWVfA25Cb1C6h). START_CTX ≈ 3 %, now ≈ 28 %.
