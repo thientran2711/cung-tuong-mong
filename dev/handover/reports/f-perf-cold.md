@@ -71,3 +71,23 @@ After the first visit the shell holds 34 keys (PRE 33) within 12 s: background f
 - **emoanim-lazy.js ALL PASS**.
 - perf.js --persistent --cpu 4 Fold + iPad: title up +49 s / +48 s (rv3 worker 46.9 / 47.3, RV 48.5) then the harness crashed at the warm visit (`browserContext.close`, same crash F-RV14 hit on iPad; harness, not the page) — no full table.
 Files: dev/site/rot.js, dev/site/sw.tpl.js, built index.html + sw.js (assets.json unchanged).
+
+## F-RV14 review of F-PERF-COLD-2 a6a87f81 (02/12) — **FAIL (1 finding, small)** + 1 advisory
+PRIORITY #1 CHECK: own PASS ba77bc68 + rv3 3b21635e | F-QC3 FAIL 3b21635e | this fix commit a6a87f81 (rot.js swFirst, sw.tpl.js first install / fillPre) | claims F-RV14.
+KIT CHECK: no UI file touched.
+Scratch harness (not committed): front proxy over perf.js pagesServer; Fold persistent unless said.
+| check | result |
+|---|---|
+| (a) stall: sw.js 404 / install rejects (redundant) / install stalled 60 s | PASS — frame mounts 37 / 164 / 1019 ms after DOMContentLoaded, title up, 0 page errors. No SW / file: / incognito unchanged (perf-cold.js) |
+| (b) offline right at the first title | PASS — shell 34 entries already, title up, old save loads, 0 broken pictures |
+| (b) worst case: shell = index.html only (fillPre stored nothing), then offline reload | DEGRADED, not broken — title shows, save loads, 0 broken pictures, 0 page errors; but jload stays in KLOAD.phase "check" (assets.json unreachable, MAN unset) and sw man() is empty, so every picture goes shell → network fail → ignoreSearch walk of ctm-assets (slow path). Back online after a worker restart: fillPre refills to 34 (self-heal PASS). Before this change the same moment had no worker at all (no offline), so not a regression. |
+| (c) deploy A→B: reload, update, reload, offline reload | PASS — frame = B on reload1, reload2 and offline; only ctm-shell-B left |
+| (d) bandwidth, Fold 4 Mbit persistent no-warm (perf.js) | **FAIL** — firstLoad 63.38 MB vs 62.78 (3b21635e); title 132.4 s vs 132.8 s; playable 10.8 s vs 9.8 s |
+
+### FINDING 1 (FAIL): assets.json downloaded twice in full on the first visit (+591 KB on Fold 4G)
+Network log (requests not served by the worker, first visit, 60 s): a6a87f81 `assets.json 200:591k 200:591k 200:0k`; 3b21635e `assets.json 200:591k 200:0k`. Every other JSON is one download on both.
+Cause: fillPre (activation) fetches assets.json with cache:'reload' while the game frame's own assets.json request goes through the fetch handler's same-origin JSON branch `net()` — the FILL dedupe only covers the CDN branch (`if(cdn){… FILL.has(jk) …}`), so both run in parallel and both pull the full body.
+Fix (one place, sw.tpl.js same-origin JSON branch): wait for the FILL entry before net(), e.g. `e.respondWith((FILL.has(jk)?FILL.get(jk):Promise.resolve()).then(()=>net()).catch(()=>anyCopy(jk)))` — net() then revalidates (cache:'no-cache') and gets 304 from the HTTP copy fillPre just stored. Re-run perf.js Fold 4 Mbit: firstLoad must be back to ≤ 62.8 MB, and this network count must show one 591k.
+
+### ADVISORY (not blocking): offline before fillPre finishes leaves no manifest
+Rare (fillPre runs ~1–2 min ahead of the title on 4 Mbit) and self-healing, but if cheap: after FINDING 1's dedupe, let fillPre fetch assets.json FIRST (before the CDN JSONs), so the shortest window holds the manifest.
