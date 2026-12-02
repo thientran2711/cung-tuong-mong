@@ -526,7 +526,7 @@
 "status": "DICE-ONLY",
 "group": "G1",
 "event": "debtor repays; servant cause event; wronged servant sells info",
-"done": "3)s.cause=null;}{const X=npcWhy(\"svCause\");const s=X&&X.who;if(s){const L=qv("
+"done": "3)s.cause=null;}{const X=npcWhy(\"svCause\");const s=X&&X.who;if(s){const L0=qv("
 },
 {
 "f": "j24.js",
@@ -558,7 +558,7 @@
 "status": "DICE-ONLY",
 "group": "G2",
 "event": "servant trait events (steal, black market, spy, transfer, gossip/leak)",
-"done": "if(npcWhy(\"svSteal\",{s},()=>roll(BAL.odb.j29.rlSvSteal)))"
+"done": "if(npcWhy(\"svSteal\",{s,p},()=>roll(O.rlSvSteal)))"
 },
 {
 "f": "j29.js",
@@ -566,7 +566,7 @@
 "status": "DICE-ONLY",
 "group": "G2",
 "event": "servant trait events (steal, black market, spy, transfer, gossip/leak)",
-"done": "if(me&&npcWhy(\"svMarket\",{s},()=>roll(BAL.odb.j29.rlSvMarket)))"
+"done": "if(npcWhy(\"svMarket\",{s,p},()=>roll(O.rlSvMarket)))"
 },
 {
 "f": "j29.js",
@@ -574,7 +574,7 @@
 "status": "DICE-ONLY",
 "group": "G2",
 "event": "servant trait events (steal, black market, spy, transfer, gossip/leak)",
-"done": "if(me&&npcWhy(\"svSpy\",{s},()=>roll(BAL.odb.j29.rlSvSpy)))"
+"done": "if(npcWhy(\"svSpy\",{s,p},()=>roll(O.rlSvSpy)))"
 },
 {
 "f": "j29.js",
@@ -582,7 +582,7 @@
 "status": "DICE-ONLY",
 "group": "G2",
 "event": "servant trait events (steal, black market, spy, transfer, gossip/leak)",
-"done": "s.loyal<75&&npcWhy(\"svLeave\",{s},()=>roll(BAL.odb.j29.rlSvLeave))"
+"done": "(s.loyal||0)<BAL.ag.why.sv.leaveLoy&&npcWhy(\"svLeave\",{s,p},()=>roll(O.rlSvLeave))"
 },
 {
 "f": "j29.js",
@@ -590,7 +590,7 @@
 "status": "DICE-ONLY",
 "group": "G2",
 "event": "servant trait events (steal, black market, spy, transfer, gossip/leak)",
-"done": "me&&npcWhy(\"svTalk\",{s})"
+"done": "netIs(s,\"talk\")&&npcWhy(\"svTalk\",{s,p})"
 },
 {
 "f": "j29.js",

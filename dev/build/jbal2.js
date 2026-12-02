@@ -269,6 +269,11 @@ BAL.kiet={on:1,warn:15,reset:30,floor:1,npcP:50,road:{nhe:{c:{},p:70,w:{suc:10},
  sl:{c:{danh:-4},p:65,w:{suc:22},fw:{suc:4}},nang:{c:{danh:-10},p:75,w:{suc:34},fw:{suc:6}}}};
 /* D49 collection milestones (jcol): [items, Phúc duyên once per life (OD L46: ~+5/+10/+20/+35), danh hiệu (VANPHONG cổ trang)]; keep = lives remembered in the once-only ledger */
 BAL.col={ms:[[20,5,"Tích bảo"],[50,10,"Tàng bảo"],[100,20,"Bách bảo"],[200,35,"Vạn bảo các chủ"]],keep:80};
+/* N22 D «Đã gặp» (jrebirth, owner 01/12 21:00Z): milestones across lives, Phúc duyên paid ONCE ever at the ending that reaches it (OD L46 sizes ~+5/+10/+20/+35).
+   lives = lives ended TRỌN (jkiep; a kiếp dở dang never counts), ends = distinct endings reached in trọn lives; [count, Phúc duyên, name (VANPHONG)].
+   rows = how many «Đã gặp» ending rows the Sổ luân hồi shows (most met first). */
+BAL.rb={ms:{lives:[[5,10,"Năm kiếp trọn"],[10,20,"Mười kiếp trọn"],[25,35,"Hai mươi lăm kiếp trọn"],[50,50,"Năm mươi kiếp trọn"]],
+ ends:[[8,10,"Tám kết cục"],[16,20,"Mười sáu kết cục"],[32,35,"Ba mươi hai kết cục"]]},rows:12};
 /* TÂN QUÂN LẬP UY (jreign, owner 16/11 D5): the Emperor's side story + her faction road. Months from the accession: at[c] opens chapter c+1;
    the outcome is decided decideAfter months after chapter 6 opens (waits up to decideWait more months for her Chương 6 Hồi 1);
    when she is ≥3 beats behind (busy months, cấm túc) up to catchUp beats come in one month. Court grip p: +drift a month, noise [% a month, ±max], −qs a month while
@@ -451,7 +456,7 @@ Object.assign(BAL.mgTier.lev.kim,{folds:[8,4],holes:[2,2],size:[.11,.13],place:[
    support / opposition, npc* = an NPC dowager's claim, rareCDanh: the rare end check of succRareOK. */
 Object.assign(BAL,{danhG:{srvRise:.2,/* review/balance-2: share of a serving maid's Danh kept when she is raised to Đáp ứng (jagmaid riseCore, every rise) */forget:5,/* promo-root: months after palace entry / leaving lãnh cung before «Bị bỏ quên» can fire */forgetGrace:6,fatherBook:40,thdBook:40,srvWed:20,kcVihanh:60,kcR5:50},
  charity:{khac:1,bac:35,duc:3,danh:5},/* "Phát bạc cứu giúp cung nhân nghèo" (j85 charity, once a month; two doors: Tài nghệ · Tứ đức button + Hành sự card jact adCharityCard, one lock S.charM). danh-p1 (owner P1 16/11 12:55Z): bac 20→35, danh 1→5 */
- succN:{bAge:BAL.age.reign/* one-core: same concept as age.reign */,bDanh:50,bTam:35,bBac:100,cRank:4,cDanh:70,cTam:60,cBac:300,npcDanh:50,npcTam:35,rareCDanh:80}});
+ succN:{bAge:BAL.age.reign/* one-core: same concept as age.reign */,npcOd:12/* RV-E2-79: the new Thái hậu's mercy (j3 od) drops by this when the young Emperor's mother rules as regent (j99succ SUCC_NPC); the Quốc tang card (jnotefix empFateX) reads the same */,bDanh:50,bTam:35,bBac:100,cRank:4,cDanh:70,cTam:60,cBac:300,npcDanh:50,npcTam:35,rareCDanh:80}});
 /* CLOSE MAID BY ORIGIN (jcmaid.js, D58 review/close-maid, owner approved table v2 16/11). % per month unless named; loy = loyalty range at
    arrival by source; pickN candidates, the picked one's talent works after pickAlone months, pickKeep % a month her decay is undone;
    kinSave % a "kín miệng" maid refuses a buyer; talents: talBac bạc, talSuc Sức, talSpy % a true fact, while her loyalty ≥ talLoy;
@@ -872,7 +877,8 @@ Object.assign(BAL.mgTier.occ,{tuyen:[1,0]});
    fav = thiện cảm moved with the asking royal per reaction (+ / − / none); days = the playable opening days (OD 24/11 ~07:05Z: day 1 enter + rooms, day 2 yard + contest, day 3 the kept wait → edict; 1 day = 1 tuần = 16 khắc);
    lodge = the tú nữ lodging (OD 24/11 ~08:20Z FINAL: «Dưỡng Tú viện», a viện not a cung — selection-time lodging ONLY, not in PAL / seats, PAL_GONE untouched;
    x/y = its Dư đồ spot; so = its 3 sở (level 2), one room each of room.perRoom girls on beds of room.perBed; sanh = the shared Tiền sảnh where the ma ma teaches). */
-Object.assign(BAL,{selx:{intake:{min:3,max:5},yard:{n:12,perRound:4,kept:4},coop:{npcKept:3},room:{perRoom:4,perBed:2},
+Object.assign(BAL,{selx:{/* N22 (2) failed tuyển tú (e2-n22-closures): ban hoa offers Về quê (the life closes, today's epilogue) or Xin ở lại làm cung nữ (the life goes on as a
+ maid of a low palace, j42 srvInit via jkc2 kc2Place tier 0); stayCn.bacCap = the most bạc she keeps from home (a maid's chest, as jkc2 kc2EnterSrv) */stayCn:{on:true,bacCap:25,/* law 1 mirror (E2-N22-CLOSURES-2): a not-kept NPC tú nữ stays as a cung nữ with chance base + low (house rank 0) + near (score within nearPh phần of the cut) + tr[her trait], clamped [min,max]; she then serves a consort of rank ≤ maxRk with a free maid seat, else waits in the Nội vụ phủ pool */npc:{base:15,low:20,near:15,nearPh:5,tr:{"Tham vọng":25,"Xảo quyệt":15,"Kiêu ngạo":-15,"Khiêm nhường":5,"Ân cần":5,"Kín đáo":0},min:5,max:70,maxRk:3}},intake:{min:3,max:5},yard:{n:12,perRound:4,kept:4},coop:{npcKept:3},room:{perRoom:4,perBed:2},
  /* D-SELX-FAIR (26/11, measured dev/measure/selx-tune.js + selx-fair.js; law 1): w.duc .15 → .05 (her fresh Đức is 30 at every start while the girls are
     drawn on the consort scale, ≈ 48: at .15 that gap alone put an average player under the base rate of yard.kept / yard.n), w.tai .1 → .15 (talent counts like
     Sắc), w.mini 1.5 → 2 and w.dd / w.hx .75 → 1 (the three tests decide more than the luck, keeping the accepted ratio mini ½ · đối đáp ¼ · hành xử ¼, OD 23/11 ~23:47Z (c)); the same formula for every girl. Kept-rate «Cúi đầu» .18 → .45 · board «Giỏi» .42 → .83
@@ -1501,6 +1507,9 @@ BAL.ag.cx2={flat:{get o(){return BAL.odb.j2.odO_12},sd:5,w:{"sung":3},l:{"sung":
  show:{c:{"suc":-5},get o(){return BAL.odb.j2.odO_14},k:10,w:{"sung":4,"danh":1},l:{"danh":-2},g:{"sung":4,"danh":1}},favor:{min:30,get o(){return BAL.odb.j2.odO_15},sd:3,w:{"bac":60},ws:{"sung":3},poor:60,/* E2-N2-NIGHT-2 (law 3 name = result, MAIN 213 30/11; OD L2897 variant pick): Xin ân điển gives Ân sủng ws; only a doer short of bạc (bac < poor) is granted bạc w instead — j8 favorW, her card and every NPC alike */l:{"sung":-4},angry:40,g:{bac:6,sung:3}/* NPC pick weight: bạc need (short → bạc variant) + Sủng (ws), E2-N2-NIGHT-2 */},
  court:{c:{"suc":-5}/* TALK-MERGE law 2: NẶNG of the Emperor talk set → Sức 5 like the other NẶNG ways */,get o(){return BAL.odb.j2.odO_16},td:2,thi:3,w:{"sung":6,"danh":3}/* TALK-MERGE Q4: Sủng 4→6 */,l:{"sung":-2},g:{"sung":4,"danh":3}},vent:{pg:50,c:{"duc":-3},get rel(){return -BAL.eff.j2.go_3},g:{spite:5}},chest:{get o(){return BAL.odb.j2.odO_21},mat:5,get rel(){return -BAL.eff.j2.run},g:{spite:3,safe:3}},
  fert:{c:{"bac":-40},m:3,g:{kid:4}},doctor:{c:{"bac":-50},g:{safe:2,kid:3}},kidMed:{c:{"bac":-30},hp:80,get up(){return BAL.eff.j2.hpGo_2},g:{kid:4}},likes:{c:{"bac":-15},get o(){return BAL.odb.j2.odO_5},g:{"sung":2}},
+ /* F-LAW1-GAPS-A: an NPC reads the bed book (her ONE road «Xem sổ thị tẩm», j21 kspBook: time only, the whole book, sure);
+    fresh = tuần before she reads again; aim = how much more she weighs a rival she READ to be ahead of her when she strikes for Sủng (jagharm haScoreT0) */
+ book:{g:{"sung":1.5},fresh:4,aim:.5},
  old:{get o(){return BAL.odb.j2.odO_22},td:5,g:{spite:3,safe:2}},nurse:{c:{"suc":-10},get o(){return BAL.odb.j20.odO},y:5,w:{"sung":4,"an":2},l:{"suc":-5},best:40,g:{"sung":5}},help:{p:50,get bac(){return BAL.bacFee.lend},get fail(){return -BAL.eff.j9.run_5},g:{bac:4,safe:2}},
  kidGreet:{c:{"suc":-5},get o(){return BAL.odb.j2.odO_11},sd:10,w:{"sung":2},get fond(){return BAL.eff.j2.fondGo},g:{"sung":2,kid:2}},kidHeal:{c:{"suc":-10},y:4,hp:70,get up(){return BAL.eff.j2.hpGo},g:{kid:5}},kidAsk:{c:{"sung":-4},hp:80,get up(){return BAL.ag.cx2.kidMed.up},g:{kid:4}},kidWatch:{c:{"suc":-10},hp:80,up:10,g:{kid:3}},bac:{goal:120,w:.6},kidCare:.8};
 BAL.ag.emp3={desire:5,visB:[3],tea:.4,teaB:[1,2],teaGap:6};
@@ -1716,14 +1725,14 @@ Object.assign(BAL,{odb:{
  j30:{rlF:60,rlTop:45,rlScandal:10},
  j53:{rlKtRun:30,rlKtAct:25},
  j68:{rlEvRelease:65},
- j70:{rlStep70:35,rlStep70_2:50,rlOk:30,rlTop:35,rlTop_2:50,rlTop_3:25,rlOrdMonth70:30,rlJ70Guard:10,rlJ70Guard_2:8,rlF:40,rlF_2:35,rlJ70Face:20,rlJ70Face_2:8},
+ j70:{rlStep70:35,rlStep70_2:50,rlOk:30,rlTop:35,rlTop_2:50,rlTop_3:25,rlOrdMonth70:30,rlJ70Guard:10,rlJ70Guard_2:8,rlF:40,rlF_2:35,rlJ70Face:20,rlJ70Face_2:8,lotusO:20/* F-LAW1-GAPS-B: «Xin Thái hậu ban Tuyết liên» odds = lotusO + Thái hậu favour/2 (was typed), her and NPCs */},
  j72:{rlFn:35,rlFn_2:30,rlFn_3:25,rlTru:70},
  j10:{rbCourtAct:40,rlStaffInit:20,rlServCaught:30,rlServMonth:60,rlServMonth_2:10,rlServMonth_3:2,rlNpcCourt:10,rlFacMonth:15,rlFacMonth_2:4,rlFacMonth_3:5,rlFacJoint:6,rlFacMonth_4:25,rlFacAsk:10,rlFacMonth_5:5},
  j13:{rbIllMonthP:30,rbIllMonthP_2:35,rlK:70,rlIllMonthP:6,rlIllMonthP_2:10,rlIllMonthP_3:8,rlEpidemic:1.2,rlEpidemic_2:35,rlEpidemic_3:45,rlEpidemic_4:10,rlIllMonth:3,rlIllMonth_2:35,rlIllMonth_3:30,rlIllMonth_4:2,rlIllMonth_5:30,rlIllMonth_6:20},
  j14:{odO:10,odO_2:15,odO_3:35,odO_4:10,odO_5:15,odO_6:70,rlColdMonth:8,rlColdMonth_2:30,rlColdMonth_3:10,rlColdMonth_4:25,rlColdMonth_5:3,rlColdMonth_6:5,rlServRanks:1.5},
  j2:{odO:35,odO_2:55,odO_3:42,odO_4:50,odO_5:80,odO_6:75,odO_7:40,odO_8:85,odO_9:92,odO_10:50,odO_11:70,odGoTo:40,odO_12:55,odO_13:45,odO_14:30,odO_15:35,odO_16:40,odO_17:45,odO_18:40,odO_19:70,odO_20:45,odO_21:45,odO_22:50,odO_23:40},
  j20:{odO:65,payCut:20/* F-ODDS-TYPED: Hoàng hậu khất bổng roll (j20 payCuts) = the chance shown in the pay rule (j20, jecon); was typed 20 in both */},
- j21:{rlFull:60,rlTop:4,odO:50,odO_2:40},
+ j21:{rlTop:4,odO:50,odO_2:40},/* rlFull (the court card's whole-book roll) gone: F-LAW1-GAPS-A2 one road, the whole book */
  j22:{rlTop:55,rlTop_2:40,rlPregMismatch:70,odO:55,odO_2:60,odO_3:55,odO_4:70},
  j24:{rlFail:30,odO:35,rbKnown:15},
  j25:{odKidActs:70},
@@ -1759,7 +1768,7 @@ Object.assign(BAL,{odb:{
  jact:{odO:35},
  jbal2:{rlTop:60},
  jeitem:{rbEitReWk:100},
- jface:{rbOk:40,rbFxIllMonth:30,rbFxIllMonth_2:35,rbFxServMonth:2,rlPzWeek:40,rlTop:35,rlK:70,rlFxIllMonth:8,rlFxServMonth:40},
+ jface:{rbOk:40,rbFxIllMonth:30,rbFxIllMonth_2:35,rbFxServMonth:2,rlPzWeek:40,pzNt:30/* F-LAW1-GAPS-B: fxNotice clue odds (was FXF.docNotice), her and NPCs */,docAdd:20/* + a thái y tâm phúc on the clue / bắt mạch rolls (was typed 20) */,selfO:30,selfY:15/* «Tự sắc thuốc giải»: odds = selfO + Y thuật × selfY (was typed), her and NPCs */,rlTop:35,rlK:70,rlFxIllMonth:8,rlFxServMonth:40},
  jht:{rlH54Ban:20,rlHEmpWed:8},
  jinv:{rlLuxMonth:25,rlLuxMonth_2:25,rlTop:25},
  jkc:{rlMomAlive:60,rlKcGo:4,rlGo:40,rlGo_2:50,rlGo_3:40,rlKcMeet:35,rlKcVh:4,rlO:80,rlO_2:45,rlO_3:55,rlKcMeet_2:60,rlO_4:50,rlO_5:60,rlKcFest:50,rlKcElope:25,rlGianhan:55},
@@ -1794,7 +1803,7 @@ BAL.ag.par3={on:1,
  /* N7b: «Ban cho kẻ hầu» (jseason ssBan) — an NPC gives a surplus allotment piece to her close maid while that maid's lòng is under below */
  ban:{below:70,g:{"safe":1,"ally":1}},
  cutRisk:30,cold:{sonAge:8,beg:{bac:20,anD:2,sungD:4},out:{bac:10,dad:50,affD:3,facD:10,dadD:5},ev:{mat:6,tcD:5},poem:{an:30,anD:2,thi:8},son:{fondD:2},/* odds bases: BAL.odb.j14.odO…odO_6, evidence need: BAL.coldEvNeed (ONE CORE, merge r2) */
-  sutra:{c:{"suc":-3},w:{"duc":3}},veg:{w:{"suc":6}},embro:{c:{"suc":-5},w:{"bac":10}},nunSuc:10,nunO:10,oanFree:20,
+  sutra:{c:{"suc":-3},w:{"duc":3}},veg:{w:{"suc":6}},embro:{c:{"suc":-5},w:{"bac":10}},nunSuc:10,nunO:10,/* N22 (2) lãnh cung for life (e2-n22-closures): «Sống nốt đời nơi lãnh cung» opens after lifeWk tuần inside (36 = one year; sure, alive close); an NPC with no hope of release (best < nunO) and Sức ≥ nunSuc settles there for life */lifeWk:36,lifeK:1,oanFree:20,
   /* cold-faction: a faction letter from lãnh cung (j14 coldActsOf, her card = an NPC's): road A the food eunuch (Bạc bac, odds base euO), road B her own kept maid (no bạc, odds base maidO + the maid's loyalty / loyD; caught → that maid loyalty − maidLoy). Law 2 (review): maid odds 30+70/2=65 at BAL.loy.trust … 80 at loyalty 100 = never above the eunuch's 80, so the free road pays in odds + the maid's risk, the eunuch road in bạc */
   lt:{bac:12,euO:80,maidO:30,loyD:2,maidLoy:15},gFree:{"sung":30},gStay:{"duc":1,"rest":1,"bac":1}},charity:{g:{"duc":3,"danh":2}},restLat:{sucBelow:50,g:{"rest":2}},tyGift:{g:{"spite":1,"safe":1}},work:{g:{"danh":2,"ally":1}},
  /* 2e part 3 (AG-ALL-2e2): NPC↔NPC talk topics (P3T) — worth = the liking she would win from the listener */
@@ -2902,3 +2911,15 @@ BAL.kidHarm={on:1,w:{son:3,dau:1,eldest:1.5,heir:1.5,momRank:.6,aptHi:70,apt:1.4
    card is REALLY held: the hold has lasted cueMs and no act result toast (#rtoast.on) is on screen. Before, it flashed after almost every act (the result
    toast held the next card for a moment) = 11–17 a month (robot lives F7/I11/I13); the button label «Chờ tin» still changes at once. */
 BAL.dqCue={cueMs:2500};
+/* D-N6-ROWS (MAIN 220 row 7, N6 OD L2893): a category FILTER tab (k3CatTabs «Hành sự» kind tabs and every .kcattabs filter row built the same way)
+   exists only when it holds at least catMin cards; a kind with fewer stays under «Tất cả» (e.g. 10 → 6 tabs on a test life: «Học tập · Tài nghệ 1», «Hầu hạ 1», «Chăm con 1», «Buôn bán 1»; which kinds have one card varies per life). */
+BAL.pane=Object.assign({},BAL.pane||{},{catMin:2});
+/* E2-REPEAT (play-test B59 / B61, law 2 «one button, many real results», law 6): jrepeat's ONE repeat rule for recurring event cards.
+   cd = tuần a card family stays away after it fired (cnvFrame «Bị vu oan», cnvScold «… quở mắng», srvRew «Chủ thưởng»; the mistress's own
+   weekly-card cd BAL.ag.why.srvWk.cdM still applies on top); vMem = how many last variants are not reused while another fits;
+   emoMin = a mood at least this strong is a real reason (scold «đang giận vì …» / reward «đang vui vì …»); weakSuc / lowTin / hiTin / hiTai =
+   the real-state gates of the scold / reward reasons; svCauseYr = tuần the same servant does not report the same matter again;
+   (FIX r2: pastFam gone — the past-deed gate is a hand-made per-line list in jrepeat PAST_LN, no word regex.)
+   cd.etq = tuần a host does not ask for the greeting again after she bowed to her; etqLong = tuần the guest-greeting card (j77 accEtqCard) waits before it explains the whole lệ again to the same host; between, it opens
+   with a short real line (buổi / weather / festival / her illness), never the last vMem openings again. */
+BAL.rep={cd:{cnvFrame:18,cnvScold:6,srvRew:6,etq:3},vMem:3,emoMin:20,weakSuc:40,lowTin:30,hiTin:70,hiTai:40,svCauseYr:36,etqLong:36,vMemK:{etq:15}};

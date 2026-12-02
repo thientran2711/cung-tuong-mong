@@ -10,7 +10,7 @@
    Places: top-bar state chips (hud2 «fc-<id>» → K3_STATE), every person card (KIT_FACEFX pcard hook + j70 scar hook use KIT_FCOND.chip),
    the mirror reveal card (jtoil «Tình trạng» row), the HUD Sắc cell + its tap panel (HXNOW.sac). Numbers: BAL.fcond + each condition's own table. */
 (function(){if(typeof KIT_FACEFX!=="object"||!KIT_FACEFX)return;
-Object.assign(BAL,{fcond:{xinSuc:6,xinTr:2,trW:4/* weeks of the thái y treatment roads (same as «Mời thái y» s.tr) */,pzW:2/* tuần the thái y poison roads (Mua / Xin thuốc giải độc) take off the poison */}});/* «Sang Thái y viện xin thuốc» (the matching nặng road of «Mời thái y», law 2): Sức paid, tuần healed sooner */
+Object.assign(BAL,{fcond:{xinSuc:6,xinTr:2,trW:4/* weeks of the thái y treatment roads (same as «Mời thái y» s.tr) */,pzW:2/* tuần the thái y poison roads (Mua / Xin thuốc giải độc) take off the poison */,selfSuc:3,selfW:1/* «Tự sắc thuốc giải»: Sức paid, tuần off (or on, when it fails) — F-LAW1-GAPS-B, was typed */,tyBac:30/* «Mời thái y chữa trị» (wound): bạc (was typed 30), her and NPCs */,rashO:35,rashY:15,rashSuc:3,rashTr:2/* F-LAW2-CURE (law 4): «Tự sắc thuốc thảo mộc» (rash) odds = rashO + Y thuật × rashY, Sức paid; rashTr = tuần the rash roads speed up (were typed) */}});/* «Sang Thái y viện xin thuốc» (the matching nặng road of «Mời thái y», law 2): Sức paid, tuần healed sooner */
 const FC={};window.KIT_FCOND=FC;
 const T=h=>String(h==null?"":h).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
 const nmOf=p=>{try{return p===S?"ngươi":fxName(p)||"người ấy"}catch(e){return"người ấy"}};
@@ -20,9 +20,9 @@ const SCARHOW={phan:"phấn trộn độc",canh:"bát canh nóng hắt vào mặ
 /* per condition: name (with its tier word), why (what she can know), weeks left, cure roads in words, her cure card */
 const INFO={
  rash:(p,x)=>({n:`Nổi mẩn (${x.name})`,why:p.rash&&p.rash.how?p.rash.how:"không rõ vì đâu",left:x.weeksLeft,
-  cure:["Để tự khỏi · nhẹ","Đeo mạng che mặt · nhẹ: bớt Sắc mất","Tự sắc thuốc thảo mộc · vừa","Mời thái y kê thuốc · nặng (bạc) hoặc sang Thái y viện xin thuốc · nặng (Sức)"],card:"rashcard",title:"Nổi mẩn"}),
+  cure:["Để tự khỏi, hoặc đeo mạng che mặt nếu có trong rương · nhẹ","Tự sắc thuốc thảo mộc · vừa","Thuốc thái y · nặng: mời thái y kê thuốc (bạc), không đủ bạc thì sang Thái y viện xin (Sức)"],card:"rashcard",title:"Nổi mẩn"}),
  doc:(p,z)=>{const known=!!(z.dx||z.ill);return{n:known?"Trúng độc":"Môi tím tái",why:known?(z.how||"trúng độc"):"chưa rõ vì đâu: mời thái y bắt mạch mới biết",left:z.until?left(z.until):null,
-  cure:["Nằm nghỉ chờ khỏi · nhẹ","Tự sắc thuốc giải độc · vừa","Mời thái y bắt mạch, giải độc · nặng (bạc) hoặc uống thuốc giải trong rương · nặng"],card:"pzcard",title:"Trúng độc"}},
+  cure:["Nằm nghỉ chờ khỏi · nhẹ","Tự sắc thuốc giải độc · vừa","Giải độc · nặng: mời thái y (bạc), hoặc uống thuốc giải trong rương, hoặc sang Thái y viện xin (Sức)"],card:"pzcard",title:"Trúng độc"}},
  ill:(p,st)=>st.ill?{n:fxIllName(st.ill),why:"lâm bệnh",left:null,cure:["Tĩnh dưỡng · nhẹ","Tự bốc thuốc · nhẹ","Sang Thái y viện xin thuốc · vừa"],card:p===S?"ill":null,title:"Bệnh"}
   :{n:st.weak?"Sắc mặt nhợt nhạt":"Người ốm yếu, xanh xao",why:st.kid?"thân thể còn yếu":"Sức cạn kiệt",left:null,cure:["Nghỉ ngơi cho lại Sức"]},
  tat:(p,z)=>{const by=whoBy(z.by);const sv=(typeof slapSev==="function"?slapSev(p):1)||1;return{n:`Má in dấu tay (${BAL.slap.nm[sv]})`,why:`${by?(by===S?"ngươi":by.name):"có người"} tát${z.why?" ("+z.why+")":""}`,left:left(z.until),
@@ -38,7 +38,7 @@ FC.list=function(p){const out=[];p=KIT_FACEFX.person(p)||p;if(!p)return out;
  KIT_FACEFX.each(p,(d,st)=>{try{if(!INFO[d.id]||!KIT_FACEFX.seenOf(d,p,st))return;if(d.chip&&!d.chip(p,st))return;if(d.id==="ill"&&st.ill&&p!==S&&["consort","player"].includes(KIT_FACEFX.kind(p)))return;
   const i=INFO[d.id](p,st);if(!i)return;i.id=d.id;i.sac=d.sac?Math.round(d.sac(p,st)||0):0;out.push(i)}catch(e){}});
  try{if(typeof scarOf==="function"&&p.scar&&(p===S||(typeof knows==="function"&&knows(p)))){const s=scarOf(p);if(s)out.push({id:"scar",n:`Hủy dung (${s.name})`,why:SCARHOW[p.scar.how]||"vết thương trên mặt",left:s.weeksLeft,sac:FC.scarLoss(p,s),
-  cure:["Để tự lành · nhẹ","Che mạng khi ra ngoài · nhẹ: bớt Sắc mất","Mời thái y chữa trị · vừa","Ngọc dung cao · nặng (bạc) hoặc xin Thái hậu ban Tuyết liên · nặng: lành không sẹo"],card:"j70scar",title:"Chữa vết thương"})}}catch(e){}
+  cure:["Để tự lành, hoặc đeo mạng che mặt nếu có trong rương · nhẹ","Chữa thuốc · vừa: mời thái y (bạc), không đủ bạc thì sang Thái y viện xin (Sức)","Lành không sẹo · nặng: Ngọc dung cao trong rương, hoặc mua (bạc), hoặc xin Thái hậu ban Tuyết liên"],card:"j70scar",title:"Chữa vết thương"})}}catch(e){}
  return out};
 /* RV-197c (law 4): the scar's Sắc loss = what effSac takes for it (j70 + jveil veil grades), measured, never a second formula */
 FC.scarLoss=function(p,s){try{if(typeof effSac==="function"&&p&&p.scar){const sc=p.scar;let a;try{p.scar=null;a=effSac(p)}finally{p.scar=sc}return Math.max(0,Math.round(a-effSac(p)))}}catch(e){}return s&&s.sacLost||0};
@@ -81,7 +81,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;c
 const DOCRX=/thái y|Thái y viện|Ngọc dung/;
 const DOCN={rash:["thuốc trị mẩn","khỏi mẩn sớm"],doc:["thuốc giải độc","độc mau tan"],scar:["thuốc trị vết thương","vết thương mau lành"]};
 FC.docOpts=function(){const A=[];try{if(!S||S.dead)return A;for(const c of FC.list(S)){const N=DOCN[c.id];if(!N||!c.card||c.card==="ill")continue;const d=typeof mkP==="function"?mkP(c.card,{}):null;if(!d||!d.o)continue;
-  for(const o of d.o){if(!o||!DOCRX.test(o.n||""))continue;const tier=((o.n.match(/· (nhẹ|vừa|nặng)/)||[])[1])||"";const pay=o.fx&&o.fx.bac<0;
+  for(const o of d.o){if(!o||!DOCRX.test(o.n||"")||/trong rương/.test(o.n||""))continue;/* F-LAW2-CURE: the card's ONE tier button runs the road picked now; a chest road is no physician purchase */const tier=((o.n.match(/· (nhẹ|vừa|nặng)/)||[])[1])||"";const pay=o.fx&&o.fx.bac<0;
    const n=/Ngọc dung/.test(o.n)?`Mua thuốc Ngọc dung cao${tier?" · "+tier:""}`:`${pay?"Mua":"Xin"} ${N[0]}${tier?" · "+tier:""}`;
    const a={n,c:Object.assign({},o.fx||{}),o:100,inner:1,dom:"Sức khỏe",fc:c.id,x:`${/Ngọc dung/.test(o.n)?"lành không sẹo":N[1]}: ${o.x||""}`,go:o.go};if(o.off){a.off=o.off;a.lock=true;a.t=o.off.why}if(o.lock){a.lock=true;a.t=o.t||a.t}A.push(a)}}}catch(e){console.error("fc docOpts",e)}const TR=a=>({"nhẹ":0,"vừa":1,"nặng":2})[(a.n.match(/· (nhẹ|vừa|nặng)$/)||[])[1]]||0;return A.sort((a,b)=>a.fc!==b.fc?0:(TR(a)-TR(b))||(/^Mua/.test(b.n)-/^Mua/.test(a.n)))};/* per condition: nhẹ · vừa · nặng (law 2), in a tier Mua (bạc) first, then its matching Xin (Sức) road */
 FC.pulseNote=function(){try{if(!S)return"";const L=FC.list(S).filter(c=>DOCN[c.id]);const P=[];

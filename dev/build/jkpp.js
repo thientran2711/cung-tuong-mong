@@ -1,5 +1,5 @@
 /* ================= jkpp: KIT §6.4b PERSON INFO PANEL — info only, big portrait (owner 27/11 ~00:32Z + ~00:42Z, CANON OVERWRITE of the 26/11 ~20:15Z option-B «Việc» tab) =================
-   ONE kit part for every person-info card of the PERSON TABS (KPP.on: Hậu cung › Chí tôn / Phi tần / Nam nhân / Cung nhân = court rv men staff, Hoàng tự = kid kvo kin hon qt):
+   ONE kit part for every person-info card of the PERSON TABS (KPP.on: Hậu cung › Chí tôn / Phi tần / Nam nhân / Cung nhân = court rv men staff, Hoàng tự = kid kvo kin hon; the old qt list sits inside hon, D-N6-ROWS):
    LEFT  = the ORIGINAL big portrait column she liked (LIVE §6.4: kitPcFitPortrait size, name, rank — untouched).
    RIGHT = kit tabs (.pctabs/.pct) «Thông tin» (.pcf + .kpfacts + .kwear) · «Giao tình» (.kpbars + .pcrows + .kpkey, law 1); footer = exactly TWO kit buttons
            «Tìm gặp» (.kbtn) · «Ghé cung» (.kbtn.alt) side by side (.kppbtns). NO act tab: the act groups the card
@@ -8,7 +8,7 @@
            the same existing buttons itself (j21 seeBtn / scoutBtn «Sai tai mắt dò nơi ở» / visitBtn, jgift courtMeet). The kit only owns the LOOK: title «Tìm gặp» /
            «Ghé cung», one short small line (place · odds word · khắc, or the lock reason), the source button's data-* attributes + disabled state are kept.
    Every other pcard (Việc nhờ, Kỳ tuyển tú, Giao tình, dialogs) keeps LIVE §6.4 unchanged. Built INSIDE the card after kitPcFix/kitPcKeyFit (no observer). */
-const KPP={artPx:44 /* K-ACT-ART-KPPB: the footer act picture square, ONE size on every device (law 10) */,ws:46,wsMin:30,wsLeftMin:26 /* KK84 K-PP-FIT: smallest wear slot under the portrait */,lPad:4,lMin:140,lStep:4,pMin:128,pStep:4 /* N12 K-PP-IPAD: the portrait column gives back its empty width (portrait box + lPad, never under lMin, lStep px a step), then the portrait steps (pStep) down to pMin = the kit's iPad portrait range §6.4, before a tab scrolls */,fSteps:[1,.96,.92,.89,.86],cur:"info",tabs:[["info","Thông tin"],["hab","Thói quen"],["rel","Giao tình"]],on:["court","rv","men","staff","kid","kvo","kin","hon","qt"]};
+const KPP={artPx:44 /* K-ACT-ART-KPPB: the footer act picture square, ONE size on every device (law 10) */,ws:46,wsMin:30,wsLeftMin:26 /* KK84 K-PP-FIT: smallest wear slot under the portrait */,lPad:4,lMin:140,lStep:4,pMin:128,pStep:4 /* N12 K-PP-IPAD: the portrait column gives back its empty width (portrait box + lPad, never under lMin, lStep px a step), then the portrait steps (pStep) down to pMin = the kit's iPad portrait range §6.4, before a tab scrolls */,fSteps:[1,.96,.92,.89,.86],cur:"info",tabs:[["info","Thông tin"],["hab","Thói quen"],["rel","Giao tình"]],on:["court","rv","men","staff","kid","kvo","kin","hon"]};
 /* who is this card about: pcard stamps the face key (pv/pEmp/pTH/pMaid f.w) as data-kppw; men / staff / kids fall back to the name */
 function kppWho(pc){try{if(pc.dataset.amw&&typeof window.amWhoOf==="function"){const W=window.amWhoOf(pc.dataset.amw);if(W)return W}/* ACT-MOVE stamps staff / kids / lãnh cung cards */
  const w=(pc.dataset.kppw||"").split(":"),k=w[0];
