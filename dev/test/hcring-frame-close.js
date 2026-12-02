@@ -46,6 +46,9 @@ for(const [W,H] of [[755,1000],[1180,820]]){const dev=W<1000?'Fold':'iPad';
   const good=toast?(taps.n>0&&taps.hit===taps.n):(!up1&&taps.n>0&&taps.hit===taps.n);if(!good)fail++;
   rows.push({dev,tab:t,case:k,picker0:true,closed:!up1,taps:taps.n?`${taps.hit}/${taps.n}`:'-',ok:good?'ok':'FAIL',miss:taps.miss&&taps.miss.join(' | ')||''});
   await p.evaluate(()=>{Q.length=0;const M=document.getElementById('modal');M.hidden=true;M.className='modal';S.mg=null;document.querySelectorAll('.knotice').forEach(x=>x.remove())})}
+ /* keeper 23: no polling while no picker is open — leave the Hậu cung tabs, the guard tick must stop */
+ await p.evaluate(()=>{try{kitRing.close(true)}catch(e){}tab='act';render()});await p.waitForTimeout(1300);
+ const armed=await p.evaluate(()=>!!(window.HCR&&HCR.armed&&HCR.armed()));if(armed)fail++;console.log(`${armed?'FAIL':'ok  '} ${dev} guard tick stopped once no picker is open (armed=${armed})`);
  if(errs.length){fail++;console.log(`FAIL ${dev} page errors: ${errs.slice(0,3).join(' || ')}`)}
  await ctx.close()}
 console.table(rows);
