@@ -572,6 +572,7 @@ ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217)
 - Every takeover prompt you write MUST copy these three lines verbatim. Workers roll over too (owner 16/11 08:22Z s14, option 1): at START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), ceiling 60 %; a worker may finish if only push + report remain; it writes its handover in its report file and tells its coordinator, and the COORDINATOR opens the successor (never the worker).
 LINEAGE (owner 17/11, every foreman and main): your first STATUS/HANDOVER line states "depth <get_session lineage.depth>"; open workers as your children; ALWAYS roll over by opening your own child (create_session) at EVERY depth the system allows, up to the limit (8) — never stop early; ONLY when create_session is refused (limit reached or any error) write the handover — write the handover + a FOR MAIN line so the owner opens a ROOT from claude.ai. Every takeover prompt copies this line.
 SLEEP = STANDBY PASTE BLOCK (owner 18/11 ~07:45Z): when the owner says she is going to sleep, your SAME reply gives her, unasked, this paste block: "You are FOREMAN B ROOT STANDBY (depth 0) of Cung Tường Mộng. Read dev/handover/TAKEOVER_FOREMAN_STANDBY.md on branch claude/cung-tuong-mong-handover-hj0h8w with <X> = B and follow ONLY the STANDBY FIRST part until your line sends TAKE OVER NOW." Register the standby id in FOREMAN_B_STATUS. Every takeover prompt copies this line.
+<<<<<<< HEAD
 
 ## KEEPER 20 (B-KIT-ROWS-20, session_01N1tNP2qsLfs9f9dudVFtp6) — depth 2, START_CTX ≈ 3 %
 PRIORITY #1 CHECK: HANDOVER r21 above | OD 01/12 ~22:00Z (3) card rule (L2973) + OD 30/11 ~13:05–13:40Z | main LIVE 1dfa1331 | review/kit-flip-move-r8 c1cacfcc (B-RV-12 REVIEW 2 FAIL (2)), review/kit-act-art-kppb-3, review/kit-lost-tap-reaim ddbbaff0 | claims B-KIT-ROWS-20. Roll at ctx ≈ 43 %, ceiling 60 %.
@@ -581,3 +582,5 @@ PRIORITY #1 CHECK: HANDOVER r21 above | OD 01/12 ~22:00Z (3) card rule (L2973) +
 - ★ KIT READY r9 review/kit-flip-move-r9 928fd666 → B-RV-12 session_01N1tNP3abbk2Wxoa1jjT1q7.
 - Findings for (d): Fold q72 asker name tag half under the .kph title plaque; iPad asker 120 px wide (K-FIG-FLIP race); iPad hand-odds «“Hoàng thượng lật thẻ bài c…» cut beside ✕ (title-fit).
 - KPPB: restacked on review/kit-act-art-all 35e11e46 (ACTS.json checked: act-all + Tìm gặp / Ghé cung only) + jkpp ladder step (4) K-PP-FOOT (kppFootFit: compact footer, art square keeps KPP.artPx) = local 688f75a8, not yet measured. Lost-tap restacked on LIVE 0f13127a = local d41c5b0b.
+=======
+>>>>>>> 62fcb600 (FOREMAN B c1: status line)

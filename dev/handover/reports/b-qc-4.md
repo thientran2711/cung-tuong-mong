@@ -14,6 +14,7 @@ Verdict: QC PASS (both units).
 - tut-replay <url>/_aa.html <WxH@2> N: 0/N «no replay button» on Fold AND iPad (new-life popup «Vào cung» still open; harness did not pass it) — IDENTICAL on LIVE fd1d6205 (2 runs x 2 devices) = not a branch fault, but the test never reached its checks; exact command asked from B-FRAME-1. UNPROVEN, not PASS.
 - Full quickcheck (core gates + perf) was run on 957cccea (b11f392e base); not re-run on 37e62471 (LIVE only moved to fd1d6205 + nit); say if you want it.
 - tut-replay CLOSED (B-QC-4): no other command exists (B-FRAME-1 never ran it); also tried file:// base = same 0/N «no replay button» (popup «Tiền truyện · Ngày thứ nhất — Nhập cung» / «Vào cung» not passed) → tut-replay harness is broken on LIVE fd1d6205 itself (ticket for Foreman B). Tutorial coverage = frame-ratio-scan section tut (Fold 0 FAIL, iPad 0 FAIL on 957cccea; B-FRAME-1 15 Fold / 7 iPad Lời dặn cards on the restack). Branch does not touch jtut / ☰ menu / new-life popup.
+<<<<<<< HEAD
 ## review/kit-raw-id-name-rv12 f9772fad (FF of LIVE 1dfa1331, no merge)
 - SAME-CODE: source delta (j72 / jmem / jtabs / dev/test/kit-raw-id.js) = B-QC-2-PASSed 1efd0a4e: jmem, jtabs, kit-raw-id.js md5-identical; j72 delta (changed lines) md5-identical (file differs only because LIVE touched j72 between b11f392e and 1dfa1331).
 - quickcheck.sh: QUICKCHECK PASS, core gates PASS (18 hooks incl. 96-noise-hygiene, 96-kit-std-scan; the old j52.js:55 leak is gone on LIVE 1dfa1331), gates kept /home/user/wt/qc-keep/f9772fad-gates/.
@@ -23,3 +24,5 @@ Verdict: QC PASS (both units).
 - tut-replay Fold 755x1000@1 N=5: ok 5/5, bad [], oldOk true, errs []; iPad 1180x820@1 N=5: ok 5/5, bad [], oldOk true, errs [] (was 0/N on LIVE before this change).
 - ton-exact-scan N=8 Fold + iPad: FREE_ton_with_payment 0, NOTE_in_gain_row 0, errs [], rc 0 (both reach the checks).
 - Built tree = LIVE 1dfa1331 game code (main has since moved to 0f13127a; not re-based, test-only).
+=======
+>>>>>>> 62fcb600 (FOREMAN B c1: status line)

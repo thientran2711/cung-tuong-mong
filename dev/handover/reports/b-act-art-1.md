@@ -35,6 +35,9 @@ B-ACT-ART-2 = session_01N1tNP5z4Hsr3mWbs7gPy5q; depth 2; START_CTX ~5 % (own est
 PRIORITY #1 CHECK: OD 01/12 ~22:00Z L2973 | review/kit-act-art-all 5f606d5e on LIVE 5dd8f836 (LIVE unchanged at 06:15Z) | handover above | claims: B-ACT-ART-1 → this seat.
 - (02/12 ~06:15Z) took over; told B-QC-3 I am the author; B-QC-3 already running the act-art leg (merge on LIVE + act-art-scan Fold/iPad). Waiting for verdict → RV READY B-RV-11.
 - (02/12 ~06:37Z) B-QC-3 interim on act-art-all 5f606d5e: act-art Fold 134 = REAL 88/PH 12/NONE 34, OVF 0 · iPad 109 = 77/7/25, OVF 0; act-cols PASS ×2; board-leak PASS ×2; text-hygiene static new 0; perf A/B run1 worst-task FAIL (3396/1775), re-run PASS (3376/2451, LIVE spikes 5.4-5.7 s). Full quickcheck with current kit running (~45 min) → final verdict.
+<<<<<<< HEAD
 - (02/12 ~07:30Z) B-ACT-ART-2: B-QC-3 QUICKCHECK PASS on 5f606d5e. LIVE moved to 1dfa1331 → restacked = **35e11e46** (built-only conflicts index.html/sw.js, rebuilt; source delta md5 identical to 5f606d5e). text-hygiene static new 0; act-art Fold 135 = REAL 89/PH 12/NONE 34/OVF 0. RV READY sent to B-RV-12 session_01N1tNP3abbk2Wxoa1jjT1q7; iPad act-art + act-cols + board-leak re-running on 35e11e46.
 - (02/12 ~08:00Z) B-ACT-ART-2: final scans on 35e11e46 all PASS — act-art iPad 107 = REAL 75/PH 7/NONE 25/OVF 0 (Fold 135 = 89/12/34/0); act-cols Fold + iPad PASS (FAIL 0); stage-board-leak Fold + iPad PASS (FAIL 0); text-hygiene new 0. Sent to B-RV-12; waiting for verdict.
 - (02/12 ~08:00Z) ★ B-RV-12 PASS act-art-all 35e11e46 → LAND READY sent to LB-1 (REVIEW 3 in reports/b-rv-12.md). Lander: push the 5 new ACTS.json entries to the CDN. B-ACT-ART-2 job done; follow-ups: K-ACT-ART-KPPB (keeper 20), Foreman C art list.
+=======
+>>>>>>> 62fcb600 (FOREMAN B c1: status line)

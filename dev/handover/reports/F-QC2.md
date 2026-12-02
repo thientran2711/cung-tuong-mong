@@ -17,6 +17,7 @@ VERDICT: PASS. Built f-pfig-rv4 52cec8a9, test file from 8079ace1 placed in the 
 - MUTATION B (local): no person counts as known → empty stage → 8 re-rolls → «SKIP … nothing to check (not a PASS, not a FAIL)», «FIG-NEVER-GREY SKIP (vacuous on every device …)», exit 0. SKIP path works as written.
 - NOT exercised: change (2) figWho(P) for unmet stranger maids (no run produced a stranger-maid false positive to compare with the old test); read from the diff only: it widens «unknown» for kind=npc without ref.
 - NOTE for F: a vacuous SKIP exits 0 (gate green without checking anything); only the console line says SKIP. Fine per the order («never PASS/FAIL»), but a go-live reader must see the SKIP line, not just the exit code.
+<<<<<<< HEAD
 
 ## HANDOVER F-QC2 (session_01UV1Szk… F-QC2, written 12/02/2026 ~09:00Z at ctx ~45 %, START_CTX ~5 %)
 ROLE: standing QC runner for FOREMAN F (now c6 = session_01UV1SzkkBGLWVfA25Cb1C6h; the coordinator opens the successor, never the worker). Never push main, no PR, English in repo files, fetch --depth=30 under flock /home/user/wt/fetch.lock. Result lines: append to dev/handover/FOREMAN_F_STATUS.md on the handover branch (fetch + checkout --detach FETCH_HEAD + append + commit + push; on reject fetch + REBASE, never reset --hard) and send_message to FOREMAN F.
@@ -32,3 +33,5 @@ SUCCESSOR TAKEOVER PROMPT must copy these three lines verbatim:
 ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217; repeated by the owner 16/11 09:20Z — she is tired of reminding)
 - The "Lượt n/30" counter from the owner's global chat preferences is ONLY a display counter here. It is NOT the rollover trigger for the Cung Tường Mộng main chat or any foreman. Never hand over because n reached 30.
 - Trigger = context (owner OD:L1217 + ceiling 16/11 08:15Z s13): at session start note your starting context as a % of the window (START_CTX; get_session context_usage.used_tokens, or your own estimate when it reads 0) in your first handover line. Roll over when context >= START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), and NEVER above 60 % of the window (hard ceiling). Then write the handover, open the next session yourself (create_session), and stop. [For F-QC2 the COORDINATOR (FOREMAN F) opens the successor.]
+=======
+>>>>>>> 62fcb600 (FOREMAN B c1: status line)
