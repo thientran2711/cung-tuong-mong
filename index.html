@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>
-window.CTM_BI={"s":"e7b4ee78+","t":"2026-12-02T04:56Z","c":"K-END-FIT r2: kszTextStep3 takes a stacked frame only when its buttons stay inside the screen; kszOver3 counts a button-only (.k3foot) fram…","b":"a3f17c8a48e5","h":[{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"},{"s":"96862c84+","t":"2026-12-01T22:31Z","c":"Trang sức, ngọc bội nay chỉ ghi đúng điều khi đeo thật có: Sắc; chữ «Danh +» khi đeo đã bỏ vì đeo không hề thêm Danh."},{"s":"f2ac6d0d+","t":"2026-12-01T22:51Z","c":"B-RV-10: rebuild site after kit-hint-winloss-u3 merge on LIVE 98fc3b0d"},{"s":"2d89118c+","t":"2026-12-01T20:50Z","c":"Trích huyết nghiệm thân nay một lẽ cho ngươi và phi tần khác: kẻ thù của mẹ nào cũng có thể đòi nghiệm máu đứa con ấy, ai tố mà máu hòa thì…"},{"s":"52cec8a9+","t":"2026-12-01T19:58Z","c":"f-pfig restack 4: known people never grey, mood seal never asks a missing still, /hello 429 held, favicon (f6686b07 on LIVE; built rebuilt)"},{"s":"e263f52e+","t":"2026-12-01T18:47Z","c":"B-RV-9: kit-tier-rows holder-phrase check follows K-EVID-EXACT exact count (test only)"},{"s":"c1a791c8+","t":"2026-12-01T16:57Z","c":"LB-1: lb1-27 = lb1-26 + kit-title-fit 29083900 (lb1-23 delta); rebuilt"}]};
+window.CTM_BI={"s":"9738bd53","t":"2026-12-02T06:04Z","c":"K-END-FIT (A): kszCapPx - the frame cap in px (a % / calc cap from K-TOPBAR read as 100 px put every end card figure at the 0.30 floor); cl…","b":"76c0c9928f98","h":[{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"},{"s":"96862c84+","t":"2026-12-01T22:31Z","c":"Trang sức, ngọc bội nay chỉ ghi đúng điều khi đeo thật có: Sắc; chữ «Danh +» khi đeo đã bỏ vì đeo không hề thêm Danh."},{"s":"f2ac6d0d+","t":"2026-12-01T22:51Z","c":"B-RV-10: rebuild site after kit-hint-winloss-u3 merge on LIVE 98fc3b0d"},{"s":"2d89118c+","t":"2026-12-01T20:50Z","c":"Trích huyết nghiệm thân nay một lẽ cho ngươi và phi tần khác: kẻ thù của mẹ nào cũng có thể đòi nghiệm máu đứa con ấy, ai tố mà máu hòa thì…"},{"s":"52cec8a9+","t":"2026-12-01T19:58Z","c":"f-pfig restack 4: known people never grey, mood seal never asks a missing still, /hello 429 held, favicon (f6686b07 on LIVE; built rebuilt)"},{"s":"e263f52e+","t":"2026-12-01T18:47Z","c":"B-RV-9: kit-tier-rows holder-phrase check follows K-EVID-EXACT exact count (test only)"},{"s":"c1a791c8+","t":"2026-12-01T16:57Z","c":"LB-1: lb1-27 = lb1-26 + kit-title-fit 29083900 (lb1-23 delta); rebuilt"}]};
 /* KWAIT — ONE TABLE for every loading / waiting / progress / reconnect line the player sees (owner 17/11 "tranh luân hồi đang bày các thân phận,
    mình đổi cách nói ... văn chương hơn ... hơi hướng cổ trang"; task review/loading-words). Wording per dev/kit/VANPHONG.md: short, literary,
    no %, no English, no tech words (tải, kết nối, mạng, server, build, MB, tệp, bộ nhớ đệm, trình duyệt). The long road to the server is "đường xa".
@@ -87555,14 +87555,24 @@ function kszLiveRoom3(dlg){const M=document.getElementById("modal");if(!M)return
    at a size whose figure column (tag + the layout's figure height) is taller than the cap leaves room for, the bottom of the figure (hem, shoes) was clipped.
    The ONE rule: the figure column NEVER exceeds the room the frame has (cap − header − button row − body padding); when it would, the figure is scaled down
    (dlg.__kszShrink, read by kszFigFit) just enough; the bottom is never cropped. Not touched when it already fits. */
+/* K-END-FIT (A) (OD:L177 one kit figure scale, never shrink to fit; keeper 18/19): the frame cap in PX. The K-TOPBAR rule (jktop) caps every #modal>.dlg at max-height:100%,
+   and parseFloat("100%") read it as 100 px: every figure frame under that cap (every Fold end card, XL choice frames) fell to the 0.30 shrink floor (an XL3 body of 118 px, NL3 61 px).
+   A percentage / calc() cap is resolved against the frame's containing block (its parent's content box); "none" stays NaN (no cap: nothing to fit, as before). */
+function kszCapPx(dlg){const mh=getComputedStyle(dlg).maxHeight;if(!mh||mh==="none")return NaN;if(/^-?[\d.]+px$/.test(mh))return parseFloat(mh);
+ const P=dlg.parentElement;if(!P)return NaN;const cs=getComputedStyle(P),base=P.clientHeight-(parseFloat(cs.paddingTop)||0)-(parseFloat(cs.paddingBottom)||0);if(!(base>0))return NaN;
+ const e=mh.replace(/^calc\((.*)\)$/,"$1").replace(/\s+/g," ").trim();let v=0,ok=0;const re=/([+-])?\s*(-?[\d.]+)(%|px)/g;let m;while((m=re.exec(e))){const n=parseFloat(m[2])*(m[1]==="-"?-1:1);v+=m[3]==="%"?base*n/100:n;ok=1}
+ return ok&&/^[\s\d.%px+-]*$/.test(e)?v:NaN}
+window.kszCapPx=kszCapPx;
 function kszFeetFit(dlg){try{const B=dlg.querySelector(".k3body"),L=B&&B.querySelector(":scope>.kszfig");dlg.__kszShrink=1;if(!L)return;kszFigFit(dlg);
- const cap=parseFloat(getComputedStyle(dlg).maxHeight);if(!(cap>0))return;
+ const mh0=getComputedStyle(dlg).maxHeight,cap=kszCapPx(dlg);if(!(cap>0))return;
  /* KIT 56.4 (owner 18/11 ~07:50Z): the room is measured for the TALLEST crown (Hoàng hậu, BAL.bookFrame.cRef above the skull top), never for this person: every person of the frame gets the same body, nobody is shrunk for being an outlier */
  const lay=KIT_SIZE.lay[dlg.dataset.lay||"big"]||KIT_SIZE.lay.big,cRef=(typeof BAL==="object"&&BAL.bookFrame&&BAL.bookFrame.cRef)||0;
  for(let i=0;i<4;i++){const mbx=document.getElementById("mb");let fixed=2;[...dlg.children].forEach(c=>{if(c!==mbx&&c.getClientRects().length&&getComputedStyle(c).position!=="absolute")fixed+=c.offsetHeight});if(mbx)[...mbx.children].forEach(c=>{if(c!==B&&c.getClientRects().length)fixed+=c.offsetHeight});const room=cap-fixed-26;/* the room = the cap minus the frame's own parts (header, buttons, body padding): the same for every person, never read from the current figure */
   const fs=L.querySelector(".kszfs"),h=fs?fs.offsetHeight:0;if(h<=60)break;const body0=KIT_SIZE.fig[lay.fig].h*(dlg.__kszKid||1),tg=L.querySelector(":scope>.kt3"),part=L.offsetHeight-h+(tg&&!tg.querySelector(".kdh,.kdh-cap")?kszPlateH():0),allow=(room-part)/(1+cRef),cur=body0*dlg.__kszShrink;
   if(allow>=cur-.5)break;dlg.__kszShrink=Math.max(.3,allow/body0);kszFigFit(dlg)}
- if(dlg.__kszFill)kszFigFill3(dlg,cap,lay,cRef)
+ /* K-END-FIT (A): a frame under a % cap (K-TOPBAR) keeps its CLASS figure like every uncapped live frame (OD 21/11 #47: one figure size per frame size; keeper: NL end card at NL3 246, never smaller);
+    the 56.17 fill stays for a px cap (a grown body under a % cap spread a 112 px NL column's robe under the end card's rows) */
+ if(dlg.__kszFill&&/px$/.test(mh0))kszFigFill3(dlg,cap,lay,cRef)
 }catch(e){console.error("kszFeetFit",e)}}
 /* KIT 56.17 FIGURE FILLS THE FRAME (owner 19/11 ~04:15Z "tại sao ông hoàng thượng á, đứng trên cao vậy mà không có giãn cái tỷ lệ ra cho đúng mấy cái khung?"; OD 18/11 ~21:20Z (1)
    "the figure FILLS the left column height of the frame ... never a short figure floating in a tall frame"). After the size is picked (kszLivePick3 sets dlg.__kszFill), when the
@@ -121197,7 +121207,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="a3f17c8a48e5";window.CTM_BUILD=BUILD;
+const BUILD="76c0c9928f98";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
