@@ -10,7 +10,7 @@
    7 an old save (made before mg-craft) loads and the kinds still play
    8 no page errors. --measure prints only the bot table (kind | ease | skilled raw | random raw).
    Sonnet builders (ve, hoa) add their kind's own cases in KIND_CASES below. */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('playwright');const KG=require('./lib/kit-guide');/* K-MG-GUIDE: the kit guiding line is the one allowed word (lib/kit-guide.js) */const path=require('path');
 const A=process.argv.slice(2);const pos=A.filter(a=>!a.startsWith('--'));const opt=n=>{const a=A.find(x=>x.startsWith('--'+n+'='));return a?a.split('=')[1]:null};
 const URL0=pos[0]||'dev/index.html';const URL=/^(https?|file):/.test(URL0)?URL0:'file://'+path.resolve(URL0);
 const [VW,VH]=(pos[1]||'755x1000').split('x').map(Number);const RUNS=+(opt('runs')||2),SPEED=+(opt('speed')||2),MEASURE=A.includes('--measure');
@@ -31,7 +31,7 @@ const KG82_CRAFT_E={td_cong:"stitch",kim:"papercut",ve:"inkwash",hoa:"ikebana"};
 /* the plain play of a kind: playArt (Cắm hoa has no plain art key — the plain "hoa" is Họa/Vẽ — so it opens by startContest) */
 const SRC0=k=>k==='td_cong'?`(TDS.busy=false,tdPlay("cong","self"))`:k==='hoa'?`startContest({art:"hoa",title:"Hội thi",onDone:()=>{}})`:`playArt({art:${JSON.stringify(k)},onDone:()=>{}})`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:VW,height:VH}});await require('./lib/veil').guard(p);const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.addInitScript(()=>{window.__ct=null;/* owner OD 21/11 ~00:50Z «guiding words stay» (canon overwrite of «no text in play»): the stitch board (Công) keeps its ONE kit guiding line (kg82Guide) + the «Mẫu» tag; any other word still fails */const GUIDE=/^(Mẫu|Chạm cuộn chỉ cùng sắc dải sáng|Chạm khung ngay!|Chạm khung khi kim chúc xuống)$/;const okT=t=>/^[^\p{L}]*$/u.test(t)||GUIDE.test(t);
+ await p.addInitScript(KG.SRC);await p.addInitScript(()=>{window.__ct=null;/* owner OD 21/11 ~00:50Z «guiding words stay» + MG-TAP-A OD 30/11 ~02:15Z (every board's step line IS the ONE kit guiding line kg82Guide): a word the kit line paints is allowed on EVERY board (lib/kit-guide.js, was Công's lines only) + the «Mẫu» tag; any other word still fails */const GUIDE=/^(Mẫu)$/;const okT=t=>/^[^\p{L}]*$/u.test(t)||GUIDE.test(t)||(window.__kitGuideNow&&window.__kitGuideNow());
   for(const f of['fillText','strokeText']){const o=CanvasRenderingContext2D.prototype[f];CanvasRenderingContext2D.prototype[f]=function(t){if(window.__ct&&!okT(String(t).trim()))window.__ct.add(String(t).trim());return o.apply(this,arguments)}}});
  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
  const kinds0=await p.evaluate(()=>Object.keys(KG82_CRAFT).map(k=>[k,KG82_CRAFT[k].e,crOn(k),KG82_KIND[k].e]));
