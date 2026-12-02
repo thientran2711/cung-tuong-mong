@@ -45,7 +45,7 @@ function evcRelease(){if(!evcOn()||!EVCW.length||Q.length||S.mg)return;const now
 function evcToday(m){return !!(m&&m.evcN&&m.evcN===wk()+1)}
 function evcSeen(m){try{if(!evcOn()||!m||evcToday(m))return;const k=evcKind(m);if(!k||k==="fest")return;m.evcN=wk()+1;const z=evcZ();z.n[k]=(z.n[k]||0)+1}catch(e){}}
 (function(){
- if(typeof kyArrive==="function"){const k0=kyArrive;kyArrive=function(F){if(F===S&&evcOn()&&!evcOK("ky"))return;return k0.apply(this,arguments)}}
+ if(typeof KY!=="undefined"&&KY&&typeof KY.arrive==="function"){/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): wrap the exported KY.arrive (jky kyArrive is private: the old `typeof kyArrive` guard never ran) */const k0=KY.arrive;KY.arrive=function(F){if(F===S&&evcOn()&&!evcOK("ky"))return;return k0.apply(this,arguments)}}
  if(typeof approachOne==="function"){const a0=approachOne;approachOne=function(){if(evcOn()&&!evcOK("visit"))return null;return a0.apply(this,arguments)}}
  if(typeof gmCard==="function"){const g0=gmCard;gmCard=function(){if(evcOn()&&!evcOK("visit"))return null;return g0.apply(this,arguments)}}
  /* jagent: a consort's deed aimed AT her («Có người tìm đến» / shared act, her choice). Day full: the consort puts it off — the SAME rule as

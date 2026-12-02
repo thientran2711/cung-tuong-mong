@@ -276,7 +276,7 @@ function cyHideCards(p){if(!p||!cyPreg(p)||!p.hidden||p.pregUnk||p.preg>BAL.preT
     else{try{if(typeof p3GhenAll==="function")p3GhenAll(p,BAL.ghen.preg,`${p.name} mang long thai`)}catch(e){}try{newsAdd(p,"cyc",`Ma ma của ${p.name} lỡ lời ở Kính sự phòng: nàng đang mang long thai`,true)}catch(e){}}}}]}
 window.cyHideCards=cyHideCards;
 /* musk on a hidden pregnancy only for whoever read it in the book */
-function cyKnows(a,t){if(!a||!t||t.pregWk==null)return false;if(a===S)return !!(S.cyKnow&&S.cyKnow[t.id]===t.pregWk);if(t===S)return a.cyKnowMe===S.pregWk;return !!(a.cyKnow&&a.cyKnow[t.id]===t.pregWk)}
+function cyKnows(a,t){if(!a||!t||t.pregWk==null)return false;if(a===S)return !!(S.cyKnow&&S.cyKnow[t.id]===t.pregWk);if(t===S)return a.cyKnowMe===S.pregWk;return !!(a.cyKnow&&a.cyKnow[t.id]===t.pregWk)}window.cyKnows=cyKnows;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 if(typeof ACT==="object"&&ACT.musk){const ok0=ACT.musk.ok;ACT.musk.ok=function(a,t){if(ok0.apply(this,arguments))return true;try{return !!(t&&cyPreg(t)&&t.hidden&&a&&(a.bac||0)>=BAL.actBac.musk/* PREG-CARD law 4 */&&cyKnows(a,t))}catch(e){return false}}}
 
 /* ---------- 5. NPCs ---------- */

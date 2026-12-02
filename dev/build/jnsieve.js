@@ -209,9 +209,9 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* ---------- 9. «ĐÃ BIẾT VỀ X» — Hậu cung view (jhc knownCol / relPair) and every person pop-up (kitKnownList, the «Đã biết: N tin» chip): ONE list
    (jhc knownList); the facts that touch HER (nsSieve: «ngươi», evidence, the night, rank, life …) come first, the rest after in their order.
    Nothing is dropped (the list is what she knows about that person). ---------- */
-if(typeof knownList==="function"){const kl0=knownList;const kl=function(v){const L=kl0.apply(this,arguments);try{if(!on()||!Array.isArray(L)||L.length<2)return L;
+if(typeof kitKnownList==="function"){/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): wrap the EXPORTED list (jhc knownList is private: the old `typeof knownList` guard never ran) */const kl0=kitKnownList;const kl=function(v){const L=kl0.apply(this,arguments);try{if(!on()||!Array.isArray(L)||L.length<2)return L;
   const her=[],rest=[];for(const x of L)(nsHerLine(x&&x.f)?her:rest).push(x);return her.concat(rest)}catch(e){return L}};
- try{knownList=kl}catch(e){}window.kitKnownList=kl}
+ window.kitKnownList=kl}
 /* ---------- 6. NẾT OPEN for servants and children too (MAIN decision OD 26/11 ~06:47Z under the standing rule ~05:55Z; law 6b, nothing hidden):
    every servant's nết (s.kn, j29 strShow / jhouse «Xem người» — that paid look is no longer offered, nothing left to look) and every child's
    learning nết (k.dilK, j53) are known from the start. ---------- */

@@ -91,7 +91,7 @@ function memHolders(){const R=[["me",null]];try{if(S.emp&&S.emp.mem)R.push(["emp
   for(const s of S.staff||[])if(s&&s.mem)R.push(["s"+s.sid,s.mem])}catch(e){}return R}
 function memPairs(hk,H){if(hk==="me"){const M=memS();return Object.keys(M).filter(k=>/^me\|/.test(k)).map(k=>[k.slice(3),M[k]])}return Object.keys(H||{}).map(k=>[k,H[k]])}
 function dtNow(){try{return `T${S.month}/${S.year} ${TUAN[S.tuan]}`}catch(e){return""}}
-function nowW(){try{return wk()}catch(e){return 0}}
+function nowW(){try{return wk()}catch(e){return 0}}window.nowW=nowW;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 const NUMW=["","một","hai","ba","bốn","năm","sáu","bảy","tám","chín","mười"];
 function memAgo(w){const d=Math.max(0,nowW()-(w||0));if(d<3)return"mới đây";if(d<36){const m=Math.floor(d/3);return m===1?"tháng trước":`${NUMW[m]||m} tháng trước`}
  const y=Math.floor(d/36);return y===1?"năm ngoái":`${NUMW[y]||y} năm trước`}

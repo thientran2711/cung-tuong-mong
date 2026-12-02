@@ -13,7 +13,7 @@
 const CW=window.COOPW||{};
 const UNK="chưa rõ";
 const on=()=>!!CW.on&&typeof S!=="undefined"&&!!S&&!S.dead;
-const es=t=>typeof esc==="function"?esc(String(t==null?"":t)):String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const es=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* her entry: rivals (consort roads) or a consort's staff (servant road) */
 function ent(){try{const f=typeof CW.friend==="function"?CW.friend():null;if(f)return f;return typeof k61CoopEnt==="function"?k61CoopEnt():null}catch(e){return null}}
 /* her raw seat blob (only to tell the home road / death apart when she has no entry) */

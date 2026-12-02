@@ -181,7 +181,7 @@ window.kitTip=kitTip;window.kitTipOff=tipOff;
 
 /* ---------- helpers for the steps ---------- */
 function tabBtn(k){return $q(`#tabs [data-tab="${k}"]`)}
-function goTab(k){const b=tabBtn(k);if(!b)return false;if(typeof tab!=="undefined"&&tab===k&&!$q(".game.k3home"))return true;b.click();return true}
+function goTab(k){const b=tabBtn(k);if(!b)return false;if(typeof tab!=="undefined"&&tab===k&&!$q(".game.k3home"))return true;b.click();return true}window.goTab=goTab;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function goRoom(){try{if($q(".game.k3ph")&&!$q(".game.k3home")&&typeof k3Home==="function")k3Home();
  /* F-TUT: back in the room from a tab (phone one-page view) the stage rail is not re-drawn by k3Home: draw it so «Mục tiêu chương» has its icon to light */
  if($q(".game.k3home")&&!$q("#krail [data-rail=goal]")&&typeof kitStageRail==="object"&&kitStageRail.paint)kitStageRail.paint()}catch(e){}}

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>
-window.CTM_BI={"s":"84d825e2","t":"2026-12-02T06:42Z","c":"F-PSYNC-2 r3: merge LIVE 48a27e70 (rebuilt)","b":"fc4a9a08f3d5","h":[{"s":"fd976f8a+","t":"2026-12-02T04:48Z","c":"Khách tới thăm cung ngươi nay mỗi người chỉ một thẻ «Có khách tới thăm» trong một buổi, không còn hiện hai thẻ cho cùng một lần thăm; khách…"},{"s":"576b8ac3+","t":"2026-12-02T04:04Z","c":"rebuilt (build label only)"},{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"},{"s":"96862c84+","t":"2026-12-01T22:31Z","c":"Trang sức, ngọc bội nay chỉ ghi đúng điều khi đeo thật có: Sắc; chữ «Danh +» khi đeo đã bỏ vì đeo không hề thêm Danh."},{"s":"f2ac6d0d+","t":"2026-12-01T22:51Z","c":"B-RV-10: rebuild site after kit-hint-winloss-u3 merge on LIVE 98fc3b0d"},{"s":"2d89118c+","t":"2026-12-01T20:50Z","c":"Trích huyết nghiệm thân nay một lẽ cho ngươi và phi tần khác: kẻ thù của mẹ nào cũng có thể đòi nghiệm máu đứa con ấy, ai tố mà máu hòa thì…"},{"s":"52cec8a9+","t":"2026-12-01T19:58Z","c":"f-pfig restack 4: known people never grey, mood seal never asks a missing still, /hello 429 held, favicon (f6686b07 on LIVE; built rebuilt)"}]};
+window.CTM_BI={"s":"0f13127a+","t":"2026-12-02T06:42Z","c":"F bundle-1 on LIVE 1dfa1331: psync-2 + redtests + n22-omen + odds-ladder (built files rebuilt)","b":"213ef4fa6eba","h":[{"s":"84d825e2","t":"2026-12-02T06:42Z","c":"F-PSYNC-2 r3: merge LIVE 48a27e70 (rebuilt)"},{"s":"fd976f8a+","t":"2026-12-02T04:48Z","c":"Khách tới thăm cung ngươi nay mỗi người chỉ một thẻ «Có khách tới thăm» trong một buổi, không còn hiện hai thẻ cho cùng một lần thăm; khách…"},{"s":"576b8ac3+","t":"2026-12-02T04:04Z","c":"rebuilt (build label only)"},{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"},{"s":"96862c84+","t":"2026-12-01T22:31Z","c":"Trang sức, ngọc bội nay chỉ ghi đúng điều khi đeo thật có: Sắc; chữ «Danh +» khi đeo đã bỏ vì đeo không hề thêm Danh."},{"s":"f2ac6d0d+","t":"2026-12-01T22:51Z","c":"B-RV-10: rebuild site after kit-hint-winloss-u3 merge on LIVE 98fc3b0d"},{"s":"2d89118c+","t":"2026-12-01T20:50Z","c":"Trích huyết nghiệm thân nay một lẽ cho ngươi và phi tần khác: kẻ thù của mẹ nào cũng có thể đòi nghiệm máu đứa con ấy, ai tố mà máu hòa thì…"}]};
 /* KWAIT — ONE TABLE for every loading / waiting / progress / reconnect line the player sees (owner 17/11 "tranh luân hồi đang bày các thân phận,
    mình đổi cách nói ... văn chương hơn ... hơi hướng cổ trang"; task review/loading-words). Wording per dev/kit/VANPHONG.md: short, literary,
    no %, no English, no tech words (tải, kết nối, mạng, server, build, MB, tệp, bộ nhớ đệm, trình duyệt). The long road to the server is "đường xa".
@@ -10509,8 +10509,8 @@ function j59title(p){try{if(!p)return"";if(p===S)return j59srv()?SRK.maid[S.srv.
  if(w===S.maid)return kitMaidTitle(w);if(w.role&&SRK[w.role])return srkName(w);
  if(w===C.tq)return"Tổng quản thái giám";if(w===C.ksp||w===C.ped)return"Thái giám";
  if((S.men||[]).includes(w)){if(w.rw==="thái y")return"Thái y";return w.role||w.rw||""}
- return w.role&&typeof w.role==="string"&&w.role.length<28?w.role:""}catch(e){return""}}
-function j59known(p){try{if(typeof kitKnown!=="function")return true;const w=p===S?S:typeof figWho==="function"?figWho(p):p&&(p.ref||p);return kitKnown(w,p)!==false}catch(e){return true}}
+ return w.role&&typeof w.role==="string"&&w.role.length<28?w.role:""}catch(e){return""}}window.j59title=j59title;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
+function j59known(p){try{if(typeof kitKnown!=="function")return true;const w=p===S?S:typeof figWho==="function"?figWho(p):p&&(p.ref||p);return kitKnown(w,p)!==false}catch(e){return true}}window.j59known=j59known;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 /* KIT · title colours: MRCOL/ERCOL (set at the top of this module), Emperor imperial gold, Thái hậu deep amber, others slate */
 
 const J59C=KIT_ROLE;
@@ -10525,7 +10525,7 @@ function j59tagHTML(p,name){let t=j59title(p);const kn=j59known(p),c=j59col(p);c
  if(!kn)return T(t||"Người lạ")+`<span class="j59n" style="--tc:${c}">???</span>`;
  if(t&&t===name)return T(t).replace('class="j59t"','class="j59t j59only"');return(typeof kitTitlePlate==="function"?kitTitlePlate(kitTitleWorn(p),{id:false}):"")+(t?T(t):"")+`<span class="j59n${p===S?" kmy":""}" style="--tc:${c}">${j59esc(name)}</span>`}
 /* strangers: grey full-body silhouette from the kit when the asset exists, else a grey blur of their own figure */
-const J59U={};function j59unkSrc(g){const u=`https://ctm-img.victoria-tntt.workers.dev/img/kit/unknown-fig-${g}.webp`;if(J59U[g]===undefined){J59U[g]=null;const im=new Image();im.onload=()=>{J59U[g]=u;j59sched()};im.onerror=()=>{J59U[g]=false};im.src=u}return J59U[g]}
+const J59U={};function j59unkSrc(g){const u=`https://ctm-img.victoria-tntt.workers.dev/img/kit/unknown-fig-${g}.webp`;if(J59U[g]===undefined){J59U[g]=null;const im=new Image();im.onload=()=>{J59U[g]=u;j59sched()};im.onerror=()=>{J59U[g]=false};im.src=u}return J59U[g]}window.j59unkSrc=j59unkSrc;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function j59unk(b,p,im){const s0=im.getAttribute("src")||"";const g0=kitSilG(p),g1=kitPhFigG(s0),g=/unknown-fig-k\./.test(s0)?"k":g0==="e"||g1==="e"||/unknown-fig-e\./.test(s0)?"e":g0==="m"||g1==="m"||/unknown-fig-m\./.test(s0)?"m":"f";const u=j59unkSrc(g);
  if(u){b.classList.remove("j59unk");if(im.getAttribute("src")!==u)im.src=u}else b.classList.add("j59unk")}
 /* fig-label: the kit's ONE shrink rule for a stage title line — it is one line, never wraps to a 3rd line; a long merged title ("Cung nữ thân tín tam đẳng") steps its font down until it fits the tag width (floor 9 px) */
@@ -29225,7 +29225,7 @@ window.q72Bot=function(){if(!S||S.dead||Q.length||!q72On())return false;const q=
 (function(){
 const NTW=()=>wk();
 function ntTaken(){const n=S&&S.ntk;return n&&n.w===NTW()?n:null}
-function ntTake(who){if(!S)return;const me=who===S||who==="me";S.ntk={w:NTW(),who:me?"me":(who&&who.id),nm:me?"ngươi":(who&&who.name)||""}}
+function ntTake(who){if(!S)return;const me=who===S||who==="me";S.ntk={w:NTW(),who:me?"me":(who&&who.id),nm:me?"ngươi":(who&&who.name)||""}}window.ntTake=ntTake;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function ntTried(a){const t=S&&S.ntTry;return !!(t&&t.w===NTW()&&t.ids.includes(a===S?"me":a&&a.id))}
 function ntTry(a){if(!S)return;if(!S.ntTry||S.ntTry.w!==NTW())S.ntTry={w:NTW(),ids:[]};const k=a===S?"me":a&&a.id;if(!S.ntTry.ids.includes(k))S.ntTry.ids.push(k)}
 function ntReason(a){const n=ntTaken();if(n)return `Đêm nay Hoàng thượng đã ở cung ${n.who==="me"?"ngươi":n.nm}`;if(ntTried(a||S))return a&&a!==S?`${a.name} đã thử giành đêm nay`:"Đêm nay ngươi đã thử giành một lần rồi";return ""}
@@ -43790,7 +43790,7 @@ const cw=()=>window.COOPW&&COOPW.on,host=()=>!cw()||COOPW.seat==="a";
 const pw=()=>S&&S.reign&&typeof S.reign.power==="number"?S.reign.power:50;
 ILL.laobenh={n:"Bệnh già",slow:1,die:0};ILL.trongbenh={n:"Trọng bệnh",slow:1,die:0};
 function kidSet(){const K=new Set();try{allKids().forEach(([k])=>K.add(k))}catch(e){}return K}
-function ageOf(p){return p===S?S.age:p===S.thO?S.thAge:p.age}
+function ageOf(p){return p===S?S.age:p===S.thO?S.thAge:p.age}window.ageOf=ageOf;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function grpOf(p,K){return p===S?"me":p===S.emp?"emp":K.has(p)?"kid":"adult"}
 function nm(p){return p===S.emp?"Hoàng thượng":p===S.thO?"Thái hậu":p.name||"người hầu"}
 /* give p a lifespan once */
@@ -49406,7 +49406,7 @@ window.k3Home=k3Home;
 /* owner 11/15 06:38Z: tapping the place she is AT on Dư đồ opens that place's stage (scene + the people there), like arriving — on the
    phone shell that is the room view, not the Hành sự panel; arriving from the map lands on the stage too. "‹ Phòng" says where she is
    ("‹ Kính sự phòng") and returns to that stage (her current place, not home). */
-function k3ShowPlace(){if(window.COOPW&&COOPW.ctx)return;/* co-op thin: the other seat's run on the host never drives the host's phone shell */window.__k3quiet=1;clearTimeout(window.__k3qt);window.__k3qt=setTimeout(()=>{window.__k3quiet=0},450);K3SH.home=true;k3Home()}
+function k3ShowPlace(){if(window.COOPW&&COOPW.ctx)return;/* co-op thin: the other seat's run on the host never drives the host's phone shell */window.__k3quiet=1;clearTimeout(window.__k3qt);window.__k3qt=setTimeout(()=>{window.__k3quiet=0},450);K3SH.home=true;k3Home()}window.k3ShowPlace=k3ShowPlace;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function k3PlaceName(){try{if(!S||!S.place||S.place==="home")return"Phòng";return typeof accName==="function"?accName(S.place):(placeOf(S.place).n||"Phòng")}catch(e){return"Phòng"}}
 (function(){if(typeof j77Tap==="function"){const t0=j77Tap;j77Tap=function(k){const here=!!(S&&!S.dead&&!Q.length&&k&&S.place===k);const r=t0.apply(this,arguments);
   if(here&&k3Phone())k3ShowPlace();return r}}
@@ -49534,10 +49534,11 @@ function k3CatTabs(){try{const P=$$("panel");if(!P)return;P.querySelectorAll(".c
  if(row.dataset.h!==h){row.innerHTML=h;row.dataset.h=h}row.dataset.key=key;row.dataset.g=gi;
  /* act-dedupe UI: in "Tất cả" the usable cards come first, the greyed ones after (CSS order on the grid; every other tab keeps the dealt order) */
  cards.forEach(b=>{b.hidden=!(cur==="all"||(b.dataset.kart||"khac")===cur);const g=b.disabled||b.classList.contains("kdis");const o=cur==="all"&&g?"1":"";if(b.style.order!==o)b.style.order=o})});(window.renderAfter||((k,g)=>g()))("kitTabStick",kitTabStick)/* oi-render: reads the panel height — at the end of a render */}catch(e){console.error("k3CatTabs",e)}}
+window.k3CatTabs=k3CatTabs;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported: jpane wraps it (kitPane after the act-list tabs); the module calls go through window */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".kcattabs [data-kcat]");if(!b)return;e.stopPropagation();const row=b.closest(".kcattabs");
- try{localStorage.setItem(row.dataset.key,b.dataset.kcat)}catch(x){}k3CatTabs()},true);
-if(typeof renderPanel==="function"){const r0=renderPanel;renderPanel=function(){const r=r0.apply(this,arguments);try{setTimeout(k3CatTabs,0)}catch(e){}return r}}
-try{const P0=$$("panel");if(P0)new MutationObserver(()=>{clearTimeout(window.__k3ct);window.__k3ct=setTimeout(k3CatTabs,30)}).observe(P0,{childList:true,subtree:true,attributes:true,attributeFilter:["data-kart","disabled","class"]})}catch(e){}
+ try{localStorage.setItem(row.dataset.key,b.dataset.kcat)}catch(x){}window.k3CatTabs()},true);
+if(typeof renderPanel==="function"){const r0=renderPanel;renderPanel=function(){const r=r0.apply(this,arguments);try{setTimeout(()=>window.k3CatTabs(),0)}catch(e){}return r}}
+try{const P0=$$("panel");if(P0)new MutationObserver(()=>{clearTimeout(window.__k3ct);window.__k3ct=setTimeout(()=>window.k3CatTabs(),30)}).observe(P0,{childList:true,subtree:true,attributes:true,attributeFilter:["data-kart","disabled","class"]})}catch(e){}
 const cssC=document.createElement("style");cssC.id="k3-cattabs";cssC.textContent=`
 /* KIT RULE (owner 11/15, markups 1115-inv-markup + 1115-tabrow-gap): the category tab row
    - sits CENTRED between what is above and below it: one spacing token --k-tabgap above and below (the neighbours' own margins are zeroed);
@@ -55018,7 +55019,7 @@ function sendPos(){if(CW.ctx||!CW.on||!CW.p2||!S||S.dead)return;const st={};for(
  const P=famPack();if(P.h!==CW.famSentH)sendFam(P);
  const tl=S.toilette&&S.toilette.wk===wk()?J(S.toilette):null,wd=S.wd?J(S.wd):null;const fx={};for(const x of FXL)fx[x]=S[x]==null?null:J(S[x]);const fxs=JSON.stringify(fx);/* her look of the day + worn clothes, live (diemtrang-coop-look) */
  const k=[wk(),S.buoi||0,S.place||"home",used,LIVE.map(x=>S[x]).join("/"),!!S.out,S.name,P.h,tl?JSON.stringify(tl):"",wd?JSON.stringify(wd):"",fxs].join(":");if(k===CW.posKey)return;CW.posKey=k;
- sentOr(COOP.send({t:"pos",place:S.place||"home",khac:used,week:wk(),buoi:S.buoi||0,st,fh:P.h,out:!!S.out,alive:!S.dead,name:S.name,life:CW.life||0,tl,wd,fx}),()=>{if(CW.posKey===k)CW.posKey=""})}
+ sentOr(COOP.send({t:"pos",place:S.place||"home",khac:used,week:wk(),buoi:S.buoi||0,st,fh:P.h,out:!!S.out,alive:!S.dead,name:S.name,life:CW.life||0,tl,wd,fx}),()=>{if(CW.posKey===k)CW.posKey=""})}window.sendPos=sendPos;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 /* her own numbers, live: shown on her entry; the week write-back baseline moves with them so the merge never counts them as mine */
 function liveStats(m){const f=friendEntry();if(!f||!m.st||(m.name&&m.name!==f.name))return false;let ch=false;
  for(const x of LIVE){const v=m.st[x];if(typeof v!=="number")continue;if(x==="rank"&&f.queen)continue;if(f[x]!==v){f[x]=v;ch=true}if(f.__b&&x in f.__b)f.__b[x]=v}
@@ -56563,7 +56564,7 @@ function knownList(v){const out=[],seen=new Set();if(!v||v===S)return out;
    t.split(kRx("(?<=\\.)\\s+","")).forEach(x=>add(x.replace(/\.$/,""),src,when,how))}}catch(e){}
  return out}
 window.kitKnownList=knownList;
-function knownCol(v,max){const L=knownList(v);if(!L.length)return `<div class="kr3r"><b class="kr3h">Đã biết về ${v.name}</b><p class="kr3none">Chưa biết gì thêm. Dò la, hỏi kẻ hầu để biết.</p></div>`;
+function knownCol(v,max){const L=(window.kitKnownList||knownList)(v);/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): through the export, so the jnsieve order (her lines first) holds here too */if(!L.length)return `<div class="kr3r"><b class="kr3h">Đã biết về ${v.name}</b><p class="kr3none">Chưa biết gì thêm. Dò la, hỏi kẻ hầu để biết.</p></div>`;
  const li=L.slice(0,max||4).map(x=>`<li><span>${typeof kitFactTap==="function"?kitFactTap(x.f,x):x.f}</span></li>`).join("");
  return `<div class="kr3r"><b class="kr3h">Đã biết về ${v.name}</b><ul class="kr3l">${li}</ul>${L.length>(max||4)?`<button class="chip kchipb kr3more" data-kintel="${v.id}">Xem thêm ${L.length-(max||4)} điều ›</button>`:""}</div>`}
 
@@ -60456,7 +60457,7 @@ function kitToastPendSet(t){if(kitToastPend.t===t)return;kitToastPend.t=t;try{if
 function kitToastCollapse(el){}/* stage-here r4: no rail «!» item — every notice is a kitNotice (jnotice, KIT §42.2): no free top spot → the top-bar box alone */
 function kitToastTap(t){try{if(!t)return;kitToastPendSet("");const el=typeof kitLineToast==="function"?kitLineToast(t):null;
  if(el&&getComputedStyle(el).visibility!=="hidden")return;/* a free spot now: the line shows as the toast */
- if(el)el.remove();if(typeof Q!=="undefined"&&typeof showModal==="function"){for(let i=Q.length-1;i>=0;i--)if(Q[i]&&Q[i].__once==="toast")Q.splice(i,1);/* one copy (news-sieve) */Q.push({__once:"toast",t:"Tin báo",h:`<p>${typeof esc==="function"?esc(t):t}</p>`});showModal()}}catch(e){}}
+ if(el)el.remove();if(typeof Q!=="undefined"&&typeof showModal==="function"){for(let i=Q.length-1;i>=0;i--)if(Q[i]&&Q[i].__once==="toast")Q.splice(i,1);/* one copy (news-sieve) */Q.push({__once:"toast",t:"Tin báo",h:`<p>${t}</p>`});showModal()}}catch(e){}}
 window.kitToastPend=kitToastPend;window.kitToastTap=kitToastTap;window.kitToastPeopleRects=kitToastPeopleRects;window.KIT_TOAST_PEOPLE=KIT_TOAST_PEOPLE;
 function kitToastClear(el,dir){return kitToastPlace(el,dir)}/* old name kept for callers */
 /* KIT §42.2c QUIET TOP-EDGE CHIPS YIELD (KK77, Foreman B 28/11 15:40Z, law 11): a quiet, not-tappable info chip on the stage's top edge
@@ -70277,7 +70278,7 @@ const et0=endTurn;endTurn=function(){let p=null;try{if(S&&!S.dead){const w=wk();
  PREV=p;return et0.apply(this,arguments)};
 /* the stranger rule (j61 / j63 kaNamed): a consort she has not met is never named */
 function whoOf(id,nm){const v=(typeof rivals!=="undefined"?rivals:[]).find(x=>x.id===id);if(!v)return nm||"";let ok=true;try{ok=typeof kaNamed!=="function"||kaNamed(v)}catch(e){}
- return ok?`${RANKS[v.rank]?RANKS[v.rank].n+" ":""}${v.name}`:""}
+ return ok?`${RANKS[v.rank]?RANKS[v.rank].n+" ":""}${v.name}`:""}window.whoOf=whoOf;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function lonelyOf(p){if(!p||p.bedded||p.srv)return null;const nw=p.nw||{},tk=p.tk;
  if(p.out)return{k:"lonely",line:"Lãnh cung đêm dài, chỉ có tiếng mõ canh và gió lùa."};
  if(nw.cause==="custom")return{k:"custom",line:`Hôm ấy là ${nw.day||"ngày lệ"}: theo lệ, Hoàng thượng nghỉ ở cung Hoàng hậu.`};
@@ -72940,7 +72941,7 @@ window.kitTip=kitTip;window.kitTipOff=tipOff;
 
 /* ---------- helpers for the steps ---------- */
 function tabBtn(k){return $q(`#tabs [data-tab="${k}"]`)}
-function goTab(k){const b=tabBtn(k);if(!b)return false;if(typeof tab!=="undefined"&&tab===k&&!$q(".game.k3home"))return true;b.click();return true}
+function goTab(k){const b=tabBtn(k);if(!b)return false;if(typeof tab!=="undefined"&&tab===k&&!$q(".game.k3home"))return true;b.click();return true}window.goTab=goTab;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function goRoom(){try{if($q(".game.k3ph")&&!$q(".game.k3home")&&typeof k3Home==="function")k3Home();
  /* F-TUT: back in the room from a tab (phone one-page view) the stage rail is not re-drawn by k3Home: draw it so «Mục tiêu chương» has its icon to light */
  if($q(".game.k3home")&&!$q("#krail [data-rail=goal]")&&typeof kitStageRail==="object"&&kitStageRail.paint)kitStageRail.paint()}catch(e){}}
@@ -73819,7 +73820,7 @@ try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§77.1",title:"kit
 const CW=window.COOPW||{};
 const UNK="chưa rõ";
 const on=()=>!!CW.on&&typeof S!=="undefined"&&!!S&&!S.dead;
-const es=t=>typeof esc==="function"?esc(String(t==null?"":t)):String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const es=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* her entry: rivals (consort roads) or a consort's staff (servant road) */
 function ent(){try{const f=typeof CW.friend==="function"?CW.friend():null;if(f)return f;return typeof k61CoopEnt==="function"?k61CoopEnt():null}catch(e){return null}}
 /* her raw seat blob (only to tell the home road / death apart when she has no entry) */
@@ -82479,7 +82480,7 @@ function cyHideCards(p){if(!p||!cyPreg(p)||!p.hidden||p.pregUnk||p.preg>BAL.preT
     else{try{if(typeof p3GhenAll==="function")p3GhenAll(p,BAL.ghen.preg,`${p.name} mang long thai`)}catch(e){}try{newsAdd(p,"cyc",`Ma ma của ${p.name} lỡ lời ở Kính sự phòng: nàng đang mang long thai`,true)}catch(e){}}}}]}
 window.cyHideCards=cyHideCards;
 /* musk on a hidden pregnancy only for whoever read it in the book */
-function cyKnows(a,t){if(!a||!t||t.pregWk==null)return false;if(a===S)return !!(S.cyKnow&&S.cyKnow[t.id]===t.pregWk);if(t===S)return a.cyKnowMe===S.pregWk;return !!(a.cyKnow&&a.cyKnow[t.id]===t.pregWk)}
+function cyKnows(a,t){if(!a||!t||t.pregWk==null)return false;if(a===S)return !!(S.cyKnow&&S.cyKnow[t.id]===t.pregWk);if(t===S)return a.cyKnowMe===S.pregWk;return !!(a.cyKnow&&a.cyKnow[t.id]===t.pregWk)}window.cyKnows=cyKnows;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 if(typeof ACT==="object"&&ACT.musk){const ok0=ACT.musk.ok;ACT.musk.ok=function(a,t){if(ok0.apply(this,arguments))return true;try{return !!(t&&cyPreg(t)&&t.hidden&&a&&(a.bac||0)>=BAL.actBac.musk/* PREG-CARD law 4 */&&cyKnows(a,t))}catch(e){return false}}}
 
 /* ---------- 5. NPCs ---------- */
@@ -84955,7 +84956,7 @@ function memHolders(){const R=[["me",null]];try{if(S.emp&&S.emp.mem)R.push(["emp
   for(const s of S.staff||[])if(s&&s.mem)R.push(["s"+s.sid,s.mem])}catch(e){}return R}
 function memPairs(hk,H){if(hk==="me"){const M=memS();return Object.keys(M).filter(k=>/^me\|/.test(k)).map(k=>[k.slice(3),M[k]])}return Object.keys(H||{}).map(k=>[k,H[k]])}
 function dtNow(){try{return `T${S.month}/${S.year} ${TUAN[S.tuan]}`}catch(e){return""}}
-function nowW(){try{return wk()}catch(e){return 0}}
+function nowW(){try{return wk()}catch(e){return 0}}window.nowW=nowW;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 const NUMW=["","một","hai","ba","bốn","năm","sáu","bảy","tám","chín","mười"];
 function memAgo(w){const d=Math.max(0,nowW()-(w||0));if(d<3)return"mới đây";if(d<36){const m=Math.floor(d/3);return m===1?"tháng trước":`${NUMW[m]||m} tháng trước`}
  const y=Math.floor(d/36);return y===1?"năm ngoái":`${NUMW[y]||y} năm trước`}
@@ -88131,7 +88132,7 @@ window.eaRootInfo=function(p,g){try{let T=null;try{T=eaTemper(p)}catch(e){}const
 /* ---------- small helpers ---------- */
 function myMaids(){const L=[];try{if(S.maid&&S.maid.name)L.push(S.maid);for(const s of S.staff||[])if(s&&s.role==="maid"&&s!==S.maid&&s.alive!==false)L.push(s)}catch(e){}return L.slice(0,BAL.ea.maidN)}
 function maidOf(p){if(p===S)return myMaids();return (p&&p.staff||[]).filter(s=>s&&s.role==="maid"&&s.alive!==false)}
-function staffOf(p){if(p===S){const L=(S.staff||[]).slice();if(S.maid&&!L.includes(S.maid))L.push(S.maid);return L}return (p&&p.staff)||[]}
+function staffOf(p){if(p===S){const L=(S.staff||[]).slice();if(S.maid&&!L.includes(S.maid))L.push(S.maid);return L}return (p&&p.staff)||[]}window.staffOf=staffOf;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function loyAdd(s,n){if(s)s.loyal=clp((s.loyal||0)+n,0,100)}
 function nm(p){try{return p===S?"ngươi":p===S.emp?"Hoàng thượng":p===S.thO?"Thái hậu":(typeof whoOf==="function"&&p.id!=null?whoOf(p.id,p.name):p.name)||""}catch(e){return p&&p.name||""}}
 function Nm(p){const s=nm(p);return s.charAt(0).toUpperCase()+s.slice(1)}
@@ -94687,7 +94688,7 @@ function emo2Turn(q,e,ev,t){if(!emo2On()||!q||!e)return;const B=BAL.emo2;const v
   if(roll(mckOdds(B.slap[s]+emo2Tr(p,B.tr)))){const o=MCK.ev;MCK.ev="slap";try{emoSet(p,"buon",B.slapV[s],`bị ${by?emoName(by):"người ta"} tát`,by?emoKey(by):null)}finally{MCK.ev=o}EMO2.n.slap++}}catch(e){}return r}})();
 /* the old mood ladders (Emperor / Thái hậu bars, vent-act groups) read the two new moods */
 (function(){if(typeof emoLv==="function"){const l0=emoLv;emoLv=function(k){return BAL.emo2&&BAL.emo2.lv[k]!=null?BAL.emo2.lv[k]:l0.apply(this,arguments)}}
- if(typeof eaGrpK==="function"){const g0=eaGrpK;eaGrpK=function(k){return k==="khoc"?"buon":k==="hon"?"gian":g0.apply(this,arguments)}}})();
+ /* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): the eaGrpK wrapper (khoc→buon, hon→gian) is removed: jemoact eaGrpK is private (the guard never ran) and already maps both */})();
 /* sulking AT someone: friendly acts toward that person are refused while it lasts (the jemo motive gate, one more line) */
 (function(){const wrap=()=>{if(window.__emo2Gate||typeof motiveOK!=="function"||!window.__emoGate)return;window.__emo2Gate=1;const g0=motiveOK;
   motiveOK=function(a,t,kind){const g=g0.apply(this,arguments);try{if(!emo2On()||!a||!t||a===S||typeof a!=="object"||!g.ok)return g;const e=emoGet(a),tk=emoKey(t);let h=e.k==="hon"&&e.t!=null&&e.t===tk?e:null;if(!h&&mkOn()){const now=mkNow();h=(a.mk||[]).find(m=>m.k==="hon"&&m.t===tk&&m.k1>now)||null}
@@ -103058,7 +103059,7 @@ function errIcon(){try{if(typeof kitStatusIcon==="undefined")return;kitStatusIco
 /* ONE call for the notice of an errand = the game's ONE notice entry point (stage-here r4, dev/build/jnotice.js): kitNotice({id,line,text,pic,go,goLabel}) lights the top-bar «!» box + one short top chip,
    tap → small kit panel «Tin báo». No toast / chip / bar of my own (jnotice.js is in the build before this module). Call sites: errAdd (sent), errTick (back); jptime lands call errNotify too. */
 function errNotify(id,line,text){try{kitNotice({id:"errand:"+id,line,text:text||line,go:()=>errOpen(),goLabel:"Để ta xem"})}catch(e){console.error("errNotify",e)}}
-function errOpen(){try{if(typeof kitStatusIcon!=="undefined")kitStatusIcon.open("tin")}catch(e){console.error(e)}}
+function errOpen(){try{if(typeof kitStatusIcon!=="undefined")kitStatusIcon.open("tin")}catch(e){console.error(e)}}window.errOpen=errOpen;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 /* the gate: run an errand action; in the fallback the action runs ONCE as before (no double charge, no deferred report), then the task is recorded */
 function errAdd(sv,spec,L,dl){const t0=errNow();/* fallback: away n khắc counted from the END of her order (the act's own khắc already paid); jptime counts from the tap with its own o/n rows */const w=ERRV[spec.k]||ERRV_DEFAULT;const t={id:"e"+(++ER.n)+"-"+t0,who:errId(sv),nm:sv.name,k:spec.k,lbl:"đi "+w,t0,due:t0+errN(spec.k),back:0,read:0,rep:{t:`${sv.name} ${w} trở về`,ok:null,L:L.length?L:[`${sv.name} đã về.`],d:dl||[]}};
  errZ().push(t);ER.seen[t.id]={fresh:1};try{errNotify(t.id,`${t.nm} đã đi ${w}, về ${errWhen(t.due)}`)}catch(e){}errIcon();return t}
@@ -104007,7 +104008,7 @@ const kz=p=>{let z=p.ky;if(!z||typeof z!=="object")z=p.ky={m:0,cd:-1,seen:{},got
 function band(p){try{if(p===S&&typeof isSrv==="function"&&isSrv())return 0}catch(e){}const r=p.queen?7:(p.rank|0),T=KB().bandR;return r>=T[1]?3:r>=T[0]?2:1}
 const nm=p=>p===S?"ngươi":(p&&p.name)||"vị ấy";
 /* ---------- WHO is really here: the ONE location record (j95), else its views ---------- */
-function placeOfId(id,home){try{const R=S.roster;if(R&&R.P&&R.P[id]&&typeof j95kh==="function"){const e=R.P[id][j95kh()];if(e)return e[0]}}catch(e){}return home||null}
+function placeOfId(id,home){try{const R=S.roster;if(R&&R.P&&R.P[id]&&typeof j95kh==="function"){const e=R.P[id][j95kh()];if(e)return e[0]}}catch(e){}return home||null}window.placeOfId=placeOfId;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function kyPpl(k){const L=[];const W=S.where||{};
  for(const v of liveRivals(true))if(!v.confined&&placeOfId("v"+v.id,W[v.id])===k)L.push({kind:"rv",ref:v});
  if(S.emp&&placeOfId("emp",W.emp)===k)L.push({kind:"emp"});
@@ -104024,6 +104025,7 @@ function kyPpl(k){const L=[];const W=S.where||{};
 function meHere(k){const a=S.kyAt;return !!(a&&a.b===bk()&&a.k&&a.k[k])}
 function face(w){try{if(!w)return null;if(w.kind==="rv")return w.ref===S?pMe():pv(w.ref);if(w.kind==="emp")return pEmp();if(w.kind==="th")return pTH();if(w.kind==="man")return pMan(w.ref);
  if(w.kind==="court")return w.c==="ty"?pDoc():pEunCourt(w.c);if(w.kind==="el"||w.kind==="sv")return pServ(w.ref);if(w.kind==="kid")return kidFace(w.ref);if(w.kind==="maid")return pMaid();if(w.kind==="own"&&!w.hide&&w.ref)return w.ref===S?pMe():pv(w.ref)}catch(e){kerr("face",e)}return null}
+window.kyWName=wName;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): jdlgs reads her walker names; `wName` itself is a different helper in jworld, so the export has its own name */
 function wName(w){if(!w)return"";if(w.kind==="emp")return"Hoàng thượng";if(w.kind==="th")return"Thái hậu";return (w.ref&&w.ref.name)||""}
 /* ---------- REAL objects / facts ---------- */
 const loCases=()=>{try{return typeof loL==="function"?loL():[]}catch(e){return[]}};
@@ -104130,7 +104132,7 @@ function kyArrive(F,k,src){try{if(!S||S.dead||!k||!KB()||!KB().on)return;if(F===
  if(p<100&&!(Math.random()*100<p)){z.m++;return}
  z.m=0;z.cd=wk()+KB().cd[band(F)];const c=pickE(list);z.seen[c.id]=wk();z.got.push(c.id);
  if(F===S){KY.stat.hit++;KY.stat.ids[c.id]=(KY.stat.ids[c.id]||0)+1;fireMe(c)}else{KY.stat.npcHit[band(F)]=(KY.stat.npcHit[band(F)]||0)+1;fireNpc(c)}}catch(e){kerr("arrive",e)}}
-KY.arrive=kyArrive;KY.band=band;KY.elig=elig;KY.DEF=DEF;
+KY.arrive=kyArrive;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): her own arrivals call KY.arrive, so a wrapper (jevc event-chain gate) really runs */KY.band=band;KY.elig=elig;KY.DEF=DEF;
 /* ---------- numbers of an option (BAL × V[band]) ---------- */
 function sc(o,b){const V=KB().V[b]||1,r={};for(const k in o||{})r[k]=Math.round(o[k]*V);return r}
 function seenOd(c){const B=KB();let o=B.seenOd-(B.hard[c.b]||0);if(c.E.o&&c.oi!=null&&c.E.o[c.oi].seenW==="thi")o+=Math.round(((c.F.arts||{}).thi||0)*B.thiOd);return oddsCl(o)}
@@ -104275,9 +104277,9 @@ const PLACE_ACT=[[/Thái hậu|Đức Thọ/,"tn"],[/Hoàng hậu|Càn Ninh/,"kn
 function actPlace(n){n=String(n||"");for(const [re,k] of PLACE_ACT)if(re.test(n))return k;return null}
 KY.actPlace=actPlace;
 function popNow(){try{if(Q.length&&Q[0]&&Q[0].ky&&typeof showModal==="function")showModal()}catch(e){}}
-if(typeof goTo==="function"){const g0=goTo;goTo=window.goTo=function(k){const p0=S&&S.place;const r=g0.apply(this,arguments);try{if(S&&S.place===k&&k!=="home"&&p0!==k){kyArrive(S,k,"walk");popNow()}}catch(e){kerr("goTo",e)}return r}}
-if(typeof srvGoTo==="function"){const s0=srvGoTo;srvGoTo=window.srvGoTo=function(k){const p0=S&&S.place;const r=s0.apply(this,arguments);try{if(S&&S.place&&S.place!=="home"&&S.place!==p0){kyArrive(S,S.place,"walk");popNow()}}catch(e){kerr("srvGoTo",e)}return r}}
-if(typeof act==="function"){const a0=act;act=window.act=function(i){const a=typeof deck!=="undefined"&&deck?deck[i]:null;const was=a&&a.done;const r=a0.apply(this,arguments);try{if(a&&!was&&a.done){const k=actPlace(a.n);if(k){kyArrive(S,k,"act");popNow()}}}catch(e){kerr("act",e)}return r}}
+if(typeof goTo==="function"){const g0=goTo;goTo=window.goTo=function(k){const p0=S&&S.place;const r=g0.apply(this,arguments);try{if(S&&S.place===k&&k!=="home"&&p0!==k){KY.arrive(S,k,"walk");popNow()}}catch(e){kerr("goTo",e)}return r}}
+if(typeof srvGoTo==="function"){const s0=srvGoTo;srvGoTo=window.srvGoTo=function(k){const p0=S&&S.place;const r=s0.apply(this,arguments);try{if(S&&S.place&&S.place!=="home"&&S.place!==p0){KY.arrive(S,S.place,"walk");popNow()}}catch(e){kerr("srvGoTo",e)}return r}}
+if(typeof act==="function"){const a0=act;act=window.act=function(i){const a=typeof deck!=="undefined"&&deck?deck[i]:null;const was=a&&a.done;const r=a0.apply(this,arguments);try{if(a&&!was&&a.done){const k=actPlace(a.n);if(k){KY.arrive(S,k,"act");popNow()}}}catch(e){kerr("act",e)}return r}}
 function npcPass(){try{if(!S||S.dead||!KB()||!KB().on)return;if(typeof worldOn==="function"&&!worldOn())return;const W=S.where||{};
  for(const v of liveRivals(true)){if(v.confined||v.coop)continue;const bd=band(v);KY.stat.npcB[bd]=(KY.stat.npcB[bd]||0)+1;const k=placeOfId("v"+v.id,W[v.id]);if(k)kyArrive(v,k,"npc")}}catch(e){kerr("npc",e)}}
 KY.npcPass=npcPass;
@@ -108849,7 +108851,7 @@ function dlgsMk(id,act,fill,at){try{const sp=dlgsGet(id);return sp?dlgsResolve(s
 DLGS.R.push({test:m=>/^kyngo:/.test(m.evId||"")&&typeof KY!=="undefined"&&KY.cur&&m.evId==="kyngo:"+KY.cur.id&&!KY.cur.__dlg,fn:m=>{const c=KY.cur;c.__dlg=1;const w=c.W;if(!w)return null;
  /* law 6b: a hidden person (th_tham plotter, hide:1) is never shown or named; a W that is she herself is no second figure; kind maid (vat_minh) = her own cung nữ */
  if(w.hide||w.ref===S)return dlgsMk("ky:"+c.id,{},t=>t,null);if(w.kind==="maid"&&!w.ref){if(!S.maid)return null;return dlgsMk("ky:"+c.id,{W:{k:"maid",o:S.maid,n:S.maid.name,f:null}},t=>String(t).replace(/\{W\}/g,S.maid.name),null)}
- const n=c.wn||(typeof wName==="function"?wName(w):(w.ref&&w.ref.name)||"");const W={k:w.kind==="el"?"mama":w.kind,o:w.ref||w,n,f:null};
+ const n=c.wn||(typeof kyWName==="function"?kyWName(w):(w.ref&&w.ref.name)||"");const W={k:w.kind==="el"?"mama":w.kind,o:w.ref||w,n,f:null};
  return dlgsMk("ky:"+c.id,{W},t=>String(t).replace(/\{W\}/g,n),null)}});
 /* j70 unit id: composed seed "j70:<seed id>"; old route "j70:<method>:<route>" (old route ids repeat across methods: tsv ×5, bup/thay/chu/son ×2) */
 function dlgsJ70Id(p){const r=String(p.r||"");return /^j70c-/.test(r)?"j70:"+r:"j70:"+p.m+":"+r}
@@ -110578,9 +110580,9 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* ---------- 9. «ĐÃ BIẾT VỀ X» — Hậu cung view (jhc knownCol / relPair) and every person pop-up (kitKnownList, the «Đã biết: N tin» chip): ONE list
    (jhc knownList); the facts that touch HER (nsSieve: «ngươi», evidence, the night, rank, life …) come first, the rest after in their order.
    Nothing is dropped (the list is what she knows about that person). ---------- */
-if(typeof knownList==="function"){const kl0=knownList;const kl=function(v){const L=kl0.apply(this,arguments);try{if(!on()||!Array.isArray(L)||L.length<2)return L;
+if(typeof kitKnownList==="function"){/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): wrap the EXPORTED list (jhc knownList is private: the old `typeof knownList` guard never ran) */const kl0=kitKnownList;const kl=function(v){const L=kl0.apply(this,arguments);try{if(!on()||!Array.isArray(L)||L.length<2)return L;
   const her=[],rest=[];for(const x of L)(nsHerLine(x&&x.f)?her:rest).push(x);return her.concat(rest)}catch(e){return L}};
- try{knownList=kl}catch(e){}window.kitKnownList=kl}
+ window.kitKnownList=kl}
 /* ---------- 6. NẾT OPEN for servants and children too (MAIN decision OD 26/11 ~06:47Z under the standing rule ~05:55Z; law 6b, nothing hidden):
    every servant's nết (s.kn, j29 strShow / jhouse «Xem người» — that paid look is no longer offered, nothing left to look) and every child's
    learning nết (k.dilK, j53) are known from the start. ---------- */
@@ -113048,7 +113050,7 @@ function evcRelease(){if(!evcOn()||!EVCW.length||Q.length||S.mg)return;const now
 function evcToday(m){return !!(m&&m.evcN&&m.evcN===wk()+1)}
 function evcSeen(m){try{if(!evcOn()||!m||evcToday(m))return;const k=evcKind(m);if(!k||k==="fest")return;m.evcN=wk()+1;const z=evcZ();z.n[k]=(z.n[k]||0)+1}catch(e){}}
 (function(){
- if(typeof kyArrive==="function"){const k0=kyArrive;kyArrive=function(F){if(F===S&&evcOn()&&!evcOK("ky"))return;return k0.apply(this,arguments)}}
+ if(typeof KY!=="undefined"&&KY&&typeof KY.arrive==="function"){/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): wrap the exported KY.arrive (jky kyArrive is private: the old `typeof kyArrive` guard never ran) */const k0=KY.arrive;KY.arrive=function(F){if(F===S&&evcOn()&&!evcOK("ky"))return;return k0.apply(this,arguments)}}
  if(typeof approachOne==="function"){const a0=approachOne;approachOne=function(){if(evcOn()&&!evcOK("visit"))return null;return a0.apply(this,arguments)}}
  if(typeof gmCard==="function"){const g0=gmCard;gmCard=function(){if(evcOn()&&!evcOK("visit"))return null;return g0.apply(this,arguments)}}
  /* jagent: a consort's deed aimed AT her («Có người tìm đến» / shared act, her choice). Day full: the consort puts it off — the SAME rule as
@@ -115062,7 +115064,7 @@ function amEmpOpts(p,A){const gate=!!(A[0]&&A[0].k61);/* a stranger (j61 gate: g
  try{if(a&&typeof a.cause==="function"&&typeof popMsg==="string"&&popMsg!==s0&&/class="[gr]">(thành|hỏng)</.test(popMsg)){const ok=/class="g">thành</.test(popMsg);const c=a.cause(ok);
    if(c){popMsg=popMsg.replace(/(<span class="[gr]">(?:thành|hỏng)<\/span>\.)/,`$1 ${c}`);log(`${txt(a.n)}: ${c}`);try{render()}catch(e){}}}}catch(e){console.error("amove cause",e)}return r}})();
 /* ---- (5) the Hậu cung cards: info only + two general buttons (the hook KK51-P's card calls: amCardBtns(v)) ---- */
-function amRetitle(h,t){return String(h||"").replace(/^(<button[^>]*>)([\s\S]*?)(<small>)/,`$1${t}$3`)}
+function amRetitle(h,t){return String(h||"").replace(/^(<button[^>]*>)([\s\S]*?)(<small>)/,`$1${t}$3`)}window.amRetitle=amRetitle;/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): exported — another module calls it behind a `typeof` guard that was always false (the helper is private to this module) */
 function amOff(t,why){return pbtn('data-amoff="1"',t,"",why)}
 function amCardBtns(v,kind){if(kind)return amCardPos(v,kind);try{
  if(v==="emp"){const B=typeof courtMeet==="function"?courtMeet("emp"):[];const go=B.find(b=>/data-(kgmgo|acask)=/.test(b));
@@ -121748,7 +121750,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="fc4a9a08f3d5";window.CTM_BUILD=BUILD;
+const BUILD="213ef4fa6eba";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};

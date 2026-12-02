@@ -57,7 +57,7 @@ function knownList(v){const out=[],seen=new Set();if(!v||v===S)return out;
    t.split(kRx("(?<=\\.)\\s+","")).forEach(x=>add(x.replace(/\.$/,""),src,when,how))}}catch(e){}
  return out}
 window.kitKnownList=knownList;
-function knownCol(v,max){const L=knownList(v);if(!L.length)return `<div class="kr3r"><b class="kr3h">Đã biết về ${v.name}</b><p class="kr3none">Chưa biết gì thêm. Dò la, hỏi kẻ hầu để biết.</p></div>`;
+function knownCol(v,max){const L=(window.kitKnownList||knownList)(v);/* K-GUARD-LIVE (B-KIT-D-5 JOB F, law 11): through the export, so the jnsieve order (her lines first) holds here too */if(!L.length)return `<div class="kr3r"><b class="kr3h">Đã biết về ${v.name}</b><p class="kr3none">Chưa biết gì thêm. Dò la, hỏi kẻ hầu để biết.</p></div>`;
  const li=L.slice(0,max||4).map(x=>`<li><span>${typeof kitFactTap==="function"?kitFactTap(x.f,x):x.f}</span></li>`).join("");
  return `<div class="kr3r"><b class="kr3h">Đã biết về ${v.name}</b><ul class="kr3l">${li}</ul>${L.length>(max||4)?`<button class="chip kchipb kr3more" data-kintel="${v.id}">Xem thêm ${L.length-(max||4)} điều ›</button>`:""}</div>`}
 
