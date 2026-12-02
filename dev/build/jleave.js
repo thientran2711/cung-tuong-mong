@@ -75,7 +75,7 @@ const LPV_MID={
  bao:["{m} nóng tính; uống rượu vào là đập bát, mắng ngươi là đồ bỏ của hoàng gia.","Lời qua tiếng lại thành roi vọt; ngươi giấu vết bầm dưới ống tay áo dài.","{m} thù dai: chuyện ngươi từng là người của Hoàng thượng, chàng nhắc mãi không thôi."],
  lanh:["{m} đối với ngươi trọn lễ mà không trọn tình; hai người ăn chung mâm, nói với nhau dăm câu.","{m} vùi mình vào sách vở và việc quan; ngươi giữ nhà, giữ một sự yên ổn lạnh lẽo.","Chàng chưa từng phụ ngươi, cũng chưa từng nói một lời thương."],
  /* no partner: her own road */
- none:["Mấy năm sau, bà mối đến; ngươi lấy một người thợ hiền lành trong vùng.","Ngươi không lấy ai; cửa nhà quạnh quẽ mà yên.","Ngươi dạy chữ, dạy thêu cho con gái trong vùng; người ta gọi ngươi là cô giáo trong cung ra."]};
+ none:["Mấy năm sau, bà mối đến; ngươi lấy một người thợ hiền lành trong vùng.","Ngươi không lấy ai; cửa nhà quạnh quẽ mà yên.","Ngươi dạy chữ, dạy thêu cho con gái trong vùng; người ta gọi ngươi là nữ sư từ trong cung ra."]};
 /* E2-EPILOGUE-FIX (owner-bug «Được ban hôn»: «Về sau» said «Ngươi không lấy ai» / «bà mối… lấy một người thợ» after she was married off by edict).
    ONE RULE AT THE PICKER: a MARRIED kind (hon / thiep / tron) never draws LPV_MID.none (her single road); when his nết is unknown (no man found, or no
    traits) she gets LPV_MID_WED, lines true for any marriage. LPV_MID.none is for the single roads only (que / dan / duoi / other / tron1); hòa thân / nữ phu tử

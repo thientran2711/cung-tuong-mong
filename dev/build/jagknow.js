@@ -352,8 +352,13 @@ function knTmN(e){if(!e||e.sid==null||!S)return;S.tmN=S.tmN||{};S.tmN[e.sid]=(S.
    Dọa tố, a volunteer, the defecting maid, a kỳ ngộ) never touches the master's feeling and never tells the master.
    spyLearn(m, b, aff): m learns b ran a spy on m → oán +BAL.ag.know.tm.learn.oan, thiện cảm −aff (default BAL.ag.know.tm.oan); remembered in
    m.spyKn[key(b)] = week (lazy, old saves load). No notice of its own: the road that found it says what was found. */
-function spyLearn(m,b,aff){try{if(!m||!b||m===b||!S)return 0;if(m!==S&&(!m.alive||m.out))return 0;const T=BAL.ag.know.tm;const a=aff==null?T.oan:aff;
- const go=()=>{if(a)affAdd(m,b,-Math.abs(a));oanAdd(m,b,T.learn.oan)};/* its own cause: never folded into another cause of the same buổi, only the daily cap (joanpace opOwn, MAIN 179) */typeof opOwn==="function"?opOwn(go):go();m.spyKn=m.spyKn||{};m.spyKn[key(b)]=wk();KN.stat.spyLearn=(KN.stat.spyLearn||0)+1;return T.learn.oan}catch(e){return 0}}
+/* EV-FACE-B-FIX (law 3 after the tap): SPY_LAST = the last spyLearn's master m, learner-of b, REAL thiện cảm change d and REAL oán change n (after the
+   daily caps / pace) and, set by the road, ev = the chứng cứ it added; spyToldTxt prints them «(<chủ> → ngươi: thiện cảm -6, oán +8)» */
+var SPY_LAST=null;
+function spyLearn(m,b,aff0){SPY_LAST=null;try{if(!m||!b||m===b||!S)return 0;if(m!==S&&(!m.alive||m.out))return 0;const T=BAL.ag.know.tm;const a=aff0==null?T.oan:aff0;
+ let f0=0,o0=0;try{f0=aff(m,b);o0=oan(m,b)}catch(e){}
+ const go=()=>{if(a)affAdd(m,b,-Math.abs(a));oanAdd(m,b,T.learn.oan)};/* its own cause: never folded into another cause of the same buổi, only the daily cap (joanpace opOwn, MAIN 179) */typeof opOwn==="function"?opOwn(go):go();
+ try{SPY_LAST={m,b,d:Math.round(aff(m,b)-f0),n:Math.round(oan(m,b)-o0),ev:0}}catch(e){}m.spyKn=m.spyKn||{};m.spyKn[key(b)]=wk();KN.stat.spyLearn=(KN.stat.spyLearn||0)+1;return T.learn.oan}catch(e){return 0}}
 /* her own two-faced servant found (Theo dõi / Hỏi thẳng / Thử tin giả, Dò xét kẻ hầu …): the discovery is recorded (knSoldFound) and she LEARNS who
    bought him → spyLearn; returns the buyer (or null) so the road can name him */
 function spyFound(s){try{if(!s||s.spyFor==null||s.spyFor==="me")return null;const m=s===S.maid?S:ownerOf(s);const b=byKey(s.spyFor);if(m===S)knSoldFound(s);if(m&&b&&b!==m)spyLearn(m,b);return b&&b!==m?b:null}catch(e){return null}}
@@ -395,13 +400,54 @@ function tmFear(p,quietLog){try{const sv=typeof bestSent==="function"?bestSent(p
 if(tmOdds0)bribeOdds=tmOdds;
 /* who could be asked: a servant of another living palace, nobody's spy yet */
 function tmCands(p){return tmSrv().filter(/* 2f2: live list */s=>{if(s.spyFor!=null)return false;const o=ownerOf(s);return !!o&&o!==p&&(o===S||(o.alive&&!o.out))})}
-function tmRefuse(p,s){const o=ownerOf(s);if(!o||!npcWhy("tmTell",{s,o},()=>roll(agCap(tmB().tell))))return"";/* npc-purpose G2a: a loyal servant goes to tell her master = the master LEARNS it (TAI-MAT-KNOW) */spyLearn(o,p);
+function tmRefuse(p,s){const o=ownerOf(s);TM_TOLD=null;if(!o||!npcWhy("tmTell",{s,o},()=>roll(agCap(tmB().tell))))return"";/* npc-purpose G2a: a loyal servant goes to tell her master = the master LEARNS it (TAI-MAT-KNOW) */spyLearn(o,p);TM_TOLD=SPY_LAST/* EV-FACE-RESCAN-2 + EV-FACE-B-FIX (law 3 after the tap): the real thiện cảm AND oán change, named by tmToldTxt */;
  if(o===S&&p!==S)knBao(s,S,`${p.name} vừa sai người tới mua chuộc {xung} làm tai mắt, {xung} không nhận`,knPal(p));return"tell"}
+/* EV-FACE-RESCAN-2 (law 3, whole family «Tai mắt: ngỏ lời n người»): TM_TOLD = the last report's master + the REAL change of the master's thiện cảm (after the daily cap);
+   tmToldTxt(t) = the result clause «, còn bẩm lại với chủ (<chủ> → ngươi: thiện cảm -n)» every refusal log prints (tmTry / tmNo / j10 Dọa tố) */
+var TM_TOLD=null;
+function tmToldTxt(t){if(!t)return"";return ", còn bẩm lại với chủ"+spyToldTxt(TM_TOLD)}
+function spyToldTxt(L){L=L===undefined?SPY_LAST:L;if(!L||!L.m||L.b!==S)return"";const P=[];if(L.ev)P.push(`nắm chứng cứ ${balSg(L.ev)}`);if(L.d)P.push(`thiện cảm ${balSg(L.d)}`);if(L.n)P.push(`oán ${balSg(L.n)}`);return P.length?` (${NM(L.m)} → ngươi: ${P.join(", ")})`:""}
+/* EV-FACE-B-FIX (law 3 before the tap, law 11 whole family «a refused servant tells her master»): ONE face piece from BAL for every road whose refusal
+   runs spyLearn — the master's thiện cảm −aff (affSg dry run when the master is known) AND oán +BAL.ag.know.tm.learn.oan (the shared oán preview pvOan:
+   the master's nết range), + the chứng cứ the road adds (ev). Roads: «Tai mắt: ngỏ lời» (tmRiskX), Cài tai mắt (jagacts3), Dọa tố (j15 / j10),
+   Mua chuộc (jsgame / j15 / j10 → bribeServ: bribeTellX), j7 Thử lòng trước, j70 Bày mưu «Mua cung nữ …» (acc tsv). */
+function tellMarks(m,aff0,ev,who){const T=tmB();const a=Math.abs(aff0==null?T.oan:aff0);const L=[];const w=who!=null?who:(m?NM(m):"chủ ấy");
+ if(ev)L.push(`${w} nắm ${balAb(ev)} chứng cứ về ngươi`);
+ const fs=m&&typeof affSg==="function"?affSg(m,S,-a):balSg(-a);if(!/^[+\-−]?0$/.test(String(fs)))L.push(`${ev||!w?"":w+" "}thiện cảm ${fs}`)/* the master's daily ghét cap already used: the tell moves no thiện cảm today → no piece */;
+ const on=typeof pvOan==="function"?pvOan(m||null,T.learn.oan,"oán ngươi",1):`oán ngươi ${balSg(T.learn.oan)}`;if(!/oán ngươi \+0$/.test(on))L.push(on)/* EV-FACE-B-FIX-2: spyLearn is its own cause (opOwn) → own = 1 (daily cap peeked); the cap used up → no oán piece, as thiện cảm */;return L.join(", ")}
+/* Mua chuộc's refusal (bribeServ): with the servants' own choice on (jagstf2 stf2Bribe → j42 cnvBribeOpts «Từ chối, bẩm chủ») the master gets
+   chứng cứ BAL.ag.ev.one and thiện cảm −BAL.ag.ev.rel; off → j29's roll (chứng cứ BAL.eff.j29.evBribeServ, thiện cảm −tm.oan) */
+/* Dọa tố đối thực (j10 threatServ): only the tmRefuse road tells the master; with the servants' own choice on (jagacts3 p3Cnv «black»: Nghe lời /
+   Mặc kệ) no one tells her master about HER (Mặc kệ's miss = the threatener reports the servant's affair) → no piece then (law 6: never a reaction that does not happen) */
+function doaTellX(s){try{if(!s||(typeof p3CnvOn==="function"&&p3CnvOn(s)&&s.lover))return"";const o=ownerOf(s);return o?": "+tellMarks(o):""}catch(e){return""}}
+/* EV-FACE-B-FIX-2 (RV-D-25 r2 FAIL 1, law 3 / 6 / 11): ONE Dọa tố đối thực face for every printer (j15 person card, j10 Cung nhân list), by the
+   road the tap really takes (jagacts3 threatServ wrapper): doaBlack(s) = the servant's own choice is on (p3CnvOn, the DEFAULT game) → j42 cnvBlackOpts:
+   she picks «Nghe lời» (= thành) or «Mặc kệ» by her own weights (stf2Pick; odds = stf2Share), and «Mặc kệ» rolls its odds: kept → nobody speaks,
+   missed → the threatener (ngươi) tells her master of the servant's affair: the servant's Chủ tin −BAL.ag.par3.cnv.black.caught.tin, a roll
+   caught.tgk to Tân Giả khố — NOTHING is told about HER (no «bẩm lại với chủ» there). Off → j10's own road (tmOdds + fear, refusal → tmRefuse tell). */
+function doaBlack(s){try{return !!(s&&s.lover&&typeof p3CnvOn==="function"&&p3CnvOn(s)&&typeof cnvBlackOpts==="function"&&ownerOf(s))}catch(e){return false}}
+function doaOdds(s){try{if(doaBlack(s))return stf2Share(s,cnvBlackOpts(s,S,ownerOf(s)),"obey");return tmOdds(S,s)+BAL.ag.know.tm.threat}catch(e){return 0}}
+function doaFailX(s){if(!s)return"";if(!doaBlack(s))return `${s.name} không chịu, có thể bẩm lại với chủ${doaTellX(s)}`;const X=BAL.ag.par3.cnv.black,o=ownerOf(s);
+ return `${s.name} mặc kệ lời dọa (giữ kín được: ${word(agOdd(cnvOd(X.ignore.o)))}), lộ thì ngươi mách ${NM(o)} chuyện đối thực của ${s.name}: ${(t=>t>0?`${s.name} thiện cảm với ${NM(o)} ${balSg(-t)}, `:"")(Math.min(X.caught.tin,Math.max(0,Math.round(+s.loyal||0))))/* RV-D-31: the real drop of s.loyal (j42 stfAp «tin» → jagstaff asAp → loyal, clamped at 0; none left → no piece, was «−10» at 0), named as her card shows it (jtin bondBars: another master's servant «Thiện cảm với <chủ>»); «Chủ tin» outside maid mode reads «Ta tin cậy» (j84) = s.tin, which does not move */}bị đày xuống Tân Giả khố: ${word(cnvOd(X.caught.tgk))}`}
+function bribeTellX(m){const on=typeof stf2On==="function"&&stf2On();return tellMarks(m,on?BAL.ag.ev.rel:tmB().oan,on?BAL.ag.ev.one:BAL.eff.j29.evBribeServ)}
+/* EV-FACE-RESCAN-2 (law 3 before the tap): every choice whose face promises «Tai mắt: ngỏ lời n người» (j1 statTxt("mat",v>0) — j7, j68e, j72 trades, jffav, jdh, roads w:{mat} …)
+   runs tmTry per person; a person who refuses may tell her master (tmRefuse: odds BAL.ag.know.tm.tell, thiện cảm -BAL.ag.know.tm.oan per report). ONE piece from BAL,
+   placed by ONE pass on the card's own option text (x / j67 / tr) at the end of the block that holds the promise, so no other piece is re-labelled:
+   inside «thành / được» → «kèm:» (rides on that block), else «kèm ngay:» (either way). Idempotent (TM_RISK_RE). */
+function tmRiskX(){return `ai không nhận có thể bẩm lại với chủ, ${tellMarks(null)}`}
+const TM_RISK_RE=/ai không nhận có thể bẩm lại với chủ/;
+function tmRiskAdd(str){if(typeof str!=="string"||!/Tai mắt: ngỏ lời \d/.test(str)||TM_RISK_RE.test(str)||!tmOn())return str;
+ const segs=str.split(/ · (?![^<]*>)/),LB=/^\s*(?:<[^>]+>)*\s*(được ngay|kèm ngay|ngay|tốn|thành|thắng|được|hỏng|bại|mất|kèm|rủi ro)\s*:/i;
+ const i=segs.findIndex(g=>/Tai mắt: ngỏ lời \d/.test(g));if(i<0)return str;let lab="";for(let k=i;k>=0;k--){const m=segs[k].match(LB);if(m){lab=m[1].toLowerCase();break}}
+ let j=segs.length;for(let k=i+1;k<segs.length;k++)if(LB.test(segs[k])){j=k;break}
+ const ride=/^(thành|thắng|được)$/.test(lab);segs.splice(j,0,`${ride?"kèm":"kèm ngay"}: <span class="r">${tmRiskX()}</span>`);return segs.join(" · ")}
+function tmRiskOpts(m){try{if(!m||!Array.isArray(m.opts)||!tmOn())return;for(const c of m.opts){if(!c||typeof c!=="object")continue;for(const f of ["x","j67","tr"]){let v;try{v=c[f]}catch(e){continue}const w=tmRiskAdd(v);if(w!==v)try{Object.defineProperty(c,f,{value:w,writable:true,configurable:true,enumerable:true})}catch(e){}}}}catch(e){}}
+(function(){const s0=showModal;showModal=function(){try{if(Q&&Q[0])tmRiskOpts(Q[0])}catch(e){}return s0.apply(this,arguments)}})();
 /* one try: the recruiter turns to the most promising person (by the same odds); that person decides */
 function tmTry(p,why){const C=tmCands(p);if(!C.length)return null;let best=null,bo=-1;for(const s of C){const o=tmOdds(p,s);if(o>bo){bo=o;best=s}}
  KN.stat.tmTry=(KN.stat.tmTry||0)+1;if(agTry(bo)){best.spyFor=key(p);try{if(typeof svTouch==="function"){const x=svTouch(p,best,"tm");if(x&&(p===S||ownerOf(best)===S))log(x)}}catch(e){}/* servant-trust (jsvt) */affAdd(best,p,BAL.relMS.bribe);KN.stat.tmOk=(KN.stat.tmOk||0)+1;if(p===S&&!quiet)try{log(`${best.name} (người hầu cung ${NM(ownerOf(best))}) nhận lời làm tai mắt cho ngươi.`)}catch(e){}return best}
  if(agSoft(bo)){if(p===S&&!quiet)try{agSoftTxt(S,"Cài tai mắt")}catch(e){}return null}
- const t=tmRefuse(p,best);if(p===S&&!quiet)try{log(`Ngỏ ý với ${best.name} (người hầu cung ${NM(ownerOf(best))}), nàng không nhận${t?" và còn bẩm lại với chủ":""}.`)}catch(e){}return null}
+ const t=tmRefuse(p,best);if(p===S&&!quiet)try{log(`Ngỏ ý với ${best.name} (người hầu cung ${NM(ownerOf(best))}), nàng không nhận${t?tmToldTxt(t).replace(/^, còn/," và còn"):""}.`)}catch(e){}return null}
 function tmLose(p,n){const L=taiMatRaw(p).sort((a,b)=>tmOdds(p,a)-tmOdds(p,b));for(let i=0;i<n&&i<L.length;i++)L[i].spyFor=null}
 function tmSync(p){if(!p||!tmOn())return;const c=Math.min(tmB().cap,taiMatRaw(p).length);
  if(p.tmMig==null){p.tmMig=1;const d=Math.max(0,(p.mat||0)-c);for(let i=0;i<d;i++)tmTry(p,"mig");KN.m&&(KN.m.as=null);p.mat=Math.min(tmB().cap,taiMatRaw(p).length);return}p.mat=c}
@@ -434,7 +480,7 @@ function tmPlace(p,n,min){n=Math.max(0,Math.round(+n||0));let have=matN(p);if(ha
 /* the most willing real person for an approach (deterministic: a card re-picks the same one at run time) */
 function tmBest(p){let b=null,bo=-1;for(const s of tmCands(p)){const o=tmOdds(p,s);if(o>bo||(o===bo&&s.sid<b.sid)){b=s;bo=o}}return b}
 function tmTake(p,s){if(!p||!s)return"";s.spyFor=key(p);KN.stat.tmOk=(KN.stat.tmOk||0)+1;const r=`${tmWho(s)} nhận làm tai mắt cho ${p===S?"ngươi":p.name}.`;if(p===S&&!quiet)try{log(r)}catch(e){}return r}
-function tmNo(p,s,t){t=t==null?tmRefuse(p,s):t;const f=tmFear(p,1);const r=`${tmWho(s)} không nhận làm tai mắt cho ${p===S?"ngươi":p.name}${t?", còn bẩm lại với chủ":""}.${f?" "+f+".":""}`;if(p===S&&!quiet)try{log(r)}catch(e){}return r}
+function tmNo(p,s,t){t=t==null?tmRefuse(p,s):t;const f=tmFear(p,1);const r=`${tmWho(s)} không nhận làm tai mắt cho ${p===S?"ngươi":p.name}${tmToldTxt(t)}.${f?" "+f+".":""}`;if(p===S&&!quiet)try{log(r)}catch(e){}return r}
 /* one approach to a given person (her odds = tmOdds, + bonus for a threat) → the person decides */
 function tmAsk(p,s,bonus){KN.stat.tmTry=(KN.stat.tmTry||0)+1;const o=tmOdds(p,s)+(bonus||0);if(agTry(o))return tmTake(p,s);/* OD ~17:35Z: a capped near-sure miss is soft (no report, no fear) */if(agSoft(o)){if(p===S&&!quiet)try{agSoftTxt(S,"Cài tai mắt")}catch(e){}return""}tmNo(p,s);return""}
 /* the j7 volunteer: a real servant of another palace whose own odds for her reach vol.min */
