@@ -1726,7 +1726,7 @@ Object.assign(BAL,{odb:{
  j22:{rlTop:55,rlTop_2:40,rlPregMismatch:70,odO:55,odO_2:60,odO_3:55,odO_4:70},
  j24:{rlFail:30,odO:35,rbKnown:15},
  j25:{odKidActs:70},
- j28:{rlRun:40,rlOk:60,rlOk_2:50,rlSeen:30,rlNewsAdd:35,rlTop:30,rbSeen:25},
+ j28:{rlRun:40,rlOk:60,rlSeen:30,rlNewsAdd:35,rlTop:30,rbSeen:25},
  j3:{rlHeirMonth:15,odO:30,letterUp:50/* F-ODDS-TYPED: «Trình lên Hoàng thượng» the love letter (j3): shown word + roll, was typed 50 */},
  j31:{betShot:50,congee:60/* F-ODDS-TYPED: «Đặt cược tay thiện xạ» / «Dâng cháo lên Hoàng thượng» (j31): shown word + roll, were typed 50 / 60 */,odX:40,odX_2:35,odX_3:40,odX_4:35,odX_5:40,odX_6:35,odX_7:30},
  j34:{rlEmpQueen:10,rbI:40,backer:55,sab:{base:40,tc:4,cap:90,maid:10}/* F-ODDS-TYPED: «Vận động người đỡ đầu» her + NPC (j34, was typed 55 ×3); sabotage odds = base + Tâm cơ/tc − maid (her loyal maid guards her), cap (was typed 40/4/90/10 in sabotage() and in the shown word) */},
