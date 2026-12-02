@@ -124,7 +124,8 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
   ['monthly plant wdFrame direct',/const x=wdFrame\(v,t\)/],
   /* PARITY-2 (RV-E2-66 #4 + law 11 scan) */['wdnt odds 50+eyes·5',/oddsCl\(50\+eyes/],['quốc-tang hặc punish 2',/quốc tang",2\)/],['find due 3+R(4)',/wk\(\)\+3\+R\(4\)/],['frame due 1+R(2)',/wk\(\)\+1\+R\(2\)/],
   ['guess wit 35',/witOf\(obs\)<35/],['frame item pr 30',/pr>=30/],['mind malice 50',/malice\|\|0\)>=50/],['hặc ghen 70 / weights',/g>=70|\.4\+h\/100/],['sell loyalty 50/40/3',/ag\.loyal:50\)-40\)\/3/],
-  ['NPC ngự tứ: no road (straight to npcTell)',/wdNtRemove\(p,x\.e,how\);const tl=npcTell/]];
+  ['NPC ngự tứ: no road (straight to npcTell)',/wdNtRemove\(p,x\.e,how\);const tl=npcTell/],
+  /* RV-E2-74 */['seen window 12',/wk\(\)-r\.w<=12/],['vượt-phẩm hặc punish 0',/vượt phẩm",0/]];
  const hits=T.filter(([n,re])=>re.test(src)||re.test(wb)).map(x=>x[0]);R.push({id:'typed',ok:hits.length===0,info:hits.length?'still typed / one-sided: '+hits.join('; '):'none left'});
  if(errs.length)R.push({id:'pageerror',ok:false,info:errs.slice(0,3).join(' | ')});
  let fail=0;for(const r of R){console.log((r.ok?'PASS ':'FAIL ')+r.id.padEnd(12)+' '+r.info);if(!r.ok)fail++}

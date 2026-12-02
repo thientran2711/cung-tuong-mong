@@ -201,7 +201,7 @@ function wdKnowAll(obs,p){/* obs learns the true P of p's worn items */const w=w
 function wdSee(obs,p,st,by,sure){if(!obs||obs===p)return;obs.wdSeen=obs.wdSeen||{};obs.wdSeen[wdKey(p)]={st,it:wdCur(p),w:wk(),by:by||"",sure:!!sure};if(sure)wdKnowAll(obs,p)}
 /* a CAUSE to accuse t: a recent remark or report about the outfit she still wears (it may be someone's wrong opinion) */
 function wdCause(obs,t){if(!obs||!t||obs===t)return null;if(obs===S){const k=wdKnownStatus(t);if(k&&k!=="ok")return{st:k,sure:true,by:"điều ngươi đã biết"}}
- const r=obs.wdSeen&&obs.wdSeen[wdKey(t)];if(r&&r.st!=="ok"&&wk()-r.w<=12&&r.it===wdCur(t))return r;
+ const r=obs.wdSeen&&obs.wdSeen[wdKey(t)];if(r&&r.st!=="ok"&&wk()-r.w<=BAL.eff.j92.wdSeenWk/* RV-E2-74 (law 4): was typed 12 */&&r.it===wdCur(t))return r;
  if(wdTang()&&wdFestItem(t)&&(obs===S?(typeof knows!=="function"||knows(t)):true))return{st:"tang",sure:true,by:"ai cũng thấy"};
  /* the rash and dim-witted go on their own guess */
  if(obs!==S&&witOf(obs)<BAL.eff.j92.wdGuessWit&&wdBelStatus(obs,t)!=="ok"&&traitsOf(obs).some(x=>/Kiêu ngạo|Nóng nảy|Đố kỵ|Ghen/.test(x)))return{st:wdBelStatus(obs,t),sure:false,by:"đoán chừng"};
@@ -292,7 +292,7 @@ function wdAccuse(a,t){const c=wdCause(a,t);const truth=wdStatus(t);const judge=
  if(!aRoll(oVP(a),a)){ap(a,{danh:BAL.eff.j92.danhWdAccuse_2});relAdd(a,t,BAL.eff.j92.wdAccuse_2);return `${A0} hặc ${T0} ${WD_ST_WORD[truth]}, ${judge} bỏ qua, chỉ dặn lần sau giữ ý. ${a===S?"Danh":wdNmC(a)+" Danh"} ${balSg(BAL.eff.j92.danhWdAccuse_2)}. `/* E2-J92-PARITY row 13: an NPC accuser's Danh is named too (law 3) */}
  relAdd(a,t,BAL.eff.j92.wdAccuse_3);ap(a,{danh:BAL.eff.j92.danhWdAccuseA});const w=wdOf(t);
  if(truth==="over"){const gone=[];for(const sl of ["tram","y"]){const e=w[sl],it=wdItem(e);if(it&&wdP(e,t)>wdPOf(t)&&!(it.nt&&e.own===wdKey(t))){gone.push(it.n);w[sl]=null;const k=wdDefault(t,sl);if(k)w[sl]={k,from:"base"}}}
-  punPlus(t,{danh:BAL.eff.j92.danhWdAccuse_3},()=>punish(t,"ăn mặc vượt phẩm",0/* NHẸ: sếp OD 26/11 ~05:55Z · review/home-way */));return `${A0} hặc ${T0} vượt phẩm: <span class="${t===S?"r":"g"}">thành</span>. ${gone.length?gone.join(", ")+" bị tịch thu. ":""}${wdNmC(t)} Danh ${balSg(BAL.eff.j92.danhWdAccuse_3)}. `}
+  punPlus(t,{danh:BAL.eff.j92.danhWdAccuse_3},()=>punish(t,"ăn mặc vượt phẩm",BAL.eff.j92.wdAccuseSevVp/* NHẸ = 0: sếp OD 26/11 ~05:55Z · review/home-way; RV-E2-74 (law 4): was typed 0 */));return `${A0} hặc ${T0} vượt phẩm: <span class="${t===S?"r":"g"}">thành</span>. ${gone.length?gone.join(", ")+" bị tịch thu. ":""}${wdNmC(t)} Danh ${balSg(BAL.eff.j92.danhWdAccuse_3)}. `}
  if(truth==="under"){ap(t,{danh:BAL.eff.j92.danhWdAccuse_4});return `${A0} hặc ${T0} ăn vận quá giản dị, làm mất thể diện hoàng gia: <span class="${t===S?"r":"g"}">thành</span>. ${wdNmC(t)} bị quở, Danh ${balSg(BAL.eff.j92.danhWdAccuse_4)}. `}
  punPlus(t,{danh:BAL.eff.j92.danhWdAccuse,sung:BAL.eff.j92.sungWdAccuse},()=>punish(t,"mặc đồ đỏ vàng giữa quốc tang",BAL.eff.j92.wdAccuseSev));return `${A0} hặc ${T0} mặc đồ đỏ vàng giữa quốc tang: <span class="${t===S?"r":"g"}">thành</span>. ${wdNmC(t)} Danh ${balSg(BAL.eff.j92.danhWdAccuse)}, ${sgOf(t,BAL.eff.j92.sungWdAccuse)}. `}
 A("vp","Hặc ăn mặc sai phẩm",{c:{},ok:(a,t)=>!!wdCause(a,t),o:a=>oWd(a),x:"cần nguyên cớ: đã nghe người nhận xét, hoặc tai mắt báo nàng mặc sai phẩm",f:(a,t)=>wdAccuse(a,t)});

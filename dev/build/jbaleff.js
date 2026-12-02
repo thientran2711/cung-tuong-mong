@@ -146,3 +146,5 @@ Object.assign(BAL.eff.j92,{wdNtSev:2,warnMat:6,warnWatch:15,clearSpend:25,clearT
    wdGuessWit = below this wit an observer only guesses her rank fit; wdFrameItemPr = least price of an own piece used to frame; wdMindMalice = malice that puts giá họa in an NPC mind menu;
    vpW = an NPC's «hặc sai phẩm» pull (ghen line, base + hostility/host + ghen/ghenDiv); sellLoy = sell % from the agent's loyalty (dflt with no agent, (loyal − base)/div). */
 Object.assign(BAL.eff.j92,{wdNtFind:50,wdNtFindMat:5,wdFindDue:[3,4],wdAccuseSev:2,wdFrameDue:[1,2],wdGuessWit:35,wdFrameItemPr:30,wdMindMalice:50,vpW:{ghen:70,base:.4,host:100,ghenDiv:150},sellLoy:{dflt:50,base:40,div:3}});
+/* RV-E2-74 (law 4 / law 11, values = the typed ones): wdSeenWk = tuần an NPC observer keeps a seen outfit fault as a cause to «hặc» (wdCause); wdAccuseSevVp = punishment level of a «hặc vượt phẩm» that lands (NHẸ = 0, owner OD 26/11 ~05:55Z). */
+Object.assign(BAL.eff.j92,{wdSeenWk:12,wdAccuseSevVp:0});
