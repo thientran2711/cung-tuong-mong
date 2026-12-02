@@ -16,3 +16,15 @@ Merge on LIVE 0f13127a = local rv13-nlp 30d3f653 (clean; dev/test files unchange
 Code read: the end block runs `if(on||mode==='end')` — with the default mode 'end' it ALWAYS clears Q, hides #modal, removes scene layers and render()s, also when the opening is not on and also when the loop ran out of `max` with a card still up. `idle` is measured AFTER that forced clean, so it is always true. The LIVE helper left a stuck card on screen (the caller then failed visibly).
 ### VERDICT: FAIL (1) → Foreman B (author archived)
 1. False idle (the very blind spot of the 07:27Z family ticket: «tests that never reach their checks … false PASS»). The shared pass must never report a life as passed when it did not pass it: (a) force-end ONLY the playable opening (selxDaysOn() true) — never hide / dequeue any other card; (b) when the loop ends at `o.max` with #modal / Q / a stage scene still up, or a forced clean removed anything that is not the opening, return `stuck:true` (+ the card title) and `idle:false`; (c) tut-replay and ton-exact assert `!stuck && idle` (exit 1 with the title) before their checks. Proof row for r2: my two probes above (stuck card → stuck:true idle:false; no-touch boot → stuck:true) + tut-replay 5/5 both devices + ton-exact N=8 both. Nit: tut-replay.js L14 has two waits in a row (600 + 1500), keep one.
+
+## REVIEW 1 r2 — test-newlife-pass db05d4d5 (B-NEWLIFE-1 session_01N1tNP5L9FCJYBmsHV6f3J6; fix of REVIEW 1)
+Merge on LIVE 0f13127a = **review/test-newlife-pass-rv13 afd0e999** (clean; 4 test/report files vs LIVE; ancestor = origin/main).
+| check | REVIEW 1 (c492ae23) | r2 |
+|---|---|---|
+| probe stuck card «Probe kẹt» | idle:true, card hidden, Q 0 | **stuck:true, idle:false, title «Probe kẹt», card still up, Q 1** ✔ |
+| probe no-touch boot | 150 taps, idle:true | **stuck:true, idle:false, title lists «Thân phận kiếp này …»** ✔ |
+| normal boot (tut-replay's) | idle:true, opening ended | taps 5, opening 'ended', idle:true, stuck:false ✔ |
+| tut-replay N=5 Fold / iPad | 5/5 / 5/5 | 5/5 / 5/5, errs [] ✔ |
+| ton-exact-scan N=8 Fold / iPad | 0 / 0 | PAY 0 · FREE 0 · NOTE 0 · errs [] rc 0 both ✔ |
+Code read: force-end only when selxDaysOn(); assertIdle exits 1 with the title; settle before «empty». Note (kept, not a fault): a non-opening card that is up WHILE the opening runs is cleared with the opening (by design, the opening re-pushes its day card).
+### VERDICT: ★ PASS → LB-1: LAND READY review/test-newlife-pass-rv13 afd0e999 (test-only; unblocks the 105-file migration seat, Foreman B 07:27Z ticket).
