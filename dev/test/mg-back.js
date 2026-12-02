@@ -9,12 +9,12 @@
    3 other callers, rules screen (before «Sẵn sàng»): ✕ → straight to the caller's own result with 0/10 (or its lose result), no confirm; Chải chuốt (nothing spent before the end) goes straight back
    4 other callers, during play: ✕ → the caller's own 0/10 result screen; ✕ on that result = its «Đã hiểu» (onDone runs once)
    5 no page errors. Prints the scan table (caller | screen | ✕ goes to | cost/stake effect). */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('playwright');const SA=require('./lib/s-ambient');/* KIT-MG-BACK: one ambient list + first-run screen lift (law 11) */const path=require('path');
 const URL0=process.argv[2]||'dev/index.html';const URL=/^(https?|file):/.test(URL0)?URL0:'file://'+path.resolve(URL0);
 const [VW,VH]=(process.argv[3]||'755x1000').split('x').map(Number);const SHOT=process.argv[4]||'';
 const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:VW,height:VH},deviceScaleFactor:SHOT?2:1});await require('./lib/veil').guard(p);const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
+ await p.goto(URL,{waitUntil:'domcontentloaded'});await SA.install(p);await SA.liftCovers(p);await p.waitForTimeout(2500);
  await p.evaluate(()=>{localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;Q.length=0;
   const m=document.getElementById('modal');if(m)m.hidden=true;S.suc=100;S.bac=999;S.ap=9;try{render()}catch(e){}
   const sleep=t=>new Promise(r=>setTimeout(r,t));
@@ -86,18 +86,18 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  console.log(JSON.stringify(cal));
  /* 6 free back before «Sẵn sàng» (rv-mg-back fixes 1+2): ✕ = closed, no confirm, S + khắc exactly as before the act began; 7 jsgame result ✕ asks first */
  const pre=await p.evaluate(async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));const R={};
-  const AMB=['pcx','log','logs','logSeq','stat','emp','where','roster','tb','knw','visit','emoSeen','__mkAt','__mkL','ag','nsM','hrec','adHap'];/* + B-KIT-D-5: S.ag = jagent NPC agents (their own day ticks), S.nsM / S.hrec = jnsieve news sieve month count + heard records (world clock), S.adHap = jagharm per-buổi happenings cache {b,L} (filled lazily by a render) — no spend of hers *//* ambient (the living world ticks on timers): chatter memory, log lines, dialog counter, the Emperor's walk, who is where */
+  const AMB=window.__SAMB;/* ambient fields: ONE list, dev/test/lib/s-ambient.js (chatter memory, log lines, the Emperor's walk, who is where, jmoodknow stamp, jnhv hall memo) */
   const SJ=()=>{const o=Object.assign({},S);AMB.forEach(k=>delete o[k]);return JSON.stringify([o,used])};/* S.pcx = ambient chatter memory; log lines aside */
   const pick=async(i)=>{await sleep(150);const m=Q[0];if(!m||!m.opts)return false;const ix=typeof i==='function'?m.opts.findIndex(i):i;if(ix<0)return false;chooseM(ix);await sleep(200);return true};
   /* the recipe picker (jwkr, KIT 28.13e) in front of the material dialog: tap the first open tile */
   const tile=async()=>{await sleep(200);const t=[...document.querySelectorAll('#modal [data-kwrgo]')].find(x=>!x.disabled);if(t){t.click();await sleep(250)}return !!t};
   const back=async()=>{const x=document.querySelector('#kg82 .kit-x[data-kitx=kgback]');if(!x)return 'noX';x.click();await sleep(300);return __cf()?'confirm':document.getElementById('kg82')?'open':'closed'};
   /* every S → living-person reference (law 6b): the same objects after the back, in the same places */
-  const REFS=()=>{const RV=new Set(rivals),out=[],seen=new Set();const walk=(o,d,pth)=>{if(!o||typeof o!=='object'||seen.has(o)||d>6)return;seen.add(o);if(RV.has(o)){out.push([pth,o]);return}for(const k in o)walk(o[k],d+1,pth+'.'+k)};for(const k in S)walk(S[k],1,k);return out};
+  const REFS=()=>{const RV=new Set(rivals),out=[],seen=new Set();const walk=(o,d,pth)=>{if(!o||typeof o!=='object'||seen.has(o)||d>6)return;seen.add(o);if(RV.has(o)){out.push([pth,o]);return}for(const k in o)walk(o[k],d+1,pth+'.'+k)};for(const k in S)if(!window.__SAMB.includes(k))walk(S[k],1,k);return out};/* ambient fields (lib/s-ambient: who is where, visitors) hold people that come and go on timers: not her references */
   const sp0=spend;let SPN=0;spend=function(){SPN++;return sp0.apply(this,arguments)};/* spend() moves the world (errands, NPC runners): it must not run before «Sẵn sàng» */
   const one=async(label,open,prep)=>{const r={};try{__clean();S.ap=9;S.suc=100;S.bac=999;used=0;Q.length=0;if(prep){prep();try{render()}catch(e){}await sleep(900)}await sleep(100);const s0=SJ(),f0=REFS();SPN=0;await open();await sleep(900);
     r.frame=!!document.getElementById('kg82')&&!!(kg82Box()&&kg82Box().querySelector('.kgr-go'));r.paid=SJ()!==s0;r.remembered=!!KG82.payOnGo;r.x=await back();if(r.x==='confirm')__no();await sleep(200);
-    r.spends=SPN;const f1=REFS();r.refs=f0.length+'/'+f1.length;r.refSame=f0.every(([p,o])=>f1.some(([q,x])=>q===p&&x===o));/* every reference held before is still the same living object (a visitor arriving meanwhile may add one) */
+    r.spends=SPN;const f1=REFS();r.refs=f0.length+'/'+f1.length;r.refSame=f0.every(([p,o])=>f1.some(([q,x])=>q===p&&x===o));if(!r.refSame)r.refLost=f0.filter(([p,o])=>!f1.some(([q,x])=>q===p&&x===o)).map(([p,o])=>p+':'+(o&&o.name)).slice(0,4);/* every reference held before is still the same living object (a visitor arriving meanwhile may add one) */
     r.same=SJ()===s0;if(!r.same){const [a,u0]=JSON.parse(s0);r.diff=Object.keys(S).filter(k=>!AMB.includes(k)&&JSON.stringify(S[k])!==JSON.stringify(a[k])).slice(0,6);r.used=[u0,used]}
     r.mg=S.mg;r.pend=!!window.__aaPend;r.ok=r.frame&&r.x==='closed'&&r.same&&!S.mg&&!r.pend/* nothing left pending: the next act is not blocked */&&r.spends===0&&r.refSame}catch(e){r.err=String(e.message||e)}R[label]=r};
   await one('jtd Tu đức (self)',async()=>{TDS.busy=false;S.mg=null;tdPlay("cong","self")});
@@ -143,7 +143,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  console.log('');
  const bad=f=>rows.filter(([l,r])=>!f(l,r)).map(([l,r])=>l+' '+JSON.stringify(r).slice(0,260));
  const XV=x=>x&&x.vis&&x.inView&&x.onTop&&x.n===1&&x.head&&x.label==='Quay lại';
- let B=bad((l,r)=>XV(r.x_rules)&&(!r.x_tut||XV(r.x_tut))&&XV(r.x_play)&&(XV(r.x_res2)||XV(r.x_res)));ok(!B.length,'1 one kit ✕ «Quay lại» in the header on rules / Hướng dẫn / play / result (every caller)',B);
+ let B=bad((l,r)=>XV(r.x_rules)&&(!r.x_tut||XV(r.x_tut))&&XV(r.x_play)&&(XV(r.x_res2)||XV(r.x_res)));/* KIT-MG-BACK: the FAIL text names the screen(s) whose ✕ fails (the 260-char cut hid it) */B=B.map(s=>{const l=s.split(' {')[0],row=rows.find(x=>x[0]===l);if(!row)return s;const r=row[1];const ks=['x_rules','x_play'].concat(r.x_tut?['x_tut']:[]).concat(XV(r.x_res2)||XV(r.x_res)?[]:['x_res','x_res2']);return l+' · '+ks.filter(k=>!XV(r[k])).map(k=>k+' '+(r[k]===undefined?'MISSING':JSON.stringify(r[k]))).join(' · ')+(r.err?' · err '+r.err:'')});ok(!B.length,'1 one kit ✕ «Quay lại» in the header on rules / Hướng dẫn / play / result (every caller)',B);
  B=bad((l,r)=>/Chải chuốt|Tu đức/.test(l)?(!r.cf_rules&&!r.after_rules.open):(!r.cf_rules&&r.after_rules.open&&r.after_rules.res));ok(!B.length,'3 rules ✕ → NO confirm → the caller\'s own give-up result at once (Chải chuốt, Tu đức: straight back, nothing spent)',B);
  B=bad((l,r)=>!r.cf_play&&r.after_play&&r.after_play.open&&r.after_play.res&&!r.after_play.run);ok(!B.length,'4 play ✕ → no confirm → the caller\'s own result screen, board stopped',B);
  B=bad((l,r)=>{const a=r.after_res2;return a&&(/khảo hạch/.test(l)?(a.open&&/Môn 2/.test(a.title)):!a.open&&(/(Tu đức|Nghiệm thân|mưu kế|Chải chuốt)/.test(l)||a.done.length===1))});ok(!B.length,'4 ✕ on the give-up result = its «Đã hiểu» (frame closes, onDone once; khảo hạch: the next subject)',B);

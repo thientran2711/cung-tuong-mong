@@ -27,7 +27,7 @@ const [VW,VH]=(process.argv[3]||'755x1000').split('x').map(Number);
    ['#kxcatch ghost 400ms','closing',ghost],['#kdaytc','before',async o=>{day();await sleep(150);o()}],['#kdaytc','after',async o=>{o();await sleep(200);day()}],
    ['#rtoast HELD (7.4)','before',async o=>{toast();await sleep(60);const t=document.getElementById('rtoast');if(!t){window.__noCard=(window.__noCard||0)+1;o();return}t.classList.add('karesult');RF.held=true;try{RF.front()}catch(e){}await sleep(150);o()}],
    ['#kupdline','after',async o=>{o();await sleep(200);line()}],['#ktbtoast','after',async o=>{o();await sleep(200);tb()}]];
-  const clean=async()=>{try{kg82Close()}catch(e){}document.querySelectorAll('body>*>.kmst').forEach(e=>e.parentElement.remove());document.querySelectorAll('#klife,#kmrew,#kdaytc').forEach(e=>e.remove());
+  const clean=async()=>{try{kg82Close()}catch(e){}document.querySelectorAll('body>*>.kmst').forEach(e=>e.parentElement.remove());document.querySelectorAll('#klife,#kmrew,#kdaytc,#kload').forEach(e=>e.remove());/* the first-run download screen #kload too (lib/s-ambient liftCovers would also TAP the day title this scan shows on purpose) */
    const t=document.getElementById('rtoast');if(t)t.classList.remove('on','karesult','kres-hold','kres-front');try{RF.held=false}catch(e){}try{kitCatchOff()}catch(e){}Q.length=0;md();await sleep(600)};
   const top=()=>{const x=document.querySelector('#kg82 .kit-x[data-kitx=kgback]');if(!x)return'no ✕';const r=x.getBoundingClientRect();const t=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
    return t&&(t===x||x.contains(t))?'':t?((t.id?'#'+t.id:t.tagName)+' '+String(t.className||'').slice(0,30)):'nothing'};
