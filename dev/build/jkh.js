@@ -59,7 +59,7 @@ function khLech(m,k,pre){k.dateOff=pre?"pre":"od";khStat("lech");const P=BAL.pre
  return m===S?`Trong cung xì xào: ${k.name} ${w}, ngày tháng lệch với sổ Kính sự phòng. `:(eyes(S)>=1?`Trong cung xì xào: ${k.name} của ${m.name} ${w}, lệch ngày trong sổ Kính sự phòng. `:"")}
 /* the NPC twin of the blood test when the child is an NPC's (accuser = an NPC): same truth rule, same bowl tricks */
 function khNgNpc(a,m,k){const N=BAL.ngh;const r=rtNgNpcRes(m,k,a,rtNgOil(a));khStat("lech_set");khStat("ng_set");const seen=eyes(S)>=N.seeMat;
- if(r.shown){khStat("lech_mix");return seen?`${a.name} tâu xin nghiệm máu cho ${k.name} của ${m.name}; máu hòa, ${a.name} mang tội vu cáo. `:""}
+ if(r.shown){khStat("lech_mix");return ""/* E2-BACKLASH-PARITY: jroute rtNgBack printed the named line (who lost what) */}
  khStat(r.truth?"lech_oan":"lech_lo");if(r.truth)khStat("ng_oan");
  return `<span class="r">${m.name}: trích huyết nghiệm thân, máu ${k.name} không hòa. Nàng bị trị tội.</span>${r.truth&&eyes(S)>=N.oilMat?` Tai mắt báo: bát nước đã bị ${a.name} nhỏ dầu.`:""} `}
 /* F5 (owner Q3 18:17Z): a 'lệch sổ' birth is a TRUE fact in the mother's ledger (weight BAL.preT.lsW), for her and every NPC, so evidence on it can

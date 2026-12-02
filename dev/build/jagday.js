@@ -445,7 +445,8 @@ function agShNpc(p,d){if(!agShOn()||!p||p.vid==null||!p.t||p.t[0]!=="v")return 1
  if(here&&typeof agWalkShort==="function"&&agWalkShort(R,id,p.kh,k1-p.kh+1,p.pl,t,p.kh-1)>0)here=false;/* DEED WALKS: still on her road there (a deed / binding just before) = not home to receive */
  if(here&&agK1(p)>=J95.KH){/* the spilled part (review ag-all-2 r2 B3): the next buổi's record does not exist yet, so read her own day plan for that buổi */
   try{const nb=(S.buoi||0)+1;const sl=nb<4?agDaySlot(id,nb):null;if(sl&&sl.pl&&sl.pl!==p.pl)here=false}catch(e){}}
- let c="dec";if(here){const ho=Math.max(0,hostility(t,d))/BAL.ag.wit.hoD;try{c=mindPick([["rec",A.rec],["dec",A.dec*ho]].filter(x=>x[1]>0),t)||"rec"}catch(e){c="rec"}}
+ let c="dec";if(here){const ho=Math.max(0,hostility(t,d))/BAL.ag.wit.hoD;try{c=mindPick([["rec",A.rec],["dec",A.dec*ho]].filter(x=>x[1]>0),t)||"rec"}catch(e){c="rec"}
+  try{if(c!=="rec"&&typeof hgMustOf==="function"&&hgMustOf(d,p.why||""))c="rec"}catch(e){}/* law 1 (RV-E2-34 4): nobody turns the Hoàng hậu / an order away (jhguest hgMustOf, the same rule at her door) */}
  if(c==="rec"){for(let q=p.kh;q<=k1;q++)row[q]=[p.pl,"ag_with",ledgerId(d),p.act||""];AGD.stat.shNpc=(AGD.stat.shNpc||0)+1;return 1}
  AGD.stat[here?"shDec":"shAway"]=(AGD.stat[here?"shDec":"shAway"]||0)+1;return AGTALK.has(p.k)?0:1}
 (function(){const l0=agLand;agLand=function(p,seen){try{if(p&&!p.drop&&!p.gone&&!p.sh){p.sh=1;const d=agDoer(p);if(!agShNpc(p,d)){p.drop=1}}}catch(e){agdErr("shNpc",e)}return l0.apply(this,arguments)}})();

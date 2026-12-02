@@ -109,15 +109,15 @@ function vlGradeOdds(p,m){const G=WD_GRADE,k5=vlCraftOut(p,m,5),lo=vlG({k:k5});c
  return `chơi 5 phần: ${G[lo]}, đáng ${itm(k5).pr} bạc${N.length?" · "+N.join(" · "):""}${cap<3?` · cao nhất ${G[cap]}`:""}`}
 /* buy at Nội vụ phủ: her own phẩm (and plain sa), phẩm known */
 function vlNvpList(p){const P=Math.min(8,wdPOf(p));const L=[vlKey(P,0),vlKey(P,1),vlKey(P,2)];if(P>0)L.unshift(vlKey(0,0));return L}
-function vlBuyNvp(p,k){const pr=itm(k).pr;if((p.bac||0)<pr)return"";ap(p,{bac:-pr});vlGain(p,k,{from:"nvp",giver:"Nội vụ phủ",known:"Nội vụ phủ cấp theo phẩm"});return `${NMc(p)} đặt ở Nội vụ phủ ${itm(k).n}: Bạc -${pr}. `}
+function vlBuyNvp(p,k){const pr=itm(k).pr;if((p.bac||0)<pr)return"";ap(p,{bac:-pr});vlGain(p,k,{from:"nvp",giver:"Nội vụ phủ",known:"Nội vụ phủ cấp theo phẩm"});return lwOf(p,`${NMc(p)} đặt ở Nội vụ phủ ${itm(k).n}: Bạc -${pr}. `)}
 /* buy outside: any phẩm near hers, cheaper, phẩm unknown, the errand may leak */
 function vlOutList(p){const P=Math.min(8,wdPOf(p));const L=[];const seen={};for(const d of [-1,0,1,2])for(const g of [0,1]){const q=cl(P+d,0,8);const k=vlKey(q,g);if(!seen[k]){seen[k]=1;L.push(k)}}return L.slice(0,6)}
 function vlOutPrice(k){return Math.max(1,Math.round(itm(k).pr*VL.outX))}
 function vlAgent(p){try{const a=typeof wdAgent==="function"?wdAgent(p):null;if(a)return a}catch(e){}return p.maid&&(p.maid.loyal||0)>=BAL.loy.low?p.maid:null}
 function vlLeak(p,ag){return cl(VL.outRisk+(nv(ag,"agentLeak"))-(ag&&(ag.loyal||0)>=BAL.loy.deep?5:0),2,60)}
 function vlBuyOut(p,k){const ag=vlAgent(p);const pr=vlOutPrice(k);if(!ag||(p.bac||0)<pr)return"";ap(p,{bac:-pr});vlGain(p,k,{from:"ngoai",giver:""});
- let r=`${NMc(p)} sai ${ag.name} lén mua ${itm(k).n} ngoài cung: Bạc -${pr}. `;
- if(roll(vlLeak(p,ag))){ap(p,{danh:-VL.outDanh});r+=`<span class="r">Chuyện lộ ra: cả cung xì xào ${p===S?"ngươi":p.name} lén mua đồ ngoài cung.</span> Danh -${VL.outDanh}. `;if(p!==S)try{newsAdd(p,"wd",`${NMc(p)} sai người lén mua mạng che mặt ngoài cung.`)}catch(x){}}
+ let r=lwOf(p,`${NMc(p)} sai ${ag.name} lén mua ${itm(k).n} ngoài cung: Bạc -${pr}. `);
+ if(roll(vlLeak(p,ag))){ap(p,{danh:-VL.outDanh});r+=lwOf(p,`<span class="r">Chuyện lộ ra: cả cung xì xào ${p===S?"ngươi":p.name} lén mua đồ ngoài cung.</span> Danh -${VL.outDanh}. `);if(p!==S)try{newsAdd(p,"wd",`${NMc(p)} sai người lén mua mạng che mặt ngoài cung.`)}catch(x){}}
  return r}
 /* ask a bestowal: Hoàng hậu (when she is not the asker) or Thái hậu; odds by their favour */
 function vlGivers(p){const L=[];try{const q=queenP();if(q&&q!==p&&q.alive!==false)L.push({k:"hh",n:"Hoàng hậu",o:oddsCl(Math.min(VL.askHH+(p.hh||0)/2,90))})}catch(e){}if(!S.thDead)L.push({k:"th",n:"Thái hậu",o:oddsCl(Math.min(VL.askTH+(p.th||0)/2,90))});return L}

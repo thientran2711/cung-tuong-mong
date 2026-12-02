@@ -395,12 +395,14 @@ function k3Shell(){try{if(window.COOPW&&COOPW.ctx)return;/* co-op thin: the othe
  /* owner 16/11 (Q6): wide / landscape (two-page spread) shows the room button too, always; one-page view hides it only on her own room's page
     (review/home-way, owner OD 26/11 ~04:25Z: away from home, the place painting included, it is ALWAYS there: her way home) */
  const away=!!(alive&&typeof homeWay==="function"&&(homeWay()||{at:1}).at===0);
- if(rb){rb.hidden=!alive||(on&&K3SH.home&&!pop&&!away);rb.classList.toggle("hwaway",away)}
+ if(rb){/* F-PSYNC-2 r2: no way home (homeNoWay: unplaced / servant / Kính sự / lãnh cung) = the plaque exists ONLY where its tap really changes the screen: the one-page view while a tab / card page covers her room (k3Home brings the room page back; NOT on the Dư đồ tab: k3Home leaves the map panel up = dead tap, F-RV9); on the spread and on her room page it would do nothing = hidden */
+ const noWay=!away&&typeof homeNoWay==="function"&&homeNoWay(),unp=typeof homeUnplaced==="function"&&homeUnplaced();
+ rb.hidden=!alive||unp||(noWay?!(on&&(pop||(!K3SH.home&&(typeof tab==="undefined"||tab!=="go")))):(on&&K3SH.home&&!pop&&!away));rb.classList.toggle("hwaway",away)}
  document.querySelectorAll("#tabs [data-tab]").forEach(b=>b.classList.toggle("k3dim",on&&K3SH.home&&!pop))}catch(e){console.error("k3Shell",e)}}
 window.k3Shell=k3Shell;
 /* the top-bar «Về phòng» (review/home-way): away = the walk to HER OWN room (homeWay / homeGo, jplrule: «Về phòng · N khắc»), then her room's page;
    at home = her room's page (the one-page view's way back from a tab). Never «Về <the place she is at>» (owner OD 26/11 ~04:25Z). */
-function k3RoomTap(){try{const w=typeof homeWay==="function"?homeWay():null;if(w&&!w.at){if(!homeGo())return}}catch(e){console.error("k3RoomTap",e);return}k3Home()}
+function k3RoomTap(){try{if(typeof homeUnplaced==="function"&&homeUnplaced())return;const w=typeof homeWay==="function"?homeWay():null;if(w&&!w.at){if(!homeGo())return}}catch(e){console.error("k3RoomTap",e);return}k3Home()}
 window.k3RoomTap=k3RoomTap;
 function k3Home(){K3SH.home=true;try{if(typeof popIdx!=="undefined"&&popIdx!=null){popIdx=null;if(typeof renderStage==="function")renderStage()}}catch(e){}const pw=$$("popw");if(pw&&pw.children.length)pw.innerHTML="";k3Shell();setTimeout(()=>{try{window.j59lay&&j59lay();typeof kitFloorFit==="function"&&kitFloorFit()}catch(e){}},30)}
 window.k3Home=k3Home;

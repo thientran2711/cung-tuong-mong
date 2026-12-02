@@ -115,16 +115,19 @@ function ptMine(){return ptZ().filter(a=>a.by==="me"&&!a.back)}
    jptime keeps only the READER API (PTIME.away / news / mine / orders / ordWhen / answer / waitOk / wait). It registers the kit status icon "tin"
    ONLY when MAIN's jerr (errIcon) is not in the build, ONCE at boot (never on render), so it can never overwrite MAIN's panel. The fallback panel
    is a kit info panel spec (kitPanel facts + opts, §77.1 / §9), the same shape as jerr's errPanel. */
+/* the deadline's words (law 3, RV-E2-60 item 2 sweep): what really happens = «Từ chối» with ITS cost (OD L1916), the cost in the words of its card row
+   (jsummon smLateCost, cached on the order); one source for the 信 panel, the jerr tin panel and the once-card */
+function ptLateTxt(o){let c="";try{if(o&&typeof smLateCost==="function"&&typeof smOn==="function"&&smOn()){if(o.lateC==null)o.lateC=smLateCost(o)||"";c=o.lateC}}catch(e){}return `quá hạn coi như Từ chối${c?` (${c})`:""}`}
 function ptOrdN(){return S&&Array.isArray(S.ordQ)?S.ordQ.length:0}
 /* jerr runs inside an IIFE (errIcon is private): its exported state window.ERR marks it in the build */
 function ptErrOwn(){try{return typeof errIcon==="function"||!!(window.ERR&&typeof window.ERR==="object")||(!ptIconSet&&typeof kitStatusIcon!=="undefined"&&typeof kitStatusIcon.has==="function"&&kitStatusIcon.has("tin"))}catch(e){return false}}
 function ptPanel(){const N=ptNews(),W=ptMine();const facts=[];const OQ=S&&Array.isArray(S.ordQ)?S.ordQ.slice():[];let subj=null;
- for(const o of OQ)facts.push(`${o.byNm} ${ptOrdIs(o)?"có lệnh cho ngươi":"có lời nhờ"}${o.title&&!/^Lệnh của /.test(o.title)?": "+o.title:""}, trả lời trước ${ptWhen(o.due)}; quá hạn coi như từ chối.`);
+ for(const o of OQ)facts.push(`${o.byNm} ${ptOrdIs(o)?"có lệnh cho ngươi":"có lời nhờ"}${o.title&&!/^Lệnh của /.test(o.title)?": "+o.title:""}, trả lời trước ${ptWhen(o.due)}; ${ptLateTxt(o)}.`);
  for(const a of N){const r=a.rep||{},pp=ptPerson(a.a||{});if(!subj)subj=pp;ptRepRows(r,a.nm,pp,!!pp&&pp===subj).forEach(x=>facts.push(x));a.read=1}
  for(const a of W){if(!subj)subj=ptPerson(a.a||{});facts.push(`${a.nm} đang ${a.lbl||"đi việc"} · về ${ptWhen(a.due)}.`)}
  if(!facts.length)facts.push("Không có ai đang đi việc.");
  if(!subj&&OQ.length)try{subj=typeof isSrv==="function"&&isSrv()?srvM():null}catch(e){}
- const opts=OQ.map(o=>({n:ptOrdIs(o)?"Nghe lệnh":"Xem lời nhờ",x:`kèm: trả lời trước ${ptWhen(o.due)}, quá hạn coi như từ chối`,fx:{},go:()=>{setTimeout(()=>ptOrdOpen(o),0)}}));
+ const opts=OQ.map(o=>({n:ptOrdIs(o)?"Nghe lệnh":"Xem lời nhờ",x:`kèm: trả lời trước ${ptWhen(o.due)}, ${ptLateTxt(o)}`,fx:{},go:()=>{setTimeout(()=>ptOrdOpen(o),0)}}));
  if(ptWaitOk()){const K=ptNext();opts.push({n:"Đợi tin",x:`tốn: ${Math.max(1,K-ptNow())} khắc (ngồi chờ đến ${ptWhen(K)}) · thành: biết tin khi người được sai trở về`,fx:{},go:()=>{setTimeout(()=>ptWait(),0)}})}
  const sp={title:OQ.length?"Lệnh và tin chờ":"Tin chờ người sai đi",facts,opts};
  /* the subject = the person the panel is about (away / back / the master who gave the order), never an unrelated figure */
@@ -430,9 +433,9 @@ function ptErrGo(er,kind,half){er.acc=1;S.srv.sent={k:er.k,n:er.n,until:bid(),do
 function ptErrCard(){if(!isSrv()||!S.srv)return null;const er=S.srv.err;if(!er||er.none||er.acc)return null;const m=srvM();if(!m)return null;const kind=ptErrKind(er),X=BAL.eff.j42.srvErrandDone_2,P=BAL.ptime;
  const nv=er.v!=null?` · ${m.name} thêm thân với người nhận quà`:"";
  return{t:`<p>${m.name} sai ngươi: ${er.n}.</p><p class="past">Việc vô hại, không có gì để mách lẻo.</p>`,who:pv(m),o:[
-  {n:"Giúp hết lòng",fx:{},x:ptRecvRow(kind,null,`công lao +${X}${nv}`,"",ptRecvN(er.k,kind,0)),go:()=>ptErrGo(er,kind,0)},
-  {n:"Giúp qua loa",fx:{tin:-P.errHalfTin},x:ptRecvRow(kind,null,`công lao +${X}${nv}`,"",ptRecvN(er.k,kind,1)),go:()=>ptErrGo(er,kind,1)},
-  {n:"Từ chối",fx:{tin:-P.errRefuse},x:"không tốn khắc",go:()=>{er.none=1;log(`Ngươi thoái thác việc ${m.name} sai.`)}}]}}
+  {n:"Giúp hết lòng",rs:0,fx:{},x:ptRecvRow(kind,null,`công lao +${X}${nv}`,"",ptRecvN(er.k,kind,0)),go:()=>ptErrGo(er,kind,0)},
+  {n:"Giúp qua loa",rs:1,fx:{tin:-P.errHalfTin},x:ptRecvRow(kind,null,`công lao +${X}${nv}`,"",ptRecvN(er.k,kind,1)),go:()=>ptErrGo(er,kind,1)},
+  {n:"Từ chối",rs:2,fx:{tin:-P.errRefuse},x:"không tốn khắc",go:()=>{er.none=1;log(`Ngươi thoái thác việc ${m.name} sai.`)}}]}}
 function ptErrFrame(){if(!ptOn()||!isSrv()||!S.srv||S.dead)return false;const er=S.srv.err;if(!er||er.none||er.acc||er.pop)return false;const m=srvM();if(!m)return false;er.pop=1;return !!ptOrdAdd("err",{},"Việc chủ sai",m)}
 (function(){try{if(typeof srvCards!=="function")return;const s0=srvCards;srvCards=function(){const X=s0.apply(this,arguments);try{if(ptOn()&&S.srv&&S.srv.err&&!S.srv.err.none&&!S.srv.err.acc){ptErrFrame();
    /* E2-SIMPLIFY-B (law 2 «NO MULTI-STEP CHAINS», «no extra confirm after picking»): the Phận sự row IS her answer «Giúp hết lòng» — ONE tap = walk + the errand
