@@ -35,7 +35,7 @@ const [,,URL,OUT,SIZES]=process.argv;fs.mkdirSync(OUT,{recursive:true});const sl
     if(j<0){await sleep(700);continue}log.push(st.t[j]);const h=await p.evaluateHandle(j=>window.__tpB[j],j);await rt.tap(h,{screen:'title',label:st.t[j]});await sleep(900)}
    return {ok:false,log}};
   let started=false;
-  const fresh=async()=>{if(!started){const r=await tapStart();res.start=r;started=r.ok}await p.evaluate(()=>{SLOT=3;/* each case starts with no person card up (the previous case's focus card is closed, as her ✕ would) */try{if(typeof DF==='object'&&DF&&DF.F){const o=DF.F;DF.F=null;DF.tk=null;DF.p=null;o.destroy()}}catch(e){}popIdx=null;
+  const fresh=async()=>{if(!started){const r=await tapStart();res.start=r;started=r.ok;if(started){const R=require('./lib/roulette');R.assertIdle(await R.passNewLifePopups(p,{max:80}),'temper-perception')}/* the REAL-tap start ends at the first life card: the shared pass takes the entry cards and ends the playable opening (cases ran inside it: i:-1) */}await p.evaluate(()=>{SLOT=3;/* each case starts with no person card up (the previous case's focus card is closed, as her ✕ would) */try{if(typeof DF==='object'&&DF&&DF.F){const o=DF.F;DF.F=null;DF.tk=null;DF.p=null;o.destroy()}}catch(e){}popIdx=null;
    Q.length=0;const m=document.getElementById('modal');if(m)m.hidden=true;for(let i=0;i<3;i++){try{nextBuoi()}catch(e){}Q.length=0}
    Q.length=0;m.hidden=true;const w=document.getElementById('dawn');if(w){w.hidden=true;w.innerHTML='';w.classList.remove('on')}document.body.classList.remove('kbk-open');
    const t=document.getElementById('rtoast');if(t)t.classList.remove('on');S.mood.v=0;S.emo=null;S.tp=null;S.confined=0;S.suc=100;render()});await sleep(600)};

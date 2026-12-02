@@ -13,14 +13,8 @@ const out=o=>console.log(JSON.stringify(o));
   await p.goto(BASE,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof deser==='function',null,{timeout:300000});await p.evaluate(()=>{const k=document.getElementById('kload');if(k)k.remove()});await p.addStyleTag({content:'#kroul,#kroulw,.kroul{display:none!important}'});await p.waitForTimeout(800);return p}
  async function newLife(p,slot){await p.evaluate(s=>{SLOT=s;window.__forceOrigin='tt';document.getElementById('title').hidden=true;start();showModal()},slot||1);
   /* the entry cards (Tiền truyện, Tuyển chọn, Nhập cung, Mệnh truyện) are queued a moment after start() (Luân hồi waits for the figures): wait for them, then tap them away */
-  await p.waitForFunction(()=>Q.length>0,null,{timeout:30000}).catch(()=>{});await tapEntry(p)}
+  await p.waitForFunction(()=>Q.length>0,null,{timeout:30000}).catch(()=>{});{const R=require('./lib/roulette');R.assertIdle(await R.passNewLifePopups(p,{max:80}),'tutorial')}/* ONE shared new-life pass (lib/roulette): entry cards + the playable opening ended, stuck = exit 1 */}
  /* tap the entry cards away like a player: a button inside #modal / .kmov / .kmend (never the tour card); stops when nothing is left for 2 s */
- async function tapEntry(p){let idle=0;for(let t0=Date.now();Date.now()-t0<60000&&idle<3;){await p.waitForTimeout(700);
-   const hit=await p.evaluate(()=>{const vis=x=>x.getBoundingClientRect().width>0&&!x.closest('#ktut,#ktip,#tabs');const bs=[...document.querySelectorAll('#modal button,.kmov button,.kmend,.kbtn.main')].filter(vis);
-    for(const re of [/^Nhận thân phận/,/Cúi đầu/,/^(Tạ ơn|Theo ma ma|Vào cung|Đã hiểu|Tiếp theo|Tiếp)/,/Đóng|Lui|^✕$/]){const o=bs.find(x=>re.test(x.textContent.trim()));if(o){o.click();return 1}}
-    const o=bs.find(x=>x.classList.contains('kopt')||x.classList.contains('main'));if(o){o.click();return 1}
-    return Q.length||!document.getElementById('modal').hidden?1:0});
-   idle=hit?0:idle+1}}
  const shot=(p,n)=>p.screenshot({path:`${OUT}/${TAG}-${n}.jpg`,type:'jpeg',quality:82});
  const metrics=p=>p.evaluate(()=>{const R=e=>{if(!e||e.hidden)return null;const r=e.getBoundingClientRect();return r.width?{x:Math.round(r.left),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height),b:Math.round(r.bottom),r:Math.round(r.right)}:null};
   const card=R(document.querySelector('#ktut .ktut-card')),hole=R(document.querySelector('#ktut .ktut-hole'));const s=KTUT_STEPS[KTUT.step]||{};
@@ -33,9 +27,14 @@ const out=o=>console.log(JSON.stringify(o));
  if(modes.includes('tour')){const p=await page(true);await newLife(p,1);
   if(!await until(p,()=>KTUT.on&&!document.getElementById('ktut').hidden,20000)){fail('tour did not start',await p.evaluate(()=>({q:Q.map(m=>m.t),busy:KTUT.busy(),fresh:KTUT.fresh,rec:KTUT.rec,opt:OPT.tut,wd:navigator.webdriver,tf:localStorage.getItem('hclh-tut-test'),tutTour:S.tutTour,title:document.getElementById('title').hidden,ask:KTUT.ask})));await shot(p,'fail');await b.close();process.exit(1)}
   for(let n=1;n<=14;n++){await p.waitForTimeout(1700);const m=await metrics(p);if(m.step<0)break;
+   if(!m.card){fail('tour card missing',{id:m.id,step:m.step});await shot(p,'nocard');break}/* r2: a step with no card on screen is a FAIL, never a crash */
    await shot(p,String(n).padStart(2,'0')+'-'+m.id);out({TAG,...m});
    if(!m.inView)fail('card out of view',{id:m.id});if(m.overflowX)fail('overflowX',{id:m.id});if(m.cut)fail('cut text',{id:m.id});if(m.interact&&m.overlap)fail('card over the tap target',{id:m.id});
-   if(m.id==='thu'){const h=m.hole;await p.mouse.click(h.x+h.w*.7,h.y+h.h/2);await until(p,()=>KTUT_STEPS[KTUT.step].id!=='thu',20000);continue}
+   if(m.id==='thu'){const h=m.hole;if(!h){fail('try step: no lit card',{id:m.id});break}await p.mouse.click(h.x+h.w*.7,h.y+h.h/2);
+     /* r2 (B-KIT-D-6, JOB H): since the tiered choices (START_CORE law 2: one act = Nhẹ · Vừa · Nặng) a tap on most act cards opens its tier frame first; the tour
+        waits for the act's result (its card steps aside while the frame is up) — the player then taps a tier: the test does the same (real tap, first tier) */
+     if(!await until(p,()=>KTUT_STEPS[KTUT.step].id!=='thu',2500)){const ob=await p.$('#modal:not([hidden]) .opts button.ka.kopt');if(ob){out({TAG,tierFrame:await p.evaluate(()=>Q[0]&&Q[0].t)});await ob.click()}}
+     if(!await until(p,()=>KTUT_STEPS[KTUT.step].id!=='thu',20000))fail('try step: the tour did not go on after the act',{q:await p.evaluate(()=>Q.map(m=>m.t))});continue}
    if(m.id==='chao'){/* the 4 intro pages "Game này chơi gì" */for(let pg=1;pg<=4;pg++){const s2=await metrics(p);await shot(p,'00-intro-'+pg);out({TAG,intro:pg,sub:s2.sub,inView:s2.inView,cut:s2.cut});if(!s2.inView)fail('intro page out of view',{pg});
      if(!new RegExp('trang '+pg+'/4').test(s2.sub||''))fail('intro page number',{pg,sub:s2.sub});if(pg<4){await p.evaluate(()=>document.querySelector('#ktut [data-ktut=next]').click());await p.waitForTimeout(900)}}}
    const st=m.step;await p.evaluate(()=>{const b=document.querySelector('#ktut [data-ktut=next]');if(b)b.click()});
@@ -83,7 +82,7 @@ const out=o=>console.log(JSON.stringify(o));
   /* the cards arrive a moment after the load (Q empty at the click), so keep tapping until the ask shows or 25 s pass */
   const askUp=()=>p.evaluate(()=>{const k=document.getElementById('ktut');return !!k&&!k.hidden&&!!document.querySelector('#ktut [data-ktut=yes]')});
   /* the saved sổ is still inside its entry (week 1), so the load replays the cards: Tiền truyện, Tuyển chọn, Nhập cung (kit scene: 'Tạ ơn'), Mệnh truyện. Tap them away like a player (a button inside #modal / .kmov / .kmend, never the tour card) */
-  await tapEntry(p);
+  {const R=require('./lib/roulette');R.assertIdle(await R.passNewLifePopups(p,{max:80}),'tutorial')}
   const asked=await until(p,()=>{const k=document.getElementById('ktut');return !!k&&!k.hidden&&!!document.querySelector('#ktut [data-ktut=yes]')},15000);await p.waitForTimeout(800);await shot(p,'so-cu-hoi');
   const st=await p.evaluate(()=>({loaded:!!S&&S.tuan===1,name:S&&S.name,on:KTUT.on}));out({TAG,old:st,asked});if(!asked||!st.loaded||st.on)fail('old sổ');
   await p.evaluate(()=>document.querySelector('#ktut [data-ktut=no]').click());await p.waitForTimeout(1500);
