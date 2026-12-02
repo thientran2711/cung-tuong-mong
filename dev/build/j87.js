@@ -237,7 +237,7 @@ const KBK_WORLD=/(thế lực|Kho lúa|kho lúa|^Sớ|triều đình|Triều đ�
    person, Danh/Sức/Bạc/Đức… → her own page). The numbers of the page's relation table equal the sum of the entries (a small
    "chuyện nhỏ khác" entry carries what no line explained). Card promise text is never an entry. */
 const WKE_NAME="[A-ZÀ-ỸĐ][\\p{L}]*(?: [A-ZÀ-ỸĐ][\\p{L}]*){0,3}";
-const WKE_TOK=kRx("(?<![\\p{L}\\d])((?:Thái hậu|Hoàng hậu|phi tần|các phi tần|mọi phi tần|kẻ khác|người khác|"+WKE_NAME+")\\s+)?(Sủng(?: của "+WKE_NAME+")?|quý ngươi|quý ta|thiện cảm|oán ngươi|oán ta|ghen|Danh|Sức|Bạc|Đức|Tai mắt|Ân tình|Tài|Sắc|Tâm cơ)\\s+(-?\\d+\\s*(?:→|->)\\s*-?\\d+|[+\\-−]\\d+)(?![\\d])","gu");
+const WKE_TOK=kRx("(?<![\\p{L}\\d])((?:Thái hậu|Hoàng hậu|phi tần|các phi tần|mọi phi tần|kẻ khác|người khác|"+WKE_NAME+")\\s+)?\\u2063?(Sủng(?: của "+WKE_NAME+")?|quý ngươi|quý ta|thiện cảm|oán ngươi|oán ta|ghen|Danh|Sức|Bạc|Đức|Tai mắt|Ân tình|Tài|Sắc|Tâm cơ)\\s+(-?\\d+\\s*(?:→|->)\\s*-?\\d+|[+\\-−]\\d+)(?![\\d])","gu");
 const WKE_CARD=new RegExp(String.raw`(^|\s)·\s*(kèm(?: ngay)?|thành|hỏng)\s*:|\b@@ODDS@@\s*·|ai gặp ta cũng nhìn|\(thẻ [^)]*\)|chọn món trong rương|Dùng được ở thẻ|^Xem sổ thị tẩm|Sổ thị tẩm:`.replace("@@ODDS@@","(?:"+KIT_ODDS_ALT+")"));
 function wkeDelta(v){v=String(v).replace(/−/g,"-");const m=/^(-?\d+)\s*(?:→|->)\s*(-?\d+)$/.exec(v);return m?+m[2]-+m[1]:parseInt(v,10)}
 function wkeNorm(h){return kpMapText(String(h||""),s=>s.replace(/\b(Thái hậu|Hoàng hậu)\s+(?=[+\-−]\d)/g,"$1 thiện cảm "))}
@@ -250,12 +250,17 @@ function wkeTokens(html,people,nodup){const out=[];const TH=S.thO||{kind:"th"};
      numbers (jffav nTxt, realN …); LIVE read the bare «Sủng» as Hoàng thượng → ta and the bare stat as hers («Tiết Tri Ý, Hoàng thượng để tâm đến ta hơn. Sủng +1.») */
   const lead=pre?null:(()=>{const c=s.slice(0,m.index).split(/[.;!?]/).pop();const q=kRx("(?:^|[\\s>(])("+WKE_NAME+"|Ngươi|ngươi)\\s*:\\s*(?:[^:]*?)$","u").exec(c);if(!q)return null;
    const n=q[1];if(/^ngươi$/i.test(n))return "me";const e=pers(n);return e===S?"me":e||null})();
-  if(/^Sủng/.test(lab)){const o=/^Sủng của (.+)$/.exec(lab);if(o){who=byName(o[1]);if(who===S)who="me"}else if(lead&&lead!=="me"){who=lead}else{who=S.emp||null;row="sung"}}
+  /* RV-E2-63 (E2-LOGSYNC-FAMILY owner marker, law 3 + 11): a token whose line builder marked it (U+2063 before the stat word, j1 lwOf)
+     is someone else's real change, never hers and never Hoàng thượng's Sủng toward her: it goes to the named person, or to the person
+     the sentence is about (wkBookData), never to her page */
+  const lw=all.indexOf("\u2063")>=0;
+  if(lw&&!/^Sủng của /.test(lab)){who=pre?pers(pre):null;if(who===S)who="me"}
+  else if(/^Sủng/.test(lab)){const o=/^Sủng của (.+)$/.exec(lab);if(o){who=byName(o[1]);if(who===S)who="me"}else if(lead&&lead!=="me"){who=lead}else{who=S.emp||null;row="sung"}}
   else if(/^(quý|thiện|oán|ghen)/.test(lab)){row=/^oán/.test(lab)?"oan":lab==="ghen"?"ghen":"aff";if(pre)who=pers(pre)}
   else{if(pre)who=pers(pre);else who=lead||"me"}
   const ab=/→|->/.test(val)?val.replace(/\s|−/g,m=>m==="−"?"-":"").replace("->","→"):"";
   if(!nodup&&ab&&out.some(x=>x.ab===ab&&x.row===row&&x.lab===lab&&x.pre===pre))continue;/* the same "a → b" said twice in one unit counts once */
-  out.push({who,row,d,pre,lab,ab,all:m[0],at:m.index,seg:s});}return s});return out}
+  out.push({who,row,d,pre,lab,ab,all:m[0],at:m.index,seg:s,lw});}return s});return out}
 /* remove tokens that do not satisfy keep(tok) from the html, tidy the punctuation they leave */
 function wkeStrip(html,people,keep){const toks=wkeTokens(html,people,true);if(!toks.length)return html;let h=wkeNorm(html);
  h=kpMapText(h,s=>{WKE_TOK.lastIndex=0;return s.replace(WKE_TOK,(all,pre,lab,val)=>{const t=toks.find(x=>x.all===all.trim()||x.all===all);return t&&!keep(t)?"":all})});
@@ -293,7 +298,7 @@ function wkBookData(){const s=S.wkSnap||wkSnap();const n=Math.max(0,Math.min(S.l
    {let r=tp;for(const [n] of people)r=r.split(n).join(" ");r=r.replace(/(Thái tử|Hoàng tử|Công chúa|Hoàng hậu|Hoàng quý phi|Quý phi|Phi|Tần|Quý nhân|Thường tại|Đáp ứng|Thái hậu|Hoàng thượng|Phế phi|Thái y|Thị vệ|Ma ma|Cô cô)/g," ");if(!/[\p{L}\d]/u.test(r))continue}
    if(/^(Tháng này|Tin triều đình|Triều đình|Thiên hạ)\s*:/.test(tp)){t=t.replace(/^((?:<[^>]+>)*)\s*(Tháng này|Tin triều đình|Triều đình|Thiên hạ)\s*:\s*/,"$1");last={t,world:true};U.push(last);continue}
    /* a festival prize "X đoạt giải … (Sủng +2, Danh +2)" belongs to the winner X (a rival), not to her or to Hoàng thượng: drop the bracket (r1 review) */
-   if(/đoạt giải/.test(tp)&&!/^(Ngươi|Ta)\b/.test(tp.replace(/^[^:]*:\s*/,"")))t=t.replace(/(đoạt giải(?:[^(<]|<[^>]*>)*?)\s*\((?=(?:<[^>]*>)*\s*(?:Sủng|Danh|Đức))[^)]*\)/,"$1");
+   if(/đoạt giải/.test(tp)&&!/^(Ngươi|Ta)\b/.test(tp.replace(/^[^:]*:\s*/,"")))t=t.replace(/(đoạt giải(?:[^(<]|<[^>]*>)*?)\s*\((?=(?:<[^>]*>)*\s*\u2063?(?:Sủng|Danh|Đức))[^)]*\)/,"$1");
    const hm=homeOf(t);
    /* a result / reaction / bare number joins the unit before it, but only when it is about the same person (no more "last" glued across people) */
    if(last&&(KBK_DELTA_ONLY.test(tp)||!/[\p{L}\d]/u.test(tp.replace(WKE_TOK,"").replace(/[+\-−→>]|\d/g,""))||(!kbkMeaning(tp)&&(!hm||hm===last.home||(last.home==null&&hm===S))))){last.t+=" "+t;continue}
@@ -307,7 +312,7 @@ function wkBookData(){const s=S.wkSnap||wkSnap();const n=Math.max(0,Math.min(S.l
   const toks=wkeTokens(u.t,people).filter(t=>{if(!t.ab||!t.who)return true;const k=(t.row||t.lab)+"|"+t.ab;let m=SEEN.get(t.who);if(!m)SEEN.set(t.who,m=new Set());if(m.has(k))return false;m.add(k);return true});const owners=new Set();
   toks.forEach(t=>{if(t.who&&t.who!=="me"&&t.who!=="grp")owners.add(t.who)});
   /* an unattributed relation number ("nàng quý ngươi +2") belongs to the person the unit is about */
-  toks.forEach(t=>{if(!t.who&&t.row&&u.home){t.who=u.home;owners.add(u.home)}});
+  toks.forEach(t=>{if(!t.who&&(t.row||t.lw)&&u.home){t.who=u.home;owners.add(u.home)}});/* RV-E2-63: a marked number with no name before it = the person the sentence is about */
   if(u.home)owners.add(u.home);
   for(const p of owners){if(p===S)continue;const mine=toks.filter(t=>t.who===p);
    /* a person is listed only for something that happened WITH them: their own number, or the sentence is about them */

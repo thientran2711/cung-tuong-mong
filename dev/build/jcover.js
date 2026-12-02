@@ -196,8 +196,8 @@ const WCOLD={"Định tội theo chứng cứ":"Xử tội"};
 /* her as the witness of an NPC's bribe: her own choice (jrcv card) */
 RCVK.witBribe={t:"Lời mua chuộc",act:"mang bạc sang mua chuộc",kind:"help",ok:(p,t)=>covSaw(p,"me").length>0,
  line:p=>`<p>Người của ${p.name} mang ${covWitBac(p,"me")} lượng bạc sang: “Chuyện hôm ấy, xin nương nương coi như chưa từng thấy.”</p>`,
- opts:(p,t)=>{const bac=covWitBac(p,"me");return[{n:"Nhận bạc, im lặng",fx:{bac},x:`được ${bac} lượng; không làm nhân chứng việc ấy nữa`,go:()=>{ap(p,{bac:-bac});apply({bac});covSilence(p,"me");return `Ngươi nhận bạc của ${p.name}, từ nay im lặng.`}},
-  {n:"Từ chối",fx:{},x:"vẫn là nhân chứng",go:()=>{try{relAdd(p,S,-covB().wit.vua.aff)}catch(e){}return `Ngươi trả lại bạc của ${p.name}.`}}]}};
+ opts:(p,t)=>{const bac=covWitBac(p,"me");return[{n:"Nhận bạc, im lặng",i:0/* E2-SUMMONS-2 (law 2 / 11): the receiver slot → jsummon fold VỪA */,fx:{bac},x:`được ${bac} lượng; không làm nhân chứng việc ấy nữa`,go:()=>{ap(p,{bac:-bac});apply({bac});covSilence(p,"me");return `Ngươi nhận bạc của ${p.name}, từ nay im lặng.`}},
+  {n:"Từ chối",i:2/* → NHẸ */,fx:{},x:"vẫn là nhân chứng",go:()=>{try{relAdd(p,S,-covB().wit.vua.aff)}catch(e){}return `Ngươi trả lại bạc của ${p.name}.`}}]}};
 /* ---- law 1: every NPC wipes her own traces and deals with her own witnesses by her nết (one road, the same numbers) ---- */
 function covNpcTurn(){const B=covB().npc;let n=0;for(const v of liveRivals(true)){if(v.coop||deedSyncGuest(v))continue;
  const d=covTraced(v);if(d&&roll(B.wipe)){const c=covWipeCost(v,d);if(!c.suc||(+v.suc||0)>-c.suc){ap(v,c);if(roll(covWipeO(v)))covWipe(v,d)}}

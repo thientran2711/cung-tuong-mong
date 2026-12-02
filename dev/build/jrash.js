@@ -16,7 +16,7 @@ function rashName(p){return p===S?"ngươi":fxName(p)}
 function rashGive(p,sev,how,by){if(!p||!KIT_FACEFX.live(p))return"";sev=cl(sev|0,1,3);const w=RASH.wk[sev]+(sev===3&&roll(50)?1:0);
  if(p.rash){if(p.rash.sev>=sev){p.rash.until=Math.max(p.rash.until,wk()+w);return""}}
  p.rash={sev,until:wk()+w,how:how||"",by:fxKey(by),at:wk(),tr:0};
- const sc=["consort","player"].includes(KIT_FACEFX.kind(p));const t=`${p===S?"Ngươi":fxName(p)} nổi mẩn trên mặt (${RASH_N[sev]}${how?", vì "+how:""})${sc?`: Sắc -${RASH.d[sev]} khi chưa khỏi`:""}.`;
+ const sc=["consort","player"].includes(KIT_FACEFX.kind(p));const t=`${p===S?"Ngươi":fxName(p)} nổi mẩn trên mặt (${RASH_N[sev]}${how?", vì "+how:""})${sc?lwOther(`: Sắc -${RASH.d[sev]} khi chưa khỏi`):""}.`;
  if(p===S||fxSeen(p)){try{log(t)}catch(e){}}return t}
 function rshOf(p){p=p||S;const r=p&&p.rash;if(!r)return null;const left=Math.max(1,r.until-wk());const vg=p.vl&&typeof vlG==="function"?vlG(p.vl):-1;
  const lost=Math.round(RASH.d[r.sev]*(vg>=0?VL.cover[vg]:1));return{sev:r.sev,name:RASH_N[r.sev],lost,weeksLeft:left,veiled:vg>=0,chip:`Nổi mẩn (${RASH_N[r.sev]}) · còn ${left} tuần`}}
@@ -55,7 +55,7 @@ A("rash","Bỏ phấn lạ",{c:{bac:-RASH.actBac,duc:RASH.actDuc},ok:(a,t)=>(a.b
  ap(a,{bac:-RASH.actBac});if(typeof ducAdd==="function")ducAdd(a,RASH.actDuc,"bỏ phấn lạ");else ap(a,{duc:RASH.actDuc});a.schemes=(a.schemes||0)+1;
  const c=caught(a,t,true,"trộn phấn lạ vào hộp phấn của "+NM(t));if(c)return c;
  if(!aRoll(oRash(a),a)){if(roll(40))evA(t,a,BAL.eff.jrash.evF);return `${NMc(a)} sai người trộn phấn lạ vào hộp phấn của ${NM(t)}, nhưng ${t===S?"ngươi":"nàng"} không dùng tới. `}
- const sev=rashPick(RASH.sevW);rashGive(t,sev,"phấn lạ",a);return `<span class="${t===S?"r":"g"}">${NMc(t)} thoa phải phấn lạ, mặt nổi mẩn (${RASH_N[sev]}): Sắc -${RASH.d[sev]} tới khi khỏi.</span> `}});
+ const sev=rashPick(RASH.sevW);rashGive(t,sev,"phấn lạ",a);return lwOf(t,`<span class="${t===S?"r":"g"}">${NMc(t)} thoa phải phấn lạ, mặt nổi mẩn (${RASH_N[sev]}): Sắc -${RASH.d[sev]} tới khi khỏi.</span> `)}});
 try{Object.defineProperty(AOUT,"rash",{configurable:true,enumerable:true,get(){const cv=typeof J78==="object"&&J78.cardV||null;return[`nàng nổi mẩn mặt, Sắc giảm ${RASH.d[1]}–${RASH.d[3]} trong ${RASH.wk[1]}–${RASH.wk[3]+1} tuần`,`bị lộ: nàng nắm ${balAb(BAL.eff.j8.evCaught)} chứng cứ, ${pvRel(cv,BAL.eff.j8.caught)}`]},set(v){}})}catch(e){}
 try{LACK.rash=t=>S.bac<RASH.actBac?`cần Bạc ${RASH.actBac}`:t&&t.rash?"mặt nàng đang nổi mẩn":""}catch(e){}
 try{ACTDOM.rash="Mưu kế";J78VERB.rash="trộn phấn lạ vào hộp phấn của {t}";HARMK["Bỏ phấn lạ"]="rash"}catch(e){}

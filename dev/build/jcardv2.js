@@ -110,7 +110,7 @@ if(typeof cdDraw==="function")(function(){const o=cdDraw;cdDraw=function(p){cons
    the oil is void; her alum path untouched) */
 if(typeof rtNgNpcRes==="function")(function(){const o=rtNgNpcRes;rtNgNpcRes=function(v,k,acc,oil){const X={mom:v,acc:acc&&acc!==S&&acc.id!=null?acc:null,k,oil:!!oil,swap:0};let ev="";
  const X0=CV2_NG;CV2_NG=X;try{if(X.acc)ev+=cv2NgNpc(X.acc);ev+=cv2NgNpc(v)}catch(e){console.error(e)}finally{CV2_NG=X0}
- const r=o.call(this,v,k,acc,X.swap?false:X.oil);try{if(r)r.cv={swap:X.swap,oil:X.oil};if(ev)log(ev);else if(X.swap&&X.oil&&!S.dead&&eyes(S)>=BAL.ngh.oilMat)log(`Tai mắt báo: ${v.name} sai người đổi bát nghiệm máu ${k.name} bằng bát nước giếng sạch, dầu nhỏ vào mất tác dụng.`)}catch(e){}return r}})();
+ const r=o.call(this,v,k,acc,X.swap?false:X.oil,X.oil);try{if(r)r.cv={swap:X.swap,oil:X.oil};if(ev)log(ev);else if(X.swap&&X.oil&&!S.dead&&eyes(S)>=BAL.ngh.oilMat)log(`Tai mắt báo: ${v.name} sai người đổi bát nghiệm máu ${k.name} bằng bát nước giếng sạch, dầu nhỏ vào mất tác dụng.`)}catch(e){}return r}})();
 /* #14 kim bạc: a poison act on a holder is harder by BAL.cva.kim.band bậc (the ONE odds path odA), and the poisoner may be caught (real evidence, law 6a) */
 (function(){const o=odA;odA=function(a,b){try{const X=cdCtx(a);if(X&&X.t&&X.t!==a&&(X.t.cvKim||0)>S.turn&&BAL.cd.hm.poisonK.includes(X.k))b-=BAL.cva.kim.band*cdStep()}catch(e){}return o(a,b)}})();
 for(const k of BAL.cd.hm.poisonK)if(ACT[k]&&typeof ACT[k].f==="function")(function(k){const f=ACT[k].f;const g=function(a,t){const r=f.apply(this,arguments);try{if(t&&a&&t!==a&&(t.cvKim||0)>S.turn&&roll(BAL.cva.kim.catch)){const ln=cv2KimCatch(t,a);if(t===S||a===S)return (typeof r==="string"?r:"")+ln}}catch(e){}return r};g.__cvKim=1;

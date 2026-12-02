@@ -65,8 +65,8 @@ function pqWho(a){return a===S?"ngươi":`${rkName(a)} ${a.name}`}
 /* the doer's house falls (j55 houses): power down, the house's other consorts lose Danh */
 function pqClan(p){const Q=BAL.pq.clan;let c="";try{c=tdHouse(p)||""}catch(e){}
  if(!c)return p===S?"Nhà mẹ đẻ ngươi bị tra xét, cha anh mất hết chức tước. ":`Nhà ${p.name} bị tra xét, cha anh mất hết chức tước. `;
- try{tdPowAdd(c,-Q.pow);for(const m of tdMembers(c))if(m!==p&&(m!==S||!S.dead))ap(m,{danh:-Q.danh});tdNews(`Nhà ${c} bị liên lụy vì án mưu hại ${p===S?S.name:p.name}.`)}catch(e){}
- return `Nhà ${c} bị liên lụy: cha ${p===S?"ngươi":"nàng"} bị cách chức, thế lực nhà ${c} -${Q.pow}, các phi tần nhà ${c} Danh -${Q.danh}. `}
+ let me=false;try{tdPowAdd(c,-Q.pow);for(const m of tdMembers(c))if(m!==p&&(m!==S||!S.dead)){ap(m,{danh:-Q.danh});if(m===S)me=true}tdNews(`Nhà ${c} bị liên lụy vì án mưu hại ${p===S?S.name:p.name}.`)}catch(e){}
+ return lwOther(`Nhà ${c} bị liên lụy: cha ${p===S?"ngươi":"nàng"} bị cách chức, thế lực nhà ${c} -${Q.pow}, các phi tần nhà ${c} Danh -${Q.danh}`)+(me?`; ngươi cũng chung nhà: Danh -${Q.danh}`:"")+". "}/* E2-LOGSYNC-FAMILY: the clan's consorts' loss is theirs (LW); hers, when she is of that house, is her own token */
 /* treason found: the doer dies */
 function pqDoom(a,who,txt){pqCount("doom_"+who);const cl0=pqClan(a);
  if(a===S){over("Ban chết",`${txt} Tội mưu hại ${PQ_N[who]}: ban lụa trắng. ${cl0}`,`Ban chết vì mưu hại ${PQ_N[who]}`,false);return ""}
