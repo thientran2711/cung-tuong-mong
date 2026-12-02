@@ -17,6 +17,7 @@ const fs=require('fs'),path=require('path');
 const acorn=(()=>{try{return require('acorn')}catch(e){return require('/opt/node-tools/node_modules/acorn')}})();
 const ROOT=path.join(__dirname,'..','..');
 const PRINT=new Set(['balSg','balAb','balOan']);
+const PASS={spSee:1};/* pass-through dry runs: name → the argument index that carries the amount */
 const CUT=new Set(['loy','wit','ducLv','quyLv','sungLv','tinhLv','tinLv','rareLv','sucLv','oanFade','tsDanger','cut','odds','ageBand','age','srvAge','relOan']);
 /* SITE keys = amounts named by the rule site that applies them (BAL.eff.<module>.<site>, BAL.road / BAL.arc per road option): a print must be bound to
    that very site. Every other BAL key names ONE concept (BAL.steal.rel, BAL.loy.close, BAL.time.khac …): a print must be read by some rule of the game. */
@@ -55,6 +56,8 @@ function index(B){
    /* printed? inside balSg/balAb/balOan(…) or straight in a template ${…} (alone or in arithmetic) */
    let pr=null;for(let i=st.length-1;i>=0;i--){const x=st[i];
     if(x.type==='CallExpression'&&x.callee.type==='Identifier'&&PRINT.has(x.callee.name)){pr=x;break}
+    /* D-BIND-FIX: a pace dry run spSee(k, BAL…) / affSg(p, q, BAL…) passes the amount through to the print around it: still a print of that key */
+    if(x.type==='CallExpression'&&x.callee.type==='Identifier'&&PASS[x.callee.name]!=null&&x.arguments[PASS[x.callee.name]]===(st[i+1]||n))continue;
     if(x.type==='TemplateLiteral'){const child=st[i+1]||n;if(x.expressions.includes(child)&&/^(MemberExpression|BinaryExpression|UnaryExpression)$/.test(child.type))pr=child;break}
     if(x.type==='CallExpression'||isFn(x)||/Statement|Property/.test(x.type))break}
    if(pr)prints.push({m,n,p,key:keyOf(p),stack:st.slice(),line:n.loc.start.line,col:n.loc.start.column});
@@ -69,7 +72,7 @@ function namesAt(st,n,stopAt,strict){const names=new Set();
  for(let i=st.length-1;i>=0;i--){const x=st[i],child=st[i+1]||n;if(x===stopAt)break;
   if(x.type==='Property'&&!x.computed){const k=x.key.type==='Identifier'?x.key.name:litOf(x.key);if(k&&NAMEY.test(k))names.add(k)}
   if(x.type==='ObjectExpression')for(const pp of x.properties)if(pp.type==='Property'&&!pp.computed&&(pp.key.name==='k'||pp.key.value==='k')){const v=litOf(pp.value);if(v&&NAMEY.test(v))names.add(v)}
-  if(x.type==='CallExpression')for(const g of x.arguments){const v=litOf(g);if(v!=null&&NAMEY.test(v)&&(!strict||g===x.arguments[0]&&x.callee.type==='Identifier'&&/^(add|A)$/.test(x.callee.name)))names.add(v);
+  if(x.type==='CallExpression'&&!(x.callee.type==='Identifier'&&PASS[x.callee.name]!=null))for(const g of x.arguments){const v=litOf(g);if(v!=null&&NAMEY.test(v)&&(!strict||g===x.arguments[0]&&x.callee.type==='Identifier'&&/^(add|A)$/.test(x.callee.name)))names.add(v);
    const txt=g.type==='TemplateLiteral'?g.quasis.map(q=>q.value.cooked).join(' '):(typeof v==='string'?v:'');for(const q of txt.matchAll(/data-[\w-]+="([A-Za-z_$][\w$]*)"/g))names.add(q[1])}
   if((x.type==='IfStatement'||x.type==='ConditionalExpression')&&x.consequent===child)eqLit(x.test).forEach(k=>names.add(k));
   if(x.type==='SwitchCase'&&x.test){const k=litOf(x.test);if(k&&NAMEY.test(k))names.add(k)}
@@ -106,7 +109,7 @@ function bind(B){const idx=index(B);const {mods,FN,LINK,NOBJ,reads,prints}=idx;
   let scope=null;
   for(let i=st.length-1;i>=0;i--){const x=st[i],child=st[i+1]||P.n;
    if(x.type==='ObjectExpression'&&x.properties.some(pp=>pp.type==='Property'&&(isFn(pp.value)||pp.kind==='get'||pp.method))){scope=x;break}
-   if(x.type==='CallExpression'&&x.arguments.length){const k=litOf(x.arguments[0]);if(k&&NAMEY.test(k)&&!(x.callee.type==='Identifier'&&PRINT.has(x.callee.name))){scope=x;break}}
+   if(x.type==='CallExpression'&&x.arguments.length){const k=litOf(x.arguments[0]);if(k&&NAMEY.test(k)&&!(x.callee.type==='Identifier'&&(PRINT.has(x.callee.name)||PASS[x.callee.name]!=null))){scope=x;break}}
    if((x.type==='IfStatement'||x.type==='ConditionalExpression')&&x.consequent===child&&eqLit(x.test).length){scope=child;break}
    if(x.type==='SwitchCase'&&x.test&&NAMEY.test(litOf(x.test)||'')){scope=x;break}
    /* a named top-level function (declaration, `const f=…`, `f=…`, an IIFE) is the option of last resort; an arrow passed as an argument (aoLz(()=>`…`)) is not */

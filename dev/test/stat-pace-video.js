@@ -34,11 +34,12 @@ const OUT=process.argv[2]||'stat-pace.mp4';const DEV=process.env.DEV||'fold';
   return{who:q.name,t:c.t,held:EVCW.length,shown:!document.getElementById('modal').hidden&&Q[0]===c,day:wk(),n:Object.assign({},z.n)}});
  await sleep(1500);const after=await g.evaluate(()=>({vis:!document.getElementById('modal').hidden,q:Q.map(m=>m.t+(m.must?':MUST':'')+(m.forced?':F':'')+(m.evcN?':N'+m.evcN:'')),z:JSON.stringify(S.evc&&S.evc.n),w:EVCW.length,d:wk()}));v.after=after;
  await cap(`Hôm nay đã đủ việc lớn (Kỳ ngộ + 1 việc khác, chừa 1 chỗ cho tin bị hại): «${v.t}» của ${v.who} phải chờ ngày sau (đang chờ: ${v.held})`);await sleep(5500);
- await g.evaluate(fs.readFileSync(path.join(__dirname,'..','measure','inpage6.js'),'utf8'));
+ await g.evaluate(require('./lib/botlook').KEEP+fs.readFileSync(path.join(__dirname,'..','measure','inpage6.js'),'utf8'));
  await cap('Chơi tiếp hết hôm nay… sang ngày mới');
  const turn=await g.evaluate(async()=>{const d0=wk();const held=EVCW.slice();BAL.evc.on=0;/* the bot plays the rest of the day off-camera-fast (inpage6 «sens»); the held card stays held */for(let i=0;i<90&&(wk()===d0||!(S.buoi>=1));i++){try{window.__bot.step('sens',5)}catch(e){}await new Promise(r=>setTimeout(r,50))}BAL.evc.on=1;
   await new Promise(r=>setTimeout(r,1500));if(!EVCW.length&&held.length)EVCW.push(...held);const w1=EVCW.length;
   Q.length=0;document.getElementById('modal').hidden=true;tab="act";render();Q.length=0;document.getElementById('modal').hidden=true;/* the held card's own release (jevc evcRelease: board clear, a new day with room) */const w=EVCW.find(x=>x.at<wk()&&evcRoom(x.k));/* recording only: j68's own per-buổi gate (one optional card a buổi) is switched off so the released card is seen at once */if(w){window.__e68off=1;EVCW.splice(EVCW.indexOf(w),1);Q.length=0;Q.push(w.m);showModal()}await new Promise(r=>setTimeout(r,700));const vis0=!document.getElementById('modal').hidden;if(!vis0&&Q.length)showModal();await new Promise(r=>setTimeout(r,300));return{d0,d1:wk(),w1,q:Q.map(m=>m.t),wait:EVCW.length,vis0,vis:!document.getElementById('modal').hidden,mt:((document.querySelector('#modal')||{}).innerText||'').slice(0,80)}});
+ await require('./lib/botlook').restore(g);/* STORY-SPINE-E: the real screen writers back after the bot (lib/botlook.js), so the recorded top bar is live */
  await cap(`Sang ngày mới → «${turn.q[0]||'—'}» mới đến (còn chờ: ${turn.wait})`);await sleep(5500);
  for(let i=0;i<4;i++){const bt=await g.$('#modal .opt, #modal button.btn');if(!bt)break;await bt.click({timeout:3000}).catch(()=>{});await sleep(800)}await clr();
  const vpath=await p.video().path();await ctx.close();await b.close();srv.close();
