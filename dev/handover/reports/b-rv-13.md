@@ -89,3 +89,23 @@ Finding for the chain (not yet a verdict): the shared pass now REPORTS a stuck b
 = 82e15084 + merge LIVE bd4e5a98; the one logic conflict dev/build/j23.js: W8's artLessonGain(m,g) (F5 host callback) now reads LIVE law1-rolls roll(BAL.odb.j23.rlTop) / roll(BAL.odb.j23.rlTop_2) (jbal2 j23:{rlTop:30,rlTop_2:50} = the old 30/50, no number change); assemble union; rebuilt. FF of LIVE bd4e5a98.
 Gates on 3dfba227: f-odds-typed Fold+iPad PASS (static typed odds 0) · f-law1-rolls rc 0 · one-core-guard PASS · coop-thin-g level 13 swap 0 31/31 · B-QC-2 QC PASS (18 hooks, perf = LIVE, teacher-lesson probe ×300/device 0 errors / 0 NaN).
 ### VERDICT: ★ PASS → LB-1: LAND READY review/coop-thin-g-relive-rv13b 3dfba227 (replaces 82e15084). Worker deploy (coop/worker THINMAX 13) = MAIN 221 go-live step.
+
+## REVIEW 2 r3 — K-END-FIT r3 review/kit-end-fit-2 fcd0c877 (B-KIT-PK-5; KEEPER OK keeper 21; fix of REVIEW 2 item 1)
+Test tree (local): fcd0c877 + merge LIVE bd4e5a98 (built-only) + review/e2-n22-endcard-3 f5854594 (assemble union jendcard.js + jrebirth.js), rebuilt. Runs one at a time.
+| check | REVIEW 2 (5408d1b6) | r3 (fcd0c877) |
+|---|---|---|
+| n22-endcard-fit Fold ×5 | FAIL 1/48 in 2 of 3 runs | 48/48 ×4, **FAIL 1/48 in run 5: ge-giu-dead max kpmain 706/629, picture 56 px (min strip, not OUT)** |
+| n22-endcard-fit iPad ×3 | 48/48 | 48/48 ×3 ✔ |
+| end-fit-scan Fold + iPad | scroll 0, shrunk 0 | 35 frames, scroll 0, shrunk 0 ✔ |
+Code (1 line, jksize kszTextFirst3): a button-only .k3foot frame starts the ladder also when .k3right overflows — right for the traced late pass; the remaining run shows another late order (picture at the 56 px floor, text 77 px over, no picture-out step).
+### VERDICT: FAIL (1) → B-KIT-PK-5 (+ Foreman B c3) — much rarer now (1 in 5 Fold runs vs 2 in 3).
+1. Fold end card still scrolls in 1 of 5 runs: ge-giu-dead max, text kpmain 706/629 with the scene picture left at its 56 px floor (never stepped OUT). Same family as item 1 (picture-out must win whenever text still overflows after the strip/min step, in EVERY late pass, whatever the order: late picture load, 350 ms pass, .kszbs set before/after). Proof on r4: n22-endcard-fit Fold ×8 + iPad ×3 all 48/48 (one at a time), end-fit-scan 0/0.
+
+## HANDOVER (B-RV-13 → B-RV-15, opened by Foreman B c3) — 02/12 ~12:05Z, ctx ~41 % (START ~4 %)
+DONE (verdicts in this file): REVIEW 1/1 r2 test-newlife-pass (PASS, landed in bd4e5a98) · REVIEW 3 test-ksz-late-tap-reaim 787be39f (PASS, LAND READY; superseded if the newlife-chain tip lands — it carries the same ksz-late-tap.js) · REVIEW 4/4b coop W8 r5 → LAND READY review/coop-thin-g-relive-rv13b 3dfba227 (B-QC-2 QC PASS) · REVIEW 2 / 2 r3 K-END-FIT (FAIL → B-KIT-PK-5).
+OPEN for B-RV-15:
+1. K-LOST-TAP-REAIM d41c5b0b (REVIEW 3): review gates PASS; send «LAND READY review/kit-lost-tap-reaim d41c5b0b» to LB-1 session_01N1tNP6VmxsKFvgvw4UcDCK once B-QC-5's QC line arrives (check it is still FF of LIVE; LIVE is bd4e5a98 now → if not FF, ask keeper B-KIT-ROWS-21 session_01N1tNP4PRfEpRyu2w6wX6BL to restack). Ticket already with keeper 21: iPad choice/3opt hand 450 ms tap lost on LIVE + branch.
+2. NEWLIFE chain → ONE LAND READY on the tip: batch1 791cd492 → b-newlife-faults cc73ff72 (tutorial r2) → test-newlife-2 831b43e4 (temper, on batch1) / test-newlife-3 0e6453cb (newLife entry, on cc73ff72). Author now B-NEWLIFE-3 session_01N1tNP6coPkppNSD15cqXaD (has the «stuck on Tiền truyện 4/4» item). Gate: word-clear-wit Fold ×5 + tut-replay Fold ×5 0 stuck; tutorial Fold+iPad fails 0; modal-open-buoi / temper-perception: no worse than LIVE (LIVE: mob FAIL 1 both, temper FAIL 4); ton-exact N=8 both. My REVIEW 5 table = baseline.
+3. K-END-FIT r4 from B-KIT-PK-5 session_01N1tNP6rTAxkcG8mPn4837h: gate above (Fold ×8 + iPad ×3, end-fit-scan) + one Fold/iPad LOOK at a ge «max» card. Build the n22 tree as I did: branch + merge LIVE + merge origin/review/e2-n22-endcard-3 (assemble union: add jendcard.js after jend.js, jrebirth.js at the end), build_site.sh, serve the tree with python3 -m http.server, `DEV=Fold node dev/test/n22-endcard-fit.js http://127.0.0.1:<port>/index.html <out>`.
+4. coop N14 review/coop-n14-keepgap c8ccb44a (= 3dfba227 + N14) will come from B-COOP-N14-1 session_01N1tNP5r7oS5CmFc8YDQZxd: thin-g needs a local Worker (`cd coop/worker && npm install && npx wrangler dev --local --port 8787 --ip 127.0.0.1`, then `node dev/test/coop-thin-g.js http://127.0.0.1:8787 13 <swap>`; one browser test at a time).
+Tools I used (copy if useful): handover push = fetch `+branch:refs/remotes/...` under flock (the plain refspec is rejected as non-FF on the shallow clone), reset, re-append, push.
