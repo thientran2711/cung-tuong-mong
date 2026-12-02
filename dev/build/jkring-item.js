@@ -168,7 +168,7 @@ async function kriAct(R,i){const a=R.acts&&R.acts[i];if(!a||a.off||R.busy||R.st!
  if(R.big&&!kriCalm())R.big.animate([{transform:R.big.style.transform},{transform:R.big.style.transform+" scale(1.08)"},{transform:R.big.style.transform}],{duration:420,easing:"ease-out"});
  kriPane(R,it,r);try{render()}catch(e){}}
 /* the act's real changes as kit result rows: her stats (j1 NAMES), the person's thiện cảm (aff), items in / out of Tư trang */
-function kriSnap(v){const s={};try{for(const k in NAMES)if(typeof S[k]==="number")s[k]=S[k];if(v){s.__aff=typeof aff==="function"?aff(v,S):null}s.__inv=typeof kitOwned==="function"?kitOwned():(S.inv||[]).slice()/* KIT §54.2: bag ∪ worn */}catch(e){}return s}
+function kriSnap(v){const s={};try{for(const k in NAMES)if(typeof S[k]==="number")s[k]=typeof rkVal==="function"?rkVal(k):S[k]/* F-PNUM: Sắc = the bar's value (worn piece included) */;if(v){s.__aff=typeof aff==="function"?aff(v,S):null}s.__inv=typeof kitOwned==="function"?kitOwned():(S.inv||[]).slice()/* KIT §54.2: bag ∪ worn */}catch(e){}return s}
 /* ONE ROW PER PERSON (MAIN 186 order 28/11 ~06:35Z; iPad ring gift to the queen read «Hoàng hậu → ta: thiện cảm +6 · Lữ Mạn Nhu → ta: thiện cảm +6»):
    her S.hh («Hoàng hậu → ta») / S.th («Thái hậu → ta») IS the receiver's thiện cảm when the receiver is the queen / Thái hậu — one change, ONE row, named by
    the receiver (who). Same rule as the act result card (j63 kaResultRows: the queen's person row skips "hh"). */
@@ -306,7 +306,11 @@ if(typeof kitShop==="function"){const ks0=kitShop;kitShop=function(o){if(!o||win
    result read «Được: không · Mất: không» while the card said «Được cài: Sắc +3». The pane names the piece's OWN effect line — the card's Được row (jwdinv
    wdItemLists D[0], one source) — in Được when worn, in Mất when taken off, FIRST in that row (other real results of the same tap stay: the «wear» quest step's Bạc, the swapped piece); a plain piece («không thêm») adds nothing. */
 function kriWearFx(g){try{if(typeof wdItemLists!=="function"||typeof wdEntryOf!=="function")return"";const L=wdItemLists(wdEntryOf(g));const d=L&&L.D&&L.D[0]||"";return /không thêm/.test(d)?"":d}catch(e){return""}}
-function kriWearRows(rows,fx,off){try{if(!fx)return rows;const r=rows.find(x=>x.k===(off?"mat":"duoc"));const t=kriE(fx);if(r&&!r.items.includes(t))r.items.unshift(t)}catch(e){}return rows}
+function kriWearRows(rows,fx,off){try{if(!fx)return rows;
+  /* F-PNUM B21 (law 3): the worn piece's Sắc now moves the bar (jfcond FC.sacNow = effSac), so the real diff row «Sắc +2» is in the card: the piece's own
+     «Sắc» part is not written a second time (the bar and the card say the same one number); its other parts stay (e.g. «Danh +1») */
+  const has=rows.some(x=>(x.items||[]).some(i=>/^Sắc [+−-]?\d/.test(String(i).replace(/<[^>]+>/g,""))));if(has){const m=String(fx).match(/^([^:]*:\s*)?(.*)$/);const at=m[2].split(/,\s*/).filter(a=>!/^Sắc\s*[+−-]\s*\d+$/.test(a.trim()));if(!at.length)return rows;fx=(m[1]||"")+at.join(", ")}
+  const r=rows.find(x=>x.k===(off?"mat":"duoc"));const t=kriE(fx);if(r&&!r.items.includes(t))r.items.unshift(t)}catch(e){}return rows}
 window.kriWearRows=kriWearRows;
 function kriToilOpen(x0){if(typeof toilAct!=="function"||typeof TOIL==="undefined"||!TOIL.st||TOIL.st.dv)return false;const reg=()=>(typeof KINV!=="undefined"&&KINV.reg.toil)||null;if(!reg())return false;
  const verb=g=>{const sl=typeof toilSlotOf==="function"?toilSlotOf(g.k):null;return sl==="tram"||sl==="hair"?"Cài":sl==="y"?"Mặc":sl==="hd"?"Dán":"Đeo"};
