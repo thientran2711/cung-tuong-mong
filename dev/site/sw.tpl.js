@@ -46,10 +46,20 @@ let FIRSTI=0,FILLP=null,filled=false;const FILL=new Map();
 /* F-PERF-COLD-2 r3: every reader of a shell file waits for its fill instead of a second full download (F-RV14: assets.json came twice):
    the CDN JSON branch, the same-origin JSON branch (assets.json, audio/*.json, manifest) and man(). assets.json is filled FIRST, alone (the
    manifest jload and man() need offline), then the rest together. filling(u) = the pending fill of u (resolves true when it finished), or null. */
-function filling(u){const f=FILL.get(new URL(u,location.href).href);return f?f.then(()=>true):Promise.resolve(false)}
+/* F-PERF-COLD-2 r4 (F-RV14: a HUNG fetch on a bad mobile link must never hold a reader forever): every fill fetch is aborted after FILL_STALL ms
+   without a single new byte (a slow but moving line keeps going: no double download), and a reader waits FILL_CAP ms at most whatever happens,
+   then takes its own network road (net()). A dropped fill is tried again on the next worker start (fillPre runs once per start). */
+const FILL_STALL=8000,FILL_CAP=20000;
+function filling(u){const f=FILL.get(new URL(u,location.href).href);return f?Promise.race([f.then(()=>true),new Promise(ok=>setTimeout(()=>ok(false),FILL_CAP))]):Promise.resolve(false)}
+/* grab(k) = the full response of k read to the end under the stall watchdog (AbortController), or null */
+async function grab(k){const ac=new AbortController();let t=setTimeout(()=>ac.abort(),FILL_STALL);
+ try{const r=await fetch(new Request(k,{cache:'reload',signal:ac.signal}));if(!r.ok||!r.body)return null;const rd=r.body.getReader(),parts=[];
+  for(;;){clearTimeout(t);t=setTimeout(()=>ac.abort(),FILL_STALL);const x=await rd.read();if(x.done)break;parts.push(x.value)}
+  const h=new Headers(r.headers);h.delete('content-encoding');h.delete('content-length');return new Response(new Blob(parts),{status:r.status,statusText:r.statusText,headers:h})}
+ catch(x){return null}finally{clearTimeout(t)}}
 function fillPre(){if(FILLP)return FILLP;filled=true;FILLP=caches.open(SHELL).then(async c=>{
   const one=async u=>{const k=new URL(u,location.href).href;if(FILL.has(k))return FILL.get(k);if(await c.match(k))return;
-   const f=fetch(new Request(k,{cache:'reload'})).then(r=>r.ok?c.put(k,r):null).catch(()=>{}).then(()=>{FILL.delete(k)});FILL.set(k,f);return f};
+   const f=grab(k).then(r=>r?c.put(k,r):null).catch(()=>{}).then(()=>{FILL.delete(k)});FILL.set(k,f);return f};
   const rest=PRE.filter(u=>u!=='index.html'&&u!=='assets.json');
   /* mark the rest as pending at once (a reader arriving while assets.json fills waits instead of fetching), then start them after it */
   let go;const gate=new Promise(ok=>{go=ok});for(const u of rest){const k=new URL(u,location.href).href;if(!FILL.has(k)&&!(await c.match(k)))FILL.set(k,gate.then(()=>{FILL.delete(k);return one(u)}))}
