@@ -50,13 +50,16 @@ function selxCard(t,h,opts,who){if(S.selx2&&S.selx2.days===2&&typeof selxBare===
 let SELX_B=null;
 /* the option hint (kit option card rows): k khắc it costs (kit «N khắc» Tốn item, like every act card) + what it gains (law 3: every option gains something) + what may come with it */
 function selxX(k,g,kem){return [k>0?`${k} khắc`:"",g?`thành: ${g}`:"",kem?`kèm: ${kem}`:""].filter(Boolean).join(" · ")}
-function selxO(n,go,more){return Object.assign({n,fx:{},x:"",go:function(){try{SELX_B={ma:(S.selx2&&S.selx2.ma)||0}}catch(e){SELX_B=null}return go.apply(this,arguments)}},more||{})}
+function selxO(n,go,more){return Object.assign({n,fx:{},x:"",go:function(){let sb=null;try{sb=typeof rsnap==="function"?rsnap():null;SELX_B={ma:(S.selx2&&S.selx2.ma)||0,b:sb}}catch(e){SELX_B=null}try{return go.apply(this,arguments)}finally{if(SELX_B&&sb&&SELX_B.b===sb)SELX_B.b=null/* only this click's own card may read it (a later, async card keeps its own) */}}},more||{})}
+/* F-PNUM B13 (law 3, C-PLAY-1 «Dúi bạc: Bạc 380→340, card shows only Được»): the option's own snapshot is taken at the TAP, before any price is paid; selxRes
+   reads it (selxSnap) instead of a snapshot the deed took after paying, so the card names what she paid (Mất: Bạc −40) beside what she got */
+function selxSnap(b){try{const o=SELX_B&&SELX_B.b;if(o&&b&&o.seq<=b.seq)return o}catch(e){}return b}
 /* RV-SELX13 6 (owner OD 23/11 ~23:40Z «không có một cái sự hướng dẫn gì ở đây hết» + ~23:43Z «Có mỗi một cái màn nhập cung này á … không có hiện cái giá được và mất»):
    the answers of the three tests (Thái hậu, Hoàng thượng's card, Hoàng hậu) and the waiting-yard acts are KIT §93.7 bare option cards (kitBareOpt: no odds, no
    Tốn / Được rows, no hint); what each choice cost or gave shows on its result card after the choice (selxRes / kitResultCard). Every other card keeps its rows. */
 function selxBare1(o){if(o){o.bare=1;o.x="";}return o}
 function selxBare(L){return (L||[]).map(selxBare1)}
-function selxRes(title,b,txt,know){try{if(txt)log(txt)}catch(e){}try{(know||[]).forEach(k=>kitKnow({text:k,key:"selx:"+k}))}catch(e){}
+function selxRes(title,b,txt,know){b=selxSnap(b);try{if(txt)log(txt)}catch(e){}try{(know||[]).forEach(k=>kitKnow({text:k,key:"selx:"+k}))}catch(e){}
  const dm=SELX_B&&S.selx2?(S.selx2.ma||0)-SELX_B.ma:0;SELX_B=null;
  /* the ma ma's regard is not a stat: when it moved, the kit §93.8 card with given rows shows it in words beside the stat rows (no digits, law 7) */
  if(dm&&!window.__bot&&typeof kitResultCard==="function"&&typeof kaResultRows==="function"){try{const [G,B,K]=kaResultRows(b,title);const who='<span class="ef t">Giáo tập ma ma:</span> ';

@@ -140,7 +140,9 @@ function k3AsRows(){if(!S||S.dead)return[];const rd=window.kitRoad&&kitRoad();
  /* PREG-DUE (MAIN 209 ruling 30/11): while she is pregnant (and knows it) the cell is no conception chance but the short form «Mang thai N/T tuần» / «Giấu thai N/T tuần» (j8 pregLab / pregNT) */
  if(S.preg&&!S.pregUnk)L.push(["con",pregLab(S),pregNT(S)]);else if(c)L.push(["con","Có thai (năm)",c]);if(n)L.push(["dem","Lật thẻ",n]);
  L.push(["an","Ân tình (đêm)",S.an|0]);const aw=hv("aw");if(aw!=="")L.push(["aw","Số lần ân thưởng",aw]);
- const bl=k3hc("bl");if(bl)L.push(["bl",k3lab(bl).replace(/\s*sau$/,"")||"Bổng lộc","sau "+k3val(bl)]);return L}
+ const bl=k3hc("bl");if(bl)L.push(["bl",k3lab(bl).replace(/\s*sau$/,"")||"Bổng lộc","sau "+k3val(bl)]);
+ /* N15 card deck (jcard.js): «Bài trên tay» — one tap opens the Kho bài (k3Explain clicks the hud2 chip «bai» → cdOpen) */
+ try{if(typeof cdOf==="function"&&cdOf(S))L.push(["bai","Bài trên tay",cdHand(S).length+" lá"])}catch(e){}return L}
 window.k3AsRows=k3AsRows;/* the Ân sủng rows, for tests (dev/test/preg-due.js) */
 function k3AnSung(one,open){const L=k3AsRows();if(!L.length)return"";
  if(one)return `<div class="k3p kas kas1"><button type="button" class="k3r kas-one" data-kasall="1" title="Ân sủng · chạm để mở"><span class="k3l">Ân sủng</span><b>›</b></button></div>`;
