@@ -76,8 +76,8 @@ function h54Grow(k,p){if(!h54Home(k)||k.age<5)return;const h=k.hp>=60?1:k.hp>=35
  if(k.hP&&h54Live(p))A[k.hP]=Math.min(100,A[k.hP]+H54.tut*h);
  if(k.tv!=null){A.thi=Math.min(100,A.thi+k.tv/250);A.ky=Math.min(100,A.ky+k.tv/250)}}
 function h54NpcArts(k,v){if(!h54Live(v)||!h54Home(k)||k.age<5)return;const P=nv(v,"h54P");
- if(!k.hP&&k.age>=6&&(v.bac||0)>=H54.fee*6&&npcWhy("h54Tut",{p:v,k},()=>roll(P*30))){k.hP=npwPick(H54A.map(([a])=>a),a=>1+k.hA[a])||H54A[0][0]}/* npc-purpose G2: she wants her daughter to shine; the master for the child's best gift */
- const T=H54A.map(([a])=>a).filter(a=>h54CanTeach(v,k,a));if(T.length&&npcWhy("h54Teach",{p:v,k},()=>roll(P*60))){const a=npwPick(T,a=>h54TeachG(v,k,a)-h54Lv(k,a))||T[0];/* npc-purpose G2: she teaches where she can give most */k.hA[a]=Math.min(100,k.hA[a]+h54TeachG(v,k,a));k.hM=cl(k.hM+2,0,100)}}
+ if(!k.hP&&k.age>=6&&(v.bac||0)>=H54.fee*6&&npcWhy("h54Tut",{p:v,k},()=>roll(P*BAL.odb.j54.rmH54NpcArts))){k.hP=npwPick(H54A.map(([a])=>a),a=>1+k.hA[a])||H54A[0][0]}/* npc-purpose G2: she wants her daughter to shine; the master for the child's best gift */
+ const T=H54A.map(([a])=>a).filter(a=>h54CanTeach(v,k,a));if(T.length&&npcWhy("h54Teach",{p:v,k},()=>roll(P*BAL.odb.j54.rmH54NpcArts_2))){const a=npwPick(T,a=>h54TeachG(v,k,a)-h54Lv(k,a))||T[0];/* npc-purpose G2: she teaches where she can give most */k.hA[a]=Math.min(100,k.hA[a]+h54TeachG(v,k,a));k.hM=cl(k.hM+2,0,100)}}
 (function(){const s0=stipend;stipend=function(p){let line=s0.apply(this,arguments);try{const ks=(p.kids||[]).filter(k=>h54Home(k)&&k.hP);let fee=ks.length*H54.fee;const quit=[];
   while(fee>0&&(p.bac||0)<fee){const k=ks.pop();k.hP=null;quit.push(`thầy ${"nghệ"} của ${k.name}`);fee=ks.length*H54.fee}
   if(fee>0)ap(p,{bac:-fee});if(p===S&&line){if(fee)line=line.replace(/ = ([+-]?\d+) bạc/,(m,n)=>` · thầy nghệ các công chúa -${fee} = ${(+n-fee)>=0?"+":""}${+n-fee} bạc`);if(quit.length)line+=` Không đủ bạc: ${quit.join(", ")} thôi dạy.`}}catch(e){}return line}})();
