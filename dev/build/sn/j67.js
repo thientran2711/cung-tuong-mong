@@ -69,7 +69,7 @@ SNADD({
 "Dâng kế đổi tù binh":"Dâng kế chuộc tù",
 "Dâng lễ lên Đức Thọ cung":"Dâng lễ Đức Thọ",
 "Dâng lễ vật quý, đứng sau":"Dâng lễ vật",
-"Dâng lễ, khéo xin bà đừng nhúng tay":"Dâng lễ xin tránh",
+"Dâng lễ, khéo xin bà đừng nhúng tay":"Xin bà đừng nhúng",
 "Dâng một món quà khác thật quý":"Dâng quà khác",
 "Dâng một phần lên Thái hậu":"Dâng phần Thái hậu",
 "Dâng nốt kho thóc cuối":"Dâng kho thóc cuối",

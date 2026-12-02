@@ -237,7 +237,7 @@ SNADD({
 "Nhờ cha xin Binh bộ đếm quân trước triều":"Nhờ cha đếm quân",
 "Nhờ cha xin Lễ bộ cho sứ triều đi cùng":"Nhờ cha cử sứ",
 "Nhờ cha đòi giặc theo hòa ước, qua Lễ bộ":"Nhờ cha đòi ước",
-"Nhờ gia đinh nhà bắt kẻ bám theo":"Bắt kẻ theo dõi",
+"Nhờ gia đinh nhà bắt kẻ bám theo":"Nhờ nhà bắt kẻ",
 "Nhờ gia đinh nhà canh chùa, chờ":"Nhờ gia đinh gác",
 "Nhờ huynh trưởng báo Hình bộ bắt ký thất":"Huynh báo Hình bộ",
 "Nhờ huynh trưởng báo Hình bộ truy nã hắn":"Nhờ huynh truy nã",

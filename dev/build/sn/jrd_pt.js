@@ -104,7 +104,7 @@ SNADD({
 "Nhận quà, đáp lễ bằng giấy {land}":"Nhận quà đáp lễ",
 "Nhận đó là ngọc hồi môn của mình":"Nhận ngọc hồi môn",
 "Nhận: thần thiếp không có chứng, xin xét theo danh sách":"Nhận không có chứng",
-"Nhờ thương nhân đưa thư cho Ô Cửu trước":"Nhờ đưa thư trước",
+"Nhờ thương nhân đưa thư cho Ô Cửu trước":"Nhờ buôn đưa thư",
 "Nhờ thứ sử Minh Châu giữ thương thuyền lại":"Nhờ thứ sử giữ thuyền",
 "Nhờ đại sứ đọc lại những gì ông nhớ":"Nhờ sứ đọc lại",
 "Nói: y lớn rồi, y tự quyết":"Nói y tự quyết",

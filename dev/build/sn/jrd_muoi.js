@@ -156,7 +156,7 @@ SNADD({
 "Mua lại trang sổ ấy":"Mua lại trang sổ",
 "Mặc kệ, lời đồn tự tàn":"Mặc lời đồn tàn",
 "Mặc kệ, tìm nhà khác":"Bỏ qua nhà này",
-"Mời các cung đến xem sổ":"Mời xem sổ",
+"Mời các cung đến xem sổ":"Mời cung xem sổ",
 "Mời {v} cùng góp bạc cứu làng":"Mời họ góp bạc",
 "Mở rương chia lễ khắp nơi":"Chia lễ khắp nơi",
 "Mở tiệc lớn mừng tước":"Mở tiệc mừng tước",

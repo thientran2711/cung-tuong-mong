@@ -20,7 +20,7 @@ SNADD({
 "Lặng lẽ đốt bùa, giữ xấp lụa":"Đốt bùa giữ lụa",
 "Mang trà sâm sang biếu, lấy lòng {diT}":"Biếu trà sâm",
 "Mặc nàng, xem nhà trai chọn ai":"Xem nhà trai chọn",
-"Mời các phu nhân đến nghe đàn, tự rửa tiếng":"Mời nghe đàn",
+"Mời các phu nhân đến nghe đàn, tự rửa tiếng":"Mời phu nhân nghe",
 "Nhường mối cho thứ muội":"Nhường mối thứ muội",
 "Nhận hết, xin gả cho chàng":"Xin gả cho chàng",
 "Nhận phần lỗi, xin tổ mẫu cho yên nhà":"Nhận phần lỗi",

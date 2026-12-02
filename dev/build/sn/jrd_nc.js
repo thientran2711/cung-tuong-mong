@@ -162,7 +162,7 @@ SNADD({
 "Mời ma ma chỉ dạy lễ phục Đại Hy":"Học lễ ma ma",
 "Mời ngài xem chữ ngươi đang chép":"Mời ngài xem chữ",
 "Mời người hiểu thuốc trong sứ quán cố hương":"Mời người hiểu thuốc",
-"Mời phi tần đến xem ngươi thắp hương":"Mời xem thắp hương",
+"Mời phi tần đến xem ngươi thắp hương":"Mời phi tần xem",
 "Mời {v} dự yến đón sứ":"Mời dự yến sứ",
 "Mời {v} sang uống trà, nói chuyện quê nhà":"Mời trà chuyện quê",
 "Mở hết cửa, quỳ chờ":"Mở cửa quỳ đợi",
