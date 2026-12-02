@@ -289,3 +289,39 @@ WITH OTHERS (watch replies, act on FAILs):
 OPEN = JOB 7 (Foreman B c3 11:41Z, verbatim brief in its message): fix the TICKET in the test harness — kit-conform / end-fit-scan / pic-scroll-scan must also open MAIN-LIFE PEND cards (drain Q / show #modal through the real game path, no hidden-modal false PASS), test-only (dev/test/** only). Gates: before/after coverage table (main-life cards measured, before 0), LIVE Fold 755x1000@2 + iPad 1180x820@2; any card that then fails = REAL GAME FAULT line (never weaken). Branch review/test-mainlife-pend-cover → RV READY B-RV-14.
  What I found (probe /home/user/wt/run5/pendprobe2.js, this container only): after start() on a main life, PEND[id]({}) gives 151 openable cards of 734; pushDil(mkP(id,pp),id)+showModal() leaves Q[0] queued and #modal hidden (73/73); a life-gate card sits in #klife (jload.js lCover / lifeGate, KLIFE = LIFE, test hook KLIFE.off = no gate); with KLIFE.off=true + #klife removed #modal is STILL hidden after 4.5 s → some showModal wrapper holds it (suspects: jdayq.js L229 DIALOG-ORDER dqPull/flight rule, j74.js L182 park(), j68 evGate, jdfv visitor wait; the servant road path does open cards). Next step: trace which wrapper returns early (wrap each s0 chain link or step showModal in DevTools), then open cards the way n22-endcard-fit / quickcheck do (they finish the life's opening screens first: nlAccept, kmReset, KLIFE taps «Tiếp theo»).
 Trees (this container): /home/user/wt/pd = kit-pdlg-pic (http 8822), /home/user/wt/mg = kit-mg-guide (8824), /home/user/wt/ef = kit-end-fit-2 (8825), /home/user/wt/eft = n22 test tree (8821, local only), /home/user/wt/live = LIVE 0f13127a (8823; branches tdring / psscan), /home/user/wt/ho = handover branch (post: /home/user/wt/run5/post.sh <status-line-file> [report-file]).
+
+## SEAT 6 — B-KIT-PK-6 = session_01N1tNP3gJPtehcNJJJFeR2a; depth 4; START_CTX ~4 % of 1M (roll at 44 %, ceiling 60 %)
+PRIORITY #1 CHECK: reports/b-kit-pk.md «HANDOVER seat 5 → seat 6» (32692528) | review/kit-pdlg-pic 9a0cbd99, review/kit-end-fit-2 fcd0c877, LIVE d2afcb94 → e070cba6 → c9f2eca8 | reused: dev/test/lib/coop-clear.js (player taps), dev/tools/quickcheck.js (perf), firstrun-probe priority list | claims: this seat.
+KIT CHECK: reuses kitPersonDlgFit / kitPersonDlgPic (§32.2b/d), kszTextFirst3 / kszEvStrip3 / kszEvMin3 / kszBodyFit3 (56.32b/c). dev/kit/KIT_CHECKLIST.md.
+
+### (1) K-PDLG-PIC r2 perf isolate → review/kit-pdlg-pic ddc4bc60 (r2 + LIVE d2afcb94) → B-QC-5 → B-RV-16
+quickcheck.js perf only (iPad 4x CPU, 3+3 runs each, same box, sequential, built trees; the full quickcheck.sh spends ~15 min on gates):
+| check | result | buổi ms new/live (median) | tasks>200 per run new · live |
+|---|---|---|---|
+| LIVE d2afcb94 vs LIVE (noise floor) | FAIL buổi 5548/1971 | — | [52,43,61] · [55,73,39] (LIVE's own day run 73 > day ceiling 72) |
+| NO-OP (kitPersonDlgPicSoon(){}) #1–3 | PASS ×3 | 2124/1970 · 1807/2659 · 2346/2230 | [54,42,47]·[47,50,47] · [35,30,40]·[52,34,48] · [32,45,32]·[54,36,37] |
+| r2 #1–3 | FAIL 1 (day 74>72) · PASS · PASS | 2296/2598 · 4847/4699 · 5889/7489 | [59,74,59]·[65,43,38] · [51,52,40]·[63,34,36] · [54,62,50]·[40,57,64] |
+COUNTERS (instrumented local copy dev/tools/qc-pk6.js, not committed; performance.now wrappers on the globals, r2 build, 3 day lives + 3 LIVE): kitPersonDlgFit / kitPersonDlgPic / kitPersonDlgPicSoon / kitPersonDlg = 0 calls in every run; wrappers live (kszFigFit 5–45, kitFrameApplyLive3 5–16, render 67–130 calls = 16–25 s, showModal 132–315). That run: QUICKCHECK PASS (buổi 2330/3442, tasks 45/39). → the unit never runs in the perf life (its CSS matches .kpdlg only); the FAILs are box + random-life noise (buổi follows the cards each life rolls). Unit gates ddc4bc60: pdlg-pic-scan Fold 0/13, iPad 0/7; kit-std-scan PASS; open + old save ok, 0 page errors.
+
+### (2) K-END-FIT r4 → review/kit-end-fit-2 eb66975f (c4a08dca fix + LIVE c9f2eca8) — KEEPER OK keeper 22 (cond. 1–4 met) → B-QC-4b → B-RV-15
+ROOT (B-RV-13 REVIEW 2 r3, ge-giu-dead max Fold .kpmain 706/629, picture at its 56 px floor): kszTextFirst3 strip → min → outTry; when the TEXT still scrolled with the picture out (77 px over > ~64 px freed) outTry returned false and the !ok branch restored the picture at its old step. FIX: picture stays OUT whenever the text (.kpmain, or .k3right on a .k3foot frame) still scrolls with it out; only an option-list-only scroll gives it back. KIT 56.32c (3).
+| gate | result |
+|---|---|
+| n22-endcard-fit Fold ×8 (union tree + e2-n22-endcard-3 f5854594) | 48/48 every run; ge-giu-dead max pic 0 (out), no scroller |
+| n22-endcard-fit iPad ×3 | 48/48 every run |
+| end-fit-scan Fold+iPad | 35 frames · scroll 0 · shrunk 0 |
+| picture-out before (c4a08dca^ jksize) / after | 28/34 → 28/35; 0 frames changed picture state (+1 = random SRV:shop case) |
+| kit-std-scan | PASS |
+LOOK (looked 3×; death scene tapped through): CDN img/_review/kit-end-fit-r4/pk6-giu-dead-max-fold-ipad.webp, pk6-lanhcung-fold-quyen-dead-ipad.webp. Nit (E2 test): n22 --shots catch the ink death scene over the card; the measurement is on the laid-out card.
+end-fit-scan gained report-only fields ev / picc (keeper cond. 3).
+
+### (3) JOB 7 → review/test-mainlife-pend-cover 6d29c42d (test-only, on LIVE c9f2eca8) → RV READY B-RV-16
+ROOT: jdayq holds every main-life card while #dawn is up (dqDawn) and behind a kit reveal a panel case leaves (dqActEl .kmov.kfgain); scans read MISSING. FIX: dev/test/lib/pend-open.js (clearOpen = player taps: coop-clear tap, life cover «Vào», first-run priority list with a real tap, single-road card; openShown = wait until #modal shows the card; tally) used by kit-conform + pic-scroll-scan; held / 0 shown = COVERAGE FAIL exit 1.
+| scan | device | before | after |
+|---|---|---|---|
+| kit-conform | Fold | 276 PEND entries, 0 measured; CONFORMS 11/345 | main-life shown 54 · held 0 · servant 25 · CONFORMS 86–91 · rc 0 (82 s solo) |
+| kit-conform | iPad | 277, 0 measured; CONFORMS 11 | shown 51–52 · held 0 · servant 25 · CONFORMS 83–89 · rc 0 |
+| pic-scroll-scan | Fold | 0/29 (servant only) | 79 frames · 1 fault · rc 1 |
+| pic-scroll-scan | iPad | 0/28 | 81 frames · 5 faults · rc 1 |
+REAL GAME FAULT (law 10, LIVE c9f2eca8, twice): PEND.shop dev/build/j8.js:752 Fold+iPad (190 px picture, #mb 2094/531 · 2337/531) · PEND.vlget dev/build/jveil.js:132, vlcraft :139, vlout :151 iPad (140 px picture while the option list scrolls) · PEND.pmLad dev/build/jpma.js:423 iPad (56 px picture, .kpmain 457/365).
+Follow-up: end-fit-scan (on review/kit-end-fit-2) switches to lib/pend-open after K-END-FIT lands.
