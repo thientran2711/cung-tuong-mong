@@ -31,7 +31,8 @@ function haOn(){try{return typeof agOn==="function"&&agOn()&&!!haB()&&!window.__
 /* the act functions that call caught() and with which guard (j8 ACT: caught(a,t,ps,…)); null = the act has no caught step */
 const HA_CAUGHT={rumor:0,frame:0,block:0,ksab:0,kframe:0,poison:1,musk:1,kpoison:1,pond:1};
 /* acts whose ok() needs the two in one place (j9 trip / pushp): checked when the deed lands, at its place and khắc */
-const HA_TOG=new Set(["trip","pushp"]);
+/* law 1 (REACH 29/11): the NPC's face-to-face deeds = the ONE reach table's GẦN keys that land where the target stands (HA_AT "tgt") — same table as the player */
+const HA_TOG={has:k=>{try{return BAL.reach.gan.includes(k)&&HA_AT[k]==="tgt"}catch(e){return k==="trip"||k==="pushp"}}};
 /* where the deed is done (who might see it): tgt = where the target is at that khắc, tpal = the target's palace, judge = the judge's palace,
    own = her own palace; a big scheme is PREPARED where its tell says (j40 TELLS) */
 const HA_AT={tieuhuy:"tpal",trip:"tgt",pushp:"tgt",rumor:"vuon",spy:"tpal",block:"ksp",accuse:"judge",vp:"judge",xx:"judge",takeaway:"emp",bribe:"tpal",gift:"tpal",_:"tpal"};
