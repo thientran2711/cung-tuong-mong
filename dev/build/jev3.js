@@ -196,5 +196,8 @@ const ev3NheFace=L=>ev3Find(L,/^Đeo /)||ev3Find(L,/^(Để tự|Nằm nghỉ)/)
  wrap("pzcard",[ev3NheFace,null,L=>{const k=typeof pzNang==="function"?pzNang(S):null;return ev3Find(L,{doc:/^Mời thái y/,item:/^Uống thuốc giải/,xin:/^Sang Thái y viện/}[k]||/^Mời thái y/)||L[0]}]);
  wrap("j70scar",[ev3NheFace,L=>ev3Find(L,scarTrRoad(S)==="xin"?/^Sang Thái y viện/:/^Mời thái y/)||L[0],
   L=>ev3Find(L,{ndc:/^Thoa Ngọc dung cao/,buy:/^Mua Ngọc dung cao/,lotus:/^Xin Thái hậu/}[scarCureRoad(S)]||/^Mua Ngọc dung cao/)||L[0]],veilNhe);
- wrap("rashcard",[ev3NheFace,null,L=>{const ty=ev3Find(L,/^Mời thái y/),xin=ev3Find(L,/^Sang Thái y viện/);const pay=c=>c&&ev3Can(c);
-  return pay(ty)&&!cureHeavy(S,RASH.medBac,pay(xin))?ty:pay(xin)?xin:ty||xin}])})();
+ wrap("rashcard",[ev3NheFace,null,L=>ev3Find(L,rashNang(S)==="xin"?/^Sang Thái y viện/:/^Mời thái y/)||L[0]]);
+ /* F-LAW2-FAM2: «Điềm gở» (sgAcc) / «Sắp kiệt sức» (kiet): VỪA = the bạc road + its matching road (sgVua, her = NPC); «Mạng che mặt» (vlget): NHẸ «Xin ban», NẶNG «Mua» */
+ const sgPick=key=>L=>{const B=key==="kiet"?BAL.kiet.road:BAL.mort.sign.road;const id=sgVua(S,B);return L.find(c=>c.sgr===id)||L[0]};
+ wrap("sgAcc",[null,sgPick("acc"),null]);wrap("kiet",[null,sgPick("kiet"),null]);
+ wrap("vlget",[L=>L.find(c=>c.vlr===vlAskRoad(S))||L[0],null,L=>L.find(c=>c.vlr===vlBuyRoad(S))||L[0]])})();
