@@ -85,7 +85,7 @@ PEND.kcco=p=>{const m0=p&&p.m;if(!m0||!S||S.dead)return null;const m=Object.assi
  if(m.kind==="letter"){const v=m.pl.v!=null&&RV(m.pl.v);const tin=v?`${v.name}: ${RANKS[v.rank]?RANKS[v.rank].n:""}, ${v.trait||"tính chưa rõ"}`:"lời hỏi thăm";
   return{who:who(),t:`<p>Thư của hảo hữu ${fn} ${at} gửi đến.</p>`+kitRows([["Tin trong thư",tin,"t"]]),o:[
    {n:"Đọc thư, cất vào rương",fx:{},x:`an toàn · được: biết thêm${v?" về "+v.name:""}, giữ thư · tình hảo hữu ${balSg(C.letter.bond)}`,go:go(()=>{if(v)intel(v.id);itIn({k:"thunha"},m);bond(C.letter.bond);answer(m,"keep");hist(`Nhận thư của ${m.fn}`);return`Ngươi đọc thư của ${m.fn}, cất vào rương.`})},
-   {n:"Đọc xong đốt đi",fx:{},x:`an toàn · được: biết thêm${v?" về "+v.name:""}, Tâm cơ ${balSg(C.letter.burn)} (cẩn trọng, không để lại dấu vết)`,go:go(()=>{if(v)intel(v.id);apply({tamco:C.letter.burn});answer(m,"burn");hist(`Đọc rồi đốt thư của ${m.fn}`);return`Ngươi đọc xong, đốt thư của ${m.fn}.`})}]}}
+   {n:"Đọc xong đốt đi",fx:{},x:`an toàn · được: biết thêm${v?" về "+v.name:""}, Tâm cơ ${balSg(spSee("tamco",C.letter.burn))} (cẩn trọng, không để lại dấu vết)`,go:go(()=>{if(v)intel(v.id);apply({tamco:C.letter.burn});answer(m,"burn");hist(`Đọc rồi đốt thư của ${m.fn}`);return`Ngươi đọc xong, đốt thư của ${m.fn}.`})}]}}
  if(m.kind==="gift"){const e=m.pl.e;if(!e||!e.k)return null;const it=itm(e.k);
   return{who:who(),t:`<p>Ngày thăm nuôi, hảo hữu ${fn} ${at} gửi đến <b>${esc(it.n)}</b>.</p><p class="past">${it.d||""}</p>`,o:[
    {n:"Nhận",fx:{},x:`cất vào rương · tình hảo hữu ${balSg(C.gift.bond)}`,go:go(()=>{itIn(e,m);bond(C.gift.bond);answer(m,"take");hist(`Nhận ${it.n} của ${m.fn}`);return`Ngươi nhận ${it.n} của ${m.fn}.`})},
