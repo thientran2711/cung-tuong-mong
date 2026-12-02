@@ -87,7 +87,11 @@ async function passNewLifePopups(page,opt){
     if(await km.count()){await km.tap({timeout:3000}).catch(()=>{});taps++;await page.waitForTimeout(700);continue}
     let hit=st.m?await pick('#modal button'):null;
     if(!hit&&st.m)for(const x of await page.locator('#modal button').all()){if(await x.isVisible()&&/mclose|kit-x/.test(((await x.getAttribute('class'))||'')+' '+((await x.getAttribute('id'))||''))/* B-NEWLIFE-3: class AND id (was class||id: «Theo ma ma» #mclose class «main kbtn» was never found → stuck on Tiền truyện 4/4, origin cnv) */){hit=x;break}}
-    if(!hit&&st.sc){hit=await pick('.kscn button,.khand button,.kmov:not(.km-out) button');if(!hit){const f=page.locator('.kscn button:visible,.khand button:visible,.kmov:not(.km-out) button:visible').first();if(await f.count())hit=f}}
+    if(!hit&&st.sc){/* B-NEWLIFE-3: only a button a finger can reach — a scene bubble («Theo ma ma») can sit over the choice hand; tapping the covered card failed 40x (word-clear-wit stuck «Ngươi bắt gặp»). Free = the element at its centre is itself. */
+      const free=async x=>x.evaluate(el=>{const r=el.getBoundingClientRect();const e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!e&&(e===el||el.contains(e))}).catch(()=>false);
+      const all=await page.locator('.kscn button:visible,.khand button:visible,.kmov:not(.km-out) button:visible').all();const fr=[];for(const x of all)if(await free(x))fr.push(x);
+      for(const t of o.pri){for(const x of fr)if((((await x.textContent().catch(()=>''))||'').trim()).startsWith(t)){hit=x;break}if(hit)break}
+      if(!hit&&fr.length)hit=fr[0]}
     if(!hit&&!st.m&&!st.q){hitMax=false;break}
     if(hit){noHit=0;await hit.tap({timeout:3000}).catch(()=>{});taps++}
     else if(++noHit>=3){/* a card with nothing the pass can tap: the OPENING's own choice card (its hand is what the force-end below ends) or a stuck card (reported, never hidden) */
