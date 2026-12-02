@@ -17,3 +17,10 @@ Fresh container: /home/user/wt rebuilt (ho, b3, b4); LE-2 scratch tools/logs gon
 - role-parity A/B: bundle [up:N-ONLY:drop, harm:accuse] vs LIVE [cx2:bribeSrv, harm:accuse, maid:accuse] = seeded-world shift (drop untouched; j28 drop.ok = world state).
 - ★ READY TO PUSH review/le2-bundle-4 1dfa1331f posted at END of MAIN_STATUS (MAIN 221) + FOREMAN_E_STATUS.
 NEXT: bundle 5 = repeat-2-rv-e2 a521742e + n22-endcard-3-rv-e2 859d16f7 (needs F-RV12 rebirth PASS) + tunu-entry-2-rv-e2 5e0e04ac (96 NOISE-DAY: RT_PIN=0) + j92-parity-2-rv-e2 d15564cd (BIG: full gates) + home-guest-6-rv-e2 261cd6d3 (restack after bundle 4 lands); closures-2 / theo-ht-2 later with/after endcard-3.
+- (02/12 ~06:50Z) bundle 4 LIVE (1dfa1331).
+## BUNDLE 5 — review/le3-bundle-5
+- Units: e2-repeat-2-rv-e2 a521742e (RV-E2-64) · e2-tunu-entry-2-rv-e2 5e0e04ac (RV-E2-69) · e2-j92-parity-2-rv-e2 d15564cd (RV-E2-74) · e2-home-guest-6-rv-e2 261cd6d3 (RV-E2-71) · e2-n22-endcard-3-rv-e2 859d16f7 (RV-E2-76 end-card) + e2-n22-endcard-3-f12 09dba448 (F-RV12 rebirth; built-only over 859d16f7, both verdict shas ancestors).
+- SOURCE conflict j92.js ×3 = j92-parity logic vs LIVE logsync lwOf markers → j92-parity code + lwOf on every NPC number incl. its 2 new NPC lines (lwOf LIVE 16 → 18). logsync-owner 30/30 + j92-parity 11/11 + tap 26 after merge.
+- CHANGE: repeat-2 own line + drafted lines for tunu-entry-2 / j92-parity-2 / home-guest-6 (+ endcard-3 after tests) — units had none.
+- Legs on 8dfd7488 (on 1dfa1331): e2-repeat 39/39 Fold + iPad, past-deed PASS, tunu scan + oldsave PASS, j92-parity 11/11, j92-tap 26, one-core-bind PASS, hg-r6 PASS, hg-r5-gate PASS, logsync-owner 30/30, backlash PASS. Env/flake (same on the unit's own sha): e2-repeat-taps 9 FAIL (fresh cung nữ life, no slot save on this box) = a521742e same 9; home-guest-r6-sn timeout 30 min = 261cd6d3 same; tunu-taps «road nha tap» FAIL on Fold, then iPad, then PASS = reviewer's driver flake.
+- LIVE → 0f13127a (F bundle 1): restack built-only; then endcard-3 merged → 207c3886 (FF, 0 deleted). Endcard + N22 omen + j92 + logsync legs running.
