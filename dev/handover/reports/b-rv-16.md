@@ -27,3 +27,17 @@ KIT CHECK: no UI, no game code (dev/test/lib/coop-clear.js 2 lines + new dev/tes
 | semantics on LIVE (no jhcring): hcV needs kitRing.cur.hc → always false → SL() == querySelector('.kscn'), leak count path same | unchanged by reading ✔ (probe on the LIVE build just waits for a picker that does not exist — expected) |
 | not weakened | every other .kscn, the card ring (kitRing.cur is single: card ring and hc picker exclusive), #modal.kstg stage still count; the «Tuần mới» kstg + picker week-3 stop still waits = correct (sent to the ring owner as a possible game gap, not this unit) |
 ### VERDICT: ★ PASS → LAND READY review/test-coop-making-ring-rv16 a35453c9 (= author sha, FF of LIVE 6c72039e, test-only) → LB-1 / folds with lb1-43-union (it only matters once jhcring lands).
+
+## REVIEW 6 (finish of B-RV-14 DRAFT) — K-MG-GUIDE review/kit-mg-guide 3813c897 (B-KIT-PK-5; QC B-QC-5 QUICKCHECK PASS, handover e313c787)
+PRIORITY #1 CHECK: b-rv-14.md REVIEW 6 draft (LOOKs Hát count-in + Cắm hoa step line, Fold A/B) | B-QC-5 line (core 18 PASS; perf run 1 longTaskMax spike, perf-only repeat PASS = noise; mg-craft 50/50 Fold+iPad) | claims B-RV-16.
+KIT CHECK: reuses the ONE kit guiding line kg82Guide (KIT §13.7.2) for the j91 Hát count-in line and the jcraft_hoa step line (were private kg82Lbl lines); new shared test rule dev/test/lib/kit-guide.js used by 5 tests. No new part, no CSS.
+Merge on LIVE c9f2eca8 (LIVE moved 6c72039e → c9f2eca8 = K-EF-NBSP during the wait; re-merged) = review/kit-mg-guide-rv16 62168d06 (built-only conflicts, rebuilt; source delta vs LIVE = j91 1 line, jcraft_hoa 1 line, lib/kit-guide.js + 5 tests; same as 3813c897).
+| check (branch on LIVE c9f2eca8) | Fold 755x1000 | iPad 1180x820 |
+|---|---|---|
+| mg-visual | ALL OK | ALL OK |
+| mg-noword-kit | PASS 39 kinds, 0 words | PASS 39 kinds, 0 words |
+| kit-guide (tone words → tokens, shrink to maxW, no hex in any kg82Guide call) | PASS 11 (both devices) | — |
+| mg-craft (B-QC-5 + B-RV-14 draft) | 50/50 | 50/50 |
+LOOK: B-RV-14 draft LOOKs stand (code delta unchanged): Hát «Giữ ngón tay: lên giọng · buông: xuống giọng» = kit pill, readable over the stage picture (LIVE bare ink text lost); Cắm hoa «Chọn hoa đúng mùa trong khung cửa» = kit pill.
+Laws touched: 7 (words unchanged) ✔ · 9 (one kit guiding line) ✔ · 11 (whole word-test family on one rule) ✔ · 12 (Fold + iPad) ✔.
+### VERDICT: ★ PASS → LAND READY review/kit-mg-guide-rv16 62168d06 (ancestor = LIVE c9f2eca8) → FOREMAN B c3 + LB-1.
