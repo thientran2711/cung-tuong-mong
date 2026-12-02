@@ -115,6 +115,10 @@ async function passNewLifePopups(page,opt){
     return op},[o.opening,o.buoi]);
   await page.waitForTimeout(600);
   const idle=!stuck&&await page.evaluate(()=>!Q.length&&document.getElementById('modal').hidden&&!(typeof selxDaysOn==='function'&&selxDaysOn())).catch(()=>false);
+  /* B-NEWLIFE-3: a game card can be pushed ~1.5 s AFTER the queue went empty (LIVE c9f2eca8: «Điều mới trong cung» / «Việc tháng» → tut-replay «replay did not start»): idle must hold over a longer settle, else pass again (max 3 rounds) */
+  if(idle&&!(o._d>=2)){await page.waitForTimeout(2200);
+   const late=await page.evaluate(()=>!!Q.length||!document.getElementById('modal').hidden||!!document.querySelector('.kscn button,.khand button,.kmov:not(.km-out) button')).catch(()=>false);
+   if(late){const r2=await passNewLifePopups(page,Object.assign({},opt||{},{_d:(o._d||0)+1,opening:'end'}));return Object.assign({},r2,{taps:taps+r2.taps,opening:r==='none'?r2.opening:r})}}
   return {taps,opening:r,idle,stuck,title:stuck?left.join(' | '):''};
 }
 /* assertIdle(res,who): a caller that needs a passed life exits 1 with the card title when the pass was stuck / not idle (B-RV-13 REVIEW 1, B-NEWLIFE-1) */
