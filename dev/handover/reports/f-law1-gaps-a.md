@@ -1,0 +1,49 @@
+# F-LAW1-GAPS-A — report (session_01UV1SzjmappJhWnVvVpDY2u, child of FOREMAN F c6; START_CTX ~5 % est.)
+Branch review/f-law1-gaps-a (base origin/main 6c72039e). Commits: 0186f0f5 (code + test) · 30e06a75 (site rebuild) · 89c4ae07 (weak-look log prints the real row count; one-core-bind PASS) = land sha 89c4ae07.
+
+PRIORITY #1 CHECK: OD 02/12 ~13:25Z (owner: law-1 gaps, build them, never ask) + law 1 | main: f-law1-rolls LIVE (its LIST FOR MAIN items 1 + 2 = this work) | review/*: none on these gaps | claims: F-LAW1-GAPS-A (this session); F-LAW1-GAPS-B owns items 3 + 4 (jface / j70) — not touched.
+KIT CHECK: no UI part added or changed. Her cards are unchanged (only the typed «3» / «2 khắc» now read BAL keys). The NPC side is chooser-driven (no new button, law 2).
+
+## Gap 1 — j21 «Hỏi Kính sự phòng» (the bed book): NPCs read it too, one rule
+| piece | before | after (ONE rule, her + NPC) |
+|---|---|---|
+| read | her only: courtAct hoi ksp (roll BAL.odb.j21.rlFull → whole book / top 3) and the talk «Xem sổ thị tẩm» (whole book) | `kspRead(x, full)` (j21): kspAf (eunuch regard +BAL.eff.j21.meTop) + rows `kspRows(full)` (all, or top BAL.eff.j21.bookTop). Her: favorBook (S.kf + Sổ, as before). NPC: `kspLearn` → v.kf[key] = {s, n, w} (the same fact S.kf keeps), v.kfW |
+| NPC chooser | — | AGC2.book (jagacts2) «hỏi Kính sự phòng xem sổ thị tẩm», at "ksp", tag scheme, AGC2BTN.book = «Hỏi chuyện» (her court-card button); BAL.ag.cx2.book {g:{sung:1.5}, fresh:4}: offered only when her last read is ≥ fresh tuần old; runner AGRUN["cx2:book"] rolls the SAME BAL.odb.j21.rlFull; ledger ACT95 «xem sổ thị tẩm» |
+| cost | her: 2 khắc typed (law 4) | her: BAL.btn.courtHoi.k (= 2); NPC: the buổi slot (time, as her khắc) — gain-only, law 3 ok |
+| real result (law 3) | — | jagharm haScoreT0 need "sung": a rival she READ weighs by the Sủng she read (may be stale); one she read AHEAD of her weighs ×(1 + BAL.ag.cx2.book.aim = .5). Unread rivals: unchanged |
+| player sees it (law 1 visible) | — | j78 fact (spying / news sellers, where she learns NPCs' doings): «X đã sang Kính sự phòng xem sổ thị tẩm (tuần này), biết Sủng của ngươi là N.»; ledger deed «xem sổ thị tẩm» |
+| typed numbers fixed | favorBook slice(0,3), «chỉ xem lướt được 3 người đầu», «chỉ nghe được 3 người đầu», can(2)/spend(2) | BAL.eff.j21.bookTop, BAL.btn.courtHoi.k |
+
+Seeded (dev/test/f-law1-gaps-a.js gaps 1500): whole-book share her 0.592 / NPC 0.609 (key 60); eunuch regard +1 / +1 per read; NPC rows per read 6.87 (whole book = 9 others, top-3 = 3). Chooser: offered to a low consort (u 0.08, at ksp), not offered again while fresh. Later choice (Lưu Mạn Nhu, Sủng 22): Hoàng hậu weight 57.4 → 70.6 after a whole read; a rival behind her (Thôi Như Yên) stays 15.6; top-3 read lifts only the top 3. Player fact text shown above.
+
+## Gap 2 — j29 servTraitMonth: NPC mistresses' servants run her model
+One loop over every consort (her + NPCs), same npcWhy kinds (ctx now {s, p}), same BAL.odb.j29 odds; numbers typed before now BAL.eff.j29 {stealB 5, stealR 10, mktF .7, mktKeep 3, leaveStall 12, fireLoy 30, fireHarsh 25, fireSoft 8}; svLeave loyalty gate = BAL.ag.why.sv.leaveLoy (75, same value).
+| kind | before (NPC) | after (both) |
+|---|---|---|
+| nết known | her only (s.kn, servLearn) | svLearnBy(p, s): her = servLearn; NPC = s.netK. NPC acts on it: a servant she KNOWS steals is sent back (fireServ = her «Đổi người», same price/Danh) |
+| svSteal | both stole; only she could catch | both catch (rlServTraitMonth); steal capped at the bạc there (no negative bạc, both) |
+| svMarket | her only | NPC: same offer + price round(pr × mktF); she buys only if bạc ≥ price × mktKeep; the piece goes into v.inv (real, traceable: j78 «Trong rương … có …» lists illegal pieces) |
+| svSpy / svTalk tell | her only | learnTraitBy(p, t): her = learnTrait; NPC = p.trK. While BAL.news.netOpen = 1 every consort's nết is open to all → nothing to learn on either side (same no-op both ways) |
+| svTalk blab | her Danh − | NPC Danh BAL.eff.j29.danhServTraitMonth; reaches her via newsAdd (witness / eyes / talkative servant) |
+| svLeave | her servants only, ignoring the cap | any mistress whose rank stalled ≥ leaveStall months: he moves to a higher palace (incl. HER palace — «xin chuyển sang hầu ngươi (nết chưa rõ)»); a full house keeps him and sends its least-kept servant of that role back via capTrim(v, him) → srvRehome (real person; her house shows the Nội vụ phủ notice); npwReg svLeave why reads HIS mistress's stall |
+| NPC firing | loyal < 30 typed, 25/8 typed | + a known thief; keys in BAL |
+| one month per servant | — | s.svM = S.turn (a moved servant is not run twice) |
+
+Seeded twin palaces (1500 months, same 5 servants cloned per side): decisions her / NPC — svTalk 1500/1456 · svSpy 532/489 · svLeave 227/219 · svMarket 167/133 · svSteal 162/141; nết learned 600/741 (NPC also learns when she buys); market: her cards 167 / NPC buys 133 (item in chest); moves her 227 / NPC 294 (NPC count includes 20 sent back the same month by the higher house's capTrim), every move to a higher-rank palace, 0 left over cap; blab Danh − 247/259.
+
+## Economy (F-RV15's check repeated; 24 lives × 48 months, monthTick + servTraitMonth, seeds 1000–1023)
+| build | NPC alive | mean Sức | Sức ≤ 10 | mean bạc | bạc < 0 | exceptions | servants known by NPC | illegal pieces in NPC chests |
+|---|---|---|---|---|---|---|---|---|
+| base 6c72039e | 207 / 240 | 55.8 | 30 | 3048 | 0 | 0 | — | 0 |
+| branch 0186f0f5 | 201 / 240 | 57.9 | 24 | 3104 | 0 | 0 | 140 | 79 |
+(an earlier branch run before the field rename gave 212 / 240 → the alive gap is seed noise.) No starving, no spiral, no negative bạc.
+
+## Checks
+- npc-purpose-scan: PASS (419 rows) — the 5 j29 fingerprints moved to the new both-sides lines (dev/test/npc-purpose-rows.json).
+- backlash-parity: PASS. logsync-owner.test.js: PASS (30 cases). f-law1-rolls: unchanged numbers (j28 55/55, j70 8/4 vs NPC 5.7, …).
+- ag-all.test.js: only «perf: day draw p95» FAIL, same as base 6c72039e (pre-existing); the new cx2:book shows in «consorts get the missing cards».
+- quickcheck 89c4ae07 vs LIVE 6c72039e: QUICKCHECK PASS stage (open 2914 ms, old save ok, perf median new/live render 365/361 ms, tab 528/528, buổi 2596/2516, tasks>200 63/72); CORE GATES: only G4 50-coop-one-world «merge differs from the host» on SEED 3 under qc load — run alone on the same build: SEED 7 ×3 PASS, SEED 3 ×2 PASS (the load flake FOREMAN F c6/c7 already logged 13:40Z). First qc run's one-core-bind mismatch (j21:33 printed BAL.eff.j21.bookTop) fixed in 89c4ae07 → one-core-bind PASS (1707 prints, 0 mismatches); q-softlock alone PASS.
+- Field note: `s.mk` is already used on servants (jlux / jagtoil make-up) → the NPC's knowledge field is `s.netK`.
+
+## Open / not done
+- With netOpen = 1 the NPC nết store (p.trK) never fills (both sides learn nothing new) — kept for netOpen = 0, no other reader.
