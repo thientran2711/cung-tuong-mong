@@ -47,3 +47,8 @@ KIT CHECK: no UI part added or changed; the only card whose text changes («Ch�
 - npc-purpose-scan: PASS (419 rows) — the j70Face / h54* «done» texts are unchanged, no fingerprint edit needed.
 - Shots (Fold 755x1000 + iPad 1180x820, outside git): see below.
 - quickcheck: see below.
+
+## Checks (final)
+- quickcheck (`CTM_LIVE_REF=origin/main`, LIVE 726c4b1c, sha 3f2490c5): QUICKCHECK PASS stage (open 2751 ms, old save ok, perf median new/live render 311/313 ms, buổi 2267/2271 ms); CORE GATES FAIL only G4 96-noise-hygiene = TEXT-HYGIENE j52.js:55 «cần §, có §» (pre-existing, same on base) + NOISE-DAY advisory; «NOT BUILT» fixed by the site rebuild committed after it (build_site.sh; no game code changed since).
+- npc-purpose-scan: PASS (419 rows).
+- Shots (outside git, /home/user/wt/law1-shots): Fold 755x1000 + iPad 1180x820, her with a thái y tâm phúc and a sev-2 wound — header chip «Hủy dung 4 tuần» (base: «8 tuần», real 4). The «Chữa vết thương» card's «Để tự lành» Kèm prints the same scarOf weeksLeft; its layout / buttons are unchanged (only the number and «Mời thái y» printing BAL.fcond.trW = 4).
