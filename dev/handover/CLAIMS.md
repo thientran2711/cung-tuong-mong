@@ -1354,8 +1354,8 @@ B-KIT-PK-6 = session_01N1tNP3gJPtehcNJJJFeR2a (pdlg-pic r2, test-mainlife-pend-c
 LB1-43 restack union on e070cba6 | review/lb1-43-union | B-UNION-1 session_01N1tNP2eC7S8wZhz6kEqh4v (replaces B-ACT-ART-2 claim) | RUNNING | 02/12 12:47Z
 B-RV-15 = session_01N1tNP5oUJ7ubwXR8Uwikic (reviewer, successor of B-RV-13) | RUNNING | 02/12 12:52Z
 KIT KEEPER B-KIT-ROWS-22 = session_01N1tNP5HxncD24Gr2Ey74Nm (successor of keeper 21) | RUNNING | 02/12 13:05Z
-F-LAW1-GAPS-A | review/f-law1-gaps-a | session_01UV1SzjmappJhWnVvVpDY2u | RUNNING | 02/12 13:28Z (FOREMAN F c6)
-F-LAW1-GAPS-B | review/f-law1-gaps-b | session_01UV1Szj21hrQfegtrPnELeB | RUNNING | 02/12 13:28Z (FOREMAN F c6)
+F-LAW1-GAPS-A | review/f-law1-gaps-a | session_01UV1SzjmappJhWnVvVpDY2u | DONE (LIVE 89c2845f) | 02/12 13:28Z (FOREMAN F c6)
+F-LAW1-GAPS-B | review/f-law1-gaps-b | session_01UV1Szj21hrQfegtrPnELeB | DONE (LIVE 89c2845f) | 02/12 13:28Z (FOREMAN F c6)
 K-END-REVEAL kit part (MAIN 221 order 02/12 13:35Z) | review/kit-end-reveal | B-KIT-END-1 (Foreman B c3, opening) | RUNNING | 02/12 13:45Z
 KIT KEEPER B-KIT-ROWS-23 = session_01N1tNP32uMkGaVsokNc4kU9 (successor of keeper 22) | RUNNING | 02/12 13:55Z
 B-RV-16 = session_01N1tNP5jKmTuMugYZNwC4tp (reviewer, successor of B-RV-14) | RUNNING | 02/12 14:00Z
@@ -1367,7 +1367,7 @@ B-RV-16 = session_01N1tNP5jKmTuMugYZNwC4tp (reviewer, successor of B-RV-14) | RU
 W8×N14 week-wait stall fix + N14 rebase | review/coop-n14-keepgap | B-COOP-N14-2 session_01N1tNP2q7SCfp4rnEB2YByA | RUNNING | 02/12 14:52Z
 - (02/12 15:17Z) CLAIM E2: FOREMAN E2 = session_01DgYSWn9xYWCFf1i4XX8m9o (ROOT child 1, depth 1) | RUNNING. ROOT session_01DgYSWn5rVYB2K6icjRXLyQ handed over / stops.
 Kit keeper: r11 finish + K-PIC-LADDER + KPPB r5 + K-DEAL-TAP | review/kit-flip-move-r11 (+ new kit-pic-ladder) | B-KIT-ROWS-24 session_01N1tNP3YCyY5Z4gSeVHnmTV | RUNNING | 02/12 15:35Z
-F-RV16 review f-law1-gaps-a2 | review/f-law1-gaps-a2-rv | session_01UV1SzkNwKQujqr2pdvBNjg | RUNNING | 02/12 16:13Z (FOREMAN F c7)
+F-RV16 review f-law1-gaps-a2 | review/f-law1-gaps-a2-rv | session_01UV1SzkNwKQujqr2pdvBNjg | DONE | 02/12 16:13Z (FOREMAN F c7)
 F-RV17 review f-law1-gaps-b + F bundle | review/f-law1-bundle | session_01UV1SziNcR5Zz7yYVSLUFni | RUNNING | 02/12 16:50Z (FOREMAN F c7)
 lb1-43-union quick re-check | review/lb1-43-union | session_01N1tNP51jU8S9vbh5sknv4c (B-QC-2b, was session_01N1tNP3Akt2AHg7RWJR2h8J) | RUNNING | 2026-12-02T17:12Z
 - (02/12 18:22Z) CLAIM E2: FOREMAN E2 = session_01DgYSWnHJ4PEqnKsyaWYbUr (ROOT child 2, depth 2) | RUNNING. child 1 session_01DgYSWn9xYWCFf1i4XX8m9o handed over / stops.
