@@ -85,3 +85,14 @@ REVIEW 5 FAIL (1) answered — I checked the keeper's evidence myself:
 | dialog-fixed 755x1000@1,1180x820@1 | all pass, no page errors |
 LOOK (my shots): iPad «Hồi kết nhánh · Ngã rẽ 1» hand = 4 cards 3:4 with full pictures, names on the plate ✔; Fold «Thử mất» hand 2 cards 3:4 ✔. Laws 3 / 9 / 10 / 12 / 14 ✔; OD 30/11 ~13:05Z «to ra ngay giữa màn hình» ✔ (REVIEW 5 looks).
 ### VERDICT: ★ PASS → LB-1: LAND READY review/kit-flip-move-r9 98b31260 — land only after B-QC-4's FINAL verdict on this unit (its interim listed longTasks200 55/36 + button-crawl 1 dead «Cất đồ, ra Tiền sảnh», A/B pending); a QC FAIL there reopens it. Land notes: r9 and spk-face both edit jkstage — second keeps ONE .kpsubj rule in kstgSpkFace; assemble list = LIVE + jktalk.
+
+## REVIEW 8 — K-EF-TAG review/kit-ka-eftag 4b1d2b14 (B-KIT-D-5 JOB E; KEEPER OK 20; B-QC-3 QUICKCHECK PASS)
+KIT CHECK: reuses kaEfTag / kaUnit (K-EF-UNIT) — j63 kaEfTag moved out of kaRows' body to the top level so j79 kitRows' `typeof kaEfTag` guard finds it; KIT.md K-EF-UNIT line; no new part, no CSS. + dev/test/kit-ef-tag.js, dev/test/nested-fn-scan.js.
+Merge on LIVE bd4e5a98 = **review/kit-ka-eftag-rv12 943fa357** (built-only conflict → rebuilt; assemble list complete by script).
+| check | LIVE | rv12 |
+|---|---|---|
+| kit-ef-tag Fold / iPad | Fold FAIL 2 (3/5) | PASS 5/5 / PASS 5/5 |
+| kit-ef-unit (bad per view, Fold + iPad) | 755 pop-maid/tab-staff/tab-rv 4/4/4, 1180 opt 1 ×5 + 4/4/4 | identical (pre-existing FAIL on LIVE, not this unit; FYI keeper: «lines=0 rects=0» rows = hidden items counted) |
+| one-core-guard · kit-std-scan REPORT_ONLY | — | PASS · PASS |
+Laws 9 / 11 (the one tagger now reaches every info row) ✔; no visual change outside nowrap of stat units.
+### VERDICT: ★ PASS → LB-1: LAND READY review/kit-ka-eftag-rv12 943fa357 (land before guard-live F, keeper note)
