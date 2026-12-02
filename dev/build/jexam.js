@@ -31,7 +31,7 @@ const EX_VIR=[["cong","dung"],["dung","ngon"],["ngon","hanh"]];
 const EX_CKTT=[["cam","dan"],["ky","co"],["thi","tho"],["hoa","ve"]];
 function exOn(){return !!(typeof S!=="undefined"&&S&&BAL&&BAL.ex)}
 function exSrv(p){return p===S&&typeof isSrv==="function"&&isSrv()}
-function exRk(to){return to>=7?"Hoàng hậu":RANKS[Math.max(0,to)].n}
+function exRk(to){return to>=7?"Hoàng hậu":(rkRow(Math.max(0,to))||{n:""}).n}
 function exTier(to){return to<=BAL.cut.exTier[0]?0:to<=BAL.cut.exTier[1]?1:2}
 function exCd(to){try{if(typeof pbCdKy==="function"){const n=pbCdKy();if(n>0)return n}}catch(e){}const c=BAL.ex.cd;return c[Math.max(0,Math.min(c.length-1,to))]}/* promo-build: a fail / a lapse waits for the NEXT kỳ sắc phong (months to it) */
 function exLv(p,k){try{if(EXK[k])return typeof virLv==="function"?virLv(p,EXK[k].vir):0;return kg82LvFor(p,k)}catch(e){return 0}}
@@ -157,7 +157,7 @@ function promoMonth(){let ev="";try{const B=BAL.psk;
 (function(){if(typeof rivalsMonth!=="function")return;const r0=rivalsMonth;rivalsMonth=function(){const a=promoMonth();return a+(r0.apply(this,arguments)||"")}})();
 function exGrace(p,sex){const e=exS(p);e.grace=e.to;e.gw=sex==="f"?"f":"m";e.cd=0;e.lapse=0;const me=p===S;const why=exGw(e);
  return me?`${why[0].toUpperCase()+why.slice(1)}: Hoàng thượng ân cho ngươi dự khảo hạch tấn phong ${exRk(e.to)} ngay, không cần đủ điều kiện. `:`${p.name} được ân dự khảo hạch tấn phong ${exRk(e.to)} (${why}). `}
-function exGraceUp(p){const me=p===S;const why=exGw(p.ex);if(me)S.rank++;else p.rank++;p.lastPromo=S.turn;if(me){try{ghenAll(BAL.psk.ghen,"ngươi được tấn phong")}catch(e){}try{feedback("promote",{t:"Tấn phong"})}catch(e){}}
+function exGraceUp(p){if(!p||!(rkOf(p)>=0))return;/* RANK-READ: a rankless person is not raised */const me=p===S;const why=exGw(p.ex);if(me)S.rank++;else p.rank++;p.lastPromo=S.turn;if(me){try{ghenAll(BAL.psk.ghen,"ngươi được tấn phong")}catch(e){}try{feedback("promote",{t:"Tấn phong"})}catch(e){}}
  const t=me?`<b class="g">Thánh chỉ: tấn phong ${S.name} làm ${meRankN()}.</b> Lý do: ân điển ${why}, đã đỗ khảo hạch. `:`${p.name} được tấn phong ${RANKS[p.rank].n}. Lý do: ân điển ${why}, đã đỗ khảo hạch. `;
  if(!me)try{newsAdd(p,"promo",t,true)}catch(e){}return t}
 

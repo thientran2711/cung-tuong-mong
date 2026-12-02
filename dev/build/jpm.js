@@ -61,7 +61,7 @@ function kpmIsSrv(p){return !!p&&!(p.ref&&(rivals||[]).includes(p.ref))&&!["kid"
 function kpmServants(){try{return (homePeople()||[]).filter(kpmIsSrv)}catch(e){return[]}}
 function kpmSil(n,ppl){return"";if(!n)return"";const im=g=>typeof K61U==="object"&&K61U["fig-"+g]?`<svg viewBox="0 0 10 14" aria-hidden="true"><image href="img/kit/unknown-fig-${g}.webp" width="10" height="14" preserveAspectRatio="xMidYMax meet"/></svg>`:(typeof SILH==="string"?SILH:"");
  const L=ppl.map(()=>"f");while(L.length<n)L.push("f");return `<span class="msil" aria-label="${n} bóng người">${L.slice(0,Math.min(n,3)).map(im).join("")}${n>1?`<b>${n}</b>`:""}</span>`}
-function kpmResLine(p){return p===S?"ngươi":`${p.queen?"Hoàng hậu":RANKS[rkOf(p)].n} ${p.name}`}
+function kpmResLine(p){return p===S?"ngươi":`${rkWordP(p)} ${p.name}`}
 
 /* the halls (hotspots) of a slot: [part,label]; ONE rule for the whole plan (owner 11/16): >=2 halls → courtyard picture first, exactly 1 → the tap goes straight to the place */
 function kpmParts(slot,k,nm){nm=nm||kpmName(slot);return(kpmIsPlace(slot)?[["chinh",(kpmPlace(slot.slice(2))||{}).label||nm]]:slot==="kn"?[["chinh",hallName("Càn Ninh cung","chinh")]]:KPM_PARTS.map(x=>[x[0],hallName(nm,x[0])])).concat(k==="home"?[["cungnhan",hallName(nm,"cungnhan")]]:[])}
