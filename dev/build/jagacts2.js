@@ -101,7 +101,7 @@ agRunReg("cx2:likes",v=>{const X=BAL.ag.cx2.likes;if(!agcCan(v,X.c))return"";con
 /* F-LAW1-GAPS-A2: the NPC's read = her ONE road (j21 kspBook: the whole book, sure; the eunuch warms to her +BAL.eff.j21.meTop; her cost is
    the talk's khắc, the NPC's this buổi of her day); what she read stays in v.kf and steers her Sủng target (jagharm haScoreT0) */
 agRunReg("cx2:book",v=>{if(!v||v.out||!S.court||!S.court.ksp)return"";const L=kspBook(v);const t=L[0];
- return ag2Res(v,"book",1,`${v.name} sang Kính sự phòng xem trọn sổ thị tẩm${t?`, biết ${agcNm(t)} đang được sủng nhất (Sủng ${t.sung})`:""}`)});
+ return ag2Res(v,"book",1,`${v.name} sang Kính sự phòng xem trọn sổ thị tẩm${t?`, biết ${agcNm(t)} đang được sủng nhất (Sủng ${t.sung})`:""}${kspAfLast?"":"; Tổng quản không quý thêm (đã quý trong tuần)"}`)});
 /* what an NPC knows of x's favour from the book (null = she has not read it): the Sủng she read and how many tuần ago */
 function kspKnown(v,x){const K=v&&v!==S&&v.kf&&v.kf[key(x)];return K?{s:K.s,ago:wk()-K.w}:null}
 /* law 1 visible: the player learns it the way she learns an NPC's other doings (j78 facts: spying, a news seller) */

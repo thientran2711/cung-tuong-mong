@@ -37,7 +37,7 @@ const MODE=process.argv[3]||'gaps';
    let herFull=0,npcFull=0,herAf=0,npcAf=0,npcRows=0;
    /* her ONE road = the Nhẹ button «Xem sổ thị tẩm» (talk option run) and the court card «Hỏi chuyện» (courtAct hoi ksp): both kspBook(S) */
    const opt=talkOpts({kind:"ksp"}).find(a=>a&&a.n==="Xem sổ thị tẩm");const herK={talk:talkK(opt),court:kspBookK()};
-   for(let i=0;i<N;i++){const a0=c.af.me||0;const h=i%2?opt.run():(courtAct("hoi","ksp"),(Q.shift()||{}).h||"");if(/fbook/.test(h)&&!/chỉ xem lướt/.test(h))herFull++;herAf+=(c.af.me||0)-a0;used=0;Q.length=0;
+   for(let i=0;i<N;i++){c.afW={};/* each read in a fresh regard window (the cap is tested below) */const a0=c.af.me||0;const h=i%2?opt.run():(courtAct("hoi","ksp"),(Q.shift()||{}).h||"");if(/fbook/.test(h)&&!/chỉ xem lướt/.test(h))herFull++;herAf+=(c.af.me||0)-a0;used=0;Q.length=0;
     const b0=c.af[v.id]||0;v.kfW=null;v.kf={};AGRUN["cx2:book"](v);const n=Object.keys(v.kf).length;npcRows+=n;if(n===nAll-1)npcFull++;npcAf+=(c.af[v.id]||0)-b0}
    const lo=liveRivals(true).filter(x=>x.alive&&!x.out&&!x.confined&&!x.queen).sort((a,b)=>a.sung-b.sung)[0];const N0=agNeeds(lo);lo.kfW=null;const bo=(AGREG.consort.cx2(lo,N0,"sung")||[]).find(o=>o.k==="cx2:book");const offered=bo?{who:lo.name,u:+bo.u.toFixed(2),at:bo.at(0)}:false;AGRUN["cx2:book"](lo);const offeredFresh=(AGREG.consort.cx2(lo,N0,"sung")||[]).some(o=>o.k==="cx2:book");
    /* the later choice: whom she weighs to strike for Sủng (a low consort: rivals she reads AHEAD of her weigh BAL.ag.cx2.book.aim more) */
@@ -47,7 +47,13 @@ const MODE=process.argv[3]||'gaps';
    lo.kf={};kspLearn(lo);const fact=(j78facts(lo)||[]).find(f=>/^kf:/.test(f.k));
    out.j21={her:{fullShare:+(herFull/N).toFixed(3),afPerRead:+(herAf/N).toFixed(2),khac:herK},npc:{fullShare:+(npcFull/N).toFixed(3),afPerRead:+(npcAf/N).toFixed(2),rowsPerRead:+(npcRows/N).toFixed(2)},
     chooser:{offered,offeredWhileFresh:offeredFresh,fresh:BAL.ag.cx2.book.fresh},laterChoice:{who:lo.name,herSung:lo.sung,before:before.T,after:after.T,topAfter:top,shareTopBefore:+(before.T[top]/before.sum).toFixed(3),shareTopAfter:+(after.T[top]/after.sum).toFixed(3)},
-    playerSees:fact?fact.txt.replace(/<[^>]+>/g,""):null}}
+    playerSees:fact?fact.txt.replace(/<[^>]+>/g,""):null};
+   /* F-RV16 regard cap (one rule her + NPC): two reads in one tuần → +meTop then 0 (the book still whole, the text names no regard); after BAL.eff.j21.meTopWk tuần → +meTop again */
+   {c.afW={};const rd=(x)=>{const id=x===S?"me":x.id,a0=c.af[id]||0;let t;if(x===S)t=opt.run();else{x.kfW=null;x.kf={};t=AGRUN["cx2:book"](x)||""}return{af:(c.af[id]||0)-a0,rows:x===S?(String(t).match(/fbrow/g)||[]).length:Object.keys(x.kf).length,noRegardTxt:/không quý thêm/.test(String(t))}};
+    const xBefore=talkOpts({kind:"ksp"}).find(a=>a&&a.n==="Xem sổ thị tẩm").x;const h1=rd(S),h2=rd(S);const xAfter=talkOpts({kind:"ksp"}).find(a=>a&&a.n==="Xem sổ thị tẩm").x;const n1=rd(v),n2=rd(v);
+    const t0=S.tuan,u0=S.turn;S.turn+=BAL.eff.j21.meTopWk;const h3=rd(S),n3=rd(v);S.turn=u0;S.tuan=t0;
+    out.j21.regardCap={key:"BAL.eff.j21.meTopWk="+BAL.eff.j21.meTopWk,her:[h1,h2,h3],npc:[n1,n2,n3],cardBefore:xBefore.replace(/<[^>]+>/g,""),cardAfter:xAfter.replace(/<[^>]+>/g,""),
+     PASS:h1.af===BAL.eff.j21.meTop&&h2.af===0&&h3.af===BAL.eff.j21.meTop&&n1.af===BAL.eff.j21.meTop&&n2.af===0&&n3.af===BAL.eff.j21.meTop&&h2.noRegardTxt&&n2.noRegardTxt&&!h1.noRegardTxt&&!n1.noRegardTxt&&h2.rows===h1.rows&&n2.rows===n1.rows}}}
   /* ---------- j29 servant nết month ---------- */
   {const nets=[["greed","Tham lam"],["sharp","Lanh lợi"],["talk","Lắm lời"],["loyal","Trung thành"],["timid","Nhút nhát"]];
    /* one servant per nết kind found in the pool of every palace: take a servant whose traits hit it, clone him for each side */
