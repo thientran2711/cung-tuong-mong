@@ -29,3 +29,21 @@ Unplaced cung nữ (j42 srvPend: S.selx pending, or new life on the roulette) wa
 - quickcheck on c35ef35e (bash, not-capped run, 2190 s): stage 1 core gates run, stage 2 «QUICKCHECK PASS · 421 s · open 2131 ms · old save ok · perf render 261/236, tab 382/410, buổi 1793/1716». Overall FAIL = CORE GATES G4 96-noise-hygiene: TEXT-HYGIENE --static «new (not frozen) 1» = `leak «why» j52.js:55 disabled data-why="thiếu Phúc duyên (cần §, có §)"` — IDENTICAL on the base review/f-psync-rv 851e5b32 (same 284 faults, same line), not in a file this change touches. noise-day is ADVISORY (robot lives ended early, 0 days measured; same box limit as F-PSYNC notes). Not fixed here (j52 Phúc duyên «§» is another seat's string) — foreman call.
 - Branch note: not rebased on main (f-psync not landed); FF of review/f-psync-rv 851e5b32 (LIVE 7b45d484 inside).
 - First attempt with `timeout 1500` was cut by the box (Terminated mid-gates); the rerun above has no cap.
+
+## Fix round (F-RV9 FAIL: placed servant / Kính sự away from room saw a dead «Về phòng») — review/f-psync-2 07730463
+PRIORITY #1 CHECK: homeUnplaced homeWay | main none | review/* f-psync-2 | claims L1290 (me).
+Built ON c35ef35e, merged review/f-psync-rv3 843e77ba and origin/main b11f392e (FF-OK: `merge-base --is-ancestor origin/main HEAD`), rebuilt.
+F decision (b): ONE gate «no way home» = `homeNoWay()` (jplrule) = homeWay()==null (unplaced cung nữ, servant, Kính sự, lãnh cung). jk3 k3Shell hides #k3room with it; homeUnplaced stays (hide in all views). Every other reader (Dư đồ row, jstagehere chip, homeGo, k3RoomTap) already drops out through homeWay()==null.
+One judgement call (law 3 vs trapping): on the ONE-PAGE view (Fold) the plaque is also the way BACK from a tab / person card to her room page (k3Home really changes the screen). So for a no-way-home life it shows ONLY while a tab / card page covers her room (tap = back to the room page), and is hidden on the spread (iPad) and on her room page where the tap would do nothing. Unplaced = hidden always.
+| «Về phòng» | before | after |
+|---|---|---|
+| iPad placed cung nữ (home / away) | visible, tap nothing | hidden |
+| Fold placed cung nữ, room page | hidden | hidden |
+| Fold placed cung nữ, tab covering room | visible (works as back) | visible (works as back), gone once on room page |
+| Kính sự mode (iPad / Fold) | visible, dead | hidden |
+| unplaced | (c35ef35e) hidden | hidden |
+| consort away from room (iPad / Fold) | «Về phòng · 2 khắc», tap walks home | unchanged, tap walks home |
+psync-header: ALL PASS (24 ok): srv away/tab/after-tab, Kính sự, consort away + tap at both sizes, unplaced, old save, placed save (run 1 of the final build; the rv3 B34 «visit» check flakes ~1 in 5 on random lives, passes on rerun, not this change).
+Shots (/home/user/wt/psync2-shots *-r2.png, looked): iPad placed cung nữ — no plaque; Fold pending — no plaque.
+quickcheck (uncapped, 2059 s): stage 2 PASS (open 2132 ms, old save ok, perf render 254/240, tab 387/364, buổi 1380/1649). Overall FAIL = core gate G4 96-noise-hygiene text-hygiene static «new 1» = j52.js:55 `data-why="thiếu Phúc duyên (cần §, có §)"` — same line on base rv, not touched here (another seat's string; foreman call).
+START_CTX ≈ 3 %, now ≈ 20 % of the window (no rollover needed).
