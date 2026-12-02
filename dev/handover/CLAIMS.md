@@ -1322,3 +1322,4 @@ W8 coop thin-g re-land + N14 coop part H (MAIN SPLIT 01:55Z) | review/coop-thin-
 - (02/12 04:38Z) CLAIM E2: RV-E2-78 (review review/e2-event-short-names-3 ec2a8252) | reports/e2-event-short-names-3-rv-e2-r2.md | session_01DgYSWoVb22WFu5jStMQkTC (sonnet, Foreman E2 root-c6) | RUNNING. E2-SN-INTERMED-2 session_01DgYSWocRnkrMmjXUFbMbmP DONE/ARCHIVED.
 - (02/12 04:49Z) CLAIM E2: RV-E2-71 session_01DgYSWpK1JqhMhZ4Hkhhi7E DONE (PASS 261cd6d3) / ARCHIVED.
 - (02/12 04:52Z) CLAIM E2: RV-E2-76 session_01DgYSWoxMb6ugu3gBFZmbgY DONE (PASS 859d16f7) / ARCHIVED.
+- (02/12 ~05:15Z) CLAIM B: KIT-MG-BACK (LIVE mg-back test FAIL 2/12, mini-game family) | review/kit-mg-back | B-FRAME-1 session_01N1tNP2jzNVEfipFVz2v8bN | QUEUED (after frame-ratio RV)
