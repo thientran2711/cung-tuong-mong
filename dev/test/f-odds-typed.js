@@ -9,7 +9,7 @@
    usage: node dev/test/f-odds-typed.js <index.html> <outdir> */
 const {chromium}=require('playwright');const path=require('path');const fs=require('fs');const OUT=process.argv[3]||'/tmp';fs.mkdirSync(OUT,{recursive:true});
 const B=path.join(__dirname,'../build');const f0=[];
-for(const f of fs.readdirSync(B).filter(x=>/^j.*\.js$/.test(x)&&!/^(jkitpage|jksize|jcui|jkpick)\.js$/.test(x))){fs.readFileSync(path.join(B,f),'utf8').split('\n').forEach((l,i)=>{const m=l.match(/\b(word|chanceW|chanceLvl|chanceLo|kitOdds)\(\d+\)/g);if(m&&!(f==='j24.js')&&!(f==='j4.js'&&/kẻ vu cha/.test(l)&&m.join()==='chanceW(15)'/* law-3 LIST: no real roll (npcWhy motive) — left for routing, not invented */))f0.push(`${f}:${i+1} ${m.join(' ')}`)})}
+for(const f of fs.readdirSync(B).filter(x=>/^j.*\.js$/.test(x)&&!/^(jkitpage|jksize|jcui|jkpick)\.js$/.test(x))){fs.readFileSync(path.join(B,f),'utf8').split('\n').forEach((l,i)=>{const m=l.match(/\b(word|chanceW|chanceLvl|chanceLo|kitOdds)\(\d+\)/g);if(m&&!(f==='j24.js')/* F-LAW1-GAPS-B: the j4 «kẻ vu cha» exception is gone (the word dropped: no roll behind it) */)f0.push(`${f}:${i+1} ${m.join(' ')}`)})}
 (async()=>{const b=await chromium.launch();let fails=0;
  for(const [w,h] of [[755,1000],[1180,820]]){const pg=await (await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',serviceWorkers:'block'})).newPage();
   const errs=[];pg.on('pageerror',e=>errs.push(e.message.slice(0,200)));await pg.route(/\.(mp3|ogg|mp4|webm)(\?.*)?$/,r=>r.abort());
