@@ -120,7 +120,7 @@ if(typeof chooseM==="function"){const cm0=chooseM;chooseM=function(){const b=S&&
 /* one try a night each: the same mark j75 ntTry writes (S.ntTry {w: wk(), ids}) */
 function tryMark(a){if(!S)return;const w=wk();if(!S.ntTry||S.ntTry.w!==w)S.ntTry={w,ids:[]};const k=keyOf(a);if(k!=null&&!S.ntTry.ids.includes(k))S.ntTry.ids.push(k)}
 /* the failure line of a try whose loss is applied on another seat (co-op friend): same words and numbers as jbalcore stealFail, no ap */
-function failTxt(a,t,mode){return `${NMc(a)} định giành đêm${t?" của "+NM(t):""} nhưng Hoàng thượng không động lòng. ${fmt(stealLose(mode))}. `}
+function failTxt(a,t,mode){return `${NMc(a)} định giành đêm${t?" của "+NM(t):""} nhưng Hoàng thượng không động lòng. ${fmtOf(a,stealLose(mode))}. `}
 /* a fair seeded roll among equals (same seed on any seat: the day, the batch, the ids) */
 function seedPick(L,k){const id=x=>String(x.a===S?"me":x.a.id);const M=L.slice().sort((a,b)=>id(a)<id(b)?-1:id(a)>id(b)?1:0);
  const s=`${day()}|${k}|`+M.map(id).join(",");let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return M[h%M.length]}

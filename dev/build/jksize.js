@@ -464,7 +464,7 @@ function kszSpecs3(){const P=kszPeople(),ch=(l,v,c)=>kitChip(l,v,c),op=(t,rows)=
   {S:[2,0],M:[3,0],L:[5,0],XL:[7,0]});
  X.intel=mk({kind:"intel",title:"Mật báo",sub:"Tai mắt ở Cảnh Nhân cung",say:"thưa nhỏ: tai mắt vừa báo về."},
   [{who:v2,text:"sai người mang thư ra ngoài cung lúc canh ba."},"Người mang thư là thái giám họ Lưu.",{who:v2,text:"gặp riêng Thái y Trương hai lần trong tuần."},"Chưa rõ thư gửi cho ai.","Nếu sai người theo dõi tiếp thì có thể biết thêm, nhưng dễ lộ.","Tai mắt xin thêm bạc để giữ miệng người gác cửa."],
-  [["Chứng cứ",ch("Chứng cứ",1)],["Độ tin","Khá chắc","t"]],{S:[2,0],M:[3,0],L:[4,2],XL:[6,2]});
+  [["Chứng cứ",ch("Chứng cứ",1)],["Độ tin",KIT_ODDS[4],"t"]],{S:[2,0],M:[3,0],L:[4,2],XL:[6,2]});
  X.evidence=mk({kind:"evidence",title:"Chứng cứ: bức thư",sub:"Tìm được ở Cảnh Nhân cung",say:"thưa: nô tỳ tìm được thứ này."},
   [{who:v2,text:"giấu bức thư dưới đáy hộp phấn."},"Thư niêm sáp đỏ, nét chữ của người trong nhà.","Thư nhắc đến việc đổi thuốc an thai.","Ngày ghi trong thư trùng với ngày Thái y Trương đến bắt mạch.","Còn thiếu người làm chứng."],
   [["Đủ để","Hặc tội nhẹ","t"],["Thiếu","Người làm chứng","t"],["Giữ trong","Hộp gỗ ở tẩm cung","t"]],{S:[2,0],M:[3,1],L:[4,2],XL:[5,3]});

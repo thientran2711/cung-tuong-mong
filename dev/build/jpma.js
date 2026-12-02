@@ -93,7 +93,7 @@ function pmDuelEnd(a,t,x,aWins,place){const D=B().duel,st=Object.assign({},pmSta
  if(st.s==="item"&&(!st.ia||!st.it)){st.s="bac"}
  const win=aWins?a:t,lose=aWins?t:a;const got=pmPay(win,lose,st);const L=[`${Nm(win)} thắng ${nm(lose)} một ván ${x.n}${got?`, lấy ${got}`:""}`];
  /* ROUND C: the Danh of a public duel comes from the REAL watchers (pmEyeFx, law 6b), no longer from a place list (BAL.pm.pub / duel.pubDanh retired) */
- const gap=rk(lose)-rk(win);if(gap>0){const s=Math.min(D.shameMax,D.shame*gap);apx(lose,{danh:-s});oanAdd(lose,win,D.oan);L.push(`người trên thua kẻ dưới: ${nm(lose)} mất mặt (Danh −${s}), oán ${nm(win)} +${D.oan}`)}
+ const gap=rk(lose)-rk(win);if(gap>0){const s=Math.min(D.shameMax,D.shame*gap);apx(lose,{danh:-s});oanAdd(lose,win,D.oan);L.push(lwOf(lose,`người trên thua kẻ dưới: ${nm(lose)} mất mặt (Danh −${s}), oán ${nm(win)} +${D.oan}`))}
  pmMem(lose,win,"pmwin",x.n);const e=pmEyeFx(win,lose,x,place);if(e)L.push(e);const l=pmLadWin(win,lose,x.kind);if(l)L.push(l);return{win,lose,r:L.join("; ")}}
 /* «Nhường»: the challenged side (outranked) gives the game away: pays the stake, wins the superior's favour */
 function pmYield(a,t,x){const D=B().duel,st=Object.assign({},pmStakeOf(a,t,x.s)||{s:"bac",V:pmV(a,t)},{a0:a});if(st.s==="item"&&(!st.ia||!st.it))st.s="bac";
