@@ -507,7 +507,15 @@ html body .kmnote{top:auto!important;bottom:calc(var(--k3nb,60px) + 10px)!import
    count "làm được/tổng"), one sticky row that scrolls sideways on narrow screens. "Tất cả" first; the last choice is remembered per tab. ---------- */
 /* the ONE category-tab row (buttons only; the caller owns the .pctabs.kcattabs row): list [{k,label,n,tip}] → `.pct` tabs with a count
    `<i>`; used by k3CatTabs (act lists) and kitInvGrid (Tư trang bag). */
-window.kitTabRowHTML=function(list,cur,attr){return list.map(x=>`<button class="pct${x.k===cur?" on":""}" ${attr}="${x.k}" role="tab" aria-selected="${x.k===cur}">${x.label}${x.n!=null?` <i${x.tip?` title="${x.tip}"`:""}>${x.n}</i>`:""}</button>`).join("")};
+/* D-N6-ROWS (MAIN 220 rows 5+6, law 11): HIDE-AT-0 lives HERE, in the one tab-row builder, never per screen. A tab whose count is exactly 0
+   (n === 0 / "0" / "0/0": nothing in it yet) is not drawn until its first entry; the FIRST tab of a row («Tất cả», the head) and a tab marked
+   keep:true (its count is not "how many entries", e.g. recipes OPENED while the locked ones still show) always stay. A "2/5" count (doable/total)
+   is never 0. Result ROWS inside a tab are never hidden (OD L2608): this is about tabs only. kitTabCur(list,cur) = the shown tab to open
+   (the remembered one, else the first shown) — callers that own `cur` use it so a tab that went back to 0 never stays selected. */
+window.kitTab0=function(x,i){return i>0&&!x.keep&&x.n!=null&&/^0(\/0)?$/.test(String(x.n).trim())};
+window.kitTabShown=function(list){return (list||[]).filter((x,i)=>!kitTab0(x,i))};
+window.kitTabCur=function(list,cur){const L=kitTabShown(list);return L.some(x=>x.k===cur)?cur:(L[0]?L[0].k:cur)};
+window.kitTabRowHTML=function(list,cur,attr){return list.filter((x,i)=>!kitTab0(x,i)||x.k===cur).map(x=>`<button class="pct${x.k===cur?" on":""}" ${attr}="${x.k}" role="tab" aria-selected="${x.k===cur}">${x.label}${x.n!=null?` <i${x.tip?` title="${x.tip}"`:""}>${x.n}</i>`:""}</button>`).join("")};
 /* sticky only where the page is long (see the KIT RULE in the CSS below) */
 /* KIT §tabs K-PERF-RECALC #3: kitPreRow — the element right before a category-tab row (.kcattabs) or a bag (.kinv) in #panel carries .kpre-row
    (its bottom margin is zeroed, the row's --k-tabgap is the one gap). Same elements the sibling :has matched; run at every #panel change
@@ -528,7 +536,10 @@ let kitTfM=0;try{/* kit keeper (perf): observe only the three hosts of chip rows
 
 function k3CatTabs(){try{const P=$$("panel");if(!P)return;P.querySelectorAll(".cards").forEach((G,gi)=>{
  const cards=[...G.querySelectorAll(":scope > button.ka")];if(cards.length<6)return;
- const cats=[];cards.forEach(b=>{const c=b.dataset.kart||"khac";if(!cats.includes(c))cats.push(c)});if(cats.length<2){const o=P.querySelector(`.kcattabs[data-g="${gi}"]`)||G.previousElementSibling;if(o&&o.classList.contains("kcattabs")&&!o.classList.contains("kinvtabs"))o.remove();return}
+ const cats0=[];cards.forEach(b=>{const c=b.dataset.kart||"khac";if(!cats0.includes(c))cats0.push(c)});
+ /* D-N6-ROWS row 7 (MAIN 220, law 4): a kind gets its own filter tab only with ≥ BAL.pane.catMin cards; fewer → its cards stay under «Tất cả» only */
+ const cMin=(typeof BAL!=="undefined"&&BAL.pane&&BAL.pane.catMin)||1;const cats=cats0.filter(c=>cards.filter(b=>(b.dataset.kart||"khac")===c).length>=cMin);
+ if(cats0.length<2||!cats.length){const o=P.querySelector(`.kcattabs[data-g="${gi}"]`)||G.previousElementSibling;if(o&&o.classList.contains("kcattabs")&&!o.classList.contains("kinvtabs"))o.remove();return}
  const key="hclh-kcat-"+(typeof tab!=="undefined"?tab:"")+"-"+gi;let cur=null;try{cur=localStorage.getItem(key)}catch(e){}if(cur&&cur!=="all"&&!cats.includes(cur))cur="all";cur=cur||"all";
  const name=c=>(typeof KIT_CAT!=="undefined"&&KIT_CAT[c]?KIT_CAT[c][0]:c==="khac"?"Khác":c);
  const cnt=c=>{const L=c==="all"?cards:cards.filter(b=>(b.dataset.kart||"khac")===c);return [L.filter(b=>!b.disabled&&!b.classList.contains("kdis")).length,L.length]};
