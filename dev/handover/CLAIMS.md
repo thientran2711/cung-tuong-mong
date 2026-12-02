@@ -1312,3 +1312,4 @@ W8 coop thin-g re-land + N14 coop part H (MAIN SPLIT 01:55Z) | review/coop-thin-
 - (02/12 03:30Z) CLAIM E2: FOREMAN E2 = session_01DgYSWnXEUCBkPeVHjZYeAH (root-c6, depth 6) | RUNNING. root-c5 session_01DgYSWpLqCewLfbYwtQmKZs handed over / stopped. RV-E2-76 session_01DgYSWoxMb6ugu3gBFZmbgY (review e2-n22-endcard-3 f5854594) RUNNING; E2-N22-ENDCARD-3 DONE / ARCHIVED.
 - (02/12 ~03:40Z) CLAIM E2: FOREMAN E2 root-c6 session_01DgYSWnXEUCBkPeVHjZYeAH (depth 6) ACTIVE — took over 7 seats (LE-3, RV-E2-69/71/74/76, E2-N22-CLOSURES-2, E2-SN-INTERMED) | RUNNING
 - (02/12 03:33Z) CLAIM E2: RV-E2-77 (review review/e2-event-short-names-3 fa3eda5d) | reports/e2-event-short-names-3-rv-e2.md | session_01DgYSWoh8optCgNnxcmaRF2 (sonnet, Foreman E2 root-c6) | RUNNING. E2-SN-INTERMED session_01DgYSWnoSnm7Sr7K2eeWgdw DONE/ARCHIVED.
+- (02/12 ~03:36Z) B: B-ACT-2COL-1 session_01N1tNP6D29szfdh44CYGWhb DONE (RV-11 PASS 7248ee63 → LB-1) / ARCHIVED.
