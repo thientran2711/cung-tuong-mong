@@ -19,10 +19,18 @@ await ctx.addInitScript(()=>{window.COOP_URL='http://127.0.0.1:9';});
 const p=await ctx.newPage();p.setDefaultTimeout(240000);const errs=[];p.on('pageerror',e=>errs.push(e.message));if(process.env.DBGID){p.on('console',m=>{if(m.text().startsWith('DBG'))console.log(m.text().slice(0,600))});await ctx.addInitScript(([id,k])=>{window.__DBG={id,k}},[process.env.DBGID,process.env.DBGK])}
 await p.goto(BASE+'index.html',{waitUntil:'domcontentloaded'});
 await p.waitForFunction(()=>typeof start==='function'&&typeof endTurn==='function'&&window.COOPW&&window.COOP_ONE);
+/* B-SEED3-TQ-DRIFT (B-COOP-N14-2): the seeded run must start from the SAME page state on any CPU. The figure lists arrive by fetch after boot (j39 FIGS,
+   jfigx FIGXR, jkcg KCHY): f88Draw (an NPC consort's face, jf88) draws from the seeded stream only once FIGS is loaded — on a loaded box the run began before
+   the lists came, skipped those draws, and every later roll shifted (seed 3: the Tổng quản died on some runs only). Wait for the lists and a quiet network. */
+await p.waitForFunction(()=>typeof FIGS!=='undefined'&&FIGS.length>0&&(typeof figxLoad==='undefined'||figxLoad.ok),null,{timeout:120000}).catch(()=>{});
+await p.waitForLoadState('networkidle',{timeout:60000}).catch(()=>{});
 const WEEKS=+process.env.W||8,RUNS=+process.env.RUNS||8,SEED=+process.env.SEED||7;
 const out=await p.evaluate(([WEEKS,RUNS,SEED])=>{
  let seed=SEED;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};const nat=Math.random;
  const solo=worldOn();Math.random=rnd;/* one seeded run (env SEED): a failure can be replayed */
+ /* B-SEED3-TQ-DRIFT: the story rolls outside a rolled life (j67 rnd67: her road → her start arts → her deck) draw crypto by design; a replayable
+    run needs them seeded too: crypto.getRandomValues reads its own seeded stream here (never the world's rnd) */
+ {let cs=(SEED*2654435761)>>>0;const cg=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=a=>{if(!a||!a.length)return cg(a);for(let i=0;i<a.length;i++){cs=(Math.imul(cs,1664525)+1013904223)>>>0;a[i]=a.BYTES_PER_ELEMENT===1?cs>>>24:a.BYTES_PER_ELEMENT===2?cs>>>16:cs}return a}}
  /* coop-one-world-flake 22/11: the NPC agents (jagent agSlice / jagday agLzRun) decide in 3 ms wall-clock slices (BAL.ag.perf.slice) and leave the
     rest for a setTimeout(0) frame this one sync evaluate never yields: on a loaded CPU fewer NPCs decide, the seeded stream shifts, the run is
     not replayable. window.__agAll (the game's own switch, as the jagent tests use) runs every slice at once: same run on any CPU */
