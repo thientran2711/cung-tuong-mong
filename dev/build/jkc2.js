@@ -451,7 +451,7 @@ function kc2EnterNc(tier,sc,raw){const K=S.kc;const top=(S.origin&&S.origin.r)||
 
 /* ---------- endings at home (life ends: the jkc end card, with this road's words) ---------- */
 try{Object.assign(PD_END,{"Ở lại quê nhà":12,"Làm thiếp nhà phú hộ":5,"Làm người ở nhà lý trưởng":3,"Công chúa ở lại cố quốc":12})}catch(e){}
-function kc2End(h,t){if(S.dead)return;S.kc.end=h;Q=Q.filter(m=>m.cls==="end"||m.nl);over(h,t+` <span class="past">(${kcTitle()} · ${S.kc.kd==="dan"?"chờ tuyển":"chờ hòa thân"})</span>`,h);try{showModal()}catch(e){}}
+function kc2End(h,t){if(S.dead)return;S.kc.end=h;Q=Q.filter(m=>m.cls==="end"||m.nl);over(h,t+` <span class="past">(${kcTitle()} · ${S.kc.kd==="dan"?"chờ tuyển":"chờ hòa thân"})</span>`,h,true/* every kc2 home ending is a living closure (N22 rv67 #2) */);try{showModal()}catch(e){}}
 (function(){if(typeof kpWhy!=="function")return;const w0=kpWhy;kpWhy=function(){if(S&&S.kc&&S.kc.kd&&!S.kc.inPal)return `mới ${S.turn||0}/${KIEP.mo} tháng ở nhà, chưa vào cung`;return w0.apply(this,arguments)}})();
 (function(){if(typeof lifeSave!=="function")return;const l0=lifeSave;lifeSave=function(f){const r=l0.apply(this,arguments);try{if(S&&S.kc&&S.kc.kd&&!S.kc.inPal){const p=lifeLog();if(p[0]&&p[0].n===S.name&&p[0].kc===1&&!p[0].kc2){p[0].kc2=1;p[0].f=String(p[0].f||"").replace("Tiểu thư ngoài cung",S.kc.kd==="dan"?"Thôn nữ chờ tuyển":"Công chúa chờ hòa thân");store.set("cung-luanhoi",p)}}}catch(e){}return r}})();
 /* the Chọn sổ rows say who the sổ is through j74 slotWho (one place, kd lives included); the old #slots .slot text patch is gone with the old rows */

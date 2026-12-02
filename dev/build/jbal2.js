@@ -269,6 +269,11 @@ BAL.kiet={on:1,warn:15,reset:30,floor:1,npcP:50,road:{nhe:{c:{},p:70,w:{suc:10},
  sl:{c:{danh:-4},p:65,w:{suc:22},fw:{suc:4}},nang:{c:{danh:-10},p:75,w:{suc:34},fw:{suc:6}}}};
 /* D49 collection milestones (jcol): [items, Phúc duyên once per life (OD L46: ~+5/+10/+20/+35), danh hiệu (VANPHONG cổ trang)]; keep = lives remembered in the once-only ledger */
 BAL.col={ms:[[20,5,"Tích bảo"],[50,10,"Tàng bảo"],[100,20,"Bách bảo"],[200,35,"Vạn bảo các chủ"]],keep:80};
+/* N22 D «Đã gặp» (jrebirth, owner 01/12 21:00Z): milestones across lives, Phúc duyên paid ONCE ever at the ending that reaches it (OD L46 sizes ~+5/+10/+20/+35).
+   lives = lives ended TRỌN (jkiep; a kiếp dở dang never counts), ends = distinct endings reached in trọn lives; [count, Phúc duyên, name (VANPHONG)].
+   rows = how many «Đã gặp» ending rows the Sổ luân hồi shows (most met first). */
+BAL.rb={ms:{lives:[[5,10,"Năm kiếp trọn"],[10,20,"Mười kiếp trọn"],[25,35,"Hai mươi lăm kiếp trọn"],[50,50,"Năm mươi kiếp trọn"]],
+ ends:[[8,10,"Tám kết cục"],[16,20,"Mười sáu kết cục"],[32,35,"Ba mươi hai kết cục"]]},rows:12};
 /* TÂN QUÂN LẬP UY (jreign, owner 16/11 D5): the Emperor's side story + her faction road. Months from the accession: at[c] opens chapter c+1;
    the outcome is decided decideAfter months after chapter 6 opens (waits up to decideWait more months for her Chương 6 Hồi 1);
    when she is ≥3 beats behind (busy months, cấm túc) up to catchUp beats come in one month. Court grip p: +drift a month, noise [% a month, ±max], −qs a month while
