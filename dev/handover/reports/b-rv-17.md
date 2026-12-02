@@ -8,3 +8,19 @@ Read: START_CORE (18 laws) + START_WORKER + START_REVIEWER, HANDOVER at end of r
 | K-PIC-LADDER | 37a47c35 (90fafe4f) | 219bfe21 (3046dde8) | 76c624ac = 76c624ac | yes | 0 |
 | card r11 | 5122887d (90fafe4f) | ec31c2c2 (3046dde8) | 3f6db484 = 3f6db484 | yes | 0 |
 → REVIEW 14 (r11) and REVIEW 15 (K-PIC-LADDER) RV gates + LOOK carry to the new shas. Still waiting: r11 QC-4b perf line + sếp re-LOOK; K-PIC-LADDER QC line (B-QC-5) + lands only with K-END-FIT r4 restacked on 3046dde8 (c221fa8a is still on 90fafe4f). pdlg-pic r2: waiting PK-7 restack + scan fix.
+
+## REVIEW 12 (carried from RV-16) — K-PDLG-PIC r3 review/kit-pdlg-pic-r3 b297c0b5 (B-KIT-PK-7)
+PRIORITY #1 CHECK: RV-16 REVIEW 12 (RV gates + LOOK + perf on 598d5fac; QC-5 PASS) | Foreman B c6 condition 19:12Z (3 hooks branch + LIVE in the same run) | claims B-RV-17.
+KIT CHECK: unchanged from REVIEW 12 (kitPersonDlgPic in jpdlg; r3 delta is test-only).
+Source: b297c0b5 = FF of LIVE 3046dde8, 0 removed files; delta vs 20496088 (RV-16 restack of 598d5fac) = 5 test files only (lib/pend-open.js, ui-tour-states/lib.js, pdlg-pic-scan.js, sections.js, seed.js); sorted-line source delta of my own local merge 317f0f03→3046dde8 = PK-7's b297c0b5 (only the build line differs).
+| hook (one script, interleaved per hook: branch then LIVE, same box, ~20:25–20:50Z) | branch b297c0b5 | LIVE 3046dde8 |
+|---|---|---|
+| 50-coop-one-world (seeds 7 + 3) | PASS (55 s) | PASS (56 s) |
+| 92b-look-family | FAIL 2: Fold mood «me», iPad mood «emp» — ✕ tap misses after cover-wait 6 s | FAIL 1: iPad mood «me», same fault (✕ tap false, cover 6002 ms); my LIVE rehearsal ~20:05Z: FAIL 2 (Fold + iPad mood «me», same fault) |
+| 90-button-crawl --fast | PASS · 0 sure faults (433 s) | PASS · 0 sure faults (597 s) |
+→ each hook passes, or fails on LIVE too with the same fault kind (look-up mood panel ✕ after the 6 s cover, LIVE-wide intermittent; Foreman B c6 already ACCEPTED it as LIVE-wide).
+| unit scan pdlg-pic-scan (branch) | result |
+|---|---|
+| Fold run 1 / iPad / Fold run 2 | 0 of 14 · 0 of 7 · 0 of 15 cards with picture while text cut/scrolls; coach card reached every run (hand clears 1 / 0 / 1, by the documented busy rule) — the «NO CARD REACHED» flake is gone |
+Laws touched: 9 (kit part only) ✔ · 10 (picture out while text scrolls: scan 0) ✔ · 11 (scan covers every person-tab card) ✔ · 12 (Fold + iPad) ✔ · 13 (P#1 lines) ✔.
+### VERDICT: ★ PASS → LAND READY review/kit-pdlg-pic-r3 b297c0b5 (= author sha, FF of LIVE 3046dde8) → LB-1.
