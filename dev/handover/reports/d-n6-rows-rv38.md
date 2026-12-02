@@ -1,5 +1,5 @@
 # RV-D-38 — review of review/d-n6-rows 26cc1066 — PASS a8da9797
-Reviewer RV-D-38 session_01964izDYZoQoVtBUNxx3KsM (child of FOREMAN D ROOT 4 session_01964izDrsu9WmLayLnnJavr), 02/12 ~02:10Z.
+Reviewer RV-D-38 session_01964izDDuATZvYjyQ4ZomYR (child of FOREMAN D ROOT 4 session_01964izDrsu9WmLayLnnJavr), 02/12 ~02:10Z.
 PRIORITY #1 CHECK: brief line reused (OD 0 | main jht.js HTL hon/qt, KIT §37 | review/* 0 (BAL.pane.catMin absent on LIVE ba9c62c8) | claims D-N6-ROWS). Worker report: reports/d-n6-rows.md (has the PRIORITY #1 line + KIT CHECK line).
 KIT CHECK: reuses kitTabRowHTML (`.pctabs.kcattabs`), kitSubTabs (`.ktsub`), kitInvGrid (`.kinvtabs`), k3CatTabs, kgSub `.ksub`, pager separators (`.psep`), pcard, kitEmpty, kitSkillCard, kitModal, kitSecHead link `.lnk.ladi`. kit-std-scan REPORT_ONLY Fold + iPad: X01–X23 all 0 on the branch = all 0 on LIVE (KIT-STD-SCAN PASS both).
 Laws read: 18 laws + START_CORE + START_WORKER + START_REVIEWER, brief D-N6-ROWS (MAIN 220 rulings), KIT.md §28.13b / §31.11 / §37.
