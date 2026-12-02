@@ -5,6 +5,7 @@
    short  = every title fits one line in a half cell  → law 10 wants 2 columns;  long = some title does not → 1 column (long rows).
    FAIL C1  short list laid out in 1 column            FAIL C2  long list squeezed into 2 columns (a title wraps)
    FAIL C3  ONE SET = ONE SIZE broken (widths or heights differ > 2 px inside the list, KIT §6.2n)
+   FAIL C5  an act card (any, lists of one too) has text running out of the card     (info) long units = .kef1 stat units whose label is > 3 words
    FAIL C4  the pick flip-flops on a resize (keeper: RO loop guard)      FAIL W  console warning of a refused kitPick board / kitActCols error
    Dialog option lists (#modal .opts > button.kopt) are kitOptTier's (KIT §6.2h, already law 10) and are listed as «opt» only, never counted.
    usage: node dev/test/act-cols-scan.js <outdir> [fold|ipad]   (serves the built site at the repo root from disk; writes <outdir>/act-cols-<dev>.json + .md)
@@ -31,6 +32,12 @@ const MEASURE=function(scene){const vis=e=>!!(e&&e.getClientRects().length&&getC
   const where=g.closest('#modal')?'modal':g.closest('.pcpop,#popw')?'pop':g.closest('.kpanec')?'kpanec':g.closest('.pc')?'pc':g.closest('#panel')?'panel':'other';
   const f=[];if(!opt){if(short&&cols<2&&gw>=360)f.push('C1');if(!short&&cols>=2)f.push('C2');if(!eq)f.push('C3')}
   out.push({scene,where,cls,opt,n:bs.length,cols,gw,cardW:Math.max(...W),pic:Math.round(pic),room,maxw,short,kac:g.dataset.kac||'',eq,titles:T.map(t=>t.t+(t.l>1?'(×'+t.l+')':'')).join(' | '),fail:f.join(',')})});
+  /* C5 (Foreman B ROOT 5 02/12 ~00:48Z, LIVE fault Nợ ân «Nhờ <người> trả ân» on iPad): EVERY act card on screen (lists of one too), no text runs out of the card */
+ document.querySelectorAll('#panel button.ka, #popw button.ka, .pcpop button.ka').forEach(b=>{if(!vis(b)||b.closest('.kpc-src,.khand'))return;const R=b.getBoundingClientRect();
+  const o=[...b.querySelectorAll('*')].filter(e=>vis(e)&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().right>R.right+1&&!e.closest('.kaart'));
+  if(o.length){const k=b.querySelector('.kan');out.push({scene,where:'card',cls:'button.ka',opt:false,n:1,cols:0,gw:Math.round(R.width),cardW:Math.round(R.width),pic:0,room:0,maxw:0,short:true,kac:'',eq:true,titles:(k?k.textContent:'').replace(/\s+/g,' ').trim().slice(0,40)+' ⟶ '+o.slice(0,2).map(e=>e.textContent.replace(/\s+/g,' ').trim().slice(0,30)).join(' | '),fail:'C5'})}});
+ /* U: stat units (.kef1, nowrap) whose label is longer than 3 words (a sentence held unbreakable) — info, the K-EF-UNIT label rule */
+ document.querySelectorAll('.kef1').forEach(e=>{if(!vis(e))return;const t=e.textContent.replace(/\s+/g,' ').trim();const m=/^([\p{L}][\p{L}\s]*?)\s*(?:[+\-−]|\d|$)/u.exec(t);if(m&&m[1].trim().split(/\s+/).length>3)out.push({scene,where:'unit',cls:'.kef1',opt:true,n:0,cols:0,gw:0,cardW:0,pic:0,room:0,maxw:0,short:true,kac:'',eq:true,titles:t.slice(0,50),fail:''})});
  return out};
 (async()=>{const b=await chromium.launch(process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY,bypass:'localhost,127.0.0.1,ctm.local'}}:{});let nf=0;
  for(const DEV of DEVS){const [W,H]=DEV==='fold'?[755,1000]:[1180,820];const {ctx,p}=await openPage(b,W,H,{seed:20261121});let warn=0;p.on('console',m=>{if(/kitPick: no board|kitActCols/.test(m.text()))warn++});const f=await gameFrame(p);await p.waitForTimeout(2500);
@@ -54,5 +61,5 @@ const MEASURE=function(scene){const vis=e=>!!(e&&e.getClientRects().length&&getC
   fs.writeFileSync(`${OUT}/act-cols-${DEV}.json`,JSON.stringify(ROWS,null,1));
   const md=['| scene | where | list | n | cols | list w | title max / half-cell room | short | kac | equal | fail |','|---|---|---|---|---|---|---|---|---|---|---|'].concat(ROWS.map(r=>`| ${r.scene} | ${r.where}${r.opt?' (opt)':''} | ${r.cls} | ${r.n} | ${r.cols} | ${r.gw} | ${r.maxw} / ${r.room} | ${r.short?'short':'long'} | ${r.kac} | ${r.eq?'=':'≠'} | ${r.fail||'ok'} |`));
   fs.writeFileSync(`${OUT}/act-cols-${DEV}.md`,md.join('\n')+'\n');const F=ROWS.filter(r=>r.fail);nf+=F.length;
-  console.log(`${DEV}: lists ${ROWS.length} (opt ${ROWS.filter(r=>r.opt).length}) · FAIL ${F.length} (C1 ${F.filter(r=>/C1/.test(r.fail)).length} · C2 ${F.filter(r=>/C2/.test(r.fail)).length} · C3 ${F.filter(r=>/C3/.test(r.fail)).length} · C4 ${F.filter(r=>/C4/.test(r.fail)).length} · W ${F.filter(r=>r.fail==='W').length}) · resize ${rz.cls} · warn ${warn} · errs ${JSON.stringify(p.errs.slice(0,2))}`);await ctx.close()}
+  console.log(`${DEV}: lists ${ROWS.length} (opt ${ROWS.filter(r=>r.opt).length}) · FAIL ${F.length} (C1 ${F.filter(r=>/C1/.test(r.fail)).length} · C2 ${F.filter(r=>/C2/.test(r.fail)).length} · C3 ${F.filter(r=>/C3/.test(r.fail)).length} · C4 ${F.filter(r=>/C4/.test(r.fail)).length} · C5 ${F.filter(r=>/C5/.test(r.fail)).length} · long units ${ROWS.filter(r=>r.where==='unit').length} · W ${F.filter(r=>r.fail==='W').length}) · resize ${rz.cls} · warn ${warn} · errs ${JSON.stringify(p.errs.slice(0,2))}`);await ctx.close()}
  console.log(nf?`ACT-COLS-SCAN FAIL ${nf}`:'ACT-COLS-SCAN PASS');await b.close();process.exit(nf?1:0)})();

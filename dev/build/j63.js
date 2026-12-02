@@ -130,7 +130,12 @@ function kaRowH(k,lab,L,b){return `<span class="kr kr-${k}${b?" kb-"+b:""}"><spa
 /* K-EF-UNIT (KIT_REQUESTS 21/11 econ-tamco RE-CHECK #2): a STAT item («Bạc -94», «Tâm cơ -3», «Sủng +2», «2 khắc») is ONE unbreakable unit on every option/act card row — it never splits «Bạc» / «-94» at a line end; items still wrap as wholes. Long word items keep wrapping. */
 /* r3 perf (LAND CHAIN 2 QC): one result per item text, cached — the same items are re-rendered every render()/buổi (5.8k calls ≈ 86 ms at CPU x4 before) */
 function kaUnit(h){const C=kaUnit.c||(kaUnit.c=new Map()),k=String(h);let v=C.get(k);if(v===undefined){if(C.size>3000)C.clear();v=kaUnit0(k);C.set(k,v)}return v}
-function kaUnit0(h){const t=kaPlain(h).trim();return t.length<=28&&(/^[\p{L}][\p{L}\s]{0,22}(?:\s*[+\-−]\s?|\s)\d+(?:\s*khắc)?$/u.test(t)||/^[\p{L}][\p{L}\s]{0,22}\s[+−]{1,3}$/u.test(t)/* MARKS: «Sủng ++» is one unit too */||/^\d+\s*khắc$/u.test(t)||/^[\p{L}][\p{L}\s]{0,22}\s\d+\s*→\s*\d+(\s*\([+\-−]\d+\))?$/u.test(t))}
+/* K-EF-UNIT label rule (B-ACT-2COL-1, Foreman B ROOT 5 02/12 ~00:48Z, LIVE fault «Nhờ <người> trả ân» card overflow on iPad, law 11): a STAT unit's label is a stat name of at most
+   KA_UNIT_WORDS words («Bạc», «Tâm cơ», «Ân tình», «Thiện cảm»); a sentence that ends in a number («nợ ân của Lương Thục Ý -1») is NOT a unit — it wraps between words
+   (the name link later grows it to «Hoàng hậu Lương Thục Ý» and the nowrap unit ran out of the card). */
+const KA_UNIT_WORDS=3;
+function kaUnitLab(t){const m=/^([\p{L}][\p{L}\s]*?)\s*(?:[+\-−]|\d|$)/u.exec(t);return !m||m[1].trim().split(/\s+/).length<=KA_UNIT_WORDS}
+function kaUnit0(h){const t=kaPlain(h).trim();return t.length<=28&&kaUnitLab(t)&&(/^[\p{L}][\p{L}\s]{0,22}(?:\s*[+\-−]\s?|\s)\d+(?:\s*khắc)?$/u.test(t)||/^[\p{L}][\p{L}\s]{0,22}\s[+−]{1,3}$/u.test(t)/* MARKS: «Sủng ++» is one unit too */||/^\d+\s*khắc$/u.test(t)||/^[\p{L}][\p{L}\s]{0,22}\s\d+\s*→\s*\d+(\s*\([+\-−]\d+\))?$/u.test(t))}
 /* kit-thanh-bai: [Cần][Tốn] once, then THÀNH block (Được/Mất/Kèm), then BẠI block; a sure act (R.one) has the THÀNH block only; an empty BẠI says so in one dim line */
 function kaBody(R,dis){kaNoteDedup(R);if(typeof markTxt==="function")for(const k of["ton","duoc","mat","kem","note"])R[k]=R[k].map(x=>Object.assign({},x,{h:markTxt(x.h,k)}));/* MARKS: every choice card row says a stat change in marks (jk2b markTxt, BAL.mark) */const one=R.one!==false;let h="";
  for(const [k,lab] of [["why","Cần"],["ton","Tốn"]])if(R[k].length)h+=kaRowH(k,lab,R[k]);
