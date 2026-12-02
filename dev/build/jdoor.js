@@ -79,7 +79,7 @@ function doorHint(a,x){/* E-GAIN3-LIVE (E-GAIN3c-RV 6): no `a.hint` short-circui
   /* 1. the E-GAIN3b-FIX gate (DOOR.rowHint: the row's own line first; the way's own hint only when it names a REAL gain — never a need text, a tip, a stat she pays) */
   let h0="";try{h0=typeof DOOR==="object"&&DOOR.rowHint?DOOR.rowHint(a,x,lv):kitHint({x,o:a.o,c:a.c},null,lv).hint}catch(e){}if(h0&&!NO.test(h0))return h0;
   /* 2. nothing gained by the kit's reading, but the way's OWN line shows a green gain (doorGain = the card's «Được»): that gain leads */
-  let g="";try{const d=document.createElement("div");d.innerHTML=doorGain([a.x||"",x||""].filter(Boolean),2).replace(/^được:\s*/,"");g=d.textContent.replace(/\s+/g," ").trim()}catch(e){}
+  let g="";try{const d=document.createElement("div");d.innerHTML=doorGain([a.x||"",x||""].filter(Boolean),2).replace(/^được:\s*/,"");g=d.textContent.replace(/\s+/g," ").trim();g=g.split(/\s*,\s+/).filter(p=>!(/(^|\s)[+−-]?\s?0$/.test(p.trim())&&!/[1-9]/.test(p))).join(", ")/* K-HINT-WINLOSS (b), whole family: a green piece that moves 0 («Danh 0», P6 Khiêu khích · vừa) is no gain here either */}catch(e){}
   if(!g)return h0;/* the «nhưng …» part: the kit hint of the way WITHOUT its green gain pieces (else the kit's misread of the gain itself lands there) */
   let h3="";try{h3=kitHint({x:String(a.x||"").replace(/<span class="g">[\s\S]*?<\/span>/g,""),o:a.o,c:a.c,risk:a.risk},null,lv).hint}catch(e){}
   const rest=String(h3||"").replace(NO,"").replace(/^;\s*/,"");return rest?`${g}; ${rest}`:g}}
