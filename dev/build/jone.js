@@ -71,7 +71,7 @@ const M={
     jthaiy's «two roads of equal weight» (the same reading; Bạc + 1 khắc vs 3 khắc + Sức) → ONE tier, both rows side by side, each its own Tốn (as the nặng cure pair) */
  /* F-LAW2-FAM2 (canon overwrite, START_CORE law 2 as of 30/11: ONE button per tier, «never 2–3 buttons inside one tier», the bạc road and its matching road = ONE button,
     the game runs the way she can pay / that stands best for her): no tier of this door lists its ways side by side any more (the old `both` [nặng] / [vừa]) — the tier pick runs */
- "hs-thaiy":{mode:"tier",get t(){let ill=false;try{ill=!!(S&&typeof illOf==="function"&&illOf(S))}catch(e){}
+ "hs-thaiy":{mode:"tier",one:1/* F-LAW2-FAM2 law 3: a cure tier shows the ONE road that runs now (its own Tốn / odds), never the «Bạc 0 đến 40 · Sủng 0 đến 4» range */,get t(){let ill=false;try{ill=!!(S&&typeof illOf==="function"&&illOf(S))}catch(e){}
   return ill?[["nhẹ",/^(Tĩnh dưỡng|Tự bốc thuốc)$/],["vừa",/^Sang Thái y viện xin thuốc$/],["nặng",/^(Truyền thái y|Cầu xin ngự y)$/]]
    :[["nhẹ",/^(Tĩnh dưỡng|Tự bốc thuốc)$/],["vừa",/^(Sang Thái y viện xin bắt mạch|Xin bắt mạch|Mời thái y bắt mạch)$/],["nặng",/^Truyền thái y$/]]}},
  "hs-soksp":{mode:"tier",t:[["nhẹ",/^Xem sổ thị tẩm$/],["vừa",/^Hỏi sở thích Hoàng thượng$/],["nặng",/^(Xem sổ nguyệt sự|Xem lén sổ nguyệt sự)$/]]},/* E-N2-NIGHT: ONE flat set (law 2); the two nguyệt-sự ways = the nặng tier's variants (OD L2897) */
@@ -220,9 +220,9 @@ function tierRows(r,L,wh){const rows=[];for(const t of TI){const T=L.filter(m=>t
    /* K-TIER-RANGE (kit keeper r2; OD L2896–L2897 «the face before the tap shows the tier's Tốn/Được/Mất range»; MAIN 211 03:17Z (1)): a tier that runs ONE of
       several kept ways shows the RANGE over its open ways (kit reader kitLineRange: Tốn per stat lowest–highest, Được / Mất / Kèm union, odds floor word +
       «khả năng từ X đến Y»), its ways named in the note; one open way = that way's own line and name, as before */
-   const RL=typeof kitLineRange==="function"&&free.length>1?free.map(y=>String(y.x||"")).filter(Boolean):[];
+   const RL=typeof kitLineRange==="function"&&free.length>1&&!(M[r.k]||{}).one?free.map(y=>String(y.x||"")).filter(Boolean):[];
    if(RL.length>1)x=kitLineRange(RL,{note:`${harm?"ra một trong":"một trong"}: ${free.map(y=>txt(y.n)).join(", ")}`});
-   else if(harm&&free.length>1)x=`${ln} · ra một trong: ${free.map(y=>txt(y.n)).join(", ")}`;else{x=ln;n=`${txt(m.n)} · ${t}`}}
+   else if(harm&&free.length>1&&!(M[r.k]||{}).one)x=`${ln} · ra một trong: ${free.map(y=>txt(y.n)).join(", ")}`;else{x=ln;n=`${txt(m.n)} · ${t}`}}
   const why0=(T[0]&&T[0].why)||"chưa làm được";
   /* KK79 (RV-196 FAIL-1 on K-HINT-KNOW, laws 3 + 4 + 11): a tier with NO free member read «Tốn: không · Được: Bạc +» — its line was only the lock
      words «chưa làm được: Thiếu bạc (cần 20)», and the kit hint read «(cần 20)» as a gain. A locked tier shows its first member's OWN kit line (its
