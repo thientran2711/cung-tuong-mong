@@ -58,3 +58,15 @@ button-crawl ADVISORY (QC: branch 3 DEAD + 115 restores vs LIVE 0 / 1): restores
 LOOK (my shots): iPad Hậu cung › Phi tần ring — Hoàng hậu in front, ring behind, ‹ › and ✕, tabs Chí tôn / Phi tần / Nam nhân / Cung nhân ✔; Fold «Sai … đi dò la» dialog over the place (ring yields) ✔. Laws 9 / 11 / 12 ✔.
 ### VERDICT: ★ PASS → LB-1: LAND READY review/kit-ring-all-rv12 bcb25885
 INCIDENT (mine, 02/12 ~08:48Z): a shallow-history rebase on the handover worktree stopped in conflict and my retry loop pushed 70c39f17 = conflict-marker lines in 16 handover files (CLAIMS, FOREMAN_B..F_STATUS, MAIN_STATUS, 9 reports). Fixed at once by f10ba548 (markers removed, content = 18346db6). I now push only through a fetch → reset to remote head → append → push script (no rebase).
+
+## REVIEW 5 — CARD r9 review/kit-flip-move-r9 928fd666 (keeper B-KIT-ROWS-20; re-review of REVIEW 2 FAIL (2); FF of LIVE 0f13127a)
+KIT CHECK: jkhand kitHandBigPlace / kitHandKeepRoom (one place, K-FLIP-GROW), KIT.md §101.10b sub-line; no private part.
+| check (my runs on 928fd666) | result |
+|---|---|
+| kit-flip-move (M7t + M8 now gates) | ALL PASS M1–M8 0 Fold 37 / iPad 38 hosts |
+| kit-flip-fit | ALL PASS (108 cards each) |
+| my q72place probe + kit-q72-back (14 seeds) | PASS; Fold Δx 0–1 307–322 wide, iPad Δx 0 218×290; lives fold 11 / ipad 9 |
+| **dialog-fixed (G4 80-dialog-fixed), A/B alone** | **LIVE 0f13127a: exit 0 · r9: 6 FAIL** (B-QC-4 interim found it first; I reproduced it) |
+LOOK (my shots): iPad talk-held «Từ chối» card at the stage centre, large, talk boxes give way ✔ (REVIEW 2 item 1 FIXED); Fold talk-held 313 wide centred ✔; iPad cmBrawl card centred (+58) 268 wide over the story box, face + name kept ✔ (item 2 FIXED).
+### VERDICT: FAIL (1) → keeper B-KIT-ROWS-20 (+ FOREMAN B)
+1. Regression on the dialog family (dev/test/dialog-fixed.js, LIVE passes, r9 fails on Fold 755x1000 + iPad 1180x820, 3 rows × 2 devices): (a) «1-hoi-nga-re-1» / «2-hoi-nga-re-2»: option picture is no longer the SQUARE tier picture (KIT §6.2c, never stretched) — measured 126×165 / 119×160 (Fold), 87×115 (iPad); (b) «(#72) cards show Tốn / Được / Mất rows, the loss not inside Tốn» — r9 prints [[Tốn 1 khắc, Thành Sủng ++, Bại Danh −−],[Tốn không, Mất Đức −−]]. Likely the r9 CSS / place pass reaching dialog option cards (.opts) outside the turned hand. Fix in the kit part so dialog-fixed is green again on both devices, whole family (every dialog option card), and keep REVIEW 2's two fixes. On r10 I re-run: dialog-fixed A/B + kit-flip-move + kit-flip-fit + q72 probe + my look; plus B-QC-4's final items (longTasks200, button-crawl «Cất đồ, ra Tiền sảnh») if its final verdict keeps them.
