@@ -1,1 +1,1 @@
-- 2026-12-02T14:00Z FOREMAN C: Luot 2552 — owner on ChatGPT result: hairpins not refined / no rank-5 feel, bun not pretty. Cause: prompt had only GPT compact-hair text (never bun bulk, compact ornaments) and none of our game t5 lines. Added HAIR_TABLE s07 t5 xuan E01 (tall rising-cloud chignon) + Tram_cai t5 headdress lines; GPT text kept verbatim.
+- 2026-12-02T14:02Z FOREMAN C: Luot 2553 — owner: add hairpins by rank. Added full t1-t8 hairpin ladder (FIGURE_GATE §F) + §B rules 1/3/4/5 into SS07 ChatGPT prompt.
