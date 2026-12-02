@@ -205,8 +205,9 @@ async function week(A,B,tag){for(let i=0;i<3;i++){await clear(A);await clear(B)}
     const run=tag=>{const th=[];TH.withSeat('b',()=>{R[tag+'Rank']=String(S.rank);for(const f of ['promoReqP','exBase','exElig','rkName','kszRankName','stipend0','palHeadOK']){if(typeof window[f]!=='function')continue;try{window[f](S)}catch(e){th.push(f+': '+String(e).slice(0,80))}}});R[tag]=th};
     try{run('asStored')}catch(e){R.asStored=['withSeat '+e]}
     try{const B2=TH.seatOf('b');const r0=B2.S.rank;delete B2.S.rank;run('noRank');if(typeof TH.seatOf('b').S.rank!=='number')TH.seatOf('b').S.rank=r0}catch(e){R.noRank=['withSeat '+e]}
-    R.fillN=TH.rankFillN|0;return R});
-   ok(/^[0-7]$/.test(hr.stored)&&!hr.asStored.length&&!hr.noRank.length&&/^[0-7]$/.test(hr.noRankRank),'G10 the host stores her new person with a rank; every per-tick rank reader in her context reads it with no throw (also with the rank taken off the store)',hr)}}
+    R.fillN=TH.rankFillN|0;R.rivBad=(rivals||[]).filter(v=>v&&!(v.queen||(typeof v.rank==='number'&&RANKS[v.rank]))).map(v=>v.name+':'+v.rank);return R});
+   hr.gRivBad=await G.p.evaluate(()=>(rivals||[]).filter(v=>v&&!(v.queen||(typeof v.rank==='number'&&RANKS[v.rank]))).map(v=>v.name+':'+v.rank));
+   ok(/^[0-7]$/.test(hr.stored)&&!hr.asStored.length&&!hr.noRank.length&&/^[0-7]$/.test(hr.noRankRank)&&!hr.rivBad.length&&!hr.gRivBad.length,'G10 the host stores her new person with a rank; every per-tick rank reader in her context reads it with no throw (also with the rank taken off the store); every consort in both seats\' lists has a rank',hr)}}
  for(const o of [H,G]){const r=await o.p.evaluate(()=>window.__rku||[]).catch(e=>String(e));if(r&&r.length)console.log('RKU',o===H?'host':'guest',JSON.stringify(r).slice(0,8000))}const errs=[...H.errs,...G.errs];ok(!errs.length,'no page errors',errs.slice(0,6));
  /* coop-thin-g-f1 #4: the host never drops an unacked part-D patch (her phone would skip it for good: a lost delta = a number split) */
  try{const dr=await H.p.evaluate(()=>({n:COOPW.thin.D.drop|0,N:(COOPW.thin.D.N||{}).b}));ok(dr.n===0,'host dropped no unacked patch',dr)}catch(e){ok(false,'host dropped no unacked patch',String(e).slice(0,120))}

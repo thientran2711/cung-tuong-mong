@@ -49,7 +49,7 @@ function bcOcc(p){const o={};for(const q of [S].concat(rivals||[]))if(q!==p&&q.p
 function bcGrantIx(p,occ){try{const L=PALN.map((_,i)=>i).filter(i=>occ[i]==null&&!bcLocked(p,i)).sort((a,b)=>bcDanh(a)-bcDanh(b)||bcNear(a)-bcNear(b));
  if(!L.length)return -1;return L[Math.min(L.length-1,Math.floor(cl(p.sung||0,0,99)*L.length/100))]}catch(e){return -1}}
 /* the outcome of an ask (same for player and NPC): returns true when granted */
-function bcAsk(p,i,from){const B=BAL.banCung,me=p===S,st=bcDanh(i)-(from!=null?bcDanh(from):0),up=Math.max(0,st);const top=bcWanters(p,i)[0]||null;
+function bcAsk(p,i,from){if(!rkHas(p))return false;/* RANK-READ: only a consort asks for a palace */const B=BAL.banCung,me=p===S,st=bcDanh(i)-(from!=null?bcDanh(from):0),up=Math.max(0,st);const top=bcWanters(p,i)[0]||null;
  const who=me?"Ngươi":`${RANKS[rkOf(p)].n} ${p.name}`;
  if(roll(bcOdds(p,i,from))){p.pal=i;const g=bcGain(i,from);
   if(me)apply(g);else for(const k in g)p[k]=cl((p[k]||0)+g[k],0,100);

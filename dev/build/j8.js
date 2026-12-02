@@ -16,6 +16,7 @@ function mockOK(a,t){try{if(!a||!t||a===t)return true;const r=x=>x===S?S.rank:(x
    rkRow(r) = RANKS[r] for a real index, else null (never RANKS[undefined] / RANKS[NaN]); rkWordP(p) = «Hoàng hậu» / the rank word / for a person
    with no consort rank her post word (kitTitle, KIT 48.2) — every reader that names a person's rank or reads a rank row goes through these. */
 function rkRow(r){return typeof r==="number"&&r>=0&&RANKS[Math.min(7,r|0)]?RANKS[Math.min(7,r|0)]:null}
+function rkHas(p){if(!p)return false;const r=rkOf(p);return r>=7||!!rkRow(r)}/* a consort rank (her, a rival, the Empress) */
 function rkWordN(r){return r>=7?"Hoàng hậu":(rkRow(r)||{n:""}).n}
 let rkNameIn=0;
 function rkWordP(p){if(!p)return"";const r=rkOf(p);if(r>=7||rkRow(r))return rkWordN(r);if(rkNameIn)return"";rkNameIn=1;try{return typeof kitTitle==="function"?kitTitle(p)||"":""}catch(e){return""}finally{rkNameIn=0}}

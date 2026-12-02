@@ -10,10 +10,10 @@ let bad=0;const ok=(c,m,x)=>{if(!c)bad++;console.log((c?'ok  ':'FAIL')+' '+m+(x!
  await ctx.route('http://localhost:8813/**',r=>{const u=new URL(r.request().url());const f=path.join(ROOT,decodeURIComponent(u.pathname));if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.fulfill({status:404,body:''});return r.fulfill({status:200,contentType:f.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream',body:fs.readFileSync(f)})});
  const p=await ctx.newPage();p.setDefaultTimeout(600000);const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
  await p.goto('http://localhost:8813/'+PAGE,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof rkName==='function',null,{timeout:240000});
- await p.evaluate(()=>{SLOT=3;document.getElementById('title').hidden=true;try{store.set(NL_KEY,null)}catch(e){}start()});await p.waitForFunction(()=>typeof S!=='undefined'&&S&&S.origin,null,{timeout:60000});
+ await p.evaluate(a=>{window.__ARMAX=a},+(process.env.ARMAX||9));await p.evaluate(()=>{SLOT=3;document.getElementById('title').hidden=true;try{store.set(NL_KEY,null)}catch(e){}start()});await p.waitForFunction(()=>typeof S!=='undefined'&&S&&S.origin,null,{timeout:60000});
  const r=await p.evaluate(({LIST})=>{const RX=/rkRow\(|rkWordN\(|rkWordP\(|RANKS\[|rkOf\([^)]*\)\s*[+-]\s*\d|SEATCAP\[[^\]]*rank|\.rank\s*[+-]\s*1\b|RIMG\[|RCOL\[/;
   const SKIP=/^(start|render|renderHUD|renderStage|endTurn|nextBuoi|save|load|act|doAct|showModal|kitFrameLive3|newGame|reset|log|alert|confirm|prompt|open|close|print|fetch|setTimeout|setInterval)$/;
-  const names=Object.getOwnPropertyNames(window).filter(n=>{try{const f=window[n];return typeof f==='function'&&!SKIP.test(n)&&f.length<=2&&/^[a-z]/.test(n)&&RX.test(Function.prototype.toString.call(f))}catch(e){return false}});
+  const names=Object.getOwnPropertyNames(window).filter(n=>{try{const f=window[n];return typeof f==='function'&&!SKIP.test(n)&&f.length<=(+(window.__ARMAX)||2)&&/^[a-z]/.test(n)&&RX.test(Function.prototype.toString.call(f))}catch(e){return false}});
   const court=(()=>{for(const k of Object.keys(S.court||{})){const v=S.court[k];if(v&&v.name&&typeof v.rank!=='number')return v}return S.maid||{name:'Thử'}})();
   const ctl=(rivals||[]).find(v=>v&&typeof v.rank==='number'&&!v.queen&&v.rank<6)||S;const R={readers:names.length,A:{},B:{},ctl:{},list:LIST?names:undefined};
   const isRk=e=>e instanceof TypeError&&/reading '(n|s|need|req|min|cap|seat)'/.test(String(e));
@@ -34,4 +34,10 @@ let bad=0;const ok=(c,m,x)=>{if(!c)bad++;console.log((c?'ok  ':'FAIL')+' '+m+(x!
  ok(!Object.keys(r.A).length,'A: every rank reader on HER person after the rank is taken off and her build path refills it: 0 throws',r.A);
  ok(!Object.keys(r.B).length,'B: every rank reader on a rankless non-consort person (court man / maid): 0 rank throws',{n:Object.keys(r.B).length,f:r.B});
  ok(!Object.keys(r.C).length,'C: every reader that takes a rank number ('+r.nums.length+': '+r.nums.join(' ')+') given a missing rank (undefined / NaN): 0 throws',r.C);
+ /* D: the consort list itself (the inline RANKS[v.rank] reads in list renderers / ticks): every person in rivals has a consort rank, at the start and after
+    4 weeks of play (new girls, promotions, punishments, deaths, tuyển tú all push / move people in it) — no list entry ever reaches those reads rankless */
+ const d=[];for(let w=0;w<=4;w++){if(w)await p.evaluate(()=>{try{Q.length=0}catch(e){}try{endTurn()}catch(e){}try{Q.length=0;document.getElementById('modal').hidden=true}catch(e){}});
+  d.push(await p.evaluate(()=>{const L=(typeof rivals!=='undefined'?rivals:[]);return{n:L.length,bad:L.filter(v=>v&&!(v.queen||(typeof v.rank==='number'&&RANKS[v.rank]))).map(v=>v.name+':'+v.rank)}}))}
+ ok(d.every(x=>!x.bad.length),'D: every person in the consort list (rivals) has a consort rank — start + 4 weeks',d);
+ ok(!errs.length,'no page errors',errs.slice(0,4));
  await b.close();console.log(bad?'RANK-READER FAIL '+bad:'RANK-READER PASS');process.exit(bad?1:0)})().catch(e=>{console.error(e);process.exit(2)});
