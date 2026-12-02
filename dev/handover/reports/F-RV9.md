@@ -36,3 +36,44 @@ No new kit part, no CSS, only existing chips/plates. CHANGE.txt line cổ trang,
 2. j42 `srvCourtRow()`: read `srvMShown()` (return null while pending) — the «Trong cung» sheet column.
 3. psync-header.js: static list += srvHud2 / srvCourtRow; runtime B34 += `#hud2.innerHTML` (and the opened status sheet .khg) must not hold the provisional name; run at BOTH 755x1000 and 1180x820.
 4. Re-scan j42 (and any j* hook on srvM for a display: srvHud/hud-sung, srvMapFix plaque) once more; table before/after in the report.
+
+## RE-CHECK 12/01 (rv2 05c47a1c + rv3 1679bec8, F c3 decision «pre-selection maid placed nowhere») — PASS (QC line below)
+Order from F c3, verdict to F c4 (session_01UV1SzjKxCfHKkJABXmWZPW, replaces c3). Reviewed on a MERGE with LIVE (the branch was FF of 269f21d2 only).
+Restack chain (review/f-psync-rv, each a merge of the then-current origin/main): aa348e26 (LIVE e3831aa9; source conflict j42 srvRows: LIVE D-PLAY-A srvUpTxt kept, m=srvMShown()) → d854e72e (LIVE 3edaeb16, built-only) → 6fe44780 (LIVE 98fc3b0d, built-only) → **816ab3e0 (LIVE 918e1419; source conflict j19 hud2 «buổi» chip: LIVE cdChip(c) kept + hudClock())**. Built files rebuilt with dev/site/build_site.sh each time.
+
+### F-RV9 FAIL items (first verdict) — all fixed
+srvHud2 / srvCourtRow / srvMapFix / room name («Phòng cung nữ · <palace>») / srvVisitOf / srvColleagues / srvCards now read srvMShown(); psync-header.js static list covers 7 j42 sites + runtime checks #hud2 innerHTML, kitCourtRows, room name, stage, visit list, deck, at 755x1000 AND 1180x820.
+
+### F c3 rule «before the selection ends the provisional mistress shows NOWHERE» — runtime, Fold + iPad (own probes rv3probe / b34loop / vephong)
+| Check | Fold 755x1000 | iPad 1180x820 |
+|---|---|---|
+| roulette (NLP up): srvPend, title, Trong cung row, name anywhere in DOM | pend, «Cung nữ tam đẳng», none, 0 | same |
+| after nlAccept, through the 4 Tiền truyện cards: S.place / placeOf | nvp «Nội vụ phủ» | nvp «Nội vụ phủ» |
+| provisional name in body HTML on any card | 0 | 0 |
+| visit list / «đi vắng» / deck («Theo hầu chủ») | [] «Không gặp ai.» / [] | same |
+| stage art at Nội vụ phủ (shots rv3-nvp-*.png, looked at) | real nvp art (gate, ma ma, 3 maids), header «Cung nữ tam đẳng» | same |
+| after kc2Place: place, title, deck redealt | home, «… của <real>», 12 acts incl. Theo hầu chủ | same, visit list «<real> · chủ nhân của ngươi» |
+| 24 cnv lives loop (12 per size): any field naming the provisional mistress | 0 / 12 | 0 / 12 |
+| OLD mid-selection save (made on LIVE main: place home, selx pending) loaded on branch | place → nvp on first render, saved as nvp, no name in hud2/stage, its 4 cards kept | — |
+| placed (done) save reloaded | place / mistress unchanged | — |
+| «Về phòng» plaque (iPad header) while pending | tap = no move (stays nvp; cards up or not) | |
+Observation (not a fail): the iPad «Về phòng» plaque is shown while she has no room yet; it does nothing (stays at Nội vụ phủ). Cards cover it in real play. Foreman may hide it later.
+One psync-header iPad run on 6fe44780 printed 1 B34 FAIL (row cut at 200 chars by my grep, field unknown); NOT reproduced in 4 full re-runs + 24-life loop + 2 runs on 816ab3e0 → logged as an unexplained rare flake, risk low.
+
+### B12 / B63 — still PASS on the merge (psync-header ALL PASS on 816ab3e0; STATIC all zero; hdr-kiep 11 × pass:true).
+
+### Regressions (merge vs LIVE, same harness)
+hdr-kiep, maid-ladder-6 (11/11), newgame-ui: PASS both. selx-flow FAIL rows identical to LIVE. selx-days: the 4 FAIL rows identical to LIVE. selx-map: same `TypeError … 'click'` crash on LIVE and branch (pre-existing).
+
+### qcard-reload-scan (F c3 asked: tool crash on LIVE?)
+NOT a crash: it is slow (~5 min per life × 12 lives with defaults) and was cut by outer timeouts. Run that concludes: `qcard-reload-scan.js index.html fold,ipadAir 1 36` (8 lives each side):
+LIVE e3831aa9 `QCARD-SCAN LOST 20 · kinds 2` (Sáng nay 18, Tin đồn trong cung 2) · merge `QCARD-SCAN LOST 16 · kinds 2` (same 2 kinds). No new kind; both kinds are LIVE faults, not this unit.
+
+### Quickcheck (alone)
+6fe44780: `QUICKCHECK FAIL · CORE GATES FAIL · G4 96-noise-hygiene` — the only new-text item is `j52.js:55 data-why="thiếu Phúc duyên (cần §, có §)"`; the SAME text-hygiene --static FAIL 1 is on LIVE 98fc3b0d (j52 + text-hygiene-known.json identical to LIVE; branch does not touch j52). Perf ceilings (day longTasks200 > 72) are exceeded by the LIVE build itself in the same run (live 109–126). → no quickcheck item caused by this unit.
+816ab3e0: see the line appended below when it ends.
+
+### UI-tour (new review rule, MAIN 22:05Z)
+dev/test/ui-tour-states/cap.js (from review/ui-tour-states-0112) fold + ipad, sections cnv,tabs: 46 / 58 shots, 0 page errors; header on a filled consort life reads the clock normally both sizes (tabs-001). The tool's «cnv» section takes no shots (it clears the selection cards), so the touched cung nữ frames (pre-selection Nội vụ phủ stage + header, selection-day top bar) are my own real-art shots (rv3-nvp/card-755/1180). Touched frames are the top bar and the stage of a place: no card / act-button / list layout changed. Shots outside git (scratchpad).
+816ab3e0 (FF of LIVE 918e1419), alone, 3510 s: `QUICKCHECK FAIL · CORE GATES FAIL · G4 96-noise-hygiene` — again only the LIVE j52.js:55 text-hygiene item (static: «new (not frozen) 1», identical on LIVE). Perf line: `render 640/601 ms, tab 1080/947, buổi 5842/5692, tasks>200ms 143/118` + absolute ceilings (day longTasks200 > 72, longTaskMaxMs 9549 > 5000) that the LIVE build also exceeds in the same runs. Perf new/live across my 3 runs: tasks>200ms 107/109, 142/126, 143/118 — noisy box, no gate on the ratio fired; the unit adds only O(1) work per render (hudClock, srvPendPlace) and a renderHUD per selection beat (selection days only, not the measured palace day). Flagged for the foreman, not counted as a fail.
+**VERDICT: PASS — review/f-psync-rv 816ab3e0, FF of LIVE 918e1419.**
