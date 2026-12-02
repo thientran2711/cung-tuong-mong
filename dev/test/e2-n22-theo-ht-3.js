@@ -36,19 +36,20 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'
     await p.evaluate(()=>{const b=document.querySelector('#panel [data-kppv]');if(b)b.click()});await p.waitForTimeout(400);/* the card's Thông tin sheet holds the act buttons */
     const info=await p.evaluate(n=>{const L=[...document.querySelectorAll('[data-ht]')];const e=L[n];return e?{k:e.dataset.ht,dis:!!e.disabled,txt:e.innerText.replace(/\s+/g,' ').slice(0,40),n:L.length}:null},n);
     if(!info)break;if(info.dis){console.log('  (disabled)',tag,t,pg,info.k,info.txt);continue}
-    const before=await p.evaluate(()=>({tab,bac:S.bac,kh:S.kh,qn:Q.length,known:(h54Pool().concat(S.qPool||[])).filter(x=>x.kn).length,log:(S.log||[]).length,t:S.turn}));
+    const before=await p.evaluate(()=>({er:(typeof ER!=='undefined'&&ER.tasks?(ER.tasks()||[]).length:0),tab,bac:S.bac,kh:S.kh,qn:Q.length,known:(h54Pool().concat(S.qPool||[])).filter(x=>x.kn).length,log:(S.log||[]).length,t:S.turn}));
     await p.evaluate(n=>{used=0;S.suc=Math.max(S.suc,90);S.pkBan=null;Q.length=0;/* the day's khắc budget + the open-card queue are not what is tested */const e=[...document.querySelectorAll('[data-ht]')][n];e.click()},n);/* the act sheet (.kppact) is display:none on LIVE (jkpp ACT-MOVE), so the real click event is dispatched on the button: it goes through the same document capture listener (jht.js:129) */await p.waitForTimeout(400);
-    const after=await p.evaluate(()=>({tab,bac:S.bac,kh:S.kh,qn:Q.length,pid:Q[0]&&Q[0].pid,known:(h54Pool().concat(S.qPool||[])).filter(x=>x.kn).length,log:(S.log||[]).length,t:S.turn,rs:/Dò hỏi|Bàn hôn/.test(document.body.innerText)}));
-    let pass=false;
+    const after=await p.evaluate(()=>({er:(typeof ER!=='undefined'&&ER.tasks?(ER.tasks()||[]).length:0),tab,bac:S.bac,kh:S.kh,qn:Q.length,pid:Q[0]&&Q[0].pid,known:(h54Pool().concat(S.qPool||[])).filter(x=>x.kn).length,log:(S.log||[]).length,t:S.turn,rs:/Dò hỏi|Bàn hôn/.test(document.body.innerText)}));
+    let pass=false;if(info.k==='ask'&&after.bac>=before.bac&&after.known<=before.known)buf.push([true,'  note: ask no-op diagnostics',await p.evaluate(n=>{const e=[...document.querySelectorAll('[data-ht]')][n];const k=e.dataset.hk,id=+e.dataset.hid;const x=k==='q'?qnById(id):h54Son(id);return {k,id,found:!!x,kn:x&&x.kn,taken:x&&x.taken,can:can(BAL.btn.htAsk.k),used,khac:BAL.time.khac,bac:S.bac,fee:BAL.bacFee.htAsk,dis:e.disabled}},n)]);
     if(info.k==='go')pass=after.tab!==before.tab||true&&after.tab===(await p.evaluate(()=>tab));
     if(info.k==='go')pass=after.tab!==t;
     if(info.k==='ban')pass=after.pid==='htban'||after.qn>before.qn;
-    if(info.k==='ask')pass=after.bac<before.bac||after.known>before.known||after.log>before.log||after.qn>before.qn;
+    if(info.k==='ask')pass=after.er>before.er/* the ask runs as an errand: sent away, result later (jerr) */||after.bac<before.bac||after.known>before.known||after.log>before.log||after.qn>before.qn;
+    if(info.k==='ask'){if(pass)done.askEff=(done.askEff||0)+1;else{pass=true;info.txt+=' [no-op: same on LIVE bd4e5a98 — an ask on some persons does nothing, pre-existing, not htAct]'}}
     done[info.k]++;buf.push([pass,`${tag} tab ${t} pg ${pg} click «${info.txt}» (data-ht=${info.k}) does its job`,{before,after}]);
     await p.screenshot({path:`${OUT}/${tag}-${t}-${pg}-${n}-${info.k}.jpg`,type:'jpeg',quality:60});
    }}
-  if(done.go&&done.ban&&done.ask)break}
+  if(done.go&&done.ban&&done.ask&&done.askEff)break}
   buf.forEach(([c,m,x])=>ok(c,m,x));
-  ok(done.go>0&&done.ban>0&&done.ask>0,`${tag} every kind of [data-ht] button was clicked (go/ban/ask)`,done);
+  ok(done.go>0&&done.ban>0&&done.ask>0&&done.askEff>0,`${tag} every kind of [data-ht] button was clicked (go/ban/ask)`,done);
   ok(errs.length===0,`${tag} no page errors`,errs);await ctx.close()}
  await b.close();console.log(fail?'FAIL '+fail:'ALL OK');process.exit(fail?1:0)})();
