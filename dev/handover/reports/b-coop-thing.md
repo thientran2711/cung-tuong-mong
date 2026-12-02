@@ -440,3 +440,30 @@ GATES on **3aae3041** (logs /home/user/wt/g8/G, container-local; previous sha fe
 | thin-g ×10 (swap0×5 + swap1×5) | all 30/30 ×10, «G10 no page error» ok ×10, **«G10 her person keeps a rank» ok ×10** (was FAIL ×10), RKU throws 0. On fe61c577: 1 run G0b FAIL (host took no Danh in 10 s, phone right) → swap1 alone ×2 ok; 0 on 3aae3041. |
 WEEK-WAIT SWAP1 A1 (step 4; 1 of 4 at seat 7, 1 of 4 on fe61c577, 0 of 2 on 3aae3041): failing row is «A1: both at buổi 3, nothing queued» then «guest presses Sẵn sàng». Shape: iPad HOST at the last buổi with Q=1 «Kẻ hầu» (a jdfv NPC encounter in the jfocus scene: body kpk-open kdlg-on, top DIV.kfoc-veil, #modal hidden, kfocN/kpkN 0 = coop-clear tapped nothing), guest #next already «Chờ hảo hữu…». The room still steps (every later A1/A2/C row ok, no page error) → not a hold; the harness clear (coop-clear 4/4c) does not pick that board. Not fixed (test harness, not this branch's family); FAIL text kept in G-fe61c577/ww1b.log.
 NEXT: RV READY to B-RV-11 session_01N1tNP5p9Evyvqrm1WWy26Q (reviewer changed from B-RV-10 per Foreman B ROOT 5); keeper now B-KIT-ROWS-18 session_01N1tNP3eSGnsWNeZzeHmCQw (kit-std proof above).
+
+### SEAT 8 — r5 (B-RV-11 REVIEW 9 FAIL 1 + Foreman B law-11 order) — 12/02/2026 ~08:50Z
+PRIORITY #1 CHECK: REVIEW 9 (reports/b-rv-11.md e39c13e80) + Foreman B 05:19Z / 05:49Z law-11 orders | main LIVE 5dd8f836 (contains fd1d6205): promoReqP j8 RANKS[rkOf(p)+1], ~226 raw RANKS[ lines | review/coop-thin-g-relive-r3 (continued) | claims B-COOP-THING-8.
+Branch **review/coop-thin-g-relive-r3 @ f691e2e2** (pushed; on LIVE 5dd8f836): d2d9dbbb RANK-AT-STORE · c6a6d43d merge LIVE 5dd8f836 (assemble = LIVE list incl. jkactcol + jbalpr.js after jbal.js) · 3bd… RANK-READ helpers · f691e2e2 entry guards + rebuild.
+ROOT (REVIEW 9): her new life's blob at «Chuyển kiếp» can reach the HOST store without a rank; the host then runs her per-tick work (F6 exTick → exElig → exBase → promoReqP) on it. FIX at source: jcoopthin `rankIn` — TH.seatOf fills the stored person's rank (room P.rank → origin rank → 0 = the phone's RANK_FILL rule) the moment it is stored; withSeat fills again at context entry (belt, room rank first). Proof: new thin-g G10 host row; in one run the store really came rankless (store fill 1 at storing).
+FAMILY (law 11, one helper set in j8): rkRow(r) = RANKS row or null · rkWordN(r) = rank word, "" for no rank · rkWordP(p) = rank word or the person's post word (kitTitle) · rkHas(p) = has a consort rank. Readers moved onto them: rkName, promoReqP (no rank → no promotion road), rp, sungFloor, accRkName, kmRankName, exRk, kitWhyRank, kpmResLine, prRankName, spyWho, pbSungCut; entry guards (no rank → safe return): exGraceUp, exDirectUp, promoFullSeat, bcAsk.
+SCAN dev/test/rank-reader-scan.js (discovers every global rank reader from source, ≤ 9 args: RANKS[ / rkRow / rkWord* / rkOf()±n / SEATCAP / RIMG / RCOL; control call on a ranked consort excludes non-rank throws):
+| case | LIVE 5dd8f836 (same scan) | r5 f691e2e2 |
+|---|---|---|
+| A her person, rank taken off, her build path refills | FAIL 11 (rp, rankBoard, demoteReview, accRkName, spyWho, chapRankOpen, exBase, promoFullSeat, pbSungCut, pbDlRows, tsPromoPanel) | 0 |
+| B rankless court man / maid | FAIL 11 (rp, accRkName, bcAsk, spyWho, exBase, exDirectUp, promoFullSeat, exGraceUp, pbSungCut, pbDlRows, kpmResLine) | 0 |
+| C reader taking a rank number, given undefined / NaN | FAIL 5 (sungFloor, kmRankName, exRk, prRankName, kitWhyRank) | 0 (11 readers) |
+| D every consort in rivals has a rank, start + 4 weeks | ok | ok |
+Readers found 91 (LIVE) / 94 (r5). The remaining raw RANKS[v.rank] reads sit inside list renderers / ticks over rivals: case D + the thin-g G10 row (both seats' consort lists) prove no list entry is rankless (friend stand-in rank = s.rank||0, jcoopworld buildFriend).
+OWED UI tour (dev/test/rankless-card-tour.js, shots /home/user/wt/g8/G/tour, container-local): servant / court card (Tống ma ma, Giáo tập ma ma) Fold + iPad looks the SAME before/after — tag «Giáo tập ma ma» comes from kitTitle both times; «Đã biết» is not shown for id-less people by design (pcfIntel e.id==null), and KNOWN caught the old throw → []. So the fix is internal (no hidden throw), no visible change.
+GATES on f691e2e2 (logs /home/user/wt/g8/G; FAIL texts kept):
+| gate | result |
+|---|---|
+| scene-owner / rank-fill / rankless / rank-reader (new) | PASS ×4 |
+| room-clock / one-core / npm | 13 · PASS · ALL OK |
+| kit-std Fold+iPad | r5 PASS 0 · LIVE FAIL 1 (X08 court «Trong cung: Chương 1…» ellipsis — the random-start line seen on both sides before) |
+| presence | 35/35 ×2 |
+| week-wait | SWAP0: run a FAIL 3 (timeout; host on a «Việc khó xử» card drawn as the vòng người kring-live, coop-clear 0b loops back/turn — ring harness family, r5 does not touch rings) · runs b, c, d 34/34 → 3 of 4 · SWAP1 34/34 ×2 |
+| qwait | batch 5/7 (row 2 copy wait — the known load flake) · alone 7/7 |
+| e2e BANHOA tt | 143/143 |
+| thin-g ×10 | 9 × 31/31–32/32 + 1 × 30/31 (tg0_4: G2 `inv` host 23 vs solo 22, all other keys equal; G2 ok 66× earlier this seat) → swap0 alone ×2 31/31. «G10 keeps a rank» ok ×10, NEW «G10 host store rank + per-tick readers + both consort lists» ok ×10, 0 page errors ×10 |
+NEXT: RV READY → B-RV-12 session_01N1tNP3abbk2Wxoa1jjT1q7. N14 (co-op part H: BAL.coop.keepGap .25 + retire the old guest-state guards) is next on this seat per MAIN 221; ctx at report ~36 % (roll line 43 %) → recommend a fresh seat for N14. PRIORITY #1 pointers gathered: OD L2048 + OD 30/11 ~06:00Z «câu 5 theo khuyến nghị 20-30%», FOREMAN_B_STATUS ORDER MAIN 213 06:00Z, CLAIMS 30/11 03:55Z (B-COOP-THING part H, OD L1489), old guards = main comments «deleted when level >= 3/5 is the default, part H» (all.js ~40180, ~40420, ~70797).
