@@ -315,6 +315,9 @@ function wkBookData(){const s=S.wkSnap||wkSnap();const n=Math.max(0,Math.min(S.l
  const dedup=L=>{const m=new Map();for(const t of L){const k=kpPlain(t);if(m.has(k))m.get(k).n++;else m.set(k,{t,n:1})}return [...m.values()].map(x=>x.n>1?{text:x.t,chips:[[`${x.n} lần`,"n"]]}:{text:x.t})};
  const D=[["Sủng",S.sung-s.sung],["Danh",S.danh-s.danh],["Sức",S.suc-s.suc],["Bạc",S.bac-s.bac]];
  if(s.duc!=null)D.push(["Đức",S.duc-s.duc]);if(s.mat!=null)D.push(["Tai mắt",S.mat-s.mat]);if(s.an!=null)D.push(["Ân tình",(S.an||0)-s.an]);
+ /* F-PNUM B44 (law 3, C-PLAY-1 «Ta tuần qua: Sức +5» read as wrong; servant «Chủ tin» missing): «Ngươi tuần qua» names each top-bar stat the week moved as
+    its real start → now («Sức 62 → 67»), every RKEYS stat (Chủ tin, Sắc, Tài …), read by the one card reader rkVal; old snapshots (no .rk) keep D */
+ let D2=null;try{if(s.rk&&typeof RKEYS!=="undefined"){D2=[];for(const [k,nm] of RKEYS){if(!(k in s.rk)||k==="th"||k==="hh")continue;/* Thái hậu / Hoàng hậu → ta: their own person pages (kitRelRows), as before */const a=Math.round(s.rk[k]||0),b=Math.round(rkVal(k));if(a!==b)D2.push([k,nm,a,b])}}}catch(e){D2=null}
  const rank=S.rank!==s.rank?(S.rank>s.rank?"Được thăng ":"Bị giáng xuống ")+(S.rank>=7?"Hoàng hậu":meRankN()):"",kids=S.kids.length-(s.kids||0);
  /* KIT §52 (owner 11/15 15:30Z): every person page has the SAME relation table, fixed rows for the kind of person (kitRelRows),
     with the week's change from the snapshot; no private chips, no "Hiện nay" row of its own.
@@ -332,7 +335,7 @@ function wkBookData(){const s=S.wkSnap||wkSnap();const n=Math.max(0,Math.min(S.l
   return {kind:"person",who:p,rel,blocks:[{facts:dedup(F)}],n:F.length}}).filter(x=>x.n>0||x.rel.some(r=>r.d));
  const rk=p=>S.emp&&p.who===S.emp?0:(S.thO&&p.who===S.thO)||p.who.kind==="th"?1:2;
  persons.sort((a,b)=>rk(a)-rk(b)||b.n-a.n);
- return {D,rank,kids,pay,me:dedup(me),world:dedup(world),persons}}
+ return {D,D2,rank,kids,pay,me:dedup(me),world:dedup(world),persons}}
 
 /* event art (j89 evArtOf) for each fact of the week: the sentence picks an event id, else the page's context */
 const KBK_EVRE=[[/thị tẩm|lật thẻ|ngự giá|ngủ lại/i,"sys:thi-tam"],[/có thai|mang thai|hoài thai|có hỷ|hỉ mạch/i,"sys:co-thai"],
@@ -457,7 +460,7 @@ function wkBookPages(){const d=wkBookData();const date=kitDate(S.month,S.year,S.
  const P=[{kind:"cover",title:"Tuần lục",sub:date,note:sea}];
  const b=[];b.push({rows:[["Ngày",date,"t"],["Tiết",sea,"n"]]});
  if(S.lot){const bad=LVB[S.lot.lv]<0||(S.lot.dom==="Hung"&&S.lot.lv>=3),good=LVB[S.lot.lv]>0;b.push({h:kitGloss("Quẻ tuần")});b.push({rows:[["Quẻ",`<span class="ef t">${LV[S.lot.lv]} · ${S.lot.dom}</span>`],["Lời quẻ",(LOTS[S.lot.i]||[])[2]||"","n"],["Tuần này",String(lotEffect(S.lot)).replace(/\s*Gồm:.*$/,"").replace(/^Tuần này:\s*/,"")/* owner 17:16Z: short, no list of acts */,bad?"r":good?"g":"n"]]})}
- b.push({h:"Ngươi tuần qua"});b.push({chips:d.D.filter(([,v])=>v)});
+ b.push({h:"Ngươi tuần qua"});b.push({chips:d.D2?d.D2.map(([k,nm,a,c])=>{const up=typeof kGood==="function"?kGood(k,c-a):c>a;return [`${kitGloss(nm)} <b>${a} → ${c}</b>`,up?"g":"r"]/* the kit chip (j79 kitChip, text form) = name + start → now */}):d.D.filter(([,v])=>v)});
  const mine=[];if(d.rank)mine.push({text:`<b class="g">${d.rank}</b>`,who:S});if(d.kids>0)mine.push({text:`Thêm ${d.kids} con.`,who:S});if(mine.length)b.push({facts:mine});
  b.push({h:kitGloss("Bổng lộc")});b.push(d.pay?{rows:[["Đã lĩnh",kpChipify(d.pay),"t"]]}:{rows:[["Kỳ tới",`còn ${3-(S.tuan||0)} tuần`,"n"]]});
  if(d.persons.length){b.push({h:"Sổ này ghi"});b.push(`<div class="kbk-toc">${d.persons.map(p=>`<span class="kbk-tc">${kitFaceH(p.who,"xs")}${kitName(p.who,{cap:true})}</span>`).join("")}</div>`)}
