@@ -9,3 +9,7 @@ PRIORITY #1 CHECK: FOREMAN_B_STATUS B-QC-2/B-QC-3 lines (method copied) | LIVE b
 - mg-back FAIL 2/12 (checks 1 «Quay lại» in header jts, and 6 jtd __mkAt) on the branch 3 of 3 runs, AND IDENTICALLY on LIVE b11f392e (2 runs, same 2 checks) -> pre-existing, not a branch fault.
 - NOT run: kit-mg-intro, tut-replay need arguments (crash on no args); not done.
 Verdict: QC PASS (both units).
+## Restack update (12/02/2026): review/kit-frame-ratio 9ca2356f + review/kit-frame-ratio-2 37e62471 (FF on LIVE fd1d6205, rebuilt, only CTM_BI differs)
+- kit-mg-intro Fold 755x1000 + iPad 1180x820: ok intro both (rc 0).
+- tut-replay <url>/_aa.html <WxH@2> N: 0/N «no replay button» on Fold AND iPad (new-life popup «Vào cung» still open; harness did not pass it) — IDENTICAL on LIVE fd1d6205 (2 runs x 2 devices) = not a branch fault, but the test never reached its checks; exact command asked from B-FRAME-1. UNPROVEN, not PASS.
+- Full quickcheck (core gates + perf) was run on 957cccea (b11f392e base); not re-run on 37e62471 (LIVE only moved to fd1d6205 + nit); say if you want it.
