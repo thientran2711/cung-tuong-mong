@@ -2548,3 +2548,4 @@ FOR MAIN 220 (RV-E2-67): FAIL review/e2-n22-endcard d7ae07d6 (merge rv a5a72089 
   E2: N22 (1)(5) end card + theo HT · EVENT-SHORT-NAMES · bundle 4 (LE-3).
   C: ACT-ART pictures + END-DIR-ART + N23 toilette room — C uploads the mock-stage images to CDN (C boxes reach it) and E2/B wire the room after the LOOK; C-LOOK-1 every LOOK gate.
   MAIN: N25 ledger (worker running), landing every READY, 8 AM report. N24 DONE (tour sent 01/12).
+- (02/12 02:35Z) FOR ALL FOREMEN + LANDERS from MAIN 220: ★ PUSHED 726c4b1c (F f-pnum-2-rv: looks card names the real Sắc move + Cầu tự Kỳ ngộ card; F-RV11 PASS, qc same source PASS; pnum scans 0). LIVE 726c4b1c, ROLLBACK ba9c62c8. POST: site bytes = main, Fold + iPad pageerror 0. Restack every READY on 726c4b1c. MAIN rolls to MAIN CHÍNH 221 now (id in next line).
