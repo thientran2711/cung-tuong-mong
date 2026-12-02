@@ -86,8 +86,12 @@ async function passNewLifePopups(page,opt){
     const km=page.locator('.kmend:visible').first();
     if(await km.count()){await km.tap({timeout:3000}).catch(()=>{});taps++;await page.waitForTimeout(700);continue}
     let hit=st.m?await pick('#modal button'):null;
-    if(!hit&&st.m)for(const x of await page.locator('#modal button').all()){if(await x.isVisible()&&/mclose|kit-x/.test((await x.getAttribute('class'))||(await x.getAttribute('id'))||'')){hit=x;break}}
-    if(!hit&&st.sc){hit=await pick('.kscn button,.khand button,.kmov:not(.km-out) button');if(!hit){const f=page.locator('.kscn button:visible,.khand button:visible,.kmov:not(.km-out) button:visible').first();if(await f.count())hit=f}}
+    if(!hit&&st.m)for(const x of await page.locator('#modal button').all()){if(await x.isVisible()&&/mclose|kit-x/.test(((await x.getAttribute('class'))||'')+' '+((await x.getAttribute('id'))||''))/* B-NEWLIFE-3: class AND id (was class||id: «Theo ma ma» #mclose class «main kbtn» was never found → stuck on Tiền truyện 4/4, origin cnv) */){hit=x;break}}
+    if(!hit&&st.sc){/* B-NEWLIFE-3: only a button a finger can reach — a scene bubble («Theo ma ma») can sit over the choice hand; tapping the covered card failed 40x (word-clear-wit stuck «Ngươi bắt gặp»). Free = the element at its centre is itself. */
+      const free=async x=>x.evaluate(el=>{const r=el.getBoundingClientRect();const e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!e&&(e===el||el.contains(e))}).catch(()=>false);
+      const all=await page.locator('.kscn button:visible,.khand button:visible,.kmov:not(.km-out) button:visible').all();const fr=[];for(const x of all)if(await free(x))fr.push(x);
+      for(const t of o.pri){for(const x of fr)if((((await x.textContent().catch(()=>''))||'').trim()).startsWith(t)){hit=x;break}if(hit)break}
+      if(!hit&&fr.length)hit=fr[0]}
     if(!hit&&!st.m&&!st.q){hitMax=false;break}
     if(hit){noHit=0;await hit.tap({timeout:3000}).catch(()=>{});taps++}
     else if(++noHit>=3){/* a card with nothing the pass can tap: the OPENING's own choice card (its hand is what the force-end below ends) or a stuck card (reported, never hidden) */
@@ -111,6 +115,10 @@ async function passNewLifePopups(page,opt){
     return op},[o.opening,o.buoi]);
   await page.waitForTimeout(600);
   const idle=!stuck&&await page.evaluate(()=>!Q.length&&document.getElementById('modal').hidden&&!(typeof selxDaysOn==='function'&&selxDaysOn())).catch(()=>false);
+  /* B-NEWLIFE-3: a game card can be pushed ~1.5 s AFTER the queue went empty (LIVE c9f2eca8: «Điều mới trong cung» / «Việc tháng» → tut-replay «replay did not start»): idle must hold over a longer settle, else pass again (max 3 rounds) */
+  if(idle&&!(o._d>=2)){await page.waitForTimeout(2200);
+   const late=await page.evaluate(()=>!!Q.length||!document.getElementById('modal').hidden||!!document.querySelector('.kscn button,.khand button,.kmov:not(.km-out) button')).catch(()=>false);
+   if(late){const r2=await passNewLifePopups(page,Object.assign({},opt||{},{_d:(o._d||0)+1,opening:'end'}));return Object.assign({},r2,{taps:taps+r2.taps,opening:r==='none'?r2.opening:r})}}
   return {taps,opening:r,idle,stuck,title:stuck?left.join(' | '):''};
 }
 /* assertIdle(res,who): a caller that needs a passed life exits 1 with the card title when the pass was stuck / not idle (B-RV-13 REVIEW 1, B-NEWLIFE-1) */
@@ -119,4 +127,12 @@ function assertIdle(res,who){if(res&&!res.stuck&&res.idle)return;console.error((
    (a closed game may post its own tray a moment later) → how many rounds it took (0 = none was up). Gates that judge «nothing on screen / Sang buổi
    greyed» call it first (next-dead, q-softlock; B-KIT-PK-2 job 6 family, B-RV-10 1/10) */
 async function takeTrays(page){let n=0;for(let i=0;i<6;i++){if(!(await page.locator('.kmov:not(.km-out)').count()))break;n++;await clearMoments(page);await page.waitForTimeout(800)}return n}
-module.exports={passNewLifePopups,assertIdle,dismissRoulette,autoDismissRoulette,closeResult,clearMoments,takeTrays};
+/* newLife = THE ONE new-life entry of the test harness (B-NEWLIFE-2 job 2, law 11: no two copies of "get a life that is ready to test").
+   via:'player' (default) — the life was started the player's way (real taps / start() through Luân hồi): the pass taps the new-life popups and ends the playable opening
+                            (passNewLifePopups, opt as there); returns {via,taps,opening,idle,stuck,title}.
+   via:'sync'             — the test needs the world at once and does not test the popups: lib/boot-life bootLife (start() with __nlInner, waits for S/places/people);
+                            returns {via,stuck:!ok,idle:ok,title:why,boot}. Same stuck/idle contract: stuck:true + title, idle:false when the life is not ready. */
+async function newLife(page,o){o=o||{};const via=o.via||'player';
+ if(via==='sync'){const b=await require('./boot-life').bootLife(page,o);return {via,taps:0,opening:'none',idle:!!b.ok,stuck:!b.ok,title:b.ok?'':String(b.why||'?'),boot:b}}
+ return Object.assign({via},await passNewLifePopups(page,o))}
+module.exports={newLife,passNewLifePopups,assertIdle,dismissRoulette,autoDismissRoulette,closeResult,clearMoments,takeTrays};
