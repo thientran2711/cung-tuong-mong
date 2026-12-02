@@ -558,7 +558,7 @@
 "status": "DICE-ONLY",
 "group": "G2",
 "event": "servant trait events (steal, black market, spy, transfer, gossip/leak)",
-"done": "if(npcWhy(\"svSteal\",{s},()=>roll(10)))"
+"done": "if(npcWhy(\"svSteal\",{s},()=>roll(BAL.odb.j29.rlSvSteal)))"
 },
 {
 "f": "j29.js",
@@ -566,7 +566,7 @@
 "status": "DICE-ONLY",
 "group": "G2",
 "event": "servant trait events (steal, black market, spy, transfer, gossip/leak)",
-"done": "if(me&&npcWhy(\"svMarket\",{s},()=>roll(10)))"
+"done": "if(me&&npcWhy(\"svMarket\",{s},()=>roll(BAL.odb.j29.rlSvMarket)))"
 },
 {
 "f": "j29.js",
@@ -574,7 +574,7 @@
 "status": "DICE-ONLY",
 "group": "G2",
 "event": "servant trait events (steal, black market, spy, transfer, gossip/leak)",
-"done": "if(me&&npcWhy(\"svSpy\",{s},()=>roll(12)))"
+"done": "if(me&&npcWhy(\"svSpy\",{s},()=>roll(BAL.odb.j29.rlSvSpy)))"
 },
 {
 "f": "j29.js",
@@ -582,7 +582,7 @@
 "status": "DICE-ONLY",
 "group": "G2",
 "event": "servant trait events (steal, black market, spy, transfer, gossip/leak)",
-"done": "s.loyal<75&&npcWhy(\"svLeave\",{s},()=>roll(5))"
+"done": "s.loyal<75&&npcWhy(\"svLeave\",{s},()=>roll(BAL.odb.j29.rlSvLeave))"
 },
 {
 "f": "j29.js",
@@ -839,7 +839,7 @@
 "status": "PARTIAL",
 "group": "G2",
 "event": "tutor/teach; marriage talks; Emperor match; daughter gifts/visits/crie",
-"done": "npcWhy(\"h54Ban\",{p,k},()=>roll(20))){/* npc-purpose G2: her own wish for the match"
+"done": "npcWhy(\"h54Ban\",{p,k},()=>roll(BAL.odb.j54.rlH54Ban))){/* npc-purpose G2: her own wish for the match"
 },
 {
 "f": "j54.js",
@@ -879,7 +879,7 @@
 "status": "PARTIAL",
 "group": "G2",
 "event": "tutor/teach; marriage talks; Emperor match; daughter gifts/visits/crie",
-"done": "npcWhy(\"h54Hoa\",{p,k},()=>roll(40))"
+"done": "npcWhy(\"h54Hoa\",{p,k},()=>roll(BAL.odb.j54.rlH54Hoa))"
 },
 {
 "f": "j54.js",
@@ -903,7 +903,7 @@
 "status": "PARTIAL",
 "group": "G2",
 "event": "tutor/teach; marriage talks; Emperor match; daughter gifts/visits/crie",
-"done": "npcWhy(\"h54Hoa\",{p,k},()=>roll(15))"
+"done": "npcWhy(\"h54Hoa\",{p,k},()=>roll(BAL.odb.j54.rlH54Hoa_2))"
 },
 {
 "f": "j54.js",
@@ -1007,7 +1007,7 @@
 "status": "PARTIAL",
 "group": "G2",
 "event": "ally warns; Emperor/TH guard her; NPC heals scar",
-"done": "npcWhy(\"j70Face\",{p},()=>roll(20))"
+"done": "npcWhy(\"j70Face\",{p},()=>roll(BAL.odb.j70.rlJ70Face))"
 },
 {
 "f": "j70.js",
@@ -1765,7 +1765,7 @@
 "status": "LIVE-OFF",
 "group": "G2",
 "event": "mind slips; heir plot; crisis night; study/charity",
-"fp": "f(T.includes(\"Khiêm nhường\")&&roll(35)){mindLog(v,\"_hesitate\");return\""
+"fp": "f(T.includes(\"Khiêm nhường\")&&roll(BAL.odb.j40.rlTop)){mindLog(v,\"_hesitate\");return\""
 },
 {
 "f": "j40.js",
@@ -1773,7 +1773,7 @@
 "status": "LIVE-OFF",
 "group": "G2",
 "event": "mind slips; heir plot; crisis night; study/charity",
-"fp": "  if(T.includes(\"Kín đáo\")&&roll(22)){const L=others(v).filter(x=>x!"
+"fp": "  if(T.includes(\"Kín đáo\")&&roll(BAL.odb.j40.rlTop_2)){const L=others(v).filter(x=>x!"
 },
 {
 "f": "j40.js",
@@ -1781,7 +1781,7 @@
 "status": "LIVE-OFF",
 "group": "G2",
 "event": "mind slips; heir plot; crisis night; study/charity",
-"fp": "0;if(T.includes(\"Tham vọng\")&&roll(20)){const L=others(v).filter(x=>(x"
+"fp": "0;if(T.includes(\"Tham vọng\")&&roll(BAL.odb.j40.rlTop_3)){const L=others(v).filter(x=>(x"
 },
 {
 "f": "j51.js",
@@ -1805,7 +1805,7 @@
 "status": "LIVE-OFF",
 "group": "G2",
 "event": "mind slips; heir plot; crisis night; study/charity",
-"fp": "/&&Math.min(T.bien,T.kho)<30&&roll(30)){S.tonight=null;return}}catch(e"
+"fp": "/&&Math.min(T.bien,T.kho)<30&&roll(BAL.odb.j55.rlTop_2)){S.tonight=null;return}}catch(e"
 },
 {
 "f": "j85.js",
@@ -1821,7 +1821,7 @@
 "status": "LIVE-OFF",
 "group": "G2",
 "event": "mind slips; heir plot; crisis night; study/charity",
-"fp": "*3&&!(window.agDOn&&agDOn())&&roll(5))withDeed(\"phát bạc cứu giúp cung"
+"fp": "*3&&!(window.agDOn&&agDOn())&&roll(BAL.odb.j85.rlV85Month_2))withDeed(\"phát bạc cứu giúp cung"
 },
 {
 "f": "jgift.js",
@@ -2495,7 +2495,7 @@
 "status": "DICE-ONLY",
 "group": "G2",
 "event": "NPC mother/TH/Emperor arranges son's match; 2nd wife",
-"done": "npcWhy(\"h54Ban\",{p,k},()=>roll(20))){/* npc-purpose G2: her own wish for her son"
+"done": "npcWhy(\"h54Ban\",{p,k},()=>roll(BAL.odb.jht.rlH54Ban))){/* npc-purpose G2: her own wish for her son"
 },
 {
 "f": "jht.js",
@@ -3354,7 +3354,7 @@
 "status": "LIVE-OFF",
 "group": "G2",
 "event": "maid seek/feud/hit; Emperor noon place; poisoner; surprise visit; NPC ",
-"fp": "s(v).length&&(v.bac||0)>=150&&roll(3)){const t=pick(petPool(0,1).filte"
+"fp": "s(v).length&&(v.bac||0)>=150&&roll(BAL.odb.jpet.rlPetMonth_2)){const t=pick(petPool(0,1).filte"
 },
 {
 "f": "jkc.js",
