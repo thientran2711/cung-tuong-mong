@@ -20,3 +20,15 @@ PRIORITY #1 CHECK: reports/b-kit-d-3.md FINAL HANDOVER + b-rv-11.md REVIEW 1/2 |
 The 12 = ch1 ch2 trungcuu ksp night2 giu prep nfsum ctnsum rg-c1b (normal-play event stages: Thái hậu / Hoàng thượng speak, no face/name on LIVE) + thbirthday adStroll (dialogue, speaker figure failed). LOOK: iPad ksp, Fold c1b + thbirthday face + title ✔. Keeper 18 OK asked → B-QC-3 → B-RV-11.
 (B) ★ B-RV-11 REVIEW 6 PASS ui-tour-hands-2 02df34ef → LB-1.
 - 03:20Z KEEPER OK keeper 18 on 6a775622 → B-QC-3 asked. Keeper nit (non-blocking, later round): iPad Việc nhờ stage — asker stands as .kpsubj.kes>figure.kesf + .kpsn caption yet .faces.kstg-spk row still added (stands only looks at .kstg-sp); a visible .kpsubj figure with caption could count as «stands» (frees room for the centred turned card, keeper r8). r8 also edits jkstage kstgPlate (different lines) — second to land restacks.
+
+## JOB C — K-RAW-ID (Foreman B 03:35Z; LIVE fault B-ACT-ART-1: Việc nhờ › Nợ ân «TA NỢ HỌ» showed «rv:6») ~04:30Z
+PRIORITY #1 CHECK: git grep main + review/* — no q72-key name resolver; ktPersonK read only «r6» / «6».
+Root: q72 debt keys are q72Key = kind:id («rv:6», «sv:3», «rsv:14», «off:<clan>», …); the rows printed q.dn[k] (name stored at debt time) else THE KEY — dn missing (old save / per-life reset / a.n undefined) → raw id. Fix at source: ONE reader q72KeyA / q72KeyName (j72) → live record first (q72A; a consort who left / died → her own record), then stored name, never the key; used by every debt-key surface: jtabs ktPersonK (Nợ ân rows: consort → kitPersonLine, others → ktPerson face + name), j72 q72HTML owe text, jmem hookMirror names + q72 debt settle. Same family bug: ktPerson read RV(a.id) for ANY kind (servant sv:3 could show consort #3) → only for a consort key.
+Branch review/kit-raw-id-name 1efd0a4e (from LIVE b11f392e). No kit part / CSS changed.
+| scan (Fold 755x1000 + iPad 1180x820) | LIVE b11f392e | fix |
+|---|---|---|
+| kit-raw-id R1 raw id visible (every tab × sub-tab, 94 views) | 15 / 15 | 0 / 0 |
+| R2 direct renderers · R3 servant≠consort | 0 · 0 | 0 · 0 |
+| one-core-guard · kit-std-scan REPORT_ONLY | — | PASS · all 0 |
+LOOK Fold + iPad: LIVE «rv:1 / rv:2 / sv:1» → «Hoàng hậu Viên Cẩm Tâm», «Quý phi ???» (not met: kit unknown-name rule), «Cung nữ tam đẳng Tịch Nguyệt» with face. Harness note: a real DOM click on a sub-tab closes the page in this harness (state + render used, same as the game's handler).
+→ B-QC-3 asked (after spk-face-r2) → B-RV-11.
