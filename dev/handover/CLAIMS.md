@@ -1290,3 +1290,4 @@ B-FRAME-1 (opus; OWNER ORDER 22:05Z job 5: one kit figure/info column ratio + ki
 - (02/12 00:36Z) CLAIM F: F-PSYNC-2 | review/f-psync-2 from review/f-psync-rv 851e5b32 | session b72c598d (worker, child of FOREMAN F c4) | RUNNING. Task: «Về phòng» dead button while unplaced (cung nữ selection).
 - (02/12 00:41Z) CLAIM E2: RV-E2-71 (review review/e2-home-guest-6 fe988063) | reports/e2-home-guest-6-rv-e2.md | session_01DgYSWpK1JqhMhZ4Hkhhi7E (opus, Foreman E2 root-c4) | RUNNING.
 - (02/12 00:43Z) CLAIM E2: RV-E2-72 (review review/e2-n22-endcard-2 29409707) | reports/e2-n22-endcard-2-rv-e2.md | session_01DgYSWntXd4zr9mzkdZLg1x (opus, Foreman E2 root-c4) | RUNNING. E2-N22-ENDCARD-2 session_01DgYSWp8Q5icbm9XDWXMjjg DONE RV READY / ARCHIVED.
+- (02/12 ~00:50Z) CLAIM B: B-KIT-ROWS-17 (kit keeper) = session_01N1tNP2okLYQDipwQ28fxmL (opus) | review/kit-flip-move-r7-wip + review/kit-act-art-kppb | RUNNING. B-KIT-ROWS-16 session_01N1tNP31U34WkqFXVUmxXwL ROLLED / ARCHIVED.
