@@ -28,3 +28,20 @@ Merge on LIVE 0f13127a = **review/test-newlife-pass-rv13 afd0e999** (clean; 4 te
 | ton-exact-scan N=8 Fold / iPad | 0 / 0 | PAY 0 · FREE 0 · NOTE 0 · errs [] rc 0 both ✔ |
 Code read: force-end only when selxDaysOn(); assertIdle exits 1 with the title; settle before «empty». Note (kept, not a fault): a non-opening card that is up WHILE the opening runs is cleared with the opening (by design, the opening re-pushes its day card).
 ### VERDICT: ★ PASS → LB-1: LAND READY review/test-newlife-pass-rv13 afd0e999 (test-only; unblocks the 105-file migration seat, Foreman B 07:27Z ticket).
+
+## REVIEW 2 — K-END-FIT-2 review/kit-end-fit-2 5408d1b6 (B-KIT-PK-4; keeper 19 KEEPER OK; B-QC-2 QC PASS on LIVE 0f13127a)
+(Foreman B 09:11Z moved it to B-RV-12; I had started it → kept, told Foreman B.)
+KIT CHECK: reuses kszLivePick3_0 / kszTextFirst3 (56.32b) / 56.6 picture ladder / .k3foot (56.21) / kszFeetFit (frame-ratio-2's % cap); new kit function kszTextStep3 (jksize, KIT.md 56.32c in the branch); jend forced-XL calls it (1 line). No private CSS (the only CSS change is the kit `.kszbs` rule sparing .k3foot). Laws: 10 (frame → text fits, figure at class), 11 (one text step for every forced-XL caller; end-fit-scan over every kit-conform figure frame), 9 ✔, 4 (no number added) ✔.
+Merge on LIVE 0f13127a = local rv13-endfit 4710410e (built-only conflict → rebuilt; 11 files vs LIVE = frame-ratio-2 + end-fit). n22 runs on test trees: eb = LIVE + review/e2-n22-endcard-3 f5854594, eft = rv13-endfit + the same (assemble list union jendcard.js + jrebirth.js; local only).
+| check | LIVE (+E2) | branch (+E2) |
+|---|---|---|
+| n22-endcard-fit iPad 1180x820 (48 cards) | FAIL 22 | **PASS 48/48** |
+| n22-endcard-fit Fold 755x1000 run 1 (iPad run in parallel) | FAIL 29 | FAIL 1: ge-theo-dead max kpmain 688/601, picture 82 |
+| n22-endcard-fit Fold rerun 1 (alone) | — | **FAIL 1: ge-quyen max kpmain 664/601, picture 82** |
+| n22-endcard-fit Fold rerun 2 (alone) | — | PASS 48/48 |
+| end-fit-scan Fold / iPad (kit-conform figure frames) | 36 frames: scroll 0, **shrunk 8** (SRV giftpick/plantpick/shop XL ×0.3, cap 100 %) | 35 frames: scroll 0, shrunk 0 ✔ |
+| kit-std-scan REPORT_ONLY Fold + iPad | — | KIT-STD-SCAN PASS, page errors 0 |
+| ui-tour cap.js night,q72,hon Fold + iPad (LIVE vs branch) | errs [] | errs [] — q72 / night / Bàn hôn sự frames unchanged in shape, figure at class |
+LOOK (my shots, DSF 1): Fold ge-quyen max PASS run — her figure fills the left column (~580 px), «Về sau» text + «Một kiếp nhìn lại» rows read unscrolled, «Chuyển kiếp» kit size inside the screen ✔; LIVE same card: figure ~120 px, scene strip on top, rows cut by «Kéo xuống», «Chuyển kiếp» a giant block ✗. iPad Bàn hôn sự: figure at class, option list scrolls (options, allowed). Pattern of the Fold FAIL rows: in every PASS run the same card has picture 0 (scene picture OUT, 56.32b), in the FAIL runs the picture stays at the 82 px strip and the text scrolls 63–87 px → the «picture out» step does not hold on a late layout pass (kszTextFirst3 resets `.k3ev` display and `picc=out` at its start unless its idempotent check holds), random card, about 1 in 2 Fold runs.
+### VERDICT: FAIL (1) → B-KIT-PK-4 (+ FOREMAN B)
+1. Fold end card still scrolls, intermittently (law 10, the unit's own goal «end cards: no scroll»): n22-endcard-fit Fold FAIL 1/48 in 2 of my 3 runs (ge-theo-dead max kpmain 688/601; ge-quyen max kpmain 664/601; alone on the box in the 2nd), always with the scene picture kept at the 82 px strip where the PASS runs have it OUT. The report's «Fold 48/48» does not hold. Root and fix in the kit (not per card): make the 56.32b picture-out result stick across every later layout pass (the idempotent check / reset in kszTextFirst3, and any late row or image-load re-lay — same open item as the author's iPad 20 px «dd» case), then prove it: n22-endcard-fit Fold ×5 + iPad ×3 all 48/48, and end-fit-scan Fold + iPad scroll 0 shrunk 0 again. On r2 I re-run those + one Fold/iPad LOOK at a ge «max» card.
