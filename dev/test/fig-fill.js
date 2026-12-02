@@ -2,7 +2,7 @@
    the column floor), name + rank chip ABOVE the head. usage: node dev/test/fig-fill.js <build url> <outdir> <tag> [WxH@dpr,...] [kinds]
    kinds: woman (one visitor), man (eunuch), two (two women), mix (woman + eunuch), shop (Nội vụ phủ shop).
    Per figure: painted height (top of hair/hat → feet) / column height, / the column under the chips; chip bottom ≤ painted top; feet ≤ floor. */
-const {chromium}=require('playwright');const fs=require('fs');const [,,URL,OUT,TAG,SIZES,KINDS]=process.argv;fs.mkdirSync(OUT,{recursive:true});
+const {chromium}=require('./lib/boot-life').pw(require('playwright'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;const fs=require('fs');const [,,URL,OUT,TAG,SIZES,KINDS]=process.argv;fs.mkdirSync(OUT,{recursive:true});
 const sleep=t=>new Promise(r=>setTimeout(r,t));
 (async()=>{const b=await chromium.launch();const R=[];
  for(const sz of (SIZES||"755x1000@2,1000x755@2,1180x820@2,844x390@3").split(",")){const [wh,dpr]=sz.split("@");const [W,H]=wh.split("x").map(Number);
@@ -14,7 +14,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
   await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof showModal==='function');await sleep(2500);
   await p.addStyleTag({content:'#kroul{display:none!important}'});
   await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();try{localStorage.clear()}catch(e){}SLOT=3;document.getElementById('title').hidden=true;
-   for(let i=0;i<400;i++){try{nlNew()}catch(e){}start();if(!isSrv())break}Q.length=0;const md=document.getElementById("modal");if(md)md.hidden=true;
+   for(let i=0;i<400;i++){try{nlNew()}catch(e){}__lifeStart();if(!isSrv())break}Q.length=0;const md=document.getElementById("modal");if(md)md.hidden=true;
    render()});
    await sleep(1000);
    for(let tr=0;tr<4;tr++){await p.evaluate(k=>{Q.length=0;const md=document.getElementById("modal");md.hidden=true;const R0=liveRivals(true).filter(v=>!v.queen);const R=R0.filter(v=>k61St(v)>=1).concat(R0.filter(v=>k61St(v)<1));kn();R.slice(0,2).forEach(v=>S.met[v.id]=1);const v=R[0],v2=R[1]||R[0];

@@ -1,13 +1,13 @@
 /* VOICE BY TÍNH TÌNH unit test (owner 17/11 06:05Z, review/voice-trait): same situation, 8 tính tình → 8 distinct tones (>=10 lines each, no line shared by two tones);
    noRepeat inside BAL.voice.noRepeat tuần; old save (no S.vmem / nameless speaker) still speaks; Emperor / Thái hậu / male nết mapped; person narration uses her tone.
    usage: node dev/test/voice-trait.js [url]  (default dev/index.html via a local server) */
-const {chromium}=require('playwright');const http=require('http');const fs=require('fs');const path=require('path');
+const {chromium}=require('./lib/boot-life').pw(require('playwright'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;const http=require('http');const fs=require('fs');const path=require('path');
 const ROOT=path.join(__dirname,'..');
 function serve(){return new Promise(r=>{const s=http.createServer((q,a)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){a.writeHead(404);a.end();return}a.setHeader('Content-Type',/\.html$/.test(f)?'text/html; charset=utf-8':/\.js$/.test(f)?'text/javascript; charset=utf-8':'application/octet-stream');a.end(d)})});s.listen(0,'127.0.0.1',()=>r(s))})}
 (async()=>{const srv=await serve();const url=process.argv[2]||`http://127.0.0.1:${srv.address().port}/index.html`;
  const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>{window.__bot={pre:1}});await p.goto(url);await p.waitForFunction(()=>typeof start==='function',null,{timeout:60000});await p.waitForTimeout(800);
- const R=await p.evaluate(()=>{try{localStorage.clear()}catch(e){}document.getElementById('title').hidden=true;start();
+ const R=await p.evaluate(()=>{try{localStorage.clear()}catch(e){}document.getElementById('title').hidden=true;__lifeStart();
   const fail=[],out=[];const T=(n,g,w)=>{out.push(n+" = "+g);if(w!=null&&g!==w)fail.push(`${n}: got ${g} want ${w}`)};
   const TONES=["Ân cần","Lạnh lùng","Nóng nảy","Điềm tĩnh","Nhiều chuyện","Kín đáo","Kiêu ngạo","Khiêm nhường"];
   const P=TONE_POOL,all={};const REQ={thOk:["Ân cần","Kín đáo","Kiêu ngạo","Điềm tĩnh"],empOk:["Nóng nảy","Lạnh lùng","Kín đáo","Ân cần","Điềm tĩnh"]};REQ.thNo=REQ.thOk;REQ.empNo=REQ.empOk;/* th: BAL.voice.tone.th, emp: BAL.voice.tone.emp (the tones those two can have); every other pool needs all 8 */
