@@ -260,7 +260,7 @@ function shelfSpyTxt(a,t,by){const r=shelfSee(a,t,by);if(!r||a!==S)return"";retu
  if(typeof AGSOC==="object"){AGSOC.call=["call","social","ally",g=>({ally:g.call})];AGACTW.call="ghé chơi"}}catch(e){console.error("shelf call",e)}})();
 /* two-way (OD:L1386): the deed NPCs do to her is also hers — "Ghé chơi" in her talk list (jtwoway topicOpts), same deed, same gain, both see the rooms */
 (function(){if(typeof topicOpts!=="function")return;const t0=topicOpts;topicOpts=function(v){const A=t0.apply(this,arguments);try{const D=TW.call;
- if(S&&v&&D&&!(typeof sameHouse==="function"&&sameHouse(S,v))&&D.req(S,v)&&!A.some(a=>a.n===D.n))A.push({n:D.n,o:100,x:`nàng ${pvQuy(v,BAL.tw.g.call,"quý ngươi")} · hai bên thấy phòng ốc của nhau`,run:()=>{try{chatMark(v)}catch(e){}return twDo(S,v,"call",true)+"."}})}catch(e){console.error("shelf talk",e)}return A};window.topicOpts=topicOpts})();
+ if(S&&v&&D&&!(typeof sameHouse==="function"&&sameHouse(S,v))&&D.req(S,v)&&!A.some(a=>a.n===D.n))A.push({n:D.n,o:100,x:`nàng ${pvQuy(v,BAL.tw.g.call,"quý ngươi")} · hai bên thấy phòng ốc của nhau`,kem:typeof rcvSabKem==="function"?rcvSabKem(v):""/* EV-FACE-RESCAN-3 + EV-FACE-C-FIX: the host may tell (jrcv RCVK.call slot 3) — kit Kèm row (o.kem) */,run:()=>{try{chatMark(v)}catch(e){}return twDo(S,v,"call",true)+"."}})}catch(e){console.error("shelf talk",e)}return A};window.topicOpts=topicOpts})();
 /* the visit happens AT the target's palace (her room / theirs), not wherever she is that khắc */
 (function(){if(typeof agOpts!=="function")return;const o0=agOpts;agOpts=function(){const O=o0.apply(this,arguments);try{for(const o of O)if(o.k==="call")o.at=(kh,vv,tt)=>tt?palaceOf(tt):null}catch(e){}return O}})();
 /* daily life: a consort who keeps her schedule this buổi may drop in on someone (her room weighs more: the player's palace is where life is seen)
@@ -284,13 +284,13 @@ window.shelfCause=shelfCause;
 function shelfStrip(t){const z=shelfOf(t);const L=Object.keys(z.g).filter(s=>z.g[s]).sort((x,y)=>shelfPiece(z.g[y])-shelfPiece(z.g[x]));return L.length?shelfTake(t,L[0]):""}
 function shelfInq(a,t){for(const o of liveRivals(true))if(o!==a&&o!==t&&o.alive&&!o.out)shelfLook(o,t,"tra xét",true)}/* the inquiry makes the room known */
 function shelfFalse(a,t,what){const B=BAL.shelf.acc,A0=NMc(a),T0=NM(t);ap(a,{danh:B.falseDanhA});ap(t,{danh:B.falseDanhT});relAdd(a,t,B.falseRel);
- return `${A0} tố ${T0} ${what}; <span class="${a===S?"r":"g"}">tra xét ra không có chuyện đó</span>, ${a===S?"ngươi":a.name} bị quở vì tố bừa. Danh ${B.falseDanhA}, ${T0} Danh +${B.falseDanhT}. `}
+ return `${A0} tố ${T0} ${what}; <span class="${a===S?"r":"g"}">tra xét ra không có chuyện đó</span>, ${a===S?"ngươi":a.name} bị quở vì tố bừa. ${lwOf(a,`Danh ${B.falseDanhA}`)}, ${T0} ${lwOf(t,`Danh +${B.falseDanhT}`)}. `}
 function shelfAccuse(a,t){const B=BAL.shelf.acc;const x=shelfLux(t);let judge="";try{judge=judgeName(t)}catch(e){judge="Hoàng hậu"}const A0=NMc(a),T0=NM(t);shelfInq(a,t);
  if(x.sc<=x.bud)return shelfFalse(a,t,"bày biện xa xỉ");
  const w=SHELF_LV[x.lv].toLowerCase();
  if(!roll(oVP(a))){ap(a,{danh:B.waveDanhA});relAdd(a,t,B.rel);return `${A0} tố ${T0} bày biện xa xỉ (phòng ${w}), ${judge} bỏ qua, chỉ dặn lần sau giữ ý. ${a===S?"Danh "+B.waveDanhA+". ":""}`}
  relAdd(a,t,B.rel);ap(a,{danh:B.danhA});const off=shelfStrip(t);ap(t,{duc:B.ducT,danh:B.danhT});try{t.luxRep=Math.min(BAL.lux.repMax,(t.luxRep||0)+B.repT)}catch(e){}
- return `${A0} tố ${T0} bày biện xa xỉ (phòng ${w}): <span class="${t===S?"r":"g"}">thành</span>. ${off?off+" phải cất vào rương. ":""}${NMc(t)} Đức ${B.ducT}, Danh ${B.danhT}. `}
+ return lwOf(t,`${A0} tố ${T0} bày biện xa xỉ (phòng ${w}): <span class="${t===S?"r":"g"}">thành</span>. ${off?off+" phải cất vào rương. ":""}${NMc(t)} Đức ${B.ducT}, Danh ${B.danhT}. `)}
 window.shelfAccuse=shelfAccuse;
 /* any piece may stand (owner OD 17/11 ~19:50Z); a proven vượt phẩm finding is judged: a ngự ban piece only goes back to the chest (Danh vpDanhT),
    any other over-rank piece is confiscated (jil "conf", Nội vụ phủ store) and she is punished like a worn vượt phẩm (j8 vpAccuse: punish + BAL.eff.j8.danhVpAccuse) */
@@ -301,7 +301,7 @@ function shelfVpAccuse(a,t){const B=BAL.shelf.acc;let judge="";try{judge=judgeNa
  relAdd(a,t,B.rel);ap(a,{danh:B.danhA});const back=ngu.map(g=>shelfTake(t,g)).filter(Boolean);let gone=[];
  if(own.length){const E=own.map(g=>z.g[g]);gone=E.map(shelfNm);for(const g of own)shelfTake(t,g);try{ilFilter(t,e=>!E.includes(e),"conf")}catch(x){t.inv=(t.inv||[]).filter(e=>!E.includes(e))}
   try{punPlus(t,{danh:BAL.eff.j8.danhVpAccuse},()=>punish(t,"vượt phẩm",B.vpConf))}catch(x){}}else ap(t,{danh:B.vpDanhT});
- return `${A0} tố ${T0} bày đồ vượt phẩm: <span class="${t===S?"r":"g"}">thành</span>. ${back.length?`${judge} dạy đồ ngự ban quá phẩm thì cất giữ, không bày ra: ${back.join(", ")} phải cất vào rương. `:""}${gone.length?`${gone.join(", ")} bị tịch thu. `:""}${NMc(t)} Danh ${own.length?balSg(BAL.eff.j8.danhVpAccuse):B.vpDanhT}. `}
+ return lwOf(t,`${A0} tố ${T0} bày đồ vượt phẩm: <span class="${t===S?"r":"g"}">thành</span>. ${back.length?`${judge} dạy đồ ngự ban quá phẩm thì cất giữ, không bày ra: ${back.join(", ")} phải cất vào rương. `:""}${gone.length?`${gone.join(", ")} bị tịch thu. `:""}${NMc(t)} Danh ${own.length?balSg(BAL.eff.j8.danhVpAccuse):B.vpDanhT}. `)}
 window.shelfVpAccuse=shelfVpAccuse;
 /* hook the two acts (load order free: jdress may be assembled before OR after this file, and its A("xx") replaces ACT.xx) — run now, after every module, and before each week */
 function shelfHook1(id,name,why,run){const X=typeof ACT==="object"?ACT[id]:null;if(X&&X.__sh)return;

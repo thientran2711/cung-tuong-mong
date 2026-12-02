@@ -169,7 +169,7 @@ EVD.trom={place:()=>"home",
  home(w){const b=B().trom;let n=0;const me=meGet(w,"me")||"open";const mine=(S.staff||[]).filter(greedy);
   if(me==="self"||(me==="open"))for(const s of mine)if(me==="self"||roll(b.catch)){S.staff.splice(S.staff.indexOf(s),1);n++;(w.x.Cn=w.x.Cn||[]).push(`${s.name} (người hầu cung ngươi)`);log(`${s.name} trong cung ngươi bị bắt vì trộm của ngự khố.`)}return n},
  end(w){const b=B().trom;let n=(w.x.C||0)+EVD.trom.home(w);
-  let r="";if(!n&&roll(b.scape)){/* NPC-PURPOSE G3: the blame is pinned by someone who resents her (npcWhy g3scape), not on a random palace */const o=npcWhy("g3scape",{});const v=o&&o.tgt;if(v){ap(v,{danh:b.scapeDanh});r=` Không bắt được ai; ${npwNm(o.who)} ${o.why}, đổ tiếng cho cung ${v.name} (Danh ${balSg(b.scapeDanh)}).`}}
+  let r="";if(!n&&roll(b.scape)){/* NPC-PURPOSE G3: the blame is pinned by someone who resents her (npcWhy g3scape), not on a random palace */const o=npcWhy("g3scape",{});const v=o&&o.tgt;if(v){ap(v,{danh:b.scapeDanh});r=lwOf(v,` Không bắt được ai; ${npwNm(o.who)} ${o.why}, đổ tiếng cho cung ${v.name} (Danh ${balSg(b.scapeDanh)}).`)}}
   /* NOTICE-FIX-W (notice-seq row 3, law 3): the case closes with its VERDICT — who was caught for what, or who took the blame, or that no thief was found */
   const Cn=(w.x.Cn||[]).slice(0,6);if(n&&Cn.length)r=` Kẻ trộm rương lụa và vàng của ngự khố: ${Cn.join(", ")}; đã bị bắt giải đi.`+r;else if(n)r=` Đã bắt được ${n} kẻ trộm của ngự khố.`+r;else if(!r)r=" Không tra ra kẻ gian; ngự khố đành chịu mất.";
   phongAfter(b.phongP,"Sau án trộm, Hoàng thượng cho giảm bớt người trong cung");return `Án trộm ngự khố đã xong.${r}`},

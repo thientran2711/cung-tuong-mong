@@ -232,7 +232,7 @@ const WD_GMIN={night:0,contest:1,son:2,promo:2,birthday:1,accuse:0,story:1,sinht
 (function(){if(typeof bestow!=="function")return;const b0=bestow;bestow=function(p,why){const r=b0.apply(this,arguments);try{if(!p||p.dead||(p!==S&&!p.alive))return r;
   const knob=WD_NTCH[why];const free=wdNtFree();let k=null,nt=false;
   if(knob&&free.length&&roll(WD[knob])){const P=wdPOf(p);k=free.slice().sort((a,b)=>Math.abs(WD_ITEMS[a].P-P)-Math.abs(WD_ITEMS[b].P-P))[0];nt=true}
-  else if(roll(WD.rewardGarment))k=wdPickAt(wdPOf(p),roll(50)?"tram":"y",WD_GMIN[why]||0);
+  else if(roll(WD.rewardGarment))k=wdPickAt(wdPOf(p),roll(BAL.odb.j92.rlTop)?"tram":"y",WD_GMIN[why]||0);
   if(!k)return r;const g=wdGain(p,k,{from:"emp",giver:"Hoàng thượng"});if(!g)return r;const it=WD_ITEMS[k];
   if(p===S){Q.push({t:nt?"Ngự tứ":"Thánh thượng ban thưởng",who:pEmp(),h:`<p style="text-align:center"><img class="ic" src="${it.icon}" width="56" height="56" alt="" onerror="this.remove()"></p><p>Hoàng thượng ban thêm cho ngươi <b>${it.n}</b> (${WD_GRADE[it.g]}).</p><p class="past">${IT[k]?itm(k).d:""}${nt?" · ghi: Hoàng thượng ngự tứ, "+g.e.d:""}</p>${g.txt?`<p>${g.txt}</p>`:""}`});
    log(`Được Hoàng thượng ban ${it.n}${nt?" (ngự tứ)":""}.`)}
@@ -240,12 +240,12 @@ const WD_GMIN={night:0,contest:1,son:2,promo:2,birthday:1,accuse:0,story:1,sinht
 /* Mệnh truyện rewards of the court theme come from the wardrobe store: tier 0..2 = a garment of her phẩm (Thường..Trân phẩm), tier 3 = a ngự tứ */
 (function(){if(typeof reward67!=="function")return;const r0=reward67;reward67=function(theme,tier){try{if(theme==="court"&&tier>=0){const t=Math.min(3,tier);let k=null;
    if(t>=3){const free=wdNtFree();const P=wdPOf(S);if(free.length)k=free.slice().sort((a,b)=>Math.abs(WD_ITEMS[a].P-P)-Math.abs(WD_ITEMS[b].P-P))[0]}
-   if(!k)k=wdPickAt(wdPOf(S),roll(50)?"tram":"y",Math.min(3,t));
+   if(!k)k=wdPickAt(wdPOf(S),roll(BAL.odb.j92.rlTop_2)?"tram":"y",Math.min(3,t));
    if(k){const it=WD_ITEMS[k];const g=wdGain(S,k,{from:"story",giver:it.nt?"Hoàng thượng":""});
     return {k,row:["Phần thưởng",`${it.n} · <b>${WD_GRADE[it.g]}</b> · ${itm(k).d}${it.nt?` · Hoàng thượng ngự tứ, ${g.e.d}`:""} (đã vào Rương)${g.txt}`,"g"]}}}}catch(e){console.error(e)}
   return r0.apply(this,arguments)}})();
 /* the peddler also carries a few garments and hairpins (their phẩm unknown to the buyer) */
-(function(){if(typeof restock!=="function")return;const r0=restock;restock=function(){const r=r0.apply(this,arguments);try{const n=1+R(2);for(let i=0;i<n;i++){const k=wdPickAt(R(7),roll(50)?"tram":"y",0);if(k&&!S.shop.includes(k))S.shop.push(k)}}catch(e){}return r}})();
+(function(){if(typeof restock!=="function")return;const r0=restock;restock=function(){const r=r0.apply(this,arguments);try{const n=1+R(2);for(let i=0;i<n;i++){const k=wdPickAt(R(7),roll(BAL.odb.j92.rlK)?"tram":"y",0);if(k&&!S.shop.includes(k))S.shop.push(k)}}catch(e){}return r}})();
 
 /* ---------- remarks: the only way anyone learns whether an outfit is right (true for her and for NPCs) ---------- */
 function wdRemarker(p,st){const o=wdNpwGap(p)&&npcWhy("wdRemark",{p,st},()=>roll(BAL.ag.why.wd.meet[st]||BAL.ag.why.wd.meet.over));/* G1 #7: the one with a reason says it when she meets her this month = the old remark odds (BAL.ag.why.wd.meet, was WD.remarkBad / remarkOk / 70 at quốc tang); with no occasion roll the Thái hậu spoke on every rule break: "nhìn … của" lines 4–8x */return o?wdNpwR(p,o):null} /* npc-purpose (jagwhy1 wdRemark = npcWhy): only one with a reason remarks: Thái hậu / Hoàng hậu keep the rules, a foe sneers, a friend praises */
@@ -267,9 +267,9 @@ function wdRemark(p,st){const r=wdRemarker(p,st);if(!r)return"";const view=r.sur
  if(r.v)wdSee(r.v,p,view,r.name,r.sure);
  let fx="";
  /* being looked down on only costs Danh when she really is too plain (a wrong sneer falls flat) */
- if(view==="under"&&st==="under"){ap(p,{danh:-(WD.underDanh+(wdFest()?WD.festUnderDanh:0))});fx=` Danh -${WD.underDanh+(wdFest()?WD.festUnderDanh:0)}.`}
- if(view==="ok"&&wdFest()){ap(p,{danh:WD.festOkDanh});fx=` Danh +${WD.festOkDanh}.`}
- if(view==="tang"){punPlus(p,{danh:BAL.eff.j92.danhWdRemark,sung:BAL.eff.j92.sungWdRemark},()=>punish(p,"mặc đồ đỏ vàng giữa quốc tang",WD.tangPunish));fx=punHeldLast()?"":` Danh ${balSg(BAL.eff.j92.danhWdRemark)}, ${sgOf(p,BAL.eff.j92.sungWdRemark)}.`}
+ if(view==="under"&&st==="under"){ap(p,{danh:-(WD.underDanh+(wdFest()?WD.festUnderDanh:0))});fx=lwOf(p,` Danh -${WD.underDanh+(wdFest()?WD.festUnderDanh:0)}.`)}
+ if(view==="ok"&&wdFest()){ap(p,{danh:WD.festOkDanh});fx=lwOf(p,` Danh +${WD.festOkDanh}.`)}
+ if(view==="tang"){punPlus(p,{danh:BAL.eff.j92.danhWdRemark,sung:BAL.eff.j92.sungWdRemark},()=>punish(p,"mặc đồ đỏ vàng giữa quốc tang",WD.tangPunish));fx=punHeldLast()?"":lwOf(p,` Danh ${balSg(BAL.eff.j92.danhWdRemark)}, ${sgOf(p,BAL.eff.j92.sungWdRemark)}.`)}
  if(p===S){if(r.sure)wdKnowAll(S,S);S.wdSelf={st:view,w:wk(),by:r.name,sure:r.sure,it:wdCur(S)};
   const how=r.sure?"":" (chỉ là lời nàng ấy nói, chưa chắc đúng)";Q.push({t:"Lời nhận xét",who:r.face,h:`<p>${said}${fx}</p><p class="past">Đã ghi vào Sổ ghi${how}.</p>`});log(said+fx+how)}
  else{const heard=S.wdSeen&&S.wdSeen[wdKey(p)]&&S.wdSeen[wdKey(p)].w===wk();if(heard){const t=`${said}${r.sure?"":" (lời của "+r.name+", chưa chắc đúng)"}`;try{noteAdd(p.id,t)}catch(e){}
@@ -288,13 +288,13 @@ function wdAccuse(a,t){const c=wdCause(a,t);const truth=wdStatus(t);const judge=
  /* the inquiry makes the truth public */
  for(const o of consorts())wdSee(o,t,truth,judge,true);
  if(truth==="ok"){ap(a,{danh:BAL.eff.j92.danhWdAccuseFalse});ap(t,{danh:BAL.eff.j92.danhWdAccuseT});relAdd(a,t,BAL.eff.j92.wdAccuse);
-  return `${A0} hặc ${T0} ${c?WD_ST_WORD[c.st]:"ăn mặc sai phẩm"}; <span class="${a===S?"r":"g"}">tra xét ra ${T0} ăn vận đúng phẩm</span>, ${a===S?"ngươi":wdNm(a)} bị quở vì hặc bừa. Danh ${balSg(BAL.eff.j92.danhWdAccuseFalse)}, ${T0} Danh ${balSg(BAL.eff.j92.danhWdAccuseT)}. `}
+  return `${A0} hặc ${T0} ${c?WD_ST_WORD[c.st]:"ăn mặc sai phẩm"}; <span class="${a===S?"r":"g"}">tra xét ra ${T0} ăn vận đúng phẩm</span>, ${a===S?"ngươi":wdNm(a)} bị quở vì hặc bừa. ${lwOf(a,`Danh ${balSg(BAL.eff.j92.danhWdAccuseFalse)}`)}, ${T0} ${lwOf(t,`Danh ${balSg(BAL.eff.j92.danhWdAccuseT)}`)}. `}
  if(!aRoll(oVP(a),a)){ap(a,{danh:BAL.eff.j92.danhWdAccuse_2});relAdd(a,t,BAL.eff.j92.wdAccuse_2);return `${A0} hặc ${T0} ${WD_ST_WORD[truth]}, ${judge} bỏ qua, chỉ dặn lần sau giữ ý. ${a===S?`Danh ${balSg(BAL.eff.j92.danhWdAccuse_2)}. `:""}`}
  relAdd(a,t,BAL.eff.j92.wdAccuse_3);ap(a,{danh:BAL.eff.j92.danhWdAccuseA});const w=wdOf(t);
  if(truth==="over"){const gone=[];for(const sl of ["tram","y"]){const e=w[sl],it=wdItem(e);if(it&&wdP(e,t)>wdPOf(t)&&!(it.nt&&e.own===wdKey(t))){gone.push(it.n);w[sl]=null;const k=wdDefault(t,sl);if(k)w[sl]={k,from:"base"}}}
-  punPlus(t,{danh:BAL.eff.j92.danhWdAccuse_3},()=>punish(t,"ăn mặc vượt phẩm",0/* NHẸ: sếp OD 26/11 ~05:55Z · review/home-way */));return `${A0} hặc ${T0} vượt phẩm: <span class="${t===S?"r":"g"}">thành</span>. ${gone.length?gone.join(", ")+" bị tịch thu. ":""}${wdNmC(t)} Danh ${balSg(BAL.eff.j92.danhWdAccuse_3)}. `}
- if(truth==="under"){ap(t,{danh:BAL.eff.j92.danhWdAccuse_4});return `${A0} hặc ${T0} ăn vận quá giản dị, làm mất thể diện hoàng gia: <span class="${t===S?"r":"g"}">thành</span>. ${wdNmC(t)} bị quở, Danh ${balSg(BAL.eff.j92.danhWdAccuse_4)}. `}
- punPlus(t,{danh:BAL.eff.j92.danhWdAccuse,sung:BAL.eff.j92.sungWdAccuse},()=>punish(t,"mặc đồ đỏ vàng giữa quốc tang",2));return `${A0} hặc ${T0} mặc đồ đỏ vàng giữa quốc tang: <span class="${t===S?"r":"g"}">thành</span>. ${wdNmC(t)} Danh ${balSg(BAL.eff.j92.danhWdAccuse)}, ${sgOf(t,BAL.eff.j92.sungWdAccuse)}. `}
+  punPlus(t,{danh:BAL.eff.j92.danhWdAccuse_3},()=>punish(t,"ăn mặc vượt phẩm",0/* NHẸ: sếp OD 26/11 ~05:55Z · review/home-way */));return lwOf(t,`${A0} hặc ${T0} vượt phẩm: <span class="${t===S?"r":"g"}">thành</span>. ${gone.length?gone.join(", ")+" bị tịch thu. ":""}${wdNmC(t)} Danh ${balSg(BAL.eff.j92.danhWdAccuse_3)}. `)}
+ if(truth==="under"){ap(t,{danh:BAL.eff.j92.danhWdAccuse_4});return lwOf(t,`${A0} hặc ${T0} ăn vận quá giản dị, làm mất thể diện hoàng gia: <span class="${t===S?"r":"g"}">thành</span>. ${wdNmC(t)} bị quở, Danh ${balSg(BAL.eff.j92.danhWdAccuse_4)}. `)}
+ punPlus(t,{danh:BAL.eff.j92.danhWdAccuse,sung:BAL.eff.j92.sungWdAccuse},()=>punish(t,"mặc đồ đỏ vàng giữa quốc tang",2));return lwOf(t,`${A0} hặc ${T0} mặc đồ đỏ vàng giữa quốc tang: <span class="${t===S?"r":"g"}">thành</span>. ${wdNmC(t)} Danh ${balSg(BAL.eff.j92.danhWdAccuse)}, ${sgOf(t,BAL.eff.j92.sungWdAccuse)}. `)}
 A("vp","Hặc ăn mặc sai phẩm",{c:{},ok:(a,t)=>!!wdCause(a,t),o:a=>oWd(a),x:"cần nguyên cớ: đã nghe người nhận xét, hoặc tai mắt báo nàng mặc sai phẩm",f:(a,t)=>wdAccuse(a,t)});
 try{AOUT.vp=[`nàng bị quở (đồ vượt phẩm bị tịch thu; phạm tang thì bị phạt nặng); Danh ${balSg(BAL.eff.j92.danhWdAccuseA)}`,`nàng hóa ra đúng phẩm: Danh ${balSg(BAL.eff.j92.danhWdAccuseFalse)}, thù ${balSg(BAL.eff.j92.wdAccuse)} · hoặc bị bỏ qua: Danh ${balSg(BAL.eff.j92.danhWdAccuse_2)}`]}catch(e){}
 try{LACK.vp=t=>{if(wdCause(S,t))return"";const r=S.wdSeen&&S.wdSeen[wdKey(t)];return r&&r.st!=="ok"&&r.it!==wdCur(t)?"nàng đã thay bộ khác từ lúc bị nhận xét":"chưa có nguyên cớ: chưa ai nhận xét, tai mắt chưa báo nàng mặc sai phẩm"}}catch(e){}
@@ -303,7 +303,7 @@ try{J78VERB.vp="hặc {t} ăn mặc sai phẩm";HARMK["Hặc ăn mặc sai phẩ
 /* ---------- GIÁ HỌA: plant a valuable thing in someone's room, then cry theft (act giahoa, two-way) ---------- */
 function wdFrameItem(a){const own=(a.inv||[]).filter(e=>e&&!e.h&&!e.t&&!wdIsNt(e)&&IT[e.k]&&itm(e.k).pr>=30);if(own.length)return{take:own[0],k:own[0].k};
  const k=wdPickAt(Math.min(8,wdPOf(a)+1),"tram",1);return{take:null,k}}
-function wdFrame(a,t){ap(a,{bac:-40});a.schemes=(a.schemes||0)+1;if(typeof ducAdd==="function")ducAdd(a,-4,"giá họa người khác");else ap(a,{duc:-4});
+function wdFrame(a,t){ap(a,{bac:-BAL.actBac.giahoa}/* D-DATA-CD (law 4): the base of the giahoa price (jecon pays the part above it), read from BAL — was a typed −40 */);a.schemes=(a.schemes||0)+1;if(typeof ducAdd==="function")ducAdd(a,BAL.eff.j92.ducWdFrame,"giá họa người khác");else ap(a,{duc:BAL.eff.j92.ducWdFrame});
  const F=wdFrameItem(a);if(!F.k)return"";const nm=itm(F.k).n;
  if(!aRoll(oPlant(a,t),a)){/*evok: giahoa act (runAct deed)*/evA(t,a,BAL.eff.j92.evWdFrame);relAdd(a,t,BAL.eff.j92.wdFrame);return `<span class="r">Người lén mang ${nm} vào phòng ${wdNm(t)} bị bắt, khai ra ${wdNm(a)}.</span> ${wdNmC(t)} nắm ${balAb(BAL.eff.j92.evWdFrame)} chứng cứ. `}
  if(F.take){const i=a.inv.indexOf(F.take);if(i>=0)a.inv.splice(i,1)}
@@ -333,15 +333,15 @@ function caseVerdict(t,a,nm,find,sev){try{if(t!==S&&find){const f=String(find).r
  window.__caseV=(window.__caseV||0)+1;try{return punish(t,`lấy trộm ${nm} của ${wdNm(a)}`,sev==null?1:sev)}finally{window.__caseV--}}
 function wdFrameResolve(a,t){if(typeof lostUnwear==="function")lostUnwear(t,a);const i=wdFrameIx(a,t);const e=t.inv[i]||null;const nm=wdFrameNm((t===S&&S.wdFrame?S.wdFrame.k:null)||(e&&e.k));
  if(t===S)S.wdFrame=null;
- if(i<0){ap(a,{danh:BAL.rl.j92.danhWdFrameResolve_3});relAdd(a,t,BAL.eff.j92.wdFrameResolve);return `${wdNmC(a)} tố ${wdNm(t)} lấy trộm ${nm}; Cung Chính ti khám phòng ${wdNm(t)} không thấy gì. ${wdNmC(a)} bị quở vì tố bừa, Danh ${balSg(BAL.rl.j92.danhWdFrameResolve_3)}. `}
+ if(i<0){ap(a,{danh:BAL.rl.j92.danhWdFrameResolve_3});relAdd(a,t,BAL.eff.j92.wdFrameResolve);return lwOf(a,`${wdNmC(a)} tố ${wdNm(t)} lấy trộm ${nm}; Cung Chính ti khám phòng ${wdNm(t)} không thấy gì. ${wdNmC(a)} bị quở vì tố bừa, Danh ${balSg(BAL.rl.j92.danhWdFrameResolve_3)}. `)}
  const lo=!!e.lo,cu=wdFrameCulprit(a,e);
  if(t!==S&&npcWhy("wdSearch",{t,a},()=>roll(BAL.ag.why.wd.search))){/* G1 #7: the watchful one searches in time = the old odds (always-on made it 5→34) */if(lo){wdFrameTake(t,i);return `${wdNmC(t)} cho người soát phòng trước, thấy ${nm} của ${wdNm(a)} lẫn trong rương, sai người đem trả. `}const f=inspect(t);if(f.length)return `${wdNmC(t)} cho người soát phòng trước, tìm ra ${f.join("; ")}. Mưu giá họa của ${wdNm(a)} không thành. `}
  if(t===S){pushDil(mkP("wdframe",{a:key(a),k:e.k,lo:e.lo||0}),lo?"Đồ thất lạc":"Bị tố ăn cắp");return ""}
  const o=oddsCl(WD.clearBase+eyes(t)*WD.clearMat+wdFrameEv(t,a,e)*10);
  if(roll(o)){wdFrameTake(t,i);
-  if(cu){evA(t,cu,BAL.eff.j92.evWdFrameResolve);ap(cu,{danh:BAL.rl.j92.danhWdFrameResolve});punish(cu,"giá họa vu oan",2);return `${wdNmC(a)} tố ${wdNm(t)} ${lo?"giữ":"ăn trộm"} ${nm}; ${wdNm(t)} minh oan được, tra ra ${wdNm(cu)} giá họa. ${wdNmC(cu)} Danh ${balSg(BAL.rl.j92.danhWdFrameResolve)}, bị phạt. `}
+  if(cu){evA(t,cu,BAL.eff.j92.evWdFrameResolve);ap(cu,{danh:BAL.rl.j92.danhWdFrameResolve});punish(cu,"giá họa vu oan",2);return lwOf(cu,`${wdNmC(a)} tố ${wdNm(t)} ${lo?"giữ":"ăn trộm"} ${nm}; ${wdNm(t)} minh oan được, tra ra ${wdNm(cu)} giá họa. ${wdNmC(cu)} Danh ${balSg(BAL.rl.j92.danhWdFrameResolve)}, bị phạt. `)}
   return `${wdNmC(a)} báo ${nm} thất lạc ở chỗ ${wdNm(t)}; ${wdNm(t)} minh oan được: món đồ chỉ thất lạc, không ai lấy trộm. ${nm} về lại với ${wdNm(a)}. `}
- wdFrameTake(t,i);if(cu)t.framedBy=key(cu);const fd=`Cung Chính ti tìm thấy ${nm} của ${wdNm(a)} trong phòng ${wdNm(t)}.`;punPlus(t,{danh:BAL.rl.j92.danhWdFrameResolve_2,sung:BAL.eff.j92.sungWdFrameResolve},()=>caseVerdict(t,a,nm,fd));return `<span class="r">${fd}</span> ${wdNmC(t)} mang tội ăn trộm: Danh ${balSg(BAL.rl.j92.danhWdFrameResolve_2)}, ${sgOf(t,BAL.eff.j92.sungWdFrameResolve)}, bị phạt. `}
+ wdFrameTake(t,i);if(cu)t.framedBy=key(cu);const fd=`Cung Chính ti tìm thấy ${nm} của ${wdNm(a)} trong phòng ${wdNm(t)}.`;punPlus(t,{danh:BAL.rl.j92.danhWdFrameResolve_2,sung:BAL.eff.j92.sungWdFrameResolve},()=>caseVerdict(t,a,nm,fd));return lwOf(t,`<span class="r">${fd}</span> ${wdNmC(t)} mang tội ăn trộm: Danh ${balSg(BAL.rl.j92.danhWdFrameResolve_2)}, ${sgOf(t,BAL.eff.j92.sungWdFrameResolve)}, bị phạt. `)}
 /* her side of it: choices show Tốn exact + Được / Mất marks (law 3, OD L2678; was «only their cost»); the result card tells the exact numbers after */
 PEND.wdframe=pp=>{const a=byKey(pp.a);if(!a)return null;const nm=wdFrameNm(pp.k);const tr=!!pp.tr;const lo=!!pp.lo;
  const cur=()=>{if(typeof lostUnwear==="function")lostUnwear(S,a);const i=wdFrameIx(a,S);return{i,e:S.inv[i]||null}};const E0=cur().e;const cu=wdFrameCulprit(a,E0);const ev=E0?wdFrameEv(S,a,E0):(a.ev||0);
@@ -349,7 +349,7 @@ PEND.wdframe=pp=>{const a=byKey(pp.a);if(!a)return null;const nm=wdFrameNm(pp.k)
  const clear=how=>{const x=cur();if(x.i>=0)wdFrameTake(S,x.i);
   if(!cu){Q.push({t:"Minh oan",who:pMe(),h:`<p>${how} Tra ra ${nm} chỉ thất lạc, không ai lấy trộm. Món đồ về lại với ${wdNm(a)}.</p>`});log(`Ngươi minh oan được: ${nm} chỉ thất lạc, đã trả về ${wdNm(a)}.`);return}
   ap(cu,{danh:BAL.rl.j92.danhWdFrameResolve});relAdd(cu,S,BAL.eff.j92.clear);punish(cu,"giá họa vu oan",2);
-  Q.push({t:"Minh oan",who:pMe(),h:`<p>${how} Tra ra ${wdNm(cu)} sai người lén đặt ${nm} vào phòng ngươi.</p><p class="past">${wdNmC(cu)}: Danh ${balSg(BAL.rl.j92.danhWdFrameResolve)}, bị phạt.</p>`});log(`Ngươi minh oan được: ${wdNm(cu)} giá họa, Danh ${balSg(BAL.rl.j92.danhWdFrameResolve)}, bị phạt.`)};
+  Q.push({t:"Minh oan",who:pMe(),h:`<p>${how} Tra ra ${wdNm(cu)} sai người lén đặt ${nm} vào phòng ngươi.</p><p class="past">${lwOf(cu,`${wdNmC(cu)}: Danh ${balSg(BAL.rl.j92.danhWdFrameResolve)}`)}, bị phạt.</p>`});log(`Ngươi minh oan được: ${wdNm(cu)} giá họa, Danh ${balSg(BAL.rl.j92.danhWdFrameResolve)}, bị phạt.`)};
  const guilty=(light)=>{const x=cur();if(x.i>=0)wdFrameTake(S,x.i);if(cu)S.framedBy=key(cu);
   if(light){apply({danh:BAL.eff.j92.danhGuilty_2});log(`Ngươi nhận lỗi, xin khoan hồng: trả lại đồ, Danh ${balSg(BAL.eff.j92.danhGuilty_2)}.`);Q.push({t:"Nhận lỗi",who:pMe(),h:`<p>${nm} được trả về cho ${wdNm(a)}. Ngươi bị quở, Danh ${balSg(BAL.eff.j92.danhGuilty_2)}.</p>`});return}
   apply({danh:BAL.eff.j92.danhGuilty,sung:BAL.eff.j92.sungGuilty});Q.push({t:"Mang tội ăn trộm",who:pMe(),h:`<p class="r">Không minh oan được: ngươi mang tội lấy trộm ${nm} của ${wdNm(a)}.</p><p class="r">Danh ${balSg(BAL.eff.j92.danhGuilty)}.</p><p class="r">${sgStat(BAL.eff.j92.sungGuilty)}.</p><p class="r">Bị phạt.</p>`});caseVerdict(S,a,nm,"")};/* one fact per line (review/story-truth-fix); NOTICE-FIX-W row 3: the verdict card first, then the punishment card */
@@ -360,7 +360,7 @@ PEND.wdframe=pp=>{const a=byKey(pp.a);if(!a)return null;const nm=wdFrameNm(pp.k)
  O.push({n:"Nhận lỗi, xin khoan hồng",fx:{},j67:`tốn: không tốn gì · kèm: trả lại đồ · ${fmt({danh:BAL.eff.j92.danhGuilty_2})}`,go:()=>guilty(true)});
  return{t:lo?`<p>${wdNmC(a)} báo Cung Chính ti: <b>${nm}</b> của nàng bị thất lạc, nay thấy ở cung ngươi. Cung Chính ti khám phòng ngươi và tìm thấy món ấy.</p>`:`<p>${wdNmC(a)} tố ngươi lấy trộm <b>${nm}</b>. Cung Chính ti khám phòng ngươi và tìm thấy món ấy trong rương.</p>`,o:ev>=1?O:O.slice(1),who:pv(a)}};
 A("giahoa","Giá họa trộm đồ",{c:{bac:-BAL.actBac.giahoa},ok:(a,t)=>a.bac>=BAL.actBac.giahoa&&!(t===S&&S.wdFrame),o:(a,t)=>oPlant(a,t),x:"sai người lén đặt đồ quý vào phòng nàng rồi tố nàng ăn cắp",f:(a,t)=>wdFrame(a,t)});
-try{AOUT.giahoa=[`nàng mang tội ăn trộm: Danh ${balSg(BAL.rl.j92.danhWdFrameResolve_2)}, ${sgOf(null,BAL.eff.j92.sungWdFrameResolve)}, bị phạt`,`kẻ đặt đồ bị bắt: nàng nắm ${balAb(BAL.eff.j92.evWdFrame)} chứng cứ, thù ${balSg(BAL.eff.j92.wdFrame)} · hoặc nàng minh oan được: ngươi Danh ${balSg(BAL.rl.j92.danhWdFrameResolve)}, bị phạt`]}catch(e){}
+try{AOUT.giahoa=[`nàng mang tội ăn trộm: Danh ${balSg(BAL.rl.j92.danhWdFrameResolve_2)}, ${sgOf(null,BAL.eff.j92.sungWdFrameResolve)}, bị phạt · Đức ${balSg(BAL.eff.j92.ducWdFrame)}`/* EV-FACE-C-FIX (law 3): wdFrame takes this Đức only when the act lands (runAct rolls first) → a THÀNH mark */,`kẻ đặt đồ bị bắt: nàng nắm ${balAb(BAL.eff.j92.evWdFrame)} chứng cứ, thù ${balSg(BAL.eff.j92.wdFrame)} · hoặc nàng minh oan được: ngươi Danh ${balSg(BAL.rl.j92.danhWdFrameResolve)}, bị phạt`]}catch(e){}
 try{LACK.giahoa=t=>S.bac<actBac("giahoa",S,t)?"cần Bạc "+actBac("giahoa",S,t)+" để sai người":""}catch(e){}
 try{ACTDOM.giahoa="Mưu kế";J78VERB.giahoa="giá họa {t} tội ăn trộm";DIRTY.push("giahoa");
  const g=RVGRP.find(x=>x[0]==="Hại nặng");if(g&&!g[1].includes("giahoa"))g[1].push("giahoa");if(BANDS[2]&&!BANDS[2][2].includes("giahoa"))BANDS[2][2].push("giahoa")}catch(e){}
@@ -373,14 +373,14 @@ function wdPrice(e){const it=wdItem(e);return it?it.pr:((IT[e.k]&&itm(e.k).pr)||
 function wdSellPct(p,ag){return cl(WD.sellLo+Math.round(((ag?ag.loyal:50)-40)/3),WD.sellLo,WD.sellHi)}
 function wdLeak(p,ag,half){return cl(Math.round((WD.sellRisk+(nv(ag,"agentLeak"))-(ag&&(ag.loyal||0)>=BAL.loy.deep?5:0))*(half?.5:1)),2,60)}
 function wdSell(p,ix){const e=p.inv[ix];if(!e||e.h||!wdItem(e))return"";if(wdIsNt(e))return"";const ag=wdAgent(p);if(!ag)return"";
- p.inv.splice(ix,1);const g=Math.max(1,Math.round(wdPrice(e)*wdSellPct(p,ag)/100));ap(p,{bac:g});let r=`${wdNmC(p)} sai ${ag.name} lén bán ${wdItem(e).n} ra ngoài cung: Bạc +${g}. `;
- if(roll(wdLeak(p,ag))){ap(p,{danh:-WD.sellDanh});r+=`<span class="r">Chuyện lộ ra: cả cung xì xào ${wdNm(p)} túng thiếu phải bán đồ.</span> Danh -${WD.sellDanh}. `;if(p!==S)try{newsAdd(p,"wd",`${wdNmC(p)} túng thiếu, lén bán đồ ra ngoài cung.`)}catch(x){}}
+ p.inv.splice(ix,1);const g=Math.max(1,Math.round(wdPrice(e)*wdSellPct(p,ag)/100));ap(p,{bac:g});let r=lwOf(p,`${wdNmC(p)} sai ${ag.name} lén bán ${wdItem(e).n} ra ngoài cung: Bạc +${g}. `);
+ if(roll(wdLeak(p,ag))){ap(p,{danh:-WD.sellDanh});r+=lwOf(p,`<span class="r">Chuyện lộ ra: cả cung xì xào ${wdNm(p)} túng thiếu phải bán đồ.</span> Danh -${WD.sellDanh}. `);if(p!==S)try{newsAdd(p,"wd",`${wdNmC(p)} túng thiếu, lén bán đồ ra ngoài cung.`)}catch(x){}}
  return r}
 function wdPawn(p,ix){const e=p.inv[ix];if(!e||e.h||!wdItem(e))return"";if(wdIsNt(e))return"";const ag=wdAgent(p);if(!ag)return"";
  p.inv.splice(ix,1);const pr=wdPrice(e),g=Math.max(1,Math.round(pr*WD.pawnPct/100)),back=Math.round(pr*WD.redeemPct/100);p.wdPawn=p.wdPawn||[];p.wdPawn.push({e,g,back,due:wk()+WD.pawnWeeks,ag:ag.name});ap(p,{bac:g});
- let r=`${wdNmC(p)} sai ${ag.name} mang ${wdItem(e).n} đi cầm: Bạc +${g}; chuộc lại ${back} bạc trong ${WD.pawnWeeks} tuần. `;
- if(roll(wdLeak(p,ag,true))){ap(p,{danh:-WD.sellDanh});r+=`<span class="r">Chuyện lộ ra: ${wdNm(p)} túng thiếu phải cầm đồ.</span> Danh -${WD.sellDanh}. `;if(p!==S)try{newsAdd(p,"wd",`${wdNmC(p)} túng thiếu, sai người mang đồ đi cầm.`)}catch(x){}}return r}
-function wdRedeem(p,i){const P=(p.wdPawn||[])[i];if(!P||p.bac<P.back)return"";ap(p,{bac:-P.back});p.wdPawn.splice(i,1);invAdd(p,P.e);return `${wdNmC(p)} chuộc lại ${wdItem(P.e).n}: Bạc -${P.back}. `}
+ let r=lwOf(p,`${wdNmC(p)} sai ${ag.name} mang ${wdItem(e).n} đi cầm: Bạc +${g}; chuộc lại ${back} bạc trong ${WD.pawnWeeks} tuần. `);
+ if(roll(wdLeak(p,ag,true))){ap(p,{danh:-WD.sellDanh});r+=lwOf(p,`<span class="r">Chuyện lộ ra: ${wdNm(p)} túng thiếu phải cầm đồ.</span> Danh -${WD.sellDanh}. `);if(p!==S)try{newsAdd(p,"wd",`${wdNmC(p)} túng thiếu, sai người mang đồ đi cầm.`)}catch(x){}}return r}
+function wdRedeem(p,i){const P=(p.wdPawn||[])[i];if(!P||p.bac<P.back)return"";ap(p,{bac:-P.back});p.wdPawn.splice(i,1);invAdd(p,P.e);return lwOf(p,`${wdNmC(p)} chuộc lại ${wdItem(P.e).n}: Bạc -${P.back}. `)}
 /* law1-audit (OD 24/11 ~08:35Z): an NPC short of silver holds HER two roads — «Bán lén» or «Cầm cố» (same wdSell / wdPawn, same prices, same
    leak) — and picks by nết (BAL.net.n.wdPawn: a nết that wants the piece back pawns); she redeems when her silver stays above the «poor» line
    after paying (BAL.ag.why.wd.poor, the line that made her pawn); an unredeemed piece is lost at the due tuần for everyone (wdPawnMonth). */
@@ -413,7 +413,7 @@ PEND.wdnt=pp=>{const it=WD_ITEMS[pp.k];if(!it)return null;const find=()=>wdNtHel
 
 /* ---------- monthly: quốc tang, NPC dressing, remarks, tai mắt, pawns, ngự tứ, promotions (all consorts alike) ---------- */
 function wdNpcDress(v){if(!v.wd||!(wdTang()||npcWhy("wdDress",{v},()=>roll(npw1B("wd").dressGo)/* G1 #9 flat-roll audit: she changes her outfit by the old odds (base skipped 70 %; with no done roll NPC re-dressing rose 4390 → 8115) */)))return;wdAutoFor(v,wdNpcBias(v))}
-function wdNpcInit(v){if(v.wdI||v.coop)return;/* E44j: never NPC starting pieces into her entry (each one = an «add» to her seat from nowhere) */v.wdI=1;v.inv=v.inv||[];const P=wdPOf(v);const n=1+R(2);for(let i=0;i<n;i++){const k=wdPickAt(cl(P-1+R(4),0,8),roll(50)?"tram":"y",0);if(k)invAdd(v,{k,from:"base0"})}}
+function wdNpcInit(v){if(v.wdI||v.coop)return;/* E44j: never NPC starting pieces into her entry (each one = an «add» to her seat from nowhere) */v.wdI=1;v.inv=v.inv||[];const P=wdPOf(v);const n=1+R(2);for(let i=0;i<n;i++){const k=wdPickAt(cl(P-1+R(4),0,8),roll(BAL.odb.j92.rlK_2)?"tram":"y",0);if(k)invAdd(v,{k,from:"base0"})}}
 function wdMonth(pre){let ev="";S.wdk=S.wdk||{};
  /* quốc tang: Thái hậu or Hoàng hậu passes away → 3 months, no red or yellow */
  let why="";if(!pre.th&&S.thDead)why="Thái hậu băng hà";else if(pre.q){const q=rivals.find(v=>v.id===pre.q);if(q&&!q.alive)why=`Hoàng hậu ${q.name} băng hà`}

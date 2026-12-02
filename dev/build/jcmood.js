@@ -39,8 +39,10 @@ function cmSee(){if(!S||S.dead)return;const C=cmSt();if(S.place==="tn"&&!S.thDea
 (function(){const m0=monthTick;monthTick=function(){const r=m0.apply(this,arguments);try{cmMonth()}catch(e){console.error(e)}return r}})();
 (function(){const r0=render;render=function(){try{cmSee()}catch(e){}return r0.apply(this,arguments)}})();
 /* reactions: every change of her th / hh is coloured by their mood */
+/* EV-FACE-RESCAN-2 (law 3 / law 4: a preview is a promise): ONE mood step, read by apply below AND by every preview of apply({th|hh}) (jstatpace spSee / hhSee) */
+function cmMul(k,d){try{if(!d||!S||(k!=="th"&&k!=="hh"))return d;const lv=cmSt()[k].lv;return d>0?Math.round(d*[1.25,1,.8,.6][lv]):Math.round(d*[.8,1,1.15,1.3][lv])}catch(e){return d}}
 (function(){const a0=apply;apply=function(o){try{if(S&&o&&typeof o==="object"&&(o.th||o.hh)){const C=cmSt();o=Object.assign({},o);
-  for(const k of ["th","hh"]){const d=o[k];if(!d)continue;const lv=C[k].lv;if(d>0)o[k]=Math.round(d*[1.25,1,.8,.6][lv]);else{o[k]=Math.round(d*[.8,1,1.15,1.3][lv]);C[k+"Drop"]=(C[k+"Drop"]||0)-o[k]}}}}catch(e){}
+  for(const k of ["th","hh"]){const d=o[k];if(!d)continue;o[k]=cmMul(k,d);if(d<0)C[k+"Drop"]=(C[k+"Drop"]||0)-o[k]}}}catch(e){}
  return a0.call(this,o)}})();
 Object.defineProperty(window,"kitCourtMood",{configurable:true,get(){try{if(!S)return null;const C=cmSt();const one=k=>{const kn=cmKnown(k);const c=C[k];return{mood:kn?MOODS[c.lv][0]:null,lv:kn?c.lv:null,why:kn?c.why:null,known:kn}};
  const q=typeof queenP==="function"?queenP():null;return{th:S.thDead?null:one("th"),hh:q&&q!==S?one("hh"):null}}catch(e){return null}}});

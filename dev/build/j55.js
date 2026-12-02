@@ -65,14 +65,14 @@ function tdProbe(a,t){if(a.bac<BAL.bacFee.tdProbe||!tdHouse(t))return"";ap(a,{ba
  window.__tdOk=false;if(aRoll(probeO(a),a)){window.__tdOk=true;if(tdDadT(t)){deA(a,t,BAL.ag.ev.one);r=`Người của ${tdName(a)} dò được sổ sách: cha của ${tdName(t)} (nhà ${tdHouse(t)}) có tham ô. ${evSg(BAL.ag.ev.one,1)} (có ${deG(a,t)}). `}
   else{if(a===S)trS().clean[key(t)]=S.turn;r=`Người của ${tdName(a)} dò kỹ: cha của ${tdName(t)} thanh liêm, không có gì để hặc. `}}
  else r=`Người của ${tdName(a)} đi dò nhà ngoại ${tdName(t)} nhưng không moi được gì (Bạc -${BAL.bacFee.tdProbe} mất). `;
- if(roll(25)){relAdd(a,t,BAL.eff.j55.tdProbe);oanAdd(t,a,BAL.eff.j55.tdProbe_2);r+=`${t===S?"Ngươi":t.name} biết chuyện ${tdName(a)} sai người dò nhà mình: hai bên quý nhau ${balSg(BAL.eff.j55.tdProbe)}. `}
+ if(roll(BAL.odb.j55.probeSeen)){relAdd(a,t,BAL.eff.j55.tdProbe);oanAdd(t,a,BAL.eff.j55.tdProbe_2);r+=`${t===S?"Ngươi":t.name} biết chuyện ${tdName(a)} sai người dò nhà mình: hai bên quý nhau ${balSg(BAL.eff.j55.tdProbe)}. `}
  return r+ccStep(a)}
 /* review/net-ghen-2 (law 11): a traced leak = oanAdd(t,a,tdLeak_2) + relAdd(a,t,tdLeak_3) (its own oán, j9 relOan) → ONE total for the card and the result */
 function tdLeakOan(){const n3=BAL.eff.j55.tdLeak_3,k=BAL.relOan;return BAL.eff.j55.tdLeak_2+(n3<0?-n3*k.hurt:-n3*k.mend)}
 function tdLeakSay(t,lab,d){return `${pvOan(t,tdLeakOan(),lab)}, ${d==null?pvQuy(t,BAL.eff.j55.tdLeak_3,"thiện cảm"):`thiện cảm ${affTxt(d)}`}`}/* PVQUY-POST: card (no d) = the preview; result line (after relAdd) passes d = the real rise (affGot) */
 function tdLeak(a,t){const n=deG(a,t);if(n<1||a.bac<BAL.bacFee.tdLeak)return"";ap(a,{bac:-BAL.bacFee.tdLeak});const cA=tdHouse(a),cT=tdHouse(t);let r;
  window.__tdOk=false;if(aRoll(leakO(a,t),a)&&tdDadT(t)){window.__tdOk=true;tdPowAdd(cT,BAL.eff.j55.tdLeak);t.dad=cl((t.dad||40)+BAL.eff.j55.dadCut,0,100);ap(t,{danh:BAL.eff.j55.danhDadCut});tdDadClear(t);deA(a,t,-n);if(cA)tdRelAdd(cA,cT,-10);
-  r=`<b>${typeof minNsName==="function"?minNsName("Ngự sử"):"Ngự sử"} dâng chứng cứ: cha của ${tdName(t)} tham ô, bị cách chức.</b> Nhà ${cT} thế lực ${balSg(BAL.eff.j55.tdLeak)}; ${t===S?`ngươi mất chỗ dựa: nhà mẹ đẻ ${balSg(BAL.eff.j55.dadCut)}, Danh ${balSg(BAL.eff.j55.danhDadCut)}`:`${t.name} mất chỗ dựa (nhà mẹ đẻ ${balSg(BAL.eff.j55.dadCut)}, Danh ${balSg(BAL.eff.j55.danhDadCut)})`}. `;tdNews(`Cha của ${tdName(t)} bị cách chức vì tham ô; nhà ${cT} suy.`)}
+  r=`<b>${typeof minNsName==="function"?minNsName("Ngự sử"):"Ngự sử"} dâng chứng cứ: cha của ${tdName(t)} tham ô, bị cách chức.</b> Nhà ${cT} thế lực ${balSg(BAL.eff.j55.tdLeak)}; ${t===S?`ngươi mất chỗ dựa: nhà mẹ đẻ ${balSg(BAL.eff.j55.dadCut)}, Danh ${balSg(BAL.eff.j55.danhDadCut)}`:lwOf(t,`${t.name} mất chỗ dựa (nhà mẹ đẻ ${balSg(BAL.eff.j55.dadCut)}, Danh ${balSg(BAL.eff.j55.danhDadCut)})`)}. `;tdNews(`Cha của ${tdName(t)} bị cách chức vì tham ô; nhà ${cT} suy.`)}
  else{deA(a,t,-BAL.ag.ev.one);r=`Chứng cứ tham ô cha ${tdName(t)} dâng lên bị bác vì chưa đủ (${evSg(-BAL.ag.ev.one)}). `}
  if(roll(traceO(a))){oanAdd(t,a,BAL.eff.j55.tdLeak_2);const dL=affGot(t,a,()=>relAdd(a,t,BAL.eff.j55.tdLeak_3));const h=tdHead(cT);if(h)h.af[key(a)]=cl((h.af[key(a)]||0)+BAL.tdCourt.leakHead,-100,100);r+=`<span class="r">Tra ra người đứng sau là ${tdName(a)}: ${tdLeakSay(t,`${t===S?"ngươi":t.name} oán`,dL)}${h?`, ${TDOFF[h.c]} ${h.name} quý ngươi ${balSg(BAL.tdCourt.leakHead)}`:""}.</span> `}
  return r+ccStep(a)}
@@ -85,7 +85,7 @@ moodMonth=function(){const E=S.emp,T=trS();if(!T)return"";
  if(k==="mua"){T.kho=cl(T.kho+12,0,100);tdPowAdd("Hộ bộ",BAL.eff.j55.top);m=0;t=`Được mùa khắp nơi, Hoàng thượng vui vẻ. Kho lúa +12; nhà Hộ bộ thế lực ${balSg(BAL.eff.j55.top)}.`}
  else if(k==="cong"){T.bien=cl(T.bien+8,0,100);tdPowAdd("Lễ bộ",BAL.eff.j55.top_2);m=0;t=`Sứ thần các nước vào triều cống, ngài rất vui. Biên cương +8; nhà Lễ bộ đón sứ, thế lực ${balSg(BAL.eff.j55.top_2)}.`}
  else if(k==="hoi"){m=0;t="Ngày hội trong cung, ngài vui."}
- else if(k==="yen"){const lo=Math.min(T.bien,T.kho);m=lo<35?2:(lo>=72&&roll(40)?0:1);t=m===2?`Không có biến lớn, nhưng ${T.bien<T.kho?"biên cương còn bất ổn":"kho lúa còn vơi"}; ngài vẫn lo nghĩ.`:m===0?"Bốn bề yên ổn, kho lúa đầy, ngài thư thái.":""}
+ else if(k==="yen"){const lo=Math.min(T.bien,T.kho);m=lo<35?2:(lo>=72&&roll(BAL.odb.j55.rlTop)?0:1);t=m===2?`Không có biến lớn, nhưng ${T.bien<T.kho?"biên cương còn bất ổn":"kho lúa còn vơi"}; ngài vẫn lo nghĩ.`:m===0?"Bốn bề yên ổn, kho lúa đầy, ngài thư thái.":""}
  else if(k==="lut"||k==="han"){T.kho=cl(T.kho-18,0,100);const o=cl(35+HB.pow/3+HB.sk/3,10,90);const ok=roll(o);
   if(ok){T.kho=cl(T.kho+8,0,100);tdPowAdd("Hộ bộ",BAL.eff.j55.top_3);m=2;t=`${k==="lut"?"Lũ lụt ở Giang Nam":"Hạn hán miền bắc"}, Hoàng thượng phiền muộn. Hộ bộ thượng thư ${HB.name} mở kho cứu đói kịp thời: kho lúa -10, nhà Hộ bộ thế lực ${balSg(BAL.eff.j55.top_3)}.`}
   else{T.kho=cl(T.kho-6,0,100);tdPowAdd("Hộ bộ",BAL.eff.j55.top_4);m=T.kho<30?3:2;t=`${k==="lut"?"Lũ lụt ở Giang Nam":"Hạn hán miền bắc"}; cứu tế chậm trễ, dân đói. Kho lúa -24, nhà Hộ bộ thế lực ${balSg(BAL.eff.j55.top_4)}. ${m===3?"Ngài giận dữ.":"Ngài ăn ngủ không yên."}`}}
@@ -96,7 +96,7 @@ moodMonth=function(){const E=S.emp,T=trS();if(!T)return"";
  if(m<2&&Math.min(T.bien,T.kho)<25){m=2;t+=" Quốc khố, biên phòng đều nguy, ngài không vui nổi."}
  E.mood=m;if(t&&k!=="yen"&&k!=="hoi")tdNews(t.replace(/<[^>]+>/g,""));return t?`Tháng này: ${t} `:""};
 /* hard times: he comes to the harem less (the night simply passes for everyone) */
-(function(){const f0=flip;flip=function(){try{const T=S&&S.trieu;if(T&&tdOn()&&!(typeof empOn==="function"&&empOn())/* AG2: the crisis makes him busy (empBusy → BAL.ag.emp.summon) */&&Math.min(T.bien,T.kho)<30&&roll(30)){S.tonight=null;return}}catch(e){}return f0.apply(this,arguments)}})();
+(function(){const f0=flip;flip=function(){try{const T=S&&S.trieu;if(T&&tdOn()&&!(typeof empOn==="function"&&empOn())/* AG2: the crisis makes him busy (empBusy → BAL.ag.emp.summon) */&&Math.min(T.bien,T.kho)<30&&roll(BAL.odb.j55.rlTop_2)){S.tonight=null;return}}catch(e){}return f0.apply(this,arguments)}})();
 function tdCrisis(){const T=trS();return T&&Math.min(T.bien,T.kho)<30}
 
 /* ---------- seats: a minister who backs a consort adds weight; her own house through her father ---------- */
@@ -116,14 +116,14 @@ function tdSoMonth(force){const T=trS();if(!force&&(S.turn-T.soT<TD.soGap||!roll
  const f=force&&opts.find(x=>x[0]===force);let k;if(f)k=f[0];else{const pk=npwPick(opts,x=>x[1]);if(!pk)return"";k=pk[0]}/* npc-purpose G2: the strongest stake speaks (TD.so above = whether one reaches the throne this month) */
  T.soT=S.turn;let ev="";
  if(k==="praise"){const c=T.praise;T.praise=null;const h=T.H[c];tdPowAdd(c,BAL.eff.j55.tdSoMonth);const M=tdMembers(c);M.forEach(p=>ap(p,{danh:BAL.eff.j55.danhSoMonth}));
-  ev=`<b>Sớ khen:</b> ${typeof minBy==="function"?minBy("triều thần"):"triều thần"} dâng sớ ca ngợi ${TDOFF[c]} ${h.name}. Nhà ${c} thế lực ${balSg(BAL.eff.j55.tdSoMonth)}; ${M.length?`phi tần nhà ấy được thơm lây (Danh ${balSg(BAL.eff.j55.danhSoMonth)}): ${M.map(tdName).join(", ")}`:"trong cung chưa có phi tần nhà ấy"}. `;
+  ev=`<b>Sớ khen:</b> ${typeof minBy==="function"?minBy("triều thần"):"triều thần"} dâng sớ ca ngợi ${TDOFF[c]} ${h.name}. Nhà ${c} thế lực ${balSg(BAL.eff.j55.tdSoMonth)}; ${M.length?lwOther(`phi tần nhà ấy được thơm lây (Danh ${balSg(BAL.eff.j55.danhSoMonth)}): ${M.map(tdName).join(", ")}`):"trong cung chưa có phi tần nhà ấy"}. `;
   tdNews(`${window.MINP&&MINP.h?`${TDOFF[MINP.h.c]} ${MINP.h.name} dâng sớ khen`:"Sớ khen"} ${TDOFF[c]} ${h.name}; nhà ${c} được thơm lây.`);if(M.includes(S))tdPop("Sớ khen nhà ngươi",h,`<p>${typeof minBy==="function"?minBy("Triều thần"):"Triều thần"} dâng sớ ca ngợi ${TDOFF[c]} ${h.name}. Nhà ${c} thế lực ${balSg(BAL.eff.j55.tdSoMonth)}.</p><p class="g">Ngươi là người nhà ${c}, được thơm lây: Danh ${balSg(BAL.eff.j55.danhSoMonth)}.</p>`)}
  else if(k==="dich"){const q=queenP();const c=q&&q!==S?tdHouse(q):S.rank>=7?tdHouse(S):null;const sp=c||"Lễ bộ";const h=T.H[sp];const DB=BAL.ag.why.g3.deb,d0=DB.p,g0=S.kvDeb;DB.p=100;let r="";try{r=kvDebate()}finally{DB.p=d0}
   if(!r){T.soT=-9;return""}const won=S.heir&&S.heir.k&&kvQueenMom(S.heir.v);tdPowAdd(sp,won?BAL.eff.j55.tdSoMonth_2[0]:BAL.eff.j55.tdSoMonth_2[1]);
   ev=`${TDOFF[sp]} ${h.name}${typeof minWhy==="function"?minWhy(h):""} đứng đầu bá quan. ${r}Nhà ${sp} thế lực ${won?"+4":"-3"}. `;tdNews(`${TDOFF[sp]} ${h.name} dâng sớ xin lập đích; ${won?"Hoàng thượng nghe theo":"Hoàng thượng chưa nghe"}.`)}
  else if(k==="imp"){const [cA,t]=imp;ev=tdImpeach(cA,t)}
  else if(k==="tuyen"){const c=(window.MINP&&MINP.k==="tuyen"&&ty.includes(MINP.c))?MINP.c:(npwPick(ty,c=>T.H[c].pow)||ty[0]);/* npc-purpose G2: the strongest house */const h=T.H[c];T.tyY=S.year;const o=cl(30+(h.pow-60)+(S.emp.mood<=1?10:-10),10,85);
-  if(roll(o)&&roomFor("consort")){const n=newRival(roll(70)?0:1);Object.assign(n,drawFace());n.age=BAL.ageMin+R(4);n.clan=c;n.dad=h.pow;rivals.push(n);try{palFix()}catch(e){}tdPowAdd(c,BAL.eff.j55.tdSoMonth_3);
+  if(roll(o)&&roomFor("consort")){const n=newRival(roll(BAL.odb.j55.rlN)?0:1);Object.assign(n,drawFace());n.age=BAL.ageMin+R(4);n.clan=c;n.dad=h.pow;rivals.push(n);try{palFix()}catch(e){}tdPowAdd(c,BAL.eff.j55.tdSoMonth_3);
    ev=`<b>Sớ xin tuyển tú:</b> ${TDOFF[c]} ${h.name}${typeof minWhy==="function"?minWhy(h):""} xin đưa con gái trong họ vào cung; Hoàng thượng chuẩn (cơ may: ${word(o)}). ${n.name} vào cung, phong ${RANKS[n.rank].n}, người nhà ${c}. `;tdNews(`${TDOFF[c]} ${h.name} đưa ${n.name}, người nhà ${c}, vào cung.`)}
   else{tdPowAdd(c,BAL.eff.j55.tdSoMonth_4);ev=`<b>Sớ xin tuyển tú:</b> ${TDOFF[c]} ${h.name}${typeof minWhy==="function"?minWhy(h):""} xin đưa con gái trong họ vào cung; Hoàng thượng gác lại (cơ may: ${word(o)}). Nhà ${c} thế lực ${balSg(BAL.eff.j55.tdSoMonth_4)}. `;tdNews(`${TDOFF[c]} ${h.name} xin đưa người nhà ${c} vào cung, bị gác lại.`)}}
  else if(k==="cc"){const p=(window.MINP&&MINP.k==="cc"&&cc.includes(MINP.t))?MINP.t:(npwPick(cc,p=>p.cc||0)||cc[0]);/* npc-purpose G2: the one who leaned on the court most */const by=typeof minBy==="function"?minBy("ngự sử"):"ngự sử",byN=typeof minNsName==="function"?minNsName("Ngự sử"):"Ngự sử";const o=cl(25+(p.cc||0)*10-(p.tamco||0)/5,10,80);
@@ -137,14 +137,14 @@ function tdImpPick(){if(window.MINP&&MINP.k==="imp"&&MINP.imp)return MINP.imp;co
 function tdImpeach(cA,t){const T=trS();const hA=T.H[cA],cT=tdHouse(t),hT=T.H[cT];const evd=Math.max(0,...tdMembers(cA).map(m=>deG(m,t)));
  const o=cl(Math.round(40+evd*15+(hA.pow-hT.pow)/3+(S.emp.mood>=2?10:0)),10,90);const pre=`<b>Sớ hặc tội:</b> ${TDOFF[cA]} ${hA.name}${typeof minWhy==="function"?minWhy(hA):""} hặc cha của ${tdName(t)} (nhà ${cT}) tham ô. `;let ev;
  if(tdDadT(t)&&roll(o)){tdPowAdd(cT,BAL.eff.j55.tdImpeach);t.dad=cl((t.dad||40)+BAL.eff.j55.dadCut,0,100);ap(t,{danh:BAL.eff.j55.danhDadCut});tdDadClear(t);tdMembers(cA).forEach(m=>deA(m,t,-9));tdRelAdd(cA,cT,-15);tdPowAdd(cA,BAL.eff.j55.tdImpeach_2);
-  ev=pre+`Tra xét có thật, cha ${t===S?"ngươi":"nàng"} bị cách chức (cơ may: ${word(o)}). Nhà ${cT} thế lực ${balSg(BAL.eff.j55.tdImpeach)}; ${t===S?`ngươi mất chỗ dựa: nhà mẹ đẻ ${balSg(BAL.eff.j55.dadCut)}, Danh ${balSg(BAL.eff.j55.danhDadCut)}`:`${t.name} mất chỗ dựa (nhà mẹ đẻ ${balSg(BAL.eff.j55.dadCut)}, Danh ${balSg(BAL.eff.j55.danhDadCut)})`}. `;tdNews(`${TDOFF[cA]} ${hA.name} hặc cha của ${tdName(t)}: có thật, bị cách chức.`)}
+  ev=pre+`Tra xét có thật, cha ${t===S?"ngươi":"nàng"} bị cách chức (cơ may: ${word(o)}). Nhà ${cT} thế lực ${balSg(BAL.eff.j55.tdImpeach)}; ${t===S?`ngươi mất chỗ dựa: nhà mẹ đẻ ${balSg(BAL.eff.j55.dadCut)}, Danh ${balSg(BAL.eff.j55.danhDadCut)}`:lwOf(t,`${t.name} mất chỗ dựa (nhà mẹ đẻ ${balSg(BAL.eff.j55.dadCut)}, Danh ${balSg(BAL.eff.j55.danhDadCut)})`)}. `;tdNews(`${TDOFF[cA]} ${hA.name} hặc cha của ${tdName(t)}: có thật, bị cách chức.`)}
  else{tdPowAdd(cA,BAL.eff.j55.tdImpeach_3);tdRelAdd(cA,cT,-15);ev=pre+`Tra xét ${tdDadT(t)?"chưa đủ chứng":`không thấy gì: cha ${t===S?"ngươi":"nàng"} thanh liêm`}; Hoàng thượng trách kẻ dâng sớ. Nhà ${cA} thế lực ${balSg(BAL.eff.j55.tdImpeach_3)}. `;tdNews(`${TDOFF[cA]} ${hA.name} hặc cha của ${tdName(t)}: không thành.`)}
  if(t===S)tdPop("Sớ hặc cha ngươi",hA,`<p>${ev}</p>`);return ev}
 function tdPop(t,h,html){if(quiet||window.__bot)return;Q.push({t,who:pMin(h),h:html})}
 
 /* ---------- each month: house standing drifts, fathers follow their house, ministers' favour cools, NPCs meddle by traits ---------- */
 function tdMonth(){if(!tdOn())return"";const T=trS();let ev="";
- for(const c of CLANS){const h=T.H[c];if(S.month===1&&S.tuan===0)h.age=(h.age||50)+1;h.pow=cl(Math.round(h.pow+(50-h.pow)*.06+(roll(35)?R(5)-2:0)),0,100);
+ for(const c of CLANS){const h=T.H[c];if(S.month===1&&S.tuan===0)h.age=(h.age||50)+1;h.pow=cl(Math.round(h.pow+(50-h.pow)*.06+(roll(BAL.odb.j55.rlPow)?R(5)-2:0)),0,100);
   for(const k in h.af){const v=h.af[k];const d=nv(h,"afFade");h.af[k]=v>0?Math.max(0,v-d):Math.min(0,v+d);if(!h.af[k])delete h.af[k]}}
  for(const p of consorts()){const h=tdHeadOf(p);if(!h)continue;if(h.dadOf==="me"&&p===S){S.dad=h.pow;continue}p.dad=cl(Math.round((p.dad==null?h.pow:p.dad)+(h.pow-(p.dad==null?h.pow:p.dad))*.35+R(7)-3),0,100)}
  for(const p of consorts())if(p.cc&&S.turn-(p.ccT||0)>=4){p.cc--;p.ccT=S.turn}
@@ -154,10 +154,10 @@ function tdMonth(){if(!tdOn())return"";const T=trS();let ev="";
   /* npc-purpose G2: she picks the court act her own state calls for (grudge → leak / probe, too little backing → gift, low favour → ask her clan); the old odds roll only whether it is done this month */
   const TB=BAL.ag.why.g2b.td,H=v.bac>=60?CLANS.map(c=>T.H[c]).filter(h=>!tdBacks(h,v)&&h.c!==tdHouse(v)):[],pt=tg.length&&v.bac>=50?pickTarget(v):null;
   const ak=npwPick(["leak","gift","probe","ask"],k=>k==="leak"?(leakT&&v.bac>=BAL.bacFee.tdLeak?deG(v,leakT)*TB.deg+Math.max(0,hostility(v,leakT))*TB.host:0):k==="gift"?(H.length?TB.need-tdBackW(v)*TB.backW:0):k==="probe"?(pt&&tg.includes(pt)?Math.max(0,hostility(v,pt))*TB.host:0):(tdHouse(v)&&S.turn-(v.askT==null?-99:v.askT)>=3?TB.ask+Math.max(0,TB.sung0-(v.sung||0))*TB.askW:0));
-  if(ak==="leak"&&roll(22*w))r=tdLeak(v,leakT);
-  else if(ak==="gift"&&roll(3*w)){const h=npwPick(H,h=>h.pow);if(h)r=tdGift(v,h)}
-  else if(ak==="probe"&&roll(2*w))r=tdProbe(v,pt);
-  else if(ak==="ask"&&roll(2.5*w))r=tdAsk(v);
+  if(ak==="leak"&&roll(BAL.odb.j55.rmTdMonth*w))r=tdLeak(v,leakT);
+  else if(ak==="gift"&&roll(BAL.odb.j55.rmTdMonth_2*w)){const h=npwPick(H,h=>h.pow);if(h)r=tdGift(v,h)}
+  else if(ak==="probe"&&roll(BAL.odb.j55.rmTdMonth_3*w))r=tdProbe(v,pt);
+  else if(ak==="ask"&&roll(BAL.odb.j55.rmTdMonth_4*w))r=tdAsk(v);
   if(r){const pub=/[Nn]gự sử|bị cách chức|bị bác|Ngươi biết chuyện/.test(r);ev+=pub?r:seenNPC(v,v,r)||""}}
  ev+=tdKin();ev+=tdSoMonth();return ev}
 (function(){const m0=monthTick;monthTick=function(){let ev=m0.apply(this,arguments);try{if(!S.dead)ev=(ev||"")+(tdMonth()||"")}catch(e){console.error(e)}return ev}})();
@@ -182,7 +182,7 @@ function tdHTML(){const T=trS();const myC=tdHouse(S),myH=tdHead(myC);const busy=
  const askWhy=!myC?"nhà ngươi không có người ở triều":busy||(S.turn-(S.askT==null?-99:S.askT)<3?"mới nhờ, đợi 3 tháng":"");
  const prT=liveRivals(true).filter(v=>tdHouse(v)&&!sameHouse(S,v));const lkT=consorts().filter(v=>v!==S&&deG(S,v)>=1);
  h+=`<div class="rbtn tdacts">`+tdActBtn(`data-td="ask"`,"Nhờ cha dâng sớ",myC?`${word(askO(S))} · tốn: nhà ${myC} thế lực ${balSg(BAL.eff.j55.tdAsk)} · thành: Danh ${balSg(BAL.eff.j55.danhTdAsk)} · ${sgStat(BAL.eff.j55.sungTdAsk)} · hỏng: Danh ${balSg(BAL.eff.j55.danhTdAsk_2)} · kèm: ${ccLine(S)}`:"cần nhà mẹ đẻ có người ở triều",askWhy)
-  +tdActBtn(`data-td="probe"`,"Dò la nhà ngoại phi tần",`tốn: Bạc -${BAL.bacFee.tdProbe} · thành: biết thật cha nàng có tham ô không; có thì Chứng cứ tham ô ${balSg(BAL.ag.ev.one)} · kèm: nàng biết chuyện (${chanceW(25)}): thiện cảm ${balSg(spSee("rel",BAL.eff.j55.tdProbe))}, ${typeof pvOanAny==="function"?pvOanAny(12.8):"oán ta +13"} · kèm: ${ccLine(S)}`,busy||(S.bac<BAL.bacFee.tdProbe?"thiếu bạc (cần "+BAL.bacFee.tdProbe+")":!prT.length?"không có phi tần nhà khác":""))
+  +tdActBtn(`data-td="probe"`,"Dò la nhà ngoại phi tần",`tốn: Bạc -${BAL.bacFee.tdProbe} · thành: biết thật cha nàng có tham ô không; có thì Chứng cứ tham ô ${balSg(BAL.ag.ev.one)} · kèm: nàng biết chuyện (${chanceW(BAL.odb.j55.probeSeen)}): thiện cảm ${balSg(spSee("rel",BAL.eff.j55.tdProbe))}, ${typeof pvOanAny==="function"?pvOanAny(12.8):"oán ta +13"} · kèm: ${ccLine(S)}`,busy||(S.bac<BAL.bacFee.tdProbe?"thiếu bạc (cần "+BAL.bacFee.tdProbe+")":!prT.length?"không có phi tần nhà khác":""))
   +tdActBtn(`data-td="leak"`,"Tung chứng cứ tham ô",`tốn: Bạc -${BAL.bacFee.tdLeak} (lót tay ngự sử) · thành: nhà nàng thế lực ${balSg(BAL.eff.j55.tdLeak)} · nàng mất chỗ dựa, Danh ${balSg(BAL.eff.j55.danhDadCut)} · hỏng: ${evSg(-BAL.ag.ev.one,1)} · kèm: tra ra ngươi thì ${tdLeakSay(null,"nàng oán")}, đầu nhà nàng quý ngươi +${spSee("oan",BAL.tdCourt.leakHead)} · kèm: ${ccLine(S)}`,busy||(S.bac<BAL.bacFee.tdLeak?"thiếu bạc (cần "+BAL.bacFee.tdLeak+")":!lkT.length?"chưa có chứng cứ tham ô của ai (dò la trước)":""))+tdMarryBtn()+`</div>`;
  h+=CLANS.map(c=>{const hd=T.H[c];const f=pMin(hd);const M=tdMembers(c);const af=hd.af.me||0;const gw=busy||(S.bac<BAL.bacFee.tdGift?"thiếu bạc (cần "+BAL.bacFee.tdGift+")":c===myC&&hd.dadOf==="me"?"là cha ngươi":"");
   const rel=CLANS.filter(x=>x!==c).map(x=>[x,tdRel(c,x)]).filter(z=>Math.abs(z[1])>=25);
@@ -215,7 +215,7 @@ function tdAct(a,d){if(!S||S.dead||Q.length||!can(2)||S.out||S.confined)return;c
  else if(a==="gift"){const g=tdGiftGo(d.tc);if(!g)return;ttl=g.ttl}
  else if(a==="probe"||a==="leak"){const L=a==="probe"?liveRivals(true).filter(v=>tdHouse(v)&&!sameHouse(S,v)):consorts().filter(v=>v!==S&&deG(S,v)>=1);if(!L.length)return;
   Q.push({act:1,t:a==="probe"?"Dò la nhà ngoại ai?":"Tung chứng cứ tham ô của ai?",h:`<p>${a==="probe"?"Sai người ngoài cung dò sổ sách nhà cha nàng. Tin dò được là tin thật.":"Lót tay một ngự sử dâng chứng cứ cha nàng tham ô lên Hoàng thượng."}</p>`,
-   opts:L.slice(0,8).map(v=>({kgt:v,n:`${v.name} (nhà ${tdHouse(v)})`,fx:{},x:a==="probe"?`${word(probeO(S))} · tốn: Bạc -${BAL.bacFee.tdProbe} · thành: biết thật cha nàng có tham ô không · hỏng: mất bạc · kèm: nàng biết chuyện (${chanceW(25)}): thiện cảm ${affSg(v,S,BAL.eff.j55.tdProbe)}, ${typeof pvOanAny==="function"?pvOanAny(12.8):"oán ta +13"} · kèm: ${ccLine(S)}`:`${word(leakO(S,v))} · tốn: Bạc -${BAL.bacFee.tdLeak} · thành: nhà ${tdHouse(v)} thế lực ${balSg(BAL.eff.j55.tdLeak)}, nàng nhà mẹ đẻ ${balSg(BAL.eff.j55.dadCut)}, Danh ${balSg(BAL.eff.j55.danhDadCut)} · hỏng: ${evSg(-BAL.ag.ev.one,1)} · kèm: tra ra ngươi: ${tdLeakSay(v,"nàng oán")}, đầu nhà nàng quý ngươi +${spSee("oan",BAL.tdCourt.leakHead)} · kèm: ${ccLine(S)}`,
+   opts:L.slice(0,8).map(v=>({kgt:v,n:`${v.name} (nhà ${tdHouse(v)})`,fx:{},x:a==="probe"?`${word(probeO(S))} · tốn: Bạc -${BAL.bacFee.tdProbe} · thành: biết thật cha nàng có tham ô không · hỏng: mất bạc · kèm: nàng biết chuyện (${chanceW(BAL.odb.j55.probeSeen)}): thiện cảm ${affSg(v,S,BAL.eff.j55.tdProbe)}, ${typeof pvOanAny==="function"?pvOanAny(12.8):"oán ta +13"} · kèm: ${ccLine(S)}`:`${word(leakO(S,v))} · tốn: Bạc -${BAL.bacFee.tdLeak} · thành: nhà ${tdHouse(v)} thế lực ${balSg(BAL.eff.j55.tdLeak)}, nàng nhà mẹ đẻ ${balSg(BAL.eff.j55.dadCut)}, Danh ${balSg(BAL.eff.j55.danhDadCut)} · hỏng: ${evSg(-BAL.ag.ev.one,1)} · kèm: tra ra ngươi: ${tdLeakSay(v,"nàng oán")}, đầu nhà nàng quý ngươi +${spSee("oan",BAL.tdCourt.leakHead)} · kèm: ${ccLine(S)}`,
     go:()=>{const fz=a==="probe"?probeO(S):leakO(S,v);/* read before the spend (j9 fzRun) */spend(2);const b2=rsnap();const r2=fzRun(fz,null,()=>a==="probe"?tdProbe(S,v):tdLeak(S,v));if(r2)log(r2);const ok=!!window.__tdOk;setTimeout(()=>{try{resultShow(a==="probe"?`Dò la nhà ngoại ${v.name}`:`Tung chứng cứ: cha ${v.name}`,b2,ok)}catch(e){}},0)}})).concat([{n:"Thôi",fx:{}}])});showModal();return}
  if(r)log(r);resultShow(ttl,b,!!window.__tdOk);render()}
 document.addEventListener("click",e=>{const v=e.target.closest("[data-tdv]");if(v){e.stopPropagation();window.__tdV=v.dataset.tdv;try{render()}catch(x){}return}

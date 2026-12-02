@@ -7,7 +7,7 @@ function witOf(v){return cl(v===S?S.tamco||0:v.tamco||0,0,100)}
 function bq(){return S.bqN||0}
 /* a slight or a blow makes the next days rash (mood); every consort alike */
 (function(){const o0=oanAdd;oanAdd=function(x,y,n){if(n>0&&x&&x!==S)x.slightAt=bq();return o0.apply(this,arguments)}})();
-function rashOf(v){const recent=v.slightAt!=null&&bq()-v.slightAt<=3;if(!recent)return 0;if(traitsOf(v).includes("Kiêu ngạo"))return 1;return roll(30)?1:0}
+function rashOf(v){const recent=v.slightAt!=null&&bq()-v.slightAt<=3;if(!recent)return 0;if(traitsOf(v).includes("Kiêu ngạo"))return 1;return roll(BAL.odb.j40.rlRashOf)?1:0}
 /* a blunder: the act is done badly (lower odds); read inside odA for that doer only */
 (function(){const o0=odA;odA=function(a,b){const r=o0.apply(this,arguments);return a&&a.__err?oddsCl(r-a.__err):r}})();
 const BIG=["poison","kpoison","pond","pushp","musk","catswap","kframe","frame","plant"];
@@ -27,7 +27,7 @@ function mindRun(v,t,k,err){v.__err=err||0;let r="";try{r=k==="plant"?runAct(v,t
  v.fails=v.fails||{};const failed=FAILRX.test(r);if(failed)v.fails[k]=(v.fails[k]||0)+1;else if(r)v.fails[k]=0;
  if(r&&!failed&&k!=="spy"&&k!=="accuse"&&k!=="vp"&&k!=="xx")mindBelief(t,v,k);
  /* Xảo quyệt over-plots: a success may leave a clue behind */
- if(r&&!failed&&traitsOf(v).includes("Xảo quyệt")&&BIG.includes(k)&&roll(20)){/*evok: after a BIG act (runAct deed)*/evA(t,v,BAL.eff.j40.evMindRun);mindLog(v,"_clue");if(t===S)r+=`(Để lại dấu vết: ngươi nắm thêm ${balAb(BAL.eff.j40.evMindRun)} chứng cứ về ${v.name}.) `}
+ if(r&&!failed&&traitsOf(v).includes("Xảo quyệt")&&BIG.includes(k)&&roll(BAL.odb.j40.rlMindRun)){/*evok: after a BIG act (runAct deed)*/evA(t,v,BAL.eff.j40.evMindRun);mindLog(v,"_clue");if(t===S)r+=`(Để lại dấu vết: ngươi nắm thêm ${balAb(BAL.eff.j40.evMindRun)} chứng cứ về ${v.name}.) `}
  return r}
 /* knowledge: a victim of a hidden blow only guesses who did it; wit and evidence help; a wrong guess turns her hatred on someone else (the player too) */
 function mindBelief(t,v,k){if(!t||t===S||!t.alive)return;const ev=(t.evm&&t.evm[key(v)])||0;const p=cl(35+witOf(t)/2+(ev>0?25:0)-witOf(v)/4,10,90);mindLog(t,"_belief");
@@ -38,15 +38,15 @@ function mindBelief(t,v,k){if(!t||t===S||!t.alive)return;const ev=(t.evm&&t.evm[
 /* the mind's turn: replaces the plain weighted pick */
 npcAct=function(v,t){try{if(!v||!t||v.coop/* E44j (c) T9 family (law 1 + 6c): a co-op friend entry is a player seat, never an NPC actor */)return"";const T=traitsOf(v);const tc=witOf(v);mindLog(v,"_decide");
   /* Nhu mì hesitates */
-  if(T.includes("Khiêm nhường")&&roll(35)){mindLog(v,"_hesitate");return""}
+  if(T.includes("Khiêm nhường")&&roll(BAL.odb.j40.rlTop)){mindLog(v,"_hesitate");return""}
   /* Đa nghi wastes effort on a false suspicion */
-  if(T.includes("Kín đáo")&&roll(22)){const L=others(v).filter(x=>x!==t&&(x===S||x.alive&&!x.out)&&danger(x,v)<netTh(x,"act"));if(L.length){const u=pick(L);mindLog(v,"_wrongBelief");mindLog(v,"_mistake");evA(v,u,0);newsAdd(v,"spy",`Người của ${v.name} dò xét ${NM(u)} vì một mối ngờ không có thật`,u===S);return""}}
+  if(T.includes("Kín đáo")&&roll(BAL.odb.j40.rlTop_2)){const L=others(v).filter(x=>x!==t&&(x===S||x.alive&&!x.out)&&danger(x,v)<netTh(x,"act"));if(L.length){const u=pick(L);mindLog(v,"_wrongBelief");mindLog(v,"_mistake");evA(v,u,0);newsAdd(v,"spy",`Người của ${v.name} dò xét ${NM(u)} vì một mối ngờ không có thật`,u===S);return""}}
   /* Tham vọng overreaches: aims at the highest seat */
-  let err=0;if(T.includes("Tham vọng")&&roll(20)){const L=others(v).filter(x=>(x===S||x.alive&&!x.out));const hi=mindPickBy(L,x=>BAL.mind.pick.j40.base+rkOf(x)*rkOf(x)+Math.max(0,hostility(v,x))/BAL.mind.pick.j40.host,v);/* npc-mind: was ARGMAX rank */if(hi&&hi!==t&&bandVT(v,hi)>=1){t=hi;err+=10;mindLog(v,"_overreach");mindLog(v,"_mistake")}}
+  let err=0;if(T.includes("Tham vọng")&&roll(BAL.odb.j40.rlTop_3)){const L=others(v).filter(x=>(x===S||x.alive&&!x.out));const hi=mindPickBy(L,x=>BAL.mind.pick.j40.base+rkOf(x)*rkOf(x)+Math.max(0,hostility(v,x))/BAL.mind.pick.j40.host,v);/* npc-mind: was ARGMAX rank */if(hi&&hi!==t&&bandVT(v,hi)>=1){t=hi;err+=10;mindLog(v,"_overreach");mindLog(v,"_mistake")}}
   /* rash: slighted Kiêu ngạo, or a bad week for anyone */
   const rash=rashOf(v);if(rash){err+=10;mindLog(v,"_rash");mindLog(v,"_mistake")}
   /* low wit: clumsy */
-  if(!rash&&tc<BAL.tcw.lo&&roll(15)){err+=10;mindLog(v,"_mistake")}
+  if(!rash&&tc<BAL.tcw.lo&&roll(BAL.odb.j40.rlTop_4)){err+=10;mindLog(v,"_mistake")}
   const O=mindMenu(v,t);if(!O.length)return"";let k;if(rash){const ov=O.filter(x=>["accuse","rumor","trip","vp","xx","frame"].includes(x[0]));k=wpick(ov.length?ov:O)}else k=wpick(O);persCount(v,k);
   /* a big scheme is prepared first: it leaves a tell her people may catch */
   if(BIG.includes(k)&&!v.plan){const pat=tc>=BAL.tcw.hi?2:tc>=BAL.tcw.mid?1:0;v.plan={k,t:key(t),due:bq()+1+R(2)+pat,err};mindTell(v,t,k);return""}

@@ -378,16 +378,31 @@ PEND.rtNg2=pp=>{const T=S&&S.rt;const k=rtNgKid();if(!T||!T.ng||!k)return null;c
   rtOpt("Kêu oan rồi cúi đầu chịu tội",{},rtX(100-BAL.route.ngDeath,"giữ được mạng (lãnh cung)","bị ban chết, kiếp này dừng",`${k.name} bị đưa ra khỏi cung`)/* F-TIER-B5 (law 7): the death roll (BAL.route.ngDeath) now shows its TRUE word = her chance to live, and the Bại row names the end */,()=>rtNgLose(false,!k.tf))]}};
 function rtNgWin(vach){const T=S.rt,N=T.ng,k=rtNgKid();const v=RV(N.acc);if(k)k.tfOk=1;T.ng=null;apply(BAL.route.ngWin);rtHeat(-20);rtEmo("vui",50,"giọt máu hòa");rtStat(vach?"ng_vach":"ng_win");
  if(vach)rtEnd("ng_vach");log(`<span class="g">${vach?"Bát nước có dầu bị vạch trần trước điện.":"Hai giọt máu hòa làm một."} Hoàng thượng ôm ${k?k.name:"con"} vào lòng. ${sgStat(BAL.route.ngWin.sung)} · Danh +${BAL.route.ngWin.danh}.</span>`);
- if(v&&v.alive){oanAdd(v,S,BAL.route.oan.ngWin);if(vach||N.oil)deathSentence(v,"gian lận khi trích huyết nghiệm thân");else punish(v,"vu cáo phi tần",2)}}
+ if(v&&v.alive)rtNgBack(v,S,!!(vach||N.oil))/* E2-BACKLASH-PARITY: the one backlash (was: oán accuser → her 30, punish 2, no Sủng / Danh) */}
 function rtNgLose(confess,innocent,why){const T=S.rt,N=T.ng,k=rtNgKid();const m=k&&k.tf&&(S.men||[]).find(x=>x.id===k.tf&&x.alive);T.ng=null;rtStat(innocent?"ng_oan":"ng_lose");
  rtEnd(innocent?"ng_oan":"tt_lo");if(!innocent)T.exposed=1;if(m){m.alive=false;dieMk(m,"crime");log(`<span class="r">${m.name} bị xử trảm.</span>`)}
  if(k){k.alive=false;dieMk(k,"gone");k.gone=1;log(`<span class="r">${k.name} bị tước danh phận hoàng tự, đưa ra khỏi cung giao người nuôi.</span>`)}T.tt=null;T.bm=null;
  if(confess)punTier(S,punStep(chC("tt").tier,-BAL.charge.conf.down),innocent?"Nhận tội tư thông (oan; tự thú, giảm một bậc tội)":"Nhận tội tư thông (tự thú, giảm một bậc tội)");/* PUNISH-TIER rec 4: tự thú = one step lighter */else if(roll(BAL.route.ngDeath))deathSentence(why?`Bị ban chết vì ${why}`:"Bị ban chết vì con không phải cốt nhục hoàng gia");else cold(why||"Con không phải cốt nhục hoàng gia",null,"phe")}
 /* NPC mothers: the same bowl (alum by the mother, oil by a framer) */
 /* ONE blood test for an NPC mother's child (review/suc-khoe-fix F4): the truth decides; a guilty mother may slip alum in; oil = an accuser's or
-   a framer's drops (the blood never mixes); acc = the NPC who demanded it (backlash when the blood mixes). Read by rtNgNpcAuto and jkh khNgNpc. */
-function rtNgNpcRes(v,k,acc,oil){const N=BAL.ngh,truth=!k.tf;const alum=!truth&&((v.tamco||0)>=N.alumTc||roll(BAL.route.npcAlum));const shown=alum?true:oil?false:truth;k.tfOk=1;
- if(shown){if(acc){ap(acc,BAL.route.demandFail);oanAdd(v,acc,N.accOan);try{punish(acc,"vu cáo phi tần",N.accPun)}catch(e){}}return{shown,truth,alum}}
+   a framer's drops (the blood never mixes); acc = the NPC who demanded it (backlash when the blood mixes: rtNgBack, the one rule). Read by rtNgNpcAuto and jkh khNgNpc.
+   oiled (E2-BACKLASH-PARITY) = the accuser's oil was in the bowl even if it was voided (the mother's alum, or N16 #13 «Đổi bát» clean bowl); default = oil. */
+/* E2-BACKLASH-PARITY (law 1 two-way + law 4 one core + law 3 named result): THE BACKLASH when the blood mixes — ONE rule for whoever accused and failed
+   (her or any NPC) against whoever the mother is (her or any NPC), on every road (foe-forced, lệch sổ, witness report, her demand): Sủng / Danh
+   BAL.ngh.back.sung / .danh, the mother's oán toward the accuser + BAL.ngh.back.oan AND the accuser's grudge toward the mother + .oanAcc (Foreman E2:
+   both directions kept, law 6b), punish level BAL.ngh.back.pun (giáng possible); an oiled bowl
+   that mixed anyway (oil exposed / voided) = death sentence. The line names who lost what with the REAL changes (after pace and clamps).
+   It prints when she is a party or her Tai mắt reach BAL.ngh.seeMat (the old NPC↔NPC rule). Before: NPC → her = oán accuser → her 30, punish 2, no Sủng /
+   Danh, oil = death; her → NPC and NPC → NPC = Sủng −10 Danh −8, mother → accuser oán 40, punish 1, oil = punish 1. */
+function rtNgOanOf(x,y){return x===S?((S.ro||{})[y.id]||0):y===S?(x.oan||0):((x.ro||{})[y.id]||0)}
+function rtNgBack(acc,mom,oiled,pre){const B=BAL.ngh.back;if(!acc||!mom||acc===mom||(acc===S?S.dead:acc.alive===false))return"";
+ const Nm=p=>p===S?"Ngươi":rtVn(p),nm=p=>p===S?"ngươi":rtVn(p);const s0=acc.sung||0,d0=acc.danh||0,o0=rtNgOanOf(mom,acc),g0=rtNgOanOf(acc,mom);
+ ap(acc,{sung:B.sung,danh:B.danh});oanAdd(mom,acc,B.oan);oanAdd(acc,mom,B.oanAcc);const ds=(acc.sung||0)-s0,dd=(acc.danh||0)-d0,dO=rtNgOanOf(mom,acc)-o0,dG=rtNgOanOf(acc,mom)-g0;
+ const ln=`${pre||""}${Nm(acc)} mang tội vu cáo phi tần: ${lwOf(acc,`${statTxt("sung",ds)} · ${statTxt("danh",dd)}`)}${dO?` · ${Nm(mom)} oán ${nm(acc)} ${balSg(dO)}`:""}${dG?` · ${Nm(acc)} oán ${nm(mom)} ${balSg(dG)}`:""}.`;/* E2-LOGSYNC-FAMILY: the accuser's numbers carry the owner marker (lwOf: her own line unchanged) */
+ if(acc===S||mom===S||eyes(S)>=BAL.ngh.seeMat)log(acc===S?`<span class="r">${ln}</span>`:ln);
+ if(oiled)deathSentence(acc,"gian lận khi trích huyết nghiệm thân");else punish(acc,"vu cáo phi tần",B.pun);return ln}
+function rtNgNpcRes(v,k,acc,oil,oiled){const N=BAL.ngh,truth=!k.tf;const alum=!truth&&((v.tamco||0)>=N.alumTc||roll(BAL.route.npcAlum));const shown=alum?true:oil?false:truth;k.tfOk=1;
+ if(shown){if(acc)try{rtNgBack(acc,v,oiled==null?!!oil:!!oiled,`${rtVn(acc)} tâu xin nghiệm máu cho ${k.name} của ${rtVn(v)}; máu hòa. `)}catch(e){console.error(e)}return{shown,truth,alum}}
  k.alive=false;dieMk(k,"gone");k.gone=1;const lov=k.tf&&manById(k.tf);if(lov){lov.alive=false;dieMk(lov,"crime")}if(roll(BAL.route.ngDeath))deathSentence(v,"con không phải cốt nhục hoàng gia");else punCold(v,"phe","con không phải cốt nhục hoàng gia",null,true);return{shown,truth,alum}}
 /* E2-BLOOD-PARITY (law 1 two-way + law 4 one core + law 6b real people): THE FOE-FORCED BLOOD TEST — one gate for her child and every NPC mother's child.
    A child of the mother m, not yet tested, aged BAL.ngh.foe.age+; each month the first such child rolls BAL.route.ngAuto (tf = a lover's child / ok);
@@ -401,7 +416,7 @@ function rtNgFoe(m,k){const F=BAL.ngh.foe;if(!m||!k||k.tfOk||(k.age||0)<F.age)re
 function rtNgFoeTry(m){const k=rtNgFoeKid(m);if(!k||!roll(k.tf?BAL.route.ngAuto.tf:BAL.route.ngAuto.ok))return null;const f=rtNgFoe(m,k);if(!f)return null;
  return{k,f,oil:k.tf?rtNgOil(f):roll(BAL.route.frameOil)}}
 function rtNgNpcAuto(v,k,foe,oil){const N=BAL.ngh,truth=!k.tf;if(!foe)return"";const r=rtNgNpcRes(v,k,foe,!!oil);rtStat("npc_ng");const seen=eyes(S)>=N.seeMat;
- if(r.shown){if(!truth)rtStat("npc_ng_hoa");return seen?`${rtVn(foe)} tâu xin nghiệm máu cho ${k.name} của ${rtVn(v)}; máu hòa, ${rtVn(foe)} mang tội vu cáo. `:""}
+ if(r.shown){if(!truth)rtStat("npc_ng_hoa");return ""/* E2-BACKLASH-PARITY: rtNgBack printed «X tâu xin …; máu hòa. X mang tội vu cáo phi tần: Sủng … · Danh … · M oán X +…» */}
  rtStat(truth?"npc_ng_oan":"npc_ng_lo");
  return `<span class="r">${rtVn(v)}: trích huyết nghiệm thân, máu ${k.name} không hòa. Nàng bị trị tội.</span>${truth&&eyes(S)>=N.oilMat?` Tai mắt báo: bát nước đã bị ${foe.name} nhỏ dầu.`:""} `}
 /* she demands the test on another consort's child (honest, or with oil = a frame-up) */
@@ -409,13 +424,13 @@ function rtNgNpcCards(){const A=[];if(S.out)return A;for(const v of liveRivals(t
   A.push(rtCard({id:"ngn_"+v.id,n:`Tâu xin nghiệm thân ${k.name}`,t:`Ngươi nắm ${ev} chứng cứ tội tư thông về ${rtVn(v)}.`,art:RT_ART.con,k:BAL.route.k.ngn_,need:[[`chứng cứ tội tư thông về ${v.name} (có ${kitNeed(ev,ne)})`,ev>=ne]],x:"mở buổi trích huyết nghiệm thân (chọn cách ở bước sau)",kem:"máu hòa thì ngươi mang tội vu cáo",go:()=>rtPush("rtNgNpc",{v:v.id,k:k.name})}));break}
  return A}
 PEND.rtNgNpc=pp=>{const v=RV(pp.v);const k=v&&(v.kids||[]).find(x=>x.name===pp.k&&x.alive);if(!v||!k)return null;const oF=rtMgO(4);
- const N=BAL.ngh;const fin=(shown)=>{k.tfOk=1;if(shown){apply(BAL.route.demandFail);oanAdd(v,S,N.accOan);punish(S,"vu cáo phi tần",N.accPun);log(`<span class="r">Máu hòa. ${v.name} quỳ khóc kêu oan; ngươi mang tội vu cáo.</span>`)}
+ const N=BAL.ngh;const fin=(shown,oiled)=>{k.tfOk=1;if(shown){log(`<span class="r">Máu hòa. ${rtVn(v)} quỳ khóc kêu oan.</span>`);rtNgBack(S,v,!!oiled)/* E2-BACKLASH-PARITY: the one backlash (oiled: N16 #13 swap branch passes true) */}
   else{apply(BAL.route.demandWin);k.alive=false;dieMk(k,"gone");k.gone=1;const lov=k.tf&&manById(k.tf);if(lov){lov.alive=false;dieMk(lov,"crime")}log(`<span class="r">Máu ${k.name} không hòa. ${rtVn(v)} bị trị tội.</span>`);if(roll(BAL.route.ngDeath))deathSentence(v,"con không phải cốt nhục hoàng gia");else punCold(v,"phe","con không phải cốt nhục hoàng gia",null,true)}};
  const alum=!!k.tf&&((v.tamco||0)>=N.alumTc||roll(BAL.route.npcAlum));
  return{ti:"Tâu xin nghiệm thân",t:`<p>Ngươi quỳ trước Hoàng thượng, tâu rằng ${k.name} không phải cốt nhục hoàng gia, xin trích huyết nghiệm thân.</p>`,stage:[v,k],headArt:{src:RT_ART.con,label:"Nghiệm thân"},o:[
-  rtOpt("Nghiệm ngay thẳng",{},`${word(cl(35+(typeof evG==="function"?evG(S,v):0)*8,10,80))} · thành: Danh +${BAL.route.demandWin.danh} · máu không hòa · ${v.name} rước họa vào thân · hỏng: máu hòa — ngươi mang tội vu cáo (${sgStat(BAL.route.demandFail.sung)}, Danh ${BAL.route.demandFail.danh}) · kèm: nàng cũng có thể động tay vào bát`,()=>{rtStat("ng_demand");try{if(typeof cv2NgMom==="function")cv2NgMom(v,k,false)/* r5 (RV-E2-53 1): the mother's «Đổi bát» door at this test (a clean bowl: nothing to void here) */}catch(e){}const sh=alum?true:!k.tf;rtNgScene(sh,k.name,()=>{fin(sh);rtAfter()})}),
+  rtOpt("Nghiệm ngay thẳng",{},`${word(cl(35+(typeof evG==="function"?evG(S,v):0)*8,10,80))} · thành: Danh +${BAL.route.demandWin.danh} · máu không hòa · ${v.name} rước họa vào thân · hỏng: máu hòa — ngươi mang tội vu cáo (${sgStat(BAL.ngh.back.sung)}, Danh ${balSg(BAL.ngh.back.danh)}, ${v.name}: oán +${BAL.ngh.back.oan}, ngươi oán ${v.name} +${BAL.ngh.back.oanAcc}, ${BAL.ngh.back.pun>=2?"tội nặng, có thể bị giáng":"cấm túc"}) · kèm: nàng cũng có thể động tay vào bát`,()=>{rtStat("ng_demand");try{if(typeof cv2NgMom==="function")cv2NgMom(v,k,false)/* r5 (RV-E2-53 1): the mother's «Đổi bát» door at this test (a clean bowl: nothing to void here) */}catch(e){}const sh=alum?true:!k.tf;rtNgScene(sh,k.name,()=>{fin(sh);rtAfter()})}),
   rtOpt("Sai người nhỏ dầu vào bát",{...BAL.route.frame},rtX(oF,`máu không hòa dù ${k.name} là con ai · ${v.name} rước họa vào thân`,"bị bắt quả tang gian lận · ngươi bị trị tội","vu oan người vô tội là ác nghiệp, mẹ đứa trẻ cũng có thể sai người đổi bát"/* r5 (law 3 before): the mother's «Đổi bát» card is a real road on her side */),()=>{rtStat("ng_frame");rtNgSleight("oil",4,ok=>{if(ok){let sw=null;try{if(typeof cv2NgMom==="function")sw=cv2NgMom(v,k,true)}catch(e){}if(sw&&sw.line)log(`<span class="${sw.swap?"r":"g"}">${sw.line}</span>`);
-   if(sw&&sw.swap){const sh=alum?true:!k.tf;rtNgScene(sh,k.name,()=>{fin(sh);rtAfter()});return}/* r5 (RV-E2-53 1, law 1): the mother's «Đổi bát» card swaps her oiled bowl for clean water — the truth decides (her alum untouched) */
+   if(sw&&sw.swap){const sh=alum?true:!k.tf;rtNgScene(sh,k.name,()=>{fin(sh,true);rtAfter()});return}/* r5 (RV-E2-53 1, law 1): the mother's «Đổi bát» card swaps her oiled bowl for clean water — the truth decides (her alum untouched) */
    if(!k.tf)rtEnd("ng_vu");rtNgScene(false,k.name,()=>{fin(false);rtAfter()})}else{k.tfOk=1;oanAdd(v,S,BAL.route.oan.frame);fall(S,"gian lận khi trích huyết nghiệm thân",null,"nang");rtAfter()}})}),
   rtOpt("Thôi",{},rtX(100,"không tâu nữa","",""),()=>{})]}};
 RT_END.ng_vu=["tt","Vu oan người khác qua bát nước"];

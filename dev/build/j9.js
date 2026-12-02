@@ -73,7 +73,7 @@ function hostility(v,t){return oan(v,t)+Math.max(0,-aff(v,t))/2+(t===S?v.ghen/2:
 /* houses: Phi and above head a palace; lower consorts live under a head. Same house: cannot harm or win over each other */
 function houseOf(p){if(rkOf(p)>=PAL_HEAD)return key(p);const h=p.resHead!=null?byKey(p.resHead):null;/* one lookup (perf, review ag-all-2 r2 B5) */return h&&(h===S?S.rank>=PAL_HEAD:h.alive&&!h.out&&rkOf(h)>=PAL_HEAD)?p.resHead:key(p)}
 function sameHouse(a,b){return a!==b&&houseOf(a)===houseOf(b)}
-function assignHouses(){const heads=consorts().filter(p=>rkOf(p)>=PAL_HEAD);for(const p of consorts()){if(rkOf(p)>=PAL_HEAD){p.resHead=null;continue}if(houseOf(p)!==key(p))continue;p.resHead=heads.length&&roll(70)?key(pick(heads.filter(h=>h!==p))||p):null}}
+function assignHouses(){const heads=consorts().filter(p=>rkOf(p)>=PAL_HEAD);for(const p of consorts()){if(rkOf(p)>=PAL_HEAD){p.resHead=null;continue}if(houseOf(p)!==key(p))continue;p.resHead=heads.length&&roll(BAL.odb.j9.rlResHead)?key(pick(heads.filter(h=>h!==p))||p):null}}
 
 /* where everyone is this tuần: by role, trait, season and time of month */
 function palaceOf(p){if(p===S)return"home";if(p.queen)return"kn";const h=byKey(houseOf(p));return h===S?"home":"r"+(h?h.id:p.id)}/* 2d3: the house head gone (died / out) → her own palace, never a crash (knStaff flake in agent_check / ag-rd) */
@@ -152,7 +152,7 @@ function topicOpts(v){const f=chatF(v),g=n=>Math.max(1,Math.round(n*f)),third=li
  const same=sameHouse(S,v);
  /* AG-ALL-2e: the four talk topics are built ONCE by P3T.<k>(speaker, listener) (jagacts3) — her talk and an NPC↔NPC talk run the same card */
  const TK=BAL.talk;A.push(P3T.health(S,v));A.push(P3T.praise(S,v));if(third&&aff(v,third)<0)A.push(P3T.gossip(S,v,third));/* E-GAIN3-LIVE law 3 + law 1: offered only when the listener dislikes the one talked of (the NPC speaker's gate, jagacts3 cx3 talkGossip); else it was cost-only («nàng quý ngươi −», may be told on) and the one-tap «Trò chuyện» door showed that loss as Được */A.push(P3T.secret(S,v));
- A.push({n:"Nhờ giúp đỡ",o:100,inner:1,x:typeof rcvWord==="function"?`${rcvWord(v,S)} · nàng có thể giúp hết lòng, làm qua loa, từ chối, hoặc đem chuyện đi mách`:"",run:()=>{chatMark(v);return helpAsk(S,v).r}});
+ A.push({n:"Nhờ giúp đỡ",o:100,inner:1,x:typeof rcvWord==="function"?`${rcvWord(v,S)} · nàng có thể giúp hết lòng, làm qua loa, từ chối, hoặc đem chuyện đi mách`:"",kem:typeof rcvSabKem==="function"?rcvSabKem(v):""/* EV-FACE-RESCAN-3 + EV-FACE-C-FIX: the «mách» Danh piece on the kit Kèm row (o.kem) */,run:()=>{chatMark(v);return helpAsk(S,v).r}});
  const foe=liveRivals(true).filter(x=>x!==v&&oan(x,v)>=netTh(x,"act"))[0];
  A.push({n:"Cảnh báo nàng",o:100,x:foe?`có kẻ đang oán nàng: nàng ${pvQuy(v,g(TK.warn.hit),"quý ngươi")}`:`không có căn cứ: nàng quý ngươi ${affSg(v,S,-TK.warn.miss)}`,run:()=>{chatMark(v);if(foe){const d=affGot(v,S,()=>affAdd(v,S,g(TK.warn.hit)));oanAdd(v,foe,TK.warn.oan);return `Ngươi nhắc ${v.name} coi chừng ${foe.name}. Nàng quý ngươi ${affTxt(d)}.`}const d=affGot(v,S,()=>affAdd(v,S,-TK.warn.miss));return `${v.name} nghi ngươi gây chia rẽ. Nàng quý ngươi ${affTxt(d)}.`}});
  if(oan(v,S)>0){A.push({n:"Tạ lỗi",o:100,c:{danh:-1},x:`thành: oán ${balSg(spSee("oan",BAL.eff.j9.run_8))}`,run:()=>{chatMark(v);if(!netForgive(v,S))return netRefused(S,v,"hạ mình tạ lỗi với")+".";const d=oanGot(v,S,()=>oanAdd(v,S,BAL.eff.j9.run_8));return `Ngươi hạ mình tạ lỗi. ${v.name} oán ${affTxt(d)}.`}});
@@ -163,7 +163,7 @@ function topicOpts(v){const f=chatF(v),g=n=>Math.max(1,Math.round(n*f)),third=li
 /* harms that need the place: food served, the lotus pond, her palace while she is away, overhearing */
 const FOOD=["kn","tn","home","dtd"];
 function placeHarms(v,k){const H=[];if(sameHouse(S,v))return H;
- const act=(key2,n,x)=>{const a=ACT[key2];if(a&&a.ok(S,v))H.push({n,o:a.o?actOdds(S,v,key2):100,act:1,x:[a.x||"",fmt(a.c)].filter(Boolean).join(" · "),run:()=>runAct(S,v,key2)})};
+ const act=(key2,n,x)=>{const a=ACT[key2];if(a&&a.ok(S,v))H.push({n,o:a.o?actOdds(S,v,key2):100,act:1,x:[a.x||"",fmt((typeof actCSee==="function"?actCSee(key2,a.c):a.c))].filter(Boolean).join(" · "),run:()=>runAct(S,v,key2)})};
  act("spy","Dò la");act("rumor","Tung tin đồn");
  if(FOOD.includes(k)||k[0]==="r"){act("poison","Bỏ độc vào trà nàng");act("musk","Bỏ xạ hương vào thuốc nàng")}
  if(k==="vuon"){H.push({n:"Đẩy nàng xuống hồ sen",o:odA(S,40+S.tamco/4),act:1,x:`Đức ${balSg(BAL.eff.j9.ducPushPond)} · lộ: bị phạt`,run:()=>pushPond(S,v)});act("pond","Đẩy con nàng xuống hồ")}
@@ -173,7 +173,7 @@ function placeHarms(v,k){const H=[];if(sameHouse(S,v))return H;
 function pushPond(a,t){ap(a,{duc:BAL.eff.j9.ducPushPond});a.schemes=(a.schemes||0)+1;const c=caught(a,t,false,"đẩy "+NM(t)+" xuống hồ sen");if(c)return c;
  if(aRoll(odA(a,40+a.tamco/4),a)){ap(t,{suc:-25});if(t.preg&&!t.fake&&roll(BAL.gthai.pond[typeof gtOn==="function"?gtOn(t):0])){t.preg=0;t.hidden=false}/* E-N3-THAI: BAL.gthai.pond[guard tier] (was a typed 60) */relAdd(a,t,BAL.eff.j9.pushPond);return (t===S?"<span class=\"r\">Ngươi bị đẩy xuống hồ sen</span>":`${t.name} trượt chân rơi xuống hồ sen`)+`, ướt sũng, nhiễm lạnh. Sức ${balSg(BAL.eff.j9.pushPond_2)}${t.preg===0?"":""}. `+dieIf(t,"nhiễm lạnh mà mất")}
  ap(a,{danh:-8});relAdd(a,t,BAL.eff.j9.pushPond_2);convict(a,t.queen||(typeof queenP==="function"&&queenP()===t)?"xô Hoàng hậu xuống hồ sen":"xô ngã phi tần","pushp",t,2);return `<span class="r">${NMc(a)} xô ${NM(t)} bị người thấy.</span> `}
-function trip(a,t){ap(a,{duc:-BAL.actDuc.trip});if(aRoll(odA(a,50+a.tamco/5),a)){ap(t,{danh:BAL.eff.j9.danhTrip});let r=`${NMc(t)} vấp ngã giữa chốn đông người. Danh ${balSg(BAL.eff.j9.danhTrip)}. `;if(t.preg&&!t.fake&&roll(BAL.gthai.trip[typeof gtOn==="function"?gtOn(t):0])){/* E2-N3-THAI-3 (law 4/11, RV-E2-9 FAIL 3): BAL.gthai.trip[guard tier] (was a typed 25), as its pond twin */t.preg=0;t.hidden=false;ap(t,{suc:-15});r+=`<span class="r">${NMc(t)} động thai.</span> `}relAdd(a,t,BAL.eff.j9.trip);return r}
+function trip(a,t){ap(a,{duc:-BAL.actDuc.trip});if(aRoll(odA(a,50+a.tamco/5),a)){ap(t,{danh:BAL.eff.j9.danhTrip});let r=lwOf(t,`${NMc(t)} vấp ngã giữa chốn đông người. Danh ${balSg(BAL.eff.j9.danhTrip)}. `);if(t.preg&&!t.fake&&roll(BAL.gthai.trip[typeof gtOn==="function"?gtOn(t):0])){/* E2-N3-THAI-3 (law 4/11, RV-E2-9 FAIL 3): BAL.gthai.trip[guard tier] (was a typed 25), as its pond twin */t.preg=0;t.hidden=false;ap(t,{suc:-15});r+=`<span class="r">${NMc(t)} động thai.</span> `}relAdd(a,t,BAL.eff.j9.trip);return r}
  relAdd(a,t,BAL.eff.j9.trip_2);evA(t,a,BAL.eff.j9.evTrip);return `${NMc(t)} thấy rõ ${NM(a)} ngáng chân. `}
 function overhear(k){const here=liveRivals(true).filter(v=>whereOf(v)===k);if(here.length<2)return"";const v=pick(here);if(aRoll(od(BAL.ag.wit.hear+eyes(S)*BAL.ag.wit.mat))){return evA(S,v,BAL.eff.j9.evOverhear)?`Ngươi nghe lén ${v.name} nói chuyện: chứng cứ ${balSg(BAL.eff.j9.evOverhear)}.`:`Ngươi nghe lén ${v.name} nói chuyện: không có gì sai trái, chỉ biết ${harmTxt(v)}.`}return "Không nghe được gì."}
 

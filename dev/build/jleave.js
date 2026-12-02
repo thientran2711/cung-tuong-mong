@@ -75,7 +75,7 @@ const LPV_MID={
  bao:["{m} nóng tính; uống rượu vào là đập bát, mắng ngươi là đồ bỏ của hoàng gia.","Lời qua tiếng lại thành roi vọt; ngươi giấu vết bầm dưới ống tay áo dài.","{m} thù dai: chuyện ngươi từng là người của Hoàng thượng, chàng nhắc mãi không thôi."],
  lanh:["{m} đối với ngươi trọn lễ mà không trọn tình; hai người ăn chung mâm, nói với nhau dăm câu.","{m} vùi mình vào sách vở và việc quan; ngươi giữ nhà, giữ một sự yên ổn lạnh lẽo.","Chàng chưa từng phụ ngươi, cũng chưa từng nói một lời thương."],
  /* no partner: her own road */
- none:["Mấy năm sau, bà mối đến; ngươi lấy một người thợ hiền lành trong vùng.","Ngươi không lấy ai; cửa nhà quạnh quẽ mà yên.","Ngươi dạy chữ, dạy thêu cho con gái trong vùng; người ta gọi ngươi là cô giáo trong cung ra."]};
+ none:["Mấy năm sau, bà mối đến; ngươi lấy một người thợ hiền lành trong vùng.","Ngươi không lấy ai; cửa nhà quạnh quẽ mà yên.","Ngươi dạy chữ, dạy thêu cho con gái trong vùng; người ta gọi ngươi là nữ sư từ trong cung ra."]};
 const LPV_MID_K={phu:["Con dâu hiếu thuận, giữ lễ thần hôn định tỉnh với ngươi đến cuối đời.","Con trai ngươi làm một vị vương nhàn tản, không tranh với tân đế; nhà ấy yên.","Có năm tân đế nghi kỵ các vương, phủ con ngươi đóng cửa cả mùa đông; rồi mọi chuyện cũng qua."],tu:["Ngươi giữ giới suốt đời; có năm trụ trì cho ngươi giảng kinh cho tín nữ.","Sư bà dạy ngươi bốc thuốc; dân quanh chùa nhớ ơn một ni cô ít lời.","Có đêm ngươi nghe tiếng trống từ kinh thành vọng về, rồi lại cúi đầu niệm Phật."],
  vuong:["Triều thần cố quốc nể ngươi vì ngươi hiểu lòng Đại Hy.","Ngươi mở trường dạy chữ Hán, cho con gái quan lại được học như con trai."]};
 const LPV_KIDS0=["Ngươi không có thêm con.","Cả đời ngươi không sinh nở thêm lần nào.","Nhà vắng tiếng trẻ."];
