@@ -34,7 +34,10 @@ const out=o=>console.log(JSON.stringify(o));
      /* r2 (B-KIT-D-6, JOB H): since the tiered choices (START_CORE law 2: one act = Nhẹ · Vừa · Nặng) a tap on most act cards opens its tier frame first; the tour
         waits for the act's result (its card steps aside while the frame is up) — the player then taps a tier: the test does the same (real tap, first tier) */
      if(!await until(p,()=>KTUT_STEPS[KTUT.step].id!=='thu',2500)){const ob=await p.$('#modal:not([hidden]) .opts button.ka.kopt');if(ob){out({TAG,tierFrame:await p.evaluate(()=>Q[0]&&Q[0].t)});await ob.click()}}
-     if(!await until(p,()=>KTUT_STEPS[KTUT.step].id!=='thu',20000))fail('try step: the tour did not go on after the act',{q:await p.evaluate(()=>Q.map(m=>m.t))});continue}
+     /* B-NEWLIFE-4: a random card (e.g. «Có khách tới thăm», «Việc tháng») can arrive over the tour after the act; the tour waits behind it (KTUT.busy) — tap it away like a player */
+     for(let t0=Date.now(),adv=false;Date.now()-t0<20000&&!adv;){adv=await p.evaluate(()=>KTUT_STEPS[KTUT.step].id!=='thu').catch(()=>false);if(adv)break;
+      await p.evaluate(()=>{const M=document.getElementById('modal');if((!M||M.hidden)&&!document.querySelector('.kmov,.kmend'))return;const B=[...document.querySelectorAll('#modal button,.kmov button,.kmend button')].filter(x=>x.getClientRects().length&&!x.dataset.ktut);const b=B.find(x=>/^(Nhận việc|Tiếp|Đóng|Thôi|Xong|Mặc kệ)/.test((x.textContent||'').trim()))||B.find(x=>/kopt|ka/.test(x.className));if(b)b.click()}).catch(()=>{});await p.waitForTimeout(200)}
+     if(!await p.evaluate(()=>KTUT_STEPS[KTUT.step].id!=='thu'))fail('try step: the tour did not go on after the act',{q:await p.evaluate(()=>Q.map(m=>m.t)),btns:await p.evaluate(()=>[...document.querySelectorAll('#modal button')].filter(x=>x.getClientRects().length).map(x=>(x.dataset.tgo||x.textContent).replace(/\s+/g,' ').slice(0,30)))});continue}
    if(m.id==='chao'){/* the 4 intro pages "Game này chơi gì" */for(let pg=1;pg<=4;pg++){const s2=await metrics(p);await shot(p,'00-intro-'+pg);out({TAG,intro:pg,sub:s2.sub,inView:s2.inView,cut:s2.cut});if(!s2.inView)fail('intro page out of view',{pg});
      if(!new RegExp('trang '+pg+'/4').test(s2.sub||''))fail('intro page number',{pg,sub:s2.sub});if(pg<4){await p.evaluate(()=>document.querySelector('#ktut [data-ktut=next]').click());await p.waitForTimeout(900)}}}
    const st=m.step;await p.evaluate(()=>{const b=document.querySelector('#ktut [data-ktut=next]');if(b)b.click()});
@@ -63,7 +66,9 @@ const out=o=>console.log(JSON.stringify(o));
  if(modes.includes('replay')){const p=await page(true);await p.evaluate(()=>{localStorage.setItem('hclh-tut',JSON.stringify({tour:'done',asked:1,seen:{}}));KTUT.rec.tour='done';KTUT.rec.asked=1});await newLife(p,1);await p.waitForTimeout(1500);
   if(await p.evaluate(()=>KTUT.on))fail('tour restarted after done');
   await p.evaluate(()=>document.getElementById('menu').click());await until(p,()=>!!document.querySelector('#modal .ktutb'),8000);await p.waitForTimeout(800);await shot(p,'menu-xem-lai');
-  await p.evaluate(()=>document.querySelector('#modal .ktutb').click());const ok=await until(p,()=>KTUT.on&&!document.getElementById('ktut').hidden,15000);await p.waitForTimeout(1200);await shot(p,'replay-1');
+  await p.evaluate(()=>document.querySelector('#modal .ktutb').click());/* B-NEWLIFE-4: the STORY-SPINE «Việc tháng» card (jss.js) is pushed after the opening pass; the tour waits behind a card like for a player, who taps «Nhận việc» first */
+  let ok=false;for(let t0=Date.now();Date.now()-t0<15000&&!ok;){ok=await p.evaluate(()=>KTUT.on&&!document.getElementById('ktut').hidden).catch(()=>false);if(ok)break;
+   await p.evaluate(()=>{const M=document.getElementById('modal');if(!M||M.hidden||KTUT.on)return;const b=[...M.querySelectorAll('button')].find(x=>/^Nhận việc/.test((x.textContent||'').trim())&&x.getClientRects().length);if(b)b.click()}).catch(()=>{});await p.waitForTimeout(150)}await p.waitForTimeout(1200);await shot(p,'replay-1');
   out({TAG,replay:ok});if(!ok){fail('replay',await p.evaluate(()=>({on:KTUT.on,replay:KTUT.replay,busy:KTUT.busy(),q:Q.map(m=>m.t||(m.kit&&m.kit.title)),title:!document.getElementById('title').hidden,modal:!document.getElementById('modal').hidden,mcls:document.getElementById('modal').className,S:!!S})));await shot(p,'replay-fail')}
   /* Thiết lập switch */
   await p.evaluate(()=>document.querySelector('#ktut [data-ktut=skip]').click());await p.evaluate(()=>document.getElementById('menu').click());await p.waitForTimeout(1200);
@@ -76,7 +81,8 @@ const out=o=>console.log(JSON.stringify(o));
   await p.reload({waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof deser==='function',null,{timeout:300000});await p.waitForTimeout(1500);
   await p.evaluate(()=>{const k=document.getElementById('kload');if(k)k.remove();localStorage.setItem('hclh-tut-test','1');const g=document.querySelector('#modal .kpmenu [data-tgo="slots"]');if(g)g.click()});
   /* the real player path: the sổ list renders after the opener, then "Tiếp tục kiếp này" (j6 data-load) loads it AND clears quiet; no deser() shortcut (it left quiet on, so jtut botOff() never reached askOnce) */
-  if(!await until(p,()=>!!document.querySelector('#modal [data-load]'),15000)){fail('old sổ: no [data-load] in the sổ list');await shot(p,'old-fail');await b.close();process.exit(1)}
+  /* B-NEWLIFE-4: the menu tap can land before the opener is ready — a player taps again */for(let rt=0;rt<3&&!await until(p,()=>!!document.querySelector('#modal [data-load]'),5000);rt++)await p.evaluate(()=>{const g=document.querySelector('#modal .kpmenu [data-tgo="slots"]');if(g)g.click()});
+  if(!await until(p,()=>!!document.querySelector('#modal [data-load]'),5000)){fail('old sổ: no [data-load] in the sổ list',await p.evaluate(()=>({title:!document.getElementById('title').hidden,mh:document.getElementById('modal').hidden,q:Q.map(m=>m.t||(m.kit&&m.kit.title)),btns:[...document.querySelectorAll('#modal button')].map(x=>(x.dataset.tgo||x.textContent).slice(0,14))})));await shot(p,'old-fail');await b.close();process.exit(1)}
   await p.evaluate(()=>document.querySelector('#modal [data-load]').click());
   /* the load queues the buổi's cards (Q); jtut waits while a dialog is up (busy()), so the player taps them away first, like a real one */
   /* the cards arrive a moment after the load (Q empty at the click), so keep tapping until the ask shows or 25 s pass */
