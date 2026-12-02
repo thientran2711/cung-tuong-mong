@@ -96,3 +96,13 @@ Merge on LIVE bd4e5a98 = **review/kit-ka-eftag-rv12 943fa357** (built-only confl
 | one-core-guard · kit-std-scan REPORT_ONLY | — | PASS · PASS |
 Laws 9 / 11 (the one tagger now reaches every info row) ✔; no visual change outside nowrap of stat units.
 ### VERDICT: ★ PASS → LB-1: LAND READY review/kit-ka-eftag-rv12 943fa357 (land before guard-live F, keeper note)
+
+## REVIEW 9 — KIT-MG-BACK review/kit-mg-back 1e730c39 (B-KIT-D-5 JOB D; KEEPER OK 20; B-QC-2 QC PASS)
+KIT CHECK: extends the one park rule KIT 32.10a → 32.10b in jk4 kitDialogOpen (#ov open, also while veiled = a dialog) + one CSS line (body:has(#ov:not([hidden])) #kdaytc parked); KIT.md 32.10b; no new part. Tests: dev/test/mg-layer-scan.js (new), mg-back + lib/s-ambient.js (ONE ambient list, PK-4 folded).
+Merge on LIVE bd4e5a98 = **review/kit-mg-back-rv12 e875875c** (built-only conflict → rebuilt).
+| check | LIVE bd4e5a98 | rv12 |
+|---|---|---|
+| mg-layer-scan Fold / iPad (5 mini-game kinds × floating layers, ✕ top at its centre) | 13 / 40 covered · 13 / 40 | 0 / 40 · 0 / 40, page errors 0 |
+| mg-back Fold / iPad | — | PASS 12/12 · PASS 12/12 |
+LOOK (my iPad shot): «Thử tay: Đàn · hồi 1/5» frame whole, ✕ free at the top right, no result card / day-title over it ✔. Laws 9 / 11 (every mini-game kind × every floating layer) / 12 ✔.
+### VERDICT: ★ PASS → LB-1: LAND READY review/kit-mg-back-rv12 e875875c
