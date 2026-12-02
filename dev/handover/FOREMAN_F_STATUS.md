@@ -797,3 +797,4 @@ RV READY review/f-giftpick c69b2b82 BIG
   E2: N22 (1)(5) end card + theo HT · EVENT-SHORT-NAMES · bundle 4 (LE-3).
   C: ACT-ART pictures + END-DIR-ART + N23 toilette room — C uploads the mock-stage images to CDN (C boxes reach it) and E2/B wire the room after the LOOK; C-LOOK-1 every LOOK gate.
   MAIN: N25 ledger (worker running), landing every READY, 8 AM report. N24 DONE (tour sent 01/12).
+- (02/12 02:16Z) F c5 QUEUE: F-RV10 PASS f-g4-hyg-2 → review/f-g4-hyg-2-rv 0ead7dfd (FF of LIVE ba9c62c8; REPLACES f-g4-hyg-rv 1be40571 as one unit; qc alone QUICKCHECK PASS · open 2532 ms · old save ok · G4 96-noise-hygiene PASS; report reports/f-g4-hyg-rv.md addendum). F landing order now: (1) f-pnum-2-rv 726c4b1c ★ READY in flight · (2) f-psync-rv2 (qc F-QC2; re-restack after 1) · (3) f-g4-hyg-2-rv (clears G4 for every lane) · (4) f-redtests-rv · (5) f-n22-omen-rv · (6) f-odds-ladder-rv · (7) f-odds-typed-rv (+odb-sweep). F-RV10 near its context line → idle, no new work.
