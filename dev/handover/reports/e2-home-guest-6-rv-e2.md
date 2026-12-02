@@ -5,7 +5,7 @@ PRIORITY #1 CHECK: OD home-guest rulings (FOREMAN E2 17:55Z O1 «a guest's deed 
 KIT CHECK: reuses kitPanel «Sáng nay» (K-SANG-NAY: sections, own button / kit ✕), the Q event card + kit hand + ✓ (kpk-gob), jagent agSeekCard «Người bên cạnh» (LIVE), log line. dev/kit/KIT_CHECKLIST.md lines touched: none new. kit-std-scan (quickcheck hook 96, Fold + iPad): **total 0 (baseline 28)** on 62035b00 and 0ecb637c. No CSS / frame / chip / button in the diff (jhguest.js + jsangnay.js logic only).
 Size: BIG (rules / time / save state). Rv branch: **review/e2-home-guest-6-rv-e2 0ecb637c** = fe988063 + LIVE 7b45d484 (merge 62035b00) + LIVE 48a27e70 (merge 0ecb637c); both merges built-only conflicts (index.html / sw.js), no overlap with jhguest / jsangnay; site rebuilt. Descendant of origin/main 48a27e70 (FF-able). No fix of mine in game code.
 
-## VERDICT: PASS 0ecb637c ★ LAND READY
+## VERDICT: PASS 261cd6d3 ★ LAND READY (= 0ecb637c + LIVE fd1d6205, built-only merge; r6 26/26 + gate 42/42 re-run on it)
 
 ## 1. O1 — the guest's deed never lands without her choice (jhguest hgReg r6 15, hgDeedOf / hgDeedOff, agShNpc wrap)
 Code read: a deed card (tagged `__hgDeed` at agScene birth) is re-claimed only when her visit card of the buổi is ANSWERED and she was received; turned away (st «out») → hgDeedOff(tell) drops the pend + clears her later rows (as agShDecl) + one log line; visit card still OPEN → deed dropped silently (she already stands at the door on that card). The pre-r6 hole («second» → withdrawn but the deed still landed) is closed for deed cards; the agShOn-off path (deed landed at birth) now logs the withdrawn card's result (law 3 after).
