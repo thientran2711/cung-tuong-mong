@@ -41,3 +41,4 @@ Merge on LIVE c9f2eca8 (LIVE moved 6c72039e → c9f2eca8 = K-EF-NBSP during the 
 LOOK: B-RV-14 draft LOOKs stand (code delta unchanged): Hát «Giữ ngón tay: lên giọng · buông: xuống giọng» = kit pill, readable over the stage picture (LIVE bare ink text lost); Cắm hoa «Chọn hoa đúng mùa trong khung cửa» = kit pill.
 Laws touched: 7 (words unchanged) ✔ · 9 (one kit guiding line) ✔ · 11 (whole word-test family on one rule) ✔ · 12 (Fold + iPad) ✔.
 ### VERDICT: ★ PASS → LAND READY review/kit-mg-guide-rv16 62168d06 (ancestor = LIVE c9f2eca8) → FOREMAN B c3 + LB-1.
+(REVIEW 8 re-land: LIVE moved to c9f2eca8 → LAND READY is now review/test-coop-making-ring-rv16b 902228b9 (FF of c9f2eca8, test-only, same 2-file delta); a35453c9 superseded.)
