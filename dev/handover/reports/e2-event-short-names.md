@@ -74,3 +74,35 @@ Names that equal the first words of the line: 275 of 1522 (most are short acts t
 - Ghi tên dưới bút hiệu, không lộ mặt → **Ghi bút hiệu**
 - Tự ra cửa thành đón mẹ → **Ra cửa thành đón**
 - Xin Hoàng hậu nói với Hoàng thượng một lời → **Xin Hoàng hậu nói**
+
+## § SAMPLE P3 (30 random pairs, full → short; E2-SN-P3, review/e2-event-short-names-p3)
+- Nhờ Hàn lâm viện giám định → «Nhờ Hàn lâm viện»
+- Gặp riêng {v}, đề nghị dàn xếp → «Gặp riêng dàn xếp»
+- Xin xem kỹ nét chữ → «Xin xem nét chữ»
+- Để nàng chép, theo dõi bản chép → «Để nàng chép thay»
+- Thưa thật: cha già rồi, cũng muốn nghỉ → «Thưa cha muốn nghỉ»
+- Kết giao với nhà tướng trẻ → «Kết giao tướng trẻ»
+- Đề nghị một lối giữa: chia quân → «Đề nghị chia quân»
+- Đóng cửa cung, không làm gì → «Đóng cửa cung»
+- Ngầm bắt tay Hoàng hậu → «Ngầm bắt tay Hậu»
+- Đề nghị họ ủng hộ cả hai → «Xin họ ủng hộ»
+- Đưa lão cung nữ về bên mình → «Đón lão về cung»
+- Để chúng chơi, mở lối làm hòa → «Để chúng làm hòa»
+- Cho người dò sổ ngựa của anh họ {v} → «Dò sổ ngựa»
+- Quỳ trước Dưỡng Tâm điện xin Hoàng thượng → «Quỳ cầu vua»
+- Để yên, giả như chưa biết → «Để yên chưa biết»
+- Khuyên {mis} tự đem nộp trước → «Khuyên tự nộp»
+- Lo bạc đút lót người coi Tân Giả khố → «Lo bạc đút lót»
+- Xin được trình bày trước → «Xin trình bày trước»
+- Xin ngài theo đúng phép → «Xin theo đúng phép»
+- Đỡ nàng ta dậy, hỏi ai sai → «Đỡ dậy hỏi han»
+- Cho người canh cửa cung {v} → «Canh cửa cung»
+- Trình danh mục: nửa kinh, nửa hạt giống trà → «Nửa kinh nửa trà»
+- Xin Hoàng hậu cho đối chất ngay → «Xin đối chất ngay»
+- Bảo y ở lại chùa, giữ hương đèn → «Bảo ở giữ đèn»
+- Từ chối: đao là hồi môn, không bán → «Khước từ»
+- Từ chối: thuế là thuế, chuộc là chuộc → «Khước từ»
+- Đưa y vào kinh làm người chứng → «Đưa vào làm chứng»
+- Đến Càn Ninh cung chúc mừng → «Đến cung chúc mừng»
+- Tự mở cửa cho khám xét → «Mở cửa cho khám»
+- Gửi quà tiễn công chúa → «Gửi quà tiễn»
