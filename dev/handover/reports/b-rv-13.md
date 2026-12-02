@@ -74,3 +74,18 @@ Merge on LIVE 0f13127a = **review/coop-thin-g-relive-rv13 82e15084** (assemble.p
 | UI tour: servant / court card (rankless-card-tour, Fold + iPad, LIVE vs branch) | same card both sides: «Giáo tập ma ma · Tống ma ma · Tống Quế Chi», kit figure frame, Giao thiệp 2/2 plaques Biếu / Hỏi chuyện, errs [] — no visible change (fix is internal, as the author said). Pre-existing, not this unit: iPad «Dạo này» line cut at the frame edge («… với nà»). |
 B-QC-2 (FOREMAN_B_STATUS L1597): QC PASS on review/qc-coop-thin-r3-m e884b3b3 (same merge), 18 hooks PASS, perf ≈ LIVE.
 ### VERDICT: ★ PASS → LB-1: LAND READY review/coop-thin-g-relive-rv13 82e15084. FOR LANDER: the co-op Worker must be deployed with the branch (THINMAX 13 + presence + ranges, coop/worker) at the same time as the site (author's land note, reports/b-coop-thing.md).
+
+## REVIEW 5 (partial, newlife chain) — batch1 791cd492 + b-newlife-faults cc73ff72 (B-NEWLIFE-1/2, B-KIT-D-6; test-only)
+Runs (LIVE = LIVE 0f13127a's own test copies on LIVE build; branch = batch1 tree; @1, http):
+| test | LIVE Fold / iPad | batch1 791cd492 Fold / iPad | cc73ff72 (on LIVE bd4e5a98) |
+|---|---|---|---|
+| word-clear-wit | 35/35 / 35/35 (author's «LIVE 19/24 FAIL» did not reproduce) | **1 of 3 Fold runs exit 1 «new-life pass NOT idle … stuck:true, title «Tiền truyện · Cung nữ tuyển vào cung · 4/4 | …»»**, 2 of 3 35/35; iPad 35/35 | = batch1 file |
+| modal-open-buoi | FAIL 1 / FAIL 1 | FAIL 1 / ALL PASS | = batch1 file |
+| tutorial | «tour did not start» / same | crash (Node error) both | **r2: fails 0 Fold + iPad** ✔ |
+| temper-perception | FAIL 4 | FAIL 4 (not claimed) | = batch1 |
+Finding for the chain (not yet a verdict): the shared pass now REPORTS a stuck boot (good, REVIEW 1), but on Fold it ends stuck on the opening's own «Tiền truyện · … 4/4» card about 1 run in 3 → the pass does not always recognise that card as the playable opening (selxDaysOn() false at that instant?) → flaky exit 1 in every migrated test. The tip (0e6453cb newLife) must show word-clear-wit Fold ×5 + tut-replay Fold ×5 with 0 stuck.
+
+## REVIEW 4b — coop W8 restack on LIVE bd4e5a98: review/coop-thin-g-relive-rv13b 3dfba227 (asked by LB-1; code owner B-COOP-N14-1 adopted it)
+= 82e15084 + merge LIVE bd4e5a98; the one logic conflict dev/build/j23.js: W8's artLessonGain(m,g) (F5 host callback) now reads LIVE law1-rolls roll(BAL.odb.j23.rlTop) / roll(BAL.odb.j23.rlTop_2) (jbal2 j23:{rlTop:30,rlTop_2:50} = the old 30/50, no number change); assemble union; rebuilt. FF of LIVE bd4e5a98.
+Gates on 3dfba227: f-odds-typed Fold+iPad PASS (static typed odds 0) · f-law1-rolls rc 0 · one-core-guard PASS · coop-thin-g level 13 swap 0 31/31 · B-QC-2 QC PASS (18 hooks, perf = LIVE, teacher-lesson probe ×300/device 0 errors / 0 NaN).
+### VERDICT: ★ PASS → LB-1: LAND READY review/coop-thin-g-relive-rv13b 3dfba227 (replaces 82e15084). Worker deploy (coop/worker THINMAX 13) = MAIN 221 go-live step.
