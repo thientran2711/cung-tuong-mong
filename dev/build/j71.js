@@ -327,7 +327,7 @@ function mFire7(force){const L=[];for(const k in MF7){const f=MF7[k];if(!force&&
 function npcMerit7(){const L=liveRivals(true).filter(present7);if(!L.length)return"";const mo=npcWhy("f7Merit",{L});if(!mo)return"";const v=mo.who;
  const ks=Object.keys(MF7).filter(k=>MF7[k].npc);let s="";for(const k of ks){try{s=MF7[k].npc(v)}catch(e){s=""}if(s)break}/* npc-purpose: the first deed the palace needs now (each checks its own need) */if(s){j7s().npc++;log(`Lập công: ${s}`)}return s}
 /* the bribe she took can come out (true risk shown on the choice) */
-function brbTick7(){const j=j7s();if(j.brb==null)return;if(S.turn-j.brb>12){j.brb=null;return}if(roll(25)){j.brb=null;apply({danh:BAL.rl.j71.danhBrbTick7});log(R7(`Chuyện ngươi nhận bạc bịt miệng kẻ tham ô bị lộ: Danh ${balSg(BAL.rl.j71.danhBrbTick7)}.`))}}
+function brbTick7(){const j=j7s();if(j.brb==null)return;if(S.turn-j.brb>12){j.brb=null;return}if(roll(BAL.odb.j71.rlBrbTick7)){j.brb=null;apply({danh:BAL.rl.j71.danhBrbTick7});log(R7(`Chuyện ngươi nhận bạc bịt miệng kẻ tham ô bị lộ: Danh ${balSg(BAL.rl.j71.danhBrbTick7)}.`))}}
 /* real realm events from j55 (floods, droughts, tribute envoys) ground the merit families */
 (function(){if(typeof moodMonth!=="function")return;const m0=moodMonth;moodMonth=function(){const r=m0.apply(this,arguments);try{if(S){const j=j7s();const t=String(r||"");if(/Lũ lụt ở Giang Nam/.test(t))j.dis={k:"lut",t:S.turn};else if(/Hạn hán miền bắc/.test(t))j.dis={k:"han",t:S.turn};if(/Sứ thần các nước vào triều cống/.test(t))j.cong7=S.turn}}catch(e){}return r}})();
 /* ---------- INVITATIONS (owner 11/14: no contest she did not choose): the tuần before a festival contest she gets an invitation

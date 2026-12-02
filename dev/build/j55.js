@@ -85,7 +85,7 @@ moodMonth=function(){const E=S.emp,T=trS();if(!T)return"";
  if(k==="mua"){T.kho=cl(T.kho+12,0,100);tdPowAdd("Hộ bộ",BAL.eff.j55.top);m=0;t=`Được mùa khắp nơi, Hoàng thượng vui vẻ. Kho lúa +12; nhà Hộ bộ thế lực ${balSg(BAL.eff.j55.top)}.`}
  else if(k==="cong"){T.bien=cl(T.bien+8,0,100);tdPowAdd("Lễ bộ",BAL.eff.j55.top_2);m=0;t=`Sứ thần các nước vào triều cống, ngài rất vui. Biên cương +8; nhà Lễ bộ đón sứ, thế lực ${balSg(BAL.eff.j55.top_2)}.`}
  else if(k==="hoi"){m=0;t="Ngày hội trong cung, ngài vui."}
- else if(k==="yen"){const lo=Math.min(T.bien,T.kho);m=lo<35?2:(lo>=72&&roll(40)?0:1);t=m===2?`Không có biến lớn, nhưng ${T.bien<T.kho?"biên cương còn bất ổn":"kho lúa còn vơi"}; ngài vẫn lo nghĩ.`:m===0?"Bốn bề yên ổn, kho lúa đầy, ngài thư thái.":""}
+ else if(k==="yen"){const lo=Math.min(T.bien,T.kho);m=lo<35?2:(lo>=72&&roll(BAL.odb.j55.rlTop)?0:1);t=m===2?`Không có biến lớn, nhưng ${T.bien<T.kho?"biên cương còn bất ổn":"kho lúa còn vơi"}; ngài vẫn lo nghĩ.`:m===0?"Bốn bề yên ổn, kho lúa đầy, ngài thư thái.":""}
  else if(k==="lut"||k==="han"){T.kho=cl(T.kho-18,0,100);const o=cl(35+HB.pow/3+HB.sk/3,10,90);const ok=roll(o);
   if(ok){T.kho=cl(T.kho+8,0,100);tdPowAdd("Hộ bộ",BAL.eff.j55.top_3);m=2;t=`${k==="lut"?"Lũ lụt ở Giang Nam":"Hạn hán miền bắc"}, Hoàng thượng phiền muộn. Hộ bộ thượng thư ${HB.name} mở kho cứu đói kịp thời: kho lúa -10, nhà Hộ bộ thế lực ${balSg(BAL.eff.j55.top_3)}.`}
   else{T.kho=cl(T.kho-6,0,100);tdPowAdd("Hộ bộ",BAL.eff.j55.top_4);m=T.kho<30?3:2;t=`${k==="lut"?"Lũ lụt ở Giang Nam":"Hạn hán miền bắc"}; cứu tế chậm trễ, dân đói. Kho lúa -24, nhà Hộ bộ thế lực ${balSg(BAL.eff.j55.top_4)}. ${m===3?"Ngài giận dữ.":"Ngài ăn ngủ không yên."}`}}
@@ -96,7 +96,7 @@ moodMonth=function(){const E=S.emp,T=trS();if(!T)return"";
  if(m<2&&Math.min(T.bien,T.kho)<25){m=2;t+=" Quốc khố, biên phòng đều nguy, ngài không vui nổi."}
  E.mood=m;if(t&&k!=="yen"&&k!=="hoi")tdNews(t.replace(/<[^>]+>/g,""));return t?`Tháng này: ${t} `:""};
 /* hard times: he comes to the harem less (the night simply passes for everyone) */
-(function(){const f0=flip;flip=function(){try{const T=S&&S.trieu;if(T&&tdOn()&&!(typeof empOn==="function"&&empOn())/* AG2: the crisis makes him busy (empBusy → BAL.ag.emp.summon) */&&Math.min(T.bien,T.kho)<30&&roll(30)){S.tonight=null;return}}catch(e){}return f0.apply(this,arguments)}})();
+(function(){const f0=flip;flip=function(){try{const T=S&&S.trieu;if(T&&tdOn()&&!(typeof empOn==="function"&&empOn())/* AG2: the crisis makes him busy (empBusy → BAL.ag.emp.summon) */&&Math.min(T.bien,T.kho)<30&&roll(BAL.odb.j55.rlTop_2)){S.tonight=null;return}}catch(e){}return f0.apply(this,arguments)}})();
 function tdCrisis(){const T=trS();return T&&Math.min(T.bien,T.kho)<30}
 
 /* ---------- seats: a minister who backs a consort adds weight; her own house through her father ---------- */
@@ -123,7 +123,7 @@ function tdSoMonth(force){const T=trS();if(!force&&(S.turn-T.soT<TD.soGap||!roll
   ev=`${TDOFF[sp]} ${h.name}${typeof minWhy==="function"?minWhy(h):""} đứng đầu bá quan. ${r}Nhà ${sp} thế lực ${won?"+4":"-3"}. `;tdNews(`${TDOFF[sp]} ${h.name} dâng sớ xin lập đích; ${won?"Hoàng thượng nghe theo":"Hoàng thượng chưa nghe"}.`)}
  else if(k==="imp"){const [cA,t]=imp;ev=tdImpeach(cA,t)}
  else if(k==="tuyen"){const c=(window.MINP&&MINP.k==="tuyen"&&ty.includes(MINP.c))?MINP.c:(npwPick(ty,c=>T.H[c].pow)||ty[0]);/* npc-purpose G2: the strongest house */const h=T.H[c];T.tyY=S.year;const o=cl(30+(h.pow-60)+(S.emp.mood<=1?10:-10),10,85);
-  if(roll(o)&&roomFor("consort")){const n=newRival(roll(70)?0:1);Object.assign(n,drawFace());n.age=BAL.ageMin+R(4);n.clan=c;n.dad=h.pow;rivals.push(n);try{palFix()}catch(e){}tdPowAdd(c,BAL.eff.j55.tdSoMonth_3);
+  if(roll(o)&&roomFor("consort")){const n=newRival(roll(BAL.odb.j55.rlN)?0:1);Object.assign(n,drawFace());n.age=BAL.ageMin+R(4);n.clan=c;n.dad=h.pow;rivals.push(n);try{palFix()}catch(e){}tdPowAdd(c,BAL.eff.j55.tdSoMonth_3);
    ev=`<b>Sớ xin tuyển tú:</b> ${TDOFF[c]} ${h.name}${typeof minWhy==="function"?minWhy(h):""} xin đưa con gái trong họ vào cung; Hoàng thượng chuẩn (cơ may: ${word(o)}). ${n.name} vào cung, phong ${RANKS[n.rank].n}, người nhà ${c}. `;tdNews(`${TDOFF[c]} ${h.name} đưa ${n.name}, người nhà ${c}, vào cung.`)}
   else{tdPowAdd(c,BAL.eff.j55.tdSoMonth_4);ev=`<b>Sớ xin tuyển tú:</b> ${TDOFF[c]} ${h.name}${typeof minWhy==="function"?minWhy(h):""} xin đưa con gái trong họ vào cung; Hoàng thượng gác lại (cơ may: ${word(o)}). Nhà ${c} thế lực ${balSg(BAL.eff.j55.tdSoMonth_4)}. `;tdNews(`${TDOFF[c]} ${h.name} xin đưa người nhà ${c} vào cung, bị gác lại.`)}}
  else if(k==="cc"){const p=(window.MINP&&MINP.k==="cc"&&cc.includes(MINP.t))?MINP.t:(npwPick(cc,p=>p.cc||0)||cc[0]);/* npc-purpose G2: the one who leaned on the court most */const by=typeof minBy==="function"?minBy("ngự sử"):"ngự sử",byN=typeof minNsName==="function"?minNsName("Ngự sử"):"Ngự sử";const o=cl(25+(p.cc||0)*10-(p.tamco||0)/5,10,80);
@@ -144,7 +144,7 @@ function tdPop(t,h,html){if(quiet||window.__bot)return;Q.push({t,who:pMin(h),h:h
 
 /* ---------- each month: house standing drifts, fathers follow their house, ministers' favour cools, NPCs meddle by traits ---------- */
 function tdMonth(){if(!tdOn())return"";const T=trS();let ev="";
- for(const c of CLANS){const h=T.H[c];if(S.month===1&&S.tuan===0)h.age=(h.age||50)+1;h.pow=cl(Math.round(h.pow+(50-h.pow)*.06+(roll(35)?R(5)-2:0)),0,100);
+ for(const c of CLANS){const h=T.H[c];if(S.month===1&&S.tuan===0)h.age=(h.age||50)+1;h.pow=cl(Math.round(h.pow+(50-h.pow)*.06+(roll(BAL.odb.j55.rlPow)?R(5)-2:0)),0,100);
   for(const k in h.af){const v=h.af[k];const d=nv(h,"afFade");h.af[k]=v>0?Math.max(0,v-d):Math.min(0,v+d);if(!h.af[k])delete h.af[k]}}
  for(const p of consorts()){const h=tdHeadOf(p);if(!h)continue;if(h.dadOf==="me"&&p===S){S.dad=h.pow;continue}p.dad=cl(Math.round((p.dad==null?h.pow:p.dad)+(h.pow-(p.dad==null?h.pow:p.dad))*.35+R(7)-3),0,100)}
  for(const p of consorts())if(p.cc&&S.turn-(p.ccT||0)>=4){p.cc--;p.ccT=S.turn}
@@ -154,10 +154,10 @@ function tdMonth(){if(!tdOn())return"";const T=trS();let ev="";
   /* npc-purpose G2: she picks the court act her own state calls for (grudge → leak / probe, too little backing → gift, low favour → ask her clan); the old odds roll only whether it is done this month */
   const TB=BAL.ag.why.g2b.td,H=v.bac>=60?CLANS.map(c=>T.H[c]).filter(h=>!tdBacks(h,v)&&h.c!==tdHouse(v)):[],pt=tg.length&&v.bac>=50?pickTarget(v):null;
   const ak=npwPick(["leak","gift","probe","ask"],k=>k==="leak"?(leakT&&v.bac>=BAL.bacFee.tdLeak?deG(v,leakT)*TB.deg+Math.max(0,hostility(v,leakT))*TB.host:0):k==="gift"?(H.length?TB.need-tdBackW(v)*TB.backW:0):k==="probe"?(pt&&tg.includes(pt)?Math.max(0,hostility(v,pt))*TB.host:0):(tdHouse(v)&&S.turn-(v.askT==null?-99:v.askT)>=3?TB.ask+Math.max(0,TB.sung0-(v.sung||0))*TB.askW:0));
-  if(ak==="leak"&&roll(22*w))r=tdLeak(v,leakT);
-  else if(ak==="gift"&&roll(3*w)){const h=npwPick(H,h=>h.pow);if(h)r=tdGift(v,h)}
-  else if(ak==="probe"&&roll(2*w))r=tdProbe(v,pt);
-  else if(ak==="ask"&&roll(2.5*w))r=tdAsk(v);
+  if(ak==="leak"&&roll(BAL.odb.j55.rmTdMonth*w))r=tdLeak(v,leakT);
+  else if(ak==="gift"&&roll(BAL.odb.j55.rmTdMonth_2*w)){const h=npwPick(H,h=>h.pow);if(h)r=tdGift(v,h)}
+  else if(ak==="probe"&&roll(BAL.odb.j55.rmTdMonth_3*w))r=tdProbe(v,pt);
+  else if(ak==="ask"&&roll(BAL.odb.j55.rmTdMonth_4*w))r=tdAsk(v);
   if(r){const pub=/[Nn]gự sử|bị cách chức|bị bác|Ngươi biết chuyện/.test(r);ev+=pub?r:seenNPC(v,v,r)||""}}
  ev+=tdKin();ev+=tdSoMonth();return ev}
 (function(){const m0=monthTick;monthTick=function(){let ev=m0.apply(this,arguments);try{if(!S.dead)ev=(ev||"")+(tdMonth()||"")}catch(e){console.error(e)}return ev}})();

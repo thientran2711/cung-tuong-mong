@@ -165,7 +165,7 @@ function loDo(kind,p,c){const C=LO.cost[kind]||{};if(C.bac)ap(p,{bac:-C.bac});co
  if(!roll(o))return kind==="ask"?"Hỏi cung nhân: không ai biết gì.":kind==="cct"?"Cung Chính ti ghi lại, chưa tra ra gì.":"Đối chiếu sổ Nội vụ phủ: sổ sách lộn xộn, không rõ.";
  let r="";const held=(c.st==="held"||c.st==="found")&&c.at;
  if(kind==="ask"){r=loEvAdd(c,p,c.cause==="srv"&&c.sv?`Hỏi cung nhân: ${c.sv} nhận lỡ tay cất nhầm ${nm}`:c.cause==="riv"?"Hỏi cung nhân: có kẻ lạ ra vào lúc vắng người":"Hỏi cung nhân: không ai thấy kẻ lạ, có lẽ chỉ thất lạc");
-  if(held&&!c.kn[key(p)]&&roll(60)){loKnowAt(c,p,"");r+=`; có người thấy món ấy ở ${loPal(loP(c.at))}`}}
+  if(held&&!c.kn[key(p)]&&roll(BAL.odb.jlost.rlLoDo)){loKnowAt(c,p,"");r+=`; có người thấy món ấy ở ${loPal(loP(c.at))}`}}
  else if(kind==="cct"){r=loEvAdd(c,p,"Cung Chính ti tra sổ ra vào");if(held&&!c.kn[key(p)]){loKnowAt(c,p,"");r+=`; tìm thấy ${nm} ở ${loPal(loP(c.at))}`}}
  else{r=loEvAdd(c,p,`Đối chiếu sổ Nội vụ phủ: ${nm} ghi tên ${wdNm(loP(c.own))}`);c.kn["o"+key(p)]=1}
  return r+"."}

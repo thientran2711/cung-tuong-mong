@@ -94,15 +94,15 @@ function h54Month(){let ev="";if(!S||S.dead)return ev;h54PoolUp();if(S.month===1
   if(h54Home(k)&&!k.hB&&!k.hMet&&k.age>=BAL.age.betroth&&k.age<=20&&h54Cd(p)&&npcWhy("story",npw1Sc(k,"suitor"))){const F=h54Pool().filter(s=>!s.taken);const so=F.length?npcWhy("suitor",{F}):null;if(so){const s=so.who;h54Mark(p);
     if(p===S)pushDil(mkP("h54met",{k:k.name,s:s.id}),"Con gái có người thương");else k.hMet=s.id}}
   /* NPC mothers open marriage talks by themselves (same options as hers) */
-  if(p!==S&&h54Live(p)&&h54Home(k)&&!k.hB&&k.age>=BAL.age.betroth&&h54Cd(p)&&npcWhy("h54Ban",{p,k},()=>roll(20))){/* npc-purpose G2: her own wish for the match */h54Mark(p);const t=h54NpcBan(k,p);if(t)log(t)}
+  if(p!==S&&h54Live(p)&&h54Home(k)&&!k.hB&&k.age>=BAL.age.betroth&&h54Cd(p)&&npcWhy("h54Ban",{p,k},()=>roll(BAL.odb.j54.rlH54Ban))){/* npc-purpose G2: her own wish for the match */h54Mark(p);const t=h54NpcBan(k,p);if(t)log(t)}
   /* nobody arranged it: the Emperor does (19+, or 18+ when the mother is gone) */
   if(h54Home(k)&&!k.hB&&(k.age>=19||k.age>=BAL.age.wed&&!h54Live(p))&&npcWhy("hEmpWed",{p,k},()=>roll(H54.ask))){const C=h54Cands(p,k);/* npc-purpose G2: the Emperor's duty as father */if(C.length){const s=C[0];const b=Math.round(h54Back(k,s)/2);p.hon=(p.hon||0)+b;s.taken=k.name;k.hB={kind:"nha",s:s.id,b,joy:s.id===k.hMet?90:30+R(35)};
     const t=`Hoàng thượng tự chỉ hôn: ${h54Name(k)} gả cho ${s.name}, con trai ${s.off}${b?` (nhà ấy chống lưng ${h54MomN(p)} +${b})`:""}. `+h54Wed(k,p);if(p===S)ev+=t+" ";else log(t)}}
   /* married: letters, speaking for her mother, an unhappy match may bring trouble */
   if(k.hW&&k.alive){const W=k.hW;
-   if(p!==S&&h54Live(p)){if((p.bac||0)>=15&&npcWhy("h54Gift",{p,k},()=>roll(10))){ap(p,{bac:-15});k.hM=cl(k.hM+8,0,100)}
-    if(W.kind!=="hoa"&&S.turn-(k.hV==null?-99:k.hV)>=4&&(p.bac||0)>=10&&npcWhy("h54Plead",{p,k},()=>roll(25))){k.hV=S.turn;ap(p,{bac:-10});k.hM=cl(k.hM-4,0,100);if(roll(odA(p,h54SpeakO(k)))){if(p.confined>0){p.confined--;log(`${h54Name(k)} vào cung quỳ xin cho mẹ; Hoàng thượng giảm cấm túc của ${p.name} một tháng.`)}else ap(p,{sung:BAL.eff.j54.noiSung+(W.kind==="tinh"?BAL.eff.j54.noiTinh:0)})}}}
-   if(W.kind==="nha"&&W.joy<H54.sad&&h54Cd(p)&&h54Live(p)&&npcWhy("h54Sad",{k,W},()=>roll(1.5))){h54Mark(p);if(p===S)pushDil(mkP("h54sad",{k:k.name}),"Con gái về khóc");else{
+   if(p!==S&&h54Live(p)){if((p.bac||0)>=15&&npcWhy("h54Gift",{p,k},()=>roll(BAL.odb.j54.rlH54Gift))){ap(p,{bac:-15});k.hM=cl(k.hM+8,0,100)}
+    if(W.kind!=="hoa"&&S.turn-(k.hV==null?-99:k.hV)>=4&&(p.bac||0)>=10&&npcWhy("h54Plead",{p,k},()=>roll(BAL.odb.j54.rlH54Plead))){k.hV=S.turn;ap(p,{bac:-10});k.hM=cl(k.hM-4,0,100);if(roll(odA(p,h54SpeakO(k)))){if(p.confined>0){p.confined--;log(`${h54Name(k)} vào cung quỳ xin cho mẹ; Hoàng thượng giảm cấm túc của ${p.name} một tháng.`)}else ap(p,{sung:BAL.eff.j54.noiSung+(W.kind==="tinh"?BAL.eff.j54.noiTinh:0)})}}}
+   if(W.kind==="nha"&&W.joy<H54.sad&&h54Cd(p)&&h54Live(p)&&npcWhy("h54Sad",{k,W},()=>roll(BAL.odb.j54.rlH54Sad))){h54Mark(p);if(p===S)pushDil(mkP("h54sad",{k:k.name}),"Con gái về khóc");else{
      if(netRx(p,/Ân cần|Khiêm nhường/)){ap(p,{sung:-4});if(roll(odA(p,40+k.fond/2))){W.joy=cl(W.joy+30,0,100);k.hM=cl(k.hM+8,0,100)}}else{k.hM=cl(k.hM-8,0,100);ap(p,{danh:1})}}}}}
  /* bonds lost before a wedding */
  allKids().forEach(([k,v])=>{if(!k.alive&&k.hB&&!k.hBx){k.hBx=1;const p=v||S;p.hon=Math.max(0,(p.hon||0)-(k.hB.b||0));const s=h54Son(k.hB.s);if(s)s.taken=null}});
@@ -113,7 +113,7 @@ function h54Month(){let ev="";if(!S||S.dead)return ev;h54PoolUp();if(S.month===1
 (function(){const m0=monthTick;monthTick=function(){let ev=m0.apply(this,arguments)||"";try{if(S&&!S.dead)ev+=h54Month()}catch(e){console.error(e)}return ev}})();
 /* ---- NPC marriage talks: same candidates, same costs, choice by temper ---- */
 function h54NpcBan(k,p){const love=k.hMet&&h54Son(k.hMet)&&!h54Son(k.hMet).taken?h54Son(k.hMet):null;
- if(S.hEnv&&k.age>=BAL.age.wed&&k.fond<50&&npcWhy("h54Hoa",{p,k},()=>roll(40)))return h54Hoa(k,p);
+ if(S.hEnv&&k.age>=BAL.age.wed&&k.fond<50&&npcWhy("h54Hoa",{p,k},()=>roll(BAL.odb.j54.rlH54Hoa)))return h54Hoa(k,p);
  if(love&&(netRx(p,/Ân cần|Khiêm nhường/)||npwPick(["love","rank"],x=>{const B=BAL.ag.why.g2b.love;return x==="love"?B.base+(k.fond||0)*B.fond:g2bAmb(p)?B.amb:B.rank})==="love")&&!h54Cands(p,k).includes(love)){ap(p,{sung:-5});if(roll(odA(p,h54LoveO(p,k))))return h54Betroth(k,p,love,"tinh");return""}
  const C=h54Cands(p,k).filter(s=>(p.bac||0)>=h54Dow(k,s));if(!C.length)return"";const s=love&&C.includes(love)?love:C[0];return h54Betroth(k,p,s,"nha")}
 function h54LoveO(p,k){return 30+k.fond/2+(p.sung||0)/4}
@@ -123,7 +123,7 @@ function h54Elig(){return h54Daus().filter(([k])=>h54Home(k)&&!k.hB&&k.age>=BAL.
 function h54Envoy(){let ev="";const E=h54Elig();
  if(!S.hEnv){if(E.length&&(S.hEnvY==null||S.turn-S.hEnvY>=24)&&roll(BAL.ag.why.g2b.envoy.p)){S.hEnv={until:S.turn+3};/* world event (a foreign embassy), not a palace NPC's choice */ev+=`Sứ thần Bắc Địch vào kinh dâng ngựa quý, xin cưới một vị công chúa đã đến tuổi. Hoàng thượng muốn thuận mối này: trong ba tháng, phi tần nào dâng con thì được ban thưởng; quá hạn ngài tự chọn. `}return ev}
  if(!E.length){S.hEnv=null;S.hEnvY=S.turn;return ev+"Sứ thần Bắc Địch về nước tay không: trong cung không còn công chúa nào đến tuổi. "}
- for(const [k,p] of E)if(p!==S&&h54Live(p)&&k.fond<50&&npcWhy("h54Hoa",{p,k},()=>roll(15))){log(h54Hoa(k,p));return ev}
+ for(const [k,p] of E)if(p!==S&&h54Live(p)&&k.fond<50&&npcWhy("h54Hoa",{p,k},()=>roll(BAL.odb.j54.rlH54Hoa_2))){log(h54Hoa(k,p));return ev}
  if(S.turn>=S.hEnv.until){const EB=BAL.ag.why.g2b.envoy;const [k,p]=npwPick(E,([k,p])=>Math.max(EB.min,EB.base-k.fond+(EB.rank-rkOf(p))*EB.rankW))||E[0];/* npc-purpose G2: the Emperor sends the least-tied, lowest-born first */
   if(p===S){S.hEnv.until=S.turn+99;pushDil(mkP("h54hoa",{k:k.name}),"Sứ thần cầu hôn")}
   else if(h54Live(p)&&(netRx(p,/Ân cần|Khiêm nhường/)||k.hM>=75)){if(roll(odA(p,30+(p.sung||0)/3+k.fond/4))){S.hEnv=null;S.hEnvY=S.turn;log(`${p.name} quỳ xin giữ ${h54Name(k)} lại; Hoàng thượng động lòng, gả một tông nữ sang Bắc Địch thay.`)}else{ap(p,{sung:-10,danh:-3});log(`${p.name} quỳ xin giữ con nhưng Hoàng thượng không nghe. `+h54Hoa(k,p))}}
@@ -174,7 +174,7 @@ function h54GainTxt(){return `được khen: Hoàng thượng thương con +${H5
 function h54Run(f,title,mine){const P=h54Perf();const byMom=new Map();P.forEach(([k,p])=>{if(!byMom.has(p))byMom.set(p,[]);byMom.get(p).push(k)});const res=[];
  for(const [p,ks] of byMom){let k,a,skip=false;
   if(p===S){if(!mine)continue;if(mine.skip){k=S.kids.find(x=>x.name===mine.k)||ks[0];skip=true}else{k=S.kids.find(x=>x.name===mine.k);if(!k||!ks.includes(k))continue;a=mine.a}}
-  else{k=ks.sort((x,y)=>h54Base(y,h54BestArt(y,f))-h54Base(x,h54BestArt(x,f)))[0];a=h54BestArt(k,f);if(h54PPoor(h54Base(k,a))>40&&!hasT(p,"Kiêu ngạo")&&roll(30))skip=true}
+  else{k=ks.sort((x,y)=>h54Base(y,h54BestArt(y,f))-h54Base(x,h54BestArt(x,f)))[0];a=h54BestArt(k,f);if(h54PPoor(h54Base(k,a))>40&&!hasT(p,"Kiêu ngạo")&&roll(BAL.odb.j54.rlH54Run))skip=true}
   if(skip){res.push({k,p,r:"skip",s:-99});continue}const s=h54Base(k,a)+R(31);res.push({k,p,a,s,r:s>=H54.good?"good":s<H54.poor?"poor":"ok"})}
  if(!res.length)return"";const top=res.filter(x=>x.r==="good").sort((x,y)=>y.s-x.s)[0];
  for(const x of res){const g=Object.assign({},H54G[x.r]||{});if(x===top)for(const kk in H54G.top)g[kk]=(g[kk]||0)+H54G.top[kk];x.g=g;if(g.fond)x.k.fond=cl(x.k.fond+g.fond,0,100);if(x.r==="skip")x.k.hM=cl(x.k.hM+2,0,100);
