@@ -119,4 +119,12 @@ function assertIdle(res,who){if(res&&!res.stuck&&res.idle)return;console.error((
    (a closed game may post its own tray a moment later) → how many rounds it took (0 = none was up). Gates that judge «nothing on screen / Sang buổi
    greyed» call it first (next-dead, q-softlock; B-KIT-PK-2 job 6 family, B-RV-10 1/10) */
 async function takeTrays(page){let n=0;for(let i=0;i<6;i++){if(!(await page.locator('.kmov:not(.km-out)').count()))break;n++;await clearMoments(page);await page.waitForTimeout(800)}return n}
-module.exports={passNewLifePopups,assertIdle,dismissRoulette,autoDismissRoulette,closeResult,clearMoments,takeTrays};
+/* newLife = THE ONE new-life entry of the test harness (B-NEWLIFE-2 job 2, law 11: no two copies of "get a life that is ready to test").
+   via:'player' (default) — the life was started the player's way (real taps / start() through Luân hồi): the pass taps the new-life popups and ends the playable opening
+                            (passNewLifePopups, opt as there); returns {via,taps,opening,idle,stuck,title}.
+   via:'sync'             — the test needs the world at once and does not test the popups: lib/boot-life bootLife (start() with __nlInner, waits for S/places/people);
+                            returns {via,stuck:!ok,idle:ok,title:why,boot}. Same stuck/idle contract: stuck:true + title, idle:false when the life is not ready. */
+async function newLife(page,o){o=o||{};const via=o.via||'player';
+ if(via==='sync'){const b=await require('./boot-life').bootLife(page,o);return {via,taps:0,opening:'none',idle:!!b.ok,stuck:!b.ok,title:b.ok?'':String(b.why||'?'),boot:b}}
+ return Object.assign({via},await passNewLifePopups(page,o))}
+module.exports={newLife,passNewLifePopups,assertIdle,dismissRoulette,autoDismissRoulette,closeResult,clearMoments,takeTrays};

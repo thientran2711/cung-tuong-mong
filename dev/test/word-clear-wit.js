@@ -13,7 +13,7 @@ const ODDS=/Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vữ
  await p.goto(URL,{waitUntil:'domcontentloaded'});for(let i=0;i<300;i++){if(await p.evaluate(()=>typeof start==='function'&&!!window.__ctmBuilt).catch(()=>false))break;await sleep(300)}
  let who=null;for(let boot=0;boot<8&&!who;boot++){
  await p.evaluate(()=>{window.__bot=1;localStorage.clear();SLOT=4;document.getElementById('title').hidden=true;start();quiet=false});
- {const R=require('./lib/roulette');R.assertIdle(await R.passNewLifePopups(p,{max:40}),'word-clear-wit')}/* ONE shared new-life pass (a late boot card «Thân phận kiếp này» is tapped, never left over the pop-up) */
+ {const R=require('./lib/roulette');R.assertIdle(await R.newLife(p,{max:40}),'word-clear-wit')}/* ONE shared new-life pass (a late boot card «Thân phận kiếp này» is tapped, never left over the pop-up) */
  await WW.settle(p);
  who=await p.evaluate((MUT)=>{try{Q.length=0;document.getElementById('modal').hidden=true;covSaw=()=>["x"];
   if(MUT==="oldname"){const r=DOOR.byK("wit");if(r)r.n="Xử nhân chứng"}if(MUT==="onemode")delete ONE.M.wit;if(MUT==="noface")ONE.face=()=>null;
