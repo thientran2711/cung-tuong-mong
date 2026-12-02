@@ -24,6 +24,9 @@ js+='\n'+cdn('jcoopthinc.js',open(d+'build/jcoopthinc.js',encoding='utf-8').read
 js+='\n'+cdn('jcoopthine.js',open(d+'build/jcoopthine.js',encoding='utf-8').read())
 # thin guest part F1 (review/coop-thin-f1): her acts as intents (the ONE intent wrapper for F2-F5); LAST = the outermost engine wrappers
 js+='\n'+cdn('jcoopthinf.js',open(d+'build/jcoopthinf.js',encoding='utf-8').read())
+# thin guest part F6b (review/coop-thin-f6b): the remaining mini-game ends as score intents (level 12); after jcoopthinf (uses TH.F.x5) = the outermost act / doAct / playArt / exRun wrappers
+js+='\n'+cdn('jcoopthinf6b.js',open(d+'build/jcoopthinf6b.js',encoding='utf-8').read())
+js+='\n'+cdn('jcoopthing.js',open(d+'build/jcoopthing.js',encoding='utf-8').read())
 # coop-host-lag (review/coop-host-lag): the host's world writes after a merged week reach the guest at once (level < 3); after jnamefix + jcoopthinf (wraps nmFix / figPick / figThPick / endTurn outermost)
 js+='\n'+cdn('jcoophl.js',open(d+'build/jcoophl.js',encoding='utf-8').read())
 # jsrvguard (review/srvmerit-guard r2): ONE rule, a hand belongs to the life it was dealt for (deal stamps, render / act / runOpt gate); after every module that wraps deal / render / act / runOpt
@@ -34,6 +37,7 @@ js+='\n'+cdn('jnolock.js',open(d+'build/jnolock.js',encoding='utf-8').read())
 js+='\ntry{regSweep();setTimeout(regSweep,0)}catch(e){console.error(e)}\n'
 open(d+'build/all.js','w',encoding='utf-8').write(js)
 subprocess.run(['node','--check',d+'build/all.js'],check=True)
+subprocess.run(['node',d+'build/gen_coop_ranges.js'],check=True)  # robot-coop-fix-2 r2: the co-op Worker's person ranges = BAL.personRange + BAL.kh (ONE CORE)
 p1=cdn('p1.html',open(d+'build/p1.html',encoding='utf-8').read())
 icon='data:image/webp;base64,'+base64.b64encode(open(d+'build/icon.webp','rb').read()).decode()
 p1=p1.replace('__ICON__',icon).rstrip()
