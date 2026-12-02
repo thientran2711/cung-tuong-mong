@@ -1,0 +1,6 @@
+/* sn shard jtruth.js (E2-EVENT-SHORT-NAMES) */
+SNADD({
+"Mời Thái y nghiệm hình nhân":"Mời Thái y nghiệm",
+"Nhận tội, xin khoan hồng":"Nhận tội xin tha",
+"Xin tra sổ Kính sự phòng":"Xin tra sổ"
+});
