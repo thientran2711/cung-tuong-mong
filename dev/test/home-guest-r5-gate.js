@@ -42,9 +42,12 @@ const DEVS=(DV&&DV!=='both')?[DV]:['fold','ipad'];
    await run('B2 own card up while she sits at home, taken out unanswered',async n=>{const v=__fresh(n);__home(v);const c=AP_MK.apSorry({who:v});Q.unshift(c);j95sync();
     showModal();await new Promise(r=>setTimeout(r,300));showModal();const i=Q.indexOf(c);if(i>=0)Q.splice(i,1);try{document.getElementById('modal').hidden=true}catch(e){}/* another road took it */
     j95sync();showModal();await __tap();j95sync();showModal();await __tap();return{v:v.name,n:__n(),l:__list(),x:'st '+(S.hg&&S.hg.st[v.id])}},n);
-   await run('C2 hg card of buổi N drawn in buổi N+1 before she comes again',async n=>{const v=__fresh(n);__home(v);j95sync();if(!Q.some(m=>m&&m.__hg===v.id))return{v:v.name,n:-1,l:'no hg card made'};
+   /* r6 (RV-E2-57 §7 C2 setup race): the NPC day plan (jagent / jagday) rewrote the visitor's khắc-1 row before she could come («ag_cx3:staffHoi»,
+      «go v7») → no card due, a random miss. The case pins her row: the NPC planner is off for this case only (window.__agOff, jagent agLive) and
+      her own pending deeds are cleared, so the row the case writes is the row the gate reads. */
+   await run('C2 hg card of buổi N drawn in buổi N+1 before she comes again',async n=>{window.__agOff=1;try{const v=__fresh(n);try{S.ag.pend=(S.ag.pend||[]).filter(p=>p&&p.vid!==v.id)}catch(e){}__home(v);j95sync();if(!Q.some(m=>m&&m.__hg===v.id))return{v:v.name,n:-1,l:'no hg card made'};
     const b0=S.buoi||0;S.buoi=(b0+1)%4;used=0;try{placeWhere()}catch(e){}const R=S.roster;R.P['v'+v.id][0]=[palaceOf(v),'rest',null,'ở cung mình'];for(let q=1;q<4;q++)R.P['v'+v.id][q]=['home','visit','me','sang thăm cung ngươi'];
-    j95sync();showModal();await __tap();used=1;j95sync();for(let k=0;k<8&&Q.length;k++){showModal();await __tap();j95sync()}return{v:v.name,n:__n(),l:__list()}},n);
+    j95sync();showModal();await __tap();used=1;j95sync();for(let k=0;k<8&&Q.length;k++){showModal();await __tap();j95sync()}return{v:v.name,n:__n(),l:__list()}}finally{window.__agOff=0}},n);
    await run('C hg card carried into the next buổi',async n=>{const v=__fresh(n);__home(v);j95sync();const hg=Q.find(m=>m&&m.__hg===v.id);
     if(!hg)return{v:v.name,n:-1,l:'no hg card made'};const b0=S.buoi||0;S.buoi=(b0+1)%4;used=0;try{placeWhere()}catch(e){}try{j95sync()}catch(e){}__home(v);j95sync();
     showModal();await __tap();j95sync();showModal();await __tap();j95sync();showModal();return{v:v.name,n:__n(),l:__list()}},n);
