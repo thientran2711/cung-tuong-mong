@@ -55,3 +55,36 @@ Tests on b560d658 (= bc4a38e4 game files): f-law2-cure PASS · f-law1-gaps-a PAS
 G4 look-family 1 + next-dead 2 vs LIVE (the worker could not run them): run over http on LIVE 89c2845f and on the branch at the same time → look-family FAIL 1 on BOTH (fold «Tâm trạng · Ngươi» ✕ after the 6 s picture-wait cover) and next-dead FIX-6 FAIL 2 on BOTH (stale S.mg, fold B) = pre-existing LIVE faults, not this unit (none opens a cure card). FOR F/owner of those gates: they reproduce on LIVE.
 quickcheck --runs 5 (CTM_LIVE_REF=origin/main 89c2845f, HEAD b560d658): CORE GATES PASS (18 hooks, coop no diff) · QUICKCHECK PASS (open 1958 ms, old save ok, median of 5 new/live: render 256/251, tab 446/462, buổi 2394/2042, tasks>200 39/40).
 VERDICT: PASS — review/f-law2-cure-r2 bc4a38e4 READY (FF of LIVE 3ca8c801).
+
+# F-LAW2-FAM2 — law-2 family round 2 (+ NPC rash law 1, + owned antidote first)
+Worker F-LAW2-FAM2 = session_01UV1SzhzRSPZCo3eeSvfQcQ (same session as F-LAW2-CURE), for FOREMAN F c7. ctx ~25 %.
+
+PRIORITY #1 CHECK: prio1.sh 'kiet' OD 0 · claims 5 (old text hits; no live claim on jsign) · main 15 · review 0 | 'vlget' claims 8 (none live; B's review/kit-pic-ladder 219bfe21 changes NO line of jveil.js — its iPad layout work is in jksize/jk4 → no collision) | 'illCards' main 10 · review 0 | 'rashHeal' main 2 | 'yieldCard' main 15 | 'pillow' OD 7, archive 19, review 0. CLAIMS: only this unit (F-LAW2-FAM2). REUSED: jev3 ev3Tier / ev3CureFold (F-LAW2-CURE), jone tier door (ONE.tierRows / pick), cureHeavy (BAL.ev3.purseCap).
+KIT CHECK: reuses kit choice card (evChoice / jsign opt rows / vlOpt), jone tier rows; no kit part added or changed.
+
+## Base
+review/f-law2-fam2 = review/f-law2-cure-r2 bc4a38e4 (on LIVE 3ca8c801) + 07beadc6 + e2bc41be + a2299a71 = HEAD. index.html / sw.js rebuilt at each step.
+
+## Each item of the family scan
+| item | verdict | change |
+|---|---|---|
+| j8.js:523 pillow «Báo tin có thai · vừa» + «Xin ân · vừa» | NO FAULT: the two sit in an if/else (hidden pregnancy → Báo tin, else Xin ân) — never on the card together | none |
+| jkpick.js:231 | NO FAULT: the kit sample page §98.1h demo (KIT_SAMPLES, «Bộ ba bậc · mỗi bộ một hàng»), not a game card | none |
+| jsign.js:43 «Sắp kiệt sức» (4 roads + Để sau) | FAULT: «Mời thái y bốc thuốc bổ» (bạc) and «Nhờ người quen ở Thái y viện xin thuốc» (Danh) = same odds, same gain, side by side | roads carry tier words NHẸ / VỪA / NẶNG; the bạc road + its Danh road = ONE VỪA button (jev3 fold); sgVua picks (bạc when payable and not heavy, else Danh) |
+| same file: «Điềm gở» sgAcc (3 roads + Để sau) | FAULT (same family): «Mời pháp sư» (bạc) + «Lên chùa chép kinh» (Sức), same odds, two VỪA | the same fold + sgVua |
+| jveil.js:132 «Mạng che mặt» vlget (5 ways + Thôi) | FAULT: 5 buttons, no tiers | NHẸ «Xin <Hoàng hậu / Thái hậu> ban mạng» (the giver with the better odds, vlAskRoad) · VỪA «Tự tay kết mạng» (Sức + khắc) · NẶNG «Đặt ở Nội vụ phủ» / «Sai người mua lén ngoài cung» (vlBuyRoad: Nội vụ phủ when she can pay its cheapest veil, else mua lén when an agent and its price stand). Every way stays a variant; layout untouched (kit modal). |
+| j13.js:63 illCards (7 cards) | ONE matter (the cure) behind ONE door «Bắt mạch, chữa bệnh» (jone hs-thaiy): the deck shows the door only; the door's card was the tier card — but its `both` rule (MAIN 182 / RV-189 / RV-195, written under the 27/11 reading) put TWO buttons in NẶNG (Truyền thái y bạc + Cầu xin ngự y Sủng) and, when well, TWO in VỪA (the two pulse roads) | canon overwrite: `both` removed (one button per tier, the tier pick runs); `one:1` = a cure tier shows the ONE road that runs with its own Tốn / odds (no «Bạc 0 đến 40 · Sủng 0 đến 5» range face, law 3) |
+| jrash.js:27 NPC rash | FAULT law 1: an NPC's rash healed faster by a free roll (RASH.npcMed) | rashNpcRoad: at the same decision chance the NPC takes HER roads at her prices — NẶNG by rashNang (thái y bạc unless heavy → Thái y viện Sức, the SAME pick her card's NẶNG button uses), else her brew (Sức, her odds), else rest; Y thuật ≥ yCareT still speeds everyone |
+NPC side of kiệt sức / điềm gở (law 1): kietNpcRoad / signAccNpc now pick a TIER (as before, at random) and inside VỪA the road by sgVua — her set, her pick. vlget NPC side = jveil vlNpcMonth (buy at Nội vụ phủ / craft / ask) = the same three tiers (not changed).
+F-RV17 advisory (law 6 + 3), added by F c7: pzNang now uses the antidote she OWNS first (rich or poor), then the bạc thái y (not heavy), then the Sức road — her and the NPC (pzNpcRoad). The wound NẶNG already used her owned Ngọc dung cao first.
+
+## Tests (HEAD a2299a71)
+- NEW dev/test/f-law2-fam2.js PASS: 4 purse states × kiệt sức / điềm gở / mạng che mặt / illness door: ≤1 button per tier, every tiered button has its tier word, plain close only; her VỪA = NPC VỪA (sgVua) and rash NẶNG her = NPC (rashNang) in every state; faces reach every road (kiệt sức bạc + Danh, Truyền thái y + Cầu xin ngự y + Thái y viện, Tự tay kết + Nội vụ phủ); NPC rash road pays her prices (rich: thái y Bạc −15, poor: Thái y viện Sức −6, broke: brew Sức −3) and speeds the rash; mutant ev3 off → kiệt sức 4 tiered buttons → caught.
+- f-law2-cure PASS (now also: rich + antidote → «Uống thuốc giải», antidote −1, Bạc 0). f-law1-gaps-b PASS (item case = a rich NPC with an antidote). f-law1-gaps-a PASS. npc-purpose-scan PASS 419. one-core-bind PASS. f-odds-typed PASS. f-odds-ladder PASS. ill-root PASS. accw-fuzz PASS. two-way old save LIVE 3ca8c801 → branch PASS (20 weeks, 0 errors). illness-road-scan / illness-sign-scan run (exit 0).
+- illness-cure.test.js: 4 FAIL = the SAME 4 «r4» fails on the base before this unit (209e6099, measured) — not this work. Its «both roads side by side» checks (RV-189 / RV-195) overwritten in place to the 30/11 canon (ONE nặng / vừa button, the road it runs + its own price; a tap runs that road).
+- tuantang-warn-r2: 37/38; its 4-/5-button «bạc pair side by side» checks overwritten in place; the 1 FAIL = law-11 scan «jcardv.js:266 S.suc<=0 die(…thuốc bị tráo)» unguarded Sức-0 site — jcardv is not touched here (pre-existing).
+- Screens looked at (Fold 755×1000 + iPad 1180×820): «Sắp kiệt sức» 3 cards Nhẹ · Vừa (Mời thái y bốc thuốc bổ, Bạc 20) · Nặng + ✕; «Mạng che mặt» 3 rows Xin Hoàng hậu · Tự tay kết · Đặt ở Nội vụ phủ + Thôi; illness card Tĩnh dưỡng · Sang Thái y viện · one nặng road with its own Tốn.
+- quickcheck (CTM_LIVE_REF=origin/main 3ca8c801): CORE GATES G1–G3 PASS; G4 only 90-button-crawl «vacuous home: 0 home taps, the room was not crawled» (the crawler did not crawl; 0 sure button faults) — coop-one-world, look-family, next-dead, press-keep, q-softlock all PASS this run. Perf quickcheck.js ×5 vs LIVE: open 2706 ms, old save ok, medians new/live render 361/349, tab 556/500, buổi 2884/2547, tasks>200ms 53/60 → only the longTaskMaxMs ceiling 5596 > 5000 (the same single-worst-task ceiling F-RV17 and F-LAW2-CURE saw flake; nothing here runs per tick beyond the old NPC choosers replaced 1:1).
+
+## Commits
+07beadc6 (kiet / sgAcc / vlget / illness door / NPC rash + test) · e2bc41be (illness door one road + tests overwritten) · a2299a71 (owned antidote first) = HEAD
