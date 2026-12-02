@@ -573,7 +573,7 @@ function kitFxPut(img,p,host){{if(!img||!p||(typeof kitIsKnown==="function"&&!ki
 /* ROOT FIX (owner 17/11 03:58Z, toil-reveal-fix): the face layer follows ITS OWN picture, never the stage. It is laid over the DRAWN picture (object-fit contain/cover + object-position,
    the image's own transform AND its translate / rotate / scale properties: j59 slides the figures with `translate`, the touch kit presses with `scale`) and re-laid every frame while
    the picture moves (transition / animation / class / style change on the stage); it is hidden whenever its picture is not shown (slot off, another person's place). */
-const KFX_L=new Set();let kfxT=0,kfxRaf=0;
+const KFX_L=new Set();let kfxT=0,kfxRaf=0;try{if(typeof lifeStore==="function")lifeStore("KFX_L face layers whose picture left the page (old life figures)",()=>{for(const s of [...KFX_L])kfxGone(s)})}catch(e){}
 function kfxGeom(s){const img=s.__img;if(!img||!img.isConnected){s.style.display="none";return}const cs=getComputedStyle(img);if(cs.display==="none"||cs.visibility==="hidden"||!img.offsetParent&&cs.position!=="fixed"||!img.offsetWidth){s.style.display="none";return}
   s.style.display="";const L0=img.offsetLeft,T0=img.offsetTop,bw=img.offsetWidth,bh=img.offsetHeight;let L=L0,T=T0,w=bw,h=bh;const nw=img.naturalWidth,nh=img.naturalHeight;
   if(nw&&nh&&/contain|cover|scale-down/.test(cs.objectFit)){const k=cs.objectFit==="cover"?Math.max(bw/nw,bh/nh):Math.min(bw/nw,bh/nh,cs.objectFit==="scale-down"?1:99);w=nw*k;h=nh*k;
@@ -581,7 +581,9 @@ function kfxGeom(s){const img=s.__img;if(!img||!img.isConnected){s.style.display
    L+=f(op[0]||"50%",bw-w);T+=f(op[1]||"50%",bh-h)}
   const to=(cs.transformOrigin||"").split(/\s+/).map(parseFloat);const tor=to.length>=2&&!isNaN(to[0])?`${to[0]-(L-L0)}px ${to[1]-(T-T0)}px`:"50% 50%";
   const st=s.style;st.left=L+"px";st.top=T+"px";st.width=w+"px";st.height=h+"px";st.transform=cs.transform;st.transformOrigin=tor;st.translate=cs.translate||"none";st.rotate=cs.rotate||"none";st.scale=cs.scale||"none";st.opacity=cs.opacity;/* cloth-hd: the cloth layer REPLACES the picture (it hides under clip-path, which also hides the picture's own filter: cut-out edge url(#kfa), floor shadow, halo / glow of her stage figure); the layer wears the same filter so lv0 and lv1-3 look the same */{const k=s.querySelector("img.kclo");if(k){const fl=cs.filter==="none"?"":cs.filter;if(k.style.filter!==fl)k.style.filter=fl}}}
-function kfxSyncAll(){KFX_L.forEach(s=>{if(!s.isConnected){KFX_L.delete(s);return}kfxGeom(s)})}
+/* B-KIT-PK-3 (newlife-leak r2): a layer whose PICTURE left the page (the old life's figures) is dropped too, not only a layer that left; its picture may come back → __kav cleared so the sweep lays a new one */
+function kfxGone(s){const im=s.__img;if(s.isConnected&&im&&im.isConnected)return false;KFX_L.delete(s);if(s.isConnected)s.remove();if(im&&im.__kav===s){im.__kav=null;im.__kavf=null;im.classList.remove("kfxon")}return true}
+function kfxSyncAll(){KFX_L.forEach(s=>{if(kfxGone(s))return;kfxGeom(s)})}
 function kfxKick(){kfxT=performance.now()+900;if(kfxRaf||!KFX_L.size)return;const f=()=>{kfxSyncAll();if(performance.now()<kfxT)kfxRaf=requestAnimationFrame(f);else kfxRaf=0};kfxRaf=requestAnimationFrame(f)}
 ["transitionrun","transitionend","animationstart","animationend"].forEach(e=>document.addEventListener(e,kfxKick,true));addEventListener("resize",kfxKick);
 window.kfxKick=kfxKick;window.kfxSyncAll=kfxSyncAll;

@@ -9,7 +9,7 @@
    PLAY: a family adapter puts it on its card (m.dlg); the showModal wrapper below plays it ONCE before the card, then the card (the choice) shows.
      Co-op: the card is in this seat's own Q → the scene shows on the seat whose quest it is; nothing is sent (host computes the world only).
    Numbers (law 4): BAL.dlgs (jbal2.js). Off: BAL.dlgs.on=false. */
-const DLGS={idx:null,playing:false,n:0,log:[]};
+const DLGS={idx:null,playing:false,n:0,log:[]};try{if(typeof lifeStore==="function")lifeStore("DLGS log of the scenes played (names of that life)",()=>{DLGS.log.length=0;DLGS.n=0})}catch(e){}
 function dlgsData(){if(!DLGS.idx){DLGS.idx={};try{(typeof DLGS_DATA!=="undefined"&&Array.isArray(DLGS_DATA)?DLGS_DATA:[]).forEach(r=>{if(r&&r.id&&r.dlg)DLGS.idx[r.id]=r.dlg})}catch(e){}}return DLGS.idx}
 function dlgsGet(id){return dlgsData()[id]||null}
 function dlgsOn(){try{return !!(BAL.dlgs&&BAL.dlgs.on)&&typeof kitDialogue!=="undefined"&&typeof kitScene!=="undefined"}catch(e){return false}}
