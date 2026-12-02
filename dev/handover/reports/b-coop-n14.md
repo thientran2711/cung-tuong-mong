@@ -179,3 +179,9 @@ Findings so far:
    ser / skSnap / panelScrollKeep / accrSync / kitStatFx / ksfxDrop (UI) — check each for a branch on elapsed time.
 3. Proof plan unchanged (Foreman's): seed 3 ×5 burn + ×5 idle identical R sequence (cmp of `grep ^R`), one-world seeds 3+7 ×5 PASS; burn = `node -e 'for(;;){}'`
    ×3 (script /home/user/wt/burn.js; kill with pkill -f burn.js).
+r5 6daf32a0 gate rows (~21:00Z): kit-std-scan Fold+iPad PASS, 23 rules 0 · coop-e2e run 1 = 143 ok + 1 FAIL «ipad #next enabled» (bkey 6-2; the same row seat 1 saw once
+on 6c72039e) · e2e RERUN = 140 ok + **3 FAIL**: «after week 3: the same world on both seats» (n 28: R#1.staff.#s2.spyFor A=4 B=null, svtK …), «R10RV after rejoin:
+maid names + Hoàng hậu với X same on both seats» (onlyA 4:Thúy Lũ:-9 / onlyB 4:Thúy Lũ:0), «host: a free moment to check the #next heal» (Chờ hảo hữu…).
+→ r5 is NOT RV-clean until an A/B: SEAT 3 FIRST runs coop-e2e (COOP_B_BANHOA=1 COOP_B_ORIGIN=tt, local worker from each tree) on LIVE 3046dde8 vs r5 ×2
+interleaved. N14 touches only jbal/jbal2/jmgid (own-hand offset) + tests — a staff.spyFor world split is unlikely to come from it, but unproven. Logs:
+/home/user/wt/e2e-r5.log, /home/user/wt/e2e-r5b.log (container-local).
