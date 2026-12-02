@@ -1,0 +1,24 @@
+# F-LAW1-ROLLS — HANDOVER (seat F-ODB-SWEEP-2 session_01UV1SzjVzTK3kMEPeCR7wbF rolled over on context ~44 % before code; START_CTX ~6 %)
+Branch review/f-law1-rolls = review/f-odb-sweep 95893e0b (+ this file). The COORDINATOR opens the successor.
+
+## Order (FOREMAN F c4, 02/12 ~01:47Z, verbatim)
+NEXT JOB (your law-1 list, claimed as F-LAW1-ROLLS): PRIORITY #1 CHECK first — FOREMAN E2 runs parity units (e2-j92-parity-2, blood/backlash parity): grep CLAIMS for each site; skip any E2 owns. Then make her and NPC follow ONE rule (law 1 two-way) for: j28 test.run her 60 / NPC 50; j70 j70Face + jtsb tsbHeal (her = doctor, NPC = roll 20); one-side-only rolls j29 servTraitMonth (her only), j10 servMonth / j54 h54* / jface / j8 (NPC only), j21 rlFull (her only). For each: decide the single rule (numbers are ours to pick, from BAL; keep the side that's designed/ruled in OD; never invent a new feature — if the other side has no such act at all, list it for MAIN instead). Before/after table, seeded rates her vs NPC, law 3 cards still tell the truth. Branch review/f-law1-rolls from review/f-odb-sweep 95893e0b. Claim CLAIMS.md + FOREMAN_F_STATUS first. Fold+iPad shots of any touched card; quickcheck. Report «F-LAW1-ROLLS RV READY <sha>». Watch your context.
+
+## Done
+- CLAIM written (CLAIMS.md + FOREMAN_F_STATUS, handover 58df54a2).
+- PRIORITY #1 CHECK: OD grep «thử lòng / scar / tsbHeal / heal70 / Kính sự phòng» → no ruling on these odds (OD:L91 items never free, same for NPCs; OD:L107 rash heals over weeks / Thái y, two-way) | CLAIMS: none of these sites claimed; E2-J92-PARITY-2 = j92/jwd92b only; Foreman D ev-face-* touches j70 (other hunks — merge with care) | review/*: not grepped per site yet — do `git grep -n "heal70\|rlOk\|tsbHeal" $(git branch -r | grep review/)` first.
+
+## Findings so far (successor: verify, then implement)
+1. j28.js:108 PERS «test» run(v,t): `t===S?roll(rlOk 60):roll(rlOk_2 50)` — same deed «v thử lòng t», only the TARGET differs. No OD ruling found. Proposed one rule: one key BAL.odb.j28.rlOk (pick 50 or 60; 60 = the her side; decide with seeded rate check), drop rlOk_2. NPC-only engine text, no card shows the odds → no law-3 card change.
+2. j70.js:592 heal70(p): weekly scar heal step +1 when: her = S.doctor (a lasting thái-y ally, j24:50 road reward); NPC = p.doc (DEAD field: never set anywhere) || npcWhy("j70Face", roll 20) — a free weekly coin with no cost. Her paid acts on the face card (j70:600–604): «Sang Thái y viện xin thuốc · vừa» → s.tr = BAL.fcond.trW (treated weeks, +1 for BOTH sides via s.tr), «Mua Ngọc dung cao · nặng» bạc -120 → s.cure, «Để tự lành · nhẹ».
+   Proposed one rule: NPC's weekly free roll-20 becomes the SAME act as hers: npcWhy("j70Face") → the NPC takes «Thái y viện» once (s.tr = BAL.fcond.trW, same cost as her card) — no free +1. The S.doctor ally bonus has no NPC state (p.doc dead): keep her ally bonus, LIST FOR MAIN («NPC thái-y ally» would be a new feature).
+   j70.js:593 NPC cure: npcWhy roll 8, pays BAL.ag.why.g2b.face.cureBac 120 = her «Mua Ngọc dung cao» 120 bạc → already one rule (both pay 120); only check NPC needs bac ≥ 120 (her card locks when poor) — add the same «can pay» gate if missing.
+3. jtsb.js:43 tsbHeal: returns at once when window.scarOf exists — j70.js:563 defines it → DEAD code on LIVE (legacy path). Proposed: leave, or delete the dead branch (no behaviour change); say so in the table.
+4. j21.js:26 «Hỏi Kính sự phòng» rlFull 60: her act only (court hỏi ksp). Check whether NPCs have any «hỏi Kính sự phòng» act (grep ksp in jagacts*/j8). If none → LIST FOR MAIN (no new feature).
+5. One-side-only rolls (j29.js:94–101 servTraitMonth her only: servant learn/market/spy/leave; j10.js:102–103 NPC spy/plant (her side = day-plan options jagacts2 per comment — check the her odds/price equal BAL.odb.j10.rlServMonth_2/_3 meaning); j54 h54Gift/Sad/Hoa_2 NPC only; jface.js:133 pzWeek NPC notices; j8.js:673/711 NPC monthly / rivalsMonth): for each find whether the other side has the same act (her card / NPC agent option). Same act exists → make both read one key/rule; none → list for MAIN.
+Sites and keys: dev/measure/odb-roll-lit-move.out.tsv on this branch.
+
+## Harness
+- Seeded rates her vs NPC: reuse dev/test/f-odb-sweep.js pattern (seed + frozen Date/crypto) — write dev/test/f-law1-rolls.js: per site, N trials her vs NPC through the real function, print rates before/after.
+- quickcheck: `CTM_LIVE_REF=origin/main bash dev/tools/quickcheck.sh HEAD` takes ~36 min → run_in_background with timeout 7200000; G4 96-noise-hygiene j52:55 is pre-existing. If the build changes text quoted in dev/test/npc-purpose-rows.json, rerun `node dev/measure/odb-roll-lit-rows.js`-style fix (fp/done must follow the new code text) — j70 j70Face rows ARE in that file.
+- Shots: only if a card changes (j70 face card): Fold 755x1000 + iPad 1180x820, outside git.
