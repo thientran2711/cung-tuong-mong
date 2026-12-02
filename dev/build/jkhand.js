@@ -200,9 +200,23 @@ function kitHandDeal(g,m){try{if(!m||KH_DEALT.has(m))return;KH_DEALT.add(m);if(k
  const ims=dl?[...dl.querySelectorAll("img")].filter(i=>i.getClientRects().length&&i.complete&&i.naturalWidth):[];
  const ready=Promise.race([Promise.all(ims.map(i=>(i.decode?i.decode():Promise.resolve()).catch(()=>0))),new Promise(r=>setTimeout(r,KIT_HAND.readyMs))]);
  KH_PEND.add(m);ready.then(()=>new Promise(kitRaf2)).then(()=>{KH_PEND.delete(m);/* the frame may have been rebuilt meanwhile (a new list element): deal the hand that is on screen now */const g2=g.isConnected?g:document.querySelector("#modal:not([hidden]) .opts.khand");if(g2&&(typeof Q==="undefined"||Q[0]===m))kitHandDealGo(g2);else if(g2)g2.classList.remove("khpre")})}catch(e){g.classList.remove("khpre");console.error("kitHandDeal",e)}}
-function kitHandDealGo(g){try{const bs=kitHandCards(g),G=g.getBoundingClientRect(),K=KIT_HAND;g.classList.remove("khpre");window.__khDealT=performance.now();/* probe: dev/test/kit-hand-perf.js */
+function kitHandDealGo(g){try{const bs=kitHandCards(g),G=g.getBoundingClientRect(),K=KIT_HAND;g.classList.remove("khpre");window.__khDealT=performance.now();g.__khFin=bs.map(b=>[b,b.getBoundingClientRect()]);g.__khEnd=performance.now()+K.dealMs+K.dealStep*Math.max(0,bs.length-1)+40;/* K-DEAL-TAP: each card's resting place + when the deal is over *//* probe: dev/test/kit-hand-perf.js */
  bs.forEach((b,i)=>{const x=parseFloat(b.style.getPropertyValue("--kx"))||0,rot=b.style.getPropertyValue("--kr")||"0deg",dx=Math.round(G.width-x+20),dy=Math.round(Math.max(60,G.height*1.2));
   b.animate([{transform:`translate(${dx}px,${dy}px) rotate(14deg) scale(.7)`,opacity:0},{transform:`translate(${Math.round(dx*.12)}px,${Math.round(dy*.06)}px) rotate(${rot})`,opacity:1,offset:.75},{transform:`translateY(0px) rotate(${rot})`,opacity:1}],{duration:K.dealMs,delay:i*K.dealStep,easing:"cubic-bezier(.25,.8,.3,1)",fill:"backwards"})})}catch(e){console.error("kitHandDeal",e)}}
+/* K-DEAL-TAP (keeper 22, B-RV-13 REVIEW 3 ticket: ksz-late-tap iPad choice/3opt, finger down ~450 ms after showModal while the hand waits hidden (khpre) or flies in → the card
+   left the finger before it lifted, the click fell on the hand box: tap lost, LIVE + d41c5b0b). ONE rule for every hand (§101): a finger that goes down inside a hand while
+   it waits (khpre) or deals lands on the card whose RESTING place holds the point (what her eye aims at), and that card's tap is HELD until the hand settles, then delivered
+   once (the native click is swallowed). A tap after the deal is untouched; the §56.20 re-pick remap (kszRemap3) keeps its own taps. */
+function kitHandDealing(g){return !!g&&(g.classList.contains("khpre")||performance.now()<(g.__khEnd||0))}
+function kitHandRestAt(g,x,y){try{const L=g.classList.contains("khpre")||!g.__khFin?kitHandCards(g).map(b=>[b,b.getBoundingClientRect()]):g.__khFin;const h=L.find(([b,r])=>b.isConnected&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom);return h?h[0]:null}catch(e){return null}}
+(function(){let H=null,synth=0;
+ const fire=h=>{if(H===h)H=null;if(h.done)return;h.done=1;const t0=performance.now(),go=()=>{const b=h.b,g=b.parentNode;if(!b.isConnected||b.disabled)return;if(kitHandDealing(g)&&performance.now()-t0<KIT_HAND.readyMs+1500){setTimeout(go,50);return}synth=1;try{b.click()}finally{synth=0}};go()};
+ document.addEventListener("pointerdown",e=>{H=null;try{const M=document.getElementById("modal");if(!M||M.hidden)return;const g=M.querySelector(".opts.khand");if(!kitHandDealing(g))return;
+  const b=kitHandRestAt(g,e.clientX,e.clientY);if(b)H={b,up:0,done:0}}catch(er){}},true);
+ document.addEventListener("pointerup",()=>{const h=H;if(!h)return;h.up=1;setTimeout(()=>{if(H===h)fire(h)},350)/* no click came (the finger's target left): deliver anyway */},true);
+ document.addEventListener("pointercancel",()=>{H=null},true);
+ document.addEventListener("click",e=>{if(synth)return;const h=H;if(!h||!h.up)return;if(typeof kszRemap3!=="undefined"&&kszRemap3){H=null;return}
+  e.stopImmediatePropagation();e.preventDefault();fire(h)},true)})();
 /* apply to the frame on screen: every pass of showModal (outermost wrapper) + late re-layouts (ResizeObserver) */
 function kitHand(M){try{M=M||document.getElementById("modal");if(!M||M.hidden)return;M.querySelectorAll(".opts").forEach(g=>{if(!kitHandOn(g)){if(g.classList.contains("khand")){g.classList.remove("khand");delete g.dataset.khand}return}
   kitHandLay(g);if(!g.classList.contains("khand"))return;try{if(typeof kitOddsBadgeHand==="function")kitOddsBadgeHand(g)}catch(e){}/* KK56 §93.8 opt-in: the odds badge only on EVENT hand cards *//* KK41: a long-name list is no hand */const m0=typeof Q!=="undefined"?Q[0]:null;if(m0&&KH_PEND.has(m0))g.classList.add("khpre");/* a rebuilt list while the deal waits stays hidden too */kitHandDeal(g,m0);
