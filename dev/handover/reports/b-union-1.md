@@ -74,3 +74,14 @@ Next steps:
 4. RV READY → B-RV-16 session_01N1tNP5jKmTuMugYZNwC4tp + B-QC-2b session_01N1tNP51jU8S9vbh5sknv4c + LB-1 session_01N1tNP6VmxsKFvgvw4UcDCK + Foreman B.
 Tickets out: f-odds-typed jss.js:367 word(50) ×2 = LIVE (FOR FOREMAN D). GO-LIVE notes unchanged from lb1-43 (CDN ACTS.json 5 adds; co-op Worker deploy for (A)).
 Scratch on this box (may vanish): /home/user/wt/union (A), /home/user/wt/union-now8 (B), /home/user/wt/bis-ring (temp, do not push), /home/user/wt/w8base (3dfba227), /home/user/wt/union-live, logs /home/user/wt/union-out/.
+
+## B-UNION-2
+B-UNION-2 = session_01N1tNP3PC11yy3hsVvANRnu; START_CTX ~4 % (get_session context_usage 0 → own estimate); depth 7
+PRIORITY #1 CHECK: OD 0 | ledger 0 | main 90fafe4f (LIVE; includes F f-perf-cold-r8 0f137ad5) | review/* lb1-43-union 79535a6e, lb1-43-union-now8 b96d18f3 | claims B-UNION-1 → B-UNION-2
+KIT CHECK: reuses kitRing / jhcring guard as landed by B-UNION-1; no new kit part, no CSS.
+
+### Restack on LIVE 90fafe4f (fresh box: scratch scripts were gone, rewritten at /home/user/wt/uo/res.py + gate.py)
+| variant | new branch | head | conflicts | resolution | gate (modules in index.html; '+' lines of each side present) |
+|---|---|---|---|---|---|
+| (B) | review/lb1-43-union-now8-l90 | 3ca517e2 | assemble.py list, CHANGE.txt, index.html, sw.js | list union (+jght.js after jnotefix.js); CHANGE keeps both; built files rebuilt | 548/548; only the hand-hunk list line «lost» on both sides |
+| (A) | review/lb1-43-union-l90 | 2e6e7338 | same | same; W8's extra assemble lines kept («thin G her week» in index.html = 1) | 549/549; only the list line «lost» |
