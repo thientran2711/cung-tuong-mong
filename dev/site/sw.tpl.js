@@ -25,7 +25,7 @@ let HOSTR=null;  /* {t, r}: the index.html response last given to a top-level ho
 let MAN=null;
 /* review/audio-ipad: CDNF = paths outside img/ that live on the CDN (assets.json 5th field "c": the event / festival music) — baseOf keys them on IMG */
 const CDNF=new Set();
-function man(){if(MAN)return MAN;MAN=caches.open(SHELL).then(c=>c.match('assets.json')).then(r=>r?r:fetch('assets.json',{cache:'no-store'})).then(r=>r.json()).then(j=>{const m=new Map();for(const f of j.files){m.set(f[0],f[1]);if(f[4]==='c')CDNF.add(f[0])}return m}).catch(e=>{MAN=null;return new Map()});return MAN}
+function man(){if(MAN)return MAN;MAN=caches.open(SHELL).then(c=>c.match('assets.json').then(r=>r||filling('assets.json').then(f=>f?c.match('assets.json'):null))).then(r=>r?r:fetch('assets.json',{cache:'no-store'})).then(r=>r.json()).then(j=>{const m=new Map();for(const f of j.files){m.set(f[0],f[1]);if(f[4]==='c')CDNF.add(f[0])}return m}).catch(e=>{MAN=null;return new Map()});return MAN}
 /* F-PERF-COLD (perf: index.html ~8 MB gz was downloaded THREE times on a first visit: host page, design-canvas iframe, this install):
    hostCopy(mode) = the index.html the open host page was itself given, read through the browser's HTTP cache under the host's own URL
    (same file whatever the query; the cache key is the URL, so the shell's 'index.html' key never matched it).
@@ -43,8 +43,17 @@ let HOSTI=0;  /* when this worker's install stored the shell index.html (a first
    whatever is still missing (a worker stopped half way). A file the game asks for while it is being filled waits for that one download (FILL),
    never a second one. An UPDATE install (a worker already active) still fills the whole shell before it takes over (offline stays whole). */
 let FIRSTI=0,FILLP=null,filled=false;const FILL=new Map();
-function fillPre(){if(FILLP)return FILLP;filled=true;FILLP=caches.open(SHELL).then(c=>Promise.all(PRE.filter(u=>u!=='index.html').map(async u=>{const k=new URL(u,location.href).href;
-  if(FILL.has(k))return FILL.get(k);if(await c.match(k))return;const f=fetch(new Request(k,{cache:'reload'})).then(r=>r.ok?c.put(k,r):null).catch(()=>{}).then(()=>{FILL.delete(k)});FILL.set(k,f);return f})))
+/* F-PERF-COLD-2 r3: every reader of a shell file waits for its fill instead of a second full download (F-RV14: assets.json came twice):
+   the CDN JSON branch, the same-origin JSON branch (assets.json, audio/*.json, manifest) and man(). assets.json is filled FIRST, alone (the
+   manifest jload and man() need offline), then the rest together. filling(u) = the pending fill of u (resolves true when it finished), or null. */
+function filling(u){const f=FILL.get(new URL(u,location.href).href);return f?f.then(()=>true):Promise.resolve(false)}
+function fillPre(){if(FILLP)return FILLP;filled=true;FILLP=caches.open(SHELL).then(async c=>{
+  const one=async u=>{const k=new URL(u,location.href).href;if(FILL.has(k))return FILL.get(k);if(await c.match(k))return;
+   const f=fetch(new Request(k,{cache:'reload'})).then(r=>r.ok?c.put(k,r):null).catch(()=>{}).then(()=>{FILL.delete(k)});FILL.set(k,f);return f};
+  const rest=PRE.filter(u=>u!=='index.html'&&u!=='assets.json');
+  /* mark the rest as pending at once (a reader arriving while assets.json fills waits instead of fetching), then start them after it */
+  let go;const gate=new Promise(ok=>{go=ok});for(const u of rest){const k=new URL(u,location.href).href;if(!FILL.has(k)&&!(await c.match(k)))FILL.set(k,gate.then(()=>{FILL.delete(k);return one(u)}))}
+  await one('assets.json');go();await Promise.all(rest.map(u=>FILL.get(new URL(u,location.href).href)))})
   .catch(()=>{}).then(()=>{FILLP=null});return FILLP}
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(SHELL);const first=!self.registration.active;const h=await hostCopy('no-cache');if(h)await c.put('index.html',h);
  if(first){if(!h)await c.add(new Request('index.html',{cache:'reload'}));FIRSTI=1}
@@ -150,9 +159,9 @@ self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET')return;c
      EVERY open — on a slow line (or when the browser's own HTTP cache was emptied: no 304) they took the line before any picture of the first screen.
      They are precached in this build's shell at install, so the shell copy answers at once and the network copy refreshes it in the background,
      20 s later (one open behind at most). Same-origin JSON (assets.json, audio) stays network first. */
-  if(cdn){e.respondWith(caches.open(SHELL).then(c=>FILL.has(jk)?FILL.get(jk).then(()=>c.match(jk)):c.match(jk)).then(hit=>{if(!hit)return net().catch(()=>anyCopy(jk));
+  if(cdn){e.respondWith(caches.open(SHELL).then(c=>filling(jk).then(()=>c.match(jk))).then(hit=>{if(!hit)return net().catch(()=>anyCopy(jk));
     e.waitUntil(new Promise(ok=>setTimeout(ok,20000)).then(()=>net()).catch(()=>{}));return hit}));return}
-  e.respondWith(net().catch(()=>anyCopy(jk)));return}
+  e.respondWith(filling(jk).then(f=>f?caches.open(SHELL).then(c=>c.match(jk)):null).then(hit=>hit||net()).catch(()=>anyCopy(jk)));return}
  e.respondWith((async()=>{const m=await man(),h=m.get(p);
   if(h){try{return await asset(e,p,h)}catch(err){const c=await caches.open(ASSETS);const any=await c.match(new URL(p,baseOf(p)).href,{ignoreSearch:true});return any?ranged(q,any):Response.error()}}
   /* offline-fast (owner 24/11 ~18:00Z): a file NOT in assets.json used to be looked up with caches.match(…,{ignoreSearch:true}) over EVERY cache:
