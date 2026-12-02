@@ -52,7 +52,7 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'
   let mr=await p.evaluate(()=>{const Z=S.selx2,O=(Z.out||[]);const walk={n:O.length,cn:O.filter(o=>o.cn).length,found:O.filter(o=>o.cn).every(o=>{const s=servById(o.sid)||(npool().maid||[]).find(x=>x.sid===o.sid);return s&&s.name===o.name})};
    const N=BAL.selx.stayCn.npc,keep=JSON.stringify(N);const mk=(r0,trait,sc)=>{const v=newRival(0);v.r0=r0;v.trait=trait;v.tuNu=1;return{v,sc,kept:false}};const K={v:{},sc:60,kept:true};
    const pLow=selxNpcStayP(mk(0,'Tham vọng',58),[K]),pHigh=selxNpcStayP(mk(1,'Kiêu ngạo',30),[K]);
-   const rf0=window.roomFor;N.min=100;N.max=100;const x=mk(0,'Ân cần',50);window.roomFor=()=>true;/* a seat in the art pool (a full pool = she goes home, checked below) */const w=selxNpcStay(x,[K]);window.roomFor=()=>false;const full=selxNpcStay(mk(0,'Ân cần',50),[K]);window.roomFor=rf0;const sv=w&&(servById(w.sid)||(npool().maid||[]).find(s=>s.sid===w.sid));const m=sv&&ownerOf(sv);
+   const rf0=window.roomFor,hi0=BAL.odds.hi;BAL.odds.hi=100;/* roll(100) is certain only with the odds ceiling lifted (LIVE BAL.odds.hi=85 → a «sure» stay would fail 15 % of the time and the seeded run order decides) */N.min=100;N.max=100;const x=mk(0,'Ân cần',50);window.roomFor=()=>true;/* a seat in the art pool (a full pool = she goes home, checked below) */const w=selxNpcStay(x,[K]);window.roomFor=()=>false;const full=selxNpcStay(mk(0,'Ân cần',50),[K]);window.roomFor=rf0;BAL.odds.hi=hi0;const sv=w&&(servById(w.sid)||(npool().maid||[]).find(s=>s.sid===w.sid));const m=sv&&ownerOf(sv);
    const where=w?selxOutWhere(Object.assign({cn:1},w)):'';N.min=0;N.max=0;const home=selxNpcStay(mk(0,'Tham vọng',58),[K]);Object.assign(N,JSON.parse(keep));
    return{walk,pLow,pHigh,w,name:sv&&sv.name,want:x.v.name,role:sv&&sv.role,mis:m?{name:m.name,rank:m.rank,alive:m.alive!==false,out:!!m.out}:null,pool:!!(w&&w.pool),where,home,full}});
   ok(mr.pLow>mr.pHigh&&mr.pLow<=100,`${tag} law 1: her stay chance comes from her own needs (low house + near miss + ambitious > high house + far + proud)`,{pLow:mr.pLow,pHigh:mr.pHigh});
@@ -111,21 +111,41 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'
   await p.evaluate(()=>{S.reAsk=null;Q.length=0;try{showModal()}catch(e){}});/* the coup card was only looked at: leave nothing queued for the next step */
   r=await p.evaluate(()=>{try{closeModal()}catch(e){}n22Life();S.rank=3;S.kids=[mkKid('m',14)];S.kids[0].alive=true;S.heir={k:S.kids[0],v:null};S.reAsk=null;S.re={a:0,F:{},seen:{},her:0,end:{k:'abd',c:'',hk:S.kids[0].name,age:58,y:3,t:S.turn}};return{r:empDieSeq(''),ask:!!S.reAsk}});
   ok(r.r===false&&!r.ask,`${tag} reign end with HER son on the throne: no card, the flow runs as before`,r);
-  /* 5. THEO HOÀNG THƯỢNG (review/e2-n22-theo-ht, jght): at an abdication end, HER son on the throne, she fits BAL.ge.ht → «Cùng người du ngoạn thiên hạ» */
-  if(await p.evaluate(()=>typeof htOk==='function')){
-   const htSet=async(sung,npc)=>p.evaluate(([sung,npc])=>{try{closeModal()}catch(e){}n22Life();S.rank=5;S.sung=sung;S.year=6;S.emp.age=62;S.preg=0;S.reAsk=null;const k=mkKid('m',16);k.alive=true;
-    let v=null;if(npc){v=liveRivals(false).find(x=>x!==S&&!x.out);v.rank=5;v.sung=80;S.kids=[];S.heir={k,v}}else{S.kids=[k];S.heir={k,v:null}}
-    S.re={a:100,F:{},seen:{},her:0,end:{k:'abd',c:'',hk:k.name,age:62,y:5,t:S.turn}};const q0=Q.length;const r=empDieSeq('');showModal();render();
-    return{r,ask:!!S.reAsk,npc:v?{alive:v.alive!==false,left:!!v.htLeft,news:Q.some(m=>m.kind==='news'&&/du ngoạn/.test(m.h||''))}:null}},[sung,npc]);
-   let z=await htSet(70,false);o=await opts();
-   ok(z.r&&o.some(x=>/Theo lục cung chờ chiếu/.test(x))&&o.some(x=>/Cùng người du ngoạn thiên hạ/.test(x))&&!o.some(x=>/biệt cung/.test(x)),`${tag} abdication, her son, she fits: Theo lục cung chờ chiếu + Cùng người du ngoạn thiên hạ`,o.map(x=>x.slice(0,70)));await shot('5-ht-card');
-   await tap('Cùng người du ngoạn thiên hạ');await p.waitForTimeout(500);
-   z=await p.evaluate(()=>{const b=(S.ge&&S.ge.b)||(S.st&&S.st.f14&&S.st.f14.rd);return{dead:!!S.dead,fate:S.fate,want:GE_HT[b]?GE_HT[b][0]:Object.values(GE_HT).map(x=>x[0])}});
-   ok(z.dead&&/Cùng Thái thượng hoàng du ngoạn/.test(z.fate)&&(Array.isArray(z.want)?z.want.some(t=>z.fate.includes(t)):z.fate.includes(z.want)),`${tag} → alive close with the road's «theo Hoàng thượng» title`,z);await shot('5-ht-end');
-   z=await htSet(20,false);ok(z.r===false&&!z.ask,`${tag} abdication, her son, Sủng too low: no card, the flow runs as before`,z);
-   z=await htSet(10,true);ok(z.npc&&!z.npc.alive&&z.npc.left&&z.npc.news,`${tag} law 1: the NPC mother of the new Emperor fits → he leaves with HER (news, she leaves as a real person)`,z);
-   o=await opts();ok(!o.some(x=>/du ngoạn/.test(x)),`${tag} … and the player's own card has no «du ngoạn» road`,o.map(x=>x.slice(0,50)));
-   await p.evaluate(()=>{S.reAsk=null;Q.length=0;try{showModal()}catch(e){}});}
+  /* 5. THEO HOÀNG THƯỢNG (jght; E2-N22-THEO-HT-2 = RV-E2-70 FAIL list): at an abdication end ONE companion rule for her and every consort (law 1):
+     A she fits and wins → card «Cùng người du ngoạn thiên hạ» → alive close · A2 she refuses → he takes the next woman who fits · B an NPC mother fits →
+     the NPC leaves (her OWN journey named, never the player's road title) · C a rival with more favour → he takes the rival, her named line ·
+     D nobody fits → he leaves ALONE (aloneP), her line · title fallback for an origin without a road = the neutral title */
+  if(await p.evaluate(()=>typeof htPick==='function')){
+   const htSet=async o=>p.evaluate(o=>{try{closeModal()}catch(e){}n22Life();S.rank=5;S.sung=o.sung;S.year=6;S.emp.age=62;S.emp.ill=null;S.preg=0;S.reAsk=null;Q.length=0;
+    const B=BAL.ge.ht;window.__ht0=window.__ht0||JSON.stringify(B);Object.assign(B,JSON.parse(window.__ht0),o.B||{});
+    for(const v of liveRivals(true))v.sung=Math.min(v.sung||0,B.sung-1);/* nobody else fits unless the case says so */
+    const k=mkKid('m',16);k.alive=true;let mom=null,riv=null;
+    if(o.npcMom){mom=liveRivals(false).find(x=>x!==S&&!x.out);mom.rank=5;mom.sung=o.npcMom;mom.kids=(mom.kids||[]).concat(k);S.kids=[];S.heir={k,v:mom}}else{S.kids=[k];S.heir={k,v:null}}
+    if(o.rival){riv=liveRivals(false).find(x=>x!==S&&!x.out&&x!==mom);riv.rank=6;riv.sung=o.rival}
+    S.re={a:100,F:{},seen:{},her:0,end:{k:'abd',c:'',hk:k.name,age:62,y:5,t:S.turn}};const r=empDieSeq('');showModal();render();
+    const news=Q.filter(m=>m.kind==='news').map(m=>(m.h||'').replace(/<[^>]+>/g,' ')).join(' | ')+' '+(S.logs||[]).slice(0,3).map(x=>String(x).replace(/<[^>]+>/g,' ')).join(' | ');
+    const st=v=>v?{name:v.name,alive:v.alive!==false,left:!!v.htLeft}:null;
+    return{r,ask:!!S.reAsk,pick:S.re.end.htP,me:htMe(),mom:st(mom),riv:st(riv),news,title:htTitle()}},o);
+   const W=/du ngoạn/;
+   let z=await htSet({sung:70});o=await opts();
+   ok(z.r&&z.me&&o.some(x=>/Theo lục cung chờ chiếu/.test(x))&&o.some(x=>/Cùng người du ngoạn thiên hạ/.test(x))&&!o.some(x=>/biệt cung/.test(x)),`${tag} A: abdication, her son, she fits and wins: Theo lục cung chờ chiếu + Cùng người du ngoạn thiên hạ`,{z,o:o.map(x=>x.slice(0,60))});await shot('5-ht-card');
+   const want=z.title;/* the title the card promised (htTitle: her road, her origin's road, or the neutral one) */await tap('Cùng người du ngoạn thiên hạ');await p.waitForTimeout(500);
+   z=await p.evaluate(want=>({dead:!!S.dead,fate:S.fate,want}),want);
+   ok(z.dead&&/Cùng Thái thượng hoàng du ngoạn/.test(z.fate)&&z.fate.includes(z.want),`${tag} A → alive close with the road's «theo Hoàng thượng» title (or the neutral one)`,z);await shot('5-ht-end');
+   z=await htSet({sung:70,rival:68});await tap('Theo lục cung chờ chiếu');await p.waitForTimeout(600);
+   z=Object.assign(z,await p.evaluate(()=>{const R=S.re&&S.re.end||{};const v=(rivals||[]).find(x=>x.htLeft);return{after:R.htP,no:R.htNo,left:v?v.name:null,dead:!!S.dead,logs:(S.logs||[]).slice(0,4).map(x=>String(x).replace(/<[^>]+>/g,' ')).join(' | ')}}));
+   ok(z.pick==='me'&&z.no&&z.no.includes('me')&&z.left&&z.after!=='me'&&/không ở lại kinh thành/.test(z.logs),`${tag} A2: she refuses → he takes the next woman who fits (${z.left}), named in her log`,z);
+   z=await htSet({sung:10,npcMom:80});o=await opts();
+   ok(z.mom&&!z.mom.alive&&z.mom.left&&W.test(z.news)&&z.news.includes(z.mom.name)&&!z.news.includes('«'),`${tag} B: law 1, the NPC mother fits → she leaves with him; the news names HER journey (no player road title)`,{mom:z.mom,news:z.news.slice(0,260)});
+   ok(!o.some(x=>/du ngoạn/.test(x)),`${tag} … and the player's own card has no «du ngoạn» road`,o.map(x=>x.slice(0,50)));
+   z=await htSet({sung:70,rival:95});o=await opts();
+   ok(z.pick!=='me'&&z.riv&&!z.riv.alive&&z.riv.left&&z.news.includes(z.riv.name)&&/không chọn ngươi/.test(z.news)&&!o.some(x=>/du ngoạn/.test(x)),`${tag} C: a rival holds more favour (95 > 70 + momW) → he takes the rival; her named line; no du ngoạn for her`,{pick:z.pick,riv:z.riv,news:z.news.slice(0,260)});await shot('5-ht-rival');
+   z=await htSet({sung:20,B:{aloneP:100}});
+   ok(z.pick==='alone'&&!z.ask&&/một mình rời cung/.test(z.news),`${tag} D: nobody fits → he leaves ALONE (aloneP), named in the news; no card`,{pick:z.pick,ask:z.ask,news:z.news.slice(0,200)});
+   z=await htSet({sung:20,B:{aloneP:0}});ok(z.pick===null&&!z.ask&&!W.test(z.news),`${tag} D2: nobody fits, the roll says stay → the old flow (he stays as Thái thượng hoàng)`,{pick:z.pick,ask:z.ask});
+   z=await p.evaluate(()=>{const g=S.ge,st=S.st&&S.st.f14,o0=S.origin.k;S.ge=null;if(S.st)S.st.f14=null;S.origin.k='cam';const t=htTitle();S.ge=g;if(S.st)S.st.f14=st;S.origin.k=o0;return t});
+   ok(z==='Cùng người du ngoạn',`${tag} nit 3: an origin without a road gets the neutral title (no other road's title)`,z);
+   await p.evaluate(()=>{Object.assign(BAL.ge.ht,JSON.parse(window.__ht0));S.reAsk=null;Q.length=0;try{showModal()}catch(e){}});}
   /* 4. GRAND */
   const ge=async(b0,i,want)=>p.evaluate(([b0,i,want])=>{try{closeModal()}catch(e){}n22Life();Q.length=0;const E=GE_CAT[b0].e[i];
    S.ge={b:b0,st:['o','o','o','o'],pull:[0,0,0,0],lt:0,d0:S.duc,done:1,res:{ok:1,i,sh:'t',ti:E[6],n:E[0],t:S.turn,life:1}};pushDil(mkP('geR',{}),'Hồi kết nhánh');showModal();render();return want},[b0,i,want]);
