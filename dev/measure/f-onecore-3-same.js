@@ -12,11 +12,13 @@
           node dev/measure/f-onecore-3-same.js --static [ref]                          (moved literals byte-equal to ref) */
 const fs=require('fs'),path=require('path');
 if(process.argv[2]==='--cmp'){const A=JSON.parse(fs.readFileSync(process.argv[3],'utf8')),B=JSON.parse(fs.readFileSync(process.argv[4],'utf8'));const d=[];
- for(const k of new Set([...Object.keys(A.tables),...Object.keys(B.tables)]))if(A.tables[k]!==B.tables[k])d.push('table '+k+(A.tables[k]==null?' missing before':B.tables[k]==null?' missing after':' differs'));
+ /* BAL itself: every key it had must hold the same value; keys this branch ADDS (BAL.btn.scout …, BAL.odb.jlant …) are listed, not failed */
+ const added=[];const cmpB=(x,y,p)=>{if(JSON.stringify(x)===JSON.stringify(y))return;if(x===undefined){added.push(p);return}if(x&&y&&typeof x==='object'&&typeof y==='object'){for(const k of new Set([...Object.keys(x),...Object.keys(y)]))cmpB(x[k],y[k],p+'.'+k);return}d.push('BAL value '+p+': '+JSON.stringify(x)+' → '+JSON.stringify(y))};
+ for(const k of new Set([...Object.keys(A.tables),...Object.keys(B.tables)])){if(k==='BAL(-tbl)'){cmpB(JSON.parse(A.tables[k]),JSON.parse(B.tables[k]),'BAL');continue}if(A.tables[k]!==B.tables[k])d.push('table '+k+(A.tables[k]==null?' missing before':B.tables[k]==null?' missing after':' differs'))}
  const n=Math.max(A.life.length,B.life.length);for(let i=0;i<n;i++){const a=A.life[i]||[],b=B.life[i]||[];for(let m=0;m<Math.max(a.length,b.length);m++)if(a[m]!==b[m]){d.push(`life ${i} month ${m}: ${a[m]} ≠ ${b[m]}`);break}}
  for(const k of new Set([...Object.keys(A.boards),...Object.keys(B.boards)]))if(A.boards[k]!==B.boards[k])d.push('board '+k+' differs');
  const nm=A.life.reduce((n,x)=>n+x.length,0);
- console.log(JSON.stringify({tables:Object.keys(A.tables).length,lives:A.life.length,monthHashes:nm,boards:Object.keys(A.boards).length,errsBefore:A.errs.length,errsAfter:B.errs.length,diff:d.slice(0,40)},null,1));
+ console.log(JSON.stringify({tables:Object.keys(A.tables).length,lives:A.life.length,monthHashes:nm,boards:Object.keys(A.boards).length,balAdded:added,errsBefore:A.errs.length,errsAfter:B.errs.length,diff:d.slice(0,40)},null,1));
  console.log(d.length?`F-ONECORE-3 SAME FAIL (${d.length} differences)`:'F-ONECORE-3 SAME PASS: tables, '+nm+' month hashes and boards identical');process.exit(d.length?1:0)}
 /* --static [ref]: every Object.assign(BAL.tbl,{NAME:<literal>}) of the working tree must carry, byte for byte, the literal the module typed at
    ref (default origin/review/f-law1-bundle-r2) as `const NAME=<literal>` (KG82_R0: the three R0 arrays of j82; TR_MW: the second const of jtrong) */
