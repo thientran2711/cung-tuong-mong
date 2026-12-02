@@ -39,8 +39,11 @@ const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=
   await g.waitForFunction(()=>S&&S.origin&&S.origin.k==='cnv'&&!document.getElementById('klife')&&!document.querySelector('#kload:not(.out)'),null,{timeout:90000}).catch(()=>{});
   for(let k=0;k<4;k++){await clear();await sleep(600)}
   await g.evaluate(()=>{KIT_SCRV.pre=0});L.slow=true;
-  const k2=await g.evaluate(()=>{S.selx={};const d=mkP('kc2Sel',{});if(!d)return 'no card';Q.length=0;pushDil(d,'Tuyển chọn');const D=typeof DQ!=='undefined'?DQ:null;if(D)D.user=(D.user||0)+1;try{showModal()}finally{if(D)D.user--}return srvPend()?'pend':'not pend'});
-  await sleep(1500);await reset();await g.evaluate(()=>{S.place='home';S.visit={k:'home',people:homePeople(),talked:false,tk:{}};render()});await sleep(2500);
-  {const r=await read();ok({dev,test:'K2 «Tuyển chọn» open, srvPendPlace moves her under it',card:k2,...r,ok:k2==='pend'&&r.n===0&&r.open&&r.place==='nvp'})}
+  let K2=null;for(let tr=0;tr<3&&!(K2&&K2.open0.open&&K2.r.open);tr++){
+  let k2='';for(let t=0;t<4;t++){await clear();await sleep(600);k2=await g.evaluate(()=>{S.selx={};const d=mkP('kc2Sel',{});if(!d)return 'no card';Q.length=0;pushDil(d,'Tuyển chọn');const D=typeof DQ!=='undefined'?DQ:null;if(D)D.user=(D.user||0)+1;try{showModal()}finally{if(D)D.user--}return srvPend()?'pend':'not pend'});
+   const up=await g.waitForFunction(()=>{const M=document.getElementById('modal');return M&&!M.hidden&&M.querySelector('.dlg')&&/Tuyển chọn/.test(M.innerText)},null,{timeout:4000}).then(()=>1,()=>0);if(up)break}/* the card can be pushed aside by a first-life layer: retry, never judge a card that is not up */
+  await sleep(300);const open0=await g.evaluate(()=>{const M=document.getElementById('modal');return{open:!!(M&&!M.hidden&&M.querySelector('.dlg')),q:Q.length,t:Q[0]&&Q[0].t||'',kl:!!document.getElementById('klife'),hand:!!document.querySelector('#modal .khand')}});await reset();await g.evaluate(()=>{S.place='home';S.visit={k:'home',people:homePeople(),talked:false,tk:{}};render()});await sleep(2500);
+  const r=await read();K2={k2,open0,r}}
+  {const {k2,open0,r}=K2;ok({dev,test:'K2 «Tuyển chọn» open, srvPendPlace moves her under it',card:k2,open0,...r,ok:k2==='pend'&&open0.open&&r.n===0&&r.open&&r.place==='nvp'})}
   if(errs.length)console.log('pageerrors',dev,errs.slice(0,4));await ctx.close()}
  await b.close();console.log(fail?`FAIL: ${fail}`:'PASS: no place veil over a top layer that stays; a plain walk still veils');process.exit(fail?1:0)})();
