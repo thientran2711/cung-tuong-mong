@@ -4,12 +4,12 @@
    Rule: a place that changes UNDER a top layer that stays the same (event dialog |q, board |v, overlay |o) is not a scene change → no veil.
    Slow line (pictures 2500 ms late, room prefetch off), sampler every 20 ms on #kveil:
    K1 an event dialog stays open while S.place changes + render(): veil 0 ms, dialog still open.
-   K2 the real card: cnv life, «Tuyển chọn» (jkc2 kc2Sel) open, S.place home + render() (srvPendPlace → nvp): place really moved AND veil 0 ms.
+   K2 the real card: cnv life, first-life layers cleared the player way (lib/pend-open clearOpen), «Tuyển chọn» (jkc2 kc2Sel) opened by openShown and REALLY shown (held = FAIL), S.place home + render() (srvPendPlace → nvp): place really moved AND veil 0 ms.
    K3 control (not vacuous): no dialog, goTo a cold place → the place veil still comes up (painted, <= BAL.kscrv.place + fade + 300).
    usage: node dev/test/veil-keep-top.js [root=repo root] [devices=fold,ipadAir]   exit 1 on any FAIL. Mutant: root = LIVE 90fafe4f → K1 + K2 FAIL. */
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const [,,ROOTA,DEVS='fold,ipadAir']=process.argv;const ROOT=path.resolve(ROOTA||path.join(__dirname,'../..'));
-const D=require(path.join(__dirname,'lib/device'));const BASE='http://ctm.test/';const sleep=t=>new Promise(r=>setTimeout(r,t));
+const D=require(path.join(__dirname,'lib/device'));const PO=require(path.join(__dirname,'lib/pend-open'));const BASE='http://ctm.test/';const sleep=t=>new Promise(r=>setTimeout(r,t));
 const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.webmanifest':'application/manifest+json','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.css':'text/css'};
 (async()=>{const b=await chromium.launch();let fail=0;const ok=r=>{console.log(JSON.stringify(r));if(!r.ok)fail++};
  for(const dev of DEVS.split(',')){const ctx=await D.newDeviceContext(b,dev,{});
@@ -37,13 +37,14 @@ const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=
   /* K2 the real card */
   await clear();L.slow=false;await g.evaluate(()=>{window.__forceOrigin='cnv';window.__nlInner=1;try{start()}finally{window.__nlInner=0;window.__forceOrigin=null}});
   await g.waitForFunction(()=>S&&S.origin&&S.origin.k==='cnv'&&!document.getElementById('klife')&&!document.querySelector('#kload:not(.out)'),null,{timeout:90000}).catch(()=>{});
-  for(let k=0;k<4;k++){await clear();await sleep(600)}
-  await g.evaluate(()=>{KIT_SCRV.pre=0});L.slow=true;
-  let K2=null;for(let tr=0;tr<3&&!(K2&&K2.open0.open&&K2.r.open);tr++){
-  let k2='';for(let t=0;t<4;t++){await clear();await sleep(600);k2=await g.evaluate(()=>{S.selx={};const d=mkP('kc2Sel',{});if(!d)return 'no card';Q.length=0;pushDil(d,'Tuyển chọn');const D=typeof DQ!=='undefined'?DQ:null;if(D)D.user=(D.user||0)+1;try{showModal()}finally{if(D)D.user--}return srvPend()?'pend':'not pend'});
-   const up=await g.waitForFunction(()=>{const M=document.getElementById('modal');return M&&!M.hidden&&M.querySelector('.dlg')&&/Tuyển chọn/.test(M.innerText)},null,{timeout:4000}).then(()=>1,()=>0);if(up)break}/* the card can be pushed aside by a first-life layer: retry, never judge a card that is not up */
-  await sleep(300);const open0=await g.evaluate(()=>{const M=document.getElementById('modal');return{open:!!(M&&!M.hidden&&M.querySelector('.dlg')),q:Q.length,t:Q[0]&&Q[0].t||'',kl:!!document.getElementById('klife'),hand:!!document.querySelector('#modal .khand')}});await reset();await g.evaluate(()=>{S.place='home';S.visit={k:'home',people:homePeople(),talked:false,tk:{}};render()});await sleep(2500);
-  const r=await read();K2={k2,open0,r}}
-  {const {k2,open0,r}=K2;ok({dev,test:'K2 «Tuyển chọn» open, srvPendPlace moves her under it',card:k2,open0,...r,ok:k2==='pend'&&open0.open&&r.n===0&&r.open&&r.place==='nvp'})}
+  /* the player-way clear of the first-life layers (lib/pend-open clearOpen: dawn host, life cover «Vào», identity / entry cards by real taps), then the card is
+     opened and WAITED for until #modal really shows it (openShown); a card that stays held = FAIL, never retried away (B-RV-17 REVIEW 16 #1) */
+  const c0=await PO.clearOpen(g,60000);await g.evaluate(()=>{KIT_SCRV.pre=0});
+  const shown=await PO.openShown(g,()=>{S.selx={};const d=mkP('kc2Sel',{});if(!d)return false;Q.length=0;pushDil(d,'Tuyển chọn');const D=typeof DQ!=='undefined'?DQ:null;if(D)D.user=(D.user||0)+1;try{showModal()}finally{if(D)D.user--}return true});
+  const pend=await g.evaluate(()=>srvPend()?'pend':'not pend');/* read with the card up, as before (srvPend reads the open selection) */
+  await sleep(300);const open0=await g.evaluate(()=>{const M=document.getElementById('modal');return{open:!!(M&&!M.hidden&&M.querySelector('.dlg')&&/Tuyển chọn/.test(M.innerText)),q:Q.length,t:Q[0]&&Q[0].t||'',kl:!!document.getElementById('klife'),hand:!!document.querySelector('#modal .khand')}});
+  L.slow=true;await reset();await g.evaluate(()=>{S.place='home';S.visit={k:'home',people:homePeople(),talked:false,tk:{}};render()});await sleep(2500);
+  const r=await read();const K2={k2:pend,shown,clear:c0,open0,r};
+  {const {k2,shown,clear:c0,open0,r}=K2;ok({dev,test:'K2 «Tuyển chọn» open, srvPendPlace moves her under it',card:k2,shown,clearLeft:c0.left,clearTaps:c0.taps,open0,...r,ok:k2==='pend'&&shown==='shown'&&open0.open&&r.n===0&&r.open&&r.place==='nvp'})}
   if(errs.length)console.log('pageerrors',dev,errs.slice(0,4));await ctx.close()}
  await b.close();console.log(fail?`FAIL: ${fail}`:'PASS: no place veil over a top layer that stays; a plain walk still veils');process.exit(fail?1:0)})();
