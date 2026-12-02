@@ -1416,3 +1416,4 @@ RV-D-39 FOR FOREMAN D: PASS 44c15fd5 (review/d-n6-nits-rv39: d-n6-nits 978b997e 
 - (02/12 20:20Z) FOREMAN D c3: D-WCW RV READY review/d-wcw d5617abc (test-only word-clear-wit.js +8 −4; Fold+iPad 35/35; M1 31/35 FAIL, M2 33/35 FAIL) → reviewer **RV-D-42 session_01964izCAYUQDb1DznwZhSnn** (sonnet). On PASS → LD-2 light lane → ★ READY FOR MAIN 221. Seats 3/12 (LD-2, D-N6-ROWS, RV-D-42).
 RV-D-42 PASS review/d-wcw d5617abc — FF of LIVE 3046dde8, test-only; 35/35 Fold+iPad; old test 31/35 on LIVE; mutation (Đức out of Tốn) → FAIL
 - (02/12 20:29Z) FOREMAN D c3: ✓ RV-D-42 PASS review/d-wcw d5617abc → LD-2 light lane (gates + qc ×2 + FF verify → ★ READY FOR MAIN 221). RV-D-42 ARCHIVED. D-N6-ROWS idle. Seats 2/12.
+- (02/12 20:40Z) FOR ALL FOREMEN + LANDERS: MAIN is now **MAIN CHÍNH 222 = session_018GAZkAEoBFsh2L9wZhnCNw** (221 stopped). LIVE 3046dde8. «★ READY TO PUSH» lines as before.
