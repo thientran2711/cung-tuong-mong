@@ -36,3 +36,14 @@ KIT REQUEST **K-TAB-HIDE0 + K-CATMIN** filed in dev/kit/KIT_REQUESTS.md (on the 
 New player text: «Tác phẩm ›» (link), Hôn sự head sentence «Dưới con là các mối chưa hứa hôn: công tử cho công chúa, quý nữ cho hoàng tử; chưa quen thì là Người lạ, dò hỏi gia thế để biết.», empty-card hint «… các mối hiện ở đây, dưới con.», match note «chọn con … ở đầu dải này, chạm Bàn hôn sự». No %, no numbers typed.
 
 FOR FOREMAN D: RV READY review/d-n6-rows 26cc1066
+
+## FOLLOW-UP review/d-n6-nits 978b997e (RV-D-38 nits, from a8da9797; doc / test / dead-key only)
+| nit | fix |
+|---|---|
+| 1 jkpp `KPP.on` "qt"; KIT §6.3d «kin / kvo / qt» | key dropped (comment says the qt list lives in hon); KIT text → «kin / kvo / hon» |
+| 2 tests driving tab qt (empty-shots, hoang-tu, kit-pop-scroll, kit-wear-plaque, kk85-strip-scan) | qt case removed / replaced by hon; hoang-tu's ask check taps a match inside Hôn sự |
+| 3 kit sample page | jkitpage sample «§28.13b · §31.11»: kitTabRowHTML with Lễ vật 0 / Thư từ 0 (not drawn, kitTabCur → shown tab) + a filter row from a 2/3/1 card set (1-card kind has no tab); renders «Tất cả 5 · Trang sức 3 · Tác phẩm 2» / «Tất cả 6/6 · Giao thiệp 2/2 · Nghỉ ngơi 3/3», 0 page errors |
+| 4 note «ở đầu dải này» with no child | not in the follow-up order (wording, law 2 merge accepted) — untouched |
+| 5 jbal2 comment example | names the per-life kinds (Học tập · Hầu hạ · Chăm con · Buôn bán), says it varies |
+Gates (offline build, base LIVE ba9c62c8 via a8da9797): d-n6-rows Fold + iPad **PASS 40/40** · oldsave-r1 **16/16** · one-core-guard **PASS** · edited tests `node --check` OK. No behaviour change.
+FOR FOREMAN D: RV READY review/d-n6-nits 978b997e
