@@ -119,3 +119,26 @@ Merge on LIVE 48a27e70 = local review/coop-relive-rv11 (built-only conflict → 
 tg1-3 errors (HOST page, right after her Chuyển kiếp): repeated `thin F6 exTick TypeError: Cannot read properties of undefined (reading 's') at promoReqP ← exBase ← exElig` — j8 promoReqP reads `RANKS[rkOf(p)+1]` (nx.s) for a person whose rkOf is undefined: her new-life person in the host's store while the F6 exam tick runs (same window as REVIEW 3's rkName, other reader).
 ### VERDICT: FAIL (1) → B-COOP-THING-8 (+ FOREMAN B ROOT 5)
 1. REVIEW 3 asked to «root-cause the window … and fix the family (every rkOf / RANKS[...] reader … during the rebirth hand-off)». r4 fixed rkName (+ the solo pcard family, good), but the host still holds HER new-life person with no rank while its F6 exam tick (exElig → exBase → promoReqP) runs → page errors (1 of 10 runs, swap 1). Fix the ROOT: her new person must have a rank (Tú nữ / her origin rank) from the moment the host stores it (no rankless window), and audit the readers that tick on her during the hand-off (promoReqP / jexam RANKS[r+1] / j25 RANKS[r+1] / jpromob …: ~100 `RANKS[…]` reads in j*.js) with a scan row: rebirth on the host → every per-tick rank reader called on her new person, 0 throws. Then thin-g ×10 both swaps 0 page errors. Also owed with r5 (OD rule 6, rkName now prints a post word where it threw before): UI-tour before/after of a servant / court person card «Đã biết» Fold + iPad. All other owed gates now PASS (table) — on r5 I re-run thin-g ×10 + the new scan + rankless only.
+
+## REVIEW 10 — ONE FRAME LAYOUT review/kit-frame-ratio 9ca2356f + review/kit-frame-ratio-2 37e62471 (B-FRAME-1; OD 01/12 ~22:00Z ruling 5; KEEPER OK keeper 17; B-QC-4 QUICKCHECK PASS + kit-mg-intro Fold+iPad PASS; tut-replay harness broken on LIVE itself (B-QC-4))
+KIT CHECK: jksize kitFigColW (body × BAL.bookFigW + 2 edges) for v3 frames, jk4 kitDpFit, jpdlg person dialogs; §84.0b mini-game RESULT frame (j82, KIT_SIZE.infoMin); KIT.md §32.2a / §84(7) / §84.0 / §84.0b in place; numbers from BAL (law 4 ✔).
+Merge on LIVE 5dd8f836 = **review/kit-frame-ratio-rv11 ff402f6d** (built-only conflict → rebuilt; ancestor = origin/main).
+| check | result |
+|---|---|
+| frame-ratio-scan Fold / iPad (full, on fd1d6205 build) | FAIL 0 (20 frames) / FAIL 0 (9 frames, 44 mg plates) — re-run hon,tut,frames on the 5dd8f836 merge: FAIL 0 (19) / FAIL 0 (12) |
+| kit-stage · kit-face-r3 · one-core-guard | PASS · ALL PASS · PASS |
+| kit-std-scan | X08 1 = the known flaky LIVE «Chương 1» row (REVIEW 7) |
+| figure-head-fade-scan | FAIL 40 = LIVE 5dd8f836 the same FAIL 40 (pre-existing) |
+| tut-replay | harness broken on LIVE (B-QC-4); tutorial frames covered by frame-ratio-scan tut (0 / 0) + my look below — enough |
+LOOK (my shots, Fold + iPad, DSF 1; author's before/after tour pp. 77 Hôn sự + 129 Lời dặn): Hôn sự iPad: her figure now whole and large in the left column (LIVE: a tiny figure; the author's «after» page caught it mid fade-in, my shot shows it painted) ✔; Fold Hôn sự column + picture ✔; Lời dặn Fold: the info column is wider, the text reaches «Tư trang» (LIVE cut at «Dư đồ») ✔; iPad Lời dặn same layout, wider info. FYI (pre-existing family, LIVE the same): Lời dặn iPad shows the big scene picture while its text still scrolls — law 10 «a big scene picture only when the content fits without scrolling» → Foreman B to route (tutorial card family).
+### VERDICT: ★ PASS → LB-1: LAND READY review/kit-frame-ratio-rv11 ff402f6d (both units). Land note (author): second of r8 / K-END-FIT to land restacks and re-runs frame-ratio-scan / kit-flip-move.
+
+## REVIEW 11 — K-SPK-FACE-2 r2 review/kit-spk-face-r2 aea0447a (B-KIT-D-4; fix of REVIEW 1 FAIL 1; KEEPER OK 18 + 19; B-QC-3 QUICKCHECK PASS)
+KIT CHECK: one helper kstgSpkFace (jkstage) for both branches (named speaker / nameless title speaker → frame figure picture + .kt3 tag), the «story already names that face» test counts only a VISIBLE faces row / .kpsubj figcaption; no new part / CSS; KIT.md K-SPK-FACE-2 line in place.
+Merge on LIVE 5dd8f836 = **review/kit-spk-face-rv11 8f44a016** (built-only conflict → rebuilt).
+| check | LIVE 5dd8f836 | rv11 |
+|---|---|---|
+| kit-face-r3 FAILSPK=1 (deterministic, real kitFigLate fail path) | C4 12 + 12 (incl. thbirthday / adStroll + 10 normal-play event stages where Thái hậu / Hoàng thượng speak) | ALL PASS C4 0 / 0 |
+| kit-face-r3 SILSPK=1 · kit-face-r3 · kit-stage | — | ALL PASS · ALL PASS · KIT-STAGE PASS (page errors 0) |
+REVIEW 1 FAIL 1 fixed (the nameless-title family now covered and scanned). Land note (keeper 19): r8 also edits jkstage (.kpsubj dedupe) — the second to land keeps ONE .kpsubj rule in kstgSpkFace.
+### VERDICT: ★ PASS → LB-1: LAND READY review/kit-spk-face-rv11 8f44a016
