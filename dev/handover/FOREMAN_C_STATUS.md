@@ -1,3 +1,1 @@
-
-- 2026-12-02T13:21Z FOREMAN C: Luot 2550 — owner asked for the FULL prompt for ChatGPT. Built CHATGPT_FULL_s07_a18_t5_gamemethod_gptcostume_9head.txt (23,217 chars): game frame (9 heads) + ALL 39 V082 costume/hair/metal paragraphs 20-58 verbatim (18,153 chars, checked verbatim, nothing dropped) + game slots. Ref image = M09 (eIyOFEidqL). No credits spent. Lesson: never drop owner/costume sections to fit a limit; say the limit first.
-- 2026-12-02T13:25Z FOREMAN C: Luot 2551 — owner: face reference missing. Prompt now names IMAGE1 = M09 (style+skin only) and IMAGE2 = S07 game face SyhezotUb8 (face only). Sent both images.
+- 2026-12-02T14:00Z FOREMAN C: Luot 2552 — owner on ChatGPT result: hairpins not refined / no rank-5 feel, bun not pretty. Cause: prompt had only GPT compact-hair text (never bun bulk, compact ornaments) and none of our game t5 lines. Added HAIR_TABLE s07 t5 xuan E01 (tall rising-cloud chignon) + Tram_cai t5 headdress lines; GPT text kept verbatim.
