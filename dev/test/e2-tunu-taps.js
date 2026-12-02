@@ -7,7 +7,7 @@
 const {chromium}=(require('./lib/bigpage'),require('playwright'));const KO=require('./lib/kopts');const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'..'));const OUT=process.argv[3]||'/tmp/e2-tunu-taps';fs.mkdirSync(OUT,{recursive:true});
 const DEV0={fold:{width:755,height:1000},ipad:{width:1180,height:820}};const DEV=Object.entries(DEV0).filter(([k])=>!process.argv[4]||process.argv[4].split(',').includes(k));
-const OG=["tt","dtq","muoi","td","ch","thd","cn","nc","cnv"];let bad=0;const fail=m=>{bad++;console.log('FAIL',m)};
+const OG=process.env.OG?process.env.OG.split(","):["tt","dtq","muoi","td","ch","thd","cn","nc","cnv"];let bad=0;const fail=m=>{bad++;console.log('FAIL',m)};
 (async()=>{const b=await chromium.launch();
  for(const [dn,vp] of DEV){const ctx=await b.newContext({viewport:vp,serviceWorkers:'block'});
   await ctx.route('http://localhost:8813/**',r=>{const u=new URL(r.request().url());const f=path.join(ROOT,decodeURIComponent(u.pathname));if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.fulfill({status:404,body:''});return r.fulfill({status:200,contentType:f.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream',body:fs.readFileSync(f)})});
