@@ -1371,3 +1371,4 @@ F-RV16 review f-law1-gaps-a2 | review/f-law1-gaps-a2-rv | session_01UV1SzkNwKQuj
 F-RV17 review f-law1-gaps-b + F bundle | review/f-law1-bundle | session_01UV1SziNcR5Zz7yYVSLUFni | RUNNING | 02/12 16:50Z (FOREMAN F c7)
 lb1-43-union quick re-check | review/lb1-43-union | session_01N1tNP51jU8S9vbh5sknv4c (B-QC-2b, was session_01N1tNP3Akt2AHg7RWJR2h8J) | RUNNING | 2026-12-02T17:12Z
 - (02/12 18:22Z) CLAIM E2: FOREMAN E2 = session_01DgYSWnHJ4PEqnKsyaWYbUr (ROOT child 2, depth 2) | RUNNING. child 1 session_01DgYSWn9xYWCFf1i4XX8m9o handed over / stops.
+F-LAW2-CURE (law-2 poison/wound card tiers, jface/j70) | review/f-law2-cure | (opening) | RUNNING | 02/12 20:32Z (FOREMAN F c7)
