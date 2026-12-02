@@ -24,4 +24,6 @@ function pw(base){const B=base||require('playwright');const add=async t=>{if(t&&
  const wrapT=T=>{if(!T)return T;const o=Object.create(T);o.launch=async function(){return wrapB(await T.launch.apply(T,arguments))};
   if(typeof T.launchPersistentContext==='function')o.launchPersistentContext=async function(){const c=await T.launchPersistentContext.apply(T,arguments);await add(c);return c};return o};
  return Object.assign({},B,{chromium:wrapT(B.chromium),firefox:wrapT(B.firefox),webkit:wrapT(B.webkit),__life:1})}
-module.exports={bootLife,installLife,LIFE_START,pw};
+/* newLife: the ONE entry (lib/roulette newLife) — via:'sync' = bootLife above, via:'player' = the popup pass; same stuck/idle contract */
+const newLife=(p,o)=>require('./roulette').newLife(p,o);
+module.exports={newLife,bootLife,installLife,LIFE_START,pw};
