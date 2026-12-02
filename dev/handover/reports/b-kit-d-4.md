@@ -32,3 +32,4 @@ Branch review/kit-raw-id-name 1efd0a4e (from LIVE b11f392e). No kit part / CSS c
 | one-core-guard · kit-std-scan REPORT_ONLY | — | PASS · all 0 |
 LOOK Fold + iPad: LIVE «rv:1 / rv:2 / sv:1» → «Hoàng hậu Viên Cẩm Tâm», «Quý phi ???» (not met: kit unknown-name rule), «Cung nữ tam đẳng Tịch Nguyệt» with face. Harness note: a real DOM click on a sub-tab closes the page in this harness (state + render used, same as the game's handler).
 → B-QC-3 asked (after spk-face-r2) → B-RV-11.
+- 05:40Z (A) r2c: keeper 18 nit fixed in place (caps() counts a visible .kpsubj>figcaption = r8 rule) + merge LIVE fd1d6205 = review/kit-spk-face-r2 aea0447a; FAILSPK C4 0/0, kit-face-r3 normal PASS, kit-stage PASS. Keeper 19 glance asked; B-QC-3 told to use aea0447a.
