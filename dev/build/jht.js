@@ -1,5 +1,5 @@
 /* ================= jht: HOÀNG TỰ = tab con theo kit chung (owner 11/15 09:10Z + 09:20Z, review/hoang-tu) — KIT §37 =================
-   1. Hoàng tự (group ht) sub-tabs: Con của ngươi (kid) | Kế vị (kvo) | Hoàng tự trong cung (kin) | Hôn sự (hon) | Quý tộc kén rể · kén dâu (qt).
+   1. Hoàng tự (group ht) sub-tabs: Con của ngươi (kid) | Kế vị (kvo) | Hoàng tự trong cung (kin) | Hôn sự (hon; d-n6-rows: the old «Quý tộc kén rể · kén dâu» (qt) list now sits inside Hôn sự, law 2 merge).
       Every sub-tab = the kit people strip (pager) + one person card (pcard); no long text tables; an empty sub-tab shows one kit card
       (kitArtFrame picture + title + a few lines) saying how it fills.
    2. Hôn sự for PRINCES too (owner 09:20Z), the mirror of j54 for every mother: quý nữ of the great houses (S.qPool), a son from 16 may be
@@ -154,13 +154,19 @@ function kidMetMig(){try{if(!S||S.kmet||!k61S())return;S.kmet=1;for(const [k,v] 
 (function(){const s0=start;start=function(){const r=s0.apply(this,arguments);try{if(S)S.kmet=1}catch(e){}return r}})();
 
 /* ---------- UI ---------- */
-const HTK=["kid","kvo","kin","hon","qt"];
-const HTL={kid:["Con của ngươi","Con ngươi"],kvo:["Kế vị","Kế vị"],kin:["Hoàng tự trong cung","Trong cung"],hon:["Hôn sự","Hôn sự"],qt:["Quý tộc kén rể · kén dâu","Quý tộc"]};
+/* d-n6-rows row 4 (MAIN 220, law 2 same result): «Hôn sự» + «Quý tộc kén rể · kén dâu» = ONE «Hôn sự» sub-tab (5 → 4): her children of age
+   first, then the unpromised công tử / quý nữ under kit separators (pager sep) in the same strip. The old key "qt" opens «Hôn sự» (old saves,
+   remembered sub-tab, [data-tab="qt"] links). */
+const HTK=["kid","kvo","kin","hon"];
+const HT_OLD={qt:"hon"};
+function htOldKey(){try{if(localStorage.getItem("hclh-kg-ht")==="qt")localStorage.setItem("hclh-kg-ht","hon")}catch(e){}}htOldKey();
+try{const kl0=kgLast;kgLast=function(g){if(g==="ht")htOldKey();return kl0.apply(this,arguments)}}catch(e){}
+const HTL={kid:["Con của ngươi","Con ngươi"],kvo:["Kế vị","Kế vị"],kin:["Hoàng tự trong cung","Trong cung"],hon:["Hôn sự","Hôn sự"]};
 function mkTab(k,after){const T0=$("tabs");if(!T0||T0.querySelector(`[data-tab="${k}"]`))return;const b=document.createElement("button");b.dataset.tab=k;b.dataset.s=HTL[k][1];b.setAttribute("role","tab");b.textContent=HTL[k][0];b.dataset.l0=b.textContent;b.dataset.s0=b.dataset.s;
  const ref=T0.querySelector(`[data-tab="${after}"]`);if(ref)ref.after(b);else T0.appendChild(b)}
 (function(){let a="kid";for(const k of HTK.slice(1)){mkTab(k,a);a=k}})();
 try{KG.ht={keys:HTK.slice(),l:"Hoàng tự",s:"Hoàng tự"}}catch(e){}
-try{if(window.VP&&VP.tabs)Object.assign(VP.tabs,{kvo:["Kế vị","Kế vị"],kin:["Hoàng tự trong cung","Trong cung"],hon:["Hôn sự","Hôn sự"],qt:["Quý tộc kén rể · kén dâu","Quý tộc"]})}catch(e){}
+try{if(window.VP&&VP.tabs)Object.assign(VP.tabs,{kvo:["Kế vị","Kế vị"],kin:["Hoàng tự trong cung","Trong cung"],hon:["Hôn sự","Hôn sự"]})}catch(e){}
 /* sub-tab labels: long when they fit, short otherwise (measured: never cut) */
 function htFitSub(){try{const P=$("panel");const nav=P&&P.querySelector(":scope > .ksub, :scope > .kpbar > .ksub");if(!nav||!nav.querySelector('[data-ksub="kvo"]'))return;
  const bs=[...nav.querySelectorAll(".ksubb")];bs.forEach(b=>{const L=HTL[b.dataset.ksub];if(L){b.textContent=L[0];b.title=L[0]}});
@@ -171,7 +177,7 @@ const HTRO=typeof ResizeObserver==="function"?new ResizeObserver(()=>htFitSub())
  try{const nav=$("panel").querySelector(":scope > .ksub, :scope > .kpbar > .ksub");if(HTRO&&nav&&!nav.__htro){nav.__htro=1;HTRO.observe(nav)}}catch(e){}return r}})();
 addEventListener("resize",()=>requestAnimationFrame(htFitSub));
 /* after death: the extra keys are not tabs (maid-8tabs, owner 21/11 ~03:15Z: the cung nữ road has the same Hoàng tự sub-tabs) */
-(function(){const r0=render;render=function(){const x=r0.apply(this,arguments);try{const off=!kgOn();HTK.slice(1).forEach(k=>{const b=document.querySelector(`#tabs [data-tab="${k}"]`);if(b)b.style.display=off?"none":""});
+(function(){const r0=render;render=function(){try{if(HT_OLD[tab])tab=HT_OLD[tab]}catch(e){}const x=r0.apply(this,arguments);try{const off=!kgOn();HTK.slice(1).forEach(k=>{const b=document.querySelector(`#tabs [data-tab="${k}"]`);if(b)b.style.display=off?"none":""});
   if(off&&HTK.slice(1).includes(tab))tab="kid"}catch(e){}return x}})();
 
 /* the empty card = the kit's kitEmpty (j79): picture + title + hint lines (never a blank page) */
@@ -257,11 +263,11 @@ function honCard(x){const k=x.k,p=x.p,me=p===S;const L=[`Mẹ: <b>${momLab(p)}</
   if(me){const bt=pkBtn(k);if(bt)B=[bt]}}
  if(!me)B=[`<p class="kr3note">Hôn sự của con phi tần khác do mẹ con ấy, Hoàng thượng hoặc Thái hậu định.</p>`];
  return pcard({tabKey:"hon",f:kidFace(k),name:k.sex==="f"?h54Name(k):k.name,rank:`${ic("con",16)}${k.sex==="m"?"Hoàng tử":"Công chúa"} · ${k.age} tuổi`,lines:L,chips,note:sp?`<span class="khtsph">${k.sex==="f"?"Nhà chồng":"Nhà vợ"}</span>${sp}`:"",groups:[["Việc hôn sự",B]],empty:""})}
-function honTab(){h54PoolUp();qnPoolUp();const L=honList();
- const head=`<div class="ph"><span>Con từ ${BAL.age.betroth} tuổi được bàn hôn sự, cưới khi tròn ${BAL.age.wed}. Nhà thông gia chống lưng ngươi: <b>${S.hon||0}</b>.</span>${S.hEnv?`<span class="r">Sứ thần Bắc Địch chờ cầu hôn một công chúa từ ${BAL.age.wed} tuổi.</span>`:""}</div>`;
- if(!L.length)return head+htEmpty("img/act-hon-su.webp","Chưa có hoàng tự nào đến tuổi bàn hôn sự",["Công chúa, hoàng tử từ "+(BAL.age.matchShow)+" tuổi hiện ở đây; từ "+(BAL.age.betroth)+" tuổi mẹ được bàn hôn sự, cưới khi tròn "+(BAL.age.wed)+".","Công chúa gả vào nhà quyền thần: nhà chồng chống lưng người mẹ. Hoàng tử cưới quý nữ: nhà vợ chống lưng người mẹ và cả hoàng tử trong hàng kế vị.","Các mối (công tử, quý nữ) ở mục Quý tộc kén rể · kén dâu."]);
- return head+pager("hon",L.map(x=>({p:x.k,f:kidFace(x.k),name:sname(x.k),sep:x.sep})),i=>honCard(L[i]))}
-/* 5. Quý tộc kén rể · kén dâu */
+function honTab(){h54PoolUp();qnPoolUp();const L=honList().map(x=>Object.assign({kind:"kid"},x)),Q=qtList(),A=L.concat(Q);
+ const head=`<div class="ph"><span>Con từ ${BAL.age.betroth} tuổi được bàn hôn sự, cưới khi tròn ${BAL.age.wed}. Nhà thông gia chống lưng ngươi: <b>${S.hon||0}</b>.${Q.length?" Dưới con là các mối chưa hứa hôn: công tử cho công chúa, quý nữ cho hoàng tử; chưa quen thì là Người lạ, dò hỏi gia thế để biết.":""}</span>${S.hEnv?`<span class="r">Sứ thần Bắc Địch chờ cầu hôn một công chúa từ ${BAL.age.wed} tuổi.</span>`:""}</div>`;
+ if(!A.length)return head+htEmpty("img/act-hon-su.webp","Chưa có hoàng tự nào đến tuổi bàn hôn sự",["Công chúa, hoàng tử từ "+(BAL.age.matchShow)+" tuổi hiện ở đây; từ "+(BAL.age.betroth)+" tuổi mẹ được bàn hôn sự, cưới khi tròn "+(BAL.age.wed)+".","Công chúa gả vào nhà quyền thần: nhà chồng chống lưng người mẹ. Hoàng tử cưới quý nữ: nhà vợ chống lưng người mẹ và cả hoàng tử trong hàng kế vị.","Mỗi tháng các nhà quyền thần đưa con đến tuổi vào danh sách kén rể, kén dâu: các mối hiện ở đây, dưới con."]);
+ return head+pager("hon",A.map(x=>x.kind==="kid"?{p:x.k,f:kidFace(x.k),name:sname(x.k),sep:x.sep}:{p:x.x,f:x.kind==="q"?qnFace(x.x):h54Face(x.x),name:htKn(x.x)?shortN(x.x.name):"Người lạ",sep:x.sep}),i=>A[i].kind==="kid"?honCard(A[i]):qtCard(A[i]))}
+/* 4b. the matches inside Hôn sự (was the 5th sub-tab «Quý tộc kén rể · kén dâu», d-n6-rows) */
 function qtList(){h54PoolUp();qnPoolUp();const C=h54Pool().filter(s=>!s.taken).sort((a,b)=>h54Q(b)-h54Q(a)),Qn=qnPool().filter(q=>!q.taken).sort((a,b)=>qnQ(b)-qnQ(a));
  return C.map((s,j)=>({x:s,kind:"s",sep:j===0?"Công tử (kén rể)":""})).concat(Qn.map((q,j)=>({x:q,kind:"q",sep:j===0?"Quý nữ (kén dâu)":""})))}
 function qtCard(it){const x=it.x,isQ=it.kind==="q",kn=htKn(x);const f=isQ?qnFace(x):h54Face(x);
@@ -269,13 +275,10 @@ function qtCard(it){const x=it.x,isQ=it.kind==="q",kn=htKn(x);const f=isQ?qnFace
  const fit=(isQ?S.kids.filter(k=>pkHome(k)&&!k.pB&&k.age>=BAL.age.matchShow).filter(k=>pkCands(S,k).includes(x)):S.kids.filter(k=>h54Home(k)&&!k.hB&&k.age>=BAL.age.matchShow).filter(k=>h54Cands(S,k).includes(x))).map(k=>k.name);
  if(fit.length)L.push(`Hỏi được cho: <b>${fit.join(", ")}</b>`);
  const ask=askBtn(x,it.kind);
- return pcard({tabKey:"qt",f,name:kn?x.name:"Người lạ",rank:`${isQ?"Quý nữ":"Công tử"} · ${x.tier===0?"nhà đứng đầu":x.tier===1?"nhà quyền quý":"nhà quan"}`,lines:L,chips:[chip("Chưa hứa hôn","")],
-  groups:[["Việc",ask?[ask]:[`<p class="kr3note">Đã biết gia thế. Muốn kết thông gia: vào Hôn sự, chọn con đã đủ ${BAL.age.betroth} tuổi, chạm Bàn hôn sự.</p>`]]],empty:""})}
-function qtTab(){const L=qtList();const head=`<div class="ph"><span>Con các nhà quyền thần chưa hứa hôn: công tử cho công chúa, quý nữ cho hoàng tử. Chưa quen thì là Người lạ: dò hỏi gia thế để biết.</span></div>`;
- if(!L.length)return head+htEmpty("img/act-cat-trieu-chinh.webp","Chưa có mối nào",["Mỗi tháng các nhà quyền thần đưa con đến tuổi vào danh sách kén rể, kén dâu."]);
- return head+pager("qt",L.map(it=>({p:it.x,f:it.kind==="q"?qnFace(it.x):h54Face(it.x),name:htKn(it.x)?shortN(it.x.name):"Người lạ",sep:it.sep})),i=>qtCard(L[i]))}
-window.htTabHTML=function(t){return `<div class="pgwrap kht">`+({kid:kidTab,kvo:kvTab,kin:kinTab,hon:honTab,qt:qtTab}[t]||kidTab)()+`</div>`};
-if(typeof renderPanel0==="function"){const p0=renderPanel0;renderPanel0=function(){if(!HTK.includes(tab)||!S||S.dead)return p0.apply(this,arguments);/* the cung nữ road too (maid-8tabs) */
+ return pcard({tabKey:"hon",f,name:kn?x.name:"Người lạ",rank:`${isQ?"Quý nữ":"Công tử"} · ${x.tier===0?"nhà đứng đầu":x.tier===1?"nhà quyền quý":"nhà quan"}`,lines:L,chips:[chip("Chưa hứa hôn","")],
+  groups:[["Việc",ask?[ask]:[`<p class="kr3note">Đã biết gia thế. Muốn kết thông gia: chọn con đã đủ ${BAL.age.betroth} tuổi ở đầu dải này, chạm Bàn hôn sự.</p>`]]],empty:""})}
+window.htTabHTML=function(t){return `<div class="pgwrap kht">`+({kid:kidTab,kvo:kvTab,kin:kinTab,hon:honTab}[HT_OLD[t]||t]||kidTab)()+`</div>`};
+if(typeof renderPanel0==="function"){const p0=renderPanel0;renderPanel0=function(){if(HT_OLD[tab])tab=HT_OLD[tab];if(!HTK.includes(tab)||!S||S.dead)return p0.apply(this,arguments);/* the cung nữ road too (maid-8tabs) */
   const el=$("panel");faceInit();const gm=document.querySelector(".game");if(gm)gm.classList.add("cardtab");const h=htTabHTML(tab);
   const same=el.dataset.tab===tab,keep=same?el.scrollTop:0;el.innerHTML=h;el.dataset.tab=tab;el.dataset.pg=String(PG[tab]);kitFix(el);panelScrollKeep(el,keep)}}
 /* ---------- CSS ---------- */

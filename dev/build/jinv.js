@@ -11,10 +11,12 @@
 const KINV={reg:{},cur:{}};
 function kitInvGrid(o){o=o||{};const key=o.key||"bag";KINV.reg[key]=o;
  let cur=KINV.cur[key];if(cur==null){try{cur=localStorage.getItem("hclh-kinv-"+key)}catch(e){}}
- const tabs=[{k:"all",label:"Tất cả"}].concat(o.tabs||[]);if(!tabs.some(t=>t.k===cur))cur="all";KINV.cur[key]=cur;
- const L=(o.items||[]).filter(x=>cur==="all"||x.cat===cur);
+ const tabs=[{k:"all",label:"Tất cả"}].concat(o.tabs||[]);if(!tabs.some(t=>t.k===cur))cur="all";
  const cnt=k=>(o.items||[]).filter(x=>k==="all"||x.cat===k).reduce((a,x)=>a+(x.qty||1),0);
- const row=kitTabRowHTML(tabs.map(t=>{const n=cnt(t.k);return{k:t.k,label:t.label,n,tip:`${n} món`}}),cur,`data-kinvkey="${key}" data-kinvtab`);
+ const TL=tabs.map(t=>{const n=cnt(t.k);return{k:t.k,label:t.label,n,tip:`${n} món`}});
+ if(typeof kitTabCur==="function")cur=kitTabCur(TL,cur);/* D-N6-ROWS: a kind with 0 items has no tab (kit kitTab0) → open «Tất cả» */KINV.cur[key]=cur;
+ const L=(o.items||[]).filter(x=>cur==="all"||x.cat===cur);
+ const row=kitTabRowHTML(TL,cur,`data-kinvkey="${key}" data-kinvtab`);
  const slots=L.map((x,i)=>kitItem({src:x.src,name:x.name,grade:x.grade,qty:x.qty,on:x.on,onText:x.onText,mark:x.mark,lux:x.lux,sel:x.sel||(o.inline&&typeof kinlIsSel==="function"&&kinlIsSel(key,x)),size:"slot",
    tip:x.tip||x.name,data:`data-kinvkey="${key}" data-kinvi="${(o.items||[]).indexOf(x)}" role="button" tabindex="0"`})).join("");
  return `<div class="kinv" data-kinv="${key}" data-min="${o.minRows||4}"><div class="pctabs kcattabs kinvtabs" role="tablist">${row}</div>`+
