@@ -108,7 +108,7 @@ function cauVua(p){p=p||S;const F=BAL.ag.cx2.fert,lk=(p.fert||0)>0;
 function cauNang(p){p=p||S;const g=BAL.tw.g,F=BAL.ag.cx2.fert,C=G().cau,nt=cauNt(),both=(p.pray||0)>0&&(p.fert||0)>0;
  const a={n:"Cầu con · nặng",t:nt?"Đêm Nguyên tiêu: thả đèn cầu con, rồi lên Phụng Tiên điện dâng lễ lớn.":"Dâng lễ lớn ở Phụng Tiên điện, uống bài thuốc của Thái y viện.",c:{bac:-C.bac,suc:-C.suc},o:odA(p,g.prayO+C.oB),w:{},l:{},dom:"Con cái",lock:both,...(both?{t:"đang có hiệu lực"}:{}),
   x:`${C.m} tháng dễ có thai hơn nhiều (lễ cầu tự cùng bài thuốc) · hỏng: chỉ còn bài thuốc, ${F.m} tháng`,
-  go:function(){p.pray=Math.max(p.pray||0,C.m);p.fert=Math.max(p.fert||0,C.m);const s=p===S?`Lễ cầu con xong: ${C.m} tháng tới vừa có lễ cầu tự vừa có bài thuốc, dễ có thai hơn nhiều.`:`${p.name} dâng lễ lớn cầu con ở Phụng Tiên điện: ${C.m} tháng tới dễ có thai hơn nhiều`;a.rs=s;try{this.rs=s}catch(e){}return s},
+  go:function(){p.pray=Math.max(p.pray||0,C.m);p.fert=Math.max(p.fert||0,C.m);const s=p===S?`Lễ cầu con xong: ${C.m} tháng tới vừa có lễ cầu tự vừa có bài thuốc, dễ có thai hơn nhiều.`:`${p.name} dâng lễ cầu con ở Phụng Tiên điện: ${C.m} tháng tới dễ có thai hơn`;a.rs=s;try{this.rs=s}catch(e){}return s},
   fail:function(){p.fert=Math.max(p.fert||0,F.m);const s=p===S?`Lễ chưa linh ứng; còn bài thuốc, ${F.m} tháng dễ có thai hơn.`:`${p.name} dâng lễ cầu con chưa linh ứng; còn bài thuốc, ${F.m} tháng`;a.rf=s;try{this.rf=s}catch(e){}return s}};
  return a}
 function cauActs(p){p=p||S;if(!p||p.preg||p.out)return[];return[cauNhe(p),cauVua(p),cauNang(p)]}
@@ -154,3 +154,25 @@ function gtCard(){const L=[];L.push(`<p><b>${pregTxt(S,false)}</b>.</p>`);
 /* save r6 (LAW 11): a card with choices is made by a registered generator (j3 rcpReg) so a save while it is open makes it again on load */
 window.gtCard=typeof rcpReg==="function"?rcpReg("gtLong",gtCard):gtCard;
 })();
+/* ================= F-N22-OMEN (OD 01/12 ~21:00Z, trungsinh §3 row E): a childbirth death is never silent =================
+   Every birth can kill (birthRisk ≥ BAL.birthMin), so every late pregnancy gets ONE news line before the birth, graded by birthRisk on
+   BAL.mort.bOmen.st (law 4); if the band rises later (a bribed midwife, Sức falls) ONE upgrade line. Late = the month count reaches
+   termM − BAL.mort.bOmen.from. A birth that comes before that (thuốc thúc sinh) gets the line at the top of its month text. Same rule for her
+   and every consort whose pregnancy shows (law 1); a co-op friend entry gets hers on her own client. Rates untouched (reads birthRisk only).
+   No %, no odds word (law 7); the bribed midwife is never named (law 6a), only a sign. p.bOm = band already shown (old saves: none → line). */
+(function(){if(typeof pregMonthP!=="function"||typeof birthRisk!=="function")return;
+const O=()=>BAL.mort&&BAL.mort.bOmen;
+function bBand(p){const st=O().st,r=birthRisk(p);return r<st[0]?1:r<st[1]?2:3}
+function bLine(p){if(!O()||!p||!p.preg||p.fake||p.alive===false)return "";const me=p===S;if(!me&&(p.hidden||p.coop))return "";
+ const b=bBand(p);if((p.bOm||0)>=b)return "";p.bOm=b;
+ if(!me)return b===1?`${p.name} sắp đến ngày lâm bồn, Thái y viện đã cắt người canh. `:b===2?`Nghe nói ${p.name} thai nặng, thái y lo lần vượt cạn này không dễ. `:`<span class="r">${p.name} thai hung hiểm; Thái y viện ngày đêm canh ngoài điện.</span> `;
+ const w=(S.birthWhy||[]).filter(x=>!/bà đỡ/.test(x)),sign=S.midBribe?" Bà đỡ mới đến cứ lảng tránh ánh mắt ngươi.":"";
+ if(b===1)return `Bà đỡ xem thai, dặn: vượt cạn là cửa sinh tử, tháng cuối chớ coi thường.${sign} `;
+ const why=w.length?` Bởi: ${w.join(", ")}.`:"";
+ return b===2?`<span class="r">Thái y bắt mạch, nhíu mày: lần vượt cạn này e không dễ.${why}${sign}</span> `:`<span class="r">Đêm qua ngươi mộng thấy ngọn đèn trước điện tắt phụt; thái y bắt mạch xong lặng thinh hồi lâu: lần sinh này hung hiểm.${why}${sign}</span> `}
+window.bOmenLine=bLine;
+const m0=pregMonthP;pregMonthP=function(p){let pre="";
+ try{if(O()&&p&&p.preg&&!p.fake&&!p.bOm&&(p.khInd||p.preg>=pregTermM()-O().from))pre=bLine(p)}catch(e){console.error("bOmen",e)}
+ const r=m0.apply(this,arguments);let post="";
+ try{if(O()&&p){if(!p.preg||p.preg<pregTermM()-O().from)p.bOm=0;else if(!(p===S&&S.dead))post=bLine(p)}}catch(e){console.error("bOmen",e)}
+ return pre+(r||"")+post};window.pregMonthP=pregMonthP})();

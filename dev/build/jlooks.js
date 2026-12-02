@@ -119,7 +119,7 @@ function lkOutdoor(p,o){if(!lkLive(p)||p.coop)return"";   /* a co-op friend's we
  if(W&&W.lv>0){const x=lkCoverX(p,W.k);
   for(const [id,odds,lvR] of B.wx[W.k]||[]){if(roll(Math.round((odds[W.lv]||0)*x))){const g=lkGive(p,id,lvR==="lv"?W.lv:lvR,null,"wx");if(g)said.push(lkWord(id,g))}}
   if(W.k==="storm"&&roll(Math.round(B.b.fear.o*x))){try{if(typeof emoSet==="function")emoSet(p,"so",B.b.fear.v,"sấm sét giữa trời")}catch(e){}said.push("sấm nổ làm giật mình")}
-  if(W.k==="sun"&&W.lv>=2&&roll(Math.round(B.b.heat.o*x))){ap(p,{suc:-B.b.heat.suc});said.push(`say nắng, Sức −${B.b.heat.suc}`)}}
+  if(W.k==="sun"&&W.lv>=2&&roll(Math.round(B.b.heat.o*x))){ap(p,{suc:-B.b.heat.suc});said.push(lwOf(p,`say nắng, Sức −${B.b.heat.suc}`))}}
  if(o.garden&&roll(B.env.canh)){const g=lkGive(p,"toc",1,null,"canh");lkGive(p,"moc",1,null,"canh");if(g)said.push("cành cây quẹt rối tóc, móc vạt áo")}
  try{if(roll(B.env.bun)&&(typeof wxDayAny==="function"?wxDayAny(1):S.wx&&S.wx.f===1)){const g=lkGive(p,"bun",1,null,"bun");if(g)said.push(lkWord("bun",g))}}catch(e){}
  return said.length?lkSay(p,said):""}
@@ -128,8 +128,20 @@ function lkAfterAct(o,dlg){try{if(!S||S.dead||!o)return;const n=String(o.n||"");
  if(typeof wxOutActAny==="function"&&wxOutActAny(o,dlg))t+=lkOutdoor(S,{garden:S.place==="vuon"});
  if(/nấu|bếp|hầm canh|sắc thuốc|nướng/i.test(n)&&roll(lkB().env.khoi)){lkGive(S,"muoi",1,null,"khoi");lkGive(S,"khoi",1,null,"khoi");t+="Khói bếp ám mặt, ám áo. "}
  if(t)log(t)}catch(e){console.error("looks act",e)}}
-(function(){if(typeof runOpt!=="function")return;const r0=runOpt;runOpt=function(a){const r=r0.apply(this,arguments);if(r!==null)lkAfterAct(a);return r}})();
-(function(){if(typeof chooseM!=="function")return;const c0=chooseM;chooseM=function(i){const m=Q[0];const o=m&&m.opts&&m.opts[i];const r=c0.apply(this,arguments);if(o&&Q[0]!==m)lkAfterAct(o,1)/* a dialog option (WX-GARDEN-ACTS) */;return r}})();
+/* F-PNUM-2 (C-PLAY-1 number family, law 3 «the result names exactly what changed»): the looks an act leaves (tóc rối, móc chỉ, ám khói… = Sắc −N;
+   say nắng = Sức −8) used to land AFTER the act's own result card was drawn (this wrapper ran after runOpt / chooseM returned), so the card never named
+   them — pnum-scan: «Theo hầu chủ» Sắc 79 → 76 untold, selx «Ta sắc thuốc cho nàng…» Sắc −2 untold. Now the act's looks wait as PENDING and land at
+   the START of the tap's result card (resultShow / the selection card selxRes), so the card's one diff (j19 rkVal) names them; an act with no card
+   (refused, nav) still gets them right after, as before. Same rolls, same numbers (BAL.looks), same Sổ ghi line. */
+let LK_PEND=[];
+function lkFlush(){if(!LK_PEND.length)return;const L=LK_PEND;LK_PEND=[];for(const [o,dlg] of L)lkAfterAct(o,dlg)}
+window.lkFlush=lkFlush;
+(function(){if(typeof runOpt!=="function")return;const r0=runOpt;runOpt=function(a){const n=LK_PEND.length;LK_PEND.push([a,0]);let r;try{r=r0.apply(this,arguments)}catch(e){LK_PEND.splice(n,1);throw e}
+ const i=LK_PEND.findIndex(x=>x[0]===a&&!x[1]);if(i>=0){LK_PEND.splice(i,1);if(r!==null)lkAfterAct(a)}return r}})();
+(function(){if(typeof chooseM!=="function")return;const c0=chooseM;chooseM=function(i){const m=Q[0];const o=m&&m.opts&&m.opts[i];const t=o?[o,1]:null;if(t)LK_PEND.push(t);let r;try{r=c0.apply(this,arguments)}catch(e){const j=LK_PEND.indexOf(t);if(j>=0)LK_PEND.splice(j,1);throw e}
+ const j=t?LK_PEND.indexOf(t):-1;if(j>=0){LK_PEND.splice(j,1);if(Q[0]!==m)lkAfterAct(o,1)/* a dialog option (WX-GARDEN-ACTS) */}return r}})();
+(function(){if(typeof resultShow==="function"){const r0=resultShow;resultShow=function(){try{lkFlush()}catch(e){console.error("looks flush",e)}return r0.apply(this,arguments)}}
+ if(typeof selxRes==="function"){const x0=selxRes;selxRes=function(){try{lkFlush()}catch(e){console.error("looks flush",e)}return x0.apply(this,arguments)}}})();
 /* NPCs in Ngự hoa viên each buổi (the same place rule as jweather's NPC weather) */
 (function(){if(typeof placeWhere!=="function")return;const p0=placeWhere;placeWhere=function(){const r=p0.apply(this,arguments);try{const W=S.where||{};
  for(const v of (typeof liveRivals==="function"?liveRivals(true):rivals)||[]){if(!v||!v.alive||v.out||v.confined||W[v.id]!=="vuon")continue;lkOutdoor(v,{garden:true})}}catch(e){console.error("looks npc",e)}return r}})();
@@ -144,7 +156,7 @@ function lkCry(p,long){if(!lkLive(p)||p.coop)return"";const B=lkB().cry;return r
  window[fn]=function(p){const r=f0.apply(this,arguments);try{if(p&&p.stain)p.stain=null}catch(e){}return r}}})();
 /* ---------- harm acts as MINIGAMES (jslap engine: her aim = the bar, an NPC's throw on her = the dodge card) ---------- */
 const LK_ACT={nuoc:{n:"Hắt nước",art:"Hắt",verb:"hắt nước vào {t}",x:"áo nàng ướt, phấn son lem, tóc ướt; Sắc giảm tới khi thay áo, điểm trang lại",give:(t,lv,a)=>[lkGive(t,"uot",lv,a)&&lkWord("uot",lv),lkGive(t,"smu",lv,a)&&lkWord("smu",lv),lkGive(t,"tocam",lv,a)&&lkWord("tocam",lv)]},
- tea:{n:"Hắt trà",art:"Hắt",verb:"hắt trà vào {t}",x:"áo nàng loang vết trà, phấn son lem; trà nóng làm rát da",give:(t,lv,a)=>{const L=[lkGive(t,"tra",lv,a)&&lkWord("tra",lv),lkGive(t,"smu",lv,a)&&lkWord("smu",lv)];if(lv>=3){ap(t,{suc:-lkB().act.tea.hotSuc});L.push(`trà nóng rát da, Sức −${lkB().act.tea.hotSuc}`)}return L}},
+ tea:{n:"Hắt trà",art:"Hắt",verb:"hắt trà vào {t}",x:"áo nàng loang vết trà, phấn son lem; trà nóng làm rát da",give:(t,lv,a)=>{const L=[lkGive(t,"tra",lv,a)&&lkWord("tra",lv),lkGive(t,"smu",lv,a)&&lkWord("smu",lv)];if(lv>=3){ap(t,{suc:-lkB().act.tea.hotSuc});L.push(lwOf(t,`trà nóng rát da, Sức −${lkB().act.tea.hotSuc}`))}return L}},
  ink:{n:"Quạt mực",art:"Quạt",verb:"quạt mực lên mặt {t}",x:"mặt nàng lem mực; Sắc giảm tới khi rửa mặt điểm trang lại",give:(t,lv,a)=>[lkGive(t,"muc",lv,a)&&lkWord("muc",lv)]}};
 const LKG={next:0,busy:0,npcDone:0};
 function lkCanHarm(t){return !!t&&lkLive(t)&&!lkProtected(t)}

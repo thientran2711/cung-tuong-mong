@@ -14,7 +14,7 @@
      longTasks200     main-thread tasks >200 ms (PerformanceObserver 'longtask') while playing the <turns> buổi; longTaskMaxMs = the worst one
    Budget file (dev/test/perf-budget.json): {default:{metric:max,...}, <device>:{...}}; any metric over its max = FAIL, exit code 1.
    Needs: google-chrome via playwright, the picture CDN reachable (HTTPS_PROXY is used when set). ONE Chromium at a time. */
-const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const fs=require('fs'),path=require('path');const D=require('./lib/device');
+const {chromium}=require('./lib/boot-life').pw(require('./lib/dlgs-off').pw('tap'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const fs=require('fs'),path=require('path');const D=require('./lib/device');
 const A=process.argv.slice(2);const opt=(k,d)=>{const i=A.indexOf('--'+k);return i<0?d:(A[i+1]===undefined||A[i+1].startsWith('--')?true:A[i+1])};
 const DEVS=String(opt('devices','fold,iphone14,ipadAir')).split(',');const TURNS=+opt('turns',10),MBIT=+opt('mbit',20),CPU=+opt('cpu',4),TMO=+opt('timeout',900)*1000;
 const BUDGET=JSON.parse(fs.readFileSync(opt('budget',path.join(__dirname,'perf-budget.json')),'utf8'));const OUT=opt('out',null);const WARM=!A.includes('--no-warm');
@@ -56,7 +56,7 @@ async function runDevice(b,srvUrl,dev){
  /* ---- first playable turn + N buổi ---- */
  await game.evaluate(()=>{window.__lt=[];try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__lt.push(Math.round(e.duration))}).observe({type:'longtask',buffered:false})}catch(e){}});
  const t1=Date.now();
- await game.evaluate(()=>{SLOT=3;document.getElementById('title').hidden=true;for(let i=0;i<20;i++){try{nlNew()}catch(e){}start();if(S.origin.k!=='cnv')break}});
+ await game.evaluate(()=>{SLOT=3;document.getElementById('title').hidden=true;for(let i=0;i<20;i++){try{nlNew()}catch(e){}__lifeStart();if(S.origin.k!=='cnv')break}});
  await game.waitForFunction(()=>{try{for(let j=0;j<6&&Q.length&&!S.dead;j++){const m=Q[0];if(m.opts&&m.opts.length)chooseM(Math.max(0,m.opts.findIndex(c=>!c.off)));else closeModal()}}catch(e){}const n=document.getElementById('next');return !!n&&!n.disabled&&!Q.length&&!S.dead},null,{timeout:TMO,polling:100});
  R.timeToPlayableMs=Date.now()-t1;
  const play=await game.evaluate(async N=>{const sl=t=>new Promise(r=>setTimeout(r,t));let done=0;window.__lt.length=0;const perBuoi=[];
