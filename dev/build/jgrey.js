@@ -38,7 +38,7 @@ html body .pface.on>.md.kst-dead{filter:var(--kst) var(--k-glow)}
 `;document.head.appendChild(st)})();
 (function(){const st=document.createElement("style");st.textContent=`
 .ktam{position:absolute;top:6px;right:6px;z-index:5;pointer-events:none;font:600 .68rem/1 var(--body);letter-spacing:.04em;color:#ffe7b0;background:#1a0e08b8;border:1px solid #d2b07188;border-radius:999px;padding:3px 8px}
-.ktam.ktam-tl{right:auto;left:6px}.ktam.ktam-br{top:auto;bottom:6px}.ktam.ktam-bl{top:auto;bottom:6px;right:auto;left:6px}
+.ktam.ktam-tl{right:auto;left:6px}/* r7 K-TAM-ODDS (F-RV13 00:19Z, law 7 «the odds word / bar always readable»; whole family = every picture that carries the §93.8 odds badge .kodb: hand faces, act cards, turned card front): the «tạm» mark stands UNDER the badge on the right (top = badge inset 4 + badge 21 + 3 px; the bottom is the face name band, never there) */.kaart:has(>.kodb)>.ktam:not(.ktam-tl):not(.ktam-bl):not(.ktam-br),.khff:has(.kodb) .ktam:not(.ktam-tl):not(.ktam-bl):not(.ktam-br){top:28px;right:4px;bottom:auto}.ktam.ktam-br{top:auto;bottom:6px}.ktam.ktam-bl{top:auto;bottom:6px;right:auto;left:6px}
 `;document.head.appendChild(st)})();
 /* 2b. 'tạm' NEVER COVERS WORDS (owner OD 25/11 ~22:45Z: the chip sat on the stage place name «Khuê phòng»): kitTamFit(root) puts every visible .ktam
       in the first corner of its picture box (top-right, top-left, bottom-right, bottom-left) where it covers no visible text, button (the stage rail icons too) or name tag;
