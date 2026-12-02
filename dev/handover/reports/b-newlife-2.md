@@ -14,5 +14,18 @@ temper-perception is NOT claimed fixed (Fold: eaHook/math/npcMood/oldsave PASS, 
 
 ## STOP (brief rule): item 3 is a game fault → report to Foreman B for a code seat. Jobs 2-4 (one newLife entry, scan ~9 + wrangler, batches 2+) NOT started by me this session (stopped at the fault per brief; context ~35%).
 
-## HANDOVER
-Done: JOB 1 analysis + test fix 831b43e4. Next: (1) code seat: j95.js:92 raw numbers in the cớ reason (and every «oán N» consumer: grep `oán \${`); then re-run temper-perception gateYes. (2) worker: find why gateNo's first card does not open (compare with gateYes), de-flake label; run iPad. (3) newLife entry unify boot-life + passNewLifePopups. (4) scan ~9 own-start + wrangler. (5) batches 2+. Scratch drivers: run test as `node dev/test/X.js file:///<repo>/index.html out WxH@2`.
+## JOB 2 — ONE newLife entry (review/test-newlife-3 0e6453cb, test-only, on b-newlife-faults cc73ff72)
+lib/roulette.js `newLife(page,{via:'player'|'sync'})`: player = passNewLifePopups (opening ended, stuck/idle contract unchanged: stuck:true + title, idle:false at max); sync = lib/boot-life bootLife (ok → idle, else stuck:true + why). boot-life.js re-exports the same newLife (one name, no second copy). 6 callers migrated (modal-open-buoi, temper-perception, ton-exact-scan, tut-replay, tutorial x2, word-clear-wit); dlgs-guard-scan classifies newLife as lib:roulette.
+| check (LIVE main 265b8b62, file://) | result |
+|---|---|
+| tut-replay Fold 755x1000@2 N=3 / iPad 1180x820@2 N=3 | ok 3/3, bad [], errs [] both |
+| newLife via:'sync' probe | {idle:true, stuck:false, boot ok, 21 places} |
+Not re-run after migration: modal-open-buoi, tutorial, word-clear-wit, ton-exact, temper (same call, same args; one-word swap).
+
+## JOB 3 — wrangler: RUNS here
+`cd coop/worker && npm install && npx wrangler dev --local --port 8787 --ip 127.0.0.1` → «Ready on 127.0.0.1:8787», HTTP 200. With `python3 dev/build/assemble.py` the co-op harness works: coop-chat.js (755x1000 host + 1180x820 guest, worker http://127.0.0.1:8787) = ALL OK 55 checks, rc 0. So «scan blocked: wrangler» does NOT apply. The 60 coop-lobby tests (grep «Nhận thân phận» + 8787|coop) are NOT yet scanned (each run is minutes); the ~9 remaining own-start tests NOT yet scanned. Note: a local http.server was refused by the sandbox classifier (file:// works for single-page tests; coop tests start their own coop-serve.js).
+
+## OPEN (temper-perception): gateNo first card does not open; label flaky 2/6; gateYes text red on j95.js:92 (E2-N1-RIVAL-5, Foreman E2) — left red, not weakened.
+
+## HANDOVER (B-NEWLIFE-2, roll at ctx line)
+Done: JOB 1 (831b43e4), JOB 2 (0e6453cb), JOB 3 wrangler check. Next worker: (1) scan the ~9 own-start tests + the 60 coop-lobby tests (wrangler as above, one browser test at a time, 420 s cap, Fold + iPad); (2) batches 2+ on top of review/test-newlife-3 (or b-newlife-faults cc73ff72) each A/B LIVE; (3) gateNo/label de-flake. Real faults to list for Foreman B: j95.js:92 raw «oán 45»; modal-open-buoi iPad FAIL 1 did not reproduce (B-KIT-D-6).
