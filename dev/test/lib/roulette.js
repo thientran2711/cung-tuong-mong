@@ -66,27 +66,57 @@ async function closeResult(page){
   if(await x.count()&&await x.first().isVisible())await x.first().tap({timeout:8000});
   else await page.evaluate(()=>{const o=document.getElementById('kg82ok');if(o)o.click()});
 }
-/* the new-life popups a player taps through (identity card "Nhận thân phận", "Nhập cung", "Mệnh truyện"…): tap the primary button by its text */
+/* passNewLifePopups = THE ONE shared new-life pass of the test harness (B-RING-2 job 2, 02/12; B-FRAME-1 11ac69b5 tut-replay fix made shared, law 11):
+   from a fresh start() to a LIVE, IDLE kiếp. A player taps through the new-life popups (identity card «Nhận thân phận», «Vào cung ngay», notices …):
+   1) the #modal card's primary button by text (o.pri), else its ✕; 2) a KIT 81 scene's ONE .kmend; 3) a side-line dialogue scene (lib/dlgs-off);
+   4) (new) the opening's stage talk / choice hand / result card outside #modal: a visible button in .kscn / .khand / .kmov (o.pri first, else the first).
+   Since the opening PLAYS the 3 tú-nữ days (jselxday, selxDaysOn()), the pass then ENDS them the ui-tour way (o.opening 'end', default): S.selx2 days off + done,
+   o.buoi buổi passed (default 3: the day-one card is pushed again until its buổi is over), queue emptied, #modal hidden, scene layers removed, render().
+   o.opening 'play' keeps the opening (a test of the opening itself). Only the playable opening is force-ended; a card the pass cannot tap (loop hit max, or a card with no button) returns stuck:true + title and idle:false, nothing is hidden or dequeued. Returns {taps, opening:'none'|'ended'|'kept', idle, stuck, title} so a caller can assert it. */
 async function passNewLifePopups(page,opt){
-  const o=Object.assign({max:40,pri:['Nhận thân phận','Vào cung ngay','Đã hiểu','Tiếp','Đóng','Lui']},opt||{});
-  await dismissRoulette(page);
+  const o=Object.assign({max:40,pri:['Nhận thân phận','Vào cung ngay','Vào cung','Đã hiểu','Tiếp','Nhận','Đóng','Lui'],opening:'end',buoi:3},opt||{});
+  await dismissRoulette(page);let taps=0;
+  const pick=async loc=>{const bt=await page.locator(loc).all();const vis=[];for(const x of bt)if(await x.isVisible().catch(()=>false))vis.push(x);
+   for(const t of o.pri)for(const x of vis)if((((await x.textContent().catch(()=>''))||'').trim()).startsWith(t))return x;return null};
+  let hitMax=true,quiet=0,noHit=0;
   for(let i=0;i<o.max;i++){
-    /* a side-line dialogue scene hides the card until read: tap it like a player (lib/dlgs-off.js) */
-    if(await DLG.tap(page)==='x'){await page.waitForTimeout(250);continue}
-    const st=await page.evaluate(()=>({q:Q.length,m:!document.getElementById('modal').hidden}));
-    if(!st.q&&!st.m)break;
-    /* KIT 81 scenes (flip card, edict, bloom...) end with ONE kit button .kmend outside #modal */
+    if(await DLG.tap(page)==='x'){taps++;await page.waitForTimeout(250);continue}
+    const st=await page.evaluate(()=>({q:Q.length,m:!document.getElementById('modal').hidden,sc:!!document.querySelector('.kscn button,.khand button,.kmov:not(.km-out) button')}));
+    if(!st.q&&!st.m&&!st.sc){/* a tap can push the next card a beat later (the day-one card): empty must hold over a settle before it counts as passed */if(++quiet>=2){hitMax=false;break}await page.waitForTimeout(700);continue}quiet=0;
     const km=page.locator('.kmend:visible').first();
-    if(await km.count()){await km.tap({timeout:3000}).catch(()=>{});await page.waitForTimeout(700);continue}
-    const bt=await page.locator('#modal button').all();let hit=null;
-    for(const t of o.pri){for(const x of bt){if(!(await x.isVisible()))continue;if((((await x.textContent())||'').trim()).startsWith(t)){hit=x;break}}if(hit)break}
-    if(!hit)for(const x of bt){if(await x.isVisible()&&/mclose|kit-x/.test((await x.getAttribute('class'))||(await x.getAttribute('id'))||'')){hit=x;break}}
-    if(hit)await hit.tap({timeout:3000}).catch(()=>{});
+    if(await km.count()){await km.tap({timeout:3000}).catch(()=>{});taps++;await page.waitForTimeout(700);continue}
+    let hit=st.m?await pick('#modal button'):null;
+    if(!hit&&st.m)for(const x of await page.locator('#modal button').all()){if(await x.isVisible()&&/mclose|kit-x/.test((await x.getAttribute('class'))||(await x.getAttribute('id'))||'')){hit=x;break}}
+    if(!hit&&st.sc){hit=await pick('.kscn button,.khand button,.kmov:not(.km-out) button');if(!hit){const f=page.locator('.kscn button:visible,.khand button:visible,.kmov:not(.km-out) button:visible').first();if(await f.count())hit=f}}
+    if(!hit&&!st.m&&!st.q){hitMax=false;break}
+    if(hit){noHit=0;await hit.tap({timeout:3000}).catch(()=>{});taps++}
+    else if(++noHit>=3){/* a card with nothing the pass can tap: the OPENING's own choice card (its hand is what the force-end below ends) or a stuck card (reported, never hidden) */
+      if(o.opening==='end'&&await page.evaluate(()=>{try{return typeof selxDaysOn==='function'?!!selxDaysOn():!!(S&&S.selx2&&S.selx2.days)}catch(e){return false}}).catch(()=>false))hitMax=false;
+      break}
     await page.waitForTimeout(700);
   }
+  /* what is still on screen when the loop ends: a card the pass could not tap through = STUCK (B-RV-13 REVIEW 1: never report a life as passed when it was not) */
+  const left=await page.evaluate(()=>{const t=[];try{Q.forEach(m=>t.push(String(m&&(m.t||(m.kit&&m.kit.title))||'?').slice(0,60)));
+    const md=document.getElementById('modal');if(md&&!md.hidden){const h=md.querySelector('h1,h2,h3,.kit-t,.kt,.mt');t.push('#modal:'+String((h||md).textContent||'').replace(/\s+/g,' ').trim().slice(0,60))}
+    document.querySelectorAll('.kscn button,.khand button,.kmov:not(.km-out) button').forEach(b=>{if(b.offsetParent!==null)t.push('btn:'+String(b.textContent||'').trim().slice(0,30))})}catch(e){t.push('?')}return t}).catch(()=>['?']);
+  const on0=await page.evaluate(()=>{try{return typeof selxDaysOn==='function'?!!selxDaysOn():!!(S&&S.selx2&&S.selx2.days)}catch(e){return false}}).catch(()=>false);
+  /* STUCK = the loop hit `max`, or a card is up while the life is NOT in its playable opening. A card up WHILE the opening is on is the opening's own
+     (its day card is pushed again right after a tap) and is what the force-end below removes. */
+  const stuck=hitMax||(!!left.length&&!on0);
+  const r=stuck?'none':await page.evaluate(([mode,nb])=>{let op='none';try{const on=typeof selxDaysOn==='function'?selxDaysOn():!!(S&&S.selx2&&S.selx2.days);
+    /* force-end ONLY the playable opening (selxDaysOn()); a life that is not in its opening days is left exactly as the player left it */
+    if(on&&mode==='play')op='kept';else if(on&&mode==='end'){op='ended';
+     if(S.selx2){S.selx2.done=1;S.selx2.days=0}if(S.selx)S.selx.done=1;Q.length=0;for(let i=0;i<nb;i++){try{nextBuoi()}catch(e){}Q.length=0}
+     const m=document.getElementById('modal');if(m)m.hidden=true;document.querySelectorAll('.kscn,#rtoast,.kmov,.kroul,#kroul,#kroulw').forEach(e=>e.remove());document.body.classList.remove('kscn-on','kdlg-on');render()}}catch(e){}
+    return op},[o.opening,o.buoi]);
+  await page.waitForTimeout(600);
+  const idle=!stuck&&await page.evaluate(()=>!Q.length&&document.getElementById('modal').hidden&&!(typeof selxDaysOn==='function'&&selxDaysOn())).catch(()=>false);
+  return {taps,opening:r,idle,stuck,title:stuck?left.join(' | '):''};
 }
+/* assertIdle(res,who): a caller that needs a passed life exits 1 with the card title when the pass was stuck / not idle (B-RV-13 REVIEW 1, B-NEWLIFE-1) */
+function assertIdle(res,who){if(res&&!res.stuck&&res.idle)return;console.error((who||'passNewLifePopups')+': new-life pass NOT idle '+JSON.stringify(res||null));process.exit(1)}
 /* takeTrays: a reward tray on screen («Mâm thưởng … · Chạm để mở») is ALIVE, not stuck: tap it open + «Nhận» (clearMoments) until none is left
    (a closed game may post its own tray a moment later) → how many rounds it took (0 = none was up). Gates that judge «nothing on screen / Sang buổi
    greyed» call it first (next-dead, q-softlock; B-KIT-PK-2 job 6 family, B-RV-10 1/10) */
 async function takeTrays(page){let n=0;for(let i=0;i<6;i++){if(!(await page.locator('.kmov:not(.km-out)').count()))break;n++;await clearMoments(page);await page.waitForTimeout(800)}return n}
-module.exports={passNewLifePopups,dismissRoulette,autoDismissRoulette,closeResult,clearMoments,takeTrays};
+module.exports={passNewLifePopups,assertIdle,dismissRoulette,autoDismissRoulette,closeResult,clearMoments,takeTrays};

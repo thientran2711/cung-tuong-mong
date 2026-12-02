@@ -232,7 +232,7 @@ const WD_GMIN={night:0,contest:1,son:2,promo:2,birthday:1,accuse:0,story:1,sinht
 (function(){if(typeof bestow!=="function")return;const b0=bestow;bestow=function(p,why){const r=b0.apply(this,arguments);try{if(!p||p.dead||(p!==S&&!p.alive))return r;
   const knob=WD_NTCH[why];const free=wdNtFree();let k=null,nt=false;
   if(knob&&free.length&&roll(WD[knob])){const P=wdPOf(p);k=free.slice().sort((a,b)=>Math.abs(WD_ITEMS[a].P-P)-Math.abs(WD_ITEMS[b].P-P))[0];nt=true}
-  else if(roll(WD.rewardGarment))k=wdPickAt(wdPOf(p),roll(50)?"tram":"y",WD_GMIN[why]||0);
+  else if(roll(WD.rewardGarment))k=wdPickAt(wdPOf(p),roll(BAL.odb.j92.rlTop)?"tram":"y",WD_GMIN[why]||0);
   if(!k)return r;const g=wdGain(p,k,{from:"emp",giver:"Hoàng thượng"});if(!g)return r;const it=WD_ITEMS[k];
   if(p===S){Q.push({t:nt?"Ngự tứ":"Thánh thượng ban thưởng",who:pEmp(),h:`<p style="text-align:center"><img class="ic" src="${it.icon}" width="56" height="56" alt="" onerror="this.remove()"></p><p>Hoàng thượng ban thêm cho ngươi <b>${it.n}</b> (${WD_GRADE[it.g]}).</p><p class="past">${IT[k]?itm(k).d:""}${nt?" · ghi: Hoàng thượng ngự tứ, "+g.e.d:""}</p>${g.txt?`<p>${g.txt}</p>`:""}`});
    log(`Được Hoàng thượng ban ${it.n}${nt?" (ngự tứ)":""}.`)}
@@ -240,12 +240,12 @@ const WD_GMIN={night:0,contest:1,son:2,promo:2,birthday:1,accuse:0,story:1,sinht
 /* Mệnh truyện rewards of the court theme come from the wardrobe store: tier 0..2 = a garment of her phẩm (Thường..Trân phẩm), tier 3 = a ngự tứ */
 (function(){if(typeof reward67!=="function")return;const r0=reward67;reward67=function(theme,tier){try{if(theme==="court"&&tier>=0){const t=Math.min(3,tier);let k=null;
    if(t>=3){const free=wdNtFree();const P=wdPOf(S);if(free.length)k=free.slice().sort((a,b)=>Math.abs(WD_ITEMS[a].P-P)-Math.abs(WD_ITEMS[b].P-P))[0]}
-   if(!k)k=wdPickAt(wdPOf(S),roll(50)?"tram":"y",Math.min(3,t));
+   if(!k)k=wdPickAt(wdPOf(S),roll(BAL.odb.j92.rlTop_2)?"tram":"y",Math.min(3,t));
    if(k){const it=WD_ITEMS[k];const g=wdGain(S,k,{from:"story",giver:it.nt?"Hoàng thượng":""});
     return {k,row:["Phần thưởng",`${it.n} · <b>${WD_GRADE[it.g]}</b> · ${itm(k).d}${it.nt?` · Hoàng thượng ngự tứ, ${g.e.d}`:""} (đã vào Rương)${g.txt}`,"g"]}}}}catch(e){console.error(e)}
   return r0.apply(this,arguments)}})();
 /* the peddler also carries a few garments and hairpins (their phẩm unknown to the buyer) */
-(function(){if(typeof restock!=="function")return;const r0=restock;restock=function(){const r=r0.apply(this,arguments);try{const n=1+R(2);for(let i=0;i<n;i++){const k=wdPickAt(R(7),roll(50)?"tram":"y",0);if(k&&!S.shop.includes(k))S.shop.push(k)}}catch(e){}return r}})();
+(function(){if(typeof restock!=="function")return;const r0=restock;restock=function(){const r=r0.apply(this,arguments);try{const n=1+R(2);for(let i=0;i<n;i++){const k=wdPickAt(R(7),roll(BAL.odb.j92.rlK)?"tram":"y",0);if(k&&!S.shop.includes(k))S.shop.push(k)}}catch(e){}return r}})();
 
 /* ---------- remarks: the only way anyone learns whether an outfit is right (true for her and for NPCs) ---------- */
 function wdRemarker(p,st){const o=wdNpwGap(p)&&npcWhy("wdRemark",{p,st},()=>roll(BAL.ag.why.wd.meet[st]||BAL.ag.why.wd.meet.over));/* G1 #7: the one with a reason says it when she meets her this month = the old remark odds (BAL.ag.why.wd.meet, was WD.remarkBad / remarkOk / 70 at quốc tang); with no occasion roll the Thái hậu spoke on every rule break: "nhìn … của" lines 4–8x */return o?wdNpwR(p,o):null} /* npc-purpose (jagwhy1 wdRemark = npcWhy): only one with a reason remarks: Thái hậu / Hoàng hậu keep the rules, a foe sneers, a friend praises */
@@ -455,7 +455,7 @@ PEND.wdnt=pp=>{const it=WD_ITEMS[pp.k];if(!it)return null;const find=()=>wdNtHel
 
 /* ---------- monthly: quốc tang, NPC dressing, remarks, tai mắt, pawns, ngự tứ, promotions (all consorts alike) ---------- */
 function wdNpcDress(v){if(!v.wd||!(wdTang()||npcWhy("wdDress",{v},()=>roll(npw1B("wd").dressGo)/* G1 #9 flat-roll audit: she changes her outfit by the old odds (base skipped 70 %; with no done roll NPC re-dressing rose 4390 → 8115) */)))return;wdAutoFor(v,wdNpcBias(v))}
-function wdNpcInit(v){if(v.wdI||v.coop)return;/* E44j: never NPC starting pieces into her entry (each one = an «add» to her seat from nowhere) */v.wdI=1;v.inv=v.inv||[];const P=wdPOf(v);const n=1+R(2);for(let i=0;i<n;i++){const k=wdPickAt(cl(P-1+R(4),0,8),roll(50)?"tram":"y",0);if(k)invAdd(v,{k,from:"base0"})}}
+function wdNpcInit(v){if(v.wdI||v.coop)return;/* E44j: never NPC starting pieces into her entry (each one = an «add» to her seat from nowhere) */v.wdI=1;v.inv=v.inv||[];const P=wdPOf(v);const n=1+R(2);for(let i=0;i<n;i++){const k=wdPickAt(cl(P-1+R(4),0,8),roll(BAL.odb.j92.rlK_2)?"tram":"y",0);if(k)invAdd(v,{k,from:"base0"})}}
 function wdMonth(pre){let ev="";S.wdk=S.wdk||{};
  /* quốc tang: Thái hậu or Hoàng hậu passes away → 3 months, no red or yellow */
  let why="";if(!pre.th&&S.thDead)why="Thái hậu băng hà";else if(pre.q){const q=rivals.find(v=>v.id===pre.q);if(q&&!q.alive)why=`Hoàng hậu ${q.name} băng hà`}
