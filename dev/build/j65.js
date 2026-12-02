@@ -142,7 +142,7 @@ function fixTitles(){const R=[];document.querySelectorAll("[title]").forEach(e=>
 
 /* ===== stated deltas = real deltas (owner 11/14: "Lòng cung nữ +6" when only +3 fitted under 100) ===== */
 const BOUNDS={th:[-100,100],hh:[-100,100]};
-function realD(b){const o={};if(!b||!S)return o;for(const k in NAMES){const now=k==="maid"?(S.maid?S.maid.loyal:null):(S[k]||0);const was=k==="maid"?b.maid:b[k];if(now==null||was==null)continue;o[NAMES[k]]={k,d:now-was,now}}return o}
+function realD(b){const o={};if(!b||!S)return o;for(const k in NAMES){const now=k==="maid"?(S.maid?S.maid.loyal:null):(typeof rkVal==="function"?rkVal(k):(S[k]||0))/* F-PNUM: the bar's value, as rsnap took it */;const was=k==="maid"?b.maid:b[k];if(now==null||was==null)continue;o[NAMES[k]]={k,d:now-was,now}}return o}
 function trueText(h,R){if(!h)return h;for(const L in R){const {k,d,now}=R[L];const bd=BOUNDS[k]||[0,100];const at=now>=bd[1]||now<=bd[0];if(!at&&d!==0)continue;
   const esc=L.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   h=h.replace(new RegExp(`${esc} ([+-])(\\d+)(?![\\d.,]| \\((?:đã đầy|chạm đáy))`,"g"),(m,sg,n)=>{const st=(sg==="-"?-1:1)*+n;if(st===d)return m;
