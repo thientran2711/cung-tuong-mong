@@ -59,3 +59,19 @@ REVIEW 4 runs (b320e3c5 + 9cdc0b29, on LIVE 3046dde8 build, file://, one at a ti
 | tutorial iPad ×2 | clean ×2 |
 | tut-replay Fold ×5 / iPad ×5 (lib/roulette users) | 5/5 / 5/5, errs [] ✔ |
 | ton-exact N=8 Fold / iPad (branch + LIVE) | errs [] all four (PAY/FREE lines not captured by my log tail — re-run on the re-cut) |
+
+## REVIEW 3 carry — K-END-FIT r5 review/kit-end-fit-r5 3130200b (PK-7 restack on LIVE 3046dde8)
+FF of 3046dde8 ✔ · 0 removed ✔ · source delta per file (±lines md5) = c221fa8a-vs-90fafe4f for all 9 source files (j82, jend, jk4, jksize, jpdlg, KIT.md, end-fit-scan, figure-head-fade-scan, frame-ratio-scan) ✔ · no conflict marker; my confirm run n22-endcard-fit Fold 48/48 + iPad 48/48 ✔. REVIEW 3 PASS carries. (Landing: RV-17 REVIEW 15 passed the stack K-PIC-LADDER 219bfe21 + r5 3130200b — Foreman B c7; no separate LAND READY from me.)
+
+## REVIEW 4 r2 — newlife-5b re-cut 6821991f (ghostQ = FAIL now, no self-paint ✔)
+Tree: 6821991f + 9cdc0b29 on LIVE 3046dde8 (file://, one at a time).
+| check | 6821991f | LIVE 3046dde8 (own tests) |
+|---|---|---|
+| tutorial Fold ×2 / iPad ×2 | clean ×4 (rc 0, no ghostQ this time) ✔ | — |
+| tut-replay Fold ×5 | 4/5 — **run 1 exit «new-life pass NOT idle {taps 6, opening ended, idle false, stuck false}»** | (4b: 5/5) |
+| tut-replay iPad ×5 | 5/5 ✔ | — |
+| ton-exact N=8 Fold | PAY 0 · FREE 0 · NOTE 0 · rc 0 ✔ | — |
+| ton-exact N=8 iPad ×2 | **run 1 rc 1: «new-life pass NOT idle {taps 40, opening none, stuck true, title «Việc tháng | btn: Tạ ơn»}»**, run 2 rc 0 | rc 0 ×2 |
+Cause (read): the 2.2 s idle settle in lib/roulette passNewLifePopups now waits long enough to see STORY-SPINE's «Việc tháng» card (jss.js, pushed after the opening settles); the shared pass does not tap it like a player («Nhận việc» / «Tạ ơn»), so every caller that does not handle it locally ends NOT idle / stuck. tut-replay handles it locally (9cdc0b29) after the pass — but the pass itself already reports not idle; ton-exact does not handle it at all. LIVE's lib returns before the card arrives (clean on LIVE, blind to it).
+### VERDICT: FAIL (1) → B-NEWLIFE-4 (+ Foreman B c7)
+1. Whole group (law 11): the ONE shared new-life pass must pass the «Việc tháng» card the player's way (tap «Nhận việc» / its single «Tạ ơn» button) — or end idle with it listed, never «NOT idle / stuck» — so no caller flakes on it. Proof on r3: tut-replay ×5 Fold + iPad, ton-exact N=8 Fold ×2 + iPad ×2 all rc 0, tutorial Fold + iPad ×2 (ghostQ still = FAIL if it shows).
