@@ -99,7 +99,7 @@ function bietOpt(E,P){P=P||{};const preg=!!(S.preg&&!S.fake);const kids=(typeof 
 /* the same equal road at the OTHER reign ends (jreignend: nhường ngôi · bị phế · bị lật đổ — today's usual end; law 11, whole group): ONE card before the
    unchanged emperorDies flow, only when her fate is not already sure (bietOk); else the flow runs as before. Saved as S.reAsk (PEND «reAsk»). */
 function reEndAsk(ev){try{if(!bietOk()||typeof PEND!=="object"||!PEND.reAsk)return false;if(ev)log(ev);S.reAsk={t:S.turn};pushDil(mkP("reAsk",{}),reEndTi());try{showModal()}catch(e){}return true}catch(e){console.error("reEndAsk",e);return false}}
-function reEndTi(){const R=S&&S.re&&S.re.end;return R&&typeof reTitle==="function"?reTitle(R):"Hết một triều"}/* RV-E2-68: the reign end's own title (jreignend reTitle) — he did not die («Tiên đế băng hà» was printed on nhường ngôi / phế / lật đổ) */
+function reEndTi(){return typeof reTx==="function"?reTx("Tiên đế băng hà"):"Hết một triều"}
 function reEndPre(){const R=S.re&&S.re.end||{};const nm=typeof empName==="function"?empName():"Hoàng thượng";const t=`Năm ${S.year}, ${nm} băng hà, thọ ${R.age!=null?R.age:(S.emp&&S.emp.age)} tuổi. `;return typeof reTx==="function"?reTx(t):t}
 if(typeof PEND==="object")PEND.reAsk=function(){const A=S&&S.reAsk,R=S&&S.re&&S.re.end;if(!A||!R||R.done||S.dead)return null;let who=null;try{who=typeof pEmp==="function"?pEmp():null}catch(e){}
  const goOn=()=>{S.reAsk=null;setTimeout(()=>{try{if(!S||S.dead)return;emperorDies("")}catch(e){console.error("reAsk end",e)}},0)};

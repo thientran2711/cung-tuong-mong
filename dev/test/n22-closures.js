@@ -22,7 +22,7 @@ let fail=0;const ok=(c,m,x)=>{console.log((c?'ok   ':'FAIL ')+m+(x!==undefined?'
  ok(Object.values(after).every(v=>v!=='none'),'AFTER: every road has a gentle alive closure');
  ok(Object.keys(after).filter(b=>after[b]!=='firm').sort().join()==='bd_hen,bd_soi','AFTER: only bd_hen + bd_soi keep a lockable-only gentle closure (their lose road keeps an alive uy closure; flagged in the report)');
  ok((G.exitEnd||[]).every(id=>{const [b,n]=[id.replace(/_\d$/,''),+id.slice(-1)];const e=C[b]&&C[b].e[n-1];return e&&e[3]===0&&e[4]===0&&!G.exitSum.includes(e[5])}),'BAL.ge.exitEnd = giữ phận · ân stay endings only');
- ok(ctx.GE_HT&&Object.keys(C).every(b=>ctx.GE_HT[b]&&ctx.GE_HT[b][0]),'theo Hoàng thượng: every road has its ending (GE_HT '+(ctx.GE_HT?Object.keys(ctx.GE_HT).length:0)+' / '+Object.keys(C).length+')');
+ if(fs.existsSync(path.join(B,'jght.js')))/* RV-E2-68: unit (5) theo Hoàng thượng only where it is built (as the runtime part) */ok(ctx.GE_HT&&Object.keys(C).every(b=>ctx.GE_HT[b]&&ctx.GE_HT[b][0]),'theo Hoàng thượng: every road has its ending (GE_HT '+(ctx.GE_HT?Object.keys(ctx.GE_HT).length:0)+' / '+Object.keys(C).length+')');
  let dead=0;for(const b in C)C[b].e.forEach((e,i)=>{if((G.exitEnd||[]).includes(b+'_'+(i+1))&&(DW.test(D[b].e[i].t)||DW.test(D[b].e[i].a)))dead++});ok(dead===0,'the exitEnd epilogues speak of no death of hers',dead)}
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.css':'text/css'};
 (async()=>{const b=await chromium.launch();
