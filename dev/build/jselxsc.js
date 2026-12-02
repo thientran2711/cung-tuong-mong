@@ -41,20 +41,21 @@ function selxFigP(p){if(p==="emp")return{kind:"emp"};if(p==="th")return{kind:"th
 /* LAW 11 (whole group): a tú nữ of the selection is not in `rivals` yet, so the figure core (j39 figRoles) gave her no figure anywhere (scene, stage, podium);
    she takes the consort figure set like every other woman of her age (tier: none until the edict) */
 (function(){if(typeof figRoles!=="function")return;const r0=figRoles;figRoles=function(who){const r=r0.apply(this,arguments);return !r.length&&who&&who.tuNu?["consort"]:r};window.figRoles=figRoles})();
+/* (E2-TUNU-ENTRY-2: HER word = jselx selxMeWord — «Tú nữ», or a hòa thân princess's «Công chúa <nước>» per MAIN 220 20:35Z; the other girls stay «Tú nữ») */
 /* LAW 11 (whole group): during the 3 days she is a TÚ NỮ, not rank 0 — the HUD rank chip (#me-r, as the maid / kc modes already do) and her rank word in the one face core rkOfFace (j59 name tags,
    stage portrait pMe, podium) said «Quý nhân» (RANKS[0]) before any edict */
 (function(){const T=()=>{try{return selxDaysOn()||rankStage(S)==="tunu"}catch(e){return false}};/* D-ENDRANK: ONE CORE rankStage (j32) — also after ban hoa (S.dead) and before the one-card answer */
- if(typeof pMe==="function"){const p0=pMe;pMe=function(){const f=p0.apply(this,arguments);try{if(T()&&!S.out)f.rw="Tú nữ"}catch(e){}return f};window.pMe=pMe}
- if(typeof rkOfFace==="function"){const f0=rkOfFace;rkOfFace=function(kind,o){const g=f0.apply(this,arguments);return (o===S||o&&o.tuNu)&&kind==="consort"&&T()?[g[0],"Tú nữ"]:g};window.rkOfFace=rkOfFace}
+ if(typeof pMe==="function"){const p0=pMe;pMe=function(){const f=p0.apply(this,arguments);try{if(T()&&!S.out)f.rw=selxMeWord()}catch(e){}return f};window.pMe=pMe}
+ if(typeof rkOfFace==="function"){const f0=rkOfFace;rkOfFace=function(kind,o){const g=f0.apply(this,arguments);return (o===S||o&&o.tuNu)&&kind==="consort"&&T()?[g[0],o===S?selxMeWord():"Tú nữ"]:g};window.rkOfFace=rkOfFace}
  /* RV-SELX (same group): the other tú nữ too (day-3 «Thường tại Bạch Nghi Tu» before the edict; OD 23/11 ~22:53Z the rank is known only at the sắc phong), and rkName (j8: k61 name masks, Sổ ghi, news) as jkc / jkc2 do */
- if(typeof rkName==="function"){const n0=rkName;rkName=function(p){return (p===S||p&&p.tuNu)&&T()?"Tú nữ":n0.apply(this,arguments)};window.rkName=rkName}
+ if(typeof rkName==="function"){const n0=rkName;rkName=function(p){return (p===S||p&&p.tuNu)&&T()?(p===S?selxMeWord():"Tú nữ"):n0.apply(this,arguments)};window.rkName=rkName}
  /* RV-SELX (same group): kitName(S,{named:true}) prints RANKS[S.rank] itself (podium «Quý nhân» over her name during the contest) → «Tú nữ» too */
- if(typeof kitName==="function"){const k0=kitName;kitName=function(p,o){const h=k0.apply(this,arguments);try{if(p===S&&o&&o.named&&T()&&!S.out&&meRankN())return h.replace(`>${meRankN()}</span>`,">Tú nữ</span>")}catch(e){}return h};window.kitName=kitName}
+ if(typeof kitName==="function"){const k0=kitName;kitName=function(p,o){const h=k0.apply(this,arguments);try{if(p===S&&o&&o.named&&T()&&!S.out&&meRankN())return h.replace(`>${meRankN()}</span>`,`>${selxMeWord()}</span>`)}catch(e){}return h};window.kitName=kitName}
  /* SELSCENE-11 (same group): the j61 mask title of a girl whose name she has not learnt read RANKS[e.rank] itself («Đáp ứng ???» on the Ban hương nang card, before the edict) */
  if(typeof k61MaskT==="function"){const m0=k61MaskT;k61MaskT=function(e){return e&&e.tuNu&&T()?"Tú nữ":m0.apply(this,arguments)};window.k61MaskT=k61MaskT}
  /* SELSCENE-11 (same group): the kit dialog's person plate (jksize kszRankName: card «Đêm» / «Ban hương nang», her own plate «Quý nhân · … (ta)») read RANKS[S.rank] / RANKS[p.rank] itself */
- if(typeof kszRankName==="function"){const z0=kszRankName;kszRankName=function(p){const g=z0.apply(this,arguments);try{if(p&&(p===S||p.tuNu)&&T()&&!(p===S&&S.out)&&g[0]&&g[0]!=="Tú nữ"&&((RANKS||[]).some(x=>x&&x.n===g[0])||(p===S&&g[0]===meRankN()))){let n=p===S?S.name:(p.name||"");try{if(p!==S&&typeof kitKnownName==="function"&&!kitKnownName(p))n="???"}catch(e){}return["Tú nữ",n]}}catch(e){}return g};window.kszRankName=kszRankName}
- if(typeof renderHUD==="function"){const h0=renderHUD;renderHUD=function(){const r=h0.apply(this,arguments);try{if(T()){const m=document.getElementById("me-r");if(m&&m.textContent!=="Tú nữ")m.textContent="Tú nữ"}}catch(e){}return r};window.renderHUD=renderHUD}})();
+ if(typeof kszRankName==="function"){const z0=kszRankName;kszRankName=function(p){const g=z0.apply(this,arguments);try{if(p&&(p===S||p.tuNu)&&T()&&!(p===S&&S.out)&&g[0]&&g[0]!==(p===S?selxMeWord():"Tú nữ")&&((RANKS||[]).some(x=>x&&x.n===g[0])||(p===S&&g[0]===meRankN()))){let n=p===S?S.name:(p.name||"");try{if(p!==S&&typeof kitKnownName==="function"&&!kitKnownName(p))n="???"}catch(e){}return[p===S?selxMeWord():"Tú nữ",n]}}catch(e){}return g};window.kszRankName=kszRankName}
+ if(typeof renderHUD==="function"){const h0=renderHUD;renderHUD=function(){const r=h0.apply(this,arguments);try{if(T()){const m=document.getElementById("me-r");const w=selxMeWord();if(m&&m.textContent!==w)m.textContent=w}}catch(e){}return r};window.renderHUD=renderHUD}})();
 async function selxFig(Sc,p,cx,o){o=o||{};const g=Sc.L.g,fh=o.fh||selxFh(g);const f=await Sc.fig(selxFigP(p),{cx,top:g.H-fh,fh,z:o.z||3});f.__p=p;if(o.hide){/* the kit slide-in (fill both) would hold it visible */try{f.getAnimations().forEach(a=>a.cancel())}catch(e){}f.style.opacity=0}return f}
 /* the j59 name tag under the feet (kitNameTagBox: «Người lạ» / face known / name), kept on the layer */
 function selxTag(Sc,f,p,o){try{const w=document.createElement("div");w.innerHTML=kitNameTagBox(p,o||{});const t=w.firstElementChild;const r=f.getBoundingClientRect(),lr=Sc.L.getBoundingClientRect();
@@ -171,7 +172,7 @@ function selxMapGo(part){const Z=S.selx2;if(!Z||!selxDaysOn())return;window.__kp
 /* the free card: «Ra Dư đồ» in place of the «Sang …» rows (days 1–2) */
 (function(){if(typeof selxFree!=="function")return;const f0=selxFree;selxFree=function(){const r=f0.apply(this,arguments);try{const m=Q[0];const Z=S.selx2;
   if(m&&m.pid==="selxD"&&m.opts&&Z.days!==3&&!window.__bot){const nm=[...BAL.selx.lodge.so,BAL.selx.lodge.sanh].map(x=>`Sang ${x[1]}`);const i=m.opts.findIndex(o=>nm.includes(o.n));
-   m.opts=m.opts.filter(o=>!nm.includes(o.n));if(i>=0)m.opts.splice(i,0,selxO("Ra Dư đồ",()=>selxMapOpen(),{selxMap:1}))}}catch(e){console.error(e)}return r}})();
+   m.opts=m.opts.filter(o=>!nm.includes(o.n));if(i>=0)m.opts.splice(i,0,selxO("Ra Dư đồ",()=>selxMapOpen(),{selxMap:1,nav:1,x:`tốn: không · được: xem ai đang ở sở nào và đi sang đó (mỗi lần đi ${BAL.walk.near} khắc)`/* E2-TUNU-ENTRY B10 (law 3 + KIT §6.2m, as jopic «Xem Dư đồ»): a way out names what it opens, never «Được: chọn rồi xem kết quả ở bước sau» */}))}}catch(e){console.error(e)}return r}})();
 /* «Ra Dư đồ» is a way out of the card, not a deed: no result card, no log line (the chooseM path would show «Ra Dư đồ — không đổi gì») */
 function selxMapOpen(){/* her free card stays first in Q, marked; showModal hides it while the map is up (MAIN 121) */
  const m=Q[0];if(m&&m.pid==="selxD")m.selxMapUp=1;try{tab="go"}catch(e){}window.__kpm={slot:SELX_DTV,k:"dtv"};try{showModal();render()}catch(e){}}

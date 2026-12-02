@@ -248,6 +248,9 @@ function fxIllMonth(p){if(!p||!KIT_FACEFX.live(p))return;const kd=KIT_FACEFX.kin
  if(i.st<3&&roll(BAL.odb.jface.rbFxIllMonth_2-c/2)){i.st++;if(fxSeen(p))log(`${nm}: ${d.n.toLowerCase()} trở ${STG[i.st]}.`);return}
  if(i.st===3&&d.die&&roll(BAL.illCure.die3*d.die)){
   if(kd==="kid"){if(typeof kidDie==="function"){const mom=KIT_FACEFX.owner(p);const t=kidDie(p,"mất vì "+d.n.toLowerCase(),mom===S);if(t)log(t)}}
+  /* E2-REPEAT-2 (foreman ruling, laws 1 + 6): SHE on this road (a cung nữ life) dies of it like the NPC maids here — the same roll, no mercy or
+     first-year rule (they have none); before, the roll fired and nobody died (S is in no staff list) */
+  else if(p===S){if(!S.dead&&typeof die==="function")die(`${d.n} nguy kịch, không qua khỏi`)}
   else if(p!==S.maid&&!(S.court&&Object.values(S.court).includes(p))){const ow=typeof ownerOf==="function"?ownerOf(p):null;if(ow&&ow.staff){ow.staff.splice(ow.staff.indexOf(p),1);if(fxSeen(p))log(`${nm} mất vì ${d.n.toLowerCase()}.`)}}}}
 (function(){if(typeof illMonth!=="function")return;const i0=illMonth;illMonth=function(){const r=i0.apply(this,arguments);try{for(const p of KIT_FACEFX.everyone())fxIllMonth(p)}catch(e){console.error(e)}return r}})();
 /* servants: a servant with a grudge or little loyalty may harm a fellow servant of the same cung (slap / strange powder / slow poison); NPC schemes (a hostile consort) reach servants too.
