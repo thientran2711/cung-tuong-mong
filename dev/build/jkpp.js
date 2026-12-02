@@ -88,7 +88,7 @@ function kitPPFitTab(pc){try{const v=pc.querySelector(`:scope>.pcr>.kppv[data-v=
     (the empty room under the frame) when it fits there whole, then the steps run again. Nothing cut, nothing copied (the real node moves). */
  const L=pc.querySelector(":scope>.pcl"),info=pc.querySelector(':scope>.pcr>.kppv[data-v="info"]');const lw=L&&L.querySelector(":scope>.kwear.kpplw");
  if(lw&&info){lw.classList.remove("kpplw");delete lw.dataset.kppz;info.appendChild(lw);kitPPWear(pc)}
- kppColBack(pc);if(kppSteps(v)||!L)return;
+ kppColBack(pc);kppFootLay(pc);if(kppSteps(v)||!L)return;
  /* N12 K-PP-IPAD (RV-213, iPad 1180x820: «Thông tin» / «Thói quen» of a consort still scrolled 17–65 px at the font floor; law 10 frame → layout, law 11 every tab of
     every person card, Fold + iPad). Before a tab scrolls, in this order (each step re-runs the font steps; the first that fits wins):
     (1) the portrait column gives its EMPTY width to the text: it kept the kit width (kitPcWide --kpcl) while the short card shrank the portrait (kitPcFitPortrait --kpcw);
@@ -100,6 +100,13 @@ function kitPPFitTab(pc){try{const v=pc.querySelector(`:scope>.pcr>.kppv[data-v=
  if(kppColFit(pc,L,v))return;if(kppWearLeft(pc,L,v,info))return;if(kppFigFit(pc,L,v,info))return;kppFootFit(pc,v)}catch(e){}}
 /* (4) K-PP-FOOT (keeper 20, KPPB iPad «Thông tin» 24 px at the floor: the footer act sub-line «dò nơi ở · Tùy duyên · 1 khắc» wrapped to 3 lines beside the KPP.artPx picture): the footer
    buttons go compact — tighter padding / gap, the sub-line at the kit's small step — the picture square keeps its ONE size (law 10); the font steps run again. Every person card, every tab, Fold + iPad (law 11). */
+/* (0) K-PP-FOOT-LAY (keeper 21, B-RV-14 REVIEW 2 KPPB r4 FAIL 1, law 10 FRAME → LAYOUT → BUTTON SIZE: iPad «Tìm gặp» 160 px − the KPP.artPx picture left the odds chip (meter +
+   «Tùy duyên», one unbreakable unit) wider than its body → «Tùy duyê|» cut): the footer LAYOUT is picked by its content, never the content cut — one row while every footer act
+   button holds its content; else two per row; else one per row. The picture square and the button tier keep their ONE size. Every person card, every tab, Fold + iPad (law 11). */
+function kppFootOver(box){return [...box.children].some(b=>b.offsetParent&&(b.scrollWidth>b.clientWidth+1||[...b.querySelectorAll(":scope>.kabody,:scope>.kabody *")].some(k=>k.scrollWidth>k.clientWidth+1)))}
+function kppFootLay(pc){try{const box=pc.querySelector(":scope>.pcr>.kppbtns");if(!box)return;box.classList.remove("kppf2","kppf1");if(!kppFootOver(box))return;
+ if(box.children.length>2){box.classList.add("kppf2");if(!kppFootOver(box))return;box.classList.remove("kppf2")}box.classList.add("kppf1");pc.classList.add("kppfc")/* stacked = the compact footer step (4) at once: the rows take the least height */}catch(e){}}
+window.kppFootLay=kppFootLay;
 function kppFootFit(pc,v){try{if(!pc.querySelector(":scope>.pcr>.kppbtns"))return false;pc.classList.add("kppfc");return kppSteps(v)}catch(e){return false}}
 /* the wear row under the portrait (KK84 K-PP-FIT): the biggest slot size KPP.ws … KPP.wsLeftMin whose rows fit the room under the frame; true = the tab fits */
 function kppWearLeft(pc,L,v,info){if(v.dataset.v!=="info"||!info)return false;const kw=info.querySelector(":scope>.kwear");if(!kw)return false;
@@ -174,6 +181,7 @@ ${P}>.pcr>.kppbtns>.kbtn>.kaart{position:relative!important;flex:0 0 ${KPP.artPx
 ${P}>.pcr>.kppbtns>.kbtn>.kaart>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;margin:0}
 ${P}>.pcr>.kppbtns>.kbtn:disabled>.kaart{filter:grayscale(.7);opacity:.8}
 ${P}.kppfc>.pcr>.kppbtns{gap:6px;margin-top:2px;padding-top:3px}
+${P}>.pcr>.kppbtns.kppf2,${P}>.pcr>.kppbtns.kppf1{flex-wrap:wrap}${P}>.pcr>.kppbtns.kppf2>.kbtn{flex:1 1 calc(50% - 8px)}${P}>.pcr>.kppbtns.kppf1>.kbtn{flex:1 1 100%}/* K-PP-FOOT-LAY: two / one per row */
 ${P}.kppfc>.pcr>.kppbtns>.kbtn{min-height:0;padding:2px 6px 2px 3px;gap:5px;line-height:1.12}
 ${P}.kppfc>.pcr>.kppbtns>.kbtn>.kabody>small{font-size:.68em;line-height:1.12;margin-top:0}
 ${P}>.pcr{overflow:hidden!important;display:flex!important;flex-direction:column;padding-bottom:4px}
