@@ -34,3 +34,4 @@ How to run: `ACTS_JSON=dev/art/manifests/ACTS.json REPORT_ONLY=1 node dev/test/a
 B-ACT-ART-2 = session_01N1tNP5z4Hsr3mWbs7gPy5q; depth 2; START_CTX ~5 % (own estimate, used_tokens reads 0, 1M window) → roll 45 %, ceiling 60 %
 PRIORITY #1 CHECK: OD 01/12 ~22:00Z L2973 | review/kit-act-art-all 5f606d5e on LIVE 5dd8f836 (LIVE unchanged at 06:15Z) | handover above | claims: B-ACT-ART-1 → this seat.
 - (02/12 ~06:15Z) took over; told B-QC-3 I am the author; B-QC-3 already running the act-art leg (merge on LIVE + act-art-scan Fold/iPad). Waiting for verdict → RV READY B-RV-11.
+- (02/12 ~06:37Z) B-QC-3 interim on act-art-all 5f606d5e: act-art Fold 134 = REAL 88/PH 12/NONE 34, OVF 0 · iPad 109 = 77/7/25, OVF 0; act-cols PASS ×2; board-leak PASS ×2; text-hygiene static new 0; perf A/B run1 worst-task FAIL (3396/1775), re-run PASS (3376/2451, LIVE spikes 5.4-5.7 s). Full quickcheck with current kit running (~45 min) → final verdict.
