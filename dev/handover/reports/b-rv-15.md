@@ -32,3 +32,17 @@ Cause of the crash: tutorial.js in 4b was copied from the chain, where it calls 
 ## REVIEW 2 r2 — review/test-newlife-4b 9cdc0b29 (option a: tutorial.js dropped)
 9cdc0b29 = FF of LIVE 90fafe4f ✔ · delta vs LIVE = dev/test/tut-replay.js only (+6/−2) ✔ · tut-replay.js byte-identical to 3e81a310 (git diff empty) → my REVIEW 2 runs carry: Fold 5/5, iPad 5/5, LIVE 0/2. tutorial.js = LIVE again (no crash risk added; its LIVE «tour did not start» stays open for the chain branch with lib/roulette newLife).
 ### VERDICT: ★ PASS — LAND READY review/test-newlife-4b 9cdc0b29 (test-only). Open for the chain: tutorial.js fixes + lib/roulette newLife; word-clear-wit 31/35 (MAIN 221).
+
+## REVIEW 3 — K-END-FIT r4: review/kit-end-fit-2 d5192fed → restack review/kit-end-fit-r4 c221fa8a (B-KIT-PK-6 → now B-KIT-PK-7 session_01N1tNP3mFoFEwk1Abobe561; KEEPER OK keeper 22; B-QC-4b QC PASS on d5192fed)
+KIT CHECK: reuses kszTextFirst3 / kszEvStrip3 / kszEvMin3 / kszBodyFit3 (KIT 56.32b/c); change = one kit rule in kszTextFirst3 (picture stays OUT while the text — .kpmain, or .k3right on a .k3foot frame — still scrolls with it out; only an option-list scroll gives it back) + KIT 56.32c(3) + report-only end-fit-scan fields. No private CSS. Laws: 10 (frame → text fits; picture only when the content fits) ✔ · 11 (one rule for every forced-XL / live frame; end-fit-scan over the whole figure-frame family) ✔ · 9 ✔ · 4 (no number added) ✔.
+Test tree = my local merge d5192fed + LIVE 90fafe4f (index/sw conflict → rebuilt by build_site.sh) = **byte-identical to PK-6's c221fa8a** (git diff incl. index.html empty) → every row below is a row of c221fa8a. One browser test at a time (file://).
+| check | REVIEW 2 r3 (fcd0c877) | r4 (c221fa8a) |
+|---|---|---|
+| n22-endcard-fit Fold ×8 | 48/48 ×4, FAIL 1/48 run 5 (ge-giu-dead max 706/629, picture at 56 px floor) | **48/48 ×8** ✔ |
+| n22-endcard-fit iPad ×3 | 48/48 ×3 | **48/48 ×3** ✔ |
+| end-fit-scan Fold / iPad | scroll 0 shrunk 0 | 17 figure frames each: info column scrolls 0 · figure shrunk 0 ✔ (scene pictures 17, picture out 14) |
+| kit-std-scan REPORT_ONLY | — | branch: PASS ×2, 1 run FAIL 1 (INFO «ipad result: no #rtoast… scene not reached» = scan flake); LIVE PASS ✔ |
+| perf quickcheck 5+5 interleaved (iPad, CPU ×4; new vs LIVE 90fafe4f) | — | **QUICKCHECK PASS**; medians render 246/275, tab 441/458, buổi 1993/2141, tasks>200 44/43; **day-life longTasks200 per run new 44,44,41,52,47 · LIVE 34,38,45,43,61** (ceiling 72: new under in every run); worst 4192/4653 (< 5000) ✔ |
+Foreman B c6's perf question: QC-4b's «median-3 day-life 81 > 72 (LIVE 51)» does NOT repeat in 5+5 interleaved runs (new max 52) → box noise, not the unit. (Note: one of my kit-std runs overlapped the first perf runs; the perf still passes every ceiling.)
+LOOK (my own n22 shots, @2, looked 3×): Fold ge-giu max (run 5 — the r3 failing family): scene picture OUT, her figure fills the left column, «Về sau» + «Một kiếp nhìn lại» rows unscrolled, «Xem Bảng vàng» and «Chuyển kiếp» on screen at kit size ✔. iPad ge-giu max: picture kept as the thin strip (content fits), every row + «Chuyển kiếp» visible, no scroll ✔. Both = same frame shape (kit figure frame, 56.32b ladder).
+### VERDICT: ★ PASS (c221fa8a source). LAND READY needs FF of current LIVE 3046dde8 → B-KIT-PK-7 restacks; I check source delta = c221fa8a's and send LAND READY + write «FOR FOREMAN E2: K-END-FIT KIT READY <land sha>» at the end of FOREMAN_B_STATUS.
