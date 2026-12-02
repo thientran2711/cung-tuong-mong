@@ -48,7 +48,12 @@ function kitPersonDlgFit(root){try{const R=root||document;R.querySelectorAll(".k
  const fx=kitFullFigX(b,iw,W,(box.getBoundingClientRect().left-(col.closest(".kpdlg")||col).getBoundingClientRect().left-((typeof KIT_SIZE==="object"&&KIT_SIZE.edge)||12)),W);
  f.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;margin:0";
  const wr=f.querySelector(".kesfi");if(wr)wr.style.cssText=`position:absolute;left:${fx.toFixed(1)}px;top:${(Hf-ih*b.b).toFixed(1)}px;width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px;margin:0;max-width:none`;
- im.style.cssText=`width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px;max-width:none;max-height:none`;col.dataset.kpdfit="1"});kitPersonDlgPicSoon()}catch(e){console.error("kitPersonDlgFit",e)}}
+ im.style.cssText=`width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px;max-width:none;max-height:none`;
+ /* KIT 32.2e K-COACH-BAND (MAIN-AUDIT-1 (C), Foreman B ruling (a)): the name tag sits just above THIS figure's painted top (crown / hair), not at the column top:
+    a person without the tallest crown left the crown room (cRef x body) + the gap empty between the tag and her head (Fold coach 46–61 px). Only the tag moves
+    (transform: no layout change): the ONE body, the feet line, the column and the frame size stay. offsetTop ignores the transform → no reset read. */
+ const tg=col.querySelector(":scope>.kpsn");if(tg){const tc=(typeof KIT_SIZE==="object"&&KIT_SIZE.tagCrown)||8,dy=Math.max(0,box.offsetTop+Hf-ih*(b.b-b.t)-tc-(tg.offsetTop+tg.offsetHeight));tg.style.transform=dy>.5?`translateY(${dy.toFixed(1)}px)`:""}
+ col.dataset.kpdfit="1"});kitPersonDlgPicSoon()}catch(e){console.error("kitPersonDlgFit",e)}}
 /* r2 (B-QC-5 perf): the fit's figure retries call it many times a frame → ONE pass per frame over the open person dialogs */
 let kpdPicQ=0;function kitPersonDlgPicSoon(){if(kpdPicQ)return;kpdPicQ=requestAnimationFrame(()=>{kpdPicQ=0;kitPersonDlgPic(document)})}
 /* KIT 32.2d K-PDLG-PIC (law 10 «a big scene picture only when the content fits without scrolling»; B-RV-11 FYI 02/12: «Lời dặn tân thủ» iPad 4/8 + Fold 3/14 coach cards
