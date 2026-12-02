@@ -29,3 +29,6 @@ review/f-odb-sweep-rv = f-odds-typed-rv 06e9ea84 + LIVE ba9c62c8 (built-only) + 
 ## quickcheck (bash dev/tools/quickcheck.sh, run alone on 4b4dfc02 vs LIVE ba9c62c8, 2167 s)
 QUICKCHECK PASS part: open 2654 ms 0 errors, old save ok, perf median new/live render 271/298 ms, tab 469/483, buổi 1965/1758, tasks>200ms 34/32.
 CORE GATES: only G4 96-noise-hygiene FAIL = TEXT-HYGIENE static «leak why j52.js:55 (cần §, có §)», the known LIVE fault (F-G4-HYG) + noise-day advisory. 70-npc-purpose-scan passes.
+
+## LIVE moved again: ba9c62c8 → 726c4b1c (f-pnum-2: jlooks + tests)
+Merged (built-only conflict, rebuilt). jlooks adds no roll; AST scan still 10 (all conversions); f-odds-typed.js PASS. quickcheck above is on 4b4dfc02 (content unchanged by this merge).
