@@ -50,3 +50,4 @@ Tên thẻ bài nay luôn đứng trên vạch kẻ dưới tên, dòng cuối k
 Thanh trên cùng nay đi theo đúng buổi và số khắc của ba ngày tuyển tú, không còn đứng mãi ở Buổi sáng; cung nữ mới vào chưa qua tuyển chọn thì chưa ghi là người hầu của ai; số kiếp ghi trong sổ nên hai máy nối sổ mây cùng đọc một kiếp.
 
 Cung nữ chưa được chia về cung nào thì chưa hiện nút «Về phòng» nữa, không còn nút bấm mà chẳng đi đâu.
+Nút ✕ «Quay lại» của trò chơi nhỏ nay luôn bấm được ngay: thẻ kết quả, lớp chạm và thẻ tên ngày không còn che lên khung trò chơi.
