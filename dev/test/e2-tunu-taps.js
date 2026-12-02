@@ -7,7 +7,7 @@
 const {chromium}=(require('./lib/bigpage'),require('playwright'));const KO=require('./lib/kopts');const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'..'));const OUT=process.argv[3]||'/tmp/e2-tunu-taps';fs.mkdirSync(OUT,{recursive:true});
 const DEV0={fold:{width:755,height:1000},ipad:{width:1180,height:820}};const DEV=Object.entries(DEV0).filter(([k])=>!process.argv[4]||process.argv[4].split(',').includes(k));
-const OG=process.env.OG?process.env.OG.split(","):["tt","dtq","muoi","td","ch","thd","cn","nc","cnv"];let bad=0;const fail=m=>{bad++;console.log('FAIL',m)};
+const OG=process.env.OG?process.env.OG.split(","):["tt","dtq","muoi","td","ch","thd","cn","nc","bd","pf","cnv"]/* RV-E2-69 law 11: + the Bắc Địch / Phù Tang princesses */;let bad=0;const fail=m=>{bad++;console.log('FAIL',m)};
 (async()=>{const b=await chromium.launch();
  for(const [dn,vp] of DEV){const ctx=await b.newContext({viewport:vp,serviceWorkers:'block'});
   await ctx.route('http://localhost:8813/**',r=>{const u=new URL(r.request().url());const f=path.join(ROOT,decodeURIComponent(u.pathname));if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.fulfill({status:404,body:''});return r.fulfill({status:200,contentType:f.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream',body:fs.readFileSync(f)})});
@@ -38,6 +38,8 @@ const OG=process.env.OG?process.env.OG.split(","):["tt","dtq","muoi","td","ch","
    /* an origin with no home road (cn) has no «Con đường» section: the card holds only «Nhận thân phận» — she enters at once */
    const noRoad=!up&&!(await p.evaluate(og=>kcOk(og),og))&&await seeSel('[data-nl="ok"]');
    if(!up&&!noRoad){await shot(`noplaque-${og}-${road}`);fail(`${dn} ${og}: no road plaque ${road} on the identity card`);continue}
+   /* RV-E2-69 (law 11): SWITCH=1 taps the OTHER road first, then this one (a player who looks at «Ở nhà…» and comes back) — the header must follow */
+   if(!noRoad&&process.env.SWITCH){await tapSel(`[data-kcp="${road==="cung"?"nha":"cung"}"]`);await p.waitForTimeout(500)}
    if(!noRoad)await tapSel(RS);for(let k=0;k<60&&!(await seeSel('[data-nl="ok"]'));k++)await p.waitForTimeout(250);await p.waitForTimeout(500);
    if(!(await p.evaluate(r=>(S.kcPick||"cung")===r,road)))fail(`${dn} ${og}: the tap on road ${road} did not pick it`);
    const pre=await hdr();const card=await p.evaluate(()=>{const plain=h=>String(h||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();const c=plain(nlCardHTML());return{row:(c.match(/Vào cung (.{0,40}?) Tuổi/)||[])[1]||'?',ti:((document.querySelector('#modal .kpidn .kti')||{}).textContent||'').trim(),home:rankStage(S)}});

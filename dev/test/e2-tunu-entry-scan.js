@@ -19,14 +19,14 @@ const ROOT=path.resolve(process.argv[2]||path.join(__dirname,'..'));
  await p.evaluate(()=>{SLOT=3;window.__bot=1;document.getElementById('title').hidden=true;try{store.set(NL_KEY,null)}catch(e){}start()});await p.waitForFunction(()=>typeof S!=='undefined'&&S&&S.origin,null,{timeout:120000});
  const out=await p.evaluate(()=>{const F={F1:[],F2:[],F3:[],F4:[],crowd:[]};const plain=h=>String(h||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
   const close=()=>{try{document.querySelectorAll('.kmov,#kprevov,#kg82,#kpodov,.kpod').forEach(x=>x.remove())}catch(e){}};
-  const life=og=>{for(let i=0;i<800;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(S&&S.origin&&S.origin.k===og)break}return S&&S.origin&&S.origin.k===og};
+  const life=og=>{for(let i=0;i<3000;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(S&&S.origin&&S.origin.k===og)break}return S&&S.origin&&S.origin.k===og};
   const optTxt=()=>{try{showModal()}catch(e){}return [...document.querySelectorAll('#modal button[data-m]')].map(b=>({i:+b.dataset.m,t:b.innerText.replace(/\s+/g,' ').trim()}))};
-  const OR=[...new Set(["muoi","tt","nc"].filter(k=>ORIGINS.some(o=>o.k===k)).concat(ORIGINS.map(o=>o.k).filter(k=>k!=="cnv"&&!selxHoaThan(k)&&(ORIGINS.find(o=>o.k===k).r||0)>=1).slice(0,1)))];
+  const OR=[...new Set(["muoi","tt","nc","bd","pf"].filter(k=>ORIGINS.some(o=>o.k===k)).concat(ORIGINS.map(o=>o.k).filter(k=>k!=="cnv"&&!selxHoaThan(k)&&(ORIGINS.find(o=>o.k===k).r||0)>=1).slice(0,1)))];
   const lives=[];
   /* E2-TUNU-ENTRY-2 (RV-E2-62 FAIL 1 + 2): the identity card of EVERY origin × BOTH roads (law 11): header before «Nhận thân phận» = header after (render + renderHUD,
      the two HUD writers), the «Vào cung» row = the truth (home road: BAL.rank.preN.home, she does not enter now; «Vào cung ngay»: = the header after, a cung nữ «Cung nữ …») */
   const hud=()=>{try{render();renderHUD()}catch(e){}return ((document.getElementById('me-r')||{}).textContent||"").trim()};
-  for(const og of ["tt","dtq","muoi","td","ch","thd","cn","nc","cnv"])for(const road of ["cung","nha"]){if(road==="nha"&&!kcOk(og))continue;if(!life(og))continue;S.kcPick=road;close();
+  /* RV-E2-69 (law 11): EVERY origin of ORIGINS (was a typed list without the Bắc Địch / Phù Tang princesses bd / pf) */for(const og of ORIGINS.map(o=>o.k))for(const road of ["cung","nha"]){if(road==="nha"&&!kcOk(og))continue;if(!life(og))continue;S.kcPick=road;close();
    try{nlCard()}catch(e){}const pre=hud();const card=plain(nlCardHTML());const row=(card.match(/Vào cung (.{0,40}?) Tuổi/)||[])[1]||"";nlAccept();close();const post=hud();
    const homeW=(BAL.rank&&BAL.rank.preN&&BAL.rank.preN.home)||"Chưa vào cung";lives.push({og,road,id:1,pre,row,post});
    if(pre!==post)F.F4.push(`${og} · ${road}: header before «Nhận thân phận» «${pre}» ≠ after «${post}»`);
