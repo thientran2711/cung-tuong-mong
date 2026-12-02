@@ -88,3 +88,63 @@ JOB #1 (successor): root-cause + fix the tuyển tú / result-toast stall seen O
 - Done = 3dfba227+N14 week-wait SWAP0 ×4 0 FAIL (+ SWAP1), then N14 restack on LIVE → RV READY B-RV-15 session_01N1tNP5oUJ7ubwXR8Uwikic.
 Logs (container-local): /home/user/wt/base-g/n14r-ww0-{1,2}.log, /home/user/wt/n14r-g/{ww0,ww1,ab-ww0-n14r}.log.
 Other open: N14 e2e iPad «#next enabled» (kcwait) 1 FAIL on 6c72039e (143/143 on e070cba6) → rerun; perf A/B done (94/94, no delta).
+
+## SEAT 2 — B-COOP-N14-2 session_01N1tNP2q7SCfp4rnEB2YByA (opus), depth 5 (limit 8); START_CTX ≈ 5 % of 1M → roll at 45 %, ceiling 60 %
+PRIORITY #1 CHECK ('kxcatch karesult'): OD 0 | ledger 0 | claims = this seat (CLAIMS 02/12 14:52Z) | main 0 | review/* 0 | prior work = review/coop-n14-keepgap c348f7fee + seat 1 handover above. Coop-one-world ticket: f-perf-cold.md «F-RV14 focused look r6» (flake, carries) + coop-one-world-flake 22/11 (agAll, OWN empty-map leaf) — reused the same compare rule.
+KIT CHECK: reuses no UI part — no game / kit code changed (test-only fixes); kit-std-scan run as gate.
+LAWS TOUCHED: 6 (real stall?) → answered NO game stall; 11 whole family (scan below); 12 two devices (week-wait = Fold host + iPad guest; kit-std Fold+iPad); 13; 4 (no number added).
+
+### JOB #1 — W8×N14 week-wait «both at buổi 3» stall: ROOT CAUSE = HARNESS (no game stall)
+Repro (own W8 worker :8788, 3dfba227 + cherry-pick 14c805edc): 3/6 FAIL (r1 34/34, r2 31/34, r3 28/34, d4 26/34, d5 34/34, d6 33/34).
+Instrumented toBuoi (per-iteration dump of both seats, dev/test/coop-week-wait-dbg.js, not committed): at a buổi step ONE seat got a Phụ tuyến dialogue + its card
+(body kscn-on kbh-modal, #modal open); the room stepped the OTHER seat (by design, case C «no split»: a seat steps once she has read her card). toBuoi pressed
+only when a.b===c.b and cleared nobody otherwise → the lagging card sat unread 14 × 20 s, both seats «Đợi hảo hữu». The final clr() loop then read the card →
+that seat caught up to buổi 1 → «both at buổi 3» FAIL → A1/A2 night rows FAIL after it. Seat 1's «#kxcatch over a faded karesult» = that post-loop screen.
+#kxcatch is NOT stale: 124 samples (both seats, every iteration) → 0 with the catcher shown while the result card is off / faded (KIT 32.10 catcher only
+lives with #rtoast.on; jverdict faded() is solo-only but never needed here). N14's role: keepGap shifts the seeded draws → a card lands on the step.
+Fix (test only, dev/test/coop-week-wait.js): (1) toBuoi on seat lag clears ONLY the seat behind (never presses: that could end her next buổi too) until she
+catches up; (2) A1/A2 «room steps one week» waits for BOTH seats (fx4, 2 runs on one box: the guest saw the step, the host's copy was still in «pull»; same
+20/30 s bound, still FAILs if the host never steps).
+Law 11 family scan (every co-op bot loop that steps two seats to a buổi): `grep "a.b===c.b" / "bend)await press" dev/test/*.js` → the press-only-when-equal
+loop exists ONLY in coop-week-wait toBuoi; cn-force / coop-ledger / coop-night / coop-cal-rebirth only CHECK a.b===c.b (assertions, no loop).
+| harness step | before | after |
+|---|---|---|
+| toBuoi, both seats on one buổi | press both, wait | same |
+| toBuoi, one seat behind (her card of the old buổi open) | nothing (14 × 20 s idle) → FAIL | clear that seat like a player until she catches up |
+| A2 «room steps one week» | until(B) only | until(B) && until(A) |
+| A1 «room steps one week» | until(B) only | until(B) && until(A) |
+Branch **review/coop-week-wait-seatlag 2aa088cf** (= W8 3dfba227 + this test file only). Proof on 3dfba227+14c805edc, own worker: SWAP0 ×4 **34/34** (fx5–fx8),
+SWAP1 **34/34**. B-RV-16 ★ PASS (REVIEW 13) → LAND READY review/coop-week-wait-seatlag-rv16 2aa088cf.
+LIVE + N14 week-wait row: n/a (coop-week-wait.js is a W8 test, not on LIVE).
+Seen once, OPEN (not reproduced in 8 later runs): d6 case C «room then steps a week» — host Q «Việc chủ sai» (modal kstg) under a .kfoc plaque scene; lib/coop-clear
+4c tapped plaques 1753× (kopts reader). Candidate harness loop; recheck if it recurs.
+
+### TICKET (MAIN 221 via Foreman B c4) — quickcheck 50-coop-one-world flake «merge differs from the host», S.court.tq: HARNESS (probe compare), not a world divergence
+Repro under load (old probe, seed 3): 3/20 FAIL. Dump: `.S.court.tq.af` base {8:14, 901:-4} (host view; the SAME "me" entry reads 902 on the guest view in this
+one-page probe), the host's Tổng quản DIED that week (jmort kill → a new officer, af = {}), guest unchanged → merge3 kept the guest's relabelled 902 copy → merged
+{902:-4} vs host {} = ONE empty-map leaf '{}' while every PID leaf (.901/.902) is skipped. In a real room both seats map "me" to the same pids: base {8, 901, 902},
+host {} → every key eq(b, base) → a → {} = host (correct). Same family as the 22/11 OWN empty-map fix.
+Fix (probe only, dev/test/coop-one-world.js flat()): a map whose only keys are PID keys is the '{}' leaf; + a self-check row (pid-only map = empty, an NPC key still counts).
+Proof under load: gate (2 seeds) ×5 **5/5 PASS** (week-wait running); seed 3 ×12 with an af dump: **12/12 PASS**, the Tổng quản-replaced case hit 6×.
+Note (replayability only, not a game bug): with SEED 3 the tq death varies run to run → some path still shifts the seeded stream by wall clock under load.
+
+### JOB #2 — N14 restacked on LIVE
+Force-push of review/coop-n14-keepgap refused by the session's permission guard → new branches (no history rewrite):
+- review/coop-n14-keepgap-r2 **94707d07** = LIVE b59d1b4b + code c19cb113 + rebuild 60981c5f + probe 94707d07.
+- review/coop-n14-keepgap-r3 **1cac33f3** = LIVE 0f137ad5 + code c84a08e3 + probe fb44cfc0 + rebuild 1cac33f3 (LIVE b59d1b4b→0f137ad5 touched no dev/build file).
+- review/coop-n14-keepgap-r4 **ea0e858f** = LIVE 90fafe4f + code 8a05e181 + probe 9fb1a1ec + rebuild ea0e858f (LIVE moved jbal2/jbalge; clean cherry-pick; no other reader of orig.id.gap) — **CURRENT, RV READY**.
+| gate | r2 (b59d1b4b) | r4 (90fafe4f) = RV sha |
+|---|---|---|
+| cal-p2c / coop-keepgap | 12/12 · 7/7 | 12/12 · 7/7 |
+| one-core-guard | PASS | PASS |
+| coop-one-world gate (2 seeds) | 5/5 under load | PASS |
+| kit-std-scan Fold+iPad (gate mode) | PASS, 23 rules 0 | PASS, 23 rules 0 |
+| coop-e2e (COOP_B_BANHOA=1 COOP_B_ORIGIN=tt, local LIVE worker) | 143/143, 0 FAIL (incl. «#next left disabled … comes back», seat 1's iPad kcwait row) | **143/143, 0 FAIL** |
+| quickcheck core gates | PASS (18 hooks) | qc-4: G4 70-manifest-guard (CDN `IncompleteRead`, network), 90-button-crawl (hit the hook watchdog), 92b-look-family 1 (fold «Tâm trạng · Ngươi» under a «Tiền truyện» card) → isolated A/B, same box, interleaved ×2: manifest-guard 4/4 PASS · look-family 4/4 PASS · button-crawl N14 1 PASS 1 FAIL, LIVE 1 PASS 1 FAIL — the SAME dead button on both: fold selx `#modal.klifewait` «Cất đồ, ra Tiền sảnh» (Dưỡng Tú viện) → inherited LIVE flake, flag for MAIN |
+| quickcheck old save / open | ok · 3067 ms | ok · 2846 / 2535 / 2571 ms |
+| perf --runs 3, new/live interleaved | FAIL day ceiling 72: LIVE 66/88/79 (median 79) fails it too; N14 median 63 → accepted | 3 runs: (a) longTaskMax 5088 + tab 625/459 · (b) longTaskMax 5079 vs LIVE 5349 (LIVE > 5000 too), tab 538/525 · (c) day ceiling: LIVE median 82 > 72 too, N14 74; longTaskMax LIVE 5134 > 5000 too; tab 546/610 → every ceiling N14 fails, LIVE fails in the same run; the tab delta of (a) is not repeated (b, c) = noise → accepted |
+N14 code touches only jbal/jbal2/jmgid (one formula) — no render/tab path.
+
+### HANDOVER / state (seat 2, ~18:55Z, ctx ≈ 33 %)
+DONE: JOB #1 (harness root cause + fix, landed via B-RV-16 PASS review/coop-week-wait-seatlag-rv16 2aa088cf); ticket 50-coop-one-world (probe fix on N14); JOB #2 N14 r4 ea0e858f gates above → RV READY B-RV-15.
+OPEN: (1) d6 case C plaque loop (seen once); (2) button-crawl dead «Cất đồ, ra Tiền sảnh» on LIVE (flake, both builds); (3) coop-one-world seed 3 not replayable under load (tq death varies) — some path still uses the wall clock; (4) old branch review/coop-n14-keepgap c348f7fee is stale (force-push refused) — delete after land.
