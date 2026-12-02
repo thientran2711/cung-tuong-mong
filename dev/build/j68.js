@@ -172,7 +172,7 @@ function evMissed(m){try{const ak=evActorKey(m)||"";const v=ak.startsWith("r:")?
   if(v&&v.alive&&typeof affAdd==="function"&&BAL.e68miss)affAdd(v,S,-BAL.e68miss.aff);
   try{log(line)}catch(e){}try{if(typeof kitNotice==="function")kitNotice({id:"e68miss:"+ak+":"+wk(),line})}catch(e){}}catch(e){console.error("evMissed",e)}}
 function evRelease(){if(!S||S.dead||Q.length||S.mg||!EVHOLD.length)return;const sc=evS();const now=wk();EVHOLD=EVHOLD.filter(h=>{if(now-h.at>E68S.stale||!e68Fits(h.m)){if(now-h.at>E68S.stale)evMissed(h.m);else evDropInfo(h.m);return false}return true});
- if(!EVHOLD.length||sc.bk===bk6()||(sc.day===now&&sc.dn>=E68S.day)||!roll(65))return;const h=EVHOLD.shift();h.m.__held=1;Q.push(h.m);showModal()}
+ if(!EVHOLD.length||sc.bk===bk6()||(sc.day===now&&sc.dn>=E68S.day)||!roll(BAL.odb.j68.rlEvRelease))return;const h=EVHOLD.shift();h.m.__held=1;Q.push(h.m);showModal()}
 (function(){const s0=showModal;showModal=function(){try{evGate()}catch(x){console.error(x)}return s0.apply(this,arguments)}})();
 /* flight-e68-season: a pending j68 card rebuilt from a save (deserQ) must still fit its template now (else dropped, as a stale hold) */
 (function(){if(typeof deserQ!=="function")return;const d0=deserQ;deserQ=function(){const r=d0.apply(this,arguments);try{return Array.isArray(r)?r.filter(m=>e68Fits(m)):r}catch(e){return r}}})();
