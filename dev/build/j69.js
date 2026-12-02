@@ -40,7 +40,7 @@ else if(typeof nlCardHTML==="function")(function(){const c0=nlCardHTML;nlCardHTM
   return h.replace(/(<div class="pcb rows">|<span class="kb kpkb">)/,c+"$1")}catch(e){return h}}})();
 /* end of life: compensation for hard origins */
 if(typeof pdGet==="function")(function(){const o0=over;over=function(h,t,fate){const was=!S||S.dead;const r=o0.apply(this,arguments);
- try{if(was)return r;const m=Q.find(x=>x&&x.cls==="end"&&x.pd);const k=S.origin&&S.origin.k;const tier=OHARD69[k]||0;const b=OBON69[tier];
+ try{if(was)return r;const m=Q.find(x=>x&&(x.kend||x.cls==="end")&&x.pd);const k=S.origin&&S.origin.k;const tier=OHARD69[k]||0;const b=OBON69[tier];
   if(m&&b&&!m.pd69){m.pd69=1;pdSet(pdGet()+b);S.pdLife=(S.pdLife||0)+b;
    log(`<span class="pdl">+${b} Phúc duyên: thân phận ${tier>1?"rất khó":"khó"} (${S.origin.n}).</span>`);
    m.h=m.h.replace(/(<p class="pdend">Kiếp này được <b class="g">)\+\d+( Phúc duyên<\/b> \(kết cục [^)]*: \+\d+)\)( · Tổng: <b>)\d+(<\/b>)/,
