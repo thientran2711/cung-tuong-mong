@@ -75,7 +75,7 @@ kitCoverOn(()=>{try{if(typeof kfsSched==="function")kfsSched()}catch(e){}try{if(
    Now ONE watcher sets body.kbh-<k> while document.body.querySelector(<same selector>) finds something; the rules key on the class
    (same specificity: the class repeated, :not(#kbh-x) for an id). It re-tests only when a change touches an overlay (an added / removed
    node holding one, a class / hidden change on one), synchronously before the frame (MutationObserver), so the screen is the same. */
-window.KIT_BODYHAS=window.KIT_BODYHAS||{mov:".kmov,.krbox",full:".kmov.km-full .kfull",neday:".dawn.kne-day.on",inkov:".kmov.km-inkov:not(.km-out)",
+window.KIT_BODYHAS=window.KIT_BODYHAS||{mov:".kmov,.krbox",full:".kmov.km-full .kfull",neday:".dawn.kne-day.on",inkov:".kmov.km-inkov:not(.km-out)",endrev:".kmov.km-endrev:not(.km-out)",
  bkdawn:"#dawn.kbkdawn:not([hidden])",fgain:".kfgain",modal:"#modal:not([hidden])",ov:"#ov:not([hidden])"};
 const KBH_KEY=".kmov,.krbox,.kfull,.dawn,#dawn,.kfgain,#modal,#ov",KBH_OLD=/(^|\s)(kmov|krbox|kfull|dawn|kfgain)(\s|$)/;
 function kitBodyHas(){const b=document.body;if(!b)return;for(const k in KIT_BODYHAS){let on=false;try{on=!!b.querySelector(KIT_BODYHAS[k])}catch(e){}const c="kbh-"+k;if(b.classList.contains(c)!==on)b.classList.toggle(c,on)}}
