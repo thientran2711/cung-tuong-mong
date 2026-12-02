@@ -11,6 +11,7 @@ let bad=0;const ok=(c,m,x)=>{if(!c)bad++;console.log((c?'ok  ':'FAIL')+' '+m+(x!
  console.log('rank readers RANKS[S.rank|rkOf(S)|r] in dev/build:',n,JSON.stringify(per));
  const W=rd('jcoopworld.js'),G=rd('jcoopthing.js');
  ok(/S\.rank=typeof S\.rank==="number"\?ci\(S\.rank,0,7\):RANK_FILL\(Pm\)/.test(W)&&/function RANK_FILL\(Pm\)/.test(W),'static: the room rebuild (fromCanon0) fills a missing rank');
+ {const TN=rd('jcoopthin.js');ok(/function rankIn\(s,P\)/.test(TN)&&/const s=J\(P\.S\);rankIn\(s,P\)/.test(TN)&&/const sb=B\.S;rankIn\(sb,/.test(TN),'static: the HOST store of her person fills a missing rank (TH.seatOf at store + withSeat at context entry; r5 RANK-AT-STORE, B-RV-11 REVIEW 9)')}
  ok(/CW\.rankSure=function/.test(W)&&/\["render","renderHUD","kitFrameLive3"\]/.test(G)&&/C\.rankSure\(\)/.test(G),'static: render / renderHUD / kitFrameLive3 check her rank first (co-op net)');}
 (async()=>{const {chromium}=require('playwright');const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:755,height:1000},serviceWorkers:'block',reducedMotion:'reduce'});
  await ctx.route('http://localhost:8813/**',r=>{const u=new URL(r.request().url());const f=path.join(ROOT,decodeURIComponent(u.pathname));if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.fulfill({status:404,body:''});return r.fulfill({status:200,contentType:f.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream',body:fs.readFileSync(f)})});

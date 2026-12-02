@@ -197,7 +197,16 @@ async function week(A,B,tag){for(let i=0;i<3;i++){await clear(A);await clear(B)}
   {const t1=Date.now();while(Date.now()-t1<10000){await clear(G);await sleep(500)}
    const rf=await G.p.evaluate(()=>({fill:COOPW.rankFill|0,tr:(COOPW.tr||[]).filter(x=>/rank fill/.test(x)),rank:S&&S.rank,miss:(window.__rku||[]).filter(x=>x.why==='poll'||/^throw/.test(x.why))}));
    const e1=[...H.errs,...G.errs].slice(e10);ok(!e1.length,'G10 no page error from her ending through 10 s of her new life (Chuyển kiếp → HUD + kit frame)',e1.slice(0,4));
-   ok(typeof rf.rank==='number'&&!rf.miss.length,'G10 her person keeps a rank through the rebirth hand-off (RANK-FILL: '+rf.fill+' fill(s))',rf)}}
+   ok(typeof rf.rank==='number'&&!rf.miss.length,'G10 her person keeps a rank through the rebirth hand-off (RANK-FILL: '+rf.fill+' fill(s))',rf)
+   /* seat 8 r5 (B-RV-11 REVIEW 9, RANK-AT-STORE): the HOST's store of her new person has a rank, and every per-tick rank reader the host runs in her
+      context (promoReqP ← exTick, exBase / exElig, rkName, kszRankName, stipend0, palHeadOK) reads it with no throw — first as stored, then with the
+      rank taken off the store (the rankless blob of a «Chuyển kiếp»: the store / context entry must fill it, never the reader) */
+   const hr=await H.p.evaluate(()=>{const TH=COOPW.thin,R={};const B=TH.seatOf('b');R.stored=B&&B.S?String(B.S.rank):'no store';R.fillN0=TH.rankFillN|0;
+    const run=tag=>{const th=[];TH.withSeat('b',()=>{R[tag+'Rank']=String(S.rank);for(const f of ['promoReqP','exBase','exElig','rkName','kszRankName','stipend0','palHeadOK']){if(typeof window[f]!=='function')continue;try{window[f](S)}catch(e){th.push(f+': '+String(e).slice(0,80))}}});R[tag]=th};
+    try{run('asStored')}catch(e){R.asStored=['withSeat '+e]}
+    try{const B2=TH.seatOf('b');const r0=B2.S.rank;delete B2.S.rank;run('noRank');if(typeof TH.seatOf('b').S.rank!=='number')TH.seatOf('b').S.rank=r0}catch(e){R.noRank=['withSeat '+e]}
+    R.fillN=TH.rankFillN|0;return R});
+   ok(/^[0-7]$/.test(hr.stored)&&!hr.asStored.length&&!hr.noRank.length&&/^[0-7]$/.test(hr.noRankRank),'G10 the host stores her new person with a rank; every per-tick rank reader in her context reads it with no throw (also with the rank taken off the store)',hr)}}
  for(const o of [H,G]){const r=await o.p.evaluate(()=>window.__rku||[]).catch(e=>String(e));if(r&&r.length)console.log('RKU',o===H?'host':'guest',JSON.stringify(r).slice(0,8000))}const errs=[...H.errs,...G.errs];ok(!errs.length,'no page errors',errs.slice(0,6));
  /* coop-thin-g-f1 #4: the host never drops an unacked part-D patch (her phone would skip it for good: a lost delta = a number split) */
  try{const dr=await H.p.evaluate(()=>({n:COOPW.thin.D.drop|0,N:(COOPW.thin.D.N||{}).b}));ok(dr.n===0,'host dropped no unacked patch',dr)}catch(e){ok(false,'host dropped no unacked patch',String(e).slice(0,120))}

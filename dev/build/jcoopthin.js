@@ -114,12 +114,20 @@ TH.pbase={};
 TH.lifeOf=function(seat){const C=CW.base||COOP.state.C;const P=C&&C.P&&C.P[seat];let l=(P&&P.life)||0;const O=TH.pbase[seat];if(O&&(O.life||0)>l)l=O.life;return l};
 /* a seat whose rolled life waits for her accept (part B TB.hold): no part-D work may run on that store (jcoopthinb sets TH.holdOf) */
 TH.held=seat=>!!(TH.holdOf&&TH.holdOf(seat));
+/* r5 RANK-AT-STORE (B-RV-11 REVIEW 9, law 6b + 11): her stored person has a consort rank from the moment the host stores it (her new life's
+   blob at «Chuyển kiếp» can come without one): the room's P.rank, else her origin's rank, else 0 — the SAME rule as her phone's RANK_FILL
+   (jcoopworld fromCanon0), so every rank reader the host runs in her context (promoReqP ← exTick, jexam, jpromob, j25 …) reads a number.
+   Shown to her as «Tú nữ» while her selection days run (jnseq nsPre / jselxsc), as on her phone. */
+TH.rankFillN=0;
+function rankIn(s,P){if(!s||typeof s!=="object"||typeof s.rank==="number")return;let r=P&&typeof P.rank==="number"?P.rank:null;
+ if(r==null)try{r=s.origin&&typeof s.origin.r==="number"?s.origin.r:0}catch(e){r=0}s.rank=Math.max(0,Math.min(7,Math.round(r)));TH.rankFillN++;try{CW.tr.push("store rank fill "+s.rank);if(CW.tr.length>80)CW.tr.shift()}catch(e){}}
+TH.rankIn=rankIn;
 TH.seatOf=function(seat){if(ST[seat])return ST[seat];
  const C=CW.base||COOP.state.C;let P=C&&C.P&&C.P[seat];
  {const O=TH.pbase[seat];if(O){if(P&&(P.life||0)>=(O.life||0))delete TH.pbase[seat];else P=O}}
  /* part B: a seat with no person yet (the guest's FIRST life) gets a blank store, only for the intent that builds her life (TH.blank) */
  if(!P||!P.S){if(!(TH.blank&&TH.blank(seat)))return null;P={S:{},ok:"tt"}}
- const s=J(P.S);const pers={kn:[s.empKnown||{}],cm:s.cmP||{},men:s.menP||{}};
+ const s=J(P.S);rankIn(s,P);const pers={kn:[s.empKnown||{}],cm:s.cmP||{},men:s.menP||{}};
  for(const k of ["empKnown","cmP","menP","cnews","heir"])delete s[k];for(const k of X.W_KEYS)delete s[k];
  const g={};for(const r of REG)g[r[0]]=J(r[3]);g.used=0;g.deck=[];g.Q=[];g.popIdx=null;g.popMsg="";
  /* F6a #3 (law 4, her khắc clock): a dropped store (every room "state", a week, her accept) is rebuilt from the room's person, which does not
@@ -153,7 +161,7 @@ TH.withSeat=function(seat,fn){
  let PA=null;try{PA=X.myBlob(ser().S)}catch(e){console.error("thin blob",e)}
  const L=X.pullFriend();const hp=persTake(A.S);const mks=new Map();
  swapView(CW.seat,seat,mks,A.S);persPut(A.S,B.pers);
- const sb=B.S;for(const k of X.W_KEYS){if(k in A.S)sb[k]=A.S[k];else delete sb[k]}
+ const sb=B.S;rankIn(sb,(()=>{try{const C=CW.base||COOP.state.C;return C&&C.P&&C.P[seat]||null}catch(e){return null}})())/* r5 belt: a store swapped in later (her-back, ser): the room's rank first */;for(const k of X.W_KEYS){if(k in A.S)sb[k]=A.S[k];else delete sb[k]}
  sb.origin=(typeof originByKey==="function"&&originByKey(B.ok))||A.S.origin;
  CW.ctx=seat;TH.ctxN++;TH.outerS=A.S/* part B: the host's own person, READ-ONLY inside (her names must not repeat the host's own servants: the stand-in has no staff) */;quiet=true;S=sb;for(const r of REG)if(r[0] in B.g)try{r[2](B.g[r[0]])}catch(e){}
  let v=null,p0=null;const dOn=TH.dOn();
