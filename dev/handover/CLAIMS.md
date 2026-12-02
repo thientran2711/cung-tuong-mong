@@ -1347,3 +1347,4 @@ test-newlife-pass r2 + 105-test new-life migration | review/test-newlife-pass | 
 - (02/12 11:29Z) CLAIM E2: RV-E2-81 session_01DgYSWm3DxEmSBRJPcasgDi DONE (PASS e28260e1) / ARCHIVED.
 - (02/12 11:33Z) CLAIM E2: FOREMAN E2 = session_01DgYSWoB6n37zP5zau34G5y (root-c7, depth 7) | RUNNING. root-c6 session_01DgYSWnXEUCBkPeVHjZYeAH handed over / stopped.
 - (02/12 11:35Z) CLAIM E2: FOREMAN E2 root-c7 session_01DgYSWoB6n37zP5zau34G5y took over (depth 7) | RUNNING. Seats: LE-4, E2-THEO-HT-3.
+B-NEWLIFE-3 scan own-start + coop-lobby + batches 2+ | review/test-newlife-4 | Foreman B c3 seat (successor of session_01N1tNP59yZicPBpzSCduigR) | RUNNING | 02/12 11:45Z
