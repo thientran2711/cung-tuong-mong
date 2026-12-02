@@ -119,7 +119,7 @@ ev("doanngo",()=>mon(5),null,()=>({
  t:"Tết Đoan ngọ, thuyền rồng đua trên Thái Dịch trì. Các cung treo ngải cứu, gói bánh ú.",o:[
  {n:"Gói bánh ú dâng Thái hậu",fx:{suc:-5,th:6}},
  {n:"Đeo túi ngải cho các con",fx:{},x:"các con khỏe thêm 10",go:()=>S.kids.forEach(k=>{if(k.alive)k.hp=Math.min(100,k.hp+BAL.eff.j7.hpGo_4)})},
- {n:"Đặt cược thuyền rồng",fx:{bac:-20},x:`${word(50)} · thắng: Bạc ${balSg(BAL.eff.j7.bacGo)}`,go:()=>{if(roll(50)){apply({bac:BAL.eff.j7.bacGo});log("Thuyền ngươi cược về nhất.")}}}]}));
+ {n:"Đặt cược thuyền rồng",fx:{bac:-20},x:`${word(BAL.odb.j7.betBoat)} · thắng: Bạc ${balSg(BAL.eff.j7.bacGo)}`,go:()=>{if(roll(BAL.odb.j7.betBoat)){apply({bac:BAL.eff.j7.bacGo});log("Thuyền ngươi cược về nhất.")}}}]}));
 ev("trungcuu",()=>mon(9),()=>({o:od(BAL.odb.j7.odO_10+S.tai/2+artOE(S,"thi"))}),p=>({who:pEmp(),
  t:"Tiết Trùng cửu, Hoàng thượng lên Cảnh Sơn ngắm cúc, uống rượu thù du.",o:[
  {n:"Theo ngài lên núi",fx:{suc:-15,sung:5}},

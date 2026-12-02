@@ -57,7 +57,7 @@ BAL.nwq={shift:0,free:2,hint:.5,auto:.25,miss:.8,xaMiss:.9,xaFloor:0,peek:8,idle
 /* sickness in the palace: each month a healthy consort may also fall ill (illAdd %), and a critical illness kills a little more often (illDie × the illness' own death weight) */
 (function(){const i0=illMonthP;illMonthP=function(p){const st0=((p&&typeof illOf==="function"&&illOf(p))||{}).st||0;let ev=i0.apply(this,arguments);
  try{if(!p||p.dead||p.alive===false||(p===S&&S.dead))return ev;const i=illOf(p);
-  if(!i){if(BAL.illAdd&&roll(BAL.illAdd)){const sea=SEASON[S.month-1];const L=Object.entries(ILL).filter(([k,d])=>d.sea&&d.sea.includes(sea));ev+=catchIll(p,L.length&&roll(60)?pick(L)[0]:pick(["lao","phonghan","sotret"]))}}
+  if(!i){if(BAL.illAdd&&roll(BAL.illAdd)){const sea=SEASON[S.month-1];const L=Object.entries(ILL).filter(([k,d])=>d.sea&&d.sea.includes(sea));ev+=catchIll(p,L.length&&roll(BAL.odb.jbal2.rlTop)?pick(L)[0]:pick(["lao","phonghan","sotret"]))}}
   else{const d=ILL[i.k];if(i.st===3&&st0===3/* ILLNESS-CURE: only an illness that was already nguy kịch at the month start (the month it turns nguy kịch she gets her card + a month to act, as j13) */&&d.die&&BAL.illDie&&roll(BAL.illCure.die3*d.die*BAL.illDie)){if(p===S){die(`${d.n} nguy kịch, không qua khỏi`);return ev}p.alive=false;dieMk(p,"ill");if(p.queen)p.queen=false;ev+=`<span class="r">${p.name} mất vì ${d.n.toLowerCase()}.</span> `}}}catch(e){}
  return ev}})();
 /* contests (j71) score every entrant's skill part with the j82/j91 rule: the mini-game raw (0–10) rolled by her/his own art level (kg82NpcRaw), scaled to J71.luck;
@@ -98,7 +98,7 @@ try{if(typeof KG==="object"&&KG.mt&&!KG.mt.keys.includes("q72"))KG.mt.keys.splic
    - birthMin: thái y, Y thuật, an thai and a loyal maid lower the childbirth risk, but never below BAL.birthMin % (measured: the careful bot got down to 1.5%).
    - seeMaxP: spotting a poisoned bowl or medicine (the "ps" check of caught(): physician, Y thuật, eyes) is capped at BAL.seeMaxP %. Guards lower the odds, never to near-zero.
    - poisonX: a poison that lands takes poisonX x the Sức it took before (for her and for an NPC alike). */
-Object.assign(BAL,{birthMin:8,seeMaxP:70,poisonX:1});
+Object.assign(BAL,{birthHot:5/* F-ODDS-TYPED: «Hiểm sinh nở» status chip turns red above this birthRisk (j19, was typed 5) */,birthMin:8,seeMaxP:70,poisonX:1});
 /* v12 (worker 2, measured n=30): an empty Hoàng hậu seat goes to an outsider girl 60% of the time: BAL.outQ (jbal, one value since review/one-core) */
 (function(){const b0=birthRisk;birthRisk=function(p){const r=b0.apply(this,arguments);return Math.max(r,BAL.birthMin||0)}})();
 (function(){const o0=oSee;oSee=function(t,p){const r=o0.apply(this,arguments);return p&&BAL.seeMaxP?Math.min(r,BAL.seeMaxP):r}})();
@@ -1710,48 +1710,69 @@ BAL.world={on:1,maxOpen:2,pull:18,pullMax:80,
    site = the enclosing function / option key / act id (_2, _3 … for the next ones in it); the same call text (a preview word(od(N+x)) and the
    roll(od(N+x)) of its handler) reads one key. Moved from inline literals, values unchanged. */
 Object.assign(BAL,{odb:{
- j10:{rbCourtAct:40},
- j13:{rbIllMonthP:30,rbIllMonthP_2:35},
- j14:{odO:10,odO_2:15,odO_3:35,odO_4:10,odO_5:15,odO_6:70},
+ j23:{rlTop:30,rlTop_2:50},
+ j27:{rlV:60},
+ j29:{rlTop:30,rlTop_2:35,rlFireServ:25,rlSvSteal:10,rlServTraitMonth:40,rlSvMarket:10,rlSvSpy:12,rlSvLeave:5,rlServTraitMonth_2:50,rlServTraitMonth_3:30,rlServTraitMonth_4:20,rlServTraitMonth_5:8,rlServTraitMonth_6:8,rlTop_3:40,rlTop_4:50},
+ j30:{rlF:60,rlTop:45,rlScandal:10},
+ j53:{rlKtRun:30,rlKtAct:25},
+ j68:{rlEvRelease:65},
+ j70:{rlStep70:35,rlStep70_2:50,rlOk:30,rlTop:35,rlTop_2:50,rlTop_3:25,rlOrdMonth70:30,rlJ70Guard:10,rlJ70Guard_2:8,rlF:40,rlF_2:35,rlJ70Face:20,rlJ70Face_2:8},
+ j72:{rlFn:35,rlFn_2:30,rlFn_3:25,rlTru:70},
+ j10:{rbCourtAct:40,rlStaffInit:20,rlServCaught:30,rlServMonth:60,rlServMonth_2:10,rlServMonth_3:2,rlNpcCourt:10,rlFacMonth:15,rlFacMonth_2:4,rlFacMonth_3:5,rlFacJoint:6,rlFacMonth_4:25,rlFacAsk:10,rlFacMonth_5:5},
+ j13:{rbIllMonthP:30,rbIllMonthP_2:35,rlK:70,rlIllMonthP:6,rlIllMonthP_2:10,rlIllMonthP_3:8,rlEpidemic:1.2,rlEpidemic_2:35,rlEpidemic_3:45,rlEpidemic_4:10,rlIllMonth:3,rlIllMonth_2:35,rlIllMonth_3:30,rlIllMonth_4:2,rlIllMonth_5:30,rlIllMonth_6:20},
+ j14:{odO:10,odO_2:15,odO_3:35,odO_4:10,odO_5:15,odO_6:70,rlColdMonth:8,rlColdMonth_2:30,rlColdMonth_3:10,rlColdMonth_4:25,rlColdMonth_5:3,rlColdMonth_6:5,rlServRanks:1.5},
  j2:{odO:35,odO_2:55,odO_3:42,odO_4:50,odO_5:80,odO_6:75,odO_7:40,odO_8:85,odO_9:92,odO_10:50,odO_11:70,odGoTo:40,odO_12:55,odO_13:45,odO_14:30,odO_15:35,odO_16:40,odO_17:45,odO_18:40,odO_19:70,odO_20:45,odO_21:45,odO_22:50,odO_23:40},
- j20:{odO:65},
- j21:{odO:50,odO_2:40},
- j22:{odO:55,odO_2:60,odO_3:55,odO_4:70},
- j24:{odO:35,rbKnown:15},
+ j20:{odO:65,payCut:20/* F-ODDS-TYPED: Hoàng hậu khất bổng roll (j20 payCuts) = the chance shown in the pay rule (j20, jecon); was typed 20 in both */},
+ j21:{rlFull:60,rlTop:4,odO:50,odO_2:40},
+ j22:{rlTop:55,rlTop_2:40,rlPregMismatch:70,odO:55,odO_2:60,odO_3:55,odO_4:70},
+ j24:{rlFail:30,odO:35,rbKnown:15},
  j25:{odKidActs:70},
- j28:{rbSeen:25},
- j3:{odO:30},
- j31:{odX:40,odX_2:35,odX_3:40,odX_4:35,odX_5:40,odX_6:35,odX_7:30},
- j34:{rbI:40},
- j4:{odO:25,odO_2:40,odO_3:65,odO_4:45,odO_5:50,odO_6:35,odMonth:30,odO_7:55,odO_8:70,odO_9:40,odO_10:45,odO_11:40,odO1:30,odO2:60,odO_12:35,odO_13:45},
- j40:{rbMindBelief:30},
+ j28:{rlRun:40,rlOk:60,rlSeen:30,rlNewsAdd:35,rlTop:30,rbSeen:25},
+ j3:{rlHeirMonth:15,odO:30,letterUp:50/* F-ODDS-TYPED: «Trình lên Hoàng thượng» the love letter (j3): shown word + roll, was typed 50 */},
+ j31:{betShot:50,congee:60/* F-ODDS-TYPED: «Đặt cược tay thiện xạ» / «Dâng cháo lên Hoàng thượng» (j31): shown word + roll, were typed 50 / 60 */,odX:40,odX_2:35,odX_3:40,odX_4:35,odX_5:40,odX_6:35,odX_7:30},
+ j34:{rlEmpQueen:10,rbI:40,backer:55,sab:{base:40,tc:4,cap:90,maid:10}/* F-ODDS-TYPED: «Vận động người đỡ đầu» her + NPC (j34, was typed 55 ×3); sabotage odds = base + Tâm cơ/tc − maid (her loyal maid guards her), cap (was typed 40/4/90/10 in sabotage() and in the shown word) */},
+ j4:{rlFail:40,rlMonth_2:4,border:55/* F-ODDS-TYPED: April border news, the father wins (j4 dtq month + its hint), was typed 55 in both */,odO:25,odO_2:40,odO_3:65,odO_4:45,odO_5:50,odO_6:35,odMonth:30,odO_7:55,odO_8:70,odO_9:40,odO_10:45,odO_11:40,odO1:30,odO2:60,odO_12:35,odO_13:45},
+ j40:{rlRashOf:30,rlMindRun:20,rlTop:35,rlTop_2:22,rlTop_3:20,rlTop_4:15,rbMindBelief:30},
  j42:{frTcDiv:2,frDucDiv:5,odSrvTalk:45,odSrvTalk_2:40,odSrvTalk_3:30,odSrvTalk_4:30,odSrvTalk_5:55,odSrvTalk_6:55,odSrvTalk_7:40,odSrvErrandDone:30,odO:70,odO_2:20,odO_3:50,odO_4:60,odO_5:55,odO_6:75,odO_7:70,rbSrvMonth:1.2,rbSrvMonth_2:2,odO_8:40,odO_9:30,odO_10:40,odO_11:30,odOf:30,odTop:55,odTop_2:60,odTop_3:45,odTop_4:45,rbTop:1.5,rbTop_2:2,rlSrvBuy:1.5,rlSrvMonth:60,rlSrvDoOrder:50,rlSrvDoOrder_2:30,rlSrvSeen:50,rlSrvAffairCaught:35,rlSrvAffairCaught_2:50,rlSrvAffairCaught_3:40,rlTop:40,rlSrvBlack:12,rlSrvPrince:6,rlMaidLoveMonth:25,rlMaidLoveMonth_2:4,rlT:30,rlMaidLoveMonth_3:35,rlMaidLoveMonth_4:3,rlTop_2:30},
- j43:{rbTop:30},
- j54:{odO:30,odO2:55,odO_2:40},
- j55:{rbCorrupt:25,rbDadT:25,odO:15},
- j61:{odO:45},
+ j43:{rlKeep:60,rlTop:30,rlTop_2:25,rbTop:30},
+ j54:{rmH54NpcArts:30,rmH54NpcArts_2:60/* F-RV15: the two NPC tutor / teach rolls (h54NpcArts) were roll(P*30) / roll(P*60) — the literal on the right, missed by the mover */,rlH54Ban:20,rlH54Gift:10,rlH54Plead:25,rlH54Sad:1.5,rlH54Hoa:40,rlH54Hoa_2:15,rlH54Run:30,odO:30,odO2:55,odO_2:40},
+ j55:{rlTop:40,rlTop_2:30,rlN:70,rlPow:35,rmTdMonth:22,rmTdMonth_2:3,rmTdMonth_3:2,rmTdMonth_4:2.5,rbCorrupt:25,rbDadT:25,odO:15,probeSeen:25/* F-ODDS-TYPED: «Dò la nhà ngoại» — she finds out (tdProbe roll + the «kèm» shown on both cards, was typed 25 ×3) */},
+ j61:{rlTop:50,odO:45},
  j68e:{odP:40,odP_2:55,odP_3:35,odP_4:45,odP_5:46,odP_6:30,odP_7:35,odP_8:25,odP_9:35,odP_10:40,odP_11:30,odP_12:30,odP_13:45,odP_14:35,odP_15:40,odP_16:35,odP_17:35,odP_18:40,odP_19:30,odP_20:40,odP_21:35,odP_22:30,odP_23:45,odP_24:25,odP_25:40,odP_26:25,odP_27:30,odP_28:55,odP_29:70,odP_30:30},
  j68f:{odP:35,odP_2:40,odP_3:35,odP_4:40,odP_5:30,odP_6:40,odP_7:35,odP_8:40,odP_9:35,odP_10:35,odP_11:40,odP_12:30,odP_13:40,odP_14:45,odP_15:50,odP_16:45,odP_17:50,odP_18:35,odP_19:40,odP_20:40},
  j68g:{odP:30,odP_2:40,odP_3:40,odP_4:55,odP_5:40,odP_6:35,odP_7:40,odP_8:50,odP_9:55,odP_10:35,odP_11:30},
  j68h:{odP:40,odP_2:50,odP_3:35,odP_4:40,odP_5:40},
- j7:{odO:35,odX:50,odO_2:40,odO_3:40,odX_2:45,odO_4:50,odO_5:40,odO_6:40,odO_7:30,odO_8:40,odO_9:35,odO_10:35,odO_11:35,odO_12:35,odO_13:30,odO_14:30,odO_15:45,odO_16:40},
- j71:{evPer:12,evDanhD:5,evThD:3/* tomuu «Trình chứng cứ»: + evPer × the mưu hại pieces (was typed ev*12 on the total) */,odP:35,odP2:30,odP_2:30,odP_3:30,odP_4:40,odP_5:55,odP_6:40,odP_7:70,odP_8:25,odP_9:20,odP_10:20,odP_11:50,odP_12:30,odP_13:30,odP_14:40,odP_15:25,odP_16:30},
+ j7:{betBoat:50/* F-ODDS-TYPED: «Đặt cược thuyền rồng» shown word + roll, was typed 50 */,odO:35,odX:50,odO_2:40,odO_3:40,odX_2:45,odO_4:50,odO_5:40,odO_6:40,odO_7:30,odO_8:40,odO_9:35,odO_10:35,odO_11:35,odO_12:35,odO_13:30,odO_14:30,odO_15:45,odO_16:40},
+ j71:{rlBrbTick7:25,dice:50/* F-ODDS-TYPED: the ván bạc with a consort (j71 «Chơi ván»): shown word + roll, was typed 50 */,evPer:12,evDanhD:5,evThD:3/* tomuu «Trình chứng cứ»: + evPer × the mưu hại pieces (was typed ev*12 on the total) */,odP:35,odP2:30,odP_2:30,odP_3:30,odP_4:40,odP_5:55,odP_6:40,odP_7:70,odP_8:25,odP_9:20,odP_10:20,odP_11:50,odP_12:30,odP_13:30,odP_14:40,odP_15:25,odP_16:30},
 
  j75:{odOP:40,rbFit:35,rbTop:10},
+ j76:{rlGo:20},
  j77:{odAccLeadO:35},
  j78:{odTop:40},/* odO: Kể tội reads odO_18 through P3C.tell (merge r2 M1) */
- j8:{rbInspect:40,rbSearch:35,odO1:30,odO3:40,odO1_2:45,odO2:30,rbSeenNPC:15,taintXa:35,taintFeelDiv:5,matInspect:6,matSearch:5}/* taint family (review/poison-road-r2-rv): xạ hương miscarriage roll on a held item, her "khó chịu" sense = Nhìn/taintFeelDiv, mưu kế × matInspect / matSearch on the inspect / search trace */,
- jact:{odO:35},
- jeitem:{rbEitReWk:100},
- jface:{rbOk:40,rbFxIllMonth:30,rbFxIllMonth_2:35,rbFxServMonth:2},
- jlost:{rbTop:40},
- jmen:{odOh:35,odO:35,odO_2:45},
- jpet:{rbGo:100},
- jroute:{odRtSeeO:80,odO:62,odO_2:55,odO_3:55,odO_4:55,odO_5:42,odO_6:85,odO_7:50,odO_8:35,odO_9:22,odO_10:14,odO_11:38,odOA:30,odO_12:35,odOT:55,odOB:45,odOM:40,odO_13:45,odO_14:50,odO_15:30,odOV:45,odOR:38,odRtMgO:62},
- jtsb:{odOr:30,orPer:12,orWit:12,orDanhD:6/* «Báo lên Hoàng hậu / Thái hậu» (her and an NPC victim, tsbRepO): + orPer × the ức hiếp pieces, + orWit with a trusted witness, + Danh/orDanhD (were typed 12 / 12 / 6) */,odTd:38,odTc:34,odTsbMockO:44,leakO:35 /* Thu làm tai mắt: the turned servant also sells HER news (side chance) */},
+ j8:{rbInspect:40,rbSearch:35,odO1:30,odO3:40,odO1_2:45,odO2:30,rbSeenNPC:15,taintXa:35,taintFeelDiv:5,matInspect:6,matSearch:5,rlRestock:45,rlGiveTo:25,rlGiuBlocked:30,rlRivalNight:20,rlRivalNight_2:3,rlN:4,rlBirthP:50,rlBirthP_2:50,rlNpcMonthly:30,rlNpcMonthly_2:25,rlNpcMonthly_3:8,rlNpcMonthly_4:15,rlT:50,rlNpcMonthly_5:30,rlNpcMonthly_6:25,rlNpcMonthly_7:20,rlNpcMonthly_8:10,rlNpcMonthly_9:10,rlNpcMonthly_10:50,rlRivalsTurn:33,rlRivalsTurn_2:50,rmRivalsTurn:35,rlRivalsTurn_3:12,rmRivalsMonth:4,rlRivalsMonth:8,rlRivalsMonth_2:10,rlRivalsMonth_3:6}/* taint family (review/poison-road-r2-rv): xạ hương miscarriage roll on a held item, her "khó chịu" sense = Nhìn/taintFeelDiv, mưu kế × matInspect / matSearch on the inspect / search trace */,
+ j83:{rlMat:50,rlMat_2:50},
+ j85:{rlV85Month:50,rlV85Month_2:5},
+ j9:{rlResHead:70},
+ j92:{rlTop:50,rlTop_2:50,rlK:50,rlK_2:50},
  j95:{dcPrepTell:80,dcJ95drift:15,dcJ95week:15,dcJ95weekEye:12,dcJ95weekSpy:30,dcN:35,dcJ95week_2:15,dcC:70,dcJ95intent:40,dcJ95planTH:15,dcJ95watch:35,dcJ95watch_2:35,dcJ95caught:50,dcJ95npcCatch:35},
  j95b:{dcJ95bWeek:30},
- jkc:{rlMomAlive:60,rlKcGo:4,rlGo:40,rlGo_2:50,rlGo_3:40,rlKcMeet:35,rlKcVh:4,rlO:80,rlO_2:45,rlO_3:55,rlKcMeet_2:60,rlO_4:50,rlO_5:60,rlKcFest:50,rlKcElope:25,rlGianhan:55}
+ jact:{odO:35},
+ jbal2:{rlTop:60},
+ jeitem:{rbEitReWk:100},
+ jface:{rbOk:40,rbFxIllMonth:30,rbFxIllMonth_2:35,rbFxServMonth:2,rlPzWeek:40,rlTop:35,rlK:70,rlFxIllMonth:8,rlFxServMonth:40},
+ jht:{rlH54Ban:20,rlHEmpWed:8},
+ jinv:{rlLuxMonth:25,rlLuxMonth_2:25,rlTop:25},
+ jkc:{rlMomAlive:60,rlKcGo:4,rlGo:40,rlGo_2:50,rlGo_3:40,rlKcMeet:35,rlKcVh:4,rlO:80,rlO_2:45,rlO_3:55,rlKcMeet_2:60,rlO_4:50,rlO_5:60,rlKcFest:50,rlKcElope:25,rlGianhan:55},
+ jlost:{rbTop:40,rlLoDo:60},
+ jmen:{odOh:35,odO:35,odO_2:45},
+ jpet:{rbGo:100,rlRare:5,rlPetMonth:50,rlT:7,rlPetMonth_2:3,rlPetMonth_3:70,rlPetMonthOf:40,rlPetMonthOf_2:40,rlPetMonthOf_3:40,rlPetMonthOf_4:15,rlCare:4,rlE:40},
+ jrash:{rlW:50,rlF:40},
+ jrcp:{rlTop:40},
+ jroute:{odRtSeeO:80,odO:62,odO_2:55,odO_3:55,odO_4:55,odO_5:42,odO_6:85,odO_7:50,odO_8:35,odO_9:22,odO_10:14,odO_11:38,odOA:30,odO_12:35,odOT:55,odOB:45,odOM:40,odO_13:45,odO_14:50,odO_15:30,odOV:45,odOR:38,odRtMgO:62},
+ jthaiy:{rlRoutine:50},
+ jtin:{rlTop:50,rlTop_2:50},
+ jts:{rlTop:50,rlTsSummonGo:40,rlRisk:40,rlOk:30},
+ jtsb:{odOr:30,orPer:12,orWit:12,orDanhD:6/* «Báo lên Hoàng hậu / Thái hậu» (her and an NPC victim, tsbRepO): + orPer × the ức hiếp pieces, + orWit with a trusted witness, + Danh/orDanhD (were typed 12 / 12 / 6) */,odTd:38,odTc:34,odTsbMockO:44,leakO:35 /* Thu làm tai mắt: the turned servant also sells HER news (side chance) */,rlTsbHeal:20,rlE:50,rlE_2:50,rlLost:35,rlTsbThWeek:50}
 }});
 /* AG-ALL-2b merge (ONE CORE): evidence a deed gives / clears where the player and NPC share one code path (j2 cx2 cards, j9 help, j10 servants,
    j42 dilemma builders, jcmaid, jpromsv, jeitem): one = 1 piece, two = 2 pieces (a Mật báo), all = clear every piece; rel = liking lost by a bribe told to the master */
