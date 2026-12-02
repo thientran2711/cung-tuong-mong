@@ -92,10 +92,11 @@ if(typeof PEND==="object")PEND.empSeq=function(){const E=S&&S.empSeq;if(!E||S.de
    the death after «hỏng». The chance = the very rolls of the day: path A j3 emperorDies od(j3SpareB(mother)+ttwPz) when another woman's son takes the
    throne; path B jmort mortFate BAL.mort.fate.tuanP (childless favourite, not saved by Đức / Thái hậu; jttw ttwSpare min(cap, pz)) — off at the
    jreignend ends (reign=1: tuanP is set to 0 there). Words via word() (BAL.odds.cut), never a number. */
-function empFateX(reign){const Fm=BAL.mort&&BAL.mort.on!==false&&BAL.mort.fate;const sons=typeof mySons==="function"?mySons():[],daus=typeof myDaus==="function"?myDaus():[];
+function empFateX(reign){try{const m=S.vgAlly&&typeof manById==="function"&&manById(S.vgAlly);if(m&&m.tinh>=BAL.tinhLv.ally&&!(S.heir&&S.heir.k&&S.heir.k.alive&&!S.heir.v)&&S.rank<7)return `tiếp: ${m.name} đưa ngươi ra khỏi cung, sống dưới sự che chở của hắn`/* RV-E2-79: j24 «Vương gia che chở» comes first in emperorDies — no death roll then */}catch(e){}
+ const Fm=BAL.mort&&BAL.mort.on!==false&&BAL.mort.fate;const sons=typeof mySons==="function"?mySons():[],daus=typeof myDaus==="function"?myDaus():[];
  const t=sons.length?`Thái phi, theo ${sons[0].name} ra vương phủ`:!Fm||daus.length||S.rank>=Fm.phiRank?`lui về làm Thái phi${reign?"":" của tiên đế"}`:S.rank<=Fm.homeRank&&S.age<Fm.homeAge?"được cho xuất cung về quê, hoặc cạo tóc vào chùa làm ni cô":"cạo tóc vào chùa làm ni cô";
  const warned=typeof ttwWarned!=="function"||ttwWarned();let spare=1;if(warned)try{const h=empHeir(),v=h&&h.v&&h.v!==S?h.v:null,pz=typeof ttwPz==="function"?ttwPz():0;
-  if(v&&v.alive&&!v.out)spare*=od(j3SpareB(v)+pz)/100;
+  if(v&&v.alive&&!v.out)spare*=od(j3SpareB(v)+pz-(!v.coop&&typeof succNpcClaims==="function"&&succNpcClaims(v,h.k)?BAL.succN.npcOd||0:0)/* RV-E2-79: the regent mother's cut, as j99succ on the day */)/100;
   const TT=BAL.mort&&BAL.mort.ttw;if(!reign&&Fm&&!sons.length&&!daus.length&&(S.sung||0)>=Fm.tuanSung&&!((S.duc||0)>=Fm.tuanDuc||(!S.thDead&&(S.th||0)>=netTh("th","than"))))spare*=1-Fm.tuanP/100*(1-Math.min(TT&&TT.cap||0,pz)/100)}catch(e){console.error("empFateX",e)}
  if(spare>=1)return `tiếp: ${t}`;const o=oddsCl(Math.round(spare*100));
  return `${word(o)} · thành: được tha, ${t} · hỏng: bị ép ${reign?"tự vẫn":"tuẫn táng theo tiên đế"}`}
