@@ -32,3 +32,6 @@ Fold 755x1000 + iPad 1180x820 (shots in scratch, looked at): her sev-2 wound wit
 ## quickcheck (bash dev/tools/quickcheck.sh, run alone on ba6fa50f vs LIVE b11f392e, 2142 s)
 QUICKCHECK PASS stage: open 2444 ms, old save ok, perf median new/live: render 324/275 ms, tab 495/509, buổi 2152/1809, tasks>200ms 29/36 (within the stage's limits).
 CORE GATES: only G4 96-noise-hygiene FAIL = TEXT-HYGIENE «leak why j52.js:55 (cần §, có §)», the known LIVE fault (F-G4-HYG) + noise-day advisory. npc-purpose-scan passes.
+
+## LIVE moved: b11f392e → 48a27e70 (f-psync-rv4 + ui-tour-hands-2)
+Merged. One real conflict in j19.js on two adjacent lines: ours (f-odds-typed BAL.birthHot, status chips) and theirs (psync, hud2 line). Resolved as ours line A + theirs line B, each checked against the 3-way base. Rebuilt. On the merge: psync-header.js ALL PASS; f-odds-typed.js PASS; f-law1-rolls.js same numbers. quickcheck above is on ba6fa50f, before this merge.

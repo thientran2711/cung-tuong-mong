@@ -15,6 +15,10 @@
    the rest of buổi b (u khắc used) + every later buổi of the day. Every "is there still time" check reads it (player: can/dayFit/j76need;
    an NPC deed of n khắc at buổi b, khắc kh of her record row: n <= j76left(b, kh)). Buổi is only a label: an act longer than the buổi spills into the next. */
 function j76left(b,u){if(!S)return 0;if(b==null)b=S.buoi||0;if(u==null)u=used;return Math.max(0,BAL.time.khac-u)+BAL.time.khac*Math.max(0,B4L-b)}
+/* F-PSYNC (C-PLAY-1 B12, law 11 one source): THE clock every top-bar / header field mirrors = {b: buổi index, left: khắc left in that buổi}.
+   A palace day reads S.buoi + used; the 3 tú nữ selection days keep their own day clock (jselxday S.selx2.kh) → selxHudClock() answers while they run,
+   so the bar moves sáng → trưa → chiều → tối with the scene instead of staying «Buổi sáng ●●●●» all day. */
+function hudClock(){try{if(typeof selxHudClock==="function"){const c=selxHudClock();if(c)return c}}catch(e){}return{b:S&&S.buoi||0,left:Math.max(0,BAL.time.khac-used)}}
 function j76nextName(){const b=Math.min(B4L,(S.buoi||0)+1);return BUOI[b].replace("Buổi ","buổi ")}
 /* would an act of c khắc started now spill into the next buổi? (only when it is allowed) */
 function j76spills(c){return !!S&&!S.dead&&c>0&&used<BAL.time.khac&&used+c>BAL.time.khac&&!S.j76carry&&!window.__j76win&&(S.buoi||0)<B4L&&c<=j76left()}
