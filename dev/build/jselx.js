@@ -10,7 +10,7 @@
    - selxGirls(): the other BAL.selx.yard.n − 1 tú nữ of this life (real people, law 6b; newRival + drawFace, own standing BAL.selx.npcRank).
    - selxContest(girls, herMarks): THE CONTEST (OD 24/11 ~06:15Z): every tú nữ AND her scored by the one formula on the same 3 tests, ranked; the top
      BAL.selx.yard.kept kept, the rest ban hoa — her included (not in the top = ban hoa = the life ends). Only the 3 tests count (OD ~06:20Z).
-   - selxBanHoa(): HER ban hoa = the life ends (over, alive), short epilogue line by her origin, then a new life (existing over flow).
+   - selxBanHoa(): HER ban hoa = a choice card (N22 e2-n22-closures): Về quê = the life ends (over, alive), short epilogue line by her origin, then a new life (existing over flow).
    - selxIntake(): tú nữ per intake (also j27 tuyenTu). selxRoomPlan(girls): lodging rooms of BAL.selx.room.perRoom, beds of perBed.
    New lives only (S.selx2); old saves untouched. */
 const SELX_V=1;
@@ -85,7 +85,30 @@ const SELX_EPI={tt:"Ngươi về lại phủ Tể tướng. Cha ngươi gả ng�
  _:"Ngươi bị ban hoa, rời cung về nhà. Kiếp này trôi qua ngoài cung cấm, bình lặng và xa xôi."};
 function selxEpi(k){return SELX_EPI[k]||SELX_EPI._}
 function selxBanHoa(){if(!S||S.dead)return"";const k=S.origin&&S.origin.k;S.selx2=Object.assign(S.selx2||{},{ban:1});
- return over("Ban hoa",selxEpi(k),"Bị ban hoa, xuất cung",true)}
+ /* N22 (2) failed tuyển tú (e2-n22-closures): the ban hoa is a CHOICE now — Về quê (the life closes, today's epilogue) · Xin ở lại làm cung nữ (the life goes on).
+    Co-op and the balance bots keep the one-step close (as jroute: a bot takes the new road only with window.__n22Go). */
+ if(selxBanAskOn()){S.selx2.banAsk=1;S.selx2.days=0;Q=Q.filter(m=>!(m&&(m.pid==="selxD"||m.pid==="kc2Sel")));/* the selection days end here for her (no more beats of a contest she has left) */pushDil(mkP("selxBan",{}),"Ban hoa");try{if(!window.__bot)showModal()}catch(e){}return""}
+ return selxBanGo()}
+function selxBanAskOn(){try{return !!(BAL.selx.stayCn&&BAL.selx.stayCn.on&&!(window.COOPW&&COOPW.on)&&(!window.__bot||window.__n22Go)&&typeof kc2Place==="function"&&typeof srvInit==="function")}catch(e){return false}}
+function selxBanGo(){if(!S||S.dead)return"";const k=S.origin&&S.origin.k;if(S.selx2)S.selx2.banAsk=0;return over("Ban hoa",selxEpi(k),"Bị ban hoa, xuất cung",true)}
+/* «Xin ở lại làm cung nữ»: the selection's own maid road (jkc2 kc2Place tier 0 → j42 srvInit: a real low-palace consort as her mistress, law 6b); her body and
+   gifts stay hers (as kc2EnterSrv), her chest keeps at most BAL.selx.stayCn.bacCap bạc; the consort «Nhập cung» card and the selection beats are dropped */
+function selxStayCn(){if(!S||S.dead)return"";const Z=S.selx2||(S.selx2={}),X=S.selx||(S.selx={});const keep={age:S.age,sac:S.sac,tai:S.tai,duc:S.duc,tamco:S.tamco},bac=S.bac||0;
+ Q=Q.filter(m=>!(m&&(m.t==="Nhập cung"||m.pid==="selxD"||m.pid==="kc2Sel"||m.pid==="selxBan")));
+ if(S.kc){S.kc.inPal=1;S.kc.yIn=S.year;S.kpTron=1}S.out=0;S.pal=null;
+ try{kc2Place(0,true)}catch(e){console.error("selxStayCn",e)}
+ if(!S.srv)return selxBanGo();/* no consort to serve (should not happen): the ban hoa closes the life as before */
+ Object.assign(S,keep);S.bac=Math.min(bac,BAL.selx.stayCn.bacCap);
+ Z.ban=0;Z.banAsk=0;Z.cn=1;Z.done=1;Z.days=0;X.kept=false;X.done=1;
+ try{const m=srvM();log(`Bị ban hoa, ngươi xin ở lại cung làm cung nữ, hầu ${m?rkName(m)+" "+m.name:"một vị phi tần"}.`)}catch(e){}
+ try{tab="act";if(!window.__bot){showModal();render()}}catch(e){}return""}
+if(typeof PEND==="object")PEND.selxBan=()=>{if(!S||S.dead||!S.selx2||!S.selx2.banAsk)return null;const C=BAL.selx.stayCn,lost=Math.max(0,(S.bac||0)-C.bacCap);
+ /* law 3: the real losses of the maid start (j42 srvInit sets Sủng / Danh from the ONE maid table BAL.start.o.cnv; the chest keeps bacCap) */
+ const M0=(BAL.start&&BAL.start.o&&BAL.start.o.cnv)||{},dl=[];const d=(k,n)=>{const v=(M0[k]==null?S[k]:M0[k])-(S[k]||0);if(v<0)dl.push(`${n} ${v}`)};d("sung","Sủng");d("danh","Danh");if(lost>0)dl.push(`Bạc −${lost}`);
+ return {who:typeof pMe==="function"?pMe():null,mustChoose:1,art:"img/ev-nhap-cung-cn.webp",
+  t:`<p>Thái giám xướng tên những người được ban hương nang; tên ngươi không có trong đó. Một cành hoa được đặt vào tay ngươi: ban hoa, theo lệ là được về nhà.</p><p>Ma ma khẽ nói: tú nữ không được chọn, nếu muốn, có thể xin ở lại cung làm cung nữ.</p>`,
+  o:[{n:"Xin ở lại làm cung nữ",fx:{},x:`thành: kiếp này còn tiếp, vào hầu một vị phi tần trong cung · kèm: mất danh phận tú nữ, bắt đầu từ thân cung nữ${dl.length?` · kèm: ${dl.join(" · ").replace(/-/g,"−")}`:""}`,go:()=>{selxStayCn()}},
+     {n:"Về quê",fx:{},x:"thành: về nhà, kiếp này khép lại ngoài cung cấm",go:()=>{selxBanGo()}}]}};/* stay first, exit last (as every N22 set; RV-E2-68 nit) */
 /* ---------- WIRING (SELSCENE-3): the direct road «Vào cung ngay» (jkc2 kc2SelDo) for NEW lives (S.selx2; old saves keep the S.selx ceiling path) ----------
    Until the scene layer lands (yard / hall / three tests), the one mini-game of the selection is the «mini» mark and đối đáp / hành xử count as the
    middle mark (selxScore default). Result: ban hoa → the life ends (selxBanHoa); kept → origin rank −1 / 0 / +1, cap Tần / hòa thân cap Phi (selxRank).
@@ -99,13 +122,29 @@ const SELX_SELW="buổi hôm nay định ngươi được phong cao hơn, đúng
    kept as a record of a real person (law 6b: name, face, house — never vanishes) */
 function selxNpcOut(L){const Z=S.selx2;Z.out=Z.out||[];for(const x of L){if(x.v===S||x.v.__done)continue;x.v.__done=1;
   if(x.kept){x.v.rank=selxRank(x.v,x.step,{k:"_",r0:x.v.r0});selxHuong(x.v);rivals.push(x.v);try{palFix()}catch(e){}}/* RV-SELX13 5 (law 6b): selxRoomCap already kept only the girls the palace can take */
-  else Z.out.push({id:x.v.id,name:x.v.name,face:x.v.face,hue:x.v.hue,sc:x.sc,ban:1})}Z.girls=[]}
+  else{const o={id:x.v.id,name:x.v.name,face:x.v.face,hue:x.v.hue,sc:x.sc,ban:1};try{const w=selxNpcStay(x,L);if(w){x.cn=1;Object.assign(o,w)}}catch(e){console.error("selxNpcStay",e)}Z.out.push(o)}}Z.girls=[]}
+/* N22 law 1 mirror (E2-N22-CLOSURES-2): a not-kept NPC tú nữ has HER choice too — Về quê or Xin ở lại làm cung nữ — weighed by her own needs (BAL.selx.stayCn.npc:
+   a low house has little to go home to, a near miss still hopes to be seen, her nature), one real roll. One who stays becomes a REAL palace maid (law 6b):
+   a servant record with her own name and age in the household of a low consort with a free maid seat (j10 capOf / hhHas), else in the Nội vụ phủ pool
+   (j29 npool) where any household may take her. Returns {cn:1, sid, mid | pool} for Z.out (where she went), or null (she goes home). */
+function selxNpcStayP(x,L){const C=BAL.selx.stayCn,N=C&&C.npc;if(!N)return 0;const K=(L||[]).filter(y=>y.kept),cut=K.length?Math.min(...K.map(y=>y.sc)):null;
+ const p=N.base+((x.v.r0|0)===0?N.low:0)+(cut!=null&&cut-x.sc<=N.nearPh?N.near:0)+((N.tr||{})[x.v.trait]||0);return Math.max(N.min,Math.min(N.max,p))}
+function selxNpcStay(x,L){const C=BAL.selx.stayCn;if(!C||!C.on||!C.npc||typeof mkServ!=="function"||typeof roomFor==="function"&&!roomFor("maid"))return null;
+ if(!roll(selxNpcStayP(x,L)))return null;
+ const s=mkServ("maid");s.name=x.v.name;if(x.v.age)s.age=x.v.age;s.tuNu=1;s.from="selx";s.org="tú nữ bị ban hoa, xin ở lại cung"/* RV-E2-79 (law 6b): her own story in the Nội vụ phủ list (j29 hireOpts), never a random servant origin (servMeta) */;
+ const M=liveRivals(true).filter(m=>m&&m.alive!==false&&!m.out&&(m.rank|0)<=C.npc.maxRk&&(()=>{try{if(!m.staff)m.staff=[];return hhHas(m)[0]<capOf(m)[0]}catch(e){return false}})());
+ if(M.length){const m=pick(M);m.staff.push(s);try{log(`${x.v.name} bị ban hoa, xin ở lại cung làm cung nữ, vào hầu ${rkName(m)} ${m.name}.`)}catch(e){}return{cn:1,sid:s.sid,mid:m.id}}
+ if(typeof npool==="function"){s.kept=1;s.keptT=S.turn;npool().maid.push(s);try{log(`${x.v.name} bị ban hoa, xin ở lại cung làm cung nữ, chờ Nội vụ phủ chia về một cung.`)}catch(e){}return{cn:1,sid:s.sid,pool:1}}
+ return null}
+/* where a ban hoa tú nữ went (for the podium / any reader): «về quê» or «ở lại làm cung nữ» + her mistress if she is still found serving */
+function selxOutWhere(o){if(!o||!o.cn)return"về quê";const sv=typeof servById==="function"?servById(o.sid):null,m=sv&&typeof ownerOf==="function"?ownerOf(sv):null;
+ return m&&m!==S?`ở lại làm cung nữ, hầu ${rkName(m)} ${m.name}`:"ở lại làm cung nữ"}
 /* DAY 1 (OD 24/11 ~07:05Z): the other tú nữ exist from the start of the selection — the same girls she lodges with, meets in the yard and competes with;
    rooms in BAL.selx.lodge (Dưỡng Tú viện, one sở per room, OD ~08:20Z) by selxRoomPlan; stored as ids so a save holds one copy of each girl */
 function selxDay1(){const Z=S.selx2;if(!Z||Z.girls&&Z.girls.length)return;Z.girls=selxGirls();Z.rooms=selxRoomPlan(Z.girls).map(r=>({so:r.so,ids:r.girls.map(v=>v===S?"me":v.id),beds:r.beds.map(b=>b.map(v=>v===S?"me":v.id))}))}
 /* the visible ranking, like the hội thi results: the kit podium (j90 kitPodiumShow), score in «phần», kept / ban hoa under each name */
 function selxPodShow(L){if(typeof kitPodiumShow!=="function"||window.__bot||typeof document==="undefined")return null;
- return kitPodiumShow(L.map(x=>({who:x.v,place:x.place,score:`${x.sc} phần`,sub:x.kept?"ban hương nang":"ban hoa",you:x.v===S?"Ngươi":undefined})),{title:"Điện tuyển",sub:(()=>{const c=selxCut(L);return `Giữ ${typeof selxNumW==="function"?selxNumW(BAL.selx.yard.kept):BAL.selx.yard.kept} người điểm cao nhất${c&&c.cut!=null?` · mốc giữ ${c.cut} phần`:""}`})()/* D-SELX-FAIR: the cut line under the title */,next:"Tiếp",unknown:v=>!(typeof selxMet==="function"?selxMet(v):true)/* KIT 26.4 (kit-batch2 1ba60626, MAIN 117 Q5): NAMED is not MET — a girl not greeted stands as the grey silhouette with her name, no cuMeet */})}
+ return kitPodiumShow(L.map(x=>({who:x.v,place:x.place,score:`${x.sc} phần`,sub:x.kept?"ban hương nang":x.cn?"ban hoa · ở lại làm cung nữ":"ban hoa",you:x.v===S?"Ngươi":undefined})),{title:"Điện tuyển",sub:(()=>{const c=selxCut(L);return `Giữ ${typeof selxNumW==="function"?selxNumW(BAL.selx.yard.kept):BAL.selx.yard.kept} người điểm cao nhất${c&&c.cut!=null?` · mốc giữ ${c.cut} phần`:""}`})()/* D-SELX-FAIR: the cut line under the title */,next:"Tiếp",unknown:v=>!(typeof selxMet==="function"?selxMet(v):true)/* KIT 26.4 (kit-batch2 1ba60626, MAIN 117 Q5): NAMED is not MET — a girl not greeted stands as the grey silhouette with her name, no cuMeet */})}
 /* FIRSTCARD: a princess's audience words (the same words as the hòa thân home road, jkc2 kc2EnterNc) */
 const SELX_WHY_HT={up:"Hoàng thượng thấy dung nhan, phong cao hơn hòa ước",eq:"Được phong đúng như hòa ước",dn:"Lễ ra mắt chưa đủ, phong thấp hơn hòa ước một bậc"};
 const SELX_WHY={up:"Được ban hương nang; được phong cao hơn thân phận",eq:"Được ban hương nang; được phong đúng thân phận",dn:"Được ban hương nang, nhưng phong thấp hơn thân phận một bậc"};
