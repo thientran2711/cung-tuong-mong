@@ -2292,6 +2292,12 @@ Thái hậu chê dung nhan 755x1000 49 % → 36 %, 1180x820 42 % → 36 %; Thái
   · coach / tip person dialog (`kitPersonDlgFit`, jpdlg): header rule ↔ bottom of the figure area (round 1).
   Test `dev/test/kit-fit2.js` (book, id: |top − bot| ≤ 2 / 4 px).
 
+#### 32.2d K-PDLG-PIC — a person dialog's scene picture only while its text reads unscrolled (law 10; B-RV-11 FYI 02/12, «Lời dặn tân thủ» iPad; law 11 every `.kpdlg`) — `kitPersonDlgPic` (jpdlg)
+- Family: every kit person dialog `.kpdlg` (`kitPersonDlg`: the tutorial coach cards `kitCoach` and the tips, with or without the person) that carries the scene picture `.kpdr>.kdlgart.kdpban` above its text `.kpdt`.
+- Ladder (the same as the v3 frames' text first, 56.32b): text unscrolled with the picture at its normal height → keep; else `.kpdpicmin` = the picture at its kit minimum `--kpdpmin` (84 px, the floor of its own `clamp`) → keep if the text now fits; else `.kpdnopic` = the picture is out and the text takes its room (a text longer than the whole dialog still scrolls inside `.kpdt`, picture already out). Re-measured from the full picture on every fit, so a later card with a short text gets its picture back.
+- Runs at the end of `kitPersonDlgFit` (every caller, resize, late figure loads). Numbers = ONE size table on `.kpdlg`: `--kpdpmin` 84 px (the clamp floor and the `.kpdpicmin` height) · `--kpdpmax` 150 px (the clamp ceiling); the picture is `clamp(--kpdpmin, 17 kvh, --kpdpmax)`; nothing else types a picture size.
+- Gate: `node dev/test/ui-tour-states/pdlg-pic-scan.js <fold|ipad> [tut]` (every coach card of the tour; exit 1 on a picture over a cut / scrolling text, or when no card is reached). LIVE 0f13127a: Fold 3/14, iPad 4/8 → 0/14, 0/8.
+
 ### 32.3 Event / news pictures framed by TYPE (owner 23:20Z)
 `kitEvCat(m,{src})` maps the j89 event category (from the `ev-<cat>.webp` file or `evArtCat`) to a kit category frame (31.17: colour +
 corner ornament + inner hairline): Triều chính (triều chính, tham quan, mùa màng, thiên tai, biên ải, sứ thần, hòa thân, quốc tang, đại xá) ·
