@@ -19,3 +19,7 @@ Verdict: QC PASS (both units).
 - quickcheck.sh: QUICKCHECK PASS, core gates PASS (18 hooks incl. 96-noise-hygiene, 96-kit-std-scan; the old j52.js:55 leak is gone on LIVE 1dfa1331), gates kept /home/user/wt/qc-keep/f9772fad-gates/.
 - perf 5+5 iPad CPU x4 new/LIVE: render 315/295, tab 487/528, buoi 2354/4170, tasks>200 37/52, worst 2986/4375, open 2376, old save ok.
 - kit-raw-id Fold + iPad: R1 0 / R2 0 / R3 0 (91 views, 9 keys each) ALL PASS.
+## review/test-newlife-pass c492ae23 (test-only: dev/test/lib/roulette.js, dev/test/tut-replay.js, reports; 3 files vs base LIVE 1dfa1331; game code untouched)
+- tut-replay Fold 755x1000@1 N=5: ok 5/5, bad [], oldOk true, errs []; iPad 1180x820@1 N=5: ok 5/5, bad [], oldOk true, errs [] (was 0/N on LIVE before this change).
+- ton-exact-scan N=8 Fold + iPad: FREE_ton_with_payment 0, NOTE_in_gain_row 0, errs [], rc 0 (both reach the checks).
+- Built tree = LIVE 1dfa1331 game code (main has since moved to 0f13127a; not re-based, test-only).
