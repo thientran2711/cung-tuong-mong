@@ -1,0 +1,202 @@
+j10.js:31	BAL.odb.j10.rlStaffInit	20	le==="eunuch"&&!(typeof asSelfOn==="function"&&asSelfOn(ownerOf(s)))&&roll(20)){/* AG-ALL B: đối thực is chosen ("Hẹn 
+j10.js:81	BAL.odb.j10.rlServCaught	30	,BAL.net.k.spySharp)))[0]} function servCaught(p,s){if(!s)return"";if(roll(30)){p.staff.splice(p.staff.indexOf(s),1);r
+j10.js:99	BAL.odb.j10.rlServMonth	60	===S||m.alive)){if(d>0&&!(typeof asSelfOn==="function"&&asSelfOn(p))&&roll(60)){/* AG-ALL B: the spy's own "Lén báo ti
+j10.js:102	BAL.odb.j10.rlServMonth_2	10	 / Cài người are her day-plan options (jagacts2) */ if(p!==S&&!AGP&&roll(10)){const t=pickTarget(p);if(t&&t.staff&&t
+j10.js:103	BAL.odb.j10.rlServMonth_3	2	i mắt ${e.name} trong cung ${p.name} báo: ${r}`}}}} if(p!==S&&!AGP&&roll(2)){const t=pickTarget(p);if(t)plantServ(p
+j10.js:134	BAL.odb.j10.rlNpcCourt	10	 function npcCourt(v){if(typeof agDOn==="function"&&agDOn())return;if(roll(10)&&v.bac>=BAL.bacFee.court*2&&S.court)cou
+j10.js:193	BAL.odb.j10.rlFacMonth	15	consorts())if(p.dad==null)p.dad=30+R(40);for(const p of consorts())if(roll(15))p.dad=cl(p.dad+(R(2)?8:-8),0,100); for
+j10.js:198	BAL.odb.j10.rlFacMonth_2	4	m,l)*mindW(m,"flee"),null);/* npc-mind: was FIRST */if(b&&!p3FacOn()&&roll(4))ev+=seenNPC(b,b,sellOut(b))||""; cons
+j10.js:199	BAL.odb.j10.rlFacMonth_3	5	a.sung);if(top.length>=2&&top[0].ghen>60&&top[1].ghen>60&&!p3FacOn()&&roll(5))ev+=eyes(S)>=2?leaveFac(top[1]):(leaveF
+j10.js:200	BAL.odb.j10.rlFacJoint	6	op[1]),""); if(l!==S){const o=npcWhy("facJoint",{p:l,f},x=>!!x.tgt&&roll(6));if(o)ev+=seenNPC(l,o.tgt,jointScheme(f
+j10.js:207	BAL.odb.j10.rlFacMonth_4	25	ound-parity: she is in fr too (law 1, her answer = jrcv card) */if(x&&roll(25)){const g=facOf(x);/* RECEIVER CHOICE (j
+j10.js:208	BAL.odb.j10.rlFacAsk	10	ion */&&aff(l,S)>=netTh(l,"than")?npcWhy("facAsk",{p:l,minAff:35},()=>roll(10)):null;if(oa)rcvAsk("facInvite",l,S)/* n
+j10.js:209	BAL.odb.j10.rlFacMonth_5	5	ine){const od=npcWhy("facDiv",{mine});const l=od&&od.who;if(l&&l!==S&&roll(5)){const r=divide(l,mine);if(r)ev+=r}}/* 
+j13.js:18	BAL.odb.j13.rlK	70	sea.includes(sea)); if(roll(base+(L.length?3:0))){const k=L.length&&roll(70)?pick(L)[0]:pick(["lao","matngu","phongh
+j13.js:19	BAL.odb.j13.rlIllMonthP	6	);ev+=catchIll(p,k)} else if((p.sung<BAL.illCure.root.sung||p.out)&&roll(6)){ev+=catchIll(p,"tambenh");const j=illO
+j13.js:20	BAL.odb.j13.rlIllMonthP_2	10	 her card */ else if((p.inv||[]).some(e=>e.t==="chi"||e.t==="meo")&&roll(10))ev+=catchIll(p,"docman"); else{const 
+j13.js:21	BAL.odb.j13.rlIllMonthP_3	8	llOf(x)&&ILL[x.ill.k].cont&&(together(p,x)||sameHouse(p,x)));if(near&&roll(8))ev+=catchIll(p,near.ill.k)} return ev
+j13.js:28	BAL.odb.j13.rlEpidemic	1.2	n epidemic(){const P=consorts().filter(p=>p===S||p.alive&&!p.out);if(!roll(1.2))return"";const h=pick(P),hk=houseOf(h);
+j13.js:29	BAL.odb.j13.rlEpidemic_2	35	g bị phong tỏa một tháng. `; for(const p of P)if(houseOf(p)===hk){if(roll(35))ev+=catchIll(p,"daumua")||(p!==S?`${p.n
+j13.js:29	BAL.odb.j13.rlEpidemic_3	45	:"");p.confined=Math.max(p.confined||0,1);for(const k of kidsOf(p))if(roll(45)){ev+=kidIllHit(p,k,BAL.eff.j13.hpEpidem
+j13.js:29	BAL.odb.j13.rlEpidemic_4	10	ff.j13.hpEpidemic,"lên đậu mùa")}(p.staff||[]).slice().forEach(s=>{if(roll(10))p.staff.splice(p.staff.indexOf(s),1)})}
+j13.js:33	BAL.odb.j13.rlIllMonth	3	he host only (jcoopworld worldOn) */ if(S.emp.age>50&&!illOf(S.emp)&&roll(3)){S.emp.ill={k:"longthe",st:1,known:true
+j13.js:34	BAL.odb.j13.rlIllMonth_2	35	hể bất an, Hoàng thượng ít vào hậu cung. "} else if(illOf(S.emp)){if(roll(35)){S.emp.ill=null;ev+="Long thể đã an. "}
+j13.js:34	BAL.odb.j13.rlIllMonth_3	30	ll(35)){S.emp.ill=null;ev+="Long thể đã an. "}else if(S.emp.ill.st<3&&roll(30))S.emp.ill.st++} if(!S.thDead){if(!S.th
+j13.js:35	BAL.odb.j13.rlIllMonth_4	2	(S.emp.ill.st<3&&roll(30))S.emp.ill.st++} if(!S.thDead){if(!S.thIll&&roll(2))S.thIll={k:pick(["phonghan","lao"]),st:
+j13.js:35	BAL.odb.j13.rlIllMonth_5	30	hIll={k:pick(["phonghan","lao"]),st:1,known:true};else if(S.thIll){if(roll(30))S.thIll=null;else if(S.thIll.st<3)S.thI
+j13.js:35	BAL.odb.j13.rlIllMonth_6	20	l){if(roll(30))S.thIll=null;else if(S.thIll.st<3)S.thIll.st++;else if(roll(20)){S.thDead=true;S.th=0;ev+="<b>Thái hậu 
+j14.js:52	BAL.odb.j14.rlColdMonth	8	ac:2});const w=SEASON[S.month-1]==="Đông";apply({suc:w?-12:-6});if(w&&roll(8)){apply({suc:BAL.eff.j14.sucColdMonth});
+j14.js:53	BAL.odb.j14.rlColdMonth_2	30	4.sucColdMonth)}. `} if(illOf(S)&&S.ill.k==="tambenh"&&S.ill.st>=3&&roll(30)){over("Lãnh cung","Ngươi u uất thành đi
+j14.js:54	BAL.odb.j14.rlColdMonth_3	10	 if(!S.thDead&&S.th>=netTh("th","than2")&&!(window.agDOn&&agDOn())&&roll(10)){restore(false,"Thái hậu mở lòng từ bi"
+j14.js:55	BAL.odb.j14.rlColdMonth_4	25	"Thái hậu mở lòng từ bi");return ev} if((S.month===1||S.month===8)&&roll(25)){restore(false,S.month===1?"Đại xá đầu 
+j14.js:59	BAL.odb.j14.rlColdMonth_5	3	 among her own lãnh cung cards (coldActsOf), not a flat roll */ if((roll(3)||(v.th>=netTh("th","than2")&&roll(5)))&
+j14.js:59	BAL.odb.j14.rlColdMonth_6	5	ctsOf), not a flat roll */ if((roll(3)||(v.th>=netTh("th","than2")&&roll(5)))&&roomFor("consort")&&coldStayOk(v)/* 
+j14.js:85	BAL.odb.j14.rlServRanks	1.5	Tier(srk(s),s.role)>=2&&!(typeof asSelfOn==="function"&&asSelfOn(p))&&roll(1.5)){const ci=s.role==="maid"?0:1;const big
+j20.js:14	BAL.odb.j20.rlPayCuts	20	ntinue;if(q!==S&&rel(q,p)<=netTh(q,"ghet")&&!(window.agDOn&&agDOn())&&roll(20)){if(cutPayOn(p,1,q)===undefined)continu
+j21.js:26	BAL.odb.j21.rlFull	60	S.court.ksp.af.me=(S.court.ksp.af.me||0)+BAL.eff.j21.meTop;const full=roll(60);Q.unshift({t:"Thái giám Kính sự phòng k
+j21.js:80	BAL.odb.j21.rlTop	4	d&&!sameHouse(S,v));if(!(typeof p3On==="function"&&p3On())&&f.length&&roll(4)){const v=pick(f);const k=palaceOf(v);S.
+j22.js:12	BAL.odb.j22.rlTop	55	enW={};return}S.menW={};for(const m of S.men){if(!m.alive)continue;if(roll(55))S.menW[m.id]=pick(m.haunts)}}catch(e){}
+j22.js:90	BAL.odb.j22.rlTop_2	40	ls[i];const r=d0.apply(this,arguments);try{if(k==="spy"&&v&&v.affair&&roll(40)){const m=manById(v.affair);if(m){/*evok
+j22.js:104	BAL.odb.j22.rlPregMismatch	70	,m.id);v.pregMismatch=!(v.nightLog||[]).some(w=>Math.abs(w-wk())<=1)&&roll(70)} if(v.preg&&v.pregMismatch){const kn=
+j23.js:26	BAL.odb.j23.rlTop	30	rW(S.arts,S.artp,m.k,gg)}.`);addArt(m.k,gg); if(m.mode==="teacher"&&roll(30)){if(roll(50)&&discover())log("Thầy dạy 
+j23.js:26	BAL.odb.j23.rlTop_2	50	rtp,m.k,gg)}.`);addArt(m.k,gg); if(m.mode==="teacher"&&roll(30)){if(roll(50)&&discover())log("Thầy dạy kể một sở thí
+j24.js:56	BAL.odb.j24.rlFail	30	ưu kế",go:()=>restore(false,`${m.name} đưa thư kêu oan`),fail:()=>{if(roll(30)){m.alive=false;dieMk(m,"crime");log(`${
+j27.js:53	BAL.odb.j27.rlV	60	raw) */const L=[]; while(n-->0&&roomFor("consort")){const v=newRival(roll(60)?0:1);Object.assign(v,drawFace());v.age=
+j28.js:107	BAL.odb.j28.rlRun	40	cung khoe quà ngự ban`}}, spy:{w:0.6,ok:()=>true,run:(v,t)=>{evA(v,t,roll(40)?BAL.eff.j28.evRun[0]:BAL.eff.j28.evRun[
+j28.js:108	BAL.odb.j28.rlOk	60	t)}`}}, test:{w:0.4,ok:(v,t)=>aff(v,t)>=0,run:(v,t)=>{const ok=t===S?roll(60):roll(50);affAdd(v,t,ok?BAL.eff.j28.run_
+j28.js:108	BAL.odb.j28.rlOk_2	50	test:{w:0.4,ok:(v,t)=>aff(v,t)>=0,run:(v,t)=>{const ok=t===S?roll(60):roll(50);affAdd(v,t,ok?BAL.eff.j28.run_7[0]:BAL.
+j28.js:126	BAL.odb.j28.rlSeen	30	AL.odb.j28.rbSeen+eyes(S)*8))||(S.staff||[]).some(s=>netIs(s,"talk")&&roll(30));if(!seen)return;S.news.unshift({w:wk()
+j28.js:127	BAL.odb.j28.rlNewsAdd	35	;if(which){const K=S.trK[v.id]=S.trK[v.id]||[];if(!K.includes(which)&&roll(35)){K.push(which);noteAdd(v.id,`Qua việc $
+j28.js:138	BAL.odb.j28.rlTop	30	nction(v){const r=c0.apply(this,arguments);try{if(v&&S.chat[v.id]>=1&&roll(30))learnTrait(v,"Chuyện trò")}catch(e){}re
+j29.js:11	BAL.odb.j29.rlTop	30	hoái thác; việc không thành. `):""} if(!oc&&sv&&netIs(sv,"loyal")&&roll(30)){sv.kn=a===S?1:sv.kn;const m=`${sv.name
+j29.js:14	BAL.odb.j29.rlTop_2	35	(a&&k&&!together(a,t)){const sv=bestSent(a);if(sv&&netIs(sv,"timid")&&roll(35)&&t!==S&&t.evm&&t.evm[key(a)]>0)t.evm[ke
+j29.js:86	BAL.odb.j29.rlFireServ	25	und only when someone with tai mắt has a reason to spread it */if(tl&&roll(25))S.news&&newsAdd(p,"fire",`${p.name} đuổ
+j29.js:94	BAL.odb.j29.rlSvSteal	10	ue;const me=p===S; if(netIs(s,"greed")){if(npcWhy("svSteal",{s},()=>roll(10))){/* npc-purpose G2a: a greedy, not loy
+j29.js:94	BAL.odb.j29.rlServTraitMonth	40	teal; roll = the chance comes */const n=5+R(10);ap(p,{bac:-n});if(me&&roll(40)){servLearn(s,"Bắt được ăn cắp");ev+=`${
+j29.js:95	BAL.odb.j29.rlSvMarket	10	ame} lấy trộm ${n} lượng bạc. `}} if(me&&npcWhy("svMarket",{s},()=>roll(10))){const L=Object.keys(IT).filter(k=>itm
+j29.js:96	BAL.odb.j29.rlSvSpy	12	arketCard(s,k)}} if(netIs(s,"sharp")){if(me&&npcWhy("svSpy",{s},()=>roll(12))){const v=npwPick(liveRivals(true).filt
+j29.js:98	BAL.odb.j29.rlSvLeave	5	me&&S.turn-(S.lastPromo||0)>=12&&s.loyal<75&&npcWhy("svLeave",{s},()=>roll(5))){const v=npwPick(liveRivals(true).filt
+j29.js:99	BAL.odb.j29.rlServTraitMonth_2	50	llLoy:(100-(s.loyal||0))*BAL.ag.why.sv.blabLoy);if(v){if(tk==="tell"&&roll(50)){const t=learnTrait(v,`${s.name} nghe đ
+j29.js:99	BAL.odb.j29.rlServTraitMonth_3	30	(t)ev+=`${s.name} kể: ${v.name} là người ${t}. `}else if(tk==="blab"&&roll(30)){ap(S,{danh:BAL.eff.j29.danhServTraitMo
+j29.js:99	BAL.odb.j29.rlServTraitMonth_4	20	 ngươi ra ngoài. Danh ${balSg(BAL.eff.j29.danhServTraitMonth)}. `}}if(roll(20))servLearn(s,"Nghe chuyện nàng kể")} i
+j29.js:100	BAL.odb.j29.rlServTraitMonth_5	8	ll(20))servLearn(s,"Nghe chuyện nàng kể")} if(netIs(s,"loyal")&&me&&roll(8))servLearn(s,"Thấy hắn tận tụy"); if(n
+j29.js:101	BAL.odb.j29.rlServTraitMonth_6	8	&&roll(8))servLearn(s,"Thấy hắn tận tụy"); if(netIs(s,"timid")&&me&&roll(8))servLearn(s,"Thấy hắn rụt rè"); /* ri
+j29.js:106	BAL.odb.j29.rlTop_3	40	t t=(S.staff||[]).find(x=>netIs(x,"loyal")&&x!==s&&x.loyal>=60);if(t&&roll(40)){S.staff.splice(S.staff.indexOf(t),1);s
+j29.js:111	BAL.odb.j29.rlTop_4	50	ments);try{for(const s of (S.staff||[]))if(s.cause&&s.cause.w===wk()&&roll(50))servLearn(s,`Việc ${s.cause.txt}`)}catc
+j3.js:166	BAL.odb.j3.rlHeirMonth	15	llKids().filter(([k])=>k.alive&&k.sex==="m"&&k.age>=6);if(!c.length||!roll(15))return""; const w=c.map(([k,v])=>5+mo
+j3.js:186	BAL.odb.j3.rlGo	50	xét tội tư thông · hỏng: Danh ${balSg(BAL.eff.j3.danhGo)}`,go:()=>{if(roll(50))ttNpcExposed(v,m,`Thư tình của ${v.name
+j30.js:28	BAL.odb.j30.rlF	60	l(odT(a,35),a)){if(t===S&&(S.doctor||S.inv.some(e=>e.k==="giaidoc"))&&roll(60))return "Thuốc bổ có vị lạ; thái y kịp p
+j30.js:35	BAL.odb.j30.rlTop	45	+1;const want=rkOf(t)===nx&&SEATCAP[nx]!=null&&!seatFree(nx);if(want&&roll(45)){const L=["lygian","accuse","xinhh","sl
+j30.js:41	BAL.odb.j30.rlScandal	10	ction(){const v=n0.apply(this,arguments);if(v.scandal==null)v.scandal=roll(10);return v}})(); /* monthly: demotion rev
+j31.js:21	BAL.odb.j31.rlGo	50	},x:`${word(50)} · thắng: Bạc ${balSg(BAL.eff.j31.bacGo)}`,go:()=>{if(roll(50))apply({bac:BAL.eff.j31.bacGo})}},{n:"Ng
+j31.js:22	BAL.odb.j31.rlGo_2	60	`${word(60)} · thành: Sủng ${balSg(BAL.eff.j31.sungGo_6)}`,go:()=>{if(roll(60))apply({sung:BAL.eff.j31.sungGo_6})}}]})
+j34.js:28	BAL.odb.j34.rlNpcContestAct	55	0)+BAL.eff.j34.meGo;return}if(act==="lo"){const bk=ctBacker(p);if(bk&&roll(55)){ap(p,{bac:-BAL.bacFee.backer});ctBacke
+j34.js:37	BAL.odb.j34.rlGo	55	hêm một người đứng sau (Thế lực +${BAL.eff.j34.backerPt})`,go:()=>{if(roll(55))ctBackerAdd(c,"me",pick(["một vị thượng
+j34.js:66	BAL.odb.j34.rlEmpQueen	10	S.vacSince>=18&&roomFor("consort")){const oq=npcWhy("empQueen",{},()=>roll(10));if(oq){const n=newRival(7,true);Object
+j4.js:20	BAL.odb.j4.rlMonth	55	)}`, month(){const st=S.st;let ev=""; if(S.month===4&&S.turn>1){if(roll(55)){apply({danh:BAL.eff.j4.danhMonth,sung:
+j4.js:59	BAL.odb.j4.rlFail	40	h báo +1 (đã gửi ${st.m})`,go:()=>{st.m++;st.step=2}, fail:()=>{if(roll(40)){stEnd(-1,"Gián điệp bị bắt");deathSent
+j4.js:80	BAL.odb.j4.rlMonth_2	4	(st.step<2&&!qOn())st.step=2; if(S.year>=8||(st.step>=1&&S.year>=5&&roll(4))){st.step=3;S.th=0;S.thDead=true;apply(
+j40.js:10	BAL.odb.j40.rlRashOf	30	!recent)return 0;if(traitsOf(v).includes("Kiêu ngạo"))return 1;return roll(30)?1:0} /* a blunder: the act is done badl
+j40.js:30	BAL.odb.j40.rlMindRun	20	/ if(r&&!failed&&traitsOf(v).includes("Xảo quyệt")&&BIG.includes(k)&&roll(20)){/*evok: after a BIG act (runAct deed)*
+j40.js:41	BAL.odb.j40.rlTop	35	"_decide"); /* Nhu mì hesitates */ if(T.includes("Khiêm nhường")&&roll(35)){mindLog(v,"_hesitate");return""} /* 
+j40.js:43	BAL.odb.j40.rlTop_2	22	ghi wastes effort on a false suspicion */ if(T.includes("Kín đáo")&&roll(22)){const L=others(v).filter(x=>x!==t&&(x=
+j40.js:45	BAL.odb.j40.rlTop_3	20	: aims at the highest seat */ let err=0;if(T.includes("Tham vọng")&&roll(20)){const L=others(v).filter(x=>(x===S||x.
+j40.js:49	BAL.odb.j40.rlTop_4	15	Log(v,"_mistake")} /* low wit: clumsy */ if(!rash&&tc<BAL.tcw.lo&&roll(15)){err+=10;mindLog(v,"_mistake")} const
+j43.js:20	BAL.odb.j43.rlKeep	60	0;const keep=O.filter(x=>{const o=m43odds(v,t,x[0]);if(o!=null&&o<45&&roll(60)){drop++;return false}return true}); 
+j43.js:33	BAL.odb.j43.rlTop	30	=others(t).filter(x=>x!==v&&(x===S||x.alive&&!x.out)); if(!L.length||roll(30)){mindLog(t,"_dark");return}/* kept in t
+j43.js:51	BAL.odb.j43.rlTop_2	25	y(this,arguments);if(r)return r;if(v&&v.badWk!=null&&bq()-v.badWk<=9&&roll(25)){mindLog(v,"_badWeek");return 1}return 
+j53.js:146	BAL.odb.j53.rlKtRun	30	d]))<20&&ktPPoor(ktEdge(k,E,npcPrep[v.id]))>40&&!hasT(v,"Kiêu ngạo")&&roll(30))npcSkip[k.name]=1} for(const [k,v] of 
+j53.js:204	BAL.odb.j53.rlKtAct	25	}${a==="tv"?" học chữ":""}: ${a==="tv"?"Văn":"Đức"} con +${ktG(g)}. ${roll(25)?(()=>{const r=ktReveal(k,"Dạy con, ngươ
+j54.js:97	BAL.odb.j54.rlH54Ban	20	)&&!k.hB&&k.age>=BAL.age.betroth&&h54Cd(p)&&npcWhy("h54Ban",{p,k},()=>roll(20))){/* npc-purpose G2: her own wish for t
+j54.js:103	BAL.odb.j54.rlH54Gift	10	 if(p!==S&&h54Live(p)){if((p.bac||0)>=15&&npcWhy("h54Gift",{p,k},()=>roll(10))){ap(p,{bac:-15});k.hM=cl(k.hM+8,0,100)
+j54.js:104	BAL.odb.j54.rlH54Plead	25	(k.hV==null?-99:k.hV)>=4&&(p.bac||0)>=10&&npcWhy("h54Plead",{p,k},()=>roll(25))){k.hV=S.turn;ap(p,{bac:-10});k.hM=cl(k
+j54.js:105	BAL.odb.j54.rlH54Sad	1.5	"nha"&&W.joy<H54.sad&&h54Cd(p)&&h54Live(p)&&npcWhy("h54Sad",{k,W},()=>roll(1.5))){h54Mark(p);if(p===S)pushDil(mkP("h54s
+j54.js:116	BAL.odb.j54.rlH54Hoa	40	 if(S.hEnv&&k.age>=BAL.age.wed&&k.fond<50&&npcWhy("h54Hoa",{p,k},()=>roll(40)))return h54Hoa(k,p); if(love&&(netRx(p
+j54.js:126	BAL.odb.j54.rlH54Hoa_2	15	[k,p] of E)if(p!==S&&h54Live(p)&&k.fond<50&&npcWhy("h54Hoa",{p,k},()=>roll(15))){log(h54Hoa(k,p));return ev} if(S.tur
+j54.js:177	BAL.odb.j54.rlH54Run	30	a=h54BestArt(k,f);if(h54PPoor(h54Base(k,a))>40&&!hasT(p,"Kiêu ngạo")&&roll(30))skip=true} if(skip){res.push({k,p,r:"
+j55.js:68	BAL.odb.j55.rlTdProbe	25	(t)} nhưng không moi được gì (Bạc -${BAL.bacFee.tdProbe} mất). `; if(roll(25)){relAdd(a,t,BAL.eff.j55.tdProbe);oanAdd
+j55.js:88	BAL.odb.j55.rlTop	40	else if(k==="yen"){const lo=Math.min(T.bien,T.kho);m=lo<35?2:(lo>=72&&roll(40)?0:1);t=m===2?`Không có biến lớn, nhưng 
+j55.js:99	BAL.odb.j55.rlTop_2	30	him busy (empBusy → BAL.ag.emp.summon) */&&Math.min(T.bien,T.kho)<30&&roll(30)){S.tonight=null;return}}catch(e){}retur
+j55.js:126	BAL.odb.j55.rlN	70	=1?10:-10),10,85); if(roll(o)&&roomFor("consort")){const n=newRival(roll(70)?0:1);Object.assign(n,drawFace());n.age=
+j55.js:147	BAL.odb.j55.rlPow	35	uan===0)h.age=(h.age||50)+1;h.pow=cl(Math.round(h.pow+(50-h.pow)*.06+(roll(35)?R(5)-2:0)),0,100); for(const k in h.a
+j55.js:157	BAL.odb.j55.rmTdMonth	22	B.ask+Math.max(0,TB.sung0-(v.sung||0))*TB.askW:0)); if(ak==="leak"&&roll(22*w))r=tdLeak(v,leakT); else if(ak==="gift
+j55.js:158	BAL.odb.j55.rmTdMonth_2	3	 if(ak==="leak"&&roll(22*w))r=tdLeak(v,leakT); else if(ak==="gift"&&roll(3*w)){const h=npwPick(H,h=>h.pow);if(h)r=tdG
+j55.js:159	BAL.odb.j55.rmTdMonth_3	2	nst h=npwPick(H,h=>h.pow);if(h)r=tdGift(v,h)} else if(ak==="probe"&&roll(2*w))r=tdProbe(v,pt); else if(ak==="ask"&&
+j55.js:160	BAL.odb.j55.rmTdMonth_4	2.5	lse if(ak==="probe"&&roll(2*w))r=tdProbe(v,pt); else if(ak==="ask"&&roll(2.5*w))r=tdAsk(v); if(r){const pub=/[Nn]gự s
+j61.js:292	BAL.odb.j61.rlTop	50	t,k){try{if(a&&t&&a!==S&&(rivals||[]).includes(a)&&!npcKnows(a,t)){if(roll(50))npcLearn(a,t);return""} if(a===S&&t&&
+j68.js:175	BAL.odb.j68.rlEvRelease	65	 if(!EVHOLD.length||sc.bk===bk6()||(sc.day===now&&sc.dn>=E68S.day)||!roll(65))return;const h=EVHOLD.shift();h.m.__hel
+j7.js:122	BAL.odb.j7.rlGo	50	0},x:`${word(50)} · thắng: Bạc ${balSg(BAL.eff.j7.bacGo)}`,go:()=>{if(roll(50)){apply({bac:BAL.eff.j7.bacGo});log("Thu
+j70.js:195	BAL.odb.j70.rlStep70	35	 the target's own people */ if(t!==S&&roll(npcSee70(p))){p.g+=20;if(roll(35))evA(t,a,BAL.eff.j70.evStep70);if(a===S&
+j70.js:195	BAL.odb.j70.rlStep70_2	50	,BAL.eff.j70.evStep70);if(a===S&&S.maid&&S.maid.loyal>=BAL.loy.close&&roll(50))p.warnOwn=1/* her maid saw their guard 
+j70.js:248	BAL.odb.j70.rlOk	30	relAdd(S,t,BAL.eff.j70.ok);p.pend=0;duc70(S,2,"báo tin cứu người");if(roll(30)){oanAdd(a,S,BAL.eff.j70.ok_2);return `$
+j70.js:289	BAL.odb.j70.rlTop	35	|p.st!=="prep"||p.a==="me")continue;const R=pr70(p);if(!R||R.pl!==k||!roll(35))continue;const a=pa70(p);p.kn=1;p.kt.pu
+j70.js:301	BAL.odb.j70.rlTop_2	50	=="spy"&&v){const p=j70().pl.find(p=>!p.end&&p.a===v.id&&!p.kn);if(p&&roll(50)){p.kn=1;p.dig=1;p.kt.push(tellOf70(p,p.
+j70.js:360	BAL.odb.j70.rlTop_3	25	don70(p,"gone");return}p.wt++;if(t!==S&&roll(npcSee70(p))){p.g+=10;if(roll(25))evA(t,S,seeEv70())} if(!inQ70(p)&&(!p
+j70.js:410	BAL.odb.j70.rlOrdMonth70	30	e(L.indexOf(o),1);continue} if(traitor70(s)){if(s.spyFor===key(v)&&roll(30))log(`${s.name} theo dõi ${title70(v)} n
+j70.js:426	BAL.odb.j70.rlJ70Guard	10	f}), cho người báo tin`})} if(S.emp&&npcWhy("j70Guard",{p:S.emp},()=>roll(10)))out.push({n:"Hoàng thượng",b:10,t:`Hoà
+j70.js:427	BAL.odb.j70.rlJ70Guard_2	8	ị vệ để mắt`}); if(!S.thDead&&S.thO&&npcWhy("j70Guard",{p:S.thO},()=>roll(8)))out.push({n:"Thái hậu",b:8,t:`Thái hậu
+j70.js:570	BAL.odb.j70.rlF	40	c; if(!aRoll(odA(a,38+(a.tamco||0)/5+eyes(a)*4),a)){if(how!=="canh"||roll(40))evA(t,a,BAL.eff.j70.evF);return `${NMc(
+j70.js:571	BAL.odb.j70.rlF_2	35	v=2;if(x>W[0]+W[1])sev=3;const L=scar70(t,sev,a,how);if(how==="phan"&&roll(35))evA(t,a,BAL.eff.j70.evF_2); return `<s
+j70.js:592	BAL.odb.j70.rlJ70Face	20	t st=1;const me=p===S;if(me?S.doctor:(p.doc||npcWhy("j70Face",{p},()=>roll(20))))st++;if(me&&(S.arts&&S.arts.y>=yCareT
+j70.js:593	BAL.odb.j70.rlJ70Face_2	8	++;s.tr--}s.pg+=st; if(!me&&!s.cure&&npcWhy("j70Face",{p,cure:1},()=>roll(8))){p.bac-=BAL.ag.why.g2b.face.cureBac;s.
+j71.js:125	BAL.odb.j71.rlGo	50	f.j71.go_2,"thiện cảm")}`, go:()=>{relAdd(S,A,BAL.eff.j71.go_2);if(roll(50)){apply({bac:n*2});ap(A,{bac:-n});log(`$
+j71.js:330	BAL.odb.j71.rlBrbTick7	25	=j7s();if(j.brb==null)return;if(S.turn-j.brb>12){j.brb=null;return}if(roll(25)){j.brb=null;apply({danh:BAL.rl.j71.danh
+j72.js:350	BAL.odb.j72.rlFn	35	tối)","y",70,2,{suc:-8},"r",{bu:B4L,pass:1})],ok:{fx:{th:5},r:8,fn:X=>roll(35)?easeTH():""},no:{r:-5},tr:"Hầu bệnh chu
+j72.js:358	BAL.odb.j72.rlFn_2	30	85,1)],ok:{r:6,rb:10,fn:X=>{relAdd(X.A.o,X.B.o,BAL.eff.j72.fn);return roll(30)?ease(X.B.o,X.B.n):""}},no:{r:-4},tr:"Th
+j72.js:499	BAL.odb.j72.rlFn_3	25	lên Hoàng thượng","sung",40,1,{},"e",{emp:1})],ok:{r:20,d:2,fn:X=>{if(roll(25)&&roomFor("consort")&&coldStayOk(X.A.o))
+j72.js:519	BAL.odb.j72.rlTru	70	 ý {B}. {Nc} dò ý giúp nô tỳ.”`,dl:4, p:X=>({tru:!(X.B.o.trysts>0)&&roll(70)}),s:[G("B","Dò ý {B}","tai",55,1),C(X=>
+j76.js:121	BAL.odb.j76.rlGo	20	Tâm cơ ${balSg(BAL.eff.j76.tamcoGo)}`,dom:"Tài nghệ",j76:1,go:()=>{if(roll(20))apply({tamco:BAL.eff.j76.tamcoGo})}}); 
+j8.js:309	BAL.odb.j8.rlRestock	45	ng"]; function restock(){const L=shuf(SHOP_ALL.slice()).slice(0,6);if(roll(45))L.push(pick(["xahuong","hacdinh","botng
+j8.js:363	BAL.odb.j8.rlGiveTo	25	&(IT[e.k]||{}).rk>rkOf(r)&&(hasT(r,"Kiêu ngạo")||hasT(r,"Tham vọng")||roll(25)))wear(r,r.inv.length-1); giveTo.out="ta
+j8.js:405	BAL.odb.j8.rlGiuBlocked	30	urn rkOf(p)<=1&&(p.th<0||(has("hieuthao")&&p.th<netTh("th","quen")))&&roll(30)} /* E2-NIGHT-FLOW (owner OD 30/11 ~13:5
+j8.js:540	BAL.odb.j8.rlRivalNight	20	:-BAL.bacFee.giu});night(v)}}else night(v); if(v.rel<=netTh(v,"ky")&&roll(20)){const o=odA(v,30+v.an/2);if(roll(o)){a
+j8.js:541	BAL.odb.j8.rlRivalNight_2	3	)){ap(v,{sung:-6});}} if(typeof amOn==="function"&&amOn()?amSendQ(v):roll(3)){r+=sendMaid(v)}/* AG3: her own choice 
+j8.js:592	BAL.odb.j8.rlN	4	t lột da; cả cung đồn nàng sinh yêu vật.</span> `)}}} const n=!fake&&roll(4)?2:1;if(n===2)ev+=me?`<b class="g">Song 
+j8.js:594	BAL.odb.j8.rlBirthP	50	sung:10,danh:10,th:15});S.emp.mood=0;p.bonusPay=(p.bonusPay||0)+20;if(roll(50))bestow(p,"son")} else{ev+=me?`Ngươi s
+j8.js:595	BAL.odb.j8.rlBirthP_2	50	eward(p,"dau")}ap(p,{sung:5,danh:4});p.bonusPay=(p.bonusPay||0)+10;if(roll(50))bestow(p,"dau")}} return ev} /* months
+j8.js:665	BAL.odb.j8.rlNpcMonthly	30	fts / ally / favour are the day plan's choices (jagacts) */ if(!agd&&roll(30)){const k=pick(Object.keys(v.arts));if(v
+j8.js:666	BAL.odb.j8.rlNpcMonthly_2	25	;addArtP(v,k,1+R(3))}else{ap(v,{suc:-15});addArtP(v,k,1)}}} if(!agd&&roll(25)&&S.shop.length){const k=pick(S.shop);if
+j8.js:667	BAL.odb.j8.rlNpcMonthly_3	8	e>60))buy(v,k)} if(!(typeof haOn==="function"&&haOn())&&v.malice>60&&roll(8)&&v.bac>=45&&!v.inv.some(e=>e.t)){buy(v,
+j8.js:668	BAL.odb.j8.rlNpcMonthly_4	15	h-1,v.inv.some(e=>e.k==="xahuong")?"xa":"bua")} npcCourt(v);if(!agd&&roll(15)){const ok=e=>e&&IT[e.k]&&itm(e.k).gv&&!
+j8.js:668	BAL.odb.j8.rlT	50	k=e=>e&&IT[e.k]&&itm(e.k).gv&&!e.t;if(v.inv.findIndex(ok)>=0){const t=roll(50)?"emp":"th";/* law 1: the piece by what 
+j8.js:669	BAL.odb.j8.rlNpcMonthly_5	30	tPickIx(v,t,ok):v.inv.findIndex(ok);if(i>=0)giveTo(v,t,i)}} if(!agd&&roll(30)&&roll(odA(v,55+v.sung/5+mm())))ap(v,{su
+j8.js:670	BAL.odb.j8.rlNpcMonthly_6	25	oll(30)&&roll(odA(v,55+v.sung/5+mm())))ap(v,{sung:3}); if(!S.thDead&&roll(25))twDo(v,null,"thTH"); if(qOn()&&!v.quee
+j8.js:671	BAL.odb.j8.rlNpcMonthly_7	20	}); if(!S.thDead&&roll(25))twDo(v,null,"thTH"); if(qOn()&&!v.queen&&roll(20))twDo(v,queenP(),"thHH"); if(!agd&&roll
+j8.js:672	BAL.odb.j8.rlNpcMonthly_8	10	H"); if(qOn()&&!v.queen&&roll(20))twDo(v,queenP(),"thHH"); if(!agd&&roll(10)){const fr=others(v).filter(t=>rel(v,t)>
+j8.js:673	BAL.odb.j8.rlNpcMonthly_9	10	){const t=pick(fr);const s=ACT.ally.f(v,t);if(t===S)ev+=s}} if(!agd&&roll(10)&&v.inv.some(e=>!e.h&&(itm(e.k).tg||[]).
+j8.js:679	BAL.odb.j8.rlNpcMonthly_10	50	twDo(v,null,"fakePreg"); if(v.preg&&v.hidden&&v.preg>=2&&v.tamco<55&&roll(50))twDo(v,null,"announce");/* PREG-SEQ: th
+j8.js:683	BAL.odb.j8.rlRivalsTurn	33	"sung",R(3)-1);if(v.block)v.block--; if(S.sung>v.sung-10&&!v.queen&&roll(33))affAdd(v,S,-BAL.ghetHit.favour);if(v.qu
+j8.js:683	BAL.odb.j8.rlRivalsTurn_2	50	ueen&&roll(33))affAdd(v,S,-BAL.ghetHit.favour);if(v.queen&&S.rank>=4&&roll(50))affAdd(v,S,-BAL.ghetHit.favour); if(S
+j8.js:685	BAL.odb.j8.rmRivalsTurn	35	G(v,p)*BAL.mind.pick.j8ev.ev-rel(v,p)/BAL.mind.pick.j8ev.rel,v);if(g&&roll(35*mindW(v,"punish")))/* npc-mind: was FIRST + flat 35 */{ev+
+j8.js:694	BAL.odb.j8.rlRivalsTurn_3	12	=BAL.ag.emp.seat.mourn&&(typeof empOn==="function"&&empOn()?empSeat():roll(12))){const C=liveRivals(false).filter(v=>v
+j8.js:703	BAL.odb.j8.rmRivalsMonth	4	onth(){let ev=""; for(const v of liveRivals(true)){if((S.storms||0)&&roll(4*S.storms)){ap(v,{suc:-15});}if(v.confined)v.confi
+j8.js:709	BAL.odb.j8.rlRivalsMonth	8	; if(!S.thDead&&p.th>=netTh("th","than")&&!(window.agDOn&&agDOn())&&roll(8)){const k=pick(BAL.ag.th.items);/* one l
+j8.js:710	BAL.odb.j8.rlRivalsMonth_2	10	=S&&qq!==p&&p.hh<=netThK(qq,"ghet","deep")&&!(window.agDOn&&agDOn())&&roll(10)){const i=p.inv.findIndex(e=>(IT[e.k]||{
+j8.js:711	BAL.odb.j8.rlRivalsMonth_3	6	q&&qq!==S&&qq!==p&&p.hh>=netTh(qq,"than2")&&!(window.agDOn&&agDOn())&&roll(6)&&(qq.bac||0)>=-BAL.tw.reward.bac){/* tw
+j83.js:215	BAL.odb.j83.rlMat	50	a);if(!ks.length)return;const k=pick(ks),K=WK[k];const mat=v.bac>=80&&roll(50)?2:v.bac>=20&&roll(50)?1:0;if(K.mat[mat]
+j83.js:215	BAL.odb.j83.rlMat_2	50	n;const k=pick(ks),K=WK[k];const mat=v.bac>=80&&roll(50)?2:v.bac>=20&&roll(50)?1:0;if(K.mat[mat])ap(v,{bac:-K.mat[mat]
+j85.js:153	BAL.odb.j85.rlV85Month	50	); if(A.cam>=5&&(p.sung||0)>=BAL.virx.camSung&&S.emp&&S.emp.mood>0&&roll(50))S.emp.mood--; if(Object.keys(f).lengt
+j85.js:162	BAL.odb.j85.rlV85Month_2	5	d>=60&&d<85&&(p.bac||0)>=BAL.charity.bac*3&&!(window.agDOn&&agDOn())&&roll(5))withDeed("phát bạc cứu giúp cung nhân n
+j9.js:76	BAL.odb.j9.rlResHead	70	null;continue}if(houseOf(p)!==key(p))continue;p.resHead=heads.length&&roll(70)?key(pick(heads.filter(h=>h!==p))||p):nu
+j92.js:235	BAL.odb.j92.rlTop	50	-P))[0];nt=true} else if(roll(WD.rewardGarment))k=wdPickAt(wdPOf(p),roll(50)?"tram":"y",WD_GMIN[why]||0); if(!k)re
+j92.js:243	BAL.odb.j92.rlTop_2	50	S[a].P-P)-Math.abs(WD_ITEMS[b].P-P))[0]} if(!k)k=wdPickAt(wdPOf(S),roll(50)?"tram":"y",Math.min(3,t)); if(k){con
+j92.js:248	BAL.odb.j92.rlK	50	uments);try{const n=1+R(2);for(let i=0;i<n;i++){const k=wdPickAt(R(7),roll(50)?"tram":"y",0);if(k&&!S.shop.includes(k)
+j92.js:416	BAL.odb.j92.rlK_2	50	const n=1+R(2);for(let i=0;i<n;i++){const k=wdPickAt(cl(P-1+R(4),0,8),roll(50)?"tram":"y",0);if(k)invAdd(v,{k,from:"ba
+jbal2.js:60	BAL.odb.jbal2.rlTop	60	.filter(([k,d])=>d.sea&&d.sea.includes(sea));ev+=catchIll(p,L.length&&roll(60)?pick(L)[0]:pick(["lao","phonghan","sotr
+jface.js:133	BAL.odb.jface.rlPzWeek	40	.until--; if(p!==S&&!z.nt&&fxObservant()&&fxSeen(p)&&(fxTogether(p)||roll(40))){z.nt=1;let t=`Ngươi để ý môi ${fxName
+jface.js:219	BAL.odb.jface.rlTop	35	==="daumua"&&Array.isArray(p.staff))for(const s of p.staff)if(!s.ill&&roll(35))s.ill={k:"daumua",st:1,known:true,until
+jface.js:241	BAL.odb.jface.rlK	70	sea.includes(sea)); if(roll(base+(L.length?3:0))){const k=L.length&&roll(70)?pick(L)[0]:pick(["lao","matngu","phongh
+jface.js:242	BAL.odb.jface.rlFxIllMonth	8	)===o);const near=mates.find(x=>illOf(x)&&ILL[x.ill.k].cont);if(near&&roll(8)){p.ill={k:near.ill.k,st:1,known:fxSeen(
+jface.js:261	BAL.odb.jface.rlFxServMonth	40	rvant most loyal to her */if(t&&KIT_FACEFX.live(t)){fxHarm(v,t,"");if(roll(40)){try{evA(S,v,BAL.eff.jface.evFxServMont
+jht.js:93	BAL.odb.jht.rlH54Ban	20	k)&&!k.pB&&k.age>=BAL.age.betroth&&pkCd(p)&&npcWhy("h54Ban",{p,k},()=>roll(20))){/* npc-purpose G2: her own wish for h
+jht.js:95	BAL.odb.jht.rlHEmpWed	8	=BAL.age.wed&&!h54Live(p))){const ow=npcWhy("hEmpWed",{p,k,son:1},()=>roll(8));const C=ow?pkCands(p,k):[];if(C.length
+jinv.js:324	BAL.odb.jinv.rlLuxMonth	25	= one who saw the dress at thỉnh an and bears her a grudge */ if(gz&&roll(25)){if(me){apply({danh:BAL.eff.jinv.danhLu
+jinv.js:326	BAL.odb.jinv.rlLuxMonth_2	25	ll;/* npc-purpose G2c: praise comes from one who likes her */ if(pz&&roll(25)){if(me){apply({duc:BAL.eff.jinv.ducLuxM
+jinv.js:347	BAL.odb.jinv.rlTop	25	){let r=im1.apply(this,arguments)||"";try{if(veilOn(p)&&!veilNeed(p)&&roll(25)){if(p===S){apply({danh:BAL.rl.jinv.danh
+jlost.js:168	BAL.odb.jlost.rlLoDo	60	 không ai thấy kẻ lạ, có lẽ chỉ thất lạc"); if(held&&!c.kn[key(p)]&&roll(60)){loKnowAt(c,p,"");r+=`; có người thấy m
+jpet.js:145	BAL.odb.jpet.rlRare	5	sung||0)).slice(0,2); for(const p of L){const rare=(p.sung||0)>=75&&roll(5);const ts=rare?["bachloc"]:[pick(["camke
+jpet.js:148	BAL.odb.jpet.rlPetMonth	50	re animal */ if(S.month===1&&S.petTrib!==S.year){S.petTrib=S.year;if(roll(50)){const p=me.filter(p=>!p.out).sort((x,y
+jpet.js:149	BAL.odb.jpet.rlT	7	((x,y)=>(y.sung||0)-(x.sung||0))[0]; if(p){const t=(p.sung||0)>=75&&roll(7)?"thanhlong":pick(["linhmieu","lyngu","c
+jpet.js:151	BAL.odb.jpet.rlPetMonth_2	3	peof p3On==="function"&&p3On())&&!tsbPets(v).length&&(v.bac||0)>=150&&roll(3)){const t=pick(petPool(0,1).filter(k=>PE
+jpet.js:151	BAL.odb.jpet.rlPetMonth_3	70	|0)>=150&&roll(3)){const t=pick(petPool(0,1).filter(k=>PET[k].pr));if(roll(70)){ap(v,{bac:-PET[t].pr});petAdd(v,t,PET_
+jpet.js:162	BAL.odb.jpet.rlPetMonthOf	40	Of)}).`)}else ap(p,{danh:BAL.rl.jpet.danhPetMonthOf})}} if(T.noise&&roll(40)){const hk=typeof houseOf==="function"?h
+jpet.js:163	BAL.odb.jpet.rlPetMonthOf_2	40	useOf(x)===hk);if(v)oanAdd(v,p,BAL.eff.jpet.petMonthOf)} if(T.bite&&roll(40)){if(me)tsbLoyal(-BAL.eff.jpet.loyalPetM
+jpet.js:164	BAL.odb.jpet.rlPetMonthOf_3	40	(p.maid.loyal||0)-BAL.eff.jpet.loyalPetMonthOf,0,100)} if(T.fox){if(roll(40)){if(me)apply({th:-1});else p.th=(p.th||
+jpet.js:164	BAL.odb.jpet.rlPetMonthOf_4	15	 if(T.fox){if(roll(40)){if(me)apply({th:-1});else p.th=(p.th||0)-1}if(roll(15)){if(me){apply({danh:BAL.rl.jpet.danhPet
+jpet.js:170	BAL.odb.jpet.rlCare	4	/2):dc)}else{P.care=cl((P.care||0)-dc+((p.bac||0)>=(T.up||0)?dc+2:0)-(roll(4)?30:0),0,100)} if(petOk(P)){if(T.suc)
+jpet.js:214	BAL.odb.jpet.rlE	40	(t)}`);if(c)return c;const o=petHarmO(a,t); if(!aRoll(o,a)){const e=roll(40);if(e)/*evok: pet harm act (runAct deed)
+jrash.js:16	BAL.odb.jrash.rlW	50	EFX.live(p))return"";sev=cl(sev|0,1,3);const w=RASH.wk[sev]+(sev===3&&roll(50)?1:0); if(p.rash){if(p.rash.sev>=sev){p
+jrash.js:57	BAL.odb.jrash.rlF	40	ạ vào hộp phấn của "+NM(t));if(c)return c; if(!aRoll(oRash(a),a)){if(roll(40))evA(t,a,BAL.eff.jrash.evF);return `${NM
+jrcp.js:308	BAL.odb.jrcp.rlTop	40	cover;discover=function(){const r=d0.apply(this,arguments);try{if(!r||roll(40)){const u=rcpUnknown("emp");if(u.length)
+jthaiy.js:78	BAL.odb.jthaiy.rlRoutine	50	ạ, nên mời bắt mạch kỹ hơn.</p>`); const w=wksPreg();if(w>=3&&!(lie&&roll(50))){F.preg=1;findPreg()} else if(w===2||
+jtin.js:21	BAL.odb.jtin.rlTop	50	ncat(S.maid?[S.maid]:[]);for(const s of L){const t=tinOf(s);if(t>=60&&roll(50))s.loyal=cl((s.loyal||50)+BAL.eff.jtin.l
+jtin.js:21	BAL.odb.jtin.rlTop_2	50	))s.loyal=cl((s.loyal||50)+BAL.eff.jtin.loyalTop,0,100);else if(t<25&&roll(50))s.loyal=cl((s.loyal||50)-BAL.eff.jtin.l
+jts.js:302	BAL.odb.jts.rlTop	50	t=function(v,t){try{const g=t===S?tsS().guard:t&&t.tsGuard;if(g>wk()&&roll(50))return""}catch(e){}return n0.apply(this
+jts.js:415	BAL.odb.jts.rlTsSummonGo	40	g:g.sung});p.an=cl((p.an||0)+g.an,0,100); if(k==="duho"&&tsRebel()&&roll(40)){if(roll(tsSummonOdds(p,k)))ap(p,{sung:
+jts.js:420	BAL.odb.jts.rlRisk	40	?"Đánh cờ cùng Hoàng thượng":"Du hồ cùng Hoàng thượng",odds,risk:reb&&roll(40)?1:0, intro:[["Hoàng thượng",k==="dan"
+jts.js:460	BAL.odb.jts.rlOk	30	&&(mg?tsDenFar(kg82NpcRaw(v,"den",{occ:"trieu"}))||roll(tsDenOdds(v)):roll(30)); if(!mg||!ok)spAdd(v,"duc",1);/* mg2
+jtsb.js:43	BAL.odb.jtsb.rlTsbHeal	20	st s=p&&p.scar;if(!s||window.scarOf)return;let st=1;if(p===S?S.doctor:roll(20))st++;s.pg=(s.pg||0)+st;if(s.pg>=s.need)
+jtsb.js:56	BAL.odb.jtsb.rlE	50	vào cung "+NM(t));if(c)return c; if(!aRoll(tsbThuO(a,t),a)){const e=roll(50);if(e)/*evok: thathu act*/evA(t,a,BAL.ef
+jtsb.js:76	BAL.odb.jtsb.rlE_2	50	 đồ của "+NM(t));if(c)return c; if(!aRoll(tsbFireO(a,t),a)){const e=roll(50);if(e)/*evok: phonghoa act*/evA(t,a,BAL.
+jtsb.js:77	BAL.odb.jtsb.rlLost	35	g cứ ${balSg(BAL.eff.jtsb.evF_2)})`:""}. `} const lost=tsbBurn(t,1+(roll(35)?1:0),"có kẻ phóng hỏa (chưa rõ là ai)")
+jtsb.js:122	BAL.odb.jtsb.rlTsbThWeek	50	&&r)tsbHit(th.k,r) else if(r&&typeof knows==="function"&&knows(t)&&roll(50))log(r);continue} keep.push(th)}S.tsbT

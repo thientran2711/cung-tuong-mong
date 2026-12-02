@@ -15,24 +15,24 @@ function catchIll(p,k){if(illOf(p)||p.dead||p.alive===false)return"";p.ill={k,st
 function careOdds(p){return (p.doctor?15:0)+(p.arts?careY(p):0)+(p.anthai?5:0)}
 function illMonthP(p){const me=p===S;let ev="";const i=illOf(p);
  if(!i){const sea=SEASON[S.month-1];let base=1.5+(p.suc<40?4:0)+(S.storms||0)*1.5;const L=Object.entries(ILL).filter(([k,d])=>d.sea&&d.sea.includes(sea));
-  if(roll(base+(L.length?3:0))){const k=L.length&&roll(70)?pick(L)[0]:pick(["lao","matngu","phonghan"]);ev+=catchIll(p,k)}
-  else if((p.sung<BAL.illCure.root.sung||p.out)&&roll(6)){ev+=catchIll(p,"tambenh");const j=illOf(p);if(j&&j.k==="tambenh"&&!j.root)j.root=p.out?"out":"sung"}/* ILL-ROOT: the root is named on her card */
-  else if((p.inv||[]).some(e=>e.t==="chi"||e.t==="meo")&&roll(10))ev+=catchIll(p,"docman");
-  else{const near=others(p).find(x=>illOf(x)&&ILL[x.ill.k].cont&&(together(p,x)||sameHouse(p,x)));if(near&&roll(8))ev+=catchIll(p,near.ill.k)}
+  if(roll(base+(L.length?3:0))){const k=L.length&&roll(BAL.odb.j13.rlK)?pick(L)[0]:pick(["lao","matngu","phonghan"]);ev+=catchIll(p,k)}
+  else if((p.sung<BAL.illCure.root.sung||p.out)&&roll(BAL.odb.j13.rlIllMonthP)){ev+=catchIll(p,"tambenh");const j=illOf(p);if(j&&j.k==="tambenh"&&!j.root)j.root=p.out?"out":"sung"}/* ILL-ROOT: the root is named on her card */
+  else if((p.inv||[]).some(e=>e.t==="chi"||e.t==="meo")&&roll(BAL.odb.j13.rlIllMonthP_2))ev+=catchIll(p,"docman");
+  else{const near=others(p).find(x=>illOf(x)&&ILL[x.ill.k].cont&&(together(p,x)||sameHouse(p,x)));if(near&&roll(BAL.odb.j13.rlIllMonthP_3))ev+=catchIll(p,near.ill.k)}
   return ev}
  const d=ILL[i.k];ap(p,{suc:-5*i.st});if(d.sac)ap(p,{sac:d.sac});if(d.sung)ap(p,{sung:d.sung});
  const c=careOdds(p);if(roll(BAL.odb.j13.rbIllMonthP+c-(d.slow?BAL.illCure.slow:0))){p.ill=null;if(d.scar)ap(p,{sac:d.scar});return ev+(me?`Ngươi khỏi ${d.n.toLowerCase()}${d.scar?", nhưng mặt để lại sẹo (Sắc "+d.scar+")":""}. `:"")}
  if(i.st<3&&roll(BAL.odb.j13.rbIllMonthP_2-c/2)){i.st++;if(me)ev+=`<span class="r">${d.n} trở ${STG[i.st]}.</span> `}
  else if(i.st===3&&d.die&&roll(BAL.illCure.die3*d.die)){if(me){die(`${d.n} nguy kịch, không qua khỏi`);return ev}p.alive=false;dieMk(p,"ill");if(p.queen)p.queen=false;return ev+`<span class="r">${p.name} mất vì ${d.n.toLowerCase()}.</span> `}
  return ev}
-function epidemic(){const P=consorts().filter(p=>p===S||p.alive&&!p.out);if(!roll(1.2))return"";const h=pick(P),hk=houseOf(h);let ev=`<span class="r">Dịch đậu mùa phát ở ${houseName(h)==="cung riêng"?"cung "+NM(h):houseName(h)}.</span> Cả cung bị phong tỏa một tháng. `;
- for(const p of P)if(houseOf(p)===hk){if(roll(35))ev+=catchIll(p,"daumua")||(p!==S?`${p.name} nhiễm bệnh. `:"");p.confined=Math.max(p.confined||0,1);for(const k of kidsOf(p))if(roll(45)){ev+=kidIllHit(p,k,BAL.eff.j13.hpEpidemic,"lên đậu mùa")}(p.staff||[]).slice().forEach(s=>{if(roll(10))p.staff.splice(p.staff.indexOf(s),1)})}
+function epidemic(){const P=consorts().filter(p=>p===S||p.alive&&!p.out);if(!roll(BAL.odb.j13.rlEpidemic))return"";const h=pick(P),hk=houseOf(h);let ev=`<span class="r">Dịch đậu mùa phát ở ${houseName(h)==="cung riêng"?"cung "+NM(h):houseName(h)}.</span> Cả cung bị phong tỏa một tháng. `;
+ for(const p of P)if(houseOf(p)===hk){if(roll(BAL.odb.j13.rlEpidemic_2))ev+=catchIll(p,"daumua")||(p!==S?`${p.name} nhiễm bệnh. `:"");p.confined=Math.max(p.confined||0,1);for(const k of kidsOf(p))if(roll(BAL.odb.j13.rlEpidemic_3)){ev+=kidIllHit(p,k,BAL.eff.j13.hpEpidemic,"lên đậu mùa")}(p.staff||[]).slice().forEach(s=>{if(roll(BAL.odb.j13.rlEpidemic_4))p.staff.splice(p.staff.indexOf(s),1)})}
  return ev}
 function illMonth(){let ev="";for(const p of consorts())ev+=illMonthP(p);ev+=epidemic();
  if(worldOn()){/* Emperor + Thái hậu illness: world facts, rolled on the host only (jcoopworld worldOn) */
- if(S.emp.age>50&&!illOf(S.emp)&&roll(3)){S.emp.ill={k:"longthe",st:1,known:true};S.emp.mood=2;ev+="Long thể bất an, Hoàng thượng ít vào hậu cung. "}
- else if(illOf(S.emp)){if(roll(35)){S.emp.ill=null;ev+="Long thể đã an. "}else if(S.emp.ill.st<3&&roll(30))S.emp.ill.st++}
- if(!S.thDead){if(!S.thIll&&roll(2))S.thIll={k:pick(["phonghan","lao"]),st:1,known:true};else if(S.thIll){if(roll(30))S.thIll=null;else if(S.thIll.st<3)S.thIll.st++;else if(roll(20)){S.thDead=true;S.th=0;ev+="<b>Thái hậu băng hà vì bệnh.</b> "}}}}
+ if(S.emp.age>50&&!illOf(S.emp)&&roll(BAL.odb.j13.rlIllMonth)){S.emp.ill={k:"longthe",st:1,known:true};S.emp.mood=2;ev+="Long thể bất an, Hoàng thượng ít vào hậu cung. "}
+ else if(illOf(S.emp)){if(roll(BAL.odb.j13.rlIllMonth_2)){S.emp.ill=null;ev+="Long thể đã an. "}else if(S.emp.ill.st<3&&roll(BAL.odb.j13.rlIllMonth_3))S.emp.ill.st++}
+ if(!S.thDead){if(!S.thIll&&roll(BAL.odb.j13.rlIllMonth_4))S.thIll={k:pick(["phonghan","lao"]),st:1,known:true};else if(S.thIll){if(roll(BAL.odb.j13.rlIllMonth_5))S.thIll=null;else if(S.thIll.st<3)S.thIll.st++;else if(roll(BAL.odb.j13.rlIllMonth_6)){S.thDead=true;S.th=0;ev+="<b>Thái hậu băng hà vì bệnh.</b> "}}}}
  for(const p of consorts())if(p.fakeIll){p.fakeIll--;if(roll(BAL.tw.g.illCatch)){p.fakeIll=0;punPlus(p,{danh:-BAL.tw.g.illDanh},()=>punish(p,"giả bệnh khi quân",1));if(p===S)ev+=`<span class="r">Thái y khác bắt mạch: ngươi giả bệnh.</span> `}}
  return ev}
 /* Giả bệnh: chance the Thái y finds her out over the whole span (BAL.tw.g.illCatch each month, BAL.tw.g.illWk months; same roll as illMonth) */
