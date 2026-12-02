@@ -17,6 +17,10 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",
 /* closure heads (the h over() receives, KIT_END.names keys) whose direction is not read from a jleave kind */
 const HEAD_DIR={"Thái phi":"giu","Ma ma":"giu","Một đời an nhiên":"giu","Lãnh cung":"tu","Tuổi xuân tàn trong lãnh cung":"tu",
  "Tân đế đăng cơ":"quyen","Ban hoa":"roi",
+ /* sibling N22 units, mapped here so they land right whichever merges first (FOREMAN E2 00:15Z; MAIN rec in reports/e2-n22-closures.md §5):
+    review/e2-n22-closures «Một đời nơi lãnh cung» (she chose to live on quietly) + «Xin dời ra biệt cung» → giữ phận;
+    review/e2-n22-theo-ht «Theo Hoàng thượng · <title>» → ht by HT_RE (head + fate «Cùng Thái thượng hoàng du ngoạn: …») */
+ "Một đời nơi lãnh cung":"giu","Xin dời ra biệt cung":"giu",
  /* j99succ — ALL 13 heads of SUCC_END (rv67 #1: no ruling empress falls to «rời cung»); a SUCC_END head missing here → quyen by succDir, never a fall-through */
  "Hoàng thái hậu":"quyen","Mẫu hậu Hoàng thái hậu":"quyen","Thái hoàng thái hậu":"quyen","Thái hậu bị giam lỏng":"tu",
  "Nhiếp chính Thái hậu":"quyen","Thái hậu chấp chính":"quyen","Nhị thánh lâm triều":"quyen","Bị ép trả rèm":"tu",
