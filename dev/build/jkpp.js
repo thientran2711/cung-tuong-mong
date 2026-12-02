@@ -8,7 +8,7 @@
            the same existing buttons itself (j21 seeBtn / scoutBtn «Sai tai mắt dò nơi ở» / visitBtn, jgift courtMeet). The kit only owns the LOOK: title «Tìm gặp» /
            «Ghé cung», one short small line (place · odds word · khắc, or the lock reason), the source button's data-* attributes + disabled state are kept.
    Every other pcard (Việc nhờ, Kỳ tuyển tú, Giao tình, dialogs) keeps LIVE §6.4 unchanged. Built INSIDE the card after kitPcFix/kitPcKeyFit (no observer). */
-const KPP={ws:46,wsMin:30,wsLeftMin:26 /* KK84 K-PP-FIT: smallest wear slot under the portrait */,lPad:4,lMin:140,lStep:4,pMin:128,pStep:4 /* N12 K-PP-IPAD: the portrait column gives back its empty width (portrait box + lPad, never under lMin, lStep px a step), then the portrait steps (pStep) down to pMin = the kit's iPad portrait range §6.4, before a tab scrolls */,fSteps:[1,.96,.92,.89,.86],cur:"info",tabs:[["info","Thông tin"],["hab","Thói quen"],["rel","Giao tình"]],on:["court","rv","men","staff","kid","kvo","kin","hon","qt"]};
+const KPP={artPx:44 /* K-ACT-ART-KPPB: the footer act picture square, ONE size on every device (law 10) */,ws:46,wsMin:30,wsLeftMin:26 /* KK84 K-PP-FIT: smallest wear slot under the portrait */,lPad:4,lMin:140,lStep:4,pMin:128,pStep:4 /* N12 K-PP-IPAD: the portrait column gives back its empty width (portrait box + lPad, never under lMin, lStep px a step), then the portrait steps (pStep) down to pMin = the kit's iPad portrait range §6.4, before a tab scrolls */,fSteps:[1,.96,.92,.89,.86],cur:"info",tabs:[["info","Thông tin"],["hab","Thói quen"],["rel","Giao tình"]],on:["court","rv","men","staff","kid","kvo","kin","hon","qt"]};
 /* who is this card about: pcard stamps the face key (pv/pEmp/pTH/pMaid f.w) as data-kppw; men / staff / kids fall back to the name */
 function kppWho(pc){try{if(pc.dataset.amw&&typeof window.amWhoOf==="function"){const W=window.amWhoOf(pc.dataset.amw);if(W)return W}/* ACT-MOVE stamps staff / kids / lãnh cung cards */
  const w=(pc.dataset.kppw||"").split(":"),k=w[0];
@@ -30,8 +30,18 @@ function kppSrc(W){const v=W.v,kind=W.kind;let r=null;
  }catch(e){console.error("kppSrc",e)}}
  return r}
 /* one kit button from a source: title + ONE short small line (place · odds word · N khắc, or the lock reason) */
+/* K-ACT-ART-KPPB (owner OD 01/12 ~22:00Z «Bất kỳ một cái nút hành động nào đều phải có cái hình minh họa chứ», law 11 whole family = every person card
+   footer, every kind): each footer button carries its act picture in ONE fixed square slot (.kaart, KPP.artPx) on its LEFT, two-up kept.
+   Picture = the act the button really does, read through the ONE act table (ACTS.json via kitActKey): «Sai tai mắt dò nơi ở» when the source is the scout
+   (data-scout), else the footer word itself («Tìm gặp» / «Ghé cung»); no picture → the §59 square placeholder (kitPhPick, listed in CTM_MISSING_PICS). */
+const KPP_ART_SRC={scout:"Sai tai mắt dò nơi ở"};
+function kppArt(title,ds){let nm=title;try{for(const k in KPP_ART_SRC)if(ds&&ds[k]!=null){nm=KPP_ART_SRC[k];break}}catch(e){}
+ let key="";try{key=typeof kitActKey==="function"?kitActKey(nm):""}catch(e){}
+ let src=key?`img/act-${key}.webp`:"",ph="";
+ if(!src){const s=KPP.artPx;try{const tone=typeof kitPhTone==="function"?kitPhTone(nm):"light";src=typeof kitPhPick==="function"?kitPhPick(s,s,tone):"";ph=tone;if(typeof kitPhNote==="function")kitPhNote("opt",nm,tone,nm)}catch(e){}}
+ return src?`<span class="kaart"${ph?` data-kph="${ph}"`:""}><img src="${src}" alt="" loading="lazy" onerror="this.remove()"></span>`:`<span class="kaart"></span>`}
 function kppBtn(src,title,alt){const cls=`kbtn${alt?" alt":""} kppb`;
- if(!src)return"";if(typeof src==="object"){return src.why?`<button type="button" class="${cls}" disabled>${title}<small><span class="kwhy">${src.why}</span></small></button>`:""}
+ if(!src)return"";if(typeof src==="object"){return src.why?`<button type="button" class="${cls}" disabled>${kppArt(title,null)}<span class="kabody">${title}<small><span class="kwhy">${src.why}</span></small></span></button>`:""}
  const t=document.createElement("div");t.innerHTML=src;const b=t.querySelector("button");if(!b)return"";
  const at=[...b.attributes].filter(a=>/^data-/.test(a.name)).map(a=>`${a.name}="${String(a.value).replace(/"/g,"&quot;")}"`).join(" ");
  const why=b.disabled?((b.querySelector(".kwhy")||{}).textContent||"").trim():"";
@@ -42,7 +52,7 @@ function kppBtn(src,title,alt){const cls=`kbtn${alt?" alt":""} kppb`;
  /* K-PP-ODDS (KIT-STD X06, law 7): the odds word is the kit odds chip (oddsChip), never a bare ladder word */
  const oh=odw?(typeof oddsChip==="function"?oddsChip(odw):odw):"";
  const sm=why?`<span class="kwhy">${why}</span>`:[pl,oh,kh?kh+" khắc":""].filter(Boolean).join(" · ");
- return `<button type="button" class="${cls}" ${at}${b.disabled?" disabled":""}>${title}${sm?`<small>${sm}</small>`:""}</button>`}
+ return `<button type="button" class="${cls}" ${at}${b.disabled?" disabled":""}>${kppArt(title,b.dataset)}<span class="kabody">${title}${sm?`<small>${sm}</small>`:""}</span></button>`}
 function kitPPBtns(pc){try{const R=pc.querySelector(":scope>.pcr");if(!R)return;let box=R.querySelector(":scope>.kppbtns");const W=kppWho(pc);
  const h=W?(()=>{const r=kppSrc(W);return kppBtn(r[0],"Tìm gặp",false)+kppBtn(r[1],"Ghé cung",true)})():"";
  if(!h){if(box)box.remove();return}if(!box){box=document.createElement("div");box.className="kppbtns";R.appendChild(box)}
@@ -153,8 +163,12 @@ window.kitPP=kitPP;
  const st=document.createElement("style");st.id="kit-pp";st.textContent=`
 ${P}>.pcl>.kplscr{display:none!important}
 ${P}>.pcr>.kppbtns{display:flex;gap:8px;margin:4px 0 0;padding-top:5px;border-top:1px solid var(--line,#d8c3a0)}
-${P}>.pcr>.kppbtns>.kbtn{flex:1 1 0;min-width:0;margin:0;min-height:42px;padding:4px 8px;white-space:normal;text-align:center;line-height:1.2}
-${P}>.pcr>.kppbtns>.kbtn>small{display:block;font-size:.74em;font-weight:400;opacity:.9;margin-top:1px;line-height:1.25}
+${P}>.pcr>.kppbtns>.kbtn{flex:1 1 0;min-width:0;margin:0;min-height:42px;padding:4px 8px 4px 5px;white-space:normal;text-align:center;line-height:1.2;display:flex;flex-direction:row;align-items:center;gap:7px}
+${P}>.pcr>.kppbtns>.kbtn>.kabody{flex:1 1 auto;min-width:0;display:block}
+${P}>.pcr>.kppbtns>.kbtn>.kabody>small{display:block;font-size:.74em;font-weight:400;opacity:.9;margin-top:1px;line-height:1.25}
+${P}>.pcr>.kppbtns>.kbtn>.kaart{position:relative!important;flex:0 0 ${KPP.artPx}px!important;width:${KPP.artPx}px!important;height:${KPP.artPx}px!important;margin:0!important;border-radius:5px!important;overflow:hidden!important;box-shadow:0 0 0 2px var(--kcc0,#b08a4a)!important;background:#efe4cc!important}
+${P}>.pcr>.kppbtns>.kbtn>.kaart>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;margin:0}
+${P}>.pcr>.kppbtns>.kbtn:disabled>.kaart{filter:grayscale(.7);opacity:.8}
 ${P}>.pcr{overflow:hidden!important;display:flex!important;flex-direction:column;padding-bottom:4px}
 ${P}>.pcr>*{flex-shrink:0}
 ${P}>.pcr>.kppt{display:flex;gap:4px;margin:0 0 6px;flex-wrap:nowrap}
