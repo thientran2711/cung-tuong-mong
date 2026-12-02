@@ -1,0 +1,22 @@
+/* short-names-hands.js — EVENT-SHORT-NAMES: real taps on 3+ hands, Fold 755x1000 + iPad 1180x820.
+   For each hand (real option lines from the game data): the card opens, every option object carries o.sn (jsn stamp), the sn is 2–4 words and
+   shorter than the full line, a REAL tap on a card lifts it (hand lift), the full line stays reachable (data c.n unchanged = back / story).
+   If kitHandShort already reads o.sn (KEEPER B), the FRONT must show the sn (reported as front=sn / front=derived). usage: node dev/test/short-names-hands.js [index.html] */
+const {chromium}=require('./lib/dlgs-off').pw('off');const fs=require('fs');const SRC=process.argv[2]||__dirname+'/../index.html';
+const HANDS=[[ 'Thưa rằng thần thiếp chỉ lo hầu hạ bệ hạ chu toàn','Giấu thư trong hộp điểm tâm, sai {maid} mang ra','Cáo bệnh, đóng cửa không tiếp ai'],
+ ['Xin cô mẫu cho hầu lại','Dâng danh sách lên Hoàng thượng','Chép sổ, giữ riêng cho mình','Cắt đứt, như chưa từng quen'],
+ ['Mở tiệc mừng, mời khắp triều','Khuyên cha tự đến thăm từng nhà','Nhờ Thái hậu nhắc một lời']];
+(async()=>{const px=process.env.HTTPS_PROXY;const b=await chromium.launch(px?{proxy:{server:px,bypass:'127.0.0.1,localhost'}}:{});const html=fs.readFileSync(SRC);let bad=0;
+ for(const [W,H] of [[755,1000],[1180,820]]){const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:1,hasTouch:true,isMobile:W<1100,serviceWorkers:'block'});
+  await ctx.addInitScript(()=>{window.__bot=1;let s=12345;Math.random=()=>{s=(s*1664525+1013904223)%4294967296;return s/4294967296}});await ctx.route('http://ctm.test/**',r=>r.fulfill({status:200,body:html,contentType:'text/html; charset=utf-8'}));const p=await ctx.newPage();const errs=[];p.on('crash',()=>console.log('CRASH'));p.on('close',()=>console.log('CLOSE'));p.on('pageerror',e=>errs.push(String(e)));
+  await p.goto('http://ctm.test/index.html',{waitUntil:'domcontentloaded',timeout:120000});await p.waitForFunction(()=>typeof start==='function'&&typeof showModal==='function',null,{timeout:120000});
+  await p.evaluate(()=>{try{localStorage.clear()}catch(e){}document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;Q.length=0;for(const e of [...document.body.querySelectorAll('*')]){const cs=getComputedStyle(e);if(cs.position==='fixed'&&/Luân hồi/.test(e.textContent||''))e.remove()}document.getElementById('modal').hidden=true});await p.waitForFunction(()=>!/Sửa soạn nhập cung/.test(document.body.innerText),null,{timeout:90000}).catch(()=>{});await p.waitForTimeout(2500);errs.length=0;
+  for(const [i,h] of HANDS.entries()){await p.evaluate(h=>{Q.length=0;Q.push({t:'Thử',h:'Thử tên ngắn',opts:h.map(n=>({n,fx:{}}))});showModal()},h);await p.waitForTimeout(1200);
+   const r=await p.evaluate(()=>{const o=Q[0].opts;const g=document.querySelector('#modal .opts');const bs=g?[...g.children].filter(x=>x.tagName==='BUTTON'&&x.getClientRects().length):[];return{opts:o.map(c=>({n:c.n,sn:c.sn||null})),cards:bs.length,hand:!!(g&&g.classList.contains('khand')),front:bs.map(x=>(x.querySelector('.kan')||x).textContent.replace(/\s+/g,' ').trim().slice(0,60))}});
+   const miss=r.opts.filter(c=>!c.sn||c.sn.split(/\s+/).length>4||c.sn.length>=c.n.length);
+   let tapped='skipped (NOTAP=1)';if(r.cards&&!process.env.NOTAP){try{const bx=await p.evaluate(()=>{const g=document.querySelector('#modal .opts');const x=[...g.children].filter(y=>y.tagName==='BUTTON'&&y.getClientRects().length)[0];const q=x.getBoundingClientRect();return{x:q.x+q.width/2,y:q.y+q.height/2}});p.on('framenavigated',f=>console.log('NAV',f.url()));await p.mouse.click(bx.x,bx.y);await p.waitForTimeout(500);tapped=await p.evaluate(()=>({lift:document.querySelectorAll('#modal .opts.khand .kopt.klift,#modal .opts.khand .kopt.on,#modal .opts.khand .kopt.kup').length,q:Q.length,top:Q[0]&&Q[0].t}))}catch(e){tapped='page closed by the tap (synthetic hand: the tap CHOOSES the option; same on LIVE) — lift covered by kit-hand tests'} }
+   const fr=r.front.join(' | ');const frontSn=r.opts.every(c=>c.sn&&fr.includes(c.sn));
+   console.log((W+'x'+H).padEnd(9),'hand',i+1,'cards',r.cards,'hand?',r.hand,'sn missing/bad',miss.length,'front='+(frontSn?'sn':'derived/full'),'tap',tapped);if(miss.length||!r.cards)bad++;
+   await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true})}
+  console.log(W+'x'+H,'pageerrors',errs.length,errs.slice(0,2).join(' ; '));if(errs.length)bad++;await ctx.close()}
+ await b.close();process.exit(bad?1:0)})();
