@@ -50,13 +50,17 @@ const T=[
  await fresh();
  /* 1. table */
  const out=await p.evaluate(T=>{const snap=JSON.stringify(ser());const R=[];
-  for(const [h,f,al,k,site] of T){deser(JSON.parse(snap));Q.length=0;S.dead=false;S.lvEp=null;if(S.kc)S.kc.inPal=1;
+  const ecOf=()=>{const e=S.ecEp;if(!e)return null;const MID=typeof LPV_MID!=="undefined"?Object.values(LPV_MID).flat():[];return {k:e.k,kind:e.kind,ti:e.ti,dir:e.dir,dirOk:!!(BAL.endc&&BAL.endc.dir&&BAL.endc.dir[e.dir]),mid:MID.length,lpvLine:MID.some(l=>l&&(s=>s.length>=12&&e.txt.includes(s))(String(l).split(/\{[mt]\}/).sort((a,b)=>b.length-a.length)[0].trim().slice(0,24)))}};
+  for(const [h,f,al,k,site] of T){deser(JSON.parse(snap));Q.length=0;S.dead=false;S.lvEp=null;S.ecEp=null;if(S.kc)S.kc.inPal=1;
    const m=(S.men||[]).find(x=>x.rw==="vương gia"),th=(S.men||[]).find(x=>x.rw==="thị vệ");
    const fate=f.replace("{m}",m.name).replace("{t}",th.name),t=`${S.name} ${fate}.`;
-   over(h,t,fate,al);const html=(Q[0]&&Q[0].h)||"";R.push({site,k,got:S.lvEp?S.lvEp.k:"",dead:!!S.dead,card:!!(Q[0]&&Q[0].kend),after:/kend-after/.test(html)&&/Về sau/.test(html),ep:S.lvEp,partner:S.lvEp&&S.lvEp.m,want:/\{[mt]\}/.test(f)?(f.includes("{m}")?m.name:th.name):""})}
+   over(h,t,fate,al);const html=(Q[0]&&Q[0].h)||"";R.push({site,k,got:S.lvEp?S.lvEp.k:"",dead:!!S.dead,card:!!(Q[0]&&Q[0].kend),after:/kend-after/.test(html)&&/Về sau/.test(html),ep:S.lvEp,partner:S.lvEp&&S.lvEp.m,ec:ecOf(),want:/\{[mt]\}/.test(f)?(f.includes("{m}")?m.name:th.name):""})}
   deser(JSON.parse(snap));Q.length=0;return R},T);
  for(const r of out){ok(r.dead&&r.card,`${r.site}: life ends on the «Kiếp này» end card`,r);
-  ok(r.got===r.k&&r.after===!!r.k,`${r.site}: «Về sau» ${r.k?`kind ${r.k}`:"absent (inside the palace / death)"}`,{got:r.got,after:r.after});
+  /* LE-4 test-only (FOREMAN E2 ruling 02/12 ~14:16Z, stale test vs N22 A): the jleave epilogue is checked by its own kind (S.lvEp); an ending jleave does not write
+     now carries the N22 end-card passage (jendcard endEpiFor, k "endc") — accepted only as THAT passage: a BAL.endc.dir direction and no LPV_MID line */
+  const ecOk=x=>!!(x&&x.k==="endc"&&x.dirOk&&x.mid>0&&!x.lpvLine);
+  ok(r.got===r.k&&(r.k?r.after:(!r.after||ecOk(r.ec))),`${r.site}: «Về sau» ${r.k?`kind ${r.k}`:"jleave epilogue absent (inside the palace / death); end-card passage only from BAL.endc.dir"}`,{got:r.got,after:r.after,ec:r.ec});
   if(r.k&&r.ep){const e=r.ep;ok(e.age>0&&e.cl&&e.txt.length>40&&/Năm \d+ tuổi/.test(e.txt),`${r.site}: states age at death, cause, children`,e);
    if(r.want)ok(r.partner===r.want&&e.net.length===3,`${r.site}: partner = the real man, with his 3 real nết`,{p:r.partner,net:e.net})}}
  /* 2. real paths */
@@ -128,8 +132,8 @@ const T=[
    if(S&&!S.srv&&!(typeof isSrv==="function"&&isSrv())&&kcOk(S.origin.k)){if(!S.kc){kcInit();Q.length=0}break}}
   if(!(S&&S.kc&&!S.kc.inPal))return{err:"no tiểu thư life in 80 starts",o:S&&S.origin&&S.origin.k};
   R.lv=S.kc.lv;const snap=JSON.stringify(ser());
-  const run=(lab,f,old)=>{deser(JSON.parse(snap));Q.length=0;S.dead=false;S.lvEp=null;if(old)delete S.kc.lv;let e=null;try{f()}catch(er){e=er.message}
-   const c=Q.find(m=>m&&m.kend),h=(c&&c.h)||"";R.rows.push({lab,e,dead:!!S.dead,fate:S.fate,ep:S.lvEp,after:/Về sau/.test(h),chet:/Chết vì|Mệnh tận/.test(h),pal:S.lvEp?LPV_PAL.test(S.lvEp.txt):false})};
+  const run=(lab,f,old)=>{deser(JSON.parse(snap));Q.length=0;S.dead=false;S.lvEp=null;S.ecEp=null;if(old)delete S.kc.lv;let e=null;try{f()}catch(er){e=er.message}
+   const c=Q.find(m=>m&&m.kend),h=(c&&c.h)||"";const E=S.ecEp,MID=typeof LPV_MID!=="undefined"?Object.values(LPV_MID).flat():[];R.rows.push({lab,e,dead:!!S.dead,fate:S.fate,ep:S.lvEp,after:/Về sau/.test(h),ec:E?{k:E.k,kind:E.kind,dir:E.dir,dirOk:!!(BAL.endc&&BAL.endc.dir&&BAL.endc.dir[E.dir]),mid:MID.length,lpvLine:MID.some(l=>l&&(s=>s.length>=12&&E.txt.includes(s))(String(l).split(/\{[mt]\}/).sort((a,b)=>b.length-a.length)[0].trim().slice(0,24)))}:null,chet:/Chết vì|Mệnh tận/.test(h),pal:S.lvEp?LPV_PAL.test(S.lvEp.txt):false})};
   const opt=(i)=>{const d=kcTraveD();R.n=d.o.map(o=>o.n);d.o[i].go()};
   run("gả",()=>opt(0));R.suit=S.kc.suit&&S.kc.suit[0]&&S.kc.suit[0].n;
   run("dạy chữ (Tài 70)",()=>{S.tai=70;opt(1)});
@@ -148,7 +152,7 @@ const T=[
   const h=by("✦ hòa thân");ok(h.dead&&h.after&&h.ep&&h.ep.k==="hoa"&&!h.pal,'Trả thẻ bài · ✦ hòa thân: ending + «Về sau» hoa',h);
   const dt=by("gả · đa tình thám hoa"),chg=by("gả · một lòng thám hoa");
   ok(dt.fate==="Vợ quan thanh liêm"&&dt.ep&&dt.ep.cls==="datinh"&&!/thương nàng suốt đời/.test(kc.dt)&&chg.ep&&chg.ep.cls==="chung"&&/thương nàng suốt đời/.test(kc.ch),'Trả thẻ bài · the fixed «chồng thương nàng suốt đời» line follows HIS real nết (kept for một lòng, cut for đa tình)',{dt:dt.ep&&dt.ep.cls,ch:chg.ep&&chg.ep.cls,f:dt.fate});
-  const o=by("old save: gả");ok(o.dead&&!o.ep&&!o.after,'Trả thẻ bài · OLD save (no S.kc.lv): today\'s card, no «Về sau»',o);
+  const o=by("old save: gả");ok(o.dead&&!o.ep&&(!o.after||!!(o.ec&&o.ec.k==="endc"&&o.ec.dirOk&&o.ec.mid>0&&!o.ec.lpvLine)),'Trả thẻ bài · OLD save (no S.kc.lv): today\'s card, no jleave «Về sau» (end-card passage only from BAL.endc.dir)',o);
   const n=by("no tablet returned (home road ending before Điện tuyển)");ok(n.dead&&!n.ep,'home-road ending before any returned tablet: unchanged (no «Về sau»)',n)}
  /* 6. FORCED-REMOVAL SEVERITY (MAIN 118 06:16Z P1/P2/P3; table «STEP 1b» in reports/leave-palace.md) */
  await fresh();
