@@ -11,7 +11,7 @@
    Verdict per case: CONFORMS · MIXED (template frame, but hand-made blocks inside: .kpraw with non-kit classes, inline grid/flex/absolute
    layouts, a second picture) · CUSTOM (not a kit panel at all). Exit 1 when any case is MIXED / CUSTOM, or a float sits over the tabs.
    usage: node dev/test/kit-conform.js <url> <out.json> [WxH,...] [maxPend]   (default 755x1000; maxPend 0 = all) */
-const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const fs=require('fs');const [,,URL,OUT,SIZES,MAXP]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const fs=require('fs');const [,,URL,OUT,SIZES,MAXP]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));const PO=require('./lib/pend-open');const COV={},COVBAD=[];/* JOB 7 (B-KIT-PK-5 TICKET): main-life PEND cards opened the real way + counted (lib/pend-open.js) */
 /* kit block classes allowed inside .kpmain (KIT §9 / §51 / §46 / §49 / §52 / §58 / §70 / §72) */
 const KIT_BLOCK=/^(kfacts|kfact|kb|kpkb|kpsec|kpst|kpnote|ktiers|kchips|kchip|kpfaces|faces|kpl|kmlist|krel3|krelt|kreltab|kitrows|kidet|kchecks|kchk|kpidn|kpidt|kstgrid|kpick|kmc|kmc-[a-z]+|kinv[a-z]*|kshg|kshop|kgift[a-z]*|kip[a-z]*|kev[a-z]*|kintel|kevid|kthreat|kwhy|kodm|ktile[s]?|kexam[a-z]*|kpromo[a-z]*|kflip[a-z]*|ksub|kpkf|kbullets|kpicks|kslot[a-z]*|ksl[a-z]*|kpets?|kpet[a-z]*)$/;
 const VPS=(SIZES||'755x1000').split(',');
@@ -26,6 +26,9 @@ const VPS=(SIZES||'755x1000').split(',');
   await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();try{localStorage.clear()}catch(e){}SLOT=3;document.getElementById('title').hidden=true;for(let i=0;i<60;i++){try{nlNew()}catch(e){}start();if(!isSrv())break}});
   /* start() hands S over asynchronously (measured 1.2-2 s; the 'S undefined' crash of emotion-acts): wait for S itself, then re-roll a servant life (was 15 x 400 ms timers) */
   for(let i=0;i<15;i++){await p.waitForFunction(()=>typeof S!=='undefined'&&!!S&&!!S.name,null,{timeout:30000});const srv=await p.evaluate(()=>{const s=isSrv();if(s)try{nlNew()}catch(e){}start();return s});if(!srv)break}
+  /* JOB 7: a main life opens on its new-day host #dawn (+ life cover, first cards); while it is on screen jdayq holds EVERY card (dqDawn) → #modal stays hidden and
+     every case below read «nothing». A player taps the opening away first (lib/pend-open clearOpen), never a host removed by hand */
+  const co=await PO.clearOpen(p);COV[sz]={open:co};if(co.left)errs.push('main-life opening not cleared: '+co.left);
   await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true;try{S.inv.push({k:"tramngoc",from:"me"})}catch(e){}tab='act';render()});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));/* render is synchronous; 2 frames instead of 1.2 s */
   const res={};
   const check=async(name)=>{if(process.env.KC_V)console.log('..',name,await p.evaluate(()=>{const w=window.__kcwhy;window.__kcwhy='';return w||''}));await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));/* dialogs are written synchronously (reducedMotion); 2 frames instead of 450 ms */const r=await p.evaluate(KB=>{const KIT_BLOCK=new RegExp(KB);const kf=document.getElementById('kidfl');const M=kf||document.getElementById('modal');if(!M||(!kf&&M.hidden))return null;const d=M.querySelector('.dlg');if(!d)return{v:'CUSTOM',why:['no .dlg']};
@@ -94,15 +97,18 @@ const VPS=(SIZES||'755x1000').split(',');
   await run('coop-lobby',()=>{Q.length=0;document.getElementById('modal').hidden=true;showTitle();setTimeout(()=>{const b=document.querySelector('#modal .kco,#modal [data-coop],#modal [data-tgo=coop]');if(b)b.click()},300)});
   await p.evaluate(()=>{try{document.getElementById('title').hidden=true}catch(e){}Q.length=0;document.getElementById('modal').hidden=true;render()});
   /* every PEND event dialog */
-  const ids=await p.evaluate(()=>Object.keys(PEND));let n=0;
+  {const c=await PO.clearOpen(p,30000);if(c.left)errs.push('before PEND: screen not cleared: '+c.left)}/* JOB 7: the panel cases leave layers (a kit reveal «Nhận» …): a player taps them away */
+  const ids=await p.evaluate(()=>Object.keys(PEND));let n=0;const PL=[];
   for(const id of ids){if(+MAXP&&n>=+MAXP)break;
-   const ok=await p.evaluate(id=>{const v=liveRivals(true)[0];const iix=S.inv.findIndex(e=>e&&e.k==="tramngoc");for(const pp of [{v:v&&v.id,ix:iix},{ix:iix},{v:v&&v.id},{}]){let d=null;try{d=PEND[id](Object.assign({},pp))}catch(e){d=null}if(!d||!(d.o||d.t))continue;try{Q.length=0;pushDil(mkP(id,pp),id);showModal();if(Q.length)return true}catch(e){}}return false},id);
-   if(ok){n++;await check('PEND:'+id)}}
+   const r=await PO.openShown(p,id=>{const v=liveRivals(true)[0];const iix=S.inv.findIndex(e=>e&&e.k==="tramngoc");for(const pp of [{v:v&&v.id,ix:iix},{ix:iix},{v:v&&v.id},{}]){let d=null;try{d=PEND[id](Object.assign({},pp))}catch(e){d=null}if(!d||!(d.o||d.t))continue;try{Q.length=0;pushDil(mkP(id,pp),id);showModal();if(Q.length)return true}catch(e){}}return false},id);PL.push([id,r]);
+   if(r==='shown'){n++;await check('PEND:'+id)}else if(r!=='none')await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true})}
+  {const t=PO.tally(PL);COV[sz].main=t;console.log(sz,`MAIN-LIFE PEND: shown ${t.shown} · held ${t.held} · encounter scene ${t.scene} · ring ${t.ring} · dropped ${t.dropped} · not buildable ${t.none}`+(t.otherIds.length?' · not a frame: '+t.otherIds.join(' | '):'')+(t.held?' · HELD (harness did not reach them): '+t.heldIds.slice(0,8).join(' | '):''))}
   /* servant road: a servant life, its PEND dialogs */
   const srvOk=await p.evaluate(()=>{for(let i=0;i<120;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(typeof isSrv==='function'&&isSrv())return true}return false});
-  if(srvOk){await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true;render()});let m=0;
-   for(const id of ids){if(m>=+(process.env.KC_SRV||25))break;const ok=await p.evaluate(id=>{for(const pp of [{},{v:(liveRivals(true)[0]||{}).id}]){let d=null;try{d=PEND[id](Object.assign({},pp))}catch(e){d=null}if(!d||!(d.o||d.t))continue;try{Q.length=0;pushDil(mkP(id,pp),id);showModal();if(Q.length)return true}catch(e){}}return false},id);
-    if(ok){m++;await check('SRV:'+id)}}}
+  if(srvOk){await PO.clearOpen(p,30000);await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true;render()});let m=0;const SL=[];
+   for(const id of ids){if(m>=+(process.env.KC_SRV||25))break;const r=await PO.openShown(p,id=>{for(const pp of [{},{v:(liveRivals(true)[0]||{}).id}]){let d=null;try{d=PEND[id](Object.assign({},pp))}catch(e){d=null}if(!d||!(d.o||d.t))continue;try{Q.length=0;pushDil(mkP(id,pp),id);showModal();if(Q.length)return true}catch(e){}}return false},id);SL.push([id,r]);
+    if(r==='shown'){m++;await check('SRV:'+id)}else if(r!=='none')await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true})}
+   {const t=PO.tally(SL);COV[sz].srv=t;console.log(sz,`SERVANT PEND: shown ${t.shown} · held ${t.held}`)}}
   /* MULTI-PAGE EVENTS (owner 16/11 07:37Z, OD:L963): ONE event = ONE frame size for all its pages / steps; a person pop-up outside #modal (tutorial coach, tip) is the
      kitPersonDlg template (full-body figure left, picture right top, buttons bottom). Fails when the 4 intro pages (or the spotlight steps) differ in size. */
   const tourFails=[];
@@ -128,8 +134,9 @@ const VPS=(SIZES||'755x1000').split(',');
   let retired=[];try{const h=await (await p.request.get(URL)).text();retired=['EL.id="kctm"','el.id="kgoalst"'].filter(x=>h.includes(x))}catch(e){errs.push('retired check: '+String(e.message).slice(0,80))}
   retired.forEach(x=>floats.push('retired float in code: '+x));
   const cnt={};Object.values(res).forEach(r=>cnt[r.v]=(cnt[r.v]||0)+1);
-  R[sz]={count:cnt,floats,res,errs};if((cnt.MIXED||0)+(cnt.CUSTOM||0)+floats.length)bad++;
+  {const t=(COV[sz]||{}).main;if(!t||t.held||!t.shown){COVBAD.push(sz+': main-life PEND '+(t?`shown ${t.shown} held ${t.held}`:'not run'));console.log(sz,'COVERAGE FAIL: main-life PEND cards not measured (held / none shown) — never a silent PASS')}}
+  R[sz]={count:cnt,floats,res,errs,cov:COV[sz]};if((cnt.MIXED||0)+(cnt.CUSTOM||0)+floats.length)bad++;
   console.log(sz,JSON.stringify(cnt),'floats:',floats.join(',')||'none');
   Object.entries(res).filter(([k,r])=>/MIXED|CUSTOM/.test(r.v)).forEach(([k,r])=>console.log('  ',r.v,k,r.tpl||'',r.why.join(' | ')));
   await ctx.close()}catch(e){console.log(sz,'CRASH',String(e.message).slice(0,80));R[sz]={crash:String(e.message).slice(0,200)};bad++}}
- fs.writeFileSync(OUT,JSON.stringify(R,null,1));await b.close();process.exit(bad?1:0)})().catch(e=>{console.error(e);process.exit(1)});
+ if(COVBAD.length)console.log('KIT-CONFORM COVERAGE FAIL · '+COVBAD.join(' · '));fs.writeFileSync(OUT,JSON.stringify(R,null,1));await b.close();process.exit(bad||COVBAD.length?1:0)})().catch(e=>{console.error(e);process.exit(1)});
