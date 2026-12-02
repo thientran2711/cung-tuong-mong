@@ -51,3 +51,17 @@ Cause chain: (1) the tap-target list knew only .opts>button / #mb rows / #mclose
 | LIVE 0f13127a, new test | 144 | 1 (choice/3opt iPad 1180x820 5/6) | reaches all 24 rows |
 | review/kit-lost-tap-reaim d41c5b0b, new test | 144 | 0 | all 24 rows 6/6 |
 So the re-aimed test now shows the d41c5b0b fix is real (LIVE loses 1 tap on the iPad hand, the fix 0).
+
+## JOB 2 — batch 1 = review/test-newlife-batch1 (on afd0e999, test-only): the 4 never-reach-checks tests on the shared pass
+A/B on LIVE 0f13127a (Fold 755x1000 / iPad 1180x820), before = own copy, after = lib/roulette passNewLifePopups + assertIdle:
+| file | before | after |
+|---|---|---|
+| word-clear-wit.js | 19/24 FAIL both (identity card left over the pop-up) | 35/35 PASS both (its context had no hasTouch: taps did not land → now touch like a player) |
+| modal-open-buoi.js | stuck forever on opening card selxD, cap | Fold ALL PASS (95 s); iPad reaches checks, FAIL 1 (orphan-NLP life) + slow (463 s): finding for its owner, not the pass |
+| tutorial.js | «tour did not start» (Q = «Ngày thứ nhất — Nhập cung») | REACHES the tour scan (steps 1…12 measured, both devices); then crashes at tutorial.js:32 (`card` null → `.x`) on a step with no card: a separate test-vs-LIVE tour fault, not fixed here |
+| temper-perception.js | gate cases ok false (i:-1) FAIL 2 | UNCHANGED FAIL 2 both: shared pass is called after its real-tap start, still i:-1 → its failure is not the opening card; needs its owner / a look at why no option is found. NOT claimed fixed |
+Boot helpers: lib/boot-life.js bootLife/__lifeStart (sync start, no popups) vs passNewLifePopups (the player's popup path) are two different needs; law 11 end state = ONE module entry `newLife(page,{via:'player'|'sync'})` delegating to both — NOT yet written (next).
+Still to scan: ~9 own-start tests; 66 coop-lobby tests (check wrangler here via reports/b-coop-thing.md, else «scan blocked: wrangler»).
+
+## HANDOVER (B-NEWLIFE-1 ~context near the roll line)
+Done: JOB 1 (PASS, afd0e999), JOB 3 (787be39f → B-RV-13), JOB 2 batch 1 (review/test-newlife-batch1, RV READY below), scan part 1. Next worker: (1) review of batch 1; (2) temper-perception root cause; (3) newLife entry unifying boot-life + passNewLifePopups; (4) scan the remaining ~9 own-start + wrangler check for 66 coop; (5) batches 2+ on top of afd0e999, A/B LIVE each, never weaken. Scratch drivers were in /home/user/wt/out (not in git): drive.sh runs `name|cmd` lines against LIVE on :8801 for Fold+iPad.
