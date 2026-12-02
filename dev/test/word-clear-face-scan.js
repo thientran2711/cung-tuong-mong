@@ -1,13 +1,13 @@
 /* usage: BOOTS=4 node dev/test/word-clear-face-scan.js [dev/index.html] — report only (law 11 before/after table of door faces) */
 /* WORD-CLEAR-2 family scan (law 11): every KEEP / TIER door face on every person card, before (old face) vs after (ONE.face), + hidden member costs */
-const {chromium}=require('./lib/dlgs-off').pw('off');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const {newLife,assertIdle}=require('./lib/roulette');const {chromium}=require('./lib/dlgs-off').pw('off');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:755,height:1000}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());await p.goto("file://"+require('path').resolve(process.argv[2]||require('path').join(__dirname,'..','index.html')));
  for(let i=0;i<300;i++){if(await p.evaluate(()=>typeof start==='function'&&!!window.__ctmBuilt).catch(()=>false))break;await sleep(300)}
  const all={};
  for(let boot=0;boot<(+process.env.BOOTS||4);boot++){
  await p.evaluate(()=>{window.__bot=1;localStorage.clear();SLOT=4;document.getElementById('title').hidden=true;start();quiet=false});
- for(let k=0;k<12;k++){const n=await p.evaluate(()=>{const M=document.getElementById('modal');if(M.hidden||!Q.length)return 0;const B=[...M.querySelectorAll('button')].filter(b=>/Nhận thân phận|Vào cung ngay|Tiếp|Đóng|Thôi|Được/.test(b.textContent));if(B[0]){B[0].click();return 1}return 2});if(!n)break;await sleep(700)}
+ assertIdle(await newLife(p,{via:'player'}),'word-clear-face-scan');/* B-NEWLIFE-3: the ONE new-life entry (lib/roulette), was an own 12-round popup loop */
  const R=await p.evaluate(()=>{Q.length=0;try{covSaw=()=>["x"]}catch(e){}S.bac=2000;const out={};let PL=[];try{PL=(places()||[]).map(x=>x.k)}catch(e){}
   const T=h=>String(h||"").replace(/<\/span>/g," ").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
   for(const pl of ["home"].concat(PL)){try{goTo(pl)}catch(e){continue}try{render()}catch(e){}const P=curPeople()||[];

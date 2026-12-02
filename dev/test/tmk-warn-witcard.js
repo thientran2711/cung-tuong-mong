@@ -5,7 +5,7 @@
    Bại), vừa the bạc + Đức paid only when she accepts (written under Thành). Every number = the BAL value through the kit marks (no typed number).
    Reads the PLAQUE ROWS in the DOM (not x, not the hint string). Real game functions; only covSaw is stubbed (her maid saw a deed).
    usage: node dev/test/tmk-warn-witcard.js [index.html] [WxH]   MUTATE=oldhint (the pre-fix covHint) | nokem (kit: «nhưng» back into Bại) → must FAIL */
-const WW=require('./lib/witwait');const {chromium}=require('./lib/dlgs-off').pw('off')/* card / scan test: side-line scenes off (lib/dlgs-off) */;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const WW=require('./lib/witwait');const {newLife,assertIdle}=require('./lib/roulette');const {chromium}=require('./lib/dlgs-off').pw('off')/* card / scan test: side-line scenes off (lib/dlgs-off) */;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const A=process.argv[2]||require('path').join(__dirname,'..','index.html');const URL=/^(file|https?):/.test(A)?A:'file://'+require('path').resolve(A);const MUT=process.env.MUTATE||"";
 const [W,H]=(process.argv[3]||'755x1000').split('x').map(Number);
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:W,height:H}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
@@ -13,7 +13,7 @@ const [W,H]=(process.argv[3]||'755x1000').split('x').map(Number);
  await p.goto(URL,{waitUntil:'domcontentloaded'});for(let i=0;i<300;i++){if(await p.evaluate(()=>typeof start==='function'&&!!window.__ctmBuilt).catch(()=>false))break;await sleep(300)}
  let who=null;for(let boot=0;boot<8&&!who;boot++){
  await p.evaluate(()=>{window.__bot=1;localStorage.clear();SLOT=4;document.getElementById('title').hidden=true;start();quiet=false});
- for(let k=0;k<12;k++){const n=await p.evaluate(()=>{const M=document.getElementById('modal');if(M.hidden||!Q.length)return 0;const B=[...M.querySelectorAll('button')].filter(b=>/Nhận thân phận|Vào cung ngay|Tiếp|Đóng|Thôi|Được/.test(b.textContent));if(B[0]){B[0].click();return 1}return 2});if(!n)break;await sleep(700)}
+ assertIdle(await newLife(p,{via:'player'}),'tmk-warn-witcard');/* B-NEWLIFE-3: the ONE new-life entry (lib/roulette), was an own 12-round popup loop */
  await WW.settle(p);
  who=await p.evaluate((MUT)=>{try{Q.length=0;document.getElementById('modal').hidden=true;covSaw=()=>["x"];
   if(MUT==="oldhint")covHint=function(x,id){const wn=covWho(covPerson(id))||"người ấy";if(x==="nhe")return `${wn} sợ hãi, câm lặng; nhưng mang tiếng thất đức (chút ít); hỏng thì ${wn} càng ghét ta`;if(x==="vua")return `${wn} nhận ${covWitBac(S,id)} lượng bạc, câm lặng; nhưng mang tiếng thất đức (chút ít); hỏng thì ${wn} từ chối, ta không mất bạc`;return `${wn} không còn trên đời; nhưng mang tiếng thất đức (nhiều); hỏng thì bị lộ: mất thể diện (nhiều), ${wn} biết kẻ chủ mưu`};
