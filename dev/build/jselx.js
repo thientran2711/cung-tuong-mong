@@ -126,7 +126,7 @@ function selxNpcStayP(x,L){const C=BAL.selx.stayCn,N=C&&C.npc;if(!N)return 0;con
  const p=N.base+((x.v.r0|0)===0?N.low:0)+(cut!=null&&cut-x.sc<=N.nearPh?N.near:0)+((N.tr||{})[x.v.trait]||0);return Math.max(N.min,Math.min(N.max,p))}
 function selxNpcStay(x,L){const C=BAL.selx.stayCn;if(!C||!C.on||!C.npc||typeof mkServ!=="function"||typeof roomFor==="function"&&!roomFor("maid"))return null;
  if(!roll(selxNpcStayP(x,L)))return null;
- const s=mkServ("maid");s.name=x.v.name;if(x.v.age)s.age=x.v.age;s.tuNu=1;s.from="selx";
+ const s=mkServ("maid");s.name=x.v.name;if(x.v.age)s.age=x.v.age;s.tuNu=1;s.from="selx";s.org="tú nữ bị ban hoa, xin ở lại cung"/* RV-E2-79 (law 6b): her own story in the Nội vụ phủ list (j29 hireOpts), never a random servant origin (servMeta) */;
  const M=liveRivals(true).filter(m=>m&&m.alive!==false&&!m.out&&(m.rank|0)<=C.npc.maxRk&&(()=>{try{if(!m.staff)m.staff=[];return hhHas(m)[0]<capOf(m)[0]}catch(e){return false}})());
  if(M.length){const m=pick(M);m.staff.push(s);try{log(`${x.v.name} bị ban hoa, xin ở lại cung làm cung nữ, vào hầu ${rkName(m)} ${m.name}.`)}catch(e){}return{cn:1,sid:s.sid,mid:m.id}}
  if(typeof npool==="function"){s.kept=1;s.keptT=S.turn;npool().maid.push(s);try{log(`${x.v.name} bị ban hoa, xin ở lại cung làm cung nữ, chờ Nội vụ phủ chia về một cung.`)}catch(e){}return{cn:1,sid:s.sid,pool:1}}
