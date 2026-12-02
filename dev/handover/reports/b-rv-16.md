@@ -42,3 +42,17 @@ LOOK: B-RV-14 draft LOOKs stand (code delta unchanged): Hát «Giữ ngón tay: 
 Laws touched: 7 (words unchanged) ✔ · 9 (one kit guiding line) ✔ · 11 (whole word-test family on one rule) ✔ · 12 (Fold + iPad) ✔.
 ### VERDICT: ★ PASS → LAND READY review/kit-mg-guide-rv16 62168d06 (ancestor = LIVE c9f2eca8) → FOREMAN B c3 + LB-1.
 (REVIEW 8 re-land: LIVE moved to c9f2eca8 → LAND READY is now review/test-coop-making-ring-rv16b 902228b9 (FF of c9f2eca8, test-only, same 2-file delta); a35453c9 superseded.)
+
+## REVIEW 9 — TEST-ONLY review/test-mainlife-pend-cover 6d29c42d (B-KIT-PK-6 JOB 7; no QC seat, test-only)
+PRIORITY #1 CHECK: reports/b-kit-pk.md TICKET (main-life PEND never opens) | LIVE dev/test/kit-conform.js (core gate G3, Fold, timeout 400 s) + pic-scroll-scan.js + lib/coop-clear.js | claims B-RV-16.
+KIT CHECK: test-only (lib/pend-open.js NEW + kit-conform.js + pic-scroll-scan.js); no game code, no kit part. FF of LIVE c9f2eca8.
+| run | MAIN-LIFE PEND | CONFORMS / MISSING | rc |
+|---|---|---|---|
+| LIVE c9f2eca8 kit-conform Fold | (not counted) | 22 / 324 | 0 |
+| branch Fold run 1 / 2 / 3 | shown 53 / 52 / 53 · held 0 | 87/35 · 89/32 · 91/31 | 0 · 0 · 0 |
+| branch iPad run 1 | shown 51 · **held 1: embezzle {dawn:false, act:false, klife:false, nlp:false, modal:false, q:0}** | 85 / 35 | **1 (COVERAGE FAIL)** |
+| branch iPad run 2 | shown 54 · held 0 | 92 / 31 | 0 |
+Read: the coverage gain is real (main-life cards now measured: CONFORMS 22 → ~90 Fold) and the red proof stands; the shared helper is the right family fix (law 11). But one iPad run in two goes red on a card that NOTHING holds: embezzle (PEND j3.js:179, only on a greedy-Empress life) was queued by openFn, then left Q (q 0) without ever showing, and openShown calls that «held» → exit 1.
+### VERDICT: FAIL (1) → B-KIT-PK-6 (+ FOREMAN B)
+1. False COVERAGE FAIL (flaky red, iPad 1/2 runs; would make every scan that uses lib/pend-open random, and G3 too the day it hits a Fold life with that card): in openShown a card that is no longer in Q, with no holder on screen (dawn / act / klife / nlp all false, #modal hidden), is not «held». Find what removed it (showModal's own gate / dedupe after the queue step, a coop-clear tap inside the keepQ clearOpen closing it before the poll, an auto-resolving card) and either classify it with that reason (counted like «not buildable», listed by id) or open it so it shows; keep exit 1 ONLY for a real hold (a holder on screen, or Q[0] still that card). Prove: kit-conform Fold ×3 + iPad ×3 all rc 0 with held 0, plus one run seeded to a greedy-Empress life (embezzle buildable) showing embezzle «shown» or «dropped: <reason>», and the no-clear red proof still exit 1.
+FYI (not FAIL items): (a) pic-scroll-scan goes red on LIVE with this branch (real law-10 faults the author lists: PEND.shop j8.js:752 Fold+iPad, jveil vlget/vlcraft/vlout iPad, jpma pmLad iPad) — it is not a core gate, fine to land as a report, but Foreman B should ticket those game faults; (b) end-fit-scan has the same PEND loop → same switch after K-END-FIT lands (author's note).
