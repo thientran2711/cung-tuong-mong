@@ -1325,3 +1325,4 @@ W8 coop thin-g re-land + N14 coop part H (MAIN SPLIT 01:55Z) | review/coop-thin-
 - (02/12 ~05:15Z) CLAIM B: KIT-MG-BACK (LIVE mg-back test FAIL 2/12, mini-game family) | review/kit-mg-back | B-FRAME-1 session_01N1tNP2jzNVEfipFVz2v8bN | QUEUED (after frame-ratio RV)
 - (02/12 ~05:17Z) CLAIM B: B-KIT-ROWS-19 (kit keeper) = session_01N1tNP4R6Nz84zdXTcupSTS (opus) | card r8 + KPPB-2 + K-LOST-TAP + keeper OKs | RUNNING. B-KIT-ROWS-18 session_01N1tNP3eSGnsWNeZzeHmCQw ROLLED / ARCHIVED.
 - (02/12 ~05:18Z) CLAIM B: B-KIT-PK-4 = session_01N1tNP2Msr44o95BAdjgDCL (opus) | K-END-FIT review/kit-end-fit + KIT-MG-BACK review/kit-mg-back | RUNNING. B-KIT-PK-3 session_01N1tNP6PVw1pKpFAWDY7sRP ROLLED / ARCHIVED. KIT-MG-BACK owner B-FRAME-1 → B-KIT-PK-4.
+- (02/12 ~05:22Z) CLAIM B: B-RING-2 = session_01N1tNP2KwkgzDTczZz86jw8 (opus) | review/kit-ring-all (QC FAIL: ring band covers modal controls) | RUNNING.
