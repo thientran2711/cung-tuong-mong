@@ -185,3 +185,72 @@ maid names + Hoàng hậu với X same on both seats» (onlyA 4:Thúy Lũ:-9 / o
 → r5 is NOT RV-clean until an A/B: SEAT 3 FIRST runs coop-e2e (COOP_B_BANHOA=1 COOP_B_ORIGIN=tt, local worker from each tree) on LIVE 3046dde8 vs r5 ×2
 interleaved. N14 touches only jbal/jbal2/jmgid (own-hand offset) + tests — a staff.spyFor world split is unlikely to come from it, but unproven. Logs:
 /home/user/wt/e2e-r5.log, /home/user/wt/e2e-r5b.log (container-local).
+
+## SEAT 3 — B-COOP-N14-3 = session_01N1tNP3FtwuFAK4Rjxnxv1H (opus); START_CTX ≈ 5 % of 1M (get_session reads 0; estimate) → roll at 45 %, ceiling 60 %; depth 7 (limit 8)
+PRIORITY #1 CHECK ('figPick f88Draw rnd67 agLzRun k61Table'): OD 0 | ledger 0 | main 0 new | review/* review/coop-seed3-drift a9559f2e (seat 2 WIP, reused: probe wait + tracer) | claims = this seat (Foreman B c6 → c7 session_01N1tNP2L8uvGXQ9qNqjQPxz).
+KIT CHECK: reuses no UI part — no render / kit code changed (game RNG plumbing + tests).
+LAWS TOUCHED: 1 (both seats roll one life from one seed), 4 (no BAL key added/changed; one-core-guard PASS), 6 (one world for both players), 11 (whole-family scan below), 12 (e2e = Fold host + iPad guest), 13.
+
+### JOB 1 — N14 r5 6daf32a0: coop-e2e A/B vs LIVE 3046dde8, INTERLEAVED (COOP_B_BANHOA=1 COOP_B_ORIGIN=tt; local wrangler dev workers :8799 LIVE tree / :8798 r5 tree, coop/worker identical)
+| run (order) | LIVE 3046dde8 | r5 6daf32a0 | seed3-drift-r2 409dcdea (= r5 + fix) |
+|---|---|---|---|
+| 1 | 143/143 | 142/143 FAIL «after rejoin: the same world on both seats» R#1.spc.rel:me A=0 B=-0.003 | — |
+| 2 | 143/143 | 143/143 | — |
+| 3 | 143/143 | 143/143 | 142/143 FAIL «after week 3: the same world on both seats» R#8.emoH.* (feeling causes order) |
+| 4 | 142/143 FAIL «week after rebirth advances» (A «Chờ hảo hữu…», sent 3) | 143/143 | 143/143 |
+Seat 2's three r5 FAILs (R#1.staff.#s2.spyFor, R10RV maid names, #next heal) did NOT recur in 4 r5 runs; every red row is a different record each run.
+VERDICT: PRE-EXISTING LIVE flake family, not N14. «same world on both seats (coop-host-lag family)» + «week after rebirth advances» are documented LIVE-own flaky
+rows (reports/rv-163k.md L36/L46 «LIVE-own flaky fail», coop-qcard.md L42 PRE-EXISTING, night-ledger.md, charge-trinh-punish-review.md, robot10-E-fixer.md), and LIVE
+failed one row of that family in this same interleaved run (run 4). N14's diff touches only jbal/jbal2/jmgid (own-hand offset) + tests — no co-op sync / merge path.
+→ r5 6daf32a0 RV READY to RV-15 (gates of r4/r5 rows above stand: cal-p2c 12/12, coop-keepgap 7/7, one-core PASS, one-world PASS, kit-std Fold+iPad PASS 23 rules 0).
+
+### JOB 2 — B-SEED3-TQ-DRIFT: fixed in the GAME → **review/coop-seed3-drift-r2 409dcdea** (code 1b6bf7c1 + rebuild 409dcdea, on r5 6daf32a0)
+(new branch: review/coop-seed3-drift a9559f2e sits on r4; restacked on r5 so N14 lands first, then this; old one = stale)
+Root causes found with the draw tracer (dev/test/coop-one-world-tr.js: every seeded draw `R <callers>`, clock reads `P`/`D`, now also every log line `L` and env NOFIGS):
+- A (asset arrival): face pickers drew the world stream only once their list had come, and a data-dependent number of times. FIX: dev/build/jfacerng.js (new, loaded
+  LAST in assemble.py, after jcoophl/jnolock) runs every OUTERMOST face picker on a face stream — inside nlRun NLR.face (j52's), else nlRng(hash(life seed S.ctxSeed |
+  picker | person id/sid/name | faces taken)); ctxSeed is never drawn there (before it exists: hash of her name/pid/origin), so faces stay replayable too.
+  Also render-time figPick (figFor) no longer draws the world stream (render timing = wall clock).
+- B (CPU): jagday agLzRun cut its staff batch on wall clock even under window.__agAll (its contract: all at once) → repaint + agTickX fell at CPU-dependent
+  points. FIX: no time break under __agAll (one batch). Real play keeps the frame budget (perf law).
+- C (found here; the «idle conceiveCh vs burn pick<deal» seat 2 saw): j67 rnd67 (her story road → BAL.orig.art start arts → artActs → deal pick) draws crypto, also
+  inside a seeded rolled life → the same seed gave a different road / arts / deck (a real co-op risk: jcoopthinb core() rebuilds a life from K.seed). FIX: j52 nlRun
+  adds NLR.story (seeded), rnd67 uses it inside a rolled life; outside, crypto as before (story variety by design). The probe seeds crypto.getRandomValues from SEED
+  (a story roll outside a life is not a world-stream draw).
+- k61Table 1500 ms Date.now cache: NOT a stream source — it draws nothing; a rebuild only (re)issues j61 keys, world people are keyed from stable identity
+  (flight-sid-rebirth b), «x<n>» only for her own people. Left unchanged (a state-keyed cache would let a new stranger's name reach the screen unmasked); PROOF:
+  under the 3-core burn its cache hits/misses differ while the R sequence is identical 10/10 (below).
+Law 11 whole-family scan — `node dev/test/face-rng-scan.js` (new): every function that draws AND reads a late list (FIGS/FIGIX/FIGXR/KCHY/FAV/figxReady/figxLoad):
+| caller | gate | before | after |
+|---|---|---|---|
+| j88 f88Draw (via figPick) | FIGS | world stream, 0/1/2 draws | face stream (FRNG wrap) |
+| j88 f88Carry / f88FreeMaid | FIGS | world stream | face stream |
+| j39 figPick (+ j96 tm96, jselxday girls, jcoophl, j52 wraps under it) | FIGIX | world stream (j52 only inside nlRun, under later wraps) | face stream, outermost |
+| j17 drawF / j25+j35 faceFor | FAV (Image onload) | world stream | face stream |
+| jfigx figThPick | FIGS | world stream | face stream |
+| jkc3 kc3Fid | FIGIX | world stream | face stream |
+| jstaff giveFace (closure) | FIGS | world stream | face stream (frngCall in place) |
+| jht qnFid (closure) | FIGIX/KCIX | world stream | face stream (frngCall in place) |
+| j66 __nlInner her pid | f88Keys (FIGIX) | world stream | face stream |
+| j39/j88 figFor (render) | FIGS | world stream via figPick | face stream via figPick |
+| jagday agLzRun | wall clock (3 ms) under __agAll | batch split by CPU | one batch |
+| jagent agSlice | wall clock | honours Q.all already | unchanged |
+| j67 rnd67 (road, chapters, f14Shift) | crypto (unseeded) | in nlRun too | NLR.story inside nlRun |
+| j61 k61Table | 1500 ms Date.now | no draw (keys only, her own) | unchanged (proved) |
+| jmem chooseM CTX 6 s | wall clock | no draw; her click's memory window (never in a world roll) | unchanged, flagged |
+Scan result: PASS face-rng-scan: 6 asset-gated drawing functions, all on the face stream (+ j88 / j66 inline ones above, wrapped).
+PROOF on 409dcdea (seed 3, coop-one-world-tr.js, `cmp` of `grep ^R`):
+| run | idle ×5 | burn ×5 (3 × `node -e 'for(;;){}'`, 4 cores) |
+|---|---|---|
+| R draws | 34778 ×5, PASS ×5 | 34778 ×5, PASS ×5 |
+| R sequence == idle-1 | 5/5 | 5/5 |
+Before (r4 tree, same harness): 2 runs → 35201 vs 34574, first diff at draw 2610; fix A → 9460; + deterministic face base → 21565; + rnd67/crypto → identical.
+NOFIGS (all figure lists emptied) vs loaded: identical R sequence, 34778 = 34778 (world draws do not depend on asset arrival).
+coop-one-world gate seeds 3 + 7 ×5: **10/10 PASS**. one-core-guard: PASS (fails 0). coop-e2e = LIVE: table above (2 runs: 143/143 once, 1 FAIL of the LIVE-own
+same-world family once — LIVE failed the same family's rebirth row once in the same interleaved round).
+→ RV READY review/coop-seed3-drift-r2 409dcdea to RV-15.
+
+### Stale branches for LB-1 / MAIN after land (no deletes by workers)
+review/coop-n14-keepgap (c348f7fee), review/coop-n14-keepgap-r2 (94707d07), -r3 (1cac33f3), -r4 (ea0e858f); review/coop-seed3-drift (a9559f2e, replaced by -r2).
+
+### SEAT 3 state (ctx ≈ 22 %): DONE both jobs; waiting RV-15 verdicts. Container-local: worktrees /home/user/wt/{live,r5,drift,drift2}, traces /home/user/wt/proof, workers :8798/:8799.
