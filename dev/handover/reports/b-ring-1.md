@@ -80,3 +80,11 @@ Harness: every case by day (S.buoi 0), the access gate j41 bypassed (`__accStay`
 
 ## UI-tour pages (owner order 01/12 ~22:05Z): dev/handover/reports/b-ring-1-uitour.pdf
 Touched frames, Fold left / iPad right, built from this branch with review/ui-tour-states-0112 (cap.js tabs → compose): Hành sự (her room — unchanged, see open item 1), Dư đồ, Hậu cung › Chí tôn · Phi tần · Nam nhân · Cung nhân (kit person ring per tab, vòng nhóm by phẩm bậc on Phi tần). Looked: no frame inside a frame, no stage board inside a picker frame, ring figures full body, kit name tags. The place ring screens themselves are in kit-ring-all-shots.js (place 2 / 4 people, lãnh cung).
+
+## Round 2 (keeper B-KIT-ROWS-15 fixes + MAIN 220 answer 01/12 ~23:50Z; restacked on LIVE 918e1419)
+- (a) kk89b-wheel7: P1 premise asserted (crowd ≤ cap made by day-plan rows; FAIL when it does not hold); crowd rows at the boot place (was 'vuon' from the old garden boot). PASS Fold + iPad.
+- (b) kit-ring-wire Fold court/crew: NOT a flake — LIVE 4cece446 PASS 2/2, branch FAIL 2/2 (R5 dd9e1bf7 itself FAILs too). Root: a person-card board (jkpcard .kpc-host, Việc nhờ tab) dropped from the page by a tab re-render stayed CUR → body.kpk-open stayed → #kshR hidden (Fold Chí tôn / Cung nhân buttons covered). Fix in the kit: jkpick deadCheck on every render; jkring focus / pickOpen never act on a closed ring. kit-ring-wire PASS 2/2 Fold + iPad.
+- MAIN 220: her room with a GUEST of rank → ring (guest = consort / Hoàng hậu / Emperor / Thái hậu / man; household = children, servants, teaching mama, not guests), once per guest set; Ngự hoa viên area scene kept.
+- The place ring closes when she leaves Hành sự (found in the UI tour: a ring built at home stood over Hậu cung) and opens again on return.
+- Scan harness: a figure counts as SEEN only when its middle point is not covered (an event scene over the stage is not a fixed-slot view).
+- Final runs (this code, before the LIVE 7b45d484 merge): kit-ring-all-scan FIXED 0 / RING 167 / errors 0 (LIVE 918e1419 before: FIXED 127); kit-ring-wire PASS 2/2; kk89b-wheel7 PASS; hc-ring-rank PASS; kit-pick PASS. UI-tour pages refreshed (review/ui-tour-hands cap.js --only tabs): dev/handover/reports/b-ring-1-uitour.pdf (Hành sự, Dư đồ, Hậu cung 4 tabs; Fold + iPad) — looked: Hậu cung = its own ring per tab, no place ring over it.

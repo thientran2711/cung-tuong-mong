@@ -361,12 +361,16 @@ if(typeof dfHasFig==="function"){const h0=dfHasFig;dfHasFig=window.dfHasFig=func
 let AUTO=null;
 /* HER ROOM WITH A GUEST (MAIN 220 answer 01/12 ~23:50Z on the B-RING-1 law-16 question «her room with a guest → ring»): the people of rank in her room who are not
    her household (her children stand there every day) = guests; a guest arriving (or her coming home to one) opens the ring once per guest set; her own room stage stays under it */
-function homeGuests(V){try{return (V&&V.people||[]).filter(p=>ringable(p)&&p.kind!=="kid")}catch(e){return[]}}
+const GUEST_K=["rival","hh","emp","th","man","lc","fallen"];/* who comes as a GUEST: consorts, the Hoàng hậu, the Emperor, the Thái hậu, a man; her household (children, her servants, the teaching mama / officials who serve her room) is not */
+function homeGuests(V){try{return (V&&V.people||[]).filter(p=>ringable(p)&&(GUEST_K.includes(p.kind)||(p.ref&&typeof rivals!=="undefined"&&rivals.includes(p.ref))))}catch(e){return[]}}
 function arriveKey(V){if(V.k!=="home")return V;const g=homeGuests(V);if(!g.length)return null;return "home:"+g.map(p=>p.ref&&p.ref.id!=null?p.ref.id:p.name).sort().join(",")}
 let AUTOK=null;
-function arrive(){try{const V=S&&S.visit;if(!V||kitRing.cur)return;const key=arriveKey(V);if(key==null||(AUTO===V&&AUTOK===key))return;AUTO=V;AUTOK=key;let n=0;const tick=()=>{if(S.visit!==V||kitRing.cur||++n>240)return;/* a walk encounter / place event (Q) first: the ring opens when its frame is done */if(wants()&&document.getElementById("modal").hidden)open({mode:KIT_RING.mode0||"person"});else setTimeout(tick,250)};setTimeout(tick,60)}catch(e){console.error("kitRing wire",e)}}
+function arrive(){try{const V=S&&S.visit;if(!V||kitRing.cur)return;const key=arriveKey(V);if(key==null||(AUTO===V&&AUTOK===key))return;AUTO=V;AUTOK=key;let n=0;const tick=()=>{if(S.visit!==V||kitRing.cur||++n>240)return;/* a walk encounter / place event (Q) first: the ring opens when its frame is done */if(wants()&&document.getElementById("modal").hidden)open({mode:KIT_RING.mode0||"person",arrive:1}).then(R=>{/* she left Hành sự while the ring was building (a tab tap): the arrival ring never stands over another tab */try{if(R&&CUR===R&&typeof tab!=="undefined"&&tab!=="act")close(true)}catch(e){}});else setTimeout(tick,250)};setTimeout(tick,60)}catch(e){console.error("kitRing wire",e)}}
 kitRing.arrive=arrive;
 if(typeof goTo==="function"){const g0=goTo;goTo=window.goTo=function(k){const r=g0.apply(this,arguments);try{arrive()}catch(e){console.error("kitRing wire",e)}return r}}
+/* the place ring (arrival / stage tap) belongs to Hành sự: any render on another tab closes it (it never stands over Hậu cung, Dư đồ …), and the arrival rule may open it
+   again when she comes back to Hành sự (AUTO cleared) */
+if(typeof render==="function"){const r0=render;render=window.render=function(){const r=r0.apply(this,arguments);try{if(CUR&&CUR.o&&CUR.o.arrive&&typeof tab!=="undefined"&&tab!=="act"){close(true);AUTO=null;AUTOK=null}}catch(e){}return r}}
 if(typeof renderStage==="function"){const rs0=renderStage;renderStage=window.renderStage=function(){const r=rs0.apply(this,arguments);try{if(KIT_RING.wire&&!window.__bot&&!window.__kringOff&&!window.__kringArriveOff&&S&&S.visit&&(S.visit!==AUTO||(S.visit.k==="home"&&arriveKey(S.visit)!==AUTOK)))setTimeout(arrive,0)}catch(e){}return r}}
 
 /* ---------- §104.2 wiring A: EVERY person-picker frame (a #modal option list where every card is a person: plant a servant, probe, evidence, item target, gift receiver,
@@ -408,7 +412,7 @@ kitRing.modalPeople=modalPeople;kitRing.ringable=ringable;
    every face strip pager() is the old kit LIST again (j15 .pstrip: all faces in one row, tap a face = her card); no strip → ring button. Rings stay for pickers / stage / groups. ---------- */
 /* ---------- §104.2 wiring C: the place stage — a tapped stage figure / rail person opens the ring at that person (any count; the old token pop-up card does not open) ---------- */
 function stageRing(idx){try{const P=typeof curPeople==="function"?curPeople():[];const p=P[idx];if(!p||!ringable(p))return false;const pl=ringPlan(P);if(!pl||P.filter(ringable).length<(KB().minWheel||0))return false;/* WHEEL CAP: too many people and groups → the old figure view; RING-ALL: BAL.kring.minWheel = 1 → a tap on ANY person of rank rings (owner OD 01/12 ~20:55Z) */
- open({mode:pl,people:P,at:idx}).then(R=>{if(R&&R.list.length&&pl==="person")setTimeout(()=>{if(CUR===R&&R.sel<0&&front(R)===R.list.findIndex(x=>x.i===idx))focus(R)},700)});return true}catch(e){return false}}
+ open({mode:pl,people:P,at:idx,arrive:1}).then(R=>{if(R&&R.list.length&&pl==="person")setTimeout(()=>{if(CUR===R&&R.sel<0&&front(R)===R.list.findIndex(x=>x.i===idx))focus(R)},700)});return true}catch(e){return false}}
 kitRing.stageRing=stageRing;
 /* the stage figure tap enters jdfv's focus view (dfOpen): with the ring wired, the ring holds her instead (ONE figure view) */
 if(typeof dfOpen==="function"){const do0=dfOpen;dfOpen=window.dfOpen=function(i){try{if(KIT_RING.wire&&!window.__bot&&!window.__kringOff&&!CUR&&S&&S.visit&&typeof i==="number"&&stageRing(i))return}catch(e){}return do0.apply(this,arguments)}}
