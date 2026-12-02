@@ -1281,3 +1281,4 @@ B-FRAME-1 (opus; OWNER ORDER 22:05Z job 5: one kit figure/info column ratio + ki
 - (02/12 00:13Z) CLAIM F: F-RV15 review review/f-odds-typed 0d8e1690 | reports/f-odds-typed-rv.md | session_01UV1SzjrVVZmU6WULGh4ZXJ (opus, FOREMAN F c4) | RUNNING
 - (02/12 00:13Z) CLAIM F: F-ODB-SWEEP (hidden typed roll(<n>) 219 → BAL.odb.<file>, behaviour-identical; law 4) | review/f-odb-sweep | session_01UV1SziJaLWwhq6HXe4e8Kf (opus, FOREMAN F c4) | RUNNING
 - (02/12 00:14Z) CLAIM E2: E2-SN-P2b (P2 successor: BAD fixes, 2nd pass jrd_dtq/tt/td, devices, § SAMPLE P2) | review/e2-event-short-names-p2b (80d5fee6) | session_01DgYSWkTpmanETAUMGTvECG (sonnet, Foreman E2 root-c4) | RUNNING. E2-SN-P2 session_01DgYSWmi8Gb14t2rKhYV8Dq rolled (ctx) / ARCHIVED.
+- (02/12 00:15Z) E2: E2-SN-P3 session_01DgYSWq5WjfhnAUtmPFbLMz DONE review/e2-event-short-names-p3 c4d47e3b (scan P3 MISSING 0 BAD 0, tightened, § SAMPLE P3) / ARCHIVED.
