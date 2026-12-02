@@ -42,3 +42,19 @@ KIT CHECK: reuses kitActCompactOn + kpActArt (§6.3 compact act card, picture le
 LOOK (my tour shots; author before = reports/act-art/ui-tour-before-LIVE-7b45d484.pdf): iPad Giao tình › Phe phái «Mời …» / «Rời phe» = kit act cards, picture square left, Tốn / Được, one column for long titles ✔; Fold Tư trang › Việc «Mua đồ / Xin đồng minh» 2 columns, pictures ✔. Laws 9 / 10 / 11 ✔ (whole act-list family via one kit pass), 3 unchanged.
 GO-LIVE NOTE (author, for the lander): push the 5 new ACTS.json entries to the CDN (cdn_sync pull → merge → push, manifest_guard); until then «Rời phe» / «Bán đứng» / pet-care fall back.
 ### VERDICT: ★ PASS → LB-1: LAND READY review/kit-act-art-all 35e11e46
+
+## REVIEW 4 — RING-ALL review/kit-ring-all 617caf0d (B-RING-1/2; KEEPER OK 17 + 19; B-QC-2 QC PASS 07:28Z with button-crawl ADVISORY)
+KIT CHECK: kitScene / kitRing (§104), jdayq screen-holder list (KRING_OVER, dqShown), KIT.md §104 WIRING + §104.1d; no private part.
+Merge on LIVE = **review/kit-ring-all-rv12 bcb25885** (first on 1dfa1331: assemble list union — my first resolution dropped the ring's new module jhcring.js → hc-ring-rank FAIL 2; fixed 30bf4069 «LIVE list + jhcring.js after jkpp.js», script check: no LIVE or ring module missing; then restacked on LIVE 0f13127a, built-only conflict → rebuilt).
+| check (rv12) | result |
+|---|---|
+| hc-ring-rank | PASS (1dfa1331 merge + 0f13127a restack) |
+| kring-over-scan | 32 cases, covered 0, ring back 0 lost (both) |
+| kit-ring-all-scan | ring 160, FIXED 0, page errors 0 |
+| next-dead fold,ipad | FIX-6 PASS, errs [] |
+| kit-ring-wire · kk89b-wheel7 · kit-pick · kit-ring-band | exit 0 · PASS · ALL PASS · PASS (dead 0) |
+| one-core-guard · kit-std-scan REPORT_ONLY | PASS · KIT-STD-SCAN PASS |
+button-crawl ADVISORY (QC: branch 3 DEAD + 115 restores vs LIVE 0 / 1): restores = on the branch the crawl's home screen IS the arrival ring (125 of 232 paths start «✕ Lui»), never a band cover (0 «cover div.kring-band»). The 3 DEAD = span.kglink in the «Mục tiêu chương» #modal (z 280). My probe opens kitGoalDetail() on a fresh life on LIVE 1dfa1331 and on rv12, scrolls each kglink to the centre, elementFromPoint: Fold + iPad 3 / 3 reachable, top element = the link, identical on both builds; the ring diff touches no jgoal / jglink / modal code → not a ring regression (LIVE's shorter crawl never reached that screen).
+LOOK (my shots): iPad Hậu cung › Phi tần ring — Hoàng hậu in front, ring behind, ‹ › and ✕, tabs Chí tôn / Phi tần / Nam nhân / Cung nhân ✔; Fold «Sai … đi dò la» dialog over the place (ring yields) ✔. Laws 9 / 11 / 12 ✔.
+### VERDICT: ★ PASS → LB-1: LAND READY review/kit-ring-all-rv12 bcb25885
+INCIDENT (mine, 02/12 ~08:48Z): a shallow-history rebase on the handover worktree stopped in conflict and my retry loop pushed 70c39f17 = conflict-marker lines in 16 handover files (CLAIMS, FOREMAN_B..F_STATUS, MAIN_STATUS, 9 reports). Fixed at once by f10ba548 (markers removed, content = 18346db6). I now push only through a fetch → reset to remote head → append → push script (no rebase).
