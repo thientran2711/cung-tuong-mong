@@ -12,7 +12,7 @@
       an NPC in the garden leaves by odds (BAL.wx.fx.storm.leave), not forced; one turn line, no 'đóng cửa'
    §9 frost: mgTier ease of đàn / thêu lower by BAL.wx.fx.frost.ease[kl], cờ unchanged; intro row says "tay cóng"; kit weather popup rows
    + no page errors. */
-const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const [,,URL,SIZE]=process.argv;
+const {chromium}=require('./lib/boot-life').pw(require('./lib/dlgs-off').pw('off'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const [,,URL,SIZE]=process.argv;
 const sleep=t=>new Promise(r=>setTimeout(r,t));
 (async()=>{const b=await chromium.launch();let bad=0;const [wh,dpr]=(SIZE||"755x1000@2").split("@");const [W,H]=wh.split("x").map(Number);
  const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:+dpr||1,hasTouch:W<1100,isMobile:W<1100,serviceWorkers:'block',reducedMotion:'reduce'});
@@ -20,7 +20,7 @@ const sleep=t=>new Promise(r=>setTimeout(r,t));
  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof render==='function'&&typeof currentWeather==='function');await sleep(2500);
  await p.addStyleTag({content:'#kroul{display:none!important}'});
  const r=await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();SLOT=3;document.getElementById('title').hidden=true;
-  for(let i=0;i<400;i++){try{nlNew()}catch(e){}start();if(!isSrv())break}Q.length=0;document.getElementById('modal').hidden=true;try{NLP=null}catch(e){}render();
+  for(let i=0;i<400;i++){try{nlNew()}catch(e){}__lifeStart();if(!isSrv())break}Q.length=0;document.getElementById('modal').hidden=true;try{NLP=null}catch(e){}render();
   const o={};const K=BAL.time.khac,N=wxkN(),D0=BAL.wx.day;o.N=N;
   /* §1 + §2 + §3 */
   const off=[],kinds={},lvk={},flow={},keep={};const y0=S.year;

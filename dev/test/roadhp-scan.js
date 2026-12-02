@@ -4,7 +4,7 @@
    keeps at least one option that asks nobody (OD:L1601 (5): never a forced route) — static, and also after each option's own `if`/`need`
    filter in a neutral life; (4) every tag role has BAL.road.hp.w + a line type, every line type has the 5 answer lines (full half no sab lk),
    no line is shared, no digit / % / typed address word (VANPHONG: xưng hô only via {goi} {xung}). usage: node dev/test/roadhp-scan.js <url> */
-const {chromium}=require('playwright');const URL=process.argv[2]||'http://127.0.0.1:8731/index.html';
+const {chromium}=require('./lib/boot-life').pw(require('playwright'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;const URL=process.argv[2]||'http://127.0.0.1:8731/index.html';
 const NOASK=/không dám nhờ|^Không nhờ ai|không kèm lời nhờ|nhờ công trận/;
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)(\?|$)/,r=>r.abort());
@@ -18,7 +18,7 @@ const NOASK=/không dám nhờ|^Không nhờ ai|không kèm lời nhờ|nhờ c�
   for(const k of Object.keys(RDHP)){const [id,bk,i]=k.split(':');const o=ARC67[id]&&ARC67[id].B&&ARC67[id].B[bk]&&ARC67[id].B[bk].o&&ARC67[id].B[bk].o[+i];
    if(!o)fail.push('tag on a missing option: '+k);else if(!/nhờ/i.test(String(o.n)))fail.push('tag on a non-«Nhờ» option: '+k+' «'+o.n+'»')}
   /* (3) a free option in every tagged hồi: static, then with the option filters of a neutral life */
-  try{quiet=true;start();quiet=false;Q.length=0}catch(e){note.push('neutral life: '+e.message)}
+  try{quiet=true;__lifeStart();quiet=false;Q.length=0}catch(e){note.push('neutral life: '+e.message)}
   let dyn=0;for(const e of beats.values()){const bb=ARC67[e.id].B[e.bk];const free=bb.o.filter((o,i)=>!RDHP[e.id+':'+e.bk+':'+i]);if(!free.length){fail.push('hồi with no option that asks nobody: '+e.id+':'+e.bk);continue}
    const A={a:e.id,act:{},f:{},sc:0,n1:'',n2:''};let ok=0;for(const o of free){try{if(oNeed67(o)&&(!o.if||o.if(A)))ok++}catch(x){}}if(!ok){dyn++;note.push('free option hidden by its filter in a neutral life (engine falls back: refusal = plain failure): '+e.id+':'+e.bk)}}
   /* (4) roles, line types, lines */

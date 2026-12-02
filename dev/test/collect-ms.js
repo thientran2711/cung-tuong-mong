@@ -1,6 +1,7 @@
 /* D49 collection milestones. usage: node dev/test/collect-ms.js <baseURL> <W>x<H>@dpr <outdir> [shots]
    Fakes the held-kind count 19->20, 49->50, 99->100, 199->200 (checks Phuc duyen once, ledger), reloads the SAME life from an earlier
-   save (no second payment), loads an OLD save (no S.col, no ledger) and an old book (no ledger key). */
+   save (no second payment), loads an OLD save (no S.col, no ledger) and an old book (no ledger key).    boot-life: waits (waitForFunction NLP && S && S.name before any read; the milestones are read on the player's own new-life card) (B-KIT-PK-2 job 6, dev/test/boot-life-scan.js)
+*/
 const {chromium}=require('playwright');
 const [,,BASE,SZ,OUT,SHOTS]=process.argv;const [WH,DPR]=SZ.split('@');const [W,H]=WH.split('x').map(Number);
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:W<1100,deviceScaleFactor:+(DPR||1)});
