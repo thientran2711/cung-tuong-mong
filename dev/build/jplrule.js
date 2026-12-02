@@ -74,6 +74,9 @@ window.homeName=homeName;
    (top-bar #k3room, Dư đồ top row, closing-notice chipGo, k3RoomTap, homeGo) is hidden / does nothing, through this ONE gate. */
 function homeUnplaced(){try{return typeof srvPend==="function"&&!!srvPend()}catch(e){return false}}
 window.homeUnplaced=homeUnplaced;
+/* F-PSYNC-2 round 2 (F-RV9 FAIL; F decision b): ONE gate «no way home» = homeWay()==null (unplaced cung nữ, servant / Kính sự / lãnh cung / dead): a «Về phòng» control with no walk behind it is a dead button (law 3), so every control hides when this is true. */
+function homeNoWay(){try{return typeof S==="object"&&!!S&&!S.dead&&!homeWay()}catch(e){return false}}
+window.homeNoWay=homeNoWay;
 function homeWay(){try{if(typeof S!=="object"||!S||S.dead||S.out||mode())return null;if(homeUnplaced())return null;const hn=homeName();if(S.place==="home"||!S.place)return{at:1,hn,label:"Về phòng",title:`Phòng của ta: ${hn}`};
  let tc=0;try{tc=travel(S.place,"home")}catch(e){}const fit=typeof walkOk==="function"?walkOk(tc):true;
  /* VEPHONG-SPILL (owner OD 29/11 ~20:28Z «Má, về phòng không được là sao»; canon overwrite of «no khắc left = disabled»): going home is NEVER
