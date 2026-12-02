@@ -36,3 +36,4 @@ LOOK Fold + iPad: LIVE «rv:1 / rv:2 / sv:1» → «Hoàng hậu Viên Cẩm Tâ
 - 05:30Z ★ KEEPER OK keeper 19 on aea0447a. LAND NOTE: r8 afd1e52c also edits jkstage (kstgPlate + its own .kpsubj dedupe line) — second to land keeps ONE .kpsubj rule in kstgSpkFace (keep this one, the fuller). B-QC-3 on aea0447a in progress.
 - 05:50Z (A) B-QC-3 QUICKCHECK PASS aea0447a (G4 1 = LIVE j52:55) → RV READY B-RV-11. (C) raw-id-name 1efd0a4e at B-QC-3 (after act-art).
 - 06:40Z (C) B-QC-2 PASS raw-id-name (qc merge f5697a29 on LIVE 5dd8f836) → RV READY B-RV-11.
+- 06:48Z ★ (A) B-RV-11 REVIEW 11 PASS spk-face r2c → LAND READY review/kit-spk-face-rv11 8f44a016 (LIVE 5dd8f836) → LB-1. Open: (C) raw-id-name at B-RV-11.
