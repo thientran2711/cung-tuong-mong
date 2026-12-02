@@ -1,0 +1,76 @@
+PRIORITY #1 CHECK: FOREMAN_B_STATUS LB-1 «STALE / NEEDS UNION» (~12:29Z) + CLAIM 12:33Z | main e070cba6 → 6c72039e → c9f2eca8 | review/lb1-43 66064adc, review/lb1-42 187fa917, 3dfba227 (W8) | claims: seat 12 (B-ACT-ART-2 archived) | START_CTX ~4 % (get_session context_usage 0 → own estimate) | depth 4
+# B-UNION-1 report (Foreman B seat 12, session_01N1tNP2eC7S8wZhz6kEqh4v)
+KIT CHECK: reuses kitRing (§104 picker, kitRing.close), the #modal .kring-held rule (jkring DAYQ-RING); no new kit part, no CSS.
+
+## Branches
+- (A) review/lb1-43-union = lb1-43 66064adc (lb1-42 + W8 coop 3dfba227) + LIVE c9f2eca8 + test-coop-making-ring a35453c9 + ring-picker fix.
+- (B) review/lb1-43-union-now8 = lb1-42 187fa917 (no W8) + LIVE c9f2eca8 + ring-picker fix.
+
+## Hand-hunk table
+| file:line | B side | D side (LIVE) | result | variant |
+|---|---|---|---|---|
+| dev/build/j10.js:216 «Mời vào phe» | act-art `data-kactn="Mời vào phe"` | `rcvSabAdd(...)` small text (EV-FACE) | D line + data-kactn | A, B |
+| dev/build/jsgame.js:252 «Mua chuộc» | W8 `run:m=>sgServ(s.sid,m)` (thin-guest engine) | EV-FACE line covDeedT/bribeTellX | D `line:` + B `pay/run` line | A only (lb1-42 does not touch jsgame) |
+| dev/build/assemble.py | lb1-42 +jhcring.js; W8 +jbalpr.js AND 3 non-list lines (js+= jcoopthinf6b.js, js+= jcoopthing.js, subprocess gen_coop_ranges.js) | +jss*.js | 3dfba227's file + list union | A (B: list union +jhcring.js) |
+| dev/kit/KIT_REQUESTS.md:689 | K-ACT-ART-KPPB | K-PLAQUE-KEM | append both | A, B |
+| dev/kit/KIT.md:1003 K-EF-UNIT | K-EF-TAG text on the line | + K-EF-NBSP sub-line | B line + D sub-line | A, B |
+| srvRehome/capSweep/figGC coop guards | W8 coopGuest() | untouched since bd4e5a98 | W8 as is (N14 COOP OK) | A |
+| jksize.js (lost-tap 6c72039e vs frame-ratio) | frame-ratio L39-660 | lost-tap L681-689 | auto-merge, both present | A, B |
+| j19.js / j63.js (K-EF-NBSP c9f2eca8) | K-EF-TAG/act-art | K-EF-NBSP | auto-merge, every added line of both present | A, B |
+Built files index.html / sw.js: rebuilt with build_site.sh each step; no conflict marker anywhere.
+
+## Fault found in lb1-43 66064adc (LB-1 merge)
+assemble.py lost W8's 3 non-list lines → the built game had NO thin part G / F6b (grep «thin G her week» in index.html = 0; thin-g crashed at G6 «COOPW.thin.G undefined»). LB-1 confirmed; 66064adc dead. Added gate: every module named by assemble.py has its lines in dev/build/all.js (554/554; j80.js unreferenced on every side, pre-existing).
+
+## Source-delta proof (A, vs LIVE)
+B-only files == lb1-43 / 3dfba227; D-only == LIVE; shared files hunk-equal except the hand hunks; every '+' line of the W8, lb1-42 and LIVE deltas is present in the union except the replaced hand-hunk lines (script check).
+
+## Ring-picker fault (ring-all unit, lb1-42) — fixed here (Foreman B ruling 14:22Z, keeper 23 OK)
+Shape (coop thin-g wk 3): «Tuần mới» #modal up with the Hậu cung picker .kscn.kring still live. Cause: the #modal hidden-flip observer reads kitRing.cur.hc, which done() sets only after the open resolves → a card that shows in between is missed. Fix dev/build/jhcring.js: ONE rule hcFrameUp() (#modal on screen, not .kring-held) → hcGuard closes the hc picker; observer on hidden+class, re-attached from hcAfter; hcAfter checks; guard tick 400 ms ONLY from hcOpen until no hc picker is open/opening (keeper 23 condition). Toasts (#rtoast, Tin báo) keep the picker (they sit on top).
+Family test dev/test/hcring-frame-close.js (Fold 755x1000 + iPad 1180x820; tabs court/rv/staff; F1 event card, F2 result toast, F3 notice, F4 opening race, F5 class-path card, F6 .hc-after-card race; every card button hit by elementFromPoint; guard tick stops):
+| build | F1 | F2 | F3 | F4 | F5 | F6 | total |
+|---|---|---|---|---|---|---|---|
+| before (union 9f0dce30) | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 0/6 (picker stays) | 30/36 |
+| after (A + B) | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 36/36 |
+
+## Gates
+(filled below)
+### (B) review/lb1-43-union-now8 b96d18f3 (on LIVE b59d1b4b) — gate run 2 (alone on the box unless noted)
+| gate | result |
+|---|---|
+| one-core-guard | PASS |
+| hcring-frame-close Fold+iPad (36 cases + guard tick stops ≤1.3 s) | PASS 36/36, armed=false both |
+| ksz-lost-tap-reaim | PASS |
+| tell-face / rcv-sab-face / deed-duc-face Fold+iPad (D EV-FACE) | PASS ×6 (run 1 deed-duc Fold R14 FAIL once = one-off: run 2 PASS, LIVE 2/2 PASS) |
+| f-odds-typed | FAIL 1 = PRE-EXISTING ON LIVE b59d1b4b: «STATIC typed odds left: jss.js:367 word(50) word(50)» (D story-spine module; LIVE run prints the same) → ticket FOR FOREMAN D |
+| act-art-scan Fold | OVF 0; Giao tình › Phe phái: «Mời …» ×5 REAL + data-kactn «Mời vào phe», «Bán đứng» REAL, «Rời phe» PH (= waits the GO-LIVE CDN ACTS.json push «Rời phe»:"roi-phe-h", reports/b-act-art-1.md) |
+| act-art-scan iPad | test crash in the seed (frame.evaluate «Cannot read properties of undefined (reading 'origin')», act-art-scan.js:34) ×2; LIVE has no act-art-scan.js (B's test) → OPEN |
+| frame-ratio-scan | Fold 19 frames FAIL 0 · iPad 12 frames FAIL 0 |
+| kit-std-scan Fold+iPad vs LIVE | NOT RUN (killed for the perf runs) |
+| quickcheck vs LIVE b59d1b4b | FAIL perf: open 3008 ms, old save ok, core gates PASS; median 3 new/live render 339/302, tab 645/491 (limit 638), buổi 2863/2602, longTasks>200 85/42 (limit 63), longTaskMax 5073/2974; day-life longTasks200 85–89 > ceiling 72. Foreman ruling: REAL fail → perf bisect by unit. |
+| perf bisect step 1 | see table below |
+
+### (A) review/lb1-43-union — local head 79535a6e (pushed: 3dd2afbc; 79535a6e = + review/coop-week-wait-seatlag 2aa088cf, RV-16 REVIEW 13 PASS, test-only)
+- On LIVE b59d1b4b (NOT yet 90fafe4f). Same gates as (B) apply + coop. Done on (A): EV-FACE ×6 PASS and one-core PASS on e070cba6 base; module gate 554/554; hcring 36/36.
+- thin-g history: pure W8 3dfba227 swap1 = 31/31 in 5 min (fresh worker). (A) stalls were (1) the hc picker counted by lib/coop-clear MAKING → fixed by N14 a35453c9 (merged); (2) a card shown while the picker finished opening → fixed by the jhcring guard; (3) runs 14:14–14:39 were CONTAMINATED (two room tests at once); (4) clean run on 1cc7cafd: week-1 stall at a plain .kscn scene with Q 4–5 cards held, #modal hidden, body kdlgs-on — cause OPEN; another clean run FAILED G6 (pick not tapped). Not yet compared against pure W8 with the same seed/swap.
+
+### Perf bisect step 1 (quickcheck vs LIVE b59d1b4b, alone on the box, sequential; LIVE numbers move run to run)
+| build | open ms | render new/live | tab new/live (limit) | buổi new/live | tasks>200 new/live | day-life longTasks200 (ceiling 72) | longTaskMax | core gates |
+|---|---|---|---|---|---|---|---|---|
+| (B) b96d18f3 run 1 | 3008 | 339/302 | 645/491 (638) FAIL | 2863/2602 | 85/42 FAIL | 85–89 FAIL | 5073 FAIL | PASS |
+| (B) b96d18f3 run 2 | 2249 | 309/270 | 621/494 | 2416/2331 | 78/54 | 78–92 FAIL | 5903 FAIL | FAIL g4 50-coop-one-world (first time; run 1 PASS) |
+| (B) minus ring-all (temp f2a81287, local only) | 2686 | 280/258 | 577/602 | 2456/2028 | 56/50 | 91 FAIL | 7181 FAIL | FAIL g4 90-button-crawl |
+Reading: removing ring-all brings the RELATIVE numbers back (tab and tasks>200 ≈ LIVE), so ring-all is the main relative cost; but the ABSOLUTE day-life ceiling 72 and longTaskMax 5000 fail even without it → either another unit or the box/LIVE itself is over those ceilings (LIVE's own day-life count was not printed: quickcheck compares only new vs ceiling). Core-gate failures differ per run (noise or real) — not judged.
+
+## HANDOVER (B-UNION-1 rolls: context ~40 % of 1M, start ~4 %, roll line 44 %)
+State (all pushed review/*, never main):
+- (A) review/lb1-43-union **79535a6e** (on LIVE b59d1b4b; LIVE is now 90fafe4f → restack needed). (B) review/lb1-43-union-now8 **b96d18f3** (on b59d1b4b; restack on 90fafe4f).
+- KEEPER OK (keeper 24, carried by keeper 25) on jhcring 5d3e5524: «hcArm() 400 ms tick only from hcOpen, self-clears when no hc picker is open/opening; hcWatch() re-attaches the #modal observer from hcAfter; no polling while nothing is open = keeper 23's condition met. Conditions for RV: hcring-frame-close Fold+iPad PASS incl. HCR.armed()=false ≤1.3 s, kit-std-scan Fold+iPad count = LIVE, quickcheck vs LIVE PASS.» — quote it in RV READY.
+Restack recipe (per variant): sparse worktree; `git merge --no-commit origin/main`; built files `git checkout --theirs index.html sw.js`; KIT_REQUESTS append-union + assemble list union with /home/user/wt/union-out/res.py (keeps the HEAD file, i.e. W8's 3 extra assemble lines in (A)); `bash dev/site/build_site.sh`; commit; gate `python3 /home/user/wt/union-out/gate.py <base>..<ref> …` (every module in all.js; every added line of each side present; only hand-hunk lines «lost») — copy both scripts into your worktree if the scratch is gone (texts in this report's hand-hunk table).
+Next steps:
+1. (B) perf bisect, alone on the box, cap ≥ 60 min per quickcheck (a full run takes ~40 min): union minus act-art, minus frame-ratio, then the rest of lb1-42's units (lb1-42 = act-art + raw-id + ring-all + frame-ratio + spk-face + K-EF-TAG + newlife-leak-2 + KIT-MG-BACK + test-ksz-late-tap-reaim); also run quickcheck on LIVE itself (CTM_LIVE_REF = previous LIVE) to see whether LIVE passes the absolute day-life 72 / longTaskMax 5000 ceilings on this box. Report the table to Foreman B (session_01N1tNP3415dYdwrgRDmCUok); culprit → its author/keeper.
+2. (B) open gates: kit-std-scan Fold+iPad (REPORT_ONLY=1 node dev/test/kit-std-scan.js index.html <out>) on (B) AND LIVE (counts must match); act-art iPad crash (act-art-scan.js:34 seed «reading 'origin'») → copy the script into a LIVE worktree to see if LIVE crashes the same; kit-ef-unit needs `<url> <outdir>` (serve the worktree over http).
+3. (A): after (B) is clean, same gates + thin-g ×10 swap0+1, ALONE (one room test at a time; `pkill -f coop-thin-g` before; fresh `npx wrangler dev --local --port 8787 --ip 127.0.0.1` in coop/worker of the (A) worktree after `npm install`). Recipe: `WEEKS=4 timeout 1500 node dev/test/coop-thin-g.js http://127.0.0.1:8787 13 <0|1>`; DBG=1 prints per-step seat dumps. Compare EVERY stall with pure W8 3dfba227 (build it: `python3 dev/build/assemble.py` in a 3dfba227 worktree, it needs dev/index.html) with the same swap. Open (A) stall shape: week-1 plain .kscn with Q cards held, #modal hidden, body «kdlgs-on».
+4. RV READY → B-RV-16 session_01N1tNP5jKmTuMugYZNwC4tp + B-QC-2b session_01N1tNP51jU8S9vbh5sknv4c + LB-1 session_01N1tNP6VmxsKFvgvw4UcDCK + Foreman B.
+Tickets out: f-odds-typed jss.js:367 word(50) ×2 = LIVE (FOR FOREMAN D). GO-LIVE notes unchanged from lb1-43 (CDN ACTS.json 5 adds; co-op Worker deploy for (A)).
+Scratch on this box (may vanish): /home/user/wt/union (A), /home/user/wt/union-now8 (B), /home/user/wt/bis-ring (temp, do not push), /home/user/wt/w8base (3dfba227), /home/user/wt/union-live, logs /home/user/wt/union-out/.
