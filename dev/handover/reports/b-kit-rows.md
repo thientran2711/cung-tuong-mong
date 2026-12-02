@@ -702,3 +702,10 @@ PRIORITY #1 CHECK: HANDOVER r25 (above) + OD 02/12 ~13:10Z verbatim + owner shot
 KIT CHECK: reuses kitTalk §95.6, kitScene §93, §102 stage; K-PIC-LADDER will reuse the kpsc / XL kpanel fit pass + the kit picture sizes.
 - (02/12 ~15:50Z) seat taken; told Foreman B, B-QC-4b, B-RV-16, B-UNION-1, B-KIT-PK-6, B-KIT-END-1. r11: merged LIVE c9f2eca8 = 5667baa7 (built files rebuilt, no code conflict).
 - (02/12 ~16:05Z) kit-scene-nofig q72 rows of 0432a10f were STILL VACUOUS: before = after = «stage false» on both devices — q72Choose(q72Cands(pl),pl) → q72Make(…,place) returns null unless the asker's home is that place → nothing opened. Fix (test only): no place filter → the row opens the real «Phụ tuyến · … · Lời nhờ (2 bước)» stage (.dlg.kpsc.kstage.khdlg). Rerun before/after.
+- (02/12 ~16:20Z) kit-scene-nofig q72 rows were vacuous THREE ways: (1) q72Choose(…,place) opened nothing, (2) lib/dlgs-off turned the jdlgs scene off while the real ask plays it and then shows the asker figure.kesf in .kpsubj.kes, (3) a fresh life's askers (maid / father by letter) have no full figure. Fix 75116869: dlgs on + scene tapped through, ui-tour-states seed.rich life (her children ask), 8 distinct figure askers, children first.
+  | kit-scene-nofig q72 rows | before 7a1f3efc (r10 on LIVE) | after 0432a10f |
+  | Fold (8 asks) | FAIL 4 (kpsubj.kes figure over the scene picture) | 0 |
+  | iPad (8 asks) | FAIL 8 | 0 |
+  Looked: before iPad ask 1 = «Hoàng thượng» small full figure left over the lotus-pond picture (= the owner's r10 crossed-out figure); after = no figure.
+- (02/12 ~16:25Z) LIVE moved to b59d1b4b → r11 merged = 33c494ea (assemble.py conflict: LIVE list + jktalk after jkstage). Gate chain restarted on it.
+- KEEPER OK B-UNION-1 review/lb1-43-union 5d3e5524 (hcArm tick only from hcOpen, self-clears; hcWatch from hcAfter) — conditions: hcring-frame-close Fold+iPad PASS on the pushed heads, std-scan = LIVE, quickcheck PASS. KEEPER OK K-END-REVEAL 4e524083 (fb map removed → BAL.endc chain, law 4) — keeper 23's conditions.
