@@ -84,7 +84,7 @@ function punDay(){if(!S||S.dead)return;try{for(const v of (rivals||[]))if(v&&v.a
 (function(){if(typeof endTurn!=="function")return;const e0=endTurn;endTurn=function(){const d0=S?wk():null;const r=e0.apply(this,arguments);/* NOTICE-ORDER (law 11): the day really turned — jnf's first «Sang ngày mới» press only turns the card (flip + choice) and returns; that held press is not a new day */try{if(S&&wk()!==d0)punDay()}catch(e){console.error("punDay",e)}return r}})();
 /* an NPC leaves lãnh cung (every NPC release road): one rank below the rank she held when she went in, never Đáp ứng from any height */
 function coldFree(v,full){const T=coldTitleOf(v),from=v.coldFrom!=null?v.coldFrom:(v.coldR!=null?v.coldR:(v.queen?7:(v.rank|0)));const want=full?Math.max(from,T==null?0:T):(T==null?from:T);
- if(v.queen)v.queen=false;v.out=false;v.coldWk=null;v.coldR=null;v.coldFrom=null;v.coldX=null;v.coldLife=0;const r=coldBack(v,want);if(r>=7){v.rank=6;v.queen=true}else v.rank=r;return rkOf(v)}
+ if(v.queen)v.queen=false;v.out=false;v.coldWk=null;v.coldR=null;v.coldFrom=null;v.coldX=null;v.coldLife=0;v.lcSettle=0;/* E2-N22-CLOSURES-2: a pardon ends her settled life too */const r=coldBack(v,want);if(r>=7){v.rank=6;v.queen=true}else v.rank=r;return rkOf(v)}
 /* ================= PUNISH-TIER (review/punish-tier, owner OD 26/11 ~20:35Z + MAIN recs, verbatim in OD; numbers BAL.charge.tier / tu / rep / conf) =================
    The CRIME decides the penalty, the SAME for every rank; the evidence only decides whether it sticks.
    nhẹ = phạt bổng / cấm túc ngắn (no rank change) · vừa = giáng 1 bậc (seat frees) · nặng = giáng 1 bậc + lãnh cung (seat frees: holders /
@@ -115,7 +115,7 @@ let PUNT=null;
 /* lãnh cung: x "nang" = one rank down + inside · "phe" = phế vị + chung thân · "keep" = no crime, title kept (her: j14 cold; an NPC: the same state) */
 function punCold(p,x,why,by,quiet){x=x==="keep"||x==="phe"?x:"nang";const a=punWho(by);const r0=punFromToday(p),r=p.queen?7:r0,title=coldTitle(r,x,rkOf(p));
  if(p===S){if(S.out||S.dead)return;const pt=PUNT;PUNT={x:x==="phe"?"tu":x,title,from:r,life:x==="phe"};try{cold(/^Ngươi/.test(why)?why:`Ngươi ${punPlain(why)}`,a,x)}finally{PUNT=pt}return}
- if(p.out||p.alive===false)return;if(a&&a!==p)p.coldBy=key(a);if(p.queen)p.queen=false;p.coldFrom=r;p.rank=Math.min(6,title);p.coldR=title;p.coldX=x;p.coldLife=x==="phe"?1:0;p.out=true;p.coldWk=punNow();punMark(p,r);
+ if(p.out||p.alive===false)return;if(a&&a!==p)p.coldBy=key(a);if(p.queen)p.queen=false;p.coldFrom=r;p.rank=Math.min(6,title);p.coldR=title;p.coldX=x;p.coldLife=x==="phe"?1:0;p.lcSettle=0;p.out=true;p.coldWk=punNow();punMark(p,r);
  if(!quiet)log(`<span class="g">${p.name} ${punPlain(why)}, ${punColdTxt(r,title,x)}.</span>`)}
 function punColdTxt(r,title,x){const rn=k=>k>=7?"Hoàng hậu":RANKS[k].n;return x==="phe"?"được tha tội chết, bị phế vị, đày lãnh cung chung thân":title<r?`bị giáng xuống ${rn(title)} rồi đày vào lãnh cung`:`bị đày vào lãnh cung`}
 /* VỪA: one rank down (her and an NPC; Đáp ứng / a second rank punishment the same day = cấm túc, D1) */

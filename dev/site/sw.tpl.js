@@ -25,8 +25,49 @@ let HOSTR=null;  /* {t, r}: the index.html response last given to a top-level ho
 let MAN=null;
 /* review/audio-ipad: CDNF = paths outside img/ that live on the CDN (assets.json 5th field "c": the event / festival music) — baseOf keys them on IMG */
 const CDNF=new Set();
-function man(){if(MAN)return MAN;MAN=caches.open(SHELL).then(c=>c.match('assets.json')).then(r=>r?r:fetch('assets.json',{cache:'no-store'})).then(r=>r.json()).then(j=>{const m=new Map();for(const f of j.files){m.set(f[0],f[1]);if(f[4]==='c')CDNF.add(f[0])}return m}).catch(e=>{MAN=null;return new Map()});return MAN}
-self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
+function man(){if(MAN)return MAN;MAN=caches.open(SHELL).then(c=>c.match('assets.json').then(r=>r||filling('assets.json').then(f=>f?c.match('assets.json'):null))).then(r=>r?r:fetch('assets.json',{cache:'no-store'})).then(r=>r.json()).then(j=>{const m=new Map();for(const f of j.files){m.set(f[0],f[1]);if(f[4]==='c')CDNF.add(f[0])}return m}).catch(e=>{MAN=null;return new Map()});return MAN}
+/* F-PERF-COLD (perf: index.html ~8 MB gz was downloaded THREE times on a first visit: host page, design-canvas iframe, this install):
+   hostCopy(mode) = the index.html the open host page was itself given, read through the browser's HTTP cache under the host's own URL
+   (same file whatever the query; the cache key is the URL, so the shell's 'index.html' key never matched it).
+   install: mode 'no-cache' = revalidate (ETag → 304 when unchanged: the same build, no second body); no open host → the old full fetch.
+   iframe on a FIRST visit (no HOSTR, no saved copy): mode 'force-cache' = the host's own bytes (always the same build as its host). */
+async function hostCopy(mode){try{for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true})){let v;try{v=new URL(c.url)}catch(x){continue}
+  if(c.frameType!=='top-level'||v.origin!==location.origin||v.searchParams.has('krot'))continue;const p=relPath(v);if(p!==''&&p!=='index.html')continue;
+  const r=await fetch(new Request(v.href,{cache:mode,credentials:'same-origin'})).catch(()=>null);
+  if(r&&r.ok&&/text\/html/.test(r.headers.get('content-type')||''))return r}}catch(x){}return null}
+let HOSTI=0;  /* when this worker's install stored the shell index.html (a first visit's frame takes that copy, below) */
+/* F-PERF-COLD-2: a FIRST install (no worker before this one) stores only index.html before it takes control: the host page (rot.js swFirst)
+   waits for that control to mount the game frame, and the rest of the shell (assets.json, audio + picture-CDN JSON, ~10 MB) used to make that
+   wait 1–1.6 s longer even on a fast line — and an install that failed on one of those files (CDN unreachable) left the host waiting the full cap.
+   fillPre() fetches the rest right after activation, kept alive by the page's own fetches (e.waitUntil), and once per worker start fills
+   whatever is still missing (a worker stopped half way). A file the game asks for while it is being filled waits for that one download (FILL),
+   never a second one. An UPDATE install (a worker already active) still fills the whole shell before it takes over (offline stays whole). */
+let FIRSTI=0,FILLP=null,filled=false;const FILL=new Map();
+/* F-PERF-COLD-2 r3: every reader of a shell file waits for its fill instead of a second full download (F-RV14: assets.json came twice):
+   the CDN JSON branch, the same-origin JSON branch (assets.json, audio/*.json, manifest) and man(). assets.json is filled FIRST, alone (the
+   manifest jload and man() need offline), then the rest together. filling(u) = the pending fill of u (resolves true when it finished), or null. */
+/* F-PERF-COLD-2 r4 (F-RV14: a HUNG fetch on a bad mobile link must never hold a reader forever): every fill fetch is aborted after FILL_STALL ms
+   without a single new byte (a slow but moving line keeps going: no double download), and a reader waits FILL_CAP ms at most whatever happens,
+   then takes its own network road (net()). A dropped fill is tried again on the next worker start (fillPre runs once per start). */
+const FILL_STALL=8000,FILL_CAP=20000;
+function filling(u){const f=FILL.get(new URL(u,location.href).href);return f?Promise.race([f.then(()=>true),new Promise(ok=>setTimeout(()=>ok(false),FILL_CAP))]):Promise.resolve(false)}
+/* grab(k) = the full response of k read to the end under the stall watchdog (AbortController), or null */
+async function grab(k){const ac=new AbortController();let t=setTimeout(()=>ac.abort(),FILL_STALL);
+ try{const r=await fetch(new Request(k,{cache:'reload',signal:ac.signal}));if(!r.ok||!r.body)return null;const rd=r.body.getReader(),parts=[];
+  for(;;){clearTimeout(t);t=setTimeout(()=>ac.abort(),FILL_STALL);const x=await rd.read();if(x.done)break;parts.push(x.value)}
+  const h=new Headers(r.headers);h.delete('content-encoding');h.delete('content-length');return new Response(new Blob(parts),{status:r.status,statusText:r.statusText,headers:h})}
+ catch(x){return null}finally{clearTimeout(t)}}
+function fillPre(){if(FILLP)return FILLP;filled=true;FILLP=caches.open(SHELL).then(async c=>{
+  const one=async u=>{const k=new URL(u,location.href).href;if(FILL.has(k))return FILL.get(k);if(await c.match(k))return;
+   const f=grab(k).then(r=>r?c.put(k,r):null).catch(()=>{}).then(()=>{FILL.delete(k)});FILL.set(k,f);return f};
+  const rest=PRE.filter(u=>u!=='index.html'&&u!=='assets.json');
+  /* mark the rest as pending at once (a reader arriving while assets.json fills waits instead of fetching), then start them after it */
+  let go;const gate=new Promise(ok=>{go=ok});for(const u of rest){const k=new URL(u,location.href).href;if(!FILL.has(k)&&!(await c.match(k)))FILL.set(k,gate.then(()=>{FILL.delete(k);return one(u)}))}
+  await one('assets.json');go();await Promise.all(rest.map(u=>FILL.get(new URL(u,location.href).href)))})
+  .catch(()=>{}).then(()=>{FILLP=null});return FILLP}
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(SHELL);const first=!self.registration.active;const h=await hostCopy('no-cache');if(h)await c.put('index.html',h);
+ if(first){if(!h)await c.add(new Request('index.html',{cache:'reload'}));FIRSTI=1}
+ else await c.addAll(PRE.filter(u=>!(h&&u==='index.html')).map(u=>new Request(u,{cache:'reload'})));HOSTI=Date.now();await self.skipWaiting()})())});
 self.addEventListener('activate',e=>{e.waitUntil((async()=>{
  const ks=await caches.keys();const olds=ks.filter(k=>k.startsWith('ctm-shell-')&&k!==SHELL);
  /* entry-blank-r3: before the old shells go, note which picture keys this build replaced (old manifest vs new): the ONLY keys pruning
@@ -39,6 +80,8 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{
  /* old shells go; legacy 'ctm-<timestamp>' caches stay until jload.js has moved their matching files into ASSETS */
  await Promise.all(olds.map(k=>caches.delete(k)));
  MAN=null;await self.clients.claim()})());
+ /* not inside waitUntil: the page's fetches wait while this worker is still activating */
+ if(FIRSTI){FIRSTI=0;setTimeout(fillPre,0)}
  setTimeout(prune,PRUNE_WAIT)});
 /* entry-blank-r3 (owner 18/11 ~18:25Z "khi vào game nó cứ màn hình trống"): pruning used to walk EVERY key of ASSETS (cache.keys()) — on
    activation AND on the first fetch of every worker start (Android stops idle workers, so: every time she opened the game), and again on every
@@ -90,31 +133,45 @@ async function asset(e,p,h){const key=new URL(p+'?h='+h,baseOf(p)).href,c=await 
  const put=c.put(key,net.clone()).catch(()=>{});put.then(end,end);
  if(e.request.headers.get('range')){await put;return ranged(e.request,net)}
  e.waitUntil(put);return net}
+/* the index.html answer (network first, the saved copy after 4 s on a slow line) */
+async function doc(e,q,u,c){
+   /* network first (fresh build), but after 4 s on a slow line the saved copy answers; with no saved copy keep waiting */
+   /* F-PERF-COLD: revalidate against the SAVED copy's own validator (If-None-Match / If-Modified-Since): unchanged build = 304, a few hundred
+      bytes, and the saved copy answers. Before, every warm visit re-downloaded the ~8 MB page whenever the browser's HTTP cache had dropped it
+      (private windows, Safari evictions). Changed build, no validator or a redirect = the old full fetch. */
+   const old=c.match('index.html');let same=null;
+   const net=old.then(o=>{const et=o&&o.headers.get('etag'),lm=o&&o.headers.get('last-modified');if(!et&&!lm)return null;const h={};if(et)h['If-None-Match']=et;else h['If-Modified-Since']=lm;
+     return fetch(new Request(q.url,{headers:h,credentials:'same-origin',cache:'no-store'})).then(r=>r.status===304?(same=o.clone()):r.ok&&!r.redirected?r:null).catch(()=>null)})
+    .then(r=>r||fetch(q,{cache:'no-cache'})).then(r=>{if(r.ok&&r!==same&&!u.search)e.waitUntil(c.put('index.html',r.clone()));return r});
+   const slow=new Promise(ok=>setTimeout(ok,4000)).then(()=>old).then(r=>r||net);
+   /* HOSTR = the response this host page is actually given (network OR the saved copy after 4 s), never a later network answer:
+      the iframe then always runs the same build as its host (review/perf-r1) */
+   const give=r=>{if(q.mode==='navigate'&&q.destination==='document'&&!u.searchParams.has('krot')){HOSTR=r&&r.ok?{t:Date.now(),r:r.clone()}:null}return r};
+   try{return give(await Promise.race([net,slow]))}catch(err){return give((await old)||Response.error())}}
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET')return;const u=new URL(q.url);const cdn=!!IMG&&q.url.startsWith(IMG);if(!cdn&&u.origin!==location.origin)return;
  const p=relPath(u);if(p===null)return;
- if(!pruned&&!pruneT&&p!==''&&p!=='index.html'&&q.mode!=='navigate'){pruneT=1;setTimeout(prune,PRUNE_WAIT)}  /* a PRUNE list left by a stopped worker: once per worker start, later */
+ if(!pruned&&!pruneT&&p!==''&&p!=='index.html'&&q.mode!=='navigate'){pruneT=1;setTimeout(prune,PRUNE_WAIT)}
+ /* F-PERF-COLD-2: the shell fill (first install, or what a stopped worker left missing) lives as long as the page keeps fetching */
+ if(q.mode!=='navigate'){if(!filled)fillPre();if(FILLP)e.waitUntil(FILLP)}  /* a PRUNE list left by a stopped worker: once per worker start, later */
  if(q.headers.get('x-ctm-load')||u.searchParams.has('ctmload'))return;  /* jload.js fills the cache itself */
  /* the design-canvas iframe (rot.js, ?krot=1) is the same ~5 MB index.html the host page was just served: answer it with that very response
     (one download instead of two, always the same build as its host); only within 30 s and once, else the normal network-first path below.
     A worker restart drops HOSTR: the iframe then simply takes the normal path. */
  if(!cdn&&q.destination==='iframe'&&u.searchParams.has('krot')&&HOSTR&&Date.now()-HOSTR.t<30000){const h=HOSTR;HOSTR=null;e.respondWith(Promise.resolve(h.r));return}
- if(!cdn&&(q.mode==='navigate'||p===''||p==='index.html')){e.respondWith((async()=>{const c=await caches.open(SHELL);
-   /* network first (fresh build), but after 4 s on a slow line the saved copy answers; with no saved copy keep waiting */
-   const net=fetch(q,{cache:'no-cache'}).then(r=>{if(r.ok&&!u.search)e.waitUntil(c.put('index.html',r.clone()));return r});
-   const old=c.match('index.html');
-   const slow=new Promise(ok=>setTimeout(ok,4000)).then(()=>old).then(r=>r||net);
-   /* HOSTR = the response this host page is actually given (network OR the saved copy after 4 s), never a later network answer:
-      the iframe then always runs the same build as its host (review/perf-r1) */
-   const give=r=>{if(q.mode==='navigate'&&q.destination==='document'&&!u.searchParams.has('krot')){HOSTR=r&&r.ok?{t:Date.now(),r:r.clone()}:null}return r};
-   try{return give(await Promise.race([net,slow]))}catch(err){return give((await old)||Response.error())}})());return}
+ if(!cdn&&q.destination==='iframe'&&u.searchParams.has('krot')){e.respondWith((async()=>{const c=await caches.open(SHELL);
+   /* a first visit: the host waited for this worker (rot.js swFirst), whose install just stored this build's index.html → the frame takes
+      that copy (no second download even where the HTTP cache cannot hold an 8 MB page); no fresh copy → the host's HTTP-cached bytes */
+   const s=await c.match('index.html');if(s&&HOSTI&&Date.now()-HOSTI<120000){HOSTI=0;return s}
+   if(!s){const h=await hostCopy('force-cache');if(h)return h}return doc(e,q,u,c)})());return}
+ if(!cdn&&(q.mode==='navigate'||p===''||p==='index.html')){e.respondWith(caches.open(SHELL).then(c=>doc(e,q,u,c)));return}
  if(/\.json$/.test(p)||p==='manifest.webmanifest'){const jk=new URL(p,baseOf(p)).href;const net=()=>fetch(cdn?new Request(jk,{...CORS,cache:'no-cache'}):q,{cache:'no-cache'}).then(r=>{if(r.ok&&!/^assets\.json$/.test(p)){const cp=r.clone();e.waitUntil(caches.open(SHELL).then(c=>c.put(jk,cp)))}return r});
   /* entry-blank-r3 (review item 6): the picture CDN's data files (img/*.json: FIGURES*, *-fit, POR_FACE2, _index… ~10 MB) were network first on
      EVERY open — on a slow line (or when the browser's own HTTP cache was emptied: no 304) they took the line before any picture of the first screen.
      They are precached in this build's shell at install, so the shell copy answers at once and the network copy refreshes it in the background,
      20 s later (one open behind at most). Same-origin JSON (assets.json, audio) stays network first. */
-  if(cdn){e.respondWith(caches.open(SHELL).then(c=>c.match(jk)).then(hit=>{if(!hit)return net().catch(()=>anyCopy(jk));
+  if(cdn){e.respondWith(caches.open(SHELL).then(c=>filling(jk).then(()=>c.match(jk))).then(hit=>{if(!hit)return net().catch(()=>anyCopy(jk));
     e.waitUntil(new Promise(ok=>setTimeout(ok,20000)).then(()=>net()).catch(()=>{}));return hit}));return}
-  e.respondWith(net().catch(()=>anyCopy(jk)));return}
+  e.respondWith(filling(jk).then(f=>f?caches.open(SHELL).then(c=>c.match(jk)):null).then(hit=>hit||net()).catch(()=>anyCopy(jk)));return}
  e.respondWith((async()=>{const m=await man(),h=m.get(p);
   if(h){try{return await asset(e,p,h)}catch(err){const c=await caches.open(ASSETS);const any=await c.match(new URL(p,baseOf(p)).href,{ignoreSearch:true});return any?ranged(q,any):Response.error()}}
   /* offline-fast (owner 24/11 ~18:00Z): a file NOT in assets.json used to be looked up with caches.match(…,{ignoreSearch:true}) over EVERY cache:
