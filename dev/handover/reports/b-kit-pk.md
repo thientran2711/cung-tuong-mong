@@ -338,3 +338,31 @@ OPEN (in order):
 3. Follow-up after K-END-FIT lands: dev/test/end-fit-scan.js has the same PEND loop as kit-conform → switch it to lib/pend-open (clearOpen + openShown + tally + COVERAGE exit), test-only.
 PEOPLE: Foreman B c6 session_01N1tNP3415dYdwrgRDmCUok · keeper 25 session_01N1tNP5Fk5XeH1PVjyg3NMb · QC-5 session_01N1tNP3TGZnAL3N3KFQWvQy · QC-4b session_01N1tNP33oRzMguFBN7njvm3 · RV-15 session_01N1tNP5oUJ7ubwXR8Uwikic · RV-16 session_01N1tNP5jKmTuMugYZNwC4tp.
 TREES (this container only, recreate from branches): /home/user/wt/pd = kit-pdlg-pic 598d5fac (untracked dev/tools/qc-pk6.js = instrumented quickcheck copy: wraps globals with performance.now counters, prints pk per run), /home/user/wt/ef = kit-end-fit-r4 c221fa8a, /home/user/wt/j7 = test-mainlife-pend-cover fed07492, /home/user/wt/ho = handover (post helper /home/user/wt/run6/post.sh <status-file> [report-file]).
+
+## SEAT 7 — B-KIT-PK-7 = session_01N1tNP3mFoFEwk1Abobe561; START_CTX ~4 % of 1M (roll at 44 %, ceiling 60 %); depth 7
+PRIORITY #1 CHECK: reports/b-kit-pk.md «HANDOVER seat 6 → seat 7» (38f5fd27) | review/kit-pdlg-pic-rv16 20496088, review/kit-end-fit-r4 c221fa8a, review/test-mainlife-pend-cover-rv16 fed07492 (lib/pend-open.js reused byte-identical, blob 046374c6) | LIVE 90fafe4f → 3046dde8 (FOREMAN_B_STATUS ~19:46Z: restack all) | claims: this seat.
+KIT CHECK: reuses kitPersonDlgFit / kitPersonDlgPic (§32.2b/d), kszTextFirst3 / kszEvStrip3 / kszBodyFit3 (56.32b/c). dev/kit/KIT_CHECKLIST.md. r3 + r5 change no game code (restacks + dev/test only).
+
+### (1) K-PDLG-PIC r3 → review/kit-pdlg-pic-r3 b297c0b5 (FF of LIVE 3046dde8, 0 removed) → B-QC-5 delta → B-RV-17
+QC-5 «NO CARD REACHED ~½ Fold runs» = THREE harness holds, fixed for the whole ui-tour-states group (law 11; users: the tour, pdlg-pic-scan, stage-board-leak-scan, act-cols-scan) in 317f0f03:
+| # | hold | proof | fix |
+|---|---|---|---|
+| 1 | j52 nlBegin: start() DEFERS the life ≤ 2.5 s while the figure index loads (nlFigsReady false) → seed.rich read S undefined «reading 'origin'» | probe ×4 parallel: start() → typeof S 'undefined' (1 of 8) | lib.gameFrame hands out the frame only after the game's own nlFigsReady() (60 s cap = harness error); seed.rich throws a named error if S is not built |
+| 2 | coach paused (jtut busy()) behind a day card on #modal (Q 1) / kit reveal #kmrew; H.clean hid them BY HAND, the day queue re-posted → paused for ever | TUT_DEBUG waits: #modal Q:1 ×9, #kmrew ×6, #modal.klifewait ×2 | player clear: lib/pend-open clearOpen + tapPri (coop-clear taps, «Vào», priority list / one road / ✕, real tap); klifewait + page turns waited; H.clean only while still busy with no tap (printed «by hand», 0–1 per run) |
+| 3 | the seeded life DIED inside seed.rich (S.dead) → busy() true for ever (iPad) | wait line dead:true ×8 | seed.rich seeds again ≤ 4 tries (result reseeded / dead) |
+| run | before (20496088) | after (b297c0b5, ×5 parallel = loaded box) |
+|---|---|---|
+| Fold | 2 of 3 NO CARD; later 3 of 14 (1 more with 1 card) | 15/15/15/15/15 cards · NO CARD 0 · LAW10 0 · rc 0 |
+| iPad | 1 of 4 NO CARD (dead seed) | 8/6/8 · NO CARD 0 · LAW10 0 · rc 0 |
+Also on b297c0b5: kit-std-scan PASS; on 317f0f03: stage-board-leak-scan PASS (Fold+iPad 51 views), act-cols-scan PASS. TUT_DEBUG=1 prints each coach wait + what makes busy(). Restack = built-only (index.html / sw.js rebuilt with build_site.sh); source delta vs LIVE = r2 jpdlg.js + KIT.md + dev/test.
+Note: pend-open.js is the same blob as LAND READY review/test-mainlife-pend-cover-rv16 → no conflict when both land.
+
+### (2) K-END-FIT → restack r5 review/kit-end-fit-r5 3130200b (= r4 c221fa8a + LIVE 3046dde8; FF, 0 removed; built-only) → B-RV-15 (verdict on r4 carries)
+| gate on 3130200b | result |
+|---|---|
+| n22-endcard-fit Fold / iPad | 48/48 PASS / 48/48 PASS |
+| end-fit-scan Fold+iPad, interleaved ×3 vs LIVE 3046dde8 (same scan file) | new: scroll 2/0/0 · shrunk 0/0/0 — LIVE: scroll 0/0/2 · shrunk 7/7/7 |
+| merge test r5 × pdlg-pic r3 b297c0b5 | jpdlg.js + KIT.md auto-merge; only index.html / sw.js (rebuild) |
+REAL GAME FAULT (law 10, LIVE 3046dde8, random servant life, on BOTH trees): SRV:ksp choice XL .kpmain 114/108, SRV:night2 choice XL .kpmain 130/127 — picture already out, fig x1 → keeper 25 (text fit of the XL choice frame). Waiting RV-15 verdict → then «FOR FOREMAN E2: K-END-FIT KIT READY <sha>» (lands only with K-PIC-LADDER 219bfe21).
+(3) end-fit-scan → lib/pend-open: after K-END-FIT lands (open).
+TREES (this container): /home/user/wt/pd7 = kit-pdlg-pic-r3, /home/user/wt/ef7 = kit-end-fit-r5 (http 8835), /home/user/wt/live7 = LIVE 3046dde8 + untracked end-fit-scan.js (8836), /home/user/wt/ho7 = handover; outputs /home/user/wt/pd7-out.
