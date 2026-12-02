@@ -1652,11 +1652,11 @@ BAL.ag.mg2.cal={on:1,/* redo: games fixed after her Thử tay (owner 21/11, jmgc
          plays b is her recent play), 0 = the prior keeps its full weight pw for ever.
          SEED (her Thử tay, "first tries seed her b"): on the owner's device (jmgcal owner flag) a kind's first use adds BAL.ag.mg2.cal.k[kind].b worth seedW plays per
          round taken (n); noSeed = kinds whose first try was on a broken board (owner OD 20/11: NOT COUNTED) — they start from the prior only.
-   OFFSET = tgt[class] − b (+ gap·(b − prior)), added to the graded result, clamp lo..hi, rounded. gap = the share of a player's real skill gap kept (OPEN, owner answer
-         pending: default 0, do not build on it). Study bậc keeps its board ease (mgTier); the offset sits on top of it.
+   OFFSET = tgt[class] − b + keepGap·(b − prior), added to the graded result, clamp lo..hi, rounded. keepGap = BAL.coop.keepGap (jbal.js, owner OD 30/11 ~06:00Z
+         «20-30%»: .25, band keepBand): the share of a player's real skill gap she keeps. Study bậc keeps its board ease (mgTier); the offset sits on top of it.
    npc   1 = an NPC's mini-game play (jmgt mgNpcRaw) moves by the same identity class shift tgt[class] − tgt[""] (law 1; her own hand curve, mg-fair-ratio, unchanged);
          the player's skip / odds roll (mgSkipRaw, mgNpcRaw on her) = the same shift on her median play. */
-BAL.orig.id={on:1,tgt:{tr:9,"":7.5,doan:6},trAt:1,prior:7.5,pw:3,a:.2,age:1,seedW:1,noSeed:["dauho","td_dung","chai","den","hoadien"],gap:0,npc:1,lo:0,hi:10};
+BAL.orig.id={on:1,tgt:{tr:9,"":7.5,doan:6},trAt:1,prior:7.5,pw:3,a:.2,age:1,seedW:1,noSeed:["dauho","td_dung","chai","den","hoadien"],npc:1,lo:0,hi:10};
 /* j71 odds words under mg2: the same draw (mgNpcRaw, seeded by the plan) for every entrant, her included, on this contest's board (j71 mgX7) */
 (function(){if(typeof cOdds7!=="function"||typeof fxOdds7!=="function")return;const c0=cOdds7,f0=fxOdds7;
  const win=(E,base,kindAt,mi,r)=>{let w=0;const N=500;for(let t=0;t<N;t++){let b=-1,bi=-1;for(let i=0;i<E.length;i++){const x=base[i]+mgNpcRaw(kindAt(i),E[i],{rnd:r})/10*J71.luck;if(x>b){b=x;bi=i}}if(bi===mi)w++}return oddsCl(Math.round(100*w/N))};
