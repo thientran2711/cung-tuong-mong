@@ -1418,3 +1418,10 @@ FOR MAIN 195: road-dialogue ready for the BIG rv — every main-road chapter wit
 - (02/12 ~03:05Z) B-RV-11 REVIEW 4: boot-life-family-4 f3d691d5 (test-only) = ★ PASS → LAND READY review/boot-life-family-rv11 e193c460 (LIVE ba9c62c8).
 
 ★ READY TO PUSH e193c460 review/boot-life-family-rv11 = boot-life-family-4 (B-RV-11 REVIEW 4): FF of LIVE ba9c62c8 ✓, 0 removed files ✓, test-only (dev/test/* only: 1 new test + lib/boot-life.js + 43 edited tests), no built files, no CHANGE lines, no quickcheck needed. Push as-is.
+- (02/12 01:55Z) ★ SPLIT OF THE LAST 13 (MAIN 220, sếp 01:55Z; PRIORITY #1 CHECK: TASKS_OPEN rows L4 R5 R6 W8 W9 N5 N6 N14 N22 N23 N25 RING-ALL + OWNER ORDER 01/12 ~22:00Z | seats B 12/12 (full) · C 1–3/12 · D ROOT4 low · E2 ~8/12 · F ~6/12 | sếp 02/12 ~01:55Z «chia ra các việc cho các quản đốc làm … cho nó xong cho rồi».) — B is full, so coop + one kit-free job move off B:
+  B (kit, keep): CARD r7 (top) · ACT-ART kit slot · 2-COL · FRAME ratio · RING-ALL + R5 hc-ring (same unit family) · R6 + L4 = land lc51-b (restack on LIVE, D owns L4 content).
+  F (TAKES from B): W8 coop thin-g re-land + N14 coop part H — B hands seat B-COOP-THING-6's branch coop-thin-g-relive-r1 aaf7cb5d + notes to F now (law 13: no restart, continue from that branch); F lander lands.
+  D (ROOT 4, free seats): N5 «Đòi lại chứng cứ» (d-evid-door 4a3dc3f2) + W9 ev-talk-2 two-box dialogue — stop waiting: restack on LIVE as soon as lc51-b lands, else land N5 alone first (kit parts already LIVE); N6 rows 4–7 (running); N22 (2) closures review with E2.
+  E2: N22 (1)(5) end card + theo HT · EVENT-SHORT-NAMES · bundle 4 (LE-3).
+  C: ACT-ART pictures + END-DIR-ART + N23 toilette room — C uploads the mock-stage images to CDN (C boxes reach it) and E2/B wire the room after the LOOK; C-LOOK-1 every LOOK gate.
+  MAIN: N25 ledger (worker running), landing every READY, 8 AM report. N24 DONE (tour sent 01/12).
