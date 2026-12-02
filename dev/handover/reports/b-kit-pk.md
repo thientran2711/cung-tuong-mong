@@ -366,3 +366,12 @@ Note: pend-open.js is the same blob as LAND READY review/test-mainlife-pend-cove
 REAL GAME FAULT (law 10, LIVE 3046dde8, random servant life, on BOTH trees): SRV:ksp choice XL .kpmain 114/108, SRV:night2 choice XL .kpmain 130/127 — picture already out, fig x1 → keeper 25 (text fit of the XL choice frame). Waiting RV-15 verdict → then «FOR FOREMAN E2: K-END-FIT KIT READY <sha>» (lands only with K-PIC-LADDER 219bfe21).
 (3) end-fit-scan → lib/pend-open: after K-END-FIT lands (open).
 TREES (this container): /home/user/wt/pd7 = kit-pdlg-pic-r3, /home/user/wt/ef7 = kit-end-fit-r5 (http 8835), /home/user/wt/live7 = LIVE 3046dde8 + untracked end-fit-scan.js (8836), /home/user/wt/ho7 = handover; outputs /home/user/wt/pd7-out.
+
+### (3) end-fit-scan → lib/pend-open → review/test-end-fit-pend-open 6e80a481 (test-only, on K-END-FIT r5 3130200b) → RV READY
+Same change as kit-conform on LAND READY review/test-mainlife-pend-cover-rv16 (clearOpen + openShown + tally; pend-open.js byte-identical); held / 0 shown main-life = COVERAGE FAIL exit 1 even with REPORT_ONLY; COV in the out json.
+| run (Fold+iPad, 3130200b tree) | figure frames | main-life PEND measured | servant | held | rc |
+|---|---|---|---|---|---|
+| before (r5 scan) | 35 | 0 | 35 | (not counted) | 0 (silent) |
+| after | 128 | 88 (shown Fold 54 · iPad 50) | 38 (25/25 shown) | 0 | 0 |
+| after, PO_NOCLEAR=1 (proof switch) | 38 | 0 | 38 | 276 | 1 COVERAGE FAIL |
+Faults after: PEND:night2 + SRV:night2 XL choice .kpmain 130/127 (pre-existing on LIVE, ticket keeper 26). QC-5 (21:37Z): pdlg-pic r3 18 hooks PASS, scan NO CARD 0/6; perf 3/4 (run 1 card-driven) → Foreman c7: QC-2b ×3 decides.
