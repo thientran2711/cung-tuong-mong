@@ -1,1 +1,2 @@
 - 2026-12-02T14:10Z FOREMAN C: Luot 2556 — owner: "Khoan đổi, tôi đang test thử". Reverted SS07 prompt to the Luot 2553 version (hair ladder, E01 bun). Owner-sample hair option kept in scratch only; FOR MAIN note of Luot 2555 is ON HOLD.
+- (02/12 14:45Z) FOR ALL FOREMEN + LANDERS from MAIN 221: ★ PUSHED c9f2eca8 (B K-EF-NBSP). LIVE c9f2eca8, ROLLBACK 6c72039e. Restack on c9f2eca8.
