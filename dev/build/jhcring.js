@@ -144,9 +144,18 @@ function hcPeople(key,L,bg,tabs,onClose){const people=L.map(x=>hcReal(x.t.p)),id
   onClose})).then(R=>{HCR.busy=0;if(!R)return;/* RV-208 fix 5 (race): kitRing.open is async (figure decode); if she left this Hậu cung tab (or a frame came up) while it loaded, the late ring must not stay over the new tab — it would block the place's own crowd ring (goTo tick sees kitRing.cur) */if(R!==kitRing.cur)return;if(typeof tab==="undefined"||tab!==key||!hcCan()){kitRing.close(true);return}R.hc=key}).catch(e=>{HCR.busy=0;console.error("hcRing open",e)})}
 /* after every render: on a Hậu cung group tab → its ring; leaving the Hậu cung tabs → the ring this file opened closes, the «card view» choice resets */
 function hcAfter(){try{if(typeof tab==="undefined")return;if(!HCR.keys.includes(tab)){HCR.off={};HCR.rk={};HCR.chunk={};const R=kitRing.cur;if(R&&R.hc)kitRing.close(true);return}
- const R=kitRing.cur;if(R&&R.hc&&R.hc!==tab)kitRing.close(true);if(!kitRing.cur)setTimeout(hcOpen,0)}catch(e){console.error("hcRing after",e)}}
+ const R=kitRing.cur;if(R&&R.hc&&R.hc!==tab)kitRing.close(true);else if(R&&R.hc&&hcFrameUp())kitRing.close(true);if(!kitRing.cur)setTimeout(hcOpen,0)}catch(e){console.error("hcRing after",e)}}
 HCR.open=hcOpen;HCR.after=hcAfter;HCR.ranks=hcRanks;HCR.acts=hcActs;HCR.here=hcHere;
 if(typeof render==="function"){const r0=render;render=window.render=function(){const x=r0.apply(this,arguments);hcAfter();return x}}
 /* the ring holds only while no frame is up: a frame (Q / #modal) opening closes the Hậu cung ring (never a ring over a frame); the frame ending re-checks */
-{const M=()=>document.getElementById("modal");const w=()=>{const m=M();if(!m)return setTimeout(w,500);new MutationObserver(()=>{try{if(m.hidden)setTimeout(hcAfter,120);else if(kitRing.cur&&kitRing.cur.hc&&!m.classList.contains("kring-held"))kitRing.close(true)}catch(e){}}).observe(m,{attributes:true,attributeFilter:["hidden"]})};w()}
+/* B-UNION-1 (Foreman B ruling 02/12 ~14:22Z, law 3 «a dead card under the picker»; coop thin-g wk 3: «Tuần mới» #modal up WITH the picker still live over it):
+   the hidden-flip observer alone missed frames (a #modal shown by another path / a new #modal element / a frame that came up while the picker was opening).
+   ONE rule, checked on every path: a frame is up (#modal shown without kring-held) ⇒ the Hậu cung picker closes (toasts — result card, Tin báo — sit on top and keep it). Checked by the
+   observer (hidden + class), after every render (hcAfter) and by a light guard tick while a picker is open, so the late finish of an opening can never leave it on. */
+function hcFrameUp(){try{const m=document.getElementById("modal");if(m&&m.classList.contains("kring-held"))return false;/* a card the ring holds on purpose (jkring DAYQ-RING / jdayq gate c) */
+ return !!(m&&!m.hidden&&m.getClientRects().length)}catch(e){return false}}
+function hcGuard(){try{const R=kitRing.cur;if(R&&R.hc&&hcFrameUp()){kitRing.close(true);return true}}catch(e){}return false}
+HCR.frameUp=hcFrameUp;HCR.guard=hcGuard;
+{let mo=null,mel=null;const w=()=>{const m=document.getElementById("modal");if(!m)return setTimeout(w,500);if(m!==mel){if(mo)mo.disconnect();mel=m;mo=new MutationObserver(()=>{try{if(m.hidden)setTimeout(hcAfter,120);else hcGuard()}catch(e){}});mo.observe(m,{attributes:true,attributeFilter:["hidden","class"]})}};w();
+ setInterval(()=>{try{w();if(kitRing.cur&&kitRing.cur.hc)hcGuard()}catch(e){}},400)}
 })();
