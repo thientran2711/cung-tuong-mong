@@ -108,6 +108,7 @@ SNADD({
 "Rải gói tro xuống hồ":"Rải tro xuống hồ",
 "Sai cung nữ lặng lẽ giữ lấy chiếc chén":"Giữ lấy chiếc chén",
 "Sai cung nữ mang cơm và một lời vào ngục":"Gửi cơm vào ngục",
+"Sai người của ngươi theo hầu thái y đến tận Đại Lý tự":"Sai theo thái y",
 "Sai người dụ quản sự nhà {v} ra khai":"Dụ quản sự khai",
 "Sai người dụ quản sự ra khai, hứa tha tội":"Dụ quản sự khai",
 "Sai người mua chuộc lính giữ cửa nhỏ":"Mua chuộc lính gác",
