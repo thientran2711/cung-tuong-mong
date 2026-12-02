@@ -45,10 +45,10 @@ const st=document.createElement("style");st.id="kit-act-cols";st.textContent=`
 html body :is(#kac-2,[data-kac="2"]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important;gap:${KIT_ACTCOL.gap}px!important;align-items:stretch!important;flex-direction:row!important}
 html body :is(#kac-2,[data-kac="2"])>button.ka{width:auto!important;min-width:0!important;max-width:none!important;margin:0!important;height:auto!important;grid-column:auto!important;box-sizing:border-box}
 `;document.head.appendChild(st);
-/* kit sample page: a short list (→ 2 columns) and a list with a long act (→ 1 column), through the real act-card path (pbtn → kaNorm → kitActCols) */
+/* kit sample page (law 4 ONE CORE: no typed cost — the sample shows titles only, the layout pick reads titles): a short list (→ 2 columns) and a list with a long act (→ 1 column), through the real act-card path (pbtn → kaNorm → kitActCols) */
 try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§6.2n-2",title:"kitActCols · danh sách nút hành động ngắn: 2 cột; có nút dài: 1 cột (luật 10)",where:"Tư trang › Việc, thẻ người trong tab, Giao tình / Hoàng tự / Mệnh truyện, Hành sự, Tài nghệ",
  html:()=>{const b=(n,sm)=>typeof pbtn==="function"?pbtn('type="button" class="ka"',n,sm):`<button type="button" class="ka">${n}<small>${sm}</small></button>`;
-  return `<div class="kpanec" style="max-width:740px"><div class="rbtn">${b("Soát đồ","Tốn 2 khắc")}${b("Mua đồ","Tốn không")}${b("Sai cung nữ","Tốn 1 khắc")}${b("Cất đồ","Tốn không")}</div></div>`+
-   `<div class="kpanec" style="max-width:740px;margin-top:10px"><div class="rbtn">${b("Soát đồ","Tốn 2 khắc")}${b("Nhờ thái giám ra ngoài cung mua một món đồ quý hiếm cho ta","Tốn Bạc 30")}</div></div>`},
+  return `<div class="kpanec" style="max-width:740px"><div class="rbtn">${b("Soát đồ","")}${b("Mua đồ","")}${b("Sai cung nữ","")}${b("Cất đồ","")}</div></div>`+
+   `<div class="kpanec" style="max-width:740px;margin-top:10px"><div class="rbtn">${b("Soát đồ","")}${b("Nhờ thái giám ra ngoài cung mua một món đồ quý hiếm cho ta","")}</div></div>`},
  after:()=>soon()})}catch(e){}
 }catch(e){console.error("jkactcol",e)}})();
