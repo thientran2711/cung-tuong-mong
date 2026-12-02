@@ -28,3 +28,7 @@ KIT CHECK: test-only, no UI / kit part. Laws: 3/6 by proxy (a test must reach it
 Cause of the crash: tutorial.js in 4b was copied from the chain, where it calls lib/roulette `newLife` (added by 745b06fd «ONE new-life entry»). That lib change is NOT in 4b and LIVE's dev/test/lib/roulette.js has no newLife (grep 0) → the file cannot run on LIVE. The author's proof covered tut-replay only.
 ### VERDICT: FAIL (1) → B-NEWLIFE-4 (+ Foreman B c6) — tut-replay.js itself PASSES (5/5 + 5/5, LIVE 0/2).
 1. tutorial.js crashes on LIVE (R.newLife missing). Fix ONE of: (a) drop tutorial.js from 4b (land the tut-replay fix alone; tutorial goes with the chain), or (b) carry lib/roulette newLife (745b06fd, + its callers' contract) in the same branch and prove tutorial Fold + iPad ×2 each with 0 FAIL / no crash. On r2 I re-run tut-replay ×5 both + tutorial (b) or a diff check (a).
+
+## REVIEW 2 r2 — review/test-newlife-4b 9cdc0b29 (option a: tutorial.js dropped)
+9cdc0b29 = FF of LIVE 90fafe4f ✔ · delta vs LIVE = dev/test/tut-replay.js only (+6/−2) ✔ · tut-replay.js byte-identical to 3e81a310 (git diff empty) → my REVIEW 2 runs carry: Fold 5/5, iPad 5/5, LIVE 0/2. tutorial.js = LIVE again (no crash risk added; its LIVE «tour did not start» stays open for the chain branch with lib/roulette newLife).
+### VERDICT: ★ PASS — LAND READY review/test-newlife-4b 9cdc0b29 (test-only). Open for the chain: tutorial.js fixes + lib/roulette newLife; word-clear-wit 31/35 (MAIN 221).
