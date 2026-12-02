@@ -54,8 +54,13 @@ async function toBuoi(A,B,b,tag){const LAST=await A.p.evaluate(()=>typeof LASTB=
  {const okL=await play(A,B,async()=>await alive(A)&&await alive(B)&&(await D(A)).b===0&&(await D(B)).b===0,240000);ok(okL,tag+': both live at a buổi sáng',okL?undefined:[await D(A).catch(e=>String(e)),await D(B).catch(e=>String(e))])}/* seat 6: dump on a FAIL (check unchanged) */
  await longClock(A);await longClock(B);b=Math.min(b,LAST);
  for(let i=0;i<14;i++){const a=await D(A),c=await D(B);if(a.b>=b&&c.b>=b)break;
-  if(a.b===c.b&&!a.bend)await press(A);if(a.b===c.b&&!c.bend)await press(B);
-  await until(A,x=>(S.buoi||0)===x,a.b+1,20000);await until(B,x=>(S.buoi||0)===x,a.b+1,20000)}
+  if(a.b===c.b){if(!a.bend)await press(A);if(!c.bend)await press(B);
+   await until(A,x=>(S.buoi||0)===x,a.b+1,20000);await until(B,x=>(S.buoi||0)===x,a.b+1,20000);continue}
+  /* B-COOP-N14-2 (W8×N14 «both at buổi 3» FAIL 4/4, root cause): SEAT LAG — the room stepped one seat while the other still has a card of the old
+     buổi on screen (a Phụ tuyến dialogue + its card arrived at the step; that seat steps once she has read it, case C «no split»). Before, this loop
+     pressed only when both seats stood on one buổi and cleared nobody else → the lagging card sat unread for 14 × 20 s and both seats showed
+     «Đợi hảo hữu». A player reads her card: clear ONLY the seat behind (never press: that could end her next buổi too), until she catches up. */
+  const L=a.b<c.b?A:B,lo=Math.min(a.b,c.b);for(let k=0;k<100;k++){await clr(L);if((await D(L)).b>lo)break;await sleep(300)}}
  for(let i=0;i<8;i++){await clr(A);await clr(B);await sleep(200)}
  const a=await D(A),c=await D(B);ok(a.b===b&&c.b===b&&a.w===c.w&&!a.Q&&!c.Q,tag+': both at buổi '+b+' (last '+LAST+'), nothing queued',[a,c]);return LAST}
 const notices=(o,n,go)=>o.p.evaluate(([n,go])=>{for(let i=0;i<n;i++){kitNotice(Object.assign({id:'cww-'+Date.now()+'-'+i,line:'Tin thử '+i+': cung nữ đã về.'},go&&i===n-1?{go:()=>{},goLabel:'Xem lời nhờ'}:{}));kitNoticeOpen()}
@@ -86,12 +91,12 @@ const PRB=async(o,tag)=>{try{console.log('PROBE '+tag+' '+o.name,JSON.stringify(
   if(cs==='A1'){const nr=await until(B,w=>COOPW.pend||COOPW.sent===w||COOP.state.week>w||(COOPW.tr||[]).some(x=>x.startsWith('night '+w+' ')),w0,20000);const c=await D(B);
    ok(nr,cs+': her committed night runs with the Tin báo panel open (a panel that only tells never holds a room step)',c);
    for(let i=0;i<20;i++){const d=await D(B);if(d.w>w0)break;await B.p.evaluate(()=>{const m=document.getElementById('modal');if(m.hidden)return;const o=[...m.querySelectorAll('button')].find(x=>x.offsetParent!==null&&/Để sau|Đóng/.test(x.textContent+(x.getAttribute('aria-label')||'')))||m.querySelector('.kit-x')||m.querySelector('.opts button:not([disabled])')||m.querySelector('#mr button:not([disabled]),.k3foot button:not([disabled])');if(o)o.click()});await clr(B);await clr(A);await sleep(500)}
-   const st=await until(B,w=>COOP.state.week>w,w0,20000);const a=await D(A),c2=await D(B);
+   const st=await until(B,w=>COOP.state.week>w,w0,20000)&&/* same: both seats (B-COOP-N14-2) */await until(A,w=>COOP.state.week>w,w0,20000);const a=await D(A),c2=await D(B);
    ok(st&&a.w===w0+1&&c2.w===w0+1,cs+': once she has read her panels, the room steps one week',[a,c2]);
    ok(c2.my===a.my&&c2.my===c2.roomN&&a.my===a.roomN&&c2.b===0&&a.b===0,cs+': both seats on one date = the room date (CW.base.W.S, the coop-cal-rebirth rule; COOP.state.week is the room step count, not a date), buổi sáng',[a.my,c2.my,a.roomN,c2.roomN,a.b,c2.b])}
   else{const seen=await until(B,()=>(!document.getElementById('modal').hidden&&Q.length>0)||[...document.querySelectorAll('.kmov .kmend,.kmov [data-km-close],#kmrew .kmrew')].some(x=>x.offsetParent!==null&&x.getClientRects().length),null,10000);/* on screen: the queue, or a kit scene above it with its own end (a player sees it and clears it first) */const c=await D(B);ok(seen,cs+': within 10 s she SEES what holds her night (the queue, or a kit scene above it she can clear: never a blank screen)',c);
    for(let i=0;i<60;i++){const d=await D(B);if(d.w>w0)break;await clr(A);if(await REW(B)||await CLR.tap(B).catch(()=>'')==='x'){await sleep(400);continue}if(await bookUp(B)){await step(B);await sleep(400);continue}/* a kit book over her held result card: «Lui» first, as a player */await B.p.evaluate(()=>{const m=document.getElementById('modal');if(m.hidden)return;const o=m.querySelector('.opts button:not([disabled])')||m.querySelector('#mr button:not([disabled]),.k3foot button:not([disabled])')||m.querySelector('.kit-x');if(o)o.click()});await sleep(700)}
-   const st=await until(B,w=>COOP.state.week>w,w0,30000);const a=await D(A),c2=await D(B);ok(st&&a.w===w0+1&&c2.w===w0+1,cs+': once she answers, the room steps one week',[a,c2]);if(!st){await PRB(A,cs+'b');await PRB(B,cs+'b')}}
+   const st=await until(B,w=>COOP.state.week>w,w0,30000)&&/* B-COOP-N14-2 (fx4, 2 runs on one box): the guest saw the step first, the host's copy of it was still on its way (tr «pull») — the room step is BOTH seats: wait for the host too (same 30 s bound) */await until(A,w=>COOP.state.week>w,w0,30000);const a=await D(A),c2=await D(B);ok(st&&a.w===w0+1&&c2.w===w0+1,cs+': once she answers, the room steps one week',[a,c2]);if(!st){await PRB(A,cs+'b');await PRB(B,cs+'b')}}
   for(let i=0;i<10;i++){await clr(A);await clr(B);await sleep(200)}}
  if(ON('C')){await toBuoi(A,B,1,'C');const a0=await D(A);
   ok(await press(A),'C: host presses Hết buổi');await sleep(800);
