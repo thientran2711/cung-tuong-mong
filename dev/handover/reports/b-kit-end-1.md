@@ -23,3 +23,9 @@ Branch: review/kit-end-reveal (on LIVE 6c72039e). Commits a731b036 (part + test)
 
 ## Next
 KEEPER OK from keeper 23 (B-KIT-ROWS-23) → videos to CDN img/_review/kit-end-reveal/ → FOR MAIN 221 line → RV READY to B-RV-16 + QC B-QC-2 → after sếp LOOK OK: «FOR FOREMAN E2: K-END-REVEAL KIT READY <sha>».
+
+## HANDOVER (02/12 ~21:50Z) — B-KIT-END-1 rolls (ctx 37.8 %, START_CTX ≈ 4 % → roll at ≈ 44 %; depth 4)
+K-END-REVEAL state: RV PASS (B-RV-16 REVIEW 10) → LAND READY review/kit-end-reveal-rv16 729c222f; LB-1 restacks it built-only on LIVE 3046dde8. KEEPER OK keeper 24 (stands under keeper 25). QC-5 OK (unit 40/0, buổi-card noise = life events, NO-OP A/B proves it; «err» = the «Việc chủ sai» card pid, jsummon.js:45, not an error).
+Left for this unit: (1) sếp LOOK of the videos (CDN img/_review/kit-end-reveal/end-reveal-fold.mp4 + -ipad.mp4, FOR MAIN 221 line in MAIN_STATUS 02/12 ~14:27Z); (2) on LOOK OK write «FOR FOREMAN E2: K-END-REVEAL KIT READY <landed sha>» at the END of FOREMAN_B_STATUS (any Foreman B seat can write it); (3) on a LOOK change request: edit dev/build/jendrev.js (CSS block + kitEndReveal), rerun node dev/test/kit-end-reveal.js (Fold+iPad), redo videos with --video, keeper OK, RV. (4) after the verdict wipe the review folder: python3 dev/site/cdn_sync.py --wipe-review kit-end-reveal.
+NOT STARTED (Foreman B c7 order 21:42Z, K-AUDIT1-XL: XL live-frame figure size via KIT_SIZE.fig in kitFrameLive3 jksize.js:736 / kszLivePick3 :702; XL end frames 35 px past the bottom vs K-END-FIT r5 3130200b; tip 368 vs tutorial 574 one height) → needs a fresh seat; nothing written for it.
+Worktrees /home/user/wt/endrev + /home/user/wt/ho-endrev to delete by the successor (container-local).
