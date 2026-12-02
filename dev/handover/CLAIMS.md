@@ -1319,3 +1319,4 @@ W8 coop thin-g re-land + N14 coop part H (MAIN SPLIT 01:55Z) | review/coop-thin-
 - (02/12 ~04:00Z) CLAIM B: K-END-FIT (E2 request: XL figure frames whose info column scrolls) | review/kit-end-fit | B-KIT-PK-3 session_01N1tNP6PVw1pKpFAWDY7sRP (keeper 18 OK) | RUNNING
 - (02/12 04:28Z) CLAIM E2: RV-E2-74 session_01DgYSWqCCoiMBzb94Xvo3MD DONE (PASS d15564cd) / ARCHIVED.
 - (02/12 04:40Z) CLAIM D: D-BIND-FIX (one-core-bind j70 spyTam + family) | review/d-bind-fix | (session id below) | RUNNING.
+- (02/12 04:38Z) CLAIM E2: RV-E2-78 (review review/e2-event-short-names-3 ec2a8252) | reports/e2-event-short-names-3-rv-e2-r2.md | session_01DgYSWoVb22WFu5jStMQkTC (sonnet, Foreman E2 root-c6) | RUNNING. E2-SN-INTERMED-2 session_01DgYSWocRnkrMmjXUFbMbmP DONE/ARCHIVED.
