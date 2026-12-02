@@ -42,6 +42,13 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  ok(r.cy===true||r.cy==='no rival','7 cyKnows (hidden pregnancy known-by check) answers',r.cy);
  ok(r.known&&r.kyArr&&r.cat,'8 the wrappers wrap the live entry: kitKnownList (jnsieve her-first order), KY.arrive (jevc gate), k3CatTabs (jpane kitPane)',[r.known,r.kyArr,r.cat]);
  ok(r.tab0!==r.tab1&&r.tab1==='act','9 goTab switches the tab (court → act)',[r.tab0,r.tab1]);
+ /* r2 (B-RV-14 REVIEW 1 FAIL 1): a REAL tap on a person-card walk button («Ghé cung» data-visit on the rival card; else «Tìm gặp» data-scout) moves her AND ends on Hành sự.
+    j21's walk handlers are document-capture listeners registered before jamove — on beb7eb72 / LIVE the walk happened but the tab stayed on the person tab */
+ const w=await p.evaluate(async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));try{Q.length=0;const m=document.getElementById('modal');if(m)m.hidden=true;goTab('rv');await sleep(900);
+   const vis=x=>x.getClientRects().length&&!x.disabled;const b=[...document.querySelectorAll('.pc button[data-visit]')].find(vis)||[...document.querySelectorAll('.pc button[data-see],.pc button[data-go]')].find(vis);/* «Ghé cung» always walks her (a «Tìm gặp» scout may only learn where the person is) */if(!b)return{none:1,tab};
+   document.querySelectorAll('#kdaytc,#kload,#klife,#kmrew').forEach(e=>e.remove());/* the day title (start-of-day stamp, takes the tap) as at the start of this test */b.scrollIntoView({block:'center'});const R=b.getBoundingClientRect();const hit=document.elementFromPoint(R.left+R.width/2,R.top+R.height/2);if(!hit||!(hit===b||b.contains(hit)))return{covered:hit?hit.outerHTML.slice(0,100):'none'};return{x:R.left+R.width/2,y:R.top+R.height/2,tab0:tab,p0:S.place,v0:S.visit||'',btn:b.textContent.trim().slice(0,30)}}catch(e){return{err:e.message}}});
+ if(!w.none&&!w.err&&!w.covered){await p.mouse.click(w.x,w.y);/* a real tap at the button (the card re-renders, an element handle would be detached) */await p.waitForTimeout(1800);Object.assign(w,await p.evaluate(()=>({tab1:tab,p1:S.place,v1:S.visit||'',q:Q.map(m=>m.t).slice(0,3)})))}
+ ok(!w.none&&!w.err&&!w.covered&&(w.p1!==w.p0||w.v1!==w.v0)&&w.tab1==='act','11 a REAL person-card walk tap (rival card «Ghé cung») moves her and ends on Hành sự',w);
  ok(!errs.length,'10 no page errors',errs.slice(0,3));
  console.log(`${VW}x${VH}: ${res.every(Boolean)?'PASS':'FAIL '+res.filter(x=>!x).length} ${res.filter(Boolean).length}/${res.length}`);
  await b.close();process.exit(res.every(Boolean)?0:1)})();
