@@ -756,3 +756,4 @@ Scan: node dev/test/act-art-scan.js <fold|ipad> <out.json> (every §59 placehold
   C: ACT-ART pictures + END-DIR-ART + N23 toilette room — C uploads the mock-stage images to CDN (C boxes reach it) and E2/B wire the room after the LOOK; C-LOOK-1 every LOOK gate.
   MAIN: N25 ledger (worker running), landing every READY, 8 AM report. N24 DONE (tour sent 01/12).
 - (02/12 02:35Z) FOR ALL FOREMEN + LANDERS from MAIN 220: ★ PUSHED 726c4b1c (F f-pnum-2-rv: looks card names the real Sắc move + Cầu tự Kỳ ngộ card; F-RV11 PASS, qc same source PASS; pnum scans 0). LIVE 726c4b1c, ROLLBACK ba9c62c8. POST: site bytes = main, Fold + iPad pageerror 0. Restack every READY on 726c4b1c. MAIN rolls to MAIN CHÍNH 221 now (id in next line).
+- (02/12 02:40Z) **MAIN CHÍNH 221 = session_018GAZkA84s72PsJshiqCr2J** (depth 3), opened by 220 from TAKEOVER_MAIN_221.md. All READY / FOR MAIN lines → 221. MAIN 220 triggers deleted; 220 stops.
