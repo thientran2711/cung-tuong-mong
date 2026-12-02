@@ -27,6 +27,16 @@ BAL.ge={
  seat:["NDE","THH","HH","TM"],  /* one per world: taken by anyone → every other ending needing it turns fail-only */
  /* summits that close the life with an epilogue under D4 "rec" (the game cannot simulate the life after) */
  exitSum:["FREE","NUN","FOLLOW","NDE","THH","NV","KING","ANNEX","TM","REUNION"],
+ /* N22 gentle closures (MAIN 220 01/12 21:15Z widen: every road ≥1 death-free GENTLE ending, report e2-n22-closures §1): a giữ phận · ân ending of a road
+    whose only gentle closure is missing (pt_su) or can be locked by a lost chapter (pt_tang / ch_benh) OFFERS the close: «Sống tiếp» (D4 rec) or
+    «Khép kiếp này tại đây» (alive closure, its own epilogue). ids = <branch>_<n>, n = 1..4 in GE_CAT order. */
+ exitEnd:["pt_su_1","pt_tang_1","ch_benh_1"],/* bd_soi / bd_hen: no giữ phận · ân ending survives their lost chapter (the lose road keeps an alive uy closure) — flagged, not filled here */
+ /* N22 (5) «theo Hoàng thượng» (jght.js; owner 01/12 ~21:05Z, MAIN 220 21:05Z «law 1 two-way: he can leave her too» + 21:15Z): at an ABDICATION end
+    (jreignend k «abd»), when he is old (≥ BAL.re.abd.age) or ill, the Emperor picks ONE companion by ONE rule for her and every consort (law 1): a living
+    consort in the palace with rank ≥ rank, Sủng ≥ sung, ≥ yrs years at court; score = Sủng + momW when she is the new Emperor's mother; the best score
+    goes with him. Nobody fits → he leaves ALONE with chance aloneP (one roll), else he stays as Thái thượng hoàng (the old flow). She refuses → he picks
+    again among the others (or alone by the same roll). */
+ ht:{on:true,rank:5,sung:60,yrs:3,momW:20,aloneP:50},
  exitFork:[2,3],       /* leave-palace (owner OD 24/11 ~06:05Z): Ngã rẽ 1 «rời cung» (2) / «theo người» (3) = she leaves the palace → the life closes (jleave «Về sau»), whatever the summit */
  title:{tier:8,carry:"prev"},   /* D5; tier 8 = the top kit plate until K-GE-2 (2-tone Thiên mệnh plate) ships */
  pt:30,                /* leaderboard points of a grand ending (Bảng Thiên mệnh) */

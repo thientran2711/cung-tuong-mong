@@ -60,7 +60,7 @@ let SUCC_NPC=null;
  /* co-op: the new Emperor's mother is the other PLAYER: she chooses on her own client; here the base reign ending (no NPC claim) */
  try{if(window.COOPW&&COOPW.on&&h&&h.v&&h.v.coop){open=false;npc=null}}catch(e){}
  if(open){if(ev)log(ev);succOpen(h);return}
- if(npc){SUCC_NPC=npc;const od0=od;od=function(b){return od0(b-12)};try{return e0.apply(this,arguments)}finally{od=od0;SUCC_NPC=null}}
+ if(npc){SUCC_NPC=npc;const od0=od;od=function(b){return od0(b-BAL.succN.npcOd)}/* RV-E2-79: one core (law 4), was a typed 12 */;try{return e0.apply(this,arguments)}finally{od=od0;SUCC_NPC=null}}
  return e0.apply(this,arguments)}})();
 function succOpen(h){const k=h.k;S.succ={on:1,st:0,son:k.name,dm:h.v?1:0,y0:S.year,age0:S.emp&&S.emp.age,era:S.emp&&S.emp.era,q:0,an:0,tam:0,hoa:0};S.empDead=1;
  log(`<b>${empName()} băng hà, thọ ${S.emp.age} tuổi. Di chiếu truyền ngôi cho ${k.name}${h.v?`, con của ${h.v.name}; ngươi là đích mẫu`:", con ngươi"}.</b>`);
