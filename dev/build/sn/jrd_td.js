@@ -215,7 +215,7 @@ SNADD({
 "Nhờ lái buôn đưa em đổi doanh":"Lái buôn đưa em",
 "Nhờ lão Ngự sử môn sinh cũ của cha nói thay":"Ngự sử nói thay",
 "Nhờ lão quan bộ Lễ dâng sớ trước":"Lễ quan dâng sớ",
-"Nhờ lão quản gia nộp thêm lời khai của thư lại":"Quản gia nộp khai",
+"Nhờ lão quản gia nộp thêm lời khai của thư lại":"Nhờ lão nộp khai",
 "Nhờ người quen xếp sổ ấy lên xe gần lối đi":"Xếp sổ lên xe",
 "Nhờ người thế giao đứng tên dâng thay":"Đứng tên dâng thay",
 "Nhờ người thế giao đứng đơn xin trả ruộng hương hỏa":"Xin ruộng hương hỏa",

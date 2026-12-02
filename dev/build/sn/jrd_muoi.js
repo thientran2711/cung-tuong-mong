@@ -259,7 +259,7 @@ SNADD({
 "Tự tính từ sổ thuế nhà mình":"Tự tính từ sổ",
 "Viết thư báo Hộ bộ việc nhà góp":"Báo Hộ bộ góp",
 "Viết thư bảo cha mở kho cho dân xem":"Mở kho cho xem",
-"Viết thư bảo cha rút tờ xin hàm":"Rút tờ xin hàm",
+"Viết thư bảo cha rút tờ xin hàm":"Thư bảo cha rút",
 "Viết thư bảo cha thôi":"Bảo cha thôi",
 "Viết thư cấm cha nhận":"Viết thư cấm cha",
 "Viết thư cầu Thái hậu":"Cầu Thái hậu",

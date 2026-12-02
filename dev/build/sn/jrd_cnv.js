@@ -378,7 +378,7 @@ SNADD({
 "Để Thu Cúc tự chịu":"Để Thu Cúc chịu",
 "Để Xuân Đào tự nói":"Để Xuân Đào nói",
 "Để hai thầy trò cũ nói chuyện":"Để thầy trò nói",
-"Để ma ma báo lên Tổng quản":"Để ma ma báo",
+"Để ma ma báo lên Tổng quản":"Ma ma báo lên",
 "Để mắt đến Thu Cúc":"Để mắt Thu Cúc",
 "Để người đã mua đặt thẻ lên trên":"Để thẻ lên trên",
 "Để nàng đi, ghi lại giờ giấc":"Ghi giờ giấc",
