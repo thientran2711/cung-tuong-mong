@@ -34,3 +34,9 @@ Why #5: JS run showed the real tap gives **Tâm cơ +1** (jstatpace PACE-SPEED: 
 1. **j78.js:136 wrapper is dead**: j78 wraps ACT.spy.f (adds «Người của X bắt gặp kẻ rình rập: nàng quý ngươi −8, oán…» on the player's miss), but jwhy (later in order) replaces ACT.spy.f, so the wrapper never runs; the live miss log is only «bị phát hiện. (sai người đi)». Law 3 after-tap text weaker than designed. Fix idea: in jwhy wrap instead of replace, or move j78's wrapper after jwhy.
 2. **«chứng cứ +1» on a success that finds nothing**: win tap can return «không tìm ra điều gì sai trái» (spyFind with no deed) while the face promises chứng cứ +1 — check law 3 with the jtruth owner.
 3. Other raw stat-rise faces (Danh / Đức / Sủng typed in strings, not fx) may have the same pace gap; fx-objects are paced by j1 fmt already. A scan over `(Danh|Đức|Sủng) ${balSg(` without spSee would size it.
+
+## r2 — RV-D-40 FAIL 1 fixed (f7e22667)
+- j72.js:606 «Mời {B} sang chơi, dạy nàng phòng thân» fn: rule ap(X.B.o,{tamco}) paces on **B**; text now prints B's real rise: `b0` before ap → `balSg(Math.round(B.tamco-b0))` (no player-pace spSee).
+- Recipient check of the other 12 spSee("tamco") sites: j4:114, j76:125, jkc3:187, jkcco:88, jkcg:114 → apply() = S; j17:87/90/91, jaudit:111/114, jecon:214, j70:523 → AOUT / act-card faces, rule ap(a,…) with a = the player on every printer (j15:48, j17 actLine, j25:21, j70:345, j79, jlooks). All S.
+- Gates on f7e22667: one-core-bind {"prints":1703,"mismatches":0}; guard / text / khac / text-rule PASS; mutations (link, rule key, j24 spSee key) each mismatches 1.
+- JS run (offline build, the shipped fn body), 200 random (B.tamco, S.tamco) states × Fold 755x1000 + iPad 1180x820: printed = B's real delta 200/200 each, pageerror 0.
