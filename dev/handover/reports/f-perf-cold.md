@@ -91,3 +91,16 @@ Fix (one place, sw.tpl.js same-origin JSON branch): wait for the FILL entry befo
 
 ### ADVISORY (not blocking): offline before fillPre finishes leaves no manifest
 Rare (fillPre runs ~1–2 min ahead of the title on 4 Mbit) and self-healing, but if cheap: after FINDING 1's dedupe, let fillPre fetch assets.json FIRST (before the CDN JSONs), so the shortest window holds the manifest.
+
+## F-PERF-COLD-2 r3 (02/12) — F-RV14 FINDING 1 + ADVISORY fixed
+PRIORITY #1 CHECK: F-RV14 review of a6a87f81 (this file) | review/f-perf-cold-r2 a6a87f81 continued | LIVE bd4e5a98 | claims F-PERF-COLD-2.
+RV READY **review/f-perf-cold-r3 ec378264** = r2 + bead64a9 (fix) + ec378264 (merge LIVE bd4e5a98; conflicts index.html / sw.js = built only, rebuilt). FF of LIVE bd4e5a98.
+- FINDING 1, whole family (sw.tpl.js): every reader of a shell file now waits for its pending fill (`filling(u)`), then answers from the copy just stored: the same-origin JSON branch (assets.json, audio/*.json, manifest.webmanifest), the CDN JSON branch, and man() (the worker's own assets.json read). No second full download.
+- ADVISORY: fillPre stores assets.json FIRST and alone; the other PRE files are marked pending at once (readers wait, never fetch twice) and start after it.
+- Duplicate count, first visit, persistent profile, same-origin served at ~4 Mbit (server log, 60 s after the title) + CDN JSON from context responses:
+| build | device | index.html | assets.json | audio/VOICES | CDN JSON full dupes | shell keys |
+|---|---|---|---|---|---|---|
+| r2 a6a87f81 | Fold | 200:7815k 304 | **200:591k 200:591k** 304 | 200 304 | 0 / 29 | 34 |
+| r3 ec378264 | Fold | 200:7819k 304 | **200:591k** 304 | 200 304 | 0 / 29 | 34 |
+| r3 ec378264 | iPad | 200:7819k 304 | **200:591k** 304 | 200 | 0 / 29 | 34 |
+- perf-cold.js ALL PASS 18/18 (Fold + iPad × persistent / incognito / no-SW; offline reload + old save) · emoanim-lazy.js ALL PASS. rot.js unchanged from r2.
