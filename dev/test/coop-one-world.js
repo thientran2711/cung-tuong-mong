@@ -72,7 +72,11 @@ const out=await p.evaluate(([WEEKS,RUNS,SEED])=>{
    keys skipped by PID), and the empty-map leaf of these five maps is not a value (its keys, when any, are compared one by one). */
 const OWN=/^\.R\[#\d+\]\.(rl|ro|gp|ep|evm)$/;const DATE=/^\.S\.(year|month|tuan|turn|cnews)\b/;
 function flat(o,pre,acc){if(o&&typeof o==='object'){if(Array.isArray(o)&&o.length&&o.every(e=>e&&typeof e==='object'&&e.id!=null)){for(const e of o)flat(e,pre+'[#'+e.id+']',acc);return acc}
- const ks=Object.keys(o);if(!ks.length)acc[pre]=Array.isArray(o)?'[]':'{}';for(const k of ks)flat(o[k],pre+'.'+k,acc);return acc}acc[pre]=JSON.stringify(o);return acc}
+ /* B-COOP-N14-2 (quickcheck 50 flake «merge differs», S.court.tq, 2/20 under load): a map keyed by people holds the viewer's own key ("me" → 901 on the
+    host, 902 on the guest: PID, skipped); when the host's Tổng quản died that week (jmort kill: a NEW officer, af = {}) the merge kept the guest's relabelled
+    902 copy of the SAME "me" entry → af {902:n} vs the host's {} = one '{}' leaf, while every PID leaf is skipped. In a real room both seats map "me" to the
+    same pids and the merge gives {} (rule eq(b, base) → a). So the empty-map leaf counts only the NON-viewer keys: a map with only PID keys is '{}' too. */
+ const ks=Object.keys(o);if(!ks.filter(k=>!/^90[12]$/.test(k)).length)acc[pre]=Array.isArray(o)?'[]':'{}';for(const k of ks)flat(o[k],pre+'.'+k,acc);return acc}acc[pre]=JSON.stringify(o);return acc}
 const fl=W=>flat({S:W.S,R:W.R},'',{});
 /* per-viewer keys: her rows and any "me" key / value mapped to a pid (jcoopworld mapMe) differ by seat in this one-page probe */
 const PID=/\.90[12](\.|$)/;
@@ -81,6 +85,7 @@ const top=k=>{let m=k.match(/^\.R\[#\d+\]\.([^.\[]+)/);if(m)return 'R.'+m[1];m=k
 /* self-check of the compare (coop-one-world-flake): an empty own map that fills with HER row is no world change; an NPC key in it is */
 {const d=(a,b)=>{const x=fl({S:{},R:[{id:5,evm:a}]}),y=fl({S:{},R:[{id:5,evm:b}]});return [...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>!skip(k)&&x[k]!==y[k])};
  const own=d({},{902:2}),npc=d({},{41:1}),gone=d({902:1},{});
+ {/* B-COOP-N14-2: a people-keyed world map with only the viewer's key equals an empty one; an NPC key still counts */const f=(a,b)=>{const x=fl({S:{c:{af:a}},R:[]}),y=fl({S:{c:{af:b}},R:[]});return [...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>!skip(k)&&x[k]!==y[k])};const pv=f({},{902:-4}),nk=f({},{8:1});if(pv.length||nk.join()!=='.S.c.af,.S.c.af.8'){console.log('FAIL: compare self-check (pid map)',JSON.stringify({pv,nk}));process.exit(1)}}
  if(own.length||gone.length||npc.join()!=='.R[#5].evm.41'){console.log('FAIL: compare self-check',JSON.stringify({own,npc,gone}));process.exit(1)}}
 const raw={},netBad={},mergeBad={};let actOk=0,actN=0,errN=0;
 for(const r of out.res){if(r.H.err||r.G.err){errN++;console.log('ERR',r.H.err||r.G.err)}
