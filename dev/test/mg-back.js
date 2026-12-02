@@ -21,7 +21,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
   window.__kcfN=0;{const kc=window.kitConfirm;if(typeof kc==='function')window.kitConfirm=function(){window.__kcfN++;return kc.apply(this,arguments)}}
   window.__x=()=>{document.querySelectorAll('body>*>.kmst').forEach(e=>e.parentElement.remove());document.querySelectorAll('#klife,#kmrew').forEach(e=>e.remove());/* the start-of-game scene / reward layer of the test's fresh game (jload, j93), not the game frame *//* a prize reveal / motion moment (its own full-screen layer, tap to skip) is not the game frame */const d=document.getElementById('kg82');if(!d)return{n:0};const L=[...d.querySelectorAll('.kit-x')].filter(x=>x.offsetParent);const x=d.querySelector('.kit-x[data-kitx=kgback]');
    if(!x||!x.offsetParent)return{n:L.length,vis:false};const r=x.getBoundingClientRect();const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
-   return{n:L.length,vis:true,inView:r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,onTop:!!top&&(top===x||x.contains(top)),label:x.getAttribute('aria-label'),head:!!x.closest('.kph'),w:Math.round(r.width)}};
+   return{n:L.length,vis:true,inView:r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,onTop:!!top&&(top===x||x.contains(top)),over:top&&!(top===x||x.contains(top))?((top.id?'#'+top.id+' ':'')+String(top.className||top.tagName).slice(0,60)+' <'+((top.closest('[id]')||{}).id||'')+'>'):'',label:x.getAttribute('aria-label'),head:!!x.closest('.kph'),w:Math.round(r.width)}};
   /* a ceremony / prize layer that the caller shows over its result (hội thi «Vinh danh» → «Tiếp», prize reveal → «Nhận»): pass it like a player */
   window.__fx=async()=>{for(let i=0;i<4;i++){const bt=[...document.querySelectorAll('body button')].find(x=>x.offsetParent&&!x.closest('#kg82,#modal')&&/^(Tiếp|Nhận)$/.test(x.textContent.trim()));if(!bt)return;bt.click();await sleep(700)}};
   window.__cf=()=>{const m=document.getElementById('modal');return !!(m&&!m.hidden&&m.querySelector('[data-kcf-yes]'))};
@@ -83,7 +83,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  console.log(JSON.stringify(cal));
  /* 6 free back before «Sẵn sàng» (rv-mg-back fixes 1+2): ✕ = closed, no confirm, S + khắc exactly as before the act began; 7 jsgame result ✕ asks first */
  const pre=await p.evaluate(async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));const R={};
-  const AMB=['pcx','log','logs','logSeq','stat','emp','where','roster','tb','knw','visit','emoSeen'];/* ambient (the living world ticks on timers): chatter memory, log lines, dialog counter, the Emperor's walk, who is where */
+  const AMB=['pcx','log','logs','logSeq','stat','emp','where','roster','tb','knw','visit','emoSeen','__mkAt','__mkL'];/* ambient (the living world ticks on timers): chatter memory, log lines, dialog counter, the Emperor's walk, who is where */
   const SJ=()=>{const o=Object.assign({},S);AMB.forEach(k=>delete o[k]);return JSON.stringify([o,used])};/* S.pcx = ambient chatter memory; log lines aside */
   const pick=async(i)=>{await sleep(150);const m=Q[0];if(!m||!m.opts)return false;const ix=typeof i==='function'?m.opts.findIndex(i):i;if(ix<0)return false;chooseM(ix);await sleep(200);return true};
   /* the recipe picker (jwkr, KIT 28.13e) in front of the material dialog: tap the first open tile */
