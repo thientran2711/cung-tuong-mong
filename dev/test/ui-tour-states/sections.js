@@ -111,3 +111,55 @@ module.exports.list.push({k:'detail',run:async c=>{const {f,shot}=c;
    await f.evaluate(i=>{const B=[...document.querySelectorAll('#panel button')].filter(b=>b.getClientRects().length&&!b.disabled&&!b.closest('.ksub,.pctabs,[data-ktsub],.kpbar')&&/Tốn|TỐN|tốn/.test(b.textContent));if(B[i])B[i].click()},i);
    await f.waitForTimeout(900);if(await f.evaluate(H.MODAL_ON))await chain(c,'C. Popup — trạng thái đầy đủ',`${name} — bấm «${A[i].replace(/(Tốn|TỐN|tốn).*$/,'').trim()}»`,2);
    else{await f.evaluate(NOMOV);await f.waitForTimeout(500);await shot('C. Popup — trạng thái đầy đủ',`${name} — sau khi bấm «${A[i].replace(/(Tốn|TỐN|tốn).*$/,'').trim()}»`)}}}}});
+/* ---------- UI-TOUR-HANDS (B-KIT-D-3, Foreman B c7 01/12 23:17Z; OD 01/12 ~22:00Z rule 6: every UI review attaches UI-tour pages) ----------
+   Stable section names, run one with `--only <name>` (cap.js). Every CARD-HAND state is reached through the story box («Chạm để tiếp») and shot
+   FRONT (the hand) + TURNED (a REAL tap on a card: lifted card + its enlarged card / plate), Fold + iPad:
+     hand-q72    Việc nhờ ask hand (q72Offer «ask»)            hand-event  real story chapter hand (jreign «Tân quân lập uy», rgFire c1b)
+     hand-odds   Bàn bài: a real PEND dilemma whose cards roll (odds badge on the picture, KIT §93.8)
+   + the frames of OWNER ORDER 01/12 22:05Z, one view each (scrolled shot too):
+     own-fac Giao tình › Phe phái · own-inv-viec Tư trang › Việc · own-q72 Mệnh truyện › Việc nhờ · hon Bàn hôn sự · tut Lời dặn tân thủ */
+const GH='G. Bàn bài — mặt trước + lật bài (chạm thật)';
+/* the hand lives in #modal OR in a kit scene frame (.kscn .dlg, a «Phụ tuyến» story chapter) — any visible .opts.khand */
+const HAND_SEL='.opts.khand>button.kopt';
+const HAND_ON=()=>[...document.querySelectorAll('.opts.khand>button.kopt')].some(b=>b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden');
+const STORY_NEXT=()=>{const vis=e=>!!(e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');const t=[...document.querySelectorAll('body *')].filter(e=>vis(e)&&e.children.length===0&&/Chạm để tiếp/.test(e.textContent));/* the story box lives in the stage layer, not always inside #modal */
+ const e=t[0];if(!e)return false;let x=e;for(let i=0;i<4&&x.parentElement;i++){if(x.matches('button,[role=button],.kstg-say,.kpmain,.ksay'))break;x=x.parentElement}x.click();return true};
+/* a reward / chest card on top («Rương đồ · Nhận», seeded items) is taken first — never Q.length=0 (the frame we want is queued) */
+const REWOFF=()=>{const vis=e=>!!(e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');[...document.querySelectorAll('button')].filter(b=>vis(b)&&!b.closest('#modal .opts')&&/^(Nhận|Đã hiểu|Đã rõ)$/.test(b.textContent.trim())).forEach(b=>b.click())};
+async function tapAt(c,pick,i){/* a REAL tap (touch) on the i-th visible hand card: the game may run in the host frame #krotf → add the frame's offset */const {p,f}=c;
+ const r=await f.evaluate(([src,i])=>{const e=(0,eval)(src)(i);if(!e)return null;const b=e.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height*.35]},[pick.toString(),i]);if(!r)return false;
+ let ox=0,oy=0;try{const fe=await f.frameElement();const bb=fe&&await fe.boundingBox();if(bb){ox=bb.x;oy=bb.y}}catch(e){}await p.touchscreen.tap(ox+r[0],oy+r[1]);return true}
+async function handShots(c,title){const {f,shot}=c;const STORY_ON=()=>[...document.querySelectorAll('body *')].some(e=>e.children.length===0&&e.getClientRects().length&&/Chạm để tiếp/.test(e.textContent));
+ if(!(await H.waitModal(f,6000))&&!(await f.evaluate(STORY_ON))){console.log('hand: no modal',title);return false}
+ for(let i=0;i<24&&!(await f.evaluate(HAND_ON));i++){await f.evaluate(NOMOV);await f.evaluate(REWOFF);const sb=await f.evaluate(()=>{const e=[...document.querySelectorAll('body *')].find(e=>e.children.length===0&&e.getClientRects().length&&/Chạm để tiếp/.test(e.textContent));if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});
+  if(sb){/* a REAL tap on «Chạm để tiếp» (the story box listens to the pointer, a script click does not always advance it) */let ox=0,oy=0;try{const fe=await f.frameElement();const bb=fe&&await fe.boundingBox();if(bb){ox=bb.x;oy=bb.y}}catch(e){}await c.p.touchscreen.tap(ox+sb[0],oy+sb[1])}else await f.waitForTimeout(300);await f.waitForTimeout(900)}
+ if(!(await f.evaluate(HAND_ON))){/* the choice frame stands but its cards are NOT laid as a hand (a list / one long card): shoot it and say so — a finding for the hand owner */
+  const o=await f.evaluate(()=>[...document.querySelectorAll('#modal .opts>button, .kscn .opts>button')].filter(b=>b.getClientRects().length).length);
+  console.log(o?`hand: FINDING «${title}» — ${o} option card(s) shown as a LIST, not a hand (.opts.khand)`:`hand: no choice frame reached «${title}»`);
+  await shot(GH,title+(o?' — khung chọn KHÔNG thành bàn bài (danh sách thẻ)':' — (không tới được khung chọn)'));return false}
+ await f.waitForTimeout(1500);await f.evaluate(NOMOV);await shot(GH,title+' — mặt trước (bàn bài)');
+ const n=await f.evaluate(()=>[...document.querySelectorAll('.opts.khand>button.kopt')].filter(b=>b.getClientRects().length).length);
+ let lifted=false;for(let k=0;k<3&&!lifted;k++){/* a tap can land while the deal still moves: retry, next card */await tapAt(c,i=>[...document.querySelectorAll('.opts.khand>button.kopt')].filter(b=>b.getClientRects().length)[i],(Math.min(2,n)-1+k)%n);await f.waitForTimeout(1600);
+  lifted=await f.evaluate(()=>!!document.querySelector('.opts.khand>button.klift'))}await shot(GH,title+(lifted?' — lật bài: thẻ được chạm (phóng to)':' — sau khi chạm thẻ (không nhấc lên)'));return lifted}
+const OWNV=async(c,group,title,tabk,subK)=>{const {f,shot}=c;await rich(c);await f.evaluate(t=>{tab=t;render();const p=document.getElementById('panel');if(p)p.scrollTop=0},tabk);await f.waitForTimeout(500);await f.evaluate(DISMISS);
+ /* the sub-tab by its kit key (.ksubb data-ksub / data-kinvsub: rel›fac, inv›viec, story›q72) — the same click as walk.js, after the row is built; retried */
+ for(let r=0;r<8;r++){const ok=await f.evaluate(K=>{const b=[...document.querySelectorAll('.ksubb')].filter(e=>e.getClientRects().length).find(e=>e.dataset.ksub===K||e.dataset.kinvsub===K);if(!b)return 0;b.click();return 1},subK);await f.waitForTimeout(400);if(ok&&await f.evaluate(([t,K])=>{const b=[...document.querySelectorAll('.ksubb')].filter(e=>e.getClientRects().length).find(e=>e.dataset.ksub===K||e.dataset.kinvsub===K);return !!(b&&b.classList.contains('on'))||tab===K},[tabk,subK]))break;await f.waitForTimeout(400)}
+ await f.waitForTimeout(600);await H.view(f,shot,group,title);if(process.env.UTDBG)console.log('OWNV after',await f.evaluate(()=>tab))};
+const GO='H. Khung theo lệnh 01/12 22:05Z';
+module.exports.list.push(
+ {k:'hand-q72',run:async c=>{const {f}=c;await rich(c);
+  await f.evaluate(()=>{const q=q72();q.a.length=0;q.mo={};const PL=["cung","vuon","tyv","dtd","ksp","tcv","ccd","nvp"];let x=null;for(const pl of PL){try{x=q72Choose(q72Cands(pl),pl)}catch(e){}if(x)break}if(x){q72Offer(x,"ask");showModal()}});
+  await handShots(c,'Việc nhờ — có người ngỏ lời nhờ')}},
+ {k:'hand-event',run:async c=>{const {f}=c;await rich(c);
+  let ok=false;for(let k=0;k<6&&!ok;k++){if(k)await rich(c);/* mkP can refuse the chapter in a random life (kit-hand.js does the same): a new seeded world */
+   ok=await f.evaluate(()=>{Q.length=0;try{if(!rgFire('c1b'))return false}catch(e){return false}Q.length=1;showModal();return true})}console.log('hand-event rgFire',ok);
+  await handShots(c,'Chương truyện — «Tân quân lập uy»')}},
+ {k:'hand-odds',run:async c=>{const {f}=c;await rich(c);
+  const k=await f.evaluate(()=>{const ODD=new RegExp(KIT_ODDS_ALT);for(const k of Object.keys(PEND)){let d=null;try{d=PEND[k]({})}catch(e){}if(!d||!d.o||d.o.length<2||d.o.length>6)continue;
+    if(d.o.filter(o=>ODD.test(String(o.x||''))).length<2)continue;try{Q.length=0;pushDil(mkP(k,{}),d.t.slice(0,30));if(!Q.length)continue;showModal();return k}catch(e){}}return ''});console.log('hand-odds PEND',k);
+  await handShots(c,`Bàn bài có tỉ lệ — PEND «${k}»`)}},
+ {k:'own-fac',run:async c=>OWNV(c,GO,'Giao tình › Phe phái (nút Mời · Rời phe · Bán đứng)','rel','fac')},
+ {k:'own-inv-viec',run:async c=>OWNV(c,GO,'Tư trang › Việc','inv','viec')},
+ {k:'own-q72',run:async c=>OWNV(c,GO,'Mệnh truyện › Việc nhờ','story','q72')},
+);
+module.exports.h.handShots=handShots;
