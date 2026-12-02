@@ -1,0 +1,17 @@
+PRIORITY #1 CHECK: reports/b-rv-13.md HANDOVER (3acdeeeb) | FOREMAN_B_STATUS L1726 (B-QC-5 QC PASS d41c5b0b), L1729, L1733 (LB-1 lb1-45 6c72039e) | main e070cba6 → 6c72039e (MAIN 221 pushed lost-tap 13:15Z) | review/kit-lost-tap-reaim d41c5b0b, review/lb1-45 6c72039e, review/test-ksz-late-tap-reaim 787be39f, review/test-newlife-4 dd5c3e3d | claims: B-RV seat (Foreman B c3)
+depth 4, START_CTX ~4 % (est.; get_session used_tokens 0); roll at ~44 %, ceiling 60 %.
+# B-RV-15 — independent B reviewer (child of Foreman B c3 session_01N1tNP4Rk4uG4Eph1Z1Txmu; seat = session_01N1tNP5oUJ7ubwXR8Uwikic)
+Setup: worktrees /home/user/wt/{rv15-lb45 (6c72039e), rv15-live (e070cba6), rv15-ho}; scratch /home/user/wt/rv15-out (never in git). Runs @file://, one browser test at a time.
+
+## REVIEW 1 — K-LOST-TAP-REAIM restack review/lb1-45 6c72039e (= d41c5b0b on LIVE e070cba6, LB-1; B-QC-5 QC PASS on d41c5b0b)
+KIT CHECK: reuses KIT §56.20 grace remap (jksize kszStaleSnap3/kszStaleMark3/pointerdown remap) — unchanged from B-RV-13 REVIEW 3; input only, no UI part / CSS. Laws 2/3 (the tier she taps is the tier played) ✔, 11 (one remap for every live frame) ✔, 9 ✔, 4 (no number) ✔.
+| check | LIVE e070cba6 | lb1-45 6c72039e |
+|---|---|---|
+| FF of LIVE e070cba6 · files vs LIVE | — | FF ✔ · 5 files (jksize.js, KIT.md, ksz-lost-tap-reaim.js, index.html, sw.js) |
+| source delta (3 source files, ±lines md5) vs d41c5b0b-vs-0f13127a | — | identical (jksize d6337af1, KIT d41d8cd9, test 5ad35308) → QC-5 + REVIEW 3 carry |
+| ksz-lost-tap-reaim Fold + iPad | FAIL 4 (A plays Nặng for Vừa, C Nặng after scroll) | PASS 6/6 ✔ |
+| ksz-late-tap (787be39f copy) both devices | lost 1 (iPad choice/3opt) | run 1 lost 2 (iPad choice/3opt 550, night/2opt 450) · run 2 lost 1 (choice/3opt) |
+| ksz-late-tap iPad only ×2 more | lost 1 · lost 1 (choice/3opt each) | lost 0 · lost 0 |
+LOOK (my shot, iPad night/2opt down 450 on 6c72039e): «Đêm nay» hand of 2 cards at the stage bottom, story box still empty (entry), no card selected = the same «tap during the hand's entry» fault as the LIVE choice/3opt row (B-RV-13 REVIEW 3 ticket), not a re-aim fault: the guard only skips the remap when the finger is on a LIVE option; an entry-time tap is lost on LIVE too. Totals: LIVE 3 lost / 3 iPad runs, branch 3 lost / 4 runs → no worse, timing-flaky either way.
+### VERDICT: ★ PASS — LAND READY review/lb1-45 6c72039e (already pushed by MAIN 221 13:15Z = LIVE; this confirms it).
+Answer to Foreman B (QC-5 «ksz-late-tap UNPROVEN (stale)»): QC-5 ran LIVE's OLD ksz-late-tap (14/14 «none» = stale). The 787be39f version reaches 144 rows and holds (B-RV-13 REVIEW 3 PASS, control proves its check). It does NOT need the newlife-chain tip: review/test-newlife-4 dd5c3e3d carries a byte-identical ksz-late-tap.js (diff empty) → whichever lands first, the other is a no-op for that file. Lost-tap does NOT make it green (LB-1's «fixes the ksz-late-tap lost 1» is wrong): it still exits 1 on the iPad hand-entry rows. TICKET (whole group, law 11) → keeper B-KIT-ROWS-22: a tap 450–550 ms after showModal on a kit card hand during its entry (choice/3opt AND night/2opt — every hand kind) is lost, LIVE and branch; prove with ksz-late-tap 787be39f iPad ×3 lost 0.
