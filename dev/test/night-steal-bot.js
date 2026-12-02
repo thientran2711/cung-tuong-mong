@@ -4,7 +4,7 @@
  and by the doer's first trait. Works on old builds too (flip-time steals counted the same way).
  night-steal-2: per night also [her?, holder rank, tries, stolen] in L.N (holder = the one robbed, else the night's pick) → same-rank NPC control row in
  night-steal-sum.js; flips made inside start() (the new-life re-roll loop, which can call start() many times) are not counted. */
-const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const fs=require('fs');const path=require('path');
+const {chromium}=require('./lib/boot-life').pw(require('./lib/dlgs-off').pw('tap'))/* boot-life: every life starts sync (__lifeStart, lib/boot-life.js) */;/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const fs=require('fs');const path=require('path');
 const [,,PAGE,LS,YS,OUT]=process.argv;const LIVES=+LS||10,YEARS=+YS||5,CH=5;
 const SEEDRNG=`(function(){let s=(window.__seed||1)>>>0;Math.random=function(){s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}})();`;
 (async()=>{const b=await chromium.launch({args:['--js-flags=--max-old-space-size=900','--disable-gpu']});const lives=[];const errs=[];const t0=Date.now();
@@ -24,7 +24,7 @@ const SEEDRNG=`(function(){let s=(window.__seed||1)>>>0;Math.random=function(){s
      const first=d&&d.wk===wk()?(d.flip0||d.pick):null;if(first||h){T("nights");for(const v of liveRivals(true)){const tr=(traitsOf(v)[0])||"?";L.ex=L.ex||{};L.ex[tr]=(L.ex[tr]||0)+1}if(first==="me"||(d&&d.pick==="me")||h===S)T("meNights");
        const ph=d&&d.wk===wk()&&d.pick!=null?(d.pick==="me"?S:liveRivals(true).find(x=>x.id===d.pick)):h;const hd=nt.h||ph;if(hd){L.N=L.N||[];L.N.push([hd===S?1:0,rkOf(hd),nt.tr,nt.win])}}}}catch(e){}return r};
    for(let l=0;l<n;l++){L={tr:{}};try{localStorage.clear()}catch(e){}
-    for(let i=0;i<60;i++){try{nlNew()}catch(e){}start();if(!(typeof isSrv==="function"&&isSrv()))break}if(DIFF&&typeof diffApply==="function"){S.diff=DIFF;diffApply()}Q.length=0;S.mg=0;
+    for(let i=0;i<60;i++){try{nlNew()}catch(e){}__lifeStart();if(!(typeof isSrv==="function"&&isSrv()))break}if(DIFF&&typeof diffApply==="function"){S.diff=DIFF;diffApply()}Q.length=0;S.mg=0;
     for(let w=0;w<Y*36&&!S.dead;w++){
      if(window.__G0)for(const v of liveRivals(true))v.ghen=0;S.sung=Math.max(S.sung,SUNG);S.danh=Math.max(S.danh,15);S.suc=Math.max(S.suc,60);S.duc=Math.max(S.duc,55);S.bac=Math.max(S.bac,80);S.rank=Math.max(S.rank,2);
      if(S.tonight==="me"){S.tonight=null;try{night(S)}catch(e){}}
