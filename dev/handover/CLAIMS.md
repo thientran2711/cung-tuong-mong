@@ -1350,3 +1350,4 @@ test-newlife-pass r2 + 105-test new-life migration | review/test-newlife-pass | 
 B-NEWLIFE-3 scan own-start + coop-lobby + batches 2+ | review/test-newlife-4 | Foreman B c3 seat (successor of session_01N1tNP59yZicPBpzSCduigR) | RUNNING | 02/12 11:45Z
 B-NEWLIFE-3 = session_01N1tNP6coPkppNSD15cqXaD (review/test-newlife-4) | RUNNING | 02/12 11:47Z
 LB1-43 restack union on d2afcb94 | review/lb1-43-union | session_01N1tNP5z4Hsr3mWbs7gPy5q (B-ACT-ART-2, Foreman B c3) | RUNNING | 02/12 12:33Z
+B-KIT-PK-6 = session_01N1tNP3gJPtehcNJJJFeR2a (pdlg-pic r2, test-mainlife-pend-cover) | RUNNING | 02/12 12:36Z
