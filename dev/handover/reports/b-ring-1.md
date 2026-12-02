@@ -93,3 +93,34 @@ Touched frames, Fold left / iPad right, built from this branch with review/ui-to
 ## HANDOVER (B-RING-1 rolls at ~45 % ctx; Foreman B seats the successor)
 State: review/kit-ring-all 470da408 = FF of LIVE 7b45d484, all listed tests PASS; sent to qc B-QC-2 (session_01N1tNP3Akt2AHg7RWJR2h8J). KEEPER OK for round 2 still needed (keeper 16 session_01N1tNP31U34WkqFXVUmxXwL was inactive when asked) → then RV READY to B-RV-10 with dev/handover/reports/b-ring-1-uitour.pdf + kit-ring-all-shots.js stills.
 Successor steps: on a new LIVE, merge (built-only conflicts → rebuild; jkring-item / assemble / CHANGE unions as above), rerun kit-ring-all-scan (FIXED must be 0), kit-ring-wire ×2, kk89b-wheel7, hc-ring-rank, kit-pick; servers: python3 -m http.server on the worktree root. Scripts: dev/test/kit-ring-all-scan.js, kit-ring-all-shots.js; UI tour from review/ui-tour-hands (cap.js --only tabs, compose.py + compose.js; keep the tool files out of the commit).
+
+## B-RING-2 (session_01N1tNP2KwkgzDTczZz86jw8)
+depth 1, START_CTX ~3 %
+PRIORITY #1 CHECK: OD L2835/L2840/L2894/L2968 ring canon + MAIN 220 01/12 23:50Z | LIVE 5dd8f836 (was fd1d6205 at start) | review/kit-ring-all 343fba4a | claims RING-ALL (this seat).
+KIT CHECK: reuses kitScene / kitRing (§104), the jdayq «screen holder» layer list (dqActEl / dqMgFree), dqShown; no new visual part.
+LAWS: 9 (kit change in jkring + KIT.md §104.1d), 11 (whole family: every modal layer kind), 12 (Fold 755x1000 + iPad 1180x820).
+
+### Fault (B-QC-2 QC FAIL, REAL)
+On a place with the arrival ring up, the ring layer (kitScene z 57) stood over the mini-game layer #ov (z 32): the mini-game was not even visible and every tap on its buttons hit div.kring-band → next-dead FIX-6 «real S.mg» 54 DEAD taps (reproduced on d4b4fddd = ring-all on LIVE fd1d6205). Same on iPad (scan below). Every other overlay layer under z 57 had the same fault.
+
+### Fix (RING-YIELD, jkring.js + KIT.md §104.1d)
+ONE list `KRING_OVER` = the jdayq screen-holder layers (#ov · .kfoc · #title · #kload · #kpodov · #kmrew · .kmov:not(.km-out) · .kroul-ov · [id^=kroul] · #ktut .ktut-card) + #dawn. While any is shown (dqShown), `.kscn.kring` gets `kring-yield` (visibility hidden, no pointer events); it comes back by itself when the layer closes. Checked on every DOM change (MutationObserver hidden/class/childList, one rAF), each 250 ms ring watch tick, and on band pointerdown. #modal keeps its existing lift over the ring (z 280). New modal layer kinds join the list, never a per-screen z.
+
+### Before / after (scan dev/test/kring-over-scan.js, Fold + iPad: every mini-game kind via openMG, a #modal event frame, every other list layer as a shown test layer; covered = top element at a tap target's centre is inside the ring)
+| case | before 343fba4a (per device) | after 6aead6d5 (per device) |
+|---|---|---|
+| 6 mini-game kinds (cam ky hoa vu theu nau), 3 targets each | 18 covered | 0 |
+| #modal event frame | 0 (z 280 lift) | 0 |
+| #kpodov #kmrew .kroul-ov #dawn .kfoc #kload #ktut card | 7 covered | 0 |
+| .kmov / [id^=kroul] (not in old list run) | — | 0 |
+| total | 25 covered | 0 of 32 cases; ring back after every close |
+
+### Gates (branch 6aead6d5 = LIVE 5dd8f836 + ring-all + RING-YIELD; run one at a time)
+- next-dead.js fold,ipad ×3: FIX-6 PASS ×3 (0 DEAD taps). Before fix (Fold alone): FAIL, DEAD BUTTON cover div.kring-band ×many.
+- kring-over-scan: covered 0 / 32 cases, ring back 0 lost.
+- kit-ring-all-scan: ring 162, FIXED 0, page errors 0.
+- kit-ring-wire ×2: exit 0, no FAIL. kk89b-wheel7 PASS. hc-ring-rank PASS. kit-pick ALL PASS. kit-ring-band PASS.
+- kit-std-scan (REPORT_ONLY): 1 finding X08 fold tab:court span.krv ellipsis «Trong cung: Chương 1…» — SAME on LIVE 5dd8f836 alone (pre-existing, not this unit).
+- Shots (looked, Fold + iPad): CDN img/_review/kring-yield/ — before-*-2mg (mini-game invisible under the ring), after-*-2mg (mini-game over the stage), after-*-3back (ring back after close).
+- dev/test/kit-wear-row.js deletion: intended (retired in round 2).
+Next: KEEPER OK B-KIT-ROWS-19 → qc B-QC-2 → RV READY B-RV-11.
