@@ -42,7 +42,7 @@ if(typeof scarOf!=="function"){/* fallback only while j70 is not merged: Sắc c
  (function(){const e0=effSac;effSac=function(p){let r=e0.apply(this,arguments);try{if(p&&p.scar&&!window.scarOf)r=cl(r-Math.round(p.scar.d*(p.scar.veil?2/3:1)),0,130)}catch(e){}return r}})();
  window.tsbHeal=function(p){const s=p&&p.scar;if(!s||window.scarOf)return;let st=1;if(p===S?S.doctor:roll(BAL.odb.jtsb.rlTsbHeal))st++;s.pg=(s.pg||0)+st;if(s.pg>=s.need){const L=TSB_SCAR[s.sev]||TSB_SCAR[1];if(L.perm)p.sac=Math.max(5,(p.sac||0)-L.perm);p.scar=null;if(p===S)log(`<span class="g">Vết thương trên mặt ngươi đã lành${L.perm?`, còn để lại dấu mờ (Sắc -${L.perm})`:""}.</span>`)}}}
 try{if(typeof HDR70!=="undefined")HDR70.thu=[.6,.32,.08]}catch(e){}
-const TSB_THU_W=[.6,.32,.08];
+Object.assign(BAL.tbl,{TSB_THU_W:[.6,.32,.08]});const TSB_THU_W=BAL.tbl.TSB_THU_W;
 function tsbSev(){const x=Math.random();return x<TSB_THU_W[0]?1:x<TSB_THU_W[0]+TSB_THU_W[1]?2:3}
 
 /* ---------------- defences shared by every planned harm (one rule for everyone) ---------------- */

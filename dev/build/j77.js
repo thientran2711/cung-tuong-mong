@@ -124,7 +124,7 @@ window.addEventListener("click",e=>{try{if(typeof tab==="undefined"||tab!=="go"|
    mode: "optional" = guests just walk in (greeting not asked, no card);
          "expected" = card: greet (cost, ±thiện cảm) or walk in without greeting (penalty below);
          "required" = card: greet or turn back (no walking in without greeting). */
-const ACC_ETQ={mode:"expected",
+Object.assign(BAL.tbl,{ACC_ETQ:{mode:"expected",
  khac:1,            /* khắc the greeting takes */
  okAff:2,           /* chủ vị thiện cảm for the greeting (a sure act) */
  skipBase:1,skipGap:.5,skipMax:6, /* walking in without greeting: −(base + gap×rank gap), capped, × her nature */
@@ -136,7 +136,7 @@ const ACC_ETQ={mode:"expected",
  invite:true,       /* an invitation / accepted request / pass for the buổi skips the greeting */
  hostHome:true,     /* only when the chủ vị is at home */
  rankGap:1,         /* greeting asked when chủ vị's rank exceeds the guest's by at least this */
- knMorningFree:true /* Càn Ninh at morning thỉnh an: the thỉnh an is the greeting */};
+ knMorningFree:true /* Càn Ninh at morning thỉnh an: the thỉnh an is the greeting */}});const ACC_ETQ=BAL.tbl.ACC_ETQ;
 function accRkName(p){return p.queen?"Hoàng hậu":RANKS[rkOf(p)].n}
 accessOf=function(p,k){p=p||S;if(!k)return{ok:false,why:"cung trống",kind:"rule"};
  if(accOwn(p,k))return{ok:true};

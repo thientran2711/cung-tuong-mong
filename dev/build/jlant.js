@@ -42,7 +42,7 @@ function k92Lamp(box,env){const C=kg82Canvas(box,1.25,560,innerHeight<BAL.lanter
  function mk(type){const o={type,found:0,miss:0,cost:0,mean:tier<2,t:performance.now(),flash:[],tp:{}};
   if(type===0){const n=B.field[tier],K=B.same[tier],cols=n<=8?4:n<=10?5:4;const s0=Math.floor(Math.random()*4),c0=Math.floor(Math.random()*3);o.samp={s:s0,c:c0};
    const L=[];for(let i=0;i<K;i++)L.push({s:s0,c:c0,ok:1});
-   while(L.length<n){let s=Math.floor(Math.random()*4),c=Math.floor(Math.random()*3);const one=tier>=1&&Math.random()<.7;if(one){if(Math.random()<.5)s=s0;else c=c0}
+   while(L.length<n){let s=Math.floor(Math.random()*4),c=Math.floor(Math.random()*3);const one=tier>=1&&roll(BAL.odb.jlant.one);if(one){if(Math.random()<.5)s=s0;else c=c0}
     if(s===s0&&c===c0)continue;L.push({s,c,ok:0})}
    o.L=lmShuf(L).map(x=>({...x,on:0,bad:0}));o.cols=cols;o.need=K}
   else if(type===1){const cols=3,rows=B.rows[tier],n=cols*rows;let lit=Math.min(B.lit[tier],n-1);const idx=lmShuf([...Array(n).keys()]).slice(0,lit);

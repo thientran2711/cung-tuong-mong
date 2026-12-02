@@ -5,7 +5,7 @@
    Sau đó mỗi đường là một khúc vĩ thanh 3 chương (lựa chọn sự kiện: chỉ hiện chi phí), có kết cục riêng và một kết hiếm,
    ghi Sổ luân hồi (danh hiệu) và Phúc duyên (j52 PD_END). Hai chiều: mẹ ruột tân đế là phi tần khác cũng buông rèm được.
    Mọi thẻ là PEND (succ0 / succC) nên ghi sổ, nạp sổ, tải lại vẫn còn; khi đang ở vĩ thanh thế gian dừng (S.succ.on). */
-const SUCC={b:{min:15,max:92},c:{min:5,max:80},yrs:3};
+Object.assign(BAL.tbl,{SUCC:{b:{min:15,max:92},c:{min:5,max:80},yrs:3}});const SUCC=BAL.tbl.SUCC;
 /* pictures (dev/SUCCESSION_PLAN.md §7): the choice card = Tiên đế băng hà (owner APPROVED 15/11 03:15Z, st-* style); the 9 epilogue chapters
    reuse approved event pictures already on the CDN (no new art): kit 31.16 headArt band at the top of each card */
 const SUCC_ART={"succ-card":"img/ev-tien-de-bang-ha.webp",
