@@ -6,10 +6,15 @@
  const n0=nextBuoi;nextBuoi=function(){if(depth||!S||S.dead||window.__bot){return n0.apply(this,arguments)}depth++;const b=rsnap();let r;
   try{r=n0.apply(this,arguments)}finally{depth--}
   try{if(b&&S&&!S.dead){/* not noticed: Sức alone (the nightly rest), a servant's small drift (≤2) — everything else that touched her is */
-   const ch=RKEYS.some(([k])=>k!=="suc"&&(S[k]||0)!==b[k])||(typeof relSnap==="function"&&b.rel&&JSON.stringify(relSnap())!==JSON.stringify(b.rel))||(S.maid&&Math.abs(S.maid.loyal-(b.maidL!=null?b.maidL:S.maid.loyal))>2);
-   if(ch){window.__aaNote={b,t:"Trong cung vừa qua"};aaNoteFlush()}}}catch(e){console.error(e)}return r};
+   const ch=RKEYS.some(([k])=>k!=="suc"&&rkVal(k)!==b[k])||(typeof relSnap==="function"&&b.rel&&JSON.stringify(relSnap())!==JSON.stringify(b.rel))||(S.maid&&Math.abs(S.maid.loyal-(b.maidL!=null?b.maidL:S.maid.loyal))>2);
+   /* F-PNUM (B41 / B44, law 3): the card names what THIS time step did, frozen when it ended (a = the state right after it). The card waits while a dialog is
+      open; a second step before it shows ADDS to the waiting one (was: replaced it, so the first step's «Chủ tin −3» was never told) — never what her own
+      acts did in between (they have their own cards): before' = old.b + (b − old.a), so after − before' = (old.a − old.b) + (after − b) */
+   if(ch){const a=aaSnapQ(),N0=window.__aaNote;let b1=b;try{if(N0&&N0.b&&N0.a&&typeof kaTickShift==="function")b1=Object.assign(kaTickShift(N0.b,N0.a,b,true),{seq:N0.b.seq})}catch(e){}window.__aaNote={b:b1,a,t:"Trong cung vừa qua"};aaNoteFlush()}}}catch(e){console.error(e)}return r};
+ window.aaSnapQ=function(){const T=typeof KA_TICK==="object"?KA_TICK:null,d0=T&&T.d;if(T)T.d=1;try{return rsnap()}finally{if(T)T.d=d0}};/* a quiet snapshot: never an act's turn marker */
  window.aaNoteFlush=function(){const N=window.__aaNote;if(!N||!S||S.dead)return;const m=document.getElementById("modal");if(Q.length||(m&&!m.hidden)){setTimeout(aaNoteFlush,600);return}
-  window.__aaNote=null;try{resultShow(N.t,N.b,null)}catch(e){console.error(e)}};
+  window.__aaNote=null;let b=N.b;try{if(N.a&&typeof kaTickShift==="function"){const now=aaSnapQ();if(now)b=Object.assign(kaTickShift(N.b,N.a,now,true),{seq:N.b.seq})}}catch(e){console.error(e)}/* frozen: what changed after the step (her next act) is not this card's */
+  try{resultShow(N.t,b,null)}catch(e){console.error(e)}};
  /* acts that pass time inside themselves already show their own result card: only top-level time passing is noticed */
  for(const f of ["act","doAct","talk","servAct","courtAct","empAct","chooseM","kidAct","goTo"]){const g=window[f];if(typeof g!=="function")continue;window[f]=function(){depth++;try{return g.apply(this,arguments)}finally{depth--}}}})();
 
@@ -351,7 +356,7 @@ function aaPunishTxt(sev){if(sev==null)sev=1;if(sev<=0){const c=punishCut();retu
   o=Object.assign({},o,{onDone:function(raw,x){const sk=!!(x&&x.skipped);const r1=cl(Math.round(raw||0),0,10);window.aaPayMG({title:ttl,skip:sk,ok:r1>=5,raw:sk?null:r1});return d0.apply(this,arguments)}})}return p0.call(this,o)}}
  if(typeof openMG==="function"){const o0=openMG;openMG=function(k,lv,cb){window.__aaL=1;let ttl="";try{const m=S.mg,a=ARTS.find(x=>x.k===k);ttl=`${m&&m.mode==="prac"?"Tự học":m&&m.mode==="self"?"Tự học":m&&m.mode==="th"?"Học với Thái hậu":"Học"} ${a?a.n:""}`}catch(e){}
   if(ttl&&!window.__aaTitle)window.__aaTitle=ttl;const cb2=typeof cb==="function"?function(g){window.aaPayMG({title:ttl,g});return cb.apply(this,arguments)}:cb;return o0.call(this,k,lv,cb2)}}
- if(typeof resultShow==="function"){const r0=resultShow;window.__aaR0=r0;resultShow=function(){if(window.__aaPend||fin||(ovOpen()&&S&&S.mg))return;if(window.__aaIn){window.__aaRS={t:this,a:arguments};return}return r0.apply(this,arguments)}}})();
+ if(typeof resultShow==="function"){const r0=resultShow;window.__aaR0=r0;resultShow=function(){if(window.__aaPend||fin||(ovOpen()&&S&&S.mg))return;if(window.__aaIn){/* F-PNUM (law 3): one tap held several cards (its act + a chained one): the FIRST card is kept, from the EARLIEST snapshot, so the one card it shows names everything the tap changed (was: the last card only, the earlier one's numbers were never told) */const A=[...arguments],H=window.__aaRS;if(H&&H.a&&H.a[1]&&A[1]&&(H.a[1].seq||0)<=(A[1].seq||0))return;window.__aaRS={t:this,a:A};return}return r0.apply(this,arguments)}}})();
 
 /* 17. RANK + NAME TOGETHER (owner 15/11 "phẩm và tên người lúc nào cũng phải đi chung", review/pick-hint): a person's name on screen
    always comes with her/his title (rank / post) in the kit name colours. Producers mostly use kitName / kitFacts (kpPeopleIn) already;

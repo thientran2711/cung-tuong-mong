@@ -251,10 +251,10 @@ function vpAccuse(a,t){const L=vpItems(t);if(!L.length)return"";const n=L.map(e=
 /* ================= ITEMS ================= */
 const IT={
  tramngoc:{n:"Trâm ngọc bích",kd:"Trang sức",d:"Cài tóc: Sắc {n:itFx.tramngoc.w.sac}",pr:30,rk:0,sl:"hair",tg:["hh","rv"]},
- boodieu:{n:"Bộ diêu vàng",kd:"Trang sức",d:"Cài tóc: Sắc {n:itFx.boodieu.w.sac}, Danh {n:itFx.boodieu.w.danh} · từ bậc Phi",pr:140,rk:4,sl:"hair",tg:["hh","rv"]},
- tramphuong:{n:"Trâm phượng cửu vĩ",kd:"Trang sức",d:"Cài tóc: Sắc {n:itFx.tramphuong.w.sac}, Danh {n:itFx.tramphuong.w.danh} · chỉ Hoàng hậu",pr:360,rk:7,sl:"hair",tg:["rv"]},
- vongngoc:{n:"Vòng ngọc Hòa Điền",kd:"Trang sức",d:"Đeo tay: Sắc {n:itFx.vongngoc.w.sac}, Danh {n:itFx.vongngoc.w.danh}",pr:50,rk:0,sl:"wrist",tg:["th","hh","rv"]},
- vongvang:{n:"Vòng vàng chạm phượng",kd:"Trang sức",d:"Đeo tay: Sắc {n:itFx.vongvang.w.sac}, Danh {n:itFx.vongvang.w.danh} · từ Quý phi",pr:180,rk:5,sl:"wrist",tg:["rv"]},
+ boodieu:{n:"Bộ diêu vàng",kd:"Trang sức",d:"Cài tóc: Sắc {n:itFx.boodieu.w.sac} · từ bậc Phi",pr:140,rk:4,sl:"hair",tg:["hh","rv"]},
+ tramphuong:{n:"Trâm phượng cửu vĩ",kd:"Trang sức",d:"Cài tóc: Sắc {n:itFx.tramphuong.w.sac} · chỉ Hoàng hậu",pr:360,rk:7,sl:"hair",tg:["rv"]},
+ vongngoc:{n:"Vòng ngọc Hòa Điền",kd:"Trang sức",d:"Đeo tay: Sắc {n:itFx.vongngoc.w.sac}",pr:50,rk:0,sl:"wrist",tg:["th","hh","rv"]},
+ vongvang:{n:"Vòng vàng chạm phượng",kd:"Trang sức",d:"Đeo tay: Sắc {n:itFx.vongvang.w.sac} · từ Quý phi",pr:180,rk:5,sl:"wrist",tg:["rv"]},
  sonphan:{n:"Son phấn Dương Châu",kd:"Trang sức",d:"Dùng: Sắc {n:itFx.sonphan.use.sac}",pr:8,tg:["rv"]},
  luahang:{n:"Lụa Hàng Châu",kd:"Vải vóc",d:"May áo: Sắc {n:itFx.luahang.dr} trong 3 tháng",pr:30,rk:0,tg:["th","rv"]},
  gamto:{n:"Gấm Tô Châu",kd:"Vải vóc",d:"May áo: Sắc {n:itFx.gamto.dr} trong 3 tháng · từ Quý phi",pr:120,rk:5,tg:["th","hh","rv"]},
@@ -289,7 +289,11 @@ for(const k in IT)sgRuleObj(IT[k],"d");
    IT_ALIAS: old key -> new key, applied by itClean() on load and on every co-op world/bag (add a line when an item key is renamed). */
 const IT_NONE=Object.freeze({n:"Vật cũ không rõ",kd:"Tạp vật",d:"Món đồ cũ, không rõ lai lịch",pr:0,rk:0,tg:Object.freeze([]),keep:1,unk:1});
 const IT_ALIAS={};
-function itm(k){return (k!=null&&Object.prototype.hasOwnProperty.call(IT,k)&&IT[k])||IT_NONE}
+/* F-PNUM (law 3, F c3 18:42Z): a worn piece's «Danh +N» was SHOWN (item card, Tư trang, dress-up sum, ring card) but no rule ever applied it (wearBonus().danh
+   had no reader but displays; effSac takes only Sắc; no OD rules a wear Danh). The game keeps what it does: wear gives Sắc only, so the word goes — the piece's
+   wear effect is read here, the one reader of IT (wearBonus, plainFx, wdItemLists all come through itm). Applying a wear Danh would be a new rule (owner). */
+function itmNoDanh(r){try{if(r&&r.w&&r.w.danh!=null){r.w=Object.assign({},r.w);delete r.w.danh}if(r&&typeof r.d==="string"&&/Danh \+\d/.test(r.d))r.d=r.d.replace(/,\s*Danh \+\d+/g,"").replace(/:\s*Danh \+\d+(?=\s*·|\s*$)/g,"")/* its line built when the piece was made («Đeo eo: Danh +3») */}catch(e){}return r}
+function itm(k){return itmNoDanh((k!=null&&Object.prototype.hasOwnProperty.call(IT,k)&&IT[k])||IT_NONE)}
 function itKnown(e){return !!(e&&typeof e==="object"&&typeof e.k==="string"&&Object.prototype.hasOwnProperty.call(IT,e.k))}
 /* one list: drop what is not an item piece at all (null, string, no key), rename aliased keys; unknown keys stay (inert, kept for a later build) */
 function itCleanL(L){if(!Array.isArray(L))return L;let n=0;for(let i=L.length-1;i>=0;i--){const e=L[i];
