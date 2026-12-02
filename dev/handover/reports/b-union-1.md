@@ -133,3 +133,20 @@ NOT the cost: act-art, frame-ratio, ring-all, jhcring guard, newlife-leak-2, raw
 - (A) review/lb1-43-union-l90: K-UNION-PERF source hunks applied (3cb3cb54) → merge LIVE 3ca8c801 = **e6cdb5ce** (rebuilt). Gate: 549 modules, same lost set; «thin G her week» in index.html = 1.
 ### (A) thin-g run 1 (on 28803352, before the fold; local Worker wrangler dev 8787 from (A) coop/worker; WEEKS=4 swap 0; alone)
 - G0, G0b, G6b, G6 (×2), G9, G9b, G1 week 1, G1 week 2 ok; week 3 STALL → timeout 1500 s («press1 … Target page closed» = the timeout kill). Same open stall shape B-UNION-1 left (week stall, cause OPEN). Next: final perf ×3 (B)+(A) vs LIVE 3ca8c801 alone, then thin-g ×10 swap 0/1 with DBG=1 on e6cdb5ce + pure W8 3dfba227 same swap for every stall.
+
+### FINAL PERF (Foreman B c7 format): ×3 INTERLEAVED with LIVE 3ca8c801 in the same session, alternating first-run order; quickcheck.js --runs 1 per run (live-new = the LIVE tree run as «new», the union html as «old»); alone on the box. cards = leftover cards at the buổi (buoiCards)
+| variant run (order) | union tasks / max / tab / buổi / cards / render | LIVE tasks / max / tab / buổi / cards / render |
+|---|---|---|
+| (B) 6dcbabdd r1 (new-live) | 34 / 5510 / 538 / 1228 / 0 / 189 | 48 / 4273 / 428 / 5619 / 1 / 306 |
+| (B) r2 (live-new) | 38 / 8664 / 535 / 1548 / 0 / 177 | 57 / 4814 / 500 / 7449 / 3 / 288 |
+| (B) r3 (new-live) | 41 / 5197 / 564 / 1924 / 0 / 354 | 64 / 7116 / 411 / 1883 / 0 / 313 |
+| (A) e6cdb5ce r1 (new-live) | 41 / 4561 / 479 / 1866 / 0 / 300 | 30 / 4216 / 466 / 1407 / 0 / 248 |
+| (A) r2 (live-new) | 49 / 4502 / 398 / 9585 / 5 / 216 | 31 / 5972 / 366 / 938 / 0 / 170 |
+| (A) r3 (new-live) | 47 / 4460 / 457 / 2066 / 0 / 272 | 43 / 7521 / 449 / 1985 / 0 / 288 |
+Medians (B): union tasks 38 / max 5510 / tab 538 / buổi 1548 / render 189 vs LIVE 57 / 4814 / 428 / 5619 / 306 → day ceiling 72 PASS (all ≤41); tab 538 ≤ limit 556 PASS; longTaskMax: union over 5000 in 3/3, LIVE over 5000 in 1/3 here and 3/6 across the session (4814–7521) → box noise per the B rule (LIVE fails the same ceiling in the same session). (B) = PASS.
+(A) first 3: union tasks 47 vs LIVE 31 (relative limit 31+15.5 = 46.5 → 0.5 over; LIVE's three A-runs 30/31/43 were the lowest of the session, all six LIVE runs median 45.5); max PASS (union ≤4561 all, LIVE 5972/7521); buổi r2 9585 ms with 5 leftover cards (once; LIVE B-r2 also 7449 ms / 3 cards) → 3 more (A) runs (live-new, new-live, live-new) below.
+| (A) r4 (live-new) | 33 / 3592 / 516 / 1462 / 0 / 184 | 34 / 3649 / 358 / 1382 / 0 / 161 |
+| (A) r5 (new-live) | 62 / 4404 / 499 / 10250 / 4 / 311 | 37 / 4058 / 544 / 2906 / 1 / 211 |
+| (A) r6 (live-new) | 31 / 3679 / 480 / 1867 / 0 / 215 | 34 / 3443 / 438 / 1624 / 0 / 275 |
+Medians (A) ×6: union tasks 44 vs LIVE 34 (limit 51) PASS; day ceiling 72 PASS (max 62); longTaskMax union ≤4561 all 6 PASS; tab 479 vs 443.5 PASS; buổi 1966 vs 1515 PASS on medians.
+⚠ WATCH (A only): a buổi with 4–5 LEFTOVER CARDS and ~10 s (9585 / 10250 ms) in 2 of 6 (A) runs; LIVE 0 such in its 6 (A) runs (max 1 card, 2906 ms) and 1 in 12 session-wide (B-r2: 3 cards, 7449 ms); (B) 0 cards in 3/3. Not a ceiling FAIL (buổi ceiling 45000) but a likely real (A)-only shape (W8 co-op code is the (A)-only delta) → flagged for RV / W8 author; not bisected here.
