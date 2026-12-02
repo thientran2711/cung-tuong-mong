@@ -3,7 +3,8 @@
    load of another slot). Every per-life store (S fields, rivals, every top-level let/var of the built game, the week book / log stores, kmReset hooks)
    is compared with a brand-new life on a fresh page. Leftover = a store that is non-empty / bigger after the old life than on any fresh start.
    Also: no healing / veil line in the new life's logs, S.vl is never a non-veil object, old saves (voice memory in S.vl) load with no leftover.
-   usage: node dev/test/newlife-leak.js [url | path in this worktree, e.g. dev/index.html]   (default: the built index.html) → lines + "FAIL n" */
+   usage: node dev/test/newlife-leak.js [url | path in this worktree, e.g. dev/index.html]   (default: the built index.html) → lines + "FAIL n"    boot-life: by-design (its subject is the Luân hồi rebirth path of start(); nothing may leak into the next life) (B-KIT-PK-2 job 6, dev/test/boot-life-scan.js)
+*/
 const {chromium}=require('./lib/dlgs-off').pw('tap');/* play bot: a side-line dialogue scene is tapped through like a player (lib/dlgs-off.js) */const fs=require('fs'),path=require('path'),http=require('http');
 const ROOT=path.resolve(__dirname,'../..');
 /* top-level declarations of the built game (classic script: readable by name through eval) */
