@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>
-window.CTM_BI={"s":"5f606d5e+","t":"2026-12-02T05:46Z","c":"ACT-ART (restack on LIVE 5dd8f836): every act button carries its picture — kitActAreaOn (+ data-kac=1 one column), data-kactn names (PET_KA…","b":"972f565a582f","h":[{"s":"fd976f8a+","t":"2026-12-02T04:48Z","c":"Khách tới thăm cung ngươi nay mỗi người chỉ một thẻ «Có khách tới thăm» trong một buổi, không còn hiện hai thẻ cho cùng một lần thăm; khách…"},{"s":"576b8ac3+","t":"2026-12-02T04:04Z","c":"rebuilt (build label only)"},{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"},{"s":"96862c84+","t":"2026-12-01T22:31Z","c":"Trang sức, ngọc bội nay chỉ ghi đúng điều khi đeo thật có: Sắc; chữ «Danh +» khi đeo đã bỏ vì đeo không hề thêm Danh."},{"s":"f2ac6d0d+","t":"2026-12-01T22:51Z","c":"B-RV-10: rebuild site after kit-hint-winloss-u3 merge on LIVE 98fc3b0d"},{"s":"2d89118c+","t":"2026-12-01T20:50Z","c":"Trích huyết nghiệm thân nay một lẽ cho ngươi và phi tần khác: kẻ thù của mẹ nào cũng có thể đòi nghiệm máu đứa con ấy, ai tố mà máu hòa thì…"},{"s":"52cec8a9+","t":"2026-12-01T19:58Z","c":"f-pfig restack 4: known people never grey, mood seal never asks a missing still, /hello 429 held, favicon (f6686b07 on LIVE; built rebuilt)"}]};
+window.CTM_BI={"s":"35e11e46+","t":"2026-12-02T07:17Z","c":"ACT-ART (restack on LIVE 5dd8f836): every act button carries its picture — kitActAreaOn (+ data-kac=1 one column), data-kactn names (PET_KA…","b":"ef865fc16b43","h":[{"s":"84d825e2","t":"2026-12-02T06:42Z","c":"F-PSYNC-2 r3: merge LIVE 48a27e70 (rebuilt)"},{"s":"fd976f8a+","t":"2026-12-02T04:48Z","c":"Khách tới thăm cung ngươi nay mỗi người chỉ một thẻ «Có khách tới thăm» trong một buổi, không còn hiện hai thẻ cho cùng một lần thăm; khách…"},{"s":"576b8ac3+","t":"2026-12-02T04:04Z","c":"rebuilt (build label only)"},{"s":"3ae5f0fc+","t":"2026-12-02T03:42Z","c":"C2 K-EF-UNIT tail: a non-unit item keeps its trailing number glued to the word before it (keeper 17 condition)"},{"s":"3d6cfd34+","t":"2026-12-02T01:54Z","c":"F-PSYNC rv3 (F c3 decision): pre-selection cnv maid is not placed anywhere"},{"s":"4cd50843+","t":"2026-12-01T23:55Z","c":"Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi tro…"},{"s":"a92a3056","t":"2026-12-02T00:53Z","c":"K-Q-RAW-ZERO: rebuilt site"},{"s":"96862c84+","t":"2026-12-01T22:31Z","c":"Trang sức, ngọc bội nay chỉ ghi đúng điều khi đeo thật có: Sắc; chữ «Danh +» khi đeo đã bỏ vì đeo không hề thêm Danh."},{"s":"f2ac6d0d+","t":"2026-12-01T22:51Z","c":"B-RV-10: rebuild site after kit-hint-winloss-u3 merge on LIVE 98fc3b0d"},{"s":"2d89118c+","t":"2026-12-01T20:50Z","c":"Trích huyết nghiệm thân nay một lẽ cho ngươi và phi tần khác: kẻ thù của mẹ nào cũng có thể đòi nghiệm máu đứa con ấy, ai tố mà máu hòa thì…"}]};
 /* KWAIT — ONE TABLE for every loading / waiting / progress / reconnect line the player sees (owner 17/11 "tranh luân hồi đang bày các thân phận,
    mình đổi cách nói ... văn chương hơn ... hơi hướng cổ trang"; task review/loading-words). Wording per dev/kit/VANPHONG.md: short, literary,
    no %, no English, no tech words (tải, kết nối, mạng, server, build, MB, tệp, bộ nhớ đệm, trình duyệt). The long road to the server is "đường xa".
@@ -1364,7 +1364,10 @@ function word(o){return KIT_ODDS[oddsLv(o)]}
 /* TWO scales, never mixed (owner 11/14, coordinator 11/15): word() above = the 7-step ladder, ONLY for the act's own success/failure (the one
    word in the card corner / beside an option). Every side chance of something that comes along (có thai, được ban thưởng, lật thẻ, bị lộ,
    chết… in Được / Mất / Kèm, result cards, Sổ ghi, hints, the HUD) reads on the chance scale Rất thấp / Thấp / Vừa / Cao / Rất cao. Same numbers. */
-function chanceLvl(n){return n<=0?"Không có":n<8?"Rất thấp":n<18?"Thấp":n<35?"Vừa":n<60?"Cao":"Rất cao"}
+/* F-ODDS-LADDER (law 4, one core): the side-chance band cuts live in BAL.odds.side (were typed 8/18/35/60 here); the words stay (OD:L221,
+   VANPHONG). «!(n<c)» keeps the old reading for every input (NaN/undefined → Rất cao, as before). */
+const CHANCE_W=["Rất thấp","Thấp","Vừa","Cao","Rất cao"];
+function chanceLvl(n){if(n<=0)return "Không có";let i=0;for(const c of BAL.odds.side)if(!(n<c))i++;return CHANCE_W[i]}
 function chanceLo(n){return chanceLvl(n).toLowerCase()}
 function chanceW(n){return n<=0?"không có khả năng":"khả năng "+chanceLo(n)}
 const CHW=/khả năng (rất thấp|thấp|vừa|cao|rất cao)|không có khả năng/;
@@ -7826,7 +7829,7 @@ Object.assign(BAL,{confess:{base:70,sungDiv:4,thDiv:5},
  btn:{courtHoi:{k:2},kidTeach:{k:2},kidCare:{k:2},kidGuard:{k:2,mo:2,blk:50},cnv:{k:1},h54Thu:{k:1},wkShow:{k:2},h54Day:{k:2,suc:5},kidHeal:{k:2,suc:10},htAsk:{k:1},loSneak:{k:1},
   /* d-followups-1 (law 4, one core): the khắc of every act whose card used to TYPE it («2 khắc»); card text, can() and spend() all read these */
   svHoi:{k:2},svSearch:{k:2},svPlant:{k:2},svLook:{k:1},svMua:{k:2},svDoa:{k:2},fac:{k:2},kidAct:{k:2},accAsk:{k:1},h54Noi:{k:2},h54Ban:{k:2},empAct:{k:2},itemUse:{k:2},inspect:{k:2},kidTut:{k:1},kidFav:{k:2},q72:{k:1},wkGive:{k:2},wkSell:{k:1},econSell:{k:1},dbsv:{k:1},virLes:{k:2},pkBan:{k:2},wear:{k:1},loAct:{k:1},men:{ask:1,bao:1,ccti:2,giau:1,nghe:1},petShop:{k:1},rcpRead:{k:1},rcpTy:{k:1},rcpSpy:{k:2},tsb:{k:1,th:2},veilCraft:{k:2},veil:{k:1},wdTrade:{k:1},groom:{k:1},accSneak:{k:1},accLead:{k:1}},/* Thú tội tư thông (a chance, the Emperor's mercy): base + Sủng/sungDiv + Thái hậu/thDiv; hỏng: bị ban chết */
- odds:{cut:[18,31,44,57,70,83]/* 7 EQUAL bands (owner 23/11 ~21:15Z): Mong manh 5–17 · Hiểm 18–30 · Khó lường 31–43 · Tùy duyên 44–56 · Có cơ 57–69 · Vững 70–82 · Rất vững 83–95 (was 31/46/56/66/81/91) */,lo:5,hi:95,weak:{suc:30,pen:15}/* odA (j9): the doer's Sức below suc → every act's odds −pen; the poison card "Vì sao" prints this same key */,simN:200,softFail:{spend:["suc"]}}});
+ odds:{side:[8,18,35,60]/* F-ODDS-LADDER (law 4): the SIDE-chance scale (OD:L221, VANPHONG «Khả năng của một điều kèm theo»): Rất thấp <8 · Thấp <18 · Vừa <35 · Cao <60 · Rất cao; ≤0 Không có (chanceLvl / chanceLo / chanceW, j1; seasonConcW). Not the act ladder below */,cut:[18,31,44,57,70,83]/* 7 EQUAL bands (owner 23/11 ~21:15Z): Mong manh 5–17 · Hiểm 18–30 · Khó lường 31–43 · Tùy duyên 44–56 · Có cơ 57–69 · Vững 70–82 · Rất vững 83–95 (was 31/46/56/66/81/91) */,lo:5,hi:95,weak:{suc:30,pen:15}/* odA (j9): the doer's Sức below suc → every act's odds −pen; the poison card "Vì sao" prints this same key */,simN:200,softFail:{spend:["suc"]}}});
 function oddsLv(o){let i=0;for(const c of BAL.odds.cut)if(o>=c)i++;return i}
 /* ONE CORE number formatters for player texts (review/one-core-dup r2, OD:L1267 "text prints the constant"): balSg(n) = the signed amount as the
    texts show it ("+4" / "-4"), balAb(n) = the amount without sign ("4"). A text that shows a BAL.eff / BAL.road / BAL.arc amount prints it with these
@@ -39342,7 +39345,7 @@ BAL.mort={on:1,playerFloorYears:0,
      adult 45/15; her age-40 end (j3) unchanged. A save whose Emperor already rolled his lifespan keeps it (no reroll, jmort rule). */
   dice:{adult:{mean:45,sd:15,lo:15,hi:85},me:"adult",emp:{mean:70,sd:18,lo:30,hi:95},
         kid:{risk:40/* conc-up3 30/11: 12 → 30; CONC-UP4 (OD 30/11 ~13:25Z, named in the order): 30 → 40 — palace children die young of pox / fever / plague as in real courts (owner: control the population after conception) */,early:[[1,3,5],[3,6,3],[6,10,2]],adult:"adult"}}},
- oldFloor:0,thIllKeep:30,sudden:15,omen:[2,6],omenSt:[1,3],oldAge:55,thDanh:5,maidLoy:40,repl:{young:[22,8],adult:[40,10]},pre:{mo:12,ill:6,suc:2,omenSuc:3},acc:{me:.05,npc:.08,emp:.15},oddP:30,
+ oldFloor:0,thIllKeep:30,sudden:15,omen:[2,6],omenSt:[1,3],/* F-N22-OMEN (OD 01/12 ~21:00Z): the late-pregnancy birth omen line (jgthai) — from = shown when the month count reaches BAL.preT.termM − from; st = birthRisk bands [≥ st[0] → «e không dễ», ≥ st[1] → «hung hiểm»], below = the plain bà đỡ line */bOmen:{from:2,st:[12,20]},oldAge:55,thDanh:5,maidLoy:40,repl:{young:[22,8],adult:[40,10]},pre:{mo:12,ill:6,suc:2,omenSuc:3},acc:{me:.05,npc:.08,emp:.15},oddP:30,
  emp:{ass:.45,poi:.3,weak:1.2,foil:60,foilLo:20,foilHi:90,rumour:50,rumourMat:2,plotMo:[1,2]},
  illAge:[35,25,1.5],dieAge:[45,15,25],tired:{from:35,per:5,min:4},griefMo:6,griefIll:12,
  birth:{/* conc-up3 30/11 (owner: births easy, losses after): misX .62 → 1.5 (RV-E2-7 measured, j8 pregMonthP real code: a pregnancy with no protection is lost ≈ 41 % (LIVE .62 ≈ 20 %); an thai every month ≈ 24 %; with PREG-ROADS «Ngự y chăm thai» + an thai ≈ 13 %), newbornP 3 → 10; hardX kept 2 (bot with 3: she died in childbirth in 2 of 3 lives within ≈ 4 years) */misX:1.5,hardX:2,choiceP:35,hardDie:45,hardSuc:35,barrenP:8,stillP:3,stillSuc:20,stillAge:.5,newbornP:15/* CONC-UP4 (OD 30/11 ~13:25Z, named in the order): 10 → 15 */,
@@ -49389,12 +49392,14 @@ function k3Shell(){try{if(window.COOPW&&COOPW.ctx)return;/* co-op thin: the othe
  /* owner 16/11 (Q6): wide / landscape (two-page spread) shows the room button too, always; one-page view hides it only on her own room's page
     (review/home-way, owner OD 26/11 ~04:25Z: away from home, the place painting included, it is ALWAYS there: her way home) */
  const away=!!(alive&&typeof homeWay==="function"&&(homeWay()||{at:1}).at===0);
- if(rb){rb.hidden=!alive||(on&&K3SH.home&&!pop&&!away);rb.classList.toggle("hwaway",away)}
+ if(rb){/* F-PSYNC-2 r2: no way home (homeNoWay: unplaced / servant / Kính sự / lãnh cung) = the plaque exists ONLY where its tap really changes the screen: the one-page view while a tab / card page covers her room (k3Home brings the room page back; NOT on the Dư đồ tab: k3Home leaves the map panel up = dead tap, F-RV9); on the spread and on her room page it would do nothing = hidden */
+ const noWay=!away&&typeof homeNoWay==="function"&&homeNoWay(),unp=typeof homeUnplaced==="function"&&homeUnplaced();
+ rb.hidden=!alive||unp||(noWay?!(on&&(pop||(!K3SH.home&&(typeof tab==="undefined"||tab!=="go")))):(on&&K3SH.home&&!pop&&!away));rb.classList.toggle("hwaway",away)}
  document.querySelectorAll("#tabs [data-tab]").forEach(b=>b.classList.toggle("k3dim",on&&K3SH.home&&!pop))}catch(e){console.error("k3Shell",e)}}
 window.k3Shell=k3Shell;
 /* the top-bar «Về phòng» (review/home-way): away = the walk to HER OWN room (homeWay / homeGo, jplrule: «Về phòng · N khắc»), then her room's page;
    at home = her room's page (the one-page view's way back from a tab). Never «Về <the place she is at>» (owner OD 26/11 ~04:25Z). */
-function k3RoomTap(){try{const w=typeof homeWay==="function"?homeWay():null;if(w&&!w.at){if(!homeGo())return}}catch(e){console.error("k3RoomTap",e);return}k3Home()}
+function k3RoomTap(){try{if(typeof homeUnplaced==="function"&&homeUnplaced())return;const w=typeof homeWay==="function"?homeWay():null;if(w&&!w.at){if(!homeGo())return}}catch(e){console.error("k3RoomTap",e);return}k3Home()}
 window.k3RoomTap=k3RoomTap;
 function k3Home(){K3SH.home=true;try{if(typeof popIdx!=="undefined"&&popIdx!=null){popIdx=null;if(typeof renderStage==="function")renderStage()}}catch(e){}const pw=$$("popw");if(pw&&pw.children.length)pw.innerHTML="";k3Shell();setTimeout(()=>{try{window.j59lay&&j59lay();typeof kitFloorFit==="function"&&kitFloorFit()}catch(e){}},30)}
 window.k3Home=k3Home;
@@ -62104,21 +62109,21 @@ function kitPopSample(k){try{if(typeof S==="undefined"||!S||typeof kitModal!=="f
    sections:[{h:"Lòng người với ta",chips:[kitChip("Thiện cảm",12),kitChip("Đức",3)]},{h:"Cách lấy lòng",rows:[["Thỉnh an mỗi tuần",kitChip("Thiện cảm",2),"t"],["Dâng kinh chép tay",kitChip("Thiện cảm",5),"t"]]}],btn:"Đã hiểu"},
   rule:{kind:"rule",title:"Bổng lộc",facts:["Mỗi tháng Nội vụ phủ phát bổng lộc theo phẩm vị.","Phẩm càng cao, bạc càng nhiều."],rows:[["Thường tại",kitChip("Bạc",20,"g"),"t"],["Quý nhân",kitChip("Bạc",40,"g"),"t"]],btn:"Đã hiểu"},
   event:q&&{kind:"choice",title:"Hoàng hậu triệu kiến",sub:"Thượng tuần · buổi sáng",subject:q,facts:[{who:q,text:"cho gọi ta đến Khôn Ninh cung, hỏi chuyện đêm qua ta được lật thẻ bài."}],
-   opts:[{n:"Cúi đầu nhận lỗi",fx:{duc:2},x:"Chắc · nàng thiện cảm +5 · Sủng -1",go:nop},{n:"Thưa rằng do Hoàng thượng định",fx:{danh:1},x:"Tùy duyên · thành: Danh +2 · hỏng: nàng oán +8",go:nop},{n:"Dâng lễ vật xin bỏ qua",fx:{bac:-BAL.kitpage.demo.gift.bac},x:`Khá chắc · Bạc -${BAL.kitpage.demo.gift.bac} · nàng thiện cảm +8`,go:nop}]},
+   opts:[{n:"Cúi đầu nhận lỗi",fx:{duc:2},x:`${KIT_ODDS[5]} · nàng thiện cảm +5 · Sủng -1`,go:nop},{n:"Thưa rằng do Hoàng thượng định",fx:{danh:1},x:`${KIT_ODDS[3]} · thành: Danh +2 · hỏng: nàng oán +8`,go:nop},{n:"Dâng lễ vật xin bỏ qua",fx:{bac:-BAL.kitpage.demo.gift.bac},x:`${KIT_ODDS[4]} · Bạc -${BAL.kitpage.demo.gift.bac} · nàng thiện cảm +8`,go:nop}]},
   result:q&&{kind:"result",title:"Kết quả: Thỉnh an Hoàng hậu",sub:"Thượng tuần · buổi sáng",subject:q,facts:[{who:q,text:"hài lòng vì ta giữ lễ.",chips:[["Thiện cảm",5]]},{who:S,kind:"me",text:"được tiếng hiền thục trong cung.",chips:[["Đức",2],["Sức",-10]]}],btn:"Đã hiểu"},
   long:{kind:"choice",title:"Việc dài lời kể",sub:"Thượng tuần · buổi sáng",facts:Array.from({length:9},(_,i)=>"Lời kể số "+(i+1)+": người trong cung kể rằng chuyện này kéo dài suốt cả buổi, hết người này đến người khác đến thưa, nên khung phải cuộn phần chữ mà giữ nguyên tiêu đề, tranh và các lựa chọn."),
    opts:[{n:"Nghe hết rồi mới định",fx:{...BAL.kitpage.listen},x:`thành: Đức +${BAL.kitpage.listen.duc}`,go:nop},{n:"Cho lui, để mai bàn",fx:{},x:"",go:nop}]},
   pickmany:{kind:"choice",title:"Chọn một món",sub:"Thượng tuần · buổi sáng",facts:["Lời dẫn của hộp chọn luôn hiện đủ, không bị danh sách lựa chọn che.","Chỉ danh sách bên dưới cuộn khi có nhiều lựa chọn; tiêu đề, lời dẫn và nút đứng yên (KIT §8 kdscroll)."],
-   opts:Array.from({length:16},(_,i)=>({n:"Món số "+(i+1),fx:{},x:"Khá chắc · thành: được lòng người nhận · hỏng: bị nghi ngờ",go:nop}))},
+   opts:Array.from({length:16},(_,i)=>({n:"Món số "+(i+1),fx:{},x:`${KIT_ODDS[4]} · thành: được lòng người nhận · hỏng: bị nghi ngờ`,go:nop}))},
   news:{kind:"news",title:"Tin trong cung",sub:"Tháng 3 · Năm 1",facts:[v2?{who:v2,text:"được lật thẻ bài đêm qua",chips:[["Sủng",3]]}:"Đêm qua Hoàng thượng lật thẻ bài.","Tháng này: Được mùa khắp nơi. Kho lúa +12."],btn:"Đã rõ"}};
  /* kit-size #8: the two real-path cards the §84 samples open (place card = ONE place picture left + kit rows; option naming a person = that person's portrait) */
  if(k==="place"||k==="personopt"){let m=null;
   if(k==="place"){const pk=(typeof places==="function"?places().map(x=>x.k):[]).find(x=>x&&x!=="home"&&x!==S.place&&typeof accState==="function"&&(st=>st.why&&!(typeof accSpillOk==="function"&&accSpillOk(x,st)))(accState(x)))||(typeof places==="function"?places().map(x=>x.k).find(x=>x&&x!=="home"&&x!==S.place):"");
    if(!pk||typeof kitPlaceDress!=="function"){back();return false}m={t:accName(pk),h:'<p>Không vào được lúc này: <b>chưa đến giờ mở cửa</b>.</p>',opts:[{n:"Sang buổi",fx:{},x:"buổi sau đủ khắc · thử lại",go:nop}]};kitPlaceDress(m,pk)}
-  else{const v=R[0];if(!v){back();return false}m={t:"Đêm thị tẩm",h:"<p>Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu.</p>",opts:[{n:"Xin ân cho gia đình",fx:{},x:`Khá chắc · thành: Danh +${BAL.kitpage.demo.ask.danh}`,go:nop},{n:"Thì thầm nói xấu "+v.name,fx:{},x:`Khó · thành: nàng Sủng -${BAL.kitpage.demo.ask.sung}`,go:nop},{n:"Im lặng, tựa vai ngài",fx:{},x:`Ân tình +${BAL.kitpage.demo.ask.an}`,go:nop}]}}
+  else{const v=R[0];if(!v){back();return false}m={t:"Đêm thị tẩm",h:"<p>Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu.</p>",opts:[{n:"Xin ân cho gia đình",fx:{},x:`${KIT_ODDS[4]} · thành: Danh +${BAL.kitpage.demo.ask.danh}`,go:nop},{n:"Thì thầm nói xấu "+v.name,fx:{},x:`${KIT_ODDS[2]} · thành: nàng Sủng -${BAL.kitpage.demo.ask.sung}`,go:nop},{n:"Im lặng, tựa vai ngài",fx:{},x:`Ân tình +${BAL.kitpage.demo.ask.an}`,go:nop}]}}
   m.onClose=back;m.opts.forEach(o=>{const g=o.go;o.go=()=>{g();setTimeout(back,0)}});Q.push(m);showModal();return true}
  if(k==="timed"&&typeof pEunCourt==="function"&&typeof kitCoopClock==="function"){/* §32.5c / §69: a TIMED choice = the event dialog (figure, picture band) with the countdown chip right under the question, above the options */
-  const T=BAL.kitpage.clock,o2=[{n:"Tranh sủng",fx:{},x:"Khá chắc · thành: Hoàng thượng sang cung ta · hỏng: mất một phần sủng",go:nop},{n:"Chặn ngự giá",fx:{},x:"Tùy duyên · thành: Hoàng thượng sang cung ta · hỏng: mất nhiều sủng",go:nop},{n:"Giữ chân Hoàng thượng",fx:{},x:"Chắc · thành: ai tranh đêm của ta cũng khó thêm một bậc",go:nop}];
+  const T=BAL.kitpage.clock,o2=[{n:"Tranh sủng",fx:{},x:`${KIT_ODDS[4]} · thành: Hoàng thượng sang cung ta · hỏng: mất một phần sủng`,go:nop},{n:"Chặn ngự giá",fx:{},x:`${KIT_ODDS[3]} · thành: Hoàng thượng sang cung ta · hỏng: mất nhiều sủng`,go:nop},{n:"Giữ chân Hoàng thượng",fx:{},x:`${KIT_ODDS[5]} · thành: ai tranh đêm của ta cũng khó thêm một bậc`,go:nop}];
   o2.forEach(o=>{const g=o.go;o.go=()=>{g();setTimeout(back,0)}});
   Q.unshift({t:"Kính sự phòng",h:`<p>Tối nay thẻ bài của ta được lật. Kẻ khác có thể tranh mất đêm nay; ta có giữ chân Hoàng thượng không?</p><p class="nfcd">${kitCoopClock({left:T.left,len:T.len})}</p>`,opts:o2,who:pEunCourt("ksp"),pid:"kitpg-timed",onClose:back});showModal();return true}
  const sp=S0[k];if(!sp){back();return false}sp.onClose=back;
@@ -75118,7 +75123,7 @@ try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§6.2d",title:"Th�
 /* kit sample page (§6.3, review/pcard-actrow): the acts of a person card = the same long row, one per line (pop-up / tab / any width) */
 try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§6.3",title:"Việc trên thẻ người: ảnh vuông + Tốn/Được, ô thông tin full-width dưới",html:()=>
  `<div class="pc"><div class="pcr"><div class="pcb">`+
- [["Tâm sự","tốn: "+BAL.time.cost.talk+" khắc · được: thiện cảm +6 · ghi chú: chỉ làm được khi nàng ta ở nhà"],["Sai đi dò la","Tùy duyên · tốn: "+BAL.time.cost.talkAct+" khắc · được: biết 2 điều thật về nàng ta, "+evSg(BAL.ag.ev.one)+" · mất: thiện cảm -5 · cần: đã gặp mặt"],["Nghe ngóng chung","tốn: "+BAL.time.cost.talk+" khắc · được: biết 1 điều thật trong cung (hay về người đang gây chuyện)"]]
+ [["Tâm sự","tốn: "+BAL.time.cost.talk+" khắc · được: thiện cảm +6 · ghi chú: chỉ làm được khi nàng ta ở nhà"],["Sai đi dò la",`${KIT_ODDS[3]} · tốn: `+BAL.time.cost.talkAct+" khắc · được: biết 2 điều thật về nàng ta, "+evSg(BAL.ag.ev.one)+" · mất: thiện cảm -5 · cần: đã gặp mặt"],["Nghe ngóng chung","tốn: "+BAL.time.cost.talk+" khắc · được: biết 1 điều thật trong cung (hay về người đang gây chuyện)"]]
   .map(([n,x],i)=>pbtn(`data-kitsample="pc${i}"`,n,typeof kitParse==="function"?kitParse(x):x,"")).join("")+`</div></div></div>`})}catch(e){}
 /* GOAL / TASK cards (owner 16/11 21:10Z, chapter goal list "Đi làm: Học một môn tài nghệ" had no picture): an "Đi làm: <việc>" option is matched on the
    task itself (prefix dropped), and when nothing names a picture it shows the task's act / act-category picture (kitActArt) — every goal card has one. */
@@ -75664,7 +75669,7 @@ window.KBM_SAMPLE={b:"sample",n:"Cung nữ · Đường vào cung",count:{txt:"�
 try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§28.6i",title:"Hàng «Tốn» nhận một giá mà fx không tự trả: ton:{tamco:-n} / ton:{bac:-giá}",where:"thẻ lựa chọn có giá riêng (Hao tâm cơ, Thuê người, Làm như thường …), cả thẻ mở lẫn thẻ ẩn kết quả: giá do chính lựa chọn nêu hiện ở hàng Tốn, hậu quả (fx) của thẻ ẩn vẫn ẩn",
  html:()=>{try{const pr=(typeof BAL==="object"&&BAL.actBac&&BAL.actBac.xinhh)||0,tc=Math.max(1,Math.round(pr/(BAL.road&&BAL.road.rate||BAL.tcroad&&BAL.tcroad.rate||pr||1)));/* sample numbers come from BAL (ONE CORE) */const L=[{n:"Hao tâm cơ, tự mình sắp đặt",ton:{tamco:-tc},x:"thành: tự tay sắp đặt, chắc tay hơn"},{n:"Làm như thường",ton:{bac:-pr},x:"thành: giữ nguyên"}];return L.map(o=>`<p class="kpnote">${o.n}</p>`+kitRows([["Tốn",fmt(o.ton)]])).join("")}catch(e){return ""}}})}catch(e){}
 try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§28.6h",title:"Chỉ số đường nhà + «quý nhau» trong hàng Tốn / Được / Bại và trong lời gợi ý (chế độ ẩn kết quả)",where:"mọi thẻ việc / lựa chọn có Gia thanh, Áp lực hôn sự, Hồi môn, Lời đồn hoặc «quý nhau»: hàng Tốn / Được / Bại giữ đủ; Áp lực hôn sự và Lời đồn càng ít càng tốt; Hồi môn đã dâng là một khoản Tốn; lời gợi ý nêu đúng điều đó, không bao giờ «không được mất gì» khi có chỉ số",
- html:()=>{try{const L=["Khá chắc · tốn: Hồi môn -40 · thành: Gia thanh +2 · hỏng: Áp lực hôn sự +8","Chắc · thành: Áp lực hôn sự -8 · hỏng: Gia thanh -2","Liều · thành: Lời đồn -4 · hỏng: Lời đồn +5","được: ngươi giữ lễ · mất: hai bên quý nhau -5"];return L.map(x=>{let h="";try{h=kitHint({x},null,1).hint}catch(e){}return `<p class="kpnote">${kaPlain(x)}</p>${kitRows([["Gợi ý",h]])}`}).join("")}catch(e){return ""}}})}catch(e){}
+ html:()=>{try{const L=[`${KIT_ODDS[4]} · tốn: Hồi môn -40 · thành: Gia thanh +2 · hỏng: Áp lực hôn sự +8`,`${KIT_ODDS[5]} · thành: Áp lực hôn sự -8 · hỏng: Gia thanh -2`,`${KIT_ODDS[0]} · thành: Lời đồn -4 · hỏng: Lời đồn +5`,"được: ngươi giữ lễ · mất: hai bên quý nhau -5"];return L.map(x=>{let h="";try{h=kitHint({x},null,1).hint}catch(e){}return `<p class="kpnote">${kaPlain(x)}</p>${kitRows([["Gợi ý",h]])}`}).join("")}catch(e){return ""}}})}catch(e){}
 try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§82.1",title:"kitTitlePlate «Thiên mệnh» hai sắc · hàng có nhãn là danh hiệu",where:"mọi chỗ danh hiệu Thiên mệnh (thẻ trên sân khấu, tab Danh hiệu, Bảng Thiên mệnh, Sổ luân hồi); hàng có nhãn là bảng danh hiệu xếp bảng trên, giá trị dưới",html:()=>{try{const a=kitTitlePlate({id:"ge_x_1t",name:"Phượng triều thiên hạ",tier:8,sh:"t"},{id:false}),b=kitTitlePlate({id:"ge_x_1a",name:"Phượng triều thiên hạ",tier:8,sh:"a"},{id:false}),c=kitTitlePlate({id:"s8",name:"Phượng minh thiên hạ",tier:8},{id:false});return `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px">${a}${b}${c}</div><div class="kpb">${kitRows([[a,["Đạt được khi nàng ngồi vững ngôi Hoàng hậu"],"t"],["Trên đầu","chưa mang danh hiệu nào"]])}</div>`}catch(e){return ""}}})}catch(e){}
 try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§21.2",title:"kitBranchMap · Sơ đồ nhánh",where:"Sổ luân hồi (trang Sơ đồ nhánh): một sơ đồ cho mỗi nhánh; chạm một nút để xem thẻ",html:()=>{try{const id="kbmsample";setTimeout(()=>{const el=document.getElementById(id);if(el)kitBranchMapMount(el,window.KBM_SAMPLE)},0);return `<div id="${id}" style="max-width:760px;margin:0 auto"></div>`}catch(e){return ""}}})}catch(e){}
 /* KIT §81.1 sample (review/kit-podium-gate): the entry gate scene, one play button per kind */
@@ -85643,7 +85648,7 @@ function ssCeil(p,G,SK){let qb=0;const L=[];const have={};
  for(const g of G||[]){if(g.lost||!g.E||!g.E.length)continue;const f=ssFam(g.k);if(!f||ssCap(f)===Infinity)continue;
   if(have[f]==null)have[f]=ssStock(p,f)-g.E.filter(e=>p.inv.includes(e)).length;/* stock before this issue */
   const keep=[];let n=0,v=0;for(const e of g.E){if(have[f]<ssCap(f)){keep.push(e);have[f]++;continue}
-   const i=p.inv.indexOf(e);if(i>=0)p.inv.splice(i,1);/* RV-187 (law 6c): an NPC candle / hair oil the issue took out of the Nội vụ phủ COUNTED stock (jstip ilStockTake) goes back there — never issued, never lost */if(e.stk&&typeof ilStock==="function")ilStock(e,1,p);n++;v+=ssVal(p,e)}
+   const i=p.inv.indexOf(e);if(i>=0)p.inv.splice(i,1);/* RV-187 (law 6c): an NPC candle / hair oil the issue took out of the Nội vụ phủ COUNTED stock (jstip ilStockTake) goes back there — never issued, never lost */if((e.stk||e.iu)&&typeof ilStock==="function")ilStock(e,1,p);/* F-REDTESTS 01/12 (r10e-save-size WATCH 0 → 47): a piece the ledger already knows (e.iu) that the ceiling turns into silver goes back to the same counted stock — before, it left the chest with no route and the census parked one «net» record per piece in the store for ever */n++;v+=ssVal(p,e)}
   if(n){g.E=keep;g.n=keep.length;g.qbN=n;g.qbV=v;qb+=v;L.push(stipNm(g.k,n).replace(/^\d+ \S+ /,""))}}
  if(qb&&SK)qb=Math.floor(qb*(1-BAL.stip.cutSmall));
  if(qb){ap(p,{bac:qb});const st=stipSt(p);st.qb=(st.qb||0)+qb;st.qbM={turn:S.turn,v:qb,L}}
@@ -87518,7 +87523,7 @@ function kszSpecs3(){const P=kszPeople(),ch=(l,v,c)=>kitChip(l,v,c),op=(t,rows)=
   {S:[2,0],M:[3,0],L:[5,0],XL:[7,0]});
  X.intel=mk({kind:"intel",title:"Mật báo",sub:"Tai mắt ở Cảnh Nhân cung",say:"thưa nhỏ: tai mắt vừa báo về."},
   [{who:v2,text:"sai người mang thư ra ngoài cung lúc canh ba."},"Người mang thư là thái giám họ Lưu.",{who:v2,text:"gặp riêng Thái y Trương hai lần trong tuần."},"Chưa rõ thư gửi cho ai.","Nếu sai người theo dõi tiếp thì có thể biết thêm, nhưng dễ lộ.","Tai mắt xin thêm bạc để giữ miệng người gác cửa."],
-  [["Chứng cứ",ch("Chứng cứ",1)],["Độ tin","Khá chắc","t"]],{S:[2,0],M:[3,0],L:[4,2],XL:[6,2]});
+  [["Chứng cứ",ch("Chứng cứ",1)],["Độ tin",KIT_ODDS[4],"t"]],{S:[2,0],M:[3,0],L:[4,2],XL:[6,2]});
  X.evidence=mk({kind:"evidence",title:"Chứng cứ: bức thư",sub:"Tìm được ở Cảnh Nhân cung",say:"thưa: nô tỳ tìm được thứ này."},
   [{who:v2,text:"giấu bức thư dưới đáy hộp phấn."},"Thư niêm sáp đỏ, nét chữ của người trong nhà.","Thư nhắc đến việc đổi thuốc an thai.","Ngày ghi trong thư trùng với ngày Thái y Trương đến bắt mạch.","Còn thiếu người làm chứng."],
   [["Đủ để","Hặc tội nhẹ","t"],["Thiếu","Người làm chứng","t"],["Giữ trong","Hộp gỗ ở tẩm cung","t"]],{S:[2,0],M:[3,1],L:[4,2],XL:[5,3]});
@@ -105676,7 +105681,7 @@ window.kitPick={open,postBox,yieldCard,drop:()=>{if(CUR)drop(CUR)},rect,obstacle
 try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§98.1",title:"kitPick · cột treo thẻ lụa MỘT chỗ (1–4 thẻ một cột, 5–7 hai cột, 8+ ba cột mọc sang trái) · MỘT nút «Chọn» dưới thẻ đang nâng",where:"mọi bảng chọn thẻ gỗ: vòng người, vòng nhóm, bảo vật, lời đáp, việc với một người",
  html:()=>`<div data-kpkdemo style="position:relative;height:540px;border-radius:8px;background:linear-gradient(#efe4cf,#d9c7a4);overflow:hidden"></div><div class="kitpg-row"><button type="button" class="kbtn alt" data-kpkd="2">2 thẻ</button><button type="button" class="kbtn alt" data-kpkd="4">4 thẻ</button><button type="button" class="kbtn alt" data-kpkd="7">7 thẻ</button><button type="button" class="kbtn alt" data-kpkd="7" data-kpkup="a2">7 thẻ · nâng một thẻ</button><button type="button" class="kbtn alt" data-kpkd="set">Bộ ba bậc · mỗi bộ một hàng</button></div>`});
  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#kitpage [data-kpkd]");if(!b)return;e.stopPropagation();const h=document.querySelector("#kitpage [data-kpkdemo]");if(!h)return;
-  const N=["Trò chuyện","Giao hảo","Khiêu khích","Cùng chơi / Thách đấu","Tặng quà","Hỏi han chuyện nhà","Nhờ dò la tin tức"];/* §98.1h sample: two flat sets + one set of two + plain plaques, one set per row */const SN=["Trò chuyện · nhẹ","Giúp đỡ nàng ta · vừa","Tặng quà · nặng","Mượn son phấn · nhẹ","Nhờ giúp đỡ · vừa","Xin Hoàng hậu che chở · nặng","Cùng chơi · nhẹ","Thách đấu · vừa","Khiêu khích"];const P=kitPick.open({host:h,acts:(b.dataset.kpkd==="set"?SN:N.slice(0,+b.dataset.kpkd)).map((n,i)=>({id:"d"+i,n,pic:"",word:"Vững",ton:BAL.time.cost.talk+" khắc",off:false,why:""})),onPick:()=>kitPick.close()});if(b.dataset.kpkup)setTimeout(()=>P.lift("d2"),900)},true)}catch(e){}
+  const N=["Trò chuyện","Giao hảo","Khiêu khích","Cùng chơi / Thách đấu","Tặng quà","Hỏi han chuyện nhà","Nhờ dò la tin tức"];/* §98.1h sample: two flat sets + one set of two + plain plaques, one set per row */const SN=["Trò chuyện · nhẹ","Giúp đỡ nàng ta · vừa","Tặng quà · nặng","Mượn son phấn · nhẹ","Nhờ giúp đỡ · vừa","Xin Hoàng hậu che chở · nặng","Cùng chơi · nhẹ","Thách đấu · vừa","Khiêu khích"];const P=kitPick.open({host:h,acts:(b.dataset.kpkd==="set"?SN:N.slice(0,+b.dataset.kpkd)).map((n,i)=>({id:"d"+i,n,pic:"",word:KIT_ODDS[5],ton:BAL.time.cost.talk+" khắc",off:false,why:""})),onPick:()=>kitPick.close()});if(b.dataset.kpkup)setTimeout(()=>P.lift("d2"),900)},true)}catch(e){}
 
 /* ---------- kitDim: ONE dim for the people who are not chosen (owner OD 24/11 ~09:05Z + ~15:30Z) ----------
    figure only, never the background, never see-through: a copy of the figure image with a STATIC filter (brightness + saturate from BAL.kdim) cross-fades on top of the figure
@@ -111650,7 +111655,15 @@ if(typeof accState==="function"){const as0=accState;accState=function(k){try{if(
    (lãnh cung, servant / Kính sự modes). */
 function homeName(){try{const k=plHomeK();return typeof accName==="function"?accName(k):""}catch(e){return""}}
 window.homeName=homeName;
-function homeWay(){try{if(typeof S!=="object"||!S||S.dead||S.out||mode())return null;const hn=homeName();if(S.place==="home"||!S.place)return{at:1,hn,label:"Về phòng",title:`Phòng của ta: ${hn}`};
+/* F-PSYNC-2 (owner iPad shot: «Về phòng» plaque + dead tap while still unplaced): a cung nữ whose selection is not done (j42 srvPend: S.selx pending,
+   or a new life on the roulette) has NO room yet (she waits at Nội vụ phủ), so there is NO way home: homeWay() answers null = every «Về phòng» control
+   (top-bar #k3room, Dư đồ top row, closing-notice chipGo, k3RoomTap, homeGo) is hidden / does nothing, through this ONE gate. */
+function homeUnplaced(){try{return typeof srvPend==="function"&&!!srvPend()}catch(e){return false}}
+window.homeUnplaced=homeUnplaced;
+/* F-PSYNC-2 round 2 (F-RV9 FAIL; F decision b): ONE gate «no way home» = homeWay()==null (unplaced cung nữ, servant / Kính sự / lãnh cung / dead): a «Về phòng» control with no walk behind it is a dead button (law 3), so every control hides when this is true. */
+function homeNoWay(){try{return typeof S==="object"&&!!S&&!S.dead&&!homeWay()}catch(e){return false}}
+window.homeNoWay=homeNoWay;
+function homeWay(){try{if(typeof S!=="object"||!S||S.dead||S.out||mode())return null;if(homeUnplaced())return null;const hn=homeName();if(S.place==="home"||!S.place)return{at:1,hn,label:"Về phòng",title:`Phòng của ta: ${hn}`};
  let tc=0;try{tc=travel(S.place,"home")}catch(e){}const fit=typeof walkOk==="function"?walkOk(tc):true;
  /* VEPHONG-SPILL (owner OD 29/11 ~20:28Z «Má, về phòng không được là sao»; canon overwrite of «no khắc left = disabled»): going home is NEVER
     blocked. fit = the walk fits this buổi («Về phòng · N khắc»); else the walk SPILLS (j9 walkSpill, the same road every map walk takes):
@@ -117854,6 +117867,28 @@ function gtCard(){const L=[];L.push(`<p><b>${pregTxt(S,false)}</b>.</p>`);
 /* save r6 (LAW 11): a card with choices is made by a registered generator (j3 rcpReg) so a save while it is open makes it again on load */
 window.gtCard=typeof rcpReg==="function"?rcpReg("gtLong",gtCard):gtCard;
 })();
+/* ================= F-N22-OMEN (OD 01/12 ~21:00Z, trungsinh §3 row E): a childbirth death is never silent =================
+   Every birth can kill (birthRisk ≥ BAL.birthMin), so every late pregnancy gets ONE news line before the birth, graded by birthRisk on
+   BAL.mort.bOmen.st (law 4); if the band rises later (a bribed midwife, Sức falls) ONE upgrade line. Late = the month count reaches
+   termM − BAL.mort.bOmen.from. A birth that comes before that (thuốc thúc sinh) gets the line at the top of its month text. Same rule for her
+   and every consort whose pregnancy shows (law 1); a co-op friend entry gets hers on her own client. Rates untouched (reads birthRisk only).
+   No %, no odds word (law 7); the bribed midwife is never named (law 6a), only a sign. p.bOm = band already shown (old saves: none → line). */
+(function(){if(typeof pregMonthP!=="function"||typeof birthRisk!=="function")return;
+const O=()=>BAL.mort&&BAL.mort.bOmen;
+function bBand(p){const st=O().st,r=birthRisk(p);return r<st[0]?1:r<st[1]?2:3}
+function bLine(p){if(!O()||!p||!p.preg||p.fake||p.alive===false)return "";const me=p===S;if(!me&&(p.hidden||p.coop))return "";
+ const b=bBand(p);if((p.bOm||0)>=b)return "";p.bOm=b;
+ if(!me)return b===1?`${p.name} sắp đến ngày lâm bồn, Thái y viện đã cắt người canh. `:b===2?`Nghe nói ${p.name} thai nặng, thái y lo lần vượt cạn này không dễ. `:`<span class="r">${p.name} thai hung hiểm; Thái y viện ngày đêm canh ngoài điện.</span> `;
+ const w=(S.birthWhy||[]).filter(x=>!/bà đỡ/.test(x)),sign=S.midBribe?" Bà đỡ mới đến cứ lảng tránh ánh mắt ngươi.":"";
+ if(b===1)return `Bà đỡ xem thai, dặn: vượt cạn là cửa sinh tử, tháng cuối chớ coi thường.${sign} `;
+ const why=w.length?` Bởi: ${w.join(", ")}.`:"";
+ return b===2?`<span class="r">Thái y bắt mạch, nhíu mày: lần vượt cạn này e không dễ.${why}${sign}</span> `:`<span class="r">Đêm qua ngươi mộng thấy ngọn đèn trước điện tắt phụt; thái y bắt mạch xong lặng thinh hồi lâu: lần sinh này hung hiểm.${why}${sign}</span> `}
+window.bOmenLine=bLine;
+const m0=pregMonthP;pregMonthP=function(p){let pre="";
+ try{if(O()&&p&&p.preg&&!p.fake&&!p.bOm&&(p.khInd||p.preg>=pregTermM()-O().from))pre=bLine(p)}catch(e){console.error("bOmen",e)}
+ const r=m0.apply(this,arguments);let post="";
+ try{if(O()&&p){if(!p.preg||p.preg<pregTermM()-O().from)p.bOm=0;else if(!(p===S&&S.dead))post=bLine(p)}}catch(e){console.error("bOmen",e)}
+ return pre+(r||"")+post};window.pregMonthP=pregMonthP})();
 /* ================= jkharm: CHILD HARM ROAD (CONC-UP4, owner OD 30/11 ~13:25Z) =================
    Owner (verbatim): «… mày đã quên mất cái vấn đề bị hãm hại nữa hả? Tức là thường hoàng tử sẽ có khả năng bị hãm hại nhiều hơn công chúa chẳng hạn,
    hoặc là khi mà người công chúa đó được yêu thương nhiều vẫn có khả năng bị hãm hại chẳng hạn. Đó, kiểu như tư chất cao là vẫn có thể bị hãm hại bình thường …»
@@ -121728,7 +121763,7 @@ window.__ctmBuilt=1;
      (COOPW.hold freezes Sang buổi) and the older one walks through the same save → reload → rejoin at once.
    Test hook: window.KSW {build, had, pending, chip, checks, why, peer, hidAt, away, applied, resumed, awayMs}. */
 (function(){
-const BUILD="972f565a582f";window.CTM_BUILD=BUILD;
+const BUILD="ef865fc16b43";window.CTM_BUILD=BUILD;
 const LSK="ctm-upd-resume",AWAY=10*60e3;
 const hasSW="serviceWorker" in navigator&&/^https?:$/.test(location.protocol),SW=hasSW?navigator.serviceWorker:null;
 const K=window.KSW={calm:0,build:BUILD,had:!!(SW&&SW.controller),pending:false,chip:false,checks:0,why:"",peer:null,hidAt:0,away:null,applied:null,resumed:null,awayMs:AWAY};
