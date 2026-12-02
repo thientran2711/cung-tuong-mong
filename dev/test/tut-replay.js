@@ -14,6 +14,10 @@ const [,,BASE,SZ,NN]=process.argv;const [WH,DPR]=SZ.split('@');const [W,H]=WH.sp
  {const R=require('./lib/roulette');R.assertIdle(await R.passNewLifePopups(p,{max:150}),'tut-replay')}/* the ONE shared new-life pass ends the playable opening days (B-FRAME-1 11ac69b5 fix, now in lib/roulette) */await p.waitForTimeout(1500);
  const until=async(fn,ms)=>{const t=Date.now();while(Date.now()-t<ms){if(await p.evaluate(fn).catch(()=>false))return true;await p.waitForTimeout(100)}return false};
  const state=()=>p.evaluate(()=>({on:KTUT.on,step:KTUT.step,replay:KTUT.replay,busy:KTUT.busy(),tutHidden:(document.getElementById('ktut')||{}).hidden,modalOpen:!document.getElementById('modal').hidden,mcls:document.getElementById('modal').className,title:!document.getElementById('title').hidden,q:Q.map(m=>m.t||(m.kit&&m.kit.title)),btns:[...document.querySelectorAll('#modal button')].map(x=>x.dataset.tgo||x.dataset.ktutReplay||x.textContent.slice(0,12)),slots:(document.getElementById('slots')||{innerHTML:''}).innerHTML.length,load:[1,2,3].map(n=>!!loadSlot(n)),SLOT,dead:!!(S&&S.dead),bot:!!window.__bot}));
+/* B-NEWLIFE-4: STORY-SPINE (jss.js, bundle-10 20299341) pushes the «Việc tháng» card after the opening pass has settled; the tour waits behind any card (KTUT.busy)
+   like for a player, who taps «Nhận việc» (her card button) and then sees the replay — the harness does the same, only that tap, never a skip of the tour itself */
+ const started=async()=>{const t0=Date.now();while(Date.now()-t0<9000){if(await p.evaluate(()=>KTUT.on&&!!document.getElementById('ktut')&&!document.getElementById('ktut').hidden&&KTUT.step===0&&document.getElementById('modal').hidden).catch(()=>false))return true;
+   await p.evaluate(()=>{const M=document.getElementById('modal');if(!M||M.hidden||KTUT.on)return;const b=[...M.querySelectorAll('button')].find(x=>/^Nhận việc/.test((x.textContent||'').trim())&&x.getClientRects().length);if(b)b.click()}).catch(()=>{});await p.waitForTimeout(150)}return false};
  let ok=0;const bad=[];
  for(let i=1;i<=N;i++){
   /* nothing from the previous round may linger: the tour is ended with its own "Bỏ qua lời dặn" button */
@@ -22,7 +26,7 @@ const [,,BASE,SZ,NN]=process.argv;const [WH,DPR]=SZ.split('@');const [W,H]=WH.sp
   await p.waitForTimeout(Math.floor(Math.random()*400));
   if(i%2)await p.evaluate(()=>save());/* odd rounds: an autosave while the menu is open (the slot now holds whatever Q held) */
   await p.evaluate(()=>document.querySelector('#modal .ktutb').click());
-  const t=await until(()=>KTUT.on&&!!document.getElementById('ktut')&&!document.getElementById('ktut').hidden&&KTUT.step===0&&document.getElementById('modal').hidden,6000);
+  const t=await started();
   if(t)ok++;else bad.push({i,why:'replay did not start within 6s',s:await state()});
   await p.evaluate(()=>{const k=document.querySelector('#ktut [data-ktut=skip]');if(k)k.click()});await until(()=>!KTUT.on,3000);await p.evaluate(()=>{KTUT.rec.tour='done';KTUT.replay=false});
   await p.waitForTimeout(300)}
@@ -35,7 +39,7 @@ const [,,BASE,SZ,NN]=process.argv;const [WH,DPR]=SZ.split('@');const [W,H]=WH.sp
   if(!await until(()=>!!document.querySelector('#modal .ktutb'),8000)){badO.push({i,why:'no replay button in Thiết lập',s:await state()});continue}
   await p.evaluate(()=>save());
   await p.evaluate(()=>document.querySelector('#modal .ktutb').click());
-  const t=await until(()=>KTUT.on&&!!document.getElementById('ktut')&&!document.getElementById('ktut').hidden&&KTUT.step===0&&document.getElementById('modal').hidden,6000);
+  const t=await started();
   if(t)okO++;else badO.push({i,why:'Thiết lập replay did not start within 6s',s:await state()});
   await p.evaluate(()=>{const k=document.querySelector('#ktut [data-ktut=skip]');if(k)k.click()});await until(()=>!KTUT.on,3000);await p.evaluate(()=>{KTUT.rec.tour='done';KTUT.replay=false});await p.waitForTimeout(300)}
  /* old save: a slot that already holds the stale menu card loads clean, a real pending event stays */
