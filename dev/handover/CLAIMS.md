@@ -1369,3 +1369,4 @@ W8×N14 week-wait stall fix + N14 rebase | review/coop-n14-keepgap | B-COOP-N14-
 Kit keeper: r11 finish + K-PIC-LADDER + KPPB r5 + K-DEAL-TAP | review/kit-flip-move-r11 (+ new kit-pic-ladder) | B-KIT-ROWS-24 session_01N1tNP3YCyY5Z4gSeVHnmTV | RUNNING | 02/12 15:35Z
 F-RV16 review f-law1-gaps-a2 | review/f-law1-gaps-a2-rv | session_01UV1SzkNwKQujqr2pdvBNjg | RUNNING | 02/12 16:13Z (FOREMAN F c7)
 F-RV17 review f-law1-gaps-b + F bundle | review/f-law1-bundle | session_01UV1SziNcR5Zz7yYVSLUFni | RUNNING | 02/12 16:50Z (FOREMAN F c7)
+lb1-43-union quick re-check | review/lb1-43-union | session_01N1tNP51jU8S9vbh5sknv4c (B-QC-2b, was session_01N1tNP3Akt2AHg7RWJR2h8J) | RUNNING | 2026-12-02T17:12Z
