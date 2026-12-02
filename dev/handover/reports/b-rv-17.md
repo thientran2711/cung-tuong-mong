@@ -90,3 +90,18 @@ lb1-53 ff3e9532 (= lb1-50) md5 26996c67 = · lb1-54 18133af0 (= lb1-51 pdlg-pic 
 (1) jkstage caps(): getComputedStyle(f).display → f.hidden. Scan of every CSS rule in dev/build that hides something under .faces: only `.kpmain.ksay>.faces{display:none}` hides a WHOLE faces row (already tested by the ksay class beside it); the others hide a figure / emotion chip inside a row (.kstg-dup figure, .kemo, khup kstg-spk figure parts), which the old filter (row display) never saw either; no JS sets .faces style.display / hidden. → equivalent ✔.
 (2) jk4 kov-on: set in the body MutationObserver callback (subtree, childList + attributes hidden/class) from #ov.hidden — the old CSS was `#ov:not([hidden])`, the same attribute; no code shows #ov by style.display (grep 0); #ov added/removed fires childList; MO callbacks run before paint → no frame with a wrong #kdaytc ✔.
 (3) perf: the union's final perf must run on LIVE 3ca8c801 (Foreman B) — waits UNION-2 RV READY.
+
+## REVIEW 17 — K-CARD-KEEP review/kit-card-keep cab4921a (keeper 26 → keeper 27; RV READY via Foreman B c7)
+PRIORITY #1 CHECK: keeper 26 TICKET 2 + MAIN-AUDIT-1 B (iPad identity figure head under the top bar) | my PRE-CHECK (iPad 0 lives) | KIT §32 reach, §37.2, §56.19b, §56.19c | claims B-RV-17.
+KIT CHECK: kit parts changed in place (j3 kitModalEmptyPut + kitModalOwnLive; jk4 kitDlgReachOk scroller test; jk4 §56.19b kitKeepTap / kitKeepAfter; j79 kpIdLay modal offset §56.19c); KIT.md written in place; kit-std-scan (mine, REPORT_ONLY SUBS=0, Fold + iPad on cab4921a): X01–X23 all 0, page errors 0 → PASS.
+Delta cab4921a over eee87238: j79 kpIdLay adds the #modal box offset (img.kidfig2 is position:fixed, its lines are #modal px; #modal starts at --ktb since §107) + card-pick-keep.js taps the first-run «Chọn nơi chơi» #kload notice the player way and waits on the real condition (root cause of my iPad «0 lives»). Base = LIVE 3ca8c801; LIVE is now bc4a38e4 (F-LAW2-CURE) → restack needed before land.
+| card-pick-keep.js fold,ipadAir 3 (mine, interleaved, LIVE = bc4a38e4) | Fold rows | iPad rows | result |
+|---|---|---|---|
+| branch run 1 | 12/12 | 12/12 | PASS |
+| LIVE run 2 | 6/12 | 6/11 | FAIL 16 (mutant red ✔) |
+| branch run 3 | 12/12 | 12/12 | PASS |
+| LIVE run 4 | 5/12 | 6/12 | FAIL 18 |
+Earlier on this unit (95b7371b): empty-modal PASS 20 · kit-empty-under ALL OK · empty-scan OK (j3 unchanged since).
+LOOK (my own R3-after shots, deleted): iPad 1180x820 — figure full body, head well below the top bar (§56.19c fixed), the card kept its place at Dung mạo page 3 after «Chọn», pinned Nhận / Đổi thân phận on screen, no «không còn việc» panel ✔. Fold 755x1000 — figure full body centred between the lines (lower than before, as KIT says), card kept at Dung mạo page 3, pinned row on screen ✔. FYI (not this unit, LIVE top bar): on Fold the time-of-day line «sương sớm» is cut by the «!» button.
+Laws: 9 ✔ · 10 (pinned row never pushed off; figure inside the stage) ✔ · 11 (every in-card redraw path through one showModal pass; scroller-clip test for every kit panel) ✔ · 12 (Fold + iPad proven) ✔ · 4 (KIT_KEEP = kit UI timing like KIT_SCRV, no game number) ✔.
+### VERDICT: ★ RV PASS cab4921a. LAND waits (1) the QC-4b line, (2) a restack on LIVE bc4a38e4 (I re-check source delta = cab4921a).
