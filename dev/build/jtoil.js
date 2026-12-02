@@ -523,7 +523,7 @@ function toilMakeup(){KG82.setup=0;const st=TOIL.st,box=kg82Box();box.innerHTML=
   draw(now);raf=requestAnimationFrame(frame)}
  toilHUD({round:"2/4"});setBtn();raf=requestAnimationFrame(frame);KG82.run={stop:()=>{stop=true;cancelAnimationFrame(raf)}};
  TOIL.test={get I(){return I},get brows(){return brows},get cpts(){return cpts},get lips(){return lips},next,browQ,powQ,sonQ,setPowder:v=>{cpts.forEach(p=>p.c=cheeks.some(c=>Math.hypot(p.x-c.x,p.y-c.y)<=c.r)?v:0);pdirty=true},strokes,dots,get lr(){return lr}}}
-function toilFinish(made){const st=TOIL.st;if(!st)return;KG82.setup=1;try{if(KG82.run&&KG82.run.stop)KG82.run.stop()}catch(e){}KG82.run=null;
+function toilFinish(made){const st=TOIL.st;if(!st)return;KG82.setup=1;const sac0=typeof rkVal==="function"?rkVal("sac"):null;/* F-PNUM B25: the bar's Sắc before the sitting */try{if(KG82.run&&KG82.run.stop)KG82.run.stop()}catch(e){}KG82.run=null;
  const sk=toilSkill();let score=0,raw=0,bonus=0,dem=0;
  /* mg-trim (owner OD 26/11 ~05:10Z): one-tap «Điểm trang» = ONE draw of the face table on her hand (toilRollOf: Sắc, Họa, Dung, her rank, colours, hoa điền) — the same table every NPC and the bot use */
  const quick=made==="quick",QR=quick?toilRollOf(toilRollSeed()):null,qok=quick?QR.look!=="vung":false;if(quick){score=QR.score}else if(made){const P=st.parts;raw=toilRaw({brow:P.brow||0,powder:P.powder||0,son:P.son||0,hd:typeof P.hd==="number"?P.hd:null});bonus=Math.round(BAL.toil.skillShare*sk.sk);dem=Math.round((BAL.toil.rkDemand||0)*Math.max(0,+S.rank||0));/* mg-trim (BIG rv 2): the same rank demand as the one tap + every NPC face (toilNpcPlay, law 5) */score=Math.max(0,Math.min(100,Math.round(raw*(100-BAL.toil.skillShare)/100)+bonus-dem))}
@@ -546,6 +546,9 @@ function toilFinish(made){const st=TOIL.st;if(!st)return;KG82.setup=1;try{if(KG8
   ["Phần chơi",`<span class="ef t">${Math.round(raw*(100-BAL.toil.skillShare)/100)}</span>`],[`Tay nghề (Họa bậc ${sk.hoa}, Sắc ${S.sac|0}${sk.mama?", "+sk.mama.name+" giúp":""})`,kitChip("cộng",bonus,"g")],...(dem?[["Phẩm vị đòi hỏi",kitChip("điểm",-dem,"r")]]:[]),["Dung nhan",`<span class="ef ${good?"g":mk==="vung"?"r":"t"}"><b>${TOIL_MK[mk]}</b></span>`])}
  else rows.push(["Dung nhan",`<span class="ef n">${TOIL_MK.moc}</span>`]);
  /* makeup-lux (OD L1639): the look's xa xỉ word + number (judged only at events, inside the ONE total, never this face alone) */
+ /* F-PNUM B25 (law 3: the result names exactly what changed): today's face moves the Sắc she plays with (a «Vụng về» face −5, jface): the real
+    before → after of the bar's Sắc (rkVal), the same number and form as every result card (kaNT) */
+ try{if(sac0!=null){const now=rkVal("sac"),d=now-sac0;if(d)rows.push(["Sắc",`<span class="ef ${d>0?"g":"r"}">${typeof kaNT==="function"?kaNT(d,now):(d>0?"+":"−")+Math.abs(d)}</span>`])}}catch(e){}
  rows.push(["Xa xỉ son phấn",toilLvChips(mk)]);
  /* ITEM-USE (a): what the sitting spent, named (each part's lượt + what is left, an emptied box leaves the chest), and the cap when a part was missing */
  if(made&&typeof lxResRows==="function")try{rows.push(...lxResRows(S.toilette))}catch(e){console.error("lxResRows",e)}/* the TOTAL is shown by MAIN's kit display (it reads luxTotal) */
