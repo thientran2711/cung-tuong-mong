@@ -66,24 +66,39 @@ async function closeResult(page){
   if(await x.count()&&await x.first().isVisible())await x.first().tap({timeout:8000});
   else await page.evaluate(()=>{const o=document.getElementById('kg82ok');if(o)o.click()});
 }
-/* the new-life popups a player taps through (identity card "Nhận thân phận", "Nhập cung", "Mệnh truyện"…): tap the primary button by its text */
+/* passNewLifePopups = THE ONE shared new-life pass of the test harness (B-RING-2 job 2, 02/12; B-FRAME-1 11ac69b5 tut-replay fix made shared, law 11):
+   from a fresh start() to a LIVE, IDLE kiếp. A player taps through the new-life popups (identity card «Nhận thân phận», «Vào cung ngay», notices …):
+   1) the #modal card's primary button by text (o.pri), else its ✕; 2) a KIT 81 scene's ONE .kmend; 3) a side-line dialogue scene (lib/dlgs-off);
+   4) (new) the opening's stage talk / choice hand / result card outside #modal: a visible button in .kscn / .khand / .kmov (o.pri first, else the first).
+   Since the opening PLAYS the 3 tú-nữ days (jselxday, selxDaysOn()), the pass then ENDS them the ui-tour way (o.opening 'end', default): S.selx2 days off + done,
+   o.buoi buổi passed (default 3: the day-one card is pushed again until its buổi is over), queue emptied, #modal hidden, scene layers removed, render().
+   o.opening 'play' keeps the opening (a test of the opening itself). Returns {taps, opening:'none'|'ended'|'kept', idle} so a caller can assert it. */
 async function passNewLifePopups(page,opt){
-  const o=Object.assign({max:40,pri:['Nhận thân phận','Vào cung ngay','Đã hiểu','Tiếp','Đóng','Lui']},opt||{});
-  await dismissRoulette(page);
+  const o=Object.assign({max:40,pri:['Nhận thân phận','Vào cung ngay','Vào cung','Đã hiểu','Tiếp','Nhận','Đóng','Lui'],opening:'end',buoi:3},opt||{});
+  await dismissRoulette(page);let taps=0;
+  const pick=async loc=>{const bt=await page.locator(loc).all();const vis=[];for(const x of bt)if(await x.isVisible().catch(()=>false))vis.push(x);
+   for(const t of o.pri)for(const x of vis)if((((await x.textContent().catch(()=>''))||'').trim()).startsWith(t))return x;return null};
   for(let i=0;i<o.max;i++){
-    /* a side-line dialogue scene hides the card until read: tap it like a player (lib/dlgs-off.js) */
-    if(await DLG.tap(page)==='x'){await page.waitForTimeout(250);continue}
-    const st=await page.evaluate(()=>({q:Q.length,m:!document.getElementById('modal').hidden}));
-    if(!st.q&&!st.m)break;
-    /* KIT 81 scenes (flip card, edict, bloom...) end with ONE kit button .kmend outside #modal */
+    if(await DLG.tap(page)==='x'){taps++;await page.waitForTimeout(250);continue}
+    const st=await page.evaluate(()=>({q:Q.length,m:!document.getElementById('modal').hidden,sc:!!document.querySelector('.kscn button,.khand button,.kmov:not(.km-out) button')}));
+    if(!st.q&&!st.m&&!st.sc)break;
     const km=page.locator('.kmend:visible').first();
-    if(await km.count()){await km.tap({timeout:3000}).catch(()=>{});await page.waitForTimeout(700);continue}
-    const bt=await page.locator('#modal button').all();let hit=null;
-    for(const t of o.pri){for(const x of bt){if(!(await x.isVisible()))continue;if((((await x.textContent())||'').trim()).startsWith(t)){hit=x;break}}if(hit)break}
-    if(!hit)for(const x of bt){if(await x.isVisible()&&/mclose|kit-x/.test((await x.getAttribute('class'))||(await x.getAttribute('id'))||'')){hit=x;break}}
-    if(hit)await hit.tap({timeout:3000}).catch(()=>{});
+    if(await km.count()){await km.tap({timeout:3000}).catch(()=>{});taps++;await page.waitForTimeout(700);continue}
+    let hit=st.m?await pick('#modal button'):null;
+    if(!hit&&st.m)for(const x of await page.locator('#modal button').all()){if(await x.isVisible()&&/mclose|kit-x/.test((await x.getAttribute('class'))||(await x.getAttribute('id'))||'')){hit=x;break}}
+    if(!hit&&st.sc){hit=await pick('.kscn button,.khand button,.kmov:not(.km-out) button');if(!hit){const f=page.locator('.kscn button:visible,.khand button:visible,.kmov:not(.km-out) button:visible').first();if(await f.count())hit=f}}
+    if(!hit&&!st.m&&!st.q)break;
+    if(hit){await hit.tap({timeout:3000}).catch(()=>{});taps++}
     await page.waitForTimeout(700);
   }
+  const r=await page.evaluate(([mode,nb])=>{let op='none';try{const on=typeof selxDaysOn==='function'?selxDaysOn():!!(S&&S.selx2&&S.selx2.days);
+    if(on&&mode==='play')op='kept';else if(on||mode==='end'){if(on)op='ended';
+     if(S.selx2){S.selx2.done=1;S.selx2.days=0}if(S.selx)S.selx.done=1;Q.length=0;if(on)for(let i=0;i<nb;i++){try{nextBuoi()}catch(e){}Q.length=0}
+     const m=document.getElementById('modal');if(m)m.hidden=true;document.querySelectorAll('.kscn,#rtoast,.kmov,.kroul,#kroul,#kroulw').forEach(e=>e.remove());document.body.classList.remove('kscn-on','kdlg-on');render()}}catch(e){}
+    return op},[o.opening,o.buoi]);
+  await page.waitForTimeout(600);
+  const idle=await page.evaluate(()=>!Q.length&&document.getElementById('modal').hidden&&!(typeof selxDaysOn==='function'&&selxDaysOn())).catch(()=>false);
+  return {taps,opening:r,idle};
 }
 /* takeTrays: a reward tray on screen («Mâm thưởng … · Chạm để mở») is ALIVE, not stuck: tap it open + «Nhận» (clearMoments) until none is left
    (a closed game may post its own tray a moment later) → how many rounds it took (0 = none was up). Gates that judge «nothing on screen / Sang buổi
