@@ -1310,3 +1310,4 @@ W8 coop thin-g re-land + N14 coop part H (MAIN SPLIT 01:55Z) | review/coop-thin-
 - (02/12 ~02:40Z) CLAIM B: B-QC-4 = session_01N1tNP5FVxDK1tzyDAmnpfm (sonnet) | qc frame-ratio 877b1fdd + frame-ratio-2 0c1fd4fd | RUNNING.
 - (02/12 03:13Z) CLAIM E2: E2-SN-INTERMED (short-name family keeps who is asked, law 11) | review/e2-event-short-names-3 from 269873b1 | session_01DgYSWnoSnm7Sr7K2eeWgdw (sonnet, Foreman E2 root-c5) | RUNNING. RV-E2-75 DONE PASS / ARCHIVED.
 - (02/12 03:30Z) CLAIM E2: FOREMAN E2 = session_01DgYSWnXEUCBkPeVHjZYeAH (root-c6, depth 6) | RUNNING. root-c5 session_01DgYSWpLqCewLfbYwtQmKZs handed over / stopped. RV-E2-76 session_01DgYSWoxMb6ugu3gBFZmbgY (review e2-n22-endcard-3 f5854594) RUNNING; E2-N22-ENDCARD-3 DONE / ARCHIVED.
+- (02/12 ~03:40Z) CLAIM E2: FOREMAN E2 root-c6 session_01DgYSWnXEUCBkPeVHjZYeAH (depth 6) ACTIVE — took over 7 seats (LE-3, RV-E2-69/71/74/76, E2-N22-CLOSURES-2, E2-SN-INTERMED) | RUNNING
