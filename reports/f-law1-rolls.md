@@ -52,3 +52,14 @@ KIT CHECK: no UI part added or changed; the only card whose text changes («Ch�
 - quickcheck (`CTM_LIVE_REF=origin/main`, LIVE 726c4b1c, sha 3f2490c5): QUICKCHECK PASS stage (open 2751 ms, old save ok, perf median new/live render 311/313 ms, buổi 2267/2271 ms); CORE GATES FAIL only G4 96-noise-hygiene = TEXT-HYGIENE j52.js:55 «cần §, có §» (pre-existing, same on base) + NOISE-DAY advisory; «NOT BUILT» fixed by the site rebuild committed after it (build_site.sh; no game code changed since).
 - npc-purpose-scan: PASS (419 rows).
 - Shots (outside git, /home/user/wt/law1-shots): Fold 755x1000 + iPad 1180x820, her with a thái y tâm phúc and a sev-2 wound — header chip «Hủy dung 4 tuần» (base: «8 tuần», real 4). The «Chữa vết thương» card's «Để tự lành» Kèm prints the same scarOf weeksLeft; its layout / buttons are unchanged (only the number and «Mời thái y» printing BAL.fcond.trW = 4).
+
+## RV2 restack (FOREMAN F c6 order 02/12 ~07:26Z) — review/f-law1-rolls-rv2
+PRIORITY #1 CHECK: review/f-law1-rolls-rv 520a62ab (F-RV15 PASS) | base review/f-perf-cold-rv3 3b21635e (= LIVE 1dfa1331 + F bundle1 + perf-cold) | claims F-LAW1-ROLLS-2 (this session).
+Merge of f-law1-rolls-rv 520a62ab onto f-perf-cold-rv3 3b21635e. Source conflicts (all one cause): E bundle 4 (8cbf3fc6 E2-LOGSYNC-FAMILY owner marker) wrapped the result strings in lwOf(t / a, …); f-odb-sweep (inside f-law1-rolls-rv) moved the roll literals on the same lines to BAL keys. No law-1 line of this unit was in conflict (heal70, scarWk70, «Mời thái y» trW, pzWeek, j54 ×5 auto-merged; markers checked).
+| file | E's side (kept) | ours (kept) | resolution |
+|---|---|---|---|
+| j30.js:28–29 slowpoison / tocao | `return lwOf(t,…)` ×1, `return lwOf(a,…)` ×1 | `roll(60)` → `roll(BAL.odb.j30.rlF)` (= 60) | E's lines + the BAL key |
+| j70.js:570–572 huydung fail / phan clue | `return lwOf(t,…)` + `lwOther(\`Sắc -…\`)` | `roll(40)` → `BAL.odb.j70.rlF` (40), `roll(35)` → `BAL.odb.j70.rlF_2` (35) | E's lines + the BAL keys |
+| jrash.js:57–58 phấn lạ | `return lwOf(t,…)` | `roll(40)` → `BAL.odb.jrash.rlF` (40) | E's lines + the BAL key |
+| index.html / sw.js | — | — | rebuilt (build_site.sh) |
+Tests on the merge: BACKLASH PARITY PASS (9 cases, 0 diff) · LOGSYNC OWNER PASS (30 cases, marker on) · npc-purpose-scan PASS (419) · f-law1-rolls seeded table identical to the one above (j70 NPC 5.82 / 3.64 / 3.64; jface NPC 2.69 / 2.67; j28 55 / 55; her card weeks true in all 6 rows).
