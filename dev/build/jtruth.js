@@ -68,7 +68,8 @@ function evTruthSweep(){if(!S||!rivals)return 0;let moved=0;const P=[S].concat(r
  const p=n0.apply(this,arguments);if(!p&&d)deedUndo(a,d);return p}})();
 (function(){for(const [fn,k] of [["bribeServ","sbribe"],["plantServ","sbribe"],["threatServ","sthreat"]]){const f0=window[fn];if(typeof f0!=="function")continue;
  window[fn]=function(a,x){const t=fn==="plantServ"?x:(typeof ownerOf==="function"?ownerOf(x):null);const d=deedAdd(a,k,null,deedW(k),t?`${DEEDX[k].replace(/ của người khác$/,"")} của ${j78who(t)}`:DEEDX[k]);/* charge-followups (b): the deed names the servant bought (d.s) and her palace (d.o) — a proven Mua chuộc dismisses THAT servant */if(d){if(t)d.o=key(t);if(fn!=="plantServ"&&x&&x.sid)d.s=x.sid}const r=f0.apply(this,arguments);if(!r)deedUndo(a,d);return r}}})();
-(function(){if(typeof illBuy!=="function")return;const i0=illBuy;illBuy=function(p,r,k){const d=deedAdd(p,"illbuy",null,deedW("illbuy"),`lén mua ${IT[k]?itm(k).n:"đồ cấm"}`);const x=i0.apply(this,arguments);if(!x)deedUndo(p,d);return x}})();
+let ILL_NO=0;/* EV-FACE-SVT: illBuy sets it when the sent maid refuses (a line comes back, but nothing was bought) */
+(function(){if(typeof illBuy!=="function")return;const i0=illBuy;illBuy=function(p,r,k){if(r==="ally"&&typeof rcvIllGive==="function")return i0.apply(this,arguments)/* EV-FACE-SVT-FIX (RV-D-35 F1, law 6a): «Xin đồng minh» — the holder answers (jrcv illAlly); the deed + its Đức come only when the item is handed over (rcvIllGive): «khéo từ chối» / «đem chuyện đi kể» = nothing obtained, no deed */;const d=deedAdd(p,"illbuy",null,deedW("illbuy"),`lén mua ${IT[k]?itm(k).n:"đồ cấm"}`);ILL_NO=0;let x;try{x=i0.apply(this,arguments)}catch(e){ILL_NO=0;deedUndo(p,d);throw e}if(!x||ILL_NO)deedUndo(p,d);ILL_NO=0;return x}})();
 
 /* ---------- 2. picking whom a piece of evidence is about: only someone with an unproven wrong ---------- */
 function evRoom(h,t){return t&&h!==t?Math.max(0,deedCap(t)-evG(h,t)):0}
