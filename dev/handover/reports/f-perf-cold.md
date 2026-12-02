@@ -137,3 +137,26 @@ Scratch harness (not committed): a real HTTP front server (no Playwright route) 
 (c) Law 4: FILL_STALL / FILL_CAP are named constants in sw.tpl.js, SWWAIT in rot.js (loader timings, not game numbers) — OK. 20 s should NOT be lower: the hang is already ended by FILL_STALL (8 s); FILL_CAP only matters for a slow but moving fill, and a lower cap only adds second downloads. It is a different job from swFirst's host-page cap (≤ 8 s, waits for worker control, not for a file).
 ADVISORY 1 (rare · minor): make the reader wait as long as the fill is still moving (FILL_STALL already bounds a dead fill) instead of a flat 20 s, or raise FILL_CAP to ~60 s — removes the slow-line second copy.
 ADVISORY 2 (rare · minor · self-heals): after a dropped assets.json fill the shell has no manifest until the next worker start (offline in that gap = the 'check' degraded state seen in r2). Optional: fillPre retries a dropped assets.json once after the title.
+
+## F-RV14 focused look, r6 37724fb4 vs LIVE 6c72039e (FOREMAN F c7 order, 02/12 14:27Z) — **PASS (flake, carries)**
+PRIORITY #1 CHECK: OD none new | main 6c72039e | review/f-perf-cold-r6 37724fb4 (r4 845c4077 + 2 built-only restacks) | F-QC3 qc report (gate 50-coop-one-world FAIL in full runs r5 + r6).
+### (1) 50-coop-one-world
+- Code: `git diff 6c72039e..37724fb4 -- dev/build` = EMPTY. Both worktrees assemble a byte-identical dev/index.html (md5 28f68802f553).
+- The probe (coop-one-world.js + coop-serve.js) serves dev/index.html. That page registers NO service worker (no serviceWorker.register in it), so sw.js / rot.js / fillPre are never in the probe's path.
+- The only file the probe can read that differs is ROOT assets.json (jload core/lazy groups: the 4 shared seal clips lazy). That changes download timing only, not game logic.
+- Runs under load (perf.js Fold + iPad running alongside):
+
+  | run | LIVE | r6 |
+  |---|---|---|
+  | gate ×3 (seeds 7 + 3) | 3/3 PASS | 2/3 PASS (run 3 seed 3: FAIL) |
+  | seed 3 alone, ×6 | 6/6 PASS | 6/6 PASS |
+
+- The one FAIL was "merge differs from the host" with a single path, `S.court.tq` (1 difference). That is a world-state timing race in the two-seat merge, inside game code both builds share.
+- Rate: r6 1/10 seed-3 runs, LIVE 0/9. The sample is too small to call this a real difference, and no code path links it to this branch.
+- Verdict: flake, carries. Recommend a ticket to the co-op test owner: the court.tq merge race under CPU load.
+### (2) hang-case title 36–38 s
+- sw.tpl.js / rot.js are unchanged r4 → r6 (`git diff 845c4077..37724fb4 -- dev/site` = CHANGE.txt only).
+- LIVE game code moved: 68 dev/build files, +1589 lines.
+- r6 perf-cold Fold alone (no load): hang case title 43.0 s, ALL PASS (< 60 s). The hang itself costs a fixed ≈ FILL_STALL 8 s; the rest is boot time, which grew with LIVE and under load.
+- My r4 27–30 s figure came from my own server harness on the older LIVE, not the perf-cold route case.
+- Not a perf-cold regression.
