@@ -72,8 +72,8 @@ html body .dlg.kpanel.kpdlg{box-sizing:border-box;width:var(--kpw);min-width:0;m
 .kpdlg .kpdfig .kesf>.kpsn{display:none}
 .kpdlg .kpdr{position:relative;z-index:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}/* KIT 56.4: text drawn ON TOP of the figure */
 .kpdlg .kdpban{flex:none;margin:0;padding:0}
-.kpdlg{--kpdpmin:84px}
-.kpdlg .kdpban>.ksart{width:100%;height:clamp(var(--kpdpmin),calc(17*var(--kvh,1dvh)),150px);aspect-ratio:auto}
+.kpdlg{--kpdpmin:84px;--kpdpmax:150px}/* KIT 32.2d size table: the scene picture's two ends (keeper 20 nit) */
+.kpdlg .kdpban>.ksart{width:100%;height:clamp(var(--kpdpmin),calc(17*var(--kvh,1dvh)),var(--kpdpmax));aspect-ratio:auto}
 .kpdlg.kpdpicmin .kdpban>.ksart{height:var(--kpdpmin)}/* KIT 32.2d: text scrolled under the full picture */
 .kpdlg.kpdnopic .kpdr>.kdlgart.kdpban{display:none}/* KIT 32.2d: still scrolls at the minimum: the picture is out */
 .kpdlg .kdpban>.ksart img:not(.ksart-mark){width:100%;height:100%;object-fit:cover}
