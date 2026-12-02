@@ -11,4 +11,4 @@ const DEV=process.argv[2],only=(process.argv[3]||'tut').split(','),[W,H]=DEV==='
     return{bh,sc,kind:(c.querySelector('.kpdlg')||c).className.split(' ').slice(0,3).join('.')}});
    n++;if(r){const law10=r.bh>0&&r.sc.length>0;if(law10)bad++;console.log((law10?'LAW10 ':'ok    ')+DEV+' '+title.slice(0,34).replace(/\s+/g,' ')+' | ban '+r.bh+' | '+(r.sc.join(' ')||'-')+' | '+r.kind)}};
   try{await sec.run({p,f,shot,walk,seed,W,H,DEV})}catch(e){console.error(sec.k,e.message)}await ctx.close()}
- console.log(`PDLG-PIC-SCAN ${DEV}: ${bad} of ${n} cards show the picture while the text is cut / scrolls`+(n?'':' · NO CARD REACHED'));await b.close();process.exit(bad||!n?1:0)})();
+ console.log(`PDLG-PIC-SCAN ${DEV}: ${bad} of ${n} cards show the picture while the text is cut / scrolls`+(n?'':' · NO CARD REACHED')+` · coach waits cleared by player taps ${S.tutN.taps}, by hand ${S.tutN.hand}`);await b.close();process.exit(bad||!n?1:0)})();
