@@ -124,3 +124,9 @@ ONE list `KRING_OVER` = the jdayq screen-holder layers (#ov · .kfoc · #title �
 - Shots (looked, Fold + iPad): CDN img/_review/kring-yield/ — before-*-2mg (mini-game invisible under the ring), after-*-2mg (mini-game over the stage), after-*-3back (ring back after close).
 - dev/test/kit-wear-row.js deletion: intended (retired in round 2).
 Next: KEEPER OK B-KIT-ROWS-19 → qc B-QC-2 → RV READY B-RV-11.
+
+### B-RING-2 later items + HANDOVER (B-RING-2 rolls at ctx ~41 %, START ~3 %; coordinator seats the successor on demand)
+- QC: B-QC-2 PASS 07:28Z on 617caf0d (next-dead ×2 0 dead; perf OK). KEEPER OK keeper 19 (06:19Z). RV READY sent to B-RV-12 session_01N1tNP3abbk2Wxoa1jjT1q7 (07:30Z).
+- Advisory (crawl 70 taps / 35 restores) checked, Fold crawl alone: branch 225 taps · 115 restores · dead 3 vs LIVE 5dd8f836 95 · 1 · 0. Restores = the home start screen is the arrival place ring (125/232 paths start by closing it), 0 band covers. 3 DEAD = span.kglink in «Mục tiêu chương» #modal «clipped by its scroller» (modal z 280 over the ring; LIVE's shorter crawl never reached it, pre-existing not proven) → left to B-RV-12.
+- JOB 2 (Foreman B): review/test-newlife-pass c492ae23 (test-only) — ONE shared new-life pass in dev/test/lib/roulette.js; B-QC-4 PASS; RV READY B-RV-12. Report dev/handover/reports/b-ring-2-newlife.md on that branch (105 own-copy files for a later migration seat, Foreman B: after RV PASS).
+- Successor: wait for B-RV-12 verdicts on both branches; on FAIL fix on the same branch (restack on LIVE first: merge, rebuild with bash dev/site/build_site.sh, gates = dev/handover/../ring2-out/gates.sh pattern: next-dead ×3, kring-over-scan, kit-ring-all-scan, kit-ring-wire ×2, kk89b-wheel7, hc-ring-rank, kit-pick, kit-ring-band, kit-std REPORT_ONLY). Worktrees /home/user/wt/ring2 (ring-all), /home/user/wt/nlp (newlife), /home/user/wt/ring2-ho (status, sparse). Scratch logs /home/user/wt/ring2-out, /home/user/wt/nlp-out.
