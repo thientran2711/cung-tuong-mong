@@ -47,7 +47,7 @@ Object.assign(BAL,{promo:{
 /* ---------- staff capacity: the table above (rank-ups that raise it bring one more servant) ---------- */
 /* (the private capOf wrapper that lived here is gone: j10 capOf reads BAL.promo.cap for everyone — review/staff-root) */
 /* ---------- the set ---------- */
-function prRankName(r){return r>=7?"Hoàng hậu":RANKS[Math.max(0,Math.min(7,r))].n}
+function prRankName(r){return rkWordN(Math.max(0,Math.min(7,r)))}
 /* [[key, n, "wd"|"it"]] for consort rank r */
 function prSetFor(r){r=Math.max(0,Math.min(7,r|0));const P=Math.min(8,r+1);const L=[];let y=null,t=null;
  try{y=wdPickAt(P,"y",1)||wdPickAt(P,"y",0);const col=y&&WD_ITEMS[y]?WD_ITEMS[y].col:null;const T=WD_LIST.filter(x=>x[1]==="tram"&&x[3]===P&&x[4]!==4);
@@ -123,7 +123,7 @@ function prCheck(){if(!S||S.dead)return;const srv=prRoad();let z=S.prSeen;
  /* SRV-COUNT one-time catch-up (saves made before this fix: a rank step that left holes): her household and every NPC's are brought up to the table once */
  if(!S.prFix1){S.prFix1=1;show(prStaff(S),cur,"fill");if(prHostOK())for(const v of (typeof rivals!=="undefined"?rivals:[]))if(v&&!v.coop&&v.alive!==false&&!v.out)prStaff(v)}}
 /* ---------- NPC consorts: data only, on the co-op host only ---------- */
-function prHostOK(){try{const W=window.COOPW;return !(W&&W.on&&W.seat!=="a")}catch(e){return true}}
+function prHostOK(){try{const W=window.COOPW;return !(window.coopGuest&&coopGuest())}catch(e){return true}}
 function prNpcScan(){if(!S||!prHostOK())return;for(const v of (typeof rivals!=="undefined"?rivals:[])){if(!v||v.coop||v.alive===false)continue;const r=rkOf(v);
   if(v.prSeen==null){v.prSeen=r;continue}if(v.out){v.prOut=1;continue}if(v.prOut){delete v.prOut;if(r<=v.prSeen)prStaff(v)}/* SRV-COUNT: restored from the cold palace → household back to the table (law 1, as hers) */if(r>v.prSeen){for(let i=v.prSeen+1;i<=r;i++)prGive(v,prSetFor(i));prStaff(v);v.prSeen=r;window.__prNpc=(window.__prNpc||0)+1}else if(r<v.prSeen)v.prSeen=r}}
 (function(){const r0=render;render=function(){const r=r0.apply(this,arguments);try{prCheck()}catch(e){console.error("promo set",e)}/* a demotion / the cold palace sheds the extra servants at once (j10 capSweep, review/staff-root) */try{if(typeof capSweep==="function")capSweep()}catch(e){}return r}})();

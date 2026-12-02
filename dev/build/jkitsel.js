@@ -65,9 +65,12 @@ function kscnCalm(){try{return(typeof reducedMotion==="function"&&reducedMotion(
 function kscnOpaque(im){try{const W=120,H=Math.max(1,Math.round(120*im.naturalHeight/Math.max(1,im.naturalWidth)));const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.drawImage(im,0,0,W,H);const D=x.getImageData(0,0,W,H).data;
  let l=W,r=-1,t=H,b=-1;for(let y=0;y<H;y++)for(let i=0;i<W;i++)if(D[(y*W+i)*4+3]>24){if(i<l)l=i;if(i>r)r=i;if(y<t)t=y;if(y>b)b=y}return r<0?{l:0,r:1,t:0,b:1}:{l:l/W,r:(r+1)/W,t:t/H,b:(b+1)/H}}catch(e){return{l:0,r:1,t:0,b:1}}}
 const kitScene={
- open(o){o=o||{};kitScene.close(true);const g=kscnGeo();const L=document.createElement("div");L.className="kscn"+(o.night?" kscn-night":"")+(o.intro&&!kscnCalm()?" kscn-clear":"");
+ open(o){o=o||{};/* KSCN-OWNER (B-COOP-THING-7, law 11): ONE layer at a time — a new scene takes the place of the open one. Its owner is TOLD (o.onGone, next tick):
+    before, the replaced owner never knew — the selection scene / servant scene waited for ever on a dialogue of a removed layer (#modal kept visibility:hidden),
+    the vòng người kept body.kring-on (its card kring-held, invisible), the vòng bảo vật its #modal.kri-hide: a card nobody can see held the room step */
+  const P0=kitScene.cur;kitScene.close(true);if(P0&&P0.o&&typeof P0.o.onGone==="function")setTimeout(()=>{try{P0.o.onGone()}catch(e){console.error("kscn onGone",e)}},0);const g=kscnGeo();const L=document.createElement("div");L.className="kscn"+(o.night?" kscn-night":"")+(o.intro&&!kscnCalm()?" kscn-clear":"");
   L.style.cssText=`left:${g.L}px;right:${g.R}px;top:${g.t}px;height:${g.H}px`;L.innerHTML=`<div class="kscn-bg" style="background-image:url('${String(o.bg||(typeof kstgPlacePic==="function"?kstgPlacePic():"")).replace(/'/g,"%27")}')"></div><div class="kscn-veil"></div>`;
-  document.body.appendChild(L);document.body.classList.add("kscn-on");/* the stage mood seal (.kemo-big, z 9990) must not pop over the scene */L.g=g;L.figs=[];L.boxes=[];const S0={L,
+  document.body.appendChild(L);document.body.classList.add("kscn-on");/* the stage mood seal (.kemo-big, z 9990) must not pop over the scene */L.g=g;L.figs=[];L.boxes=[];const S0={L,o,
    fig:(src,f)=>kitScene.fig(L,src,f),box:(title,nodes,pos,tail,ho)=>kitDlgBox(L,title,nodes,pos,tail,ho),pair:x=>kitScene.pair(L,x),
    /* intro: the picture clear and full for o.intro ms, then blur + veil (KIT_SCN.toBlur), then figures from the left, boxes from the right */
    show(){const calm=kscnCalm();const D=o.intro&&!calm?o.intro+KIT_SCN.toBlur:0;if(D){setTimeout(()=>{const bg=L.querySelector(".kscn-bg"),vl=L.querySelector(".kscn-veil");L.classList.remove("kscn-clear");
@@ -76,7 +79,8 @@ const kitScene={
     L.animate([{opacity:0},{opacity:1}],{duration:380,easing:"ease-out",fill:"both"});
     L.figs.forEach((f,i)=>f.animate([{transform:"translateX(-60px)",opacity:0},{transform:"none",opacity:1}],{duration:520,delay:D+180+i*150,easing:"cubic-bezier(.2,.8,.3,1)",fill:"both"}));
     L.boxes.forEach((b,i)=>b.animate([{transform:"translateX(40px)",opacity:0},{transform:"none",opacity:1}],{duration:360,delay:D+620+i*260,easing:"ease-out",fill:"both"}));return D},
-   close:cb=>kitScene.close(false,cb)};kitScene.cur=S0;return S0},
+   /* KSCN-OWNER: a scene's close() closes ITS layer only — before, it closed whatever scene was open now (a dialogue scene that took its place) */
+   close:cb=>{if(kitScene.cur===S0)return kitScene.close(false,cb);try{if(L.isConnected)L.remove();if(!kitScene.cur){const M=document.getElementById("modal");if(!(M&&!M.hidden&&M.classList.contains("kstg")))document.body.classList.remove("kscn-on")}}catch(e){}cb&&cb()}};kitScene.cur=S0;return S0},
  async fig(L,src,{cx,top=0,fh,z=2}={}){if(src&&typeof src==="object"){try{src=figFor(src)}catch(e){src=""}}const im=new Image();im.className="kscn-fig";im.crossOrigin="anonymous";im.alt="";im.src=src;
   /* WHITE-VEIL-2 (KIT §97.4, owner 29/11 «màn hình trắng»): the scene NEVER waits for its figure. It stands AT ONCE on its kit ground (silhouette ratio, kitFigLate), the
      picture fades in when decoded; on load it is re-laid with its own ratio + painted box before it shows (a figure moved meanwhile, e.g. selxMove, keeps its height + centre) */

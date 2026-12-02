@@ -7,7 +7,7 @@
 function kitOff(c,why,when){if(!c)return c;c.off={why:String(why||""),when:String(when||"")};return c}
 function kitWhyBac(need){const have=(typeof S!=="undefined"&&S)?S.bac:0;return `thiếu ${Math.max(0,need-have)} bạc (cần ${need}, có ${have})`}
 function kitWhySuc(need){const have=(typeof S!=="undefined"&&S)?S.suc:0;return `thiếu ${Math.max(0,need-have)} sức (cần ${need}, có ${have})`}
-function kitWhyRank(r){return `cần phẩm ${RANKS[r].n} trở lên`}
+function kitWhyRank(r){return `cần phẩm ${rkWordN(r)} trở lên`}
 function kitWhyItem(name,n){return `thiếu ${name}${n>1?` (cần ${n})`:""}`}
 /* when it opens again, in words */
 function kitWhenBac(){return "mở lại khi đủ bạc"}

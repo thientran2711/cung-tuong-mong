@@ -20,7 +20,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  for(const [dev,vp] of (process.env.QC_DEV==='ipad'?[['ipad',[1180,820]]]:process.env.QC_DEV==='fold'?[['fold',[755,1000]]]:[['fold',[755,1000]],['ipad',[1180,820]]])){
  const ctx=await b.newContext({viewport:{width:vp[0],height:vp[1]},deviceScaleFactor:1,hasTouch:true,isMobile:vp[0]<1100,serviceWorkers:'block'});
  await ctx.route('http://localhost:8813/**',r=>{const u=new URL(r.request().url());const f=path.join(ROOT,decodeURIComponent(u.pathname));if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.fulfill({status:404,body:''});return r.fulfill({status:200,contentType:f.endsWith('.html')?'text/html; charset=utf-8':'application/octet-stream',body:fs.readFileSync(f)})});
- const p=await ctx.newPage();p.setDefaultTimeout(240000);const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+ const p=await ctx.newPage();await require('./lib/kopts').install(p);p.setDefaultTimeout(240000);const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
  await p.goto('http://localhost:8813/'+PAGE,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof selxDay==='function'&&typeof selxScRooms==='function'&&!!window.RF,null,{timeout:240000});
  if(MUT)await p.addStyleTag({content:'.rtoast.karesult,.rtoast.karesult.kres-hold{z-index:47!important}'});
  /* a tú nữ life up to the day-1 gate card (set-up as a bot: no holds, no scenes), then she plays it herself */

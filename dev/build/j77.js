@@ -137,7 +137,7 @@ const ACC_ETQ={mode:"expected",
  hostHome:true,     /* only when the chủ vị is at home */
  rankGap:1,         /* greeting asked when chủ vị's rank exceeds the guest's by at least this */
  knMorningFree:true /* Càn Ninh at morning thỉnh an: the thỉnh an is the greeting */};
-function accRkName(p){return p.queen?"Hoàng hậu":RANKS[rkOf(p)].n}
+function accRkName(p){return rkWordP(p)}
 accessOf=function(p,k){p=p||S;if(!k)return{ok:false,why:"cung trống",kind:"rule"};
  if(accOwn(p,k))return{ok:true};
  const ctx={b:S.buoi||0,r:rkOf(p),host:accHost(k)};

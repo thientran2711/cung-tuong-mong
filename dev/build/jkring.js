@@ -154,7 +154,7 @@ async function open(o){o=o||{};close(true);css();const m=kv();
  if(!o.acts&&!o.groups){const pl=ringPlan(ppl.map(x=>x.p));if(!pl)return null;if(pl==="group"){o.mode="group";o.noPerson=1}}
  else if(o.acts&&!o.groups&&!kitWheelFits(ppl.length))return null;/* WHEEL CAP: a picker ring of more than maxWheel people never opens (its caller keeps the old list) */
  const figs=ppl.map(x=>loadFig(x.p));const list=ppl.filter((x,k)=>{x.f=figs[k];return !!x.f});if(!list.length)return null;
- const Sc=kitScene.open({bg:ringBg(o)});const L=Sc.L;L.classList.add("kring");document.body.classList.add("kring-on");L.style.opacity="0";
+ const Sc=kitScene.open({bg:ringBg(o),onGone:()=>{if(CUR&&CUR.Sc===Sc)close(true)}/* KSCN-OWNER: another scene took the layer → the ring ends (body.kring-on off: its kring-held card shows) */});const L=Sc.L;L.classList.add("kring");document.body.classList.add("kring-on");L.style.opacity="0";
  const R={Sc,L,list,rot:0,v:0,mode:o.mode||"person",slots:[],sel:-1,busy:0,pk:null,o};CUR=R;
  const band=document.createElement("div");band.className="kring-band";L.appendChild(band);R.band=band;const wrap=document.createElement("div");wrap.className="kring-wrap";L.appendChild(wrap);R.W=wrap;
  /* top: kit tabs «Từng người · Từng nhóm» + ✕ */

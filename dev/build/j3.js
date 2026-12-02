@@ -126,6 +126,13 @@ document.addEventListener("click",e=>{try{if(!e.isTrusted)return;const now=perfo
     screen is not redrawn yet — the 2nd tap would hit the same live button and spend again. A stepper / toggle spends nothing and stays untouched. */
  const spent=!!(L.dg&&el&&el===L.el&&kTapDig()!==L.dg);
  if(!opened&&!redrawn&&!spent)return;e.stopImmediatePropagation();e.preventDefault()}catch(x){}},true);
+/* QWAIT (coop-thin-g-relive-r1, week-wait A1: host Q «Có người đến» + 2, #modal hidden for ever, his week end held): a card that waits a moment before it
+   shows (the visitor's face preload, jgreet «fc» ≤ 4 s / jdfv «df» ≤ BAL.df.faceWaitMs) kept its wait as a property ON the card (m.__fcW / m.__dfWait = 1)
+   whose only end was a timer bound to that one object. Any copy of the card (a save + reload, the co-op seat queue / snapshot, a carried panel) kept «1»
+   with no timer → every later showModal returned at that gate: the card never showed, nothing could be tapped. ONE rule (law 11, the whole wait-flag
+   family): the wait lives with the LIVE card object only (this WeakMap), never in the card's data — a copy starts fresh and waits / shows by itself. */
+const QWAIT=new WeakMap();
+function qWait(m,k,v){if(!m||typeof m!=="object")return undefined;let o=QWAIT.get(m);if(arguments.length<3)return o?o[k]:undefined;if(!o)QWAIT.set(m,o={});o[k]=v;return v}
 /* a sure cost the option takes (fx < 0) above what she holds: the road is closed (EV-FACE-NUM-2: Sức; EV-FACE-NUM-3, law 3 «Tốn = what the tap takes» + LUẬT SỬA CẢ NHÓM:
    every stat the core clamps at 0 — Tai mắt, Sủng, Danh, Đức, Tâm cơ, Tài, Sắc — at 0 «Tốn Danh 2» took 0). Returns the short stat key ("" = she can pay); Bạc keeps its own gate (poor) */
 const OPT_WEAK_K=["suc","mat","sung","danh","duc","tamco","tai","sac"];
