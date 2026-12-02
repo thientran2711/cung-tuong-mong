@@ -224,3 +224,30 @@ PRIORITY #1 CHECK: reports/b-kit-pk.md «HANDOVER seat 4 → seat 5» | review/k
 KIT CHECK: reuses kitPersonDlg / kitPersonDlgFit / kitPersonDlgPic (§32.2b/d), kg82Guide (§13.7.2), KG82_TAP / kgTapRow (kit rules screen). dev/kit/KIT_CHECKLIST.md.
 - Keeper 20 KEEPER OK on K-PDLG-PIC f67d6dba confirmed (reports/b-kit-rows.md: «cond: tutorial.js + std-scan PASS; nit: 84/150 px clamp ends → one size table»). Nit done: one size table on .kpdlg (--kpdpmin 84 / --kpdpmax 150), KIT §32.2d line updated; no visual change.
 - K-PDLG-PIC nit → review/kit-pdlg-pic 258b12e8: pdlg-pic-scan Fold 0/15, iPad 0/7 (exit 0). JOB 5 («Lời dặn» iPad big picture while text scrolls, framed-dialog family) = this same fix: every .kpdlg caller (kitCoach coach cards + tips, kesdlg) runs kitPersonDlgPic; the v3 frames already follow the 56.32b text-first ladder — no second family left open.
+
+### K-MG-GUIDE → review/kit-mg-guide 3813c897 (4bde4524 + j91 hát line; LIVE 0f13127a) — RV READY after keeper FYI + QC
+Ruling applied (Foreman B 02/12, law 16 + 11): only a HOW-TO line that is not owner-kept and duplicates the kit guide moves into the ONE kit guiding line kg82Guide; owner-kept lines stay exactly; live feedback stays.
+| j91 line (board) | words | when shown | class | OD ref | change |
+|---|---|---|---|---|---|
+| L72 Hát (hold) count-in | «Giữ ngón tay: lên giọng · buông: xuống giọng» | count-in only (t < 0), gone in play | MOVED (how-to, = KG82_TAP.hat on the rules screen) | ruling (2); MG-TAP-A | private kg82Lbl → kg82Guide, same words, same moment (pill y +8 px to clear the count digit) |
+| L72 Hát count-in | the count digit 3·2·1 | count-in | feedback (number) | — | none |
+| L69 Hát | «♪» notes on the ribbon | play | feedback (symbol, no word) | — | none |
+| L115 Đầu hồ (fling) | «Gió lặng / Gió ngược·xuôi nhẹ·vừa·mạnh» | play | KEPT-BY-OWNER | OD:L1998 (21/11 ~00:50Z verbatim «dòng chữ hướng gió») | none |
+| L120 Đầu hồ | «↙» | aim phase, before the drag | feedback (symbol) | — | none |
+| L219 Cắm hoa engine arrange (live via jwkr bhoa) | «Cân thế hoa» (names the live balance scale) | play | feedback (short guiding cue) | OD:L1998 keep rule | none |
+| L311/L313 Điều hương (blend) | «Hương mẫu» / «Hương ngươi pha» (the two smokes) | play | KEPT-BY-OWNER (closeness cue family) | OD:L2064 + OD:L1998 | none |
+| L318 Điều hương | «Mẫu nặng về … · độ khớp: còn xa/đã gần/rất gần/khớp» | play | KEPT-BY-OWNER | OD:L2064 («gần được, gần đạt») + OD:L1998 | none |
+| L323 Điều hương | scent jar names (Trầm, Hoa nhài …) | play | feedback (object labels) | OD:L2064 | none |
+| k91Say L170/L217/L318 | verdict words (judge phase) | after each step | feedback (result) | — | none |
+| L290 Nấu ăn | fire/step line | play | already kg82Guide | OD 21/11 mg-5s-clear | none |
+Gates (branch = 3813c897 tree, http):
+| test | LIVE 0f13127a Fold | LIVE iPad | branch Fold | branch iPad |
+|---|---|---|---|---|
+| mg-craft | FAIL 16/50 (kim 5, vẽ 6, hoa 4, +1) | FAIL 16 (kim 5, vẽ 6, hoa 4, 15/50) | PASS 50/50 | PASS 50/50 |
+| mg-visual | FAILS 2 (td_dung ring, banh words) | FAILS 2 (same) | FAILS 1 (td_dung ring = pre-existing, separate) | FAILS 1 (same) |
+| mg-noword-a / -b / -kit (Fold) | PASS / ALL OK / PASS | — | no page errors / ALL OK / PASS 39 kinds 0 words (hát 0 words) | — |
+| lib/kit-guide.js family scan | FAIL 5 own lists | | PASS 5 tests | |
+| kit-std-scan (REPORT_ONLY, Fold+iPad) | | | X01–X23 all 0 · PASS | |
+LAW-5 table (mg-craft --measure, branch): skilled ease 5 / 0 = kim 10.00/9.41, vẽ 10.00/7.88, hoa 10.00/9.99, công 9.52/5.78 (Fold); iPad alike.
+LOOK (Fold left + iPad right, looked 3×): CDN img/_review/kit-mg-guide/pk5-hoa-fold-ipad.webp (hoa step pill «Chọn hoa đúng mùa trong khung cửa», kit pill, clear of the tray) · pk5-hat-countin-fold-ipad.webp (hát count-in: the kit pill under «1», full words, no cut) · pk5-hat-play-fold-ipad.webp (in play: no line). 0 page errors.
+Open, not mine: mg-visual td_dung «kit ring/glow on the bowl» FAIL = LIVE, pre-existing.
