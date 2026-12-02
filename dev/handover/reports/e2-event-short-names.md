@@ -29,3 +29,48 @@ Từ chối → «Khước từ» · Im lặng / Mặc kệ / Để mặc → «
 `node dev/test/short-names-scan.js --part=P1` → MISSING 0 BAD 0 (1522 lines; 5 j70 context phrases exempt in the scan: not option cards). Shards dev/build/sn/{jrd_ch,jrd_muoi,jrd_bd,jreign,jkc3a,jkc3b,jorigins,j4,j13,j22,j34,j70,j71,j72,j77,jaccw,jact,jcoopworld,jexam,jht,jhtseek,jkitpage,jmcwarn,jmood,jrash,jrcv,jstory}.js.
 LOADER UPDATE: keys with a placeholder (`${…}`, `{v}`, `{maid}`) are matched as patterns against the runtime text (SNPAT) — real-page check Fold: SN 1522, pat 136, dup 0, the owner's example «Thưa rằng thần thiếp chỉ lo hầu hạ bệ hạ chu toàn» → o.sn «Giữ phận hầu hạ», pageerror 0.
 RULE LEARNED: the scan counts WORDS = whitespace syllables, so a short name is ≤4 SYLLABLES (e.g. «Giữ phận hầu hạ»); «Thái hậu» = 2 words. Parts P2–P4: same rule, apply.py-style check = scan BAD.
+
+## § SAMPLE (40 random P1 pairs, full line → short) + HOW
+HOW: every short name was typed by the lead by hand, chunk by chunk (~120 lines per chunk, reading the full lines); a script checked only the form (2–4 words, no digit/%, not equal to the full line). Nothing was cut or derived by regex. HONEST QUALITY NOTE: the 4-syllable cap forced terse names; some are weak (e.g. «Xin ghi tên», «Thưa có kẻ cắt») and need a tightening pass.
+Names that equal the first words of the line: 275 of 1522 (most are short acts that start with the verb, e.g. «Giữ lại một trang»; list reproducible with the same prefix test).
+
+- Đem trâm đổi lại · vừa → **Đem trâm đổi lại**
+- Xin cha dâng nguyên rương sổ lên Hộ bộ → **Dâng cả rương sổ**
+- Nhờ thợ cung của Binh bộ, ngươi chỉ cách → **Nhờ thợ cung**
+- Trả việc sắc thuốc cho Thái y viện → **Trả thuốc Thái y**
+- Dọa giao lão cho quan → **Dọa giao quan**
+- Hứa nhà sẽ lập nghĩa thương → **Hứa lập nghĩa thương**
+- Dâng chứng kẻ bỏ thuốc lên Hoàng thượng trước → **Dâng chứng lên vua**
+- Nhường người khác đề trước → **Nhường người đề trước**
+- Gửi người về xem thật giả → **Xem thật giả**
+- Không nhà nào phải ngã → **Không nhà nào ngã**
+- Góp bằng công: dẫn cung nhân khâu bao chẩn → **Góp bằng công**
+- Bảo y nghiệm cho kỹ → **Bảo nghiệm kỹ**
+- Sai người mặc cả, chuộc rẻ hơn → **Mặc cả chuộc rẻ**
+- Cho {v} xem tận sổ bán → **Cho xem sổ bán**
+- Lặng lẽ tra ai đưa nhầm → **Tra người đưa nhầm**
+- Xin Thái hậu cử người canh {mh} → **Xin Thái hậu canh**
+- Tự mở một hội bắn nhỏ trong cung mình → **Mở hội bắn nhỏ**
+- Hỏi nàng còn nợ ai khác → **Hỏi nàng nợ ai**
+- Thưa rằng không tiện hỏi → **Thưa không tiện hỏi**
+- Mở rương chia lễ khắp nơi → **Chia lễ khắp nơi**
+- Giữ kín, chưa nói với ai → **Giữ kín chưa nói**
+- Viết thư hứa Đại Hy che chở họ → **Hứa Đại Hy che**
+- Góp gấp đôi để rửa tiếng → **Góp gấp đôi**
+- Gửi ngài một bức thư → **Gửi thư cho ngài**
+- Trả bạc chuộc bản sao → **Trả bạc chuộc**
+- Chỉ kể lại đại ý, không chép → **Kể đại ý**
+- Thưa thật cả hai phía → **Thưa thật hai phía**
+- Tha nàng, bắt nàng làm hai mang → **Tha, bắt hai mang**
+- Gửi Thái y riêng xuống Giang Khẩu → **Gửi Thái y xuống**
+- Hứa chia cho nhà {v} một chân phó tướng → **Hứa chân phó tướng**
+- Khấn hứa làm cho xong → **Khấn hứa làm xong**
+- Rút đơn, chỉ xin đổi người giữ yên → **Rút đơn đổi người**
+- Giả vờ nhận, ghi lại lời hứa → **Giả vờ nhận**
+- Chép kinh cầu an biên ải, mời bệ hạ đến nghe tụng → **Chép kinh mời tụng**
+- Dặn huynh đưa bao muối không giấy ra → **Đưa bao không giấy**
+- Gom người cũ lại một chỗ → **Gom người cũ**
+- Tìm một vị quan nghèo mà có tiếng → **Tìm quan nghèo**
+- Ghi tên dưới bút hiệu, không lộ mặt → **Ghi bút hiệu**
+- Tự ra cửa thành đón mẹ → **Ra cửa thành đón**
+- Xin Hoàng hậu nói với Hoàng thượng một lời → **Xin Hoàng hậu nói**
