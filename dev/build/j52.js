@@ -12,8 +12,8 @@
 const NL_KEY="ctm-nextlife",PD_KEY="ctm-phucduyen",PD_COST=100;
 /* measured (sensible bot, 41 lives): median ~82, mean ~98, quartiles ~37/152; random bot ~7. Festivals pay once per year
    (uncapped they were ~6 a year and doubled the total). */
-const PD_V={promo:5,kid:5,year:3,fest:2,tg:8,hh:25,tz:15};
-const PD_END={"Hoàng thái hậu":40,"Mẫu hậu Hoàng thái hậu":30,"Thái phi":15};
+Object.assign(BAL.tbl,{PD_V:{promo:5,kid:5,year:3,fest:2,tg:8,hh:25,tz:15}});const PD_V=BAL.tbl.PD_V;
+Object.assign(BAL.tbl,{PD_END:{"Hoàng thái hậu":40,"Mẫu hậu Hoàng thái hậu":30,"Thái phi":15}});const PD_END=BAL.tbl.PD_END;
 const PD_GOOD=["Xuất giá","Được ban hôn","Vào vương phủ","Thành thân","Ma ma","Xuất cung","Được Vương gia che chở","Xuất gia"];
 function pdGet(){try{const v=Math.floor(+localStorage.getItem(PD_KEY));return isFinite(v)&&v>0?v:0}catch(e){return 0}}
 function pdSet(n){try{localStorage.setItem(PD_KEY,String(Math.max(0,Math.floor(n))));if(typeof saveOk==="function")saveOk(PD_KEY)}catch(e){/* save-fail-warn: phúc duyên carried to the next life, refused → told */if(typeof saveBlocked==="function")saveBlocked(PD_KEY)}}

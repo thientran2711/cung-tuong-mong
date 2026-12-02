@@ -22,7 +22,7 @@ const KCCLAN={tt:"Tể tướng",dtq:"Đại tướng quân",thd:"Hàn lâm",td:
 /* KC LORE: new games run lore v2 (the td house falls only when she leaves for the palace; one father, one brother, one dress). Old saves (S.kc.v 1) keep their old rules. At the identity card S.kc does not exist yet: that is always a new game. */
 function kcLore(){return !S||!S.kc||(S.kc.v||1)>=2}
 /* home names come from the one name core (jname.js nmNew) */
-const KCGTU={tt:80,dtq:65,muoi:90,thd:25,ch:75,td:55};
+Object.assign(BAL.tbl,{KCGTU:{tt:80,dtq:65,muoi:90,thd:25,ch:75,td:55}});const KCGTU=BAL.tbl.KCGTU;
 /* places: key -> [name, scene code, in the house?, line] (scenes are placeholders until the gpt-2-6 set, OUTSIDE_PLAN §14) */
 const KCPL={
  kc_khue:["Khuê phòng","kcKhue",1,"Phòng riêng trên lầu: rèm the, án thêu, cửa sổ nhìn xuống hoa viên."],

@@ -16,7 +16,7 @@ const K91VE_PAINT=[
  [["sonchu",.30,.46],["sonkhach",.74,.28],["thuyen",.62,.80],["tung",.12,.74],["hac",.88,.58],["sonkhach",.50,.22]],
  [["sonkhach",.22,.26],["sonchu",.62,.42],["tung",.26,.78],["thuyen",.78,.82],["hac",.84,.18],["tung",.46,.84]],
  [["sonchu",.74,.38],["sonkhach",.26,.24],["hac",.44,.58],["tung",.16,.76],["thuyen",.62,.84],["sonkhach",.92,.62]]];
-const K91VE_BASE=[3,3,4];/* motifs per painting before mgMore (design: 3–4) */
+Object.assign(BAL.tbl,{K91VE_BASE:[3,3,4]});const K91VE_BASE=BAL.tbl.K91VE_BASE;/* motifs per painting before mgMore (design: 3–4) */
 const K91VE_SZ={u:.115,far:.58,pale:.5,tone:[[222,214,198],[22,18,14]],near:[.12,.76]};/* picture constants: stamp half-size / scroll width, far scale, far alpha, tone ramp, v range of the tone ramp */
 function k91VePath(g,t,x,y,s){/* stand-in silhouettes in a ±1 box round (x, y), scale s: closed shapes first, thin lines last (water, neck) */
  g.beginPath();const m=(a,b)=>g.moveTo(x+a*s,y+b*s),l=(a,b)=>g.lineTo(x+a*s,y+b*s),e=(a,b,rx,ry)=>{g.moveTo(x+(a+rx)*s,y+b*s);g.ellipse(x+a*s,y+b*s,rx*s,ry*s,0,0,Math.PI*2)};

@@ -23,11 +23,11 @@ const VIRT_GL={"Hiếu":"hiếu thảo với bề trên","Đễ":"kính nhườn
 const TR_V={nhantu:"Nhân",chamchinh:"Cần",trongtai:"Trí",hieuthao:"Hiếu",nongnay:"Trung",danghi:"Trung"};
 const TR_BAN={};
 /* deeds → virtue tags (+1 honours, -1 offends) */
-const DEED={greet:{"Hiếu":1,"Lễ":1},greetHH:{"Lễ":1,"Khiêm":1},snow:{"Hiếu":1,"Cần":1},
+Object.assign(BAL.tbl,{DEED:{greet:{"Hiếu":1,"Lễ":1},greetHH:{"Lễ":1,"Khiêm":1},snow:{"Hiếu":1,"Cần":1},
  "Hỏi han sức khỏe":{"Nhân":1,"Lễ":1},"Khen tài nghệ nàng":{"Lễ":1,"Tín":-1},"Bàn tán":{"Tín":-1,"Nghĩa":-1},"Chia sẻ bí mật":{"Tín":1},"Cảnh báo nàng":{"Trung":1,"Nghĩa":1},
  help:{"Nhân":1,"Nghĩa":1},visit:{"Nhân":1,"Đễ":1},warn:{"Trung":1,"Tín":1},mediate:{"Khiêm":1,"Nhân":1},apologise:{"Khiêm":1,"Sỉ":1},ally:{"Nghĩa":1},follow:{"Trung":1},
  serveTH:{"Hiếu":1,"Cần":1},provoke:{"Lễ":-1,"Khiêm":-1},humiliate:{"Lễ":-1,"Nhân":-1},flaunt:{"Kiệm":-1,"Khiêm":-1},spy:{"Tín":-1},drop:{"Nghĩa":-1},
- bribeksp:{"Liêm":-1},gossip:{"Tín":-1},feign:{"Tín":-1},steal:{"Nghĩa":-1}};
+ bribeksp:{"Liêm":-1},gossip:{"Tín":-1},feign:{"Tín":-1},steal:{"Nghĩa":-1}}});const DEED=BAL.tbl.DEED;
 /* Thái hậu archetypes: trait (PERS) · trọng · greeting base · odds · repetition fade · ceiling · scolding · monthly neglect loss · rank weight */
 const TH_ARCH={
  tuai:{n:"Từ ái",trait:"Ân cần",tr:["Nhân","Hiếu"],base:5,o:80,rep:.12,cap:58,scold:1,neg:0,rk:0},
@@ -68,7 +68,7 @@ function trongLearn(p,tags,why){if(!S||trongKnown(p))return;const H=trongHit(p,t
 function trongLine(p){return `Trọng: ${trongKnown(p)?trongOf(p).map(v=>`<b>${kitGloss(v)}</b>`).join(" · "):"chưa rõ"}`}
 
 /* ---------- ONE greeting rule ---------- */
-const TR_MH={vui:1.3,binh:1,buon:.8,lo:.8,so:1,gian:.4,ghen:.7,dau:.6},TR_MW={vui:1.1,buon:.85,dau:.8,gian:.75,lo:.9};
+Object.assign(BAL.tbl,{TR_MH:{vui:1.3,binh:1,buon:.8,lo:.8,so:1,gian:.4,ghen:.7,dau:.6}});const TR_MH=BAL.tbl.TR_MH;Object.assign(BAL.tbl,{TR_MW:{vui:1.1,buon:.85,dau:.8,gian:.75,lo:.9}});const TR_MW=BAL.tbl.TR_MW;
 function trEmo(p){try{return typeof emoGet==="function"?emoGet(p).k:"binh"}catch(e){return"binh"}}
 /* FEELINGS-18: the table key of p's feeling (new kinds read their group's factor; Buồn at the heavy level = the old Đau khổ factor) */
 function trMK(T,p){const k=trEmo(p);try{if(k==="buon"&&T.dau!=null&&typeof feelLv==="function"&&feelLv(p,"buon")>=3)return"dau";return typeof feelIn==="function"?feelIn(T,k):k}catch(e){return k}}
