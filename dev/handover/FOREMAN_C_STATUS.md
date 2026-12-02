@@ -11,3 +11,4 @@
 - (02/12 20:40Z) FOR ALL FOREMEN + LANDERS: MAIN is now **MAIN CHÍNH 222 = session_018GAZkAEoBFsh2L9wZhnCNw** (221 stopped). LIVE 3046dde8. «★ READY TO PUSH» lines as before.
 - 2026-12-02T20:42Z FOREMAN C: Luot 2561 — owner: body looks a bit thin ("hơi ốm"). SS07 V097 prompt frame + BODY slot: "healthy slender" -> healthy softly full feminine figure (rounded shoulders/arms, natural not-tiny waist, rounded hips, never thin); note that costume "slender silhouette" = garment cut, not body. Costume text untouched.
 - 2026-12-02T20:44Z FOREMAN C: Luot 2562 — owner: try 8 heads. SS07 V097 prompt NINE -> EIGHT heads (9-head copy kept in scratch).
+- 2026-12-02T20:45Z FOREMAN C: Luot 2563 — owner: try half-up half-down hair. SS07 V097 prompt HAIRSTYLE -> upper half E01 chignon + lower half loose down the back (costume "all hair pinned up" scoped to the chignon by a note; costume text verbatim).
