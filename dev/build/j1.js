@@ -102,7 +102,10 @@ function word(o){return KIT_ODDS[oddsLv(o)]}
 /* TWO scales, never mixed (owner 11/14, coordinator 11/15): word() above = the 7-step ladder, ONLY for the act's own success/failure (the one
    word in the card corner / beside an option). Every side chance of something that comes along (có thai, được ban thưởng, lật thẻ, bị lộ,
    chết… in Được / Mất / Kèm, result cards, Sổ ghi, hints, the HUD) reads on the chance scale Rất thấp / Thấp / Vừa / Cao / Rất cao. Same numbers. */
-function chanceLvl(n){return n<=0?"Không có":n<8?"Rất thấp":n<18?"Thấp":n<35?"Vừa":n<60?"Cao":"Rất cao"}
+/* F-ODDS-LADDER (law 4, one core): the side-chance band cuts live in BAL.odds.side (were typed 8/18/35/60 here); the words stay (OD:L221,
+   VANPHONG). «!(n<c)» keeps the old reading for every input (NaN/undefined → Rất cao, as before). */
+const CHANCE_W=["Rất thấp","Thấp","Vừa","Cao","Rất cao"];
+function chanceLvl(n){if(n<=0)return "Không có";let i=0;for(const c of BAL.odds.side)if(!(n<c))i++;return CHANCE_W[i]}
 function chanceLo(n){return chanceLvl(n).toLowerCase()}
 function chanceW(n){return n<=0?"không có khả năng":"khả năng "+chanceLo(n)}
 const CHW=/khả năng (rất thấp|thấp|vừa|cao|rất cao)|không có khả năng/;
@@ -174,9 +177,27 @@ function sgRule(s){return typeof s!=="string"||s.indexOf("{")<0?s:s.replace(/\{(
 function sgRuleSet(o,k){return v=>Object.defineProperty(o,k,{value:v,writable:true,enumerable:true,configurable:true})}
 function sgRuleArr(a){if(Array.isArray(a))a.forEach((s,i)=>{if(typeof s==="string"&&/\{(sg|sgRaw|n):/.test(s))Object.defineProperty(a,i,{get:()=>sgRule(s),set:sgRuleSet(a,i),enumerable:true,configurable:true})});return a}
 function sgRuleObj(o,k){const dsc=o&&Object.getOwnPropertyDescriptor(o,k);if(!dsc||dsc.get)return o;/* a getter text (IT.ngocboi) builds itself; reading it here could touch BAL before it loads */const s=dsc.value;if(typeof s==="string"&&/\{(sg|sgRaw|n):/.test(s))Object.defineProperty(o,k,{get:()=>sgRule(s),set:sgRuleSet(o,k),enumerable:true,configurable:true});return o}
-function sgOf(p,v,lbl){return p===S?sgStat(v,lbl):statTxt("sung",p?sgReal(v,p):v,lbl)}/* SUNG-MARK: someone else's rise = the pace ap runs on her (law 1) */
+/* E2-LOGSYNC-FAMILY (law 3 + 11): THE owner marker of a stat token. LW (U+2063, invisible) right before a stat word = that number is NOT a
+   change of hers: someone else's (an NPC, a servant, Hoàng thượng, a child) or a promise. The Sổ ghi is her book: jlogsync reads, replays
+   and rewrites ONLY unmarked tokens (hers) and leaves every marked one as written. The line builder knows whose number it prints, so it marks:
+   lwOf(p,s) marks every stat token in s when p is not her; lwOther(s) always. (Was a word guess in jlogsync: «Phi X mang tội …: Danh -8»
+   was read as hers and rewritten to «Danh -4» to fit her own chain, RV-E2-59.) */
+const LW="\u2063";
+/* no lookbehind (Safari < 16.4, webkit-syntax hook): the char before the stat word is captured and kept */
+const LW_RX=/(^|[^\p{L}\d\u2063])(Sủng|Danh|Sắc|Tài|Tâm cơ|Đức|Bạc|Sức|Ân tình|Tai mắt)(?=:?[\s\u00a0]*(?:<[^>]*>[\s\u00a0]*)*(?:[+\-−]?\d|đã đầy|chạm đáy))/gu;
+function lwOther(s){return s==null?s:String(s).replace(LW_RX,(m,a,l)=>a+LW+l)}
+/* lwOf(p,s) for someone else also prints p's REAL change (law 3): ap(p,…) records what it really applied per stat (jlogsync LWR: the stat pace
+   of that person); a token «Danh +3» whose +3 was paced to +1 for p prints «Danh +1» (0: «Danh không đổi»). Her own numbers: jlogsync. */
+const LW_K={"Sủng":"sung","Danh":"danh","Sắc":"sac","Tài":"tai","Tâm cơ":"tamco","Đức":"duc","Bạc":"bac","Sức":"suc","Ân tình":"an","Tai mắt":"mat"};
+const LW_RN=/\u2063(Sủng|Danh|Sắc|Tài|Tâm cơ|Đức|Bạc|Sức|Ân tình|Tai mắt)(:?[\s\u00a0]*)([+\-−])(\d+)/gu;
+function lwOf(p,s){if(p&&typeof S==="object"&&p===S)return s;s=lwOther(s);if(!p||typeof p!=="object"||typeof window.lwReal!=="function")return s;
+ return String(s).replace(LW_RN,(m,lab,sp,sg,n)=>{const v=(sg==="+"?1:-1)*(+n),w=window.lwReal(p,LW_K[lab],v);return w===v?m:w?`${LW}${lab}${sp}${w>0?"+":"-"}${Math.abs(w)}`:`${LW}${lab} không đổi`})}
+function sgOf(p,v,lbl){return p===S?sgStat(v,lbl):lwOther(statTxt("sung",p?sgReal(v,p):v,lbl))}/* SUNG-MARK: someone else's rise = the pace ap runs on her (law 1); LW: not hers (jlogsync leaves it) */
 function sgRange(a,b,lbl){const x=sgReal(a),y=sgReal(b),sv=z=>`${z>0?"+":z<0?"-":""}${Math.abs(z)}`;if(x===y)return sgStat(a,lbl);return `${lbl||NAMES.sung}${x!==a||y!==b?SG_NB:" "}${sv(x)} đến ${sv(y)}`}
 function fmt(o){return Object.entries(o||{}).filter(([k,v])=>NAMES[k]&&v).map(([k,v])=>{/* stat-pace: a rise shows what it REALLY adds now (jstatpace spSee) */const pv=typeof spSee==="function"&&SP_K[k]&&(v>0||SP_SIGN[k]);if(pv&&k!=="sung")v=spSee(k,v);let t=k==="sung"?sgStat(v):statTxt(k,v);/* SUNG-MARK: sgStat = sg + the stat pace (one printer) */if(k==="sung")v=sgReal(v);/* E2-LDX-W0 law 3: a prize that SHOWS as 0 after the stat pace / Sủng pace is no prize («thêm Sủng 0» never prints) */if(!v)return "";return `<span class="${kGood(k,v)?"g":"r"}">${t}</span>`}).filter(Boolean).join(" · ")}
+/* E2-LOGSYNC-FAMILY: fmt is HER printer (her Sủng / stat pace). fmtOf(p,o): someone else's changes o printed as that person's REAL numbers,
+   with the owner marker (lwOf) — never her pace, never read by the Sổ ghi as hers */
+function fmtOf(p,o){if(p===S)return fmt(o);return lwOf(p,Object.entries(o||{}).filter(([k,v])=>NAMES[k]&&v).map(([k,v])=>`<span class="${kGood(k,v)?"g":"r"}">${statTxt(k,v)}</span>`).join(" · "))}
 function apply(o){const pops=[];/* LAW 3 after the tap (EV-POP-CLAMP): the label that flies is the REAL change after every clamp below (0..100, sucCap, Bạc ≥ 0), read from the value before */const b0={};const at=k=>k==="maid"?(S.maid?S.maid.loyal:0):(S[k]||0);
   for(const k in o){let v=o[k];if(!v)continue;if(!(k in b0))b0[k]=at(k);
     if(k==="maid"){S.maid.loyal=cl(S.maid.loyal+v,0,100);pops.push([k,v]);continue}
