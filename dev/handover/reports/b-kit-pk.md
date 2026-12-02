@@ -199,3 +199,22 @@ Fix: jpdlg kitPersonDlgPic at the end of kitPersonDlgFit, every .kpdlg: text .kp
 | Fold picture over cut text | 3/14 | 0/14 |
 | iPad | 4/8 | 0/8 |
 Regression: kit-std-scan PASS · tutorial.js «tour did not start» Fold = LIVE 0f13127a (harness, webdriver) · one card longer than the dialog keeps scrolling with the picture out. LOOK CDN img/_review/kit-pdlg-pic/pk4-muctieu-fold-ipad-before-after.webp. Keeper 20 OK asked.
+### JOB 4 K-MG-GUIDE (mg-craft LIVE FAIL 15/50 «hint visible in play» on kim/vẽ/hoa) → review/kit-mg-guide 4bde4524 (LIVE 0f13127a)
+PRIORITY #1 CHECK: canon = OD 21/11 ~00:50Z «guiding words stay» (overwrites OD 20/11 «no text in play») + MG-TAP-A (owner OD 30/11 ~02:15Z, j82 KG82_STEP / kgStepLine): «the step line IS the kit's ONE guiding line kg82Guide (KIT §13.7.2), never a second part». No branch / claim on it.
+ROOT: (a) TESTS stale — mg-craft whitelisted only Công's guide lines, so every board that got its kit step line later (kim, vẽ) failed; mg-visual B flagged banh's kit line + the data-kgkeep «Quạt lửa» button (OD 21/11 keeps it). (b) GAME — the hoa board painted its step line with a private kg82Lbl (mid-board), not the kit kg82Guide.
+FIX: dev/test/lib/kit-guide.js = ONE rule: a word painted while kg82Guide is on the call stack is the kit line (allowed); any other word fails; + static family scan (LIVE FAIL 5 → PASS 5: mg-craft, mg-noword-a/-b/-kit, mg-visual). mg-visual / mg-noword-b DOM: a [data-kgkeep="1"] button keeps its word. jcraft_hoa: the step line through kg82Guide (same place, kit tone go/bad/wait, size 13). Test-only except jcraft_hoa (one line, uses the kit part; no kit part changed).
+| Fold (LIVE 0f13127a build) | LIVE tests | fixed tests | + hoa fix |
+|---|---|---|---|
+| mg-craft | FAIL 16/50 (kim 5, vẽ 6, hoa 4 + tut 1) | FAIL 4 (hoa only) | running |
+| mg-visual | FAILS 2 (banh words, td_dung ring) | FAILS 1 (td_dung ring = separate, pre-existing) | — |
+| mg-noword-kit / -a / -b | PASS / PASS / ALL OK | running | — |
+NOT changed, for a ruling (Foreman / keeper): j91 boards paint other sentences with kg82Lbl — hát «Giữ ngón tay: lên giọng · buông: xuống giọng» (a how-to line = step-line candidate), «Mẫu nặng về … · độ khớp …» (result label), dauho «Gió lặng / Gió ngược …» (owner 21/11 kept), «Cân thế hoa». Separate pre-existing: mg-visual td_dung «kit ring/glow on the bowl» FAIL.
+
+## HANDOVER seat 4 → seat 5 (02/12 ~09:55Z; ctx ≈ 40 % of 1M est., start ~5 % → roll at 45 %; FOREMAN B opens the successor)
+DONE / with others:
+ - JOB 1 K-END-FIT: review/kit-end-fit-2 5408d1b6 — KEEPER OK (keeper 19) + B-QC-2 QC PASS → at B-RV-12. When RV PASS: write «FOR FOREMAN E2: K-END-FIT KIT READY <sha>» at the END of FOREMAN_B_STATUS (E2 is another account). Lands AFTER frame-ratio-2 (stacked on it; frame-ratio LAND READY ff402f6d). review/kit-end-fit fd27cd46 = superseded.
+ - JOB 2 KIT-MG-BACK: owner B-KIT-D-5 (folded my review/kit-mg-back-pk4 e102b558 into review/kit-mg-back 1e730c39). Nothing left here.
+OPEN:
+ - JOB 3 K-PDLG-PIC review/kit-pdlg-pic f67d6dba: keeper 20 (B-KIT-ROWS-20 session_01N1tNP2qsLfs9f9dudVFtp6) OK asked ~09:40Z → then QC (B-QC-2/3/4, whoever Foreman names) → RV READY B-RV-12. Gates: pdlg-pic-scan Fold 0/14 + iPad 0/8 (LIVE 3/14, 4/8); kit-std PASS; tutorial.js «tour did not start» = LIVE (harness). Shot CDN img/_review/kit-pdlg-pic/.
+ - JOB 4 K-MG-GUIDE review/kit-mg-guide 4bde4524: finish the table (batch /home/user/wt/run/nw2.sh results: fixed tests on LIVE build, Fold all 5 + iPad mg-craft / mg-visual + LIVE iPad baselines), then run mg-craft Fold + iPad on the BRANCH build (serve /home/user/wt/mg4 → expect hoa 0) + LOOK at the hoa board line (Fold + iPad shot, CDN img/_review/kit-mg-guide/) → keeper 20 FYI (uses kit part, no kit change) → QC → RV-12. Ask Foreman for the j91 kg82Lbl ruling (list above).
+Trees (this container only): /home/user/wt/live2 = LIVE 0f13127a (http 8823), /home/user/wt/pd = kit-pdlg-pic (8822), /home/user/wt/mg4 = kit-mg-guide (8824 after the hoa fix), /home/user/wt/ef2 = kit-end-fit-2 (8821), /home/user/wt/eb + efr = E2 n22 test trees (8818 / 8820). Probes in /home/user/wt/run (_ecprobe.js figure px; tutp / mgx / refs probes). The successor recreates trees from the branches (sparse, fetch --depth=30 under flock).
