@@ -56,3 +56,17 @@ Read: the coverage gain is real (main-life cards now measured: CONFORMS 22 → ~
 ### VERDICT: FAIL (1) → B-KIT-PK-6 (+ FOREMAN B)
 1. False COVERAGE FAIL (flaky red, iPad 1/2 runs; would make every scan that uses lib/pend-open random, and G3 too the day it hits a Fold life with that card): in openShown a card that is no longer in Q, with no holder on screen (dawn / act / klife / nlp all false, #modal hidden), is not «held». Find what removed it (showModal's own gate / dedupe after the queue step, a coop-clear tap inside the keepQ clearOpen closing it before the poll, an auto-resolving card) and either classify it with that reason (counted like «not buildable», listed by id) or open it so it shows; keep exit 1 ONLY for a real hold (a holder on screen, or Q[0] still that card). Prove: kit-conform Fold ×3 + iPad ×3 all rc 0 with held 0, plus one run seeded to a greedy-Empress life (embezzle buildable) showing embezzle «shown» or «dropped: <reason>», and the no-clear red proof still exit 1.
 FYI (not FAIL items): (a) pic-scroll-scan goes red on LIVE with this branch (real law-10 faults the author lists: PEND.shop j8.js:752 Fold+iPad, jveil vlget/vlcraft/vlout iPad, jpma pmLad iPad) — it is not a core gate, fine to land as a report, but Foreman B should ticket those game faults; (b) end-fit-scan has the same PEND loop → same switch after K-END-FIT lands (author's note).
+
+## REVIEW 10 (DRAFT — RV gates done + LOOKED; verdict waits the QC line and sếp's LOOK of the videos) — K-END-REVEAL review/kit-end-reveal 8ffaf56d (B-KIT-END-1; KEEPER OK keeper 23)
+PRIORITY #1 CHECK: OD 02/12 ~13:35Z (MAIN 221 order) + OD 21/11 ~04:00Z full-screen ceremonial end | LIVE jend §91 KIT_END.bg / end-bg-*, j93 kmStage / kitFullPicHTML / kitSceneEnd | claims B-RV-16.
+KIT CHECK: reuses kmStage + kmPush kend job (§81), kitFullPicHTML port/land (§81c), kitSceneEnd, KIT_END.bg (§91), KIT_BODYHAS, kitSfx, §107 area; new kit part kitEndReveal (jendrev.js) documented KIT §91.8 + kit page sample (keeper's part, KEEPER OK). Kit's own words only «Một kiếp nhìn lại»; title / line from the caller (mock words = samples). Not wired (E2 after LOOK).
+FF of LIVE c9f2eca8 (author merge); source delta: jendrev.js new, jvfrz +endrev key, assemble.py +1 file, KIT.md, test.
+| check | LIVE c9f2eca8 | branch 8ffaf56d |
+|---|---|---|
+| kit-end-reveal Fold 755x1000 + iPad 1180x820 × quyen / roi / tu (real taps, reduced motion) | 8 FAIL (no kitEndReveal) | all pass |
+| LOOK my shots Fold quyen final | — | painting under the top bar, «Đại kết cục» kicker, gold «Nữ đế hiền minh» one line whole, epilogue line whole, «Một kiếp nhìn lại» button below, nothing cut ✔ |
+| LOOK iPad tu final | — | «Hương tiêu ngọc vẫn» + line whole, dark scrim under text readable, no figure ✔ (OD 02/12 scene picture = no figure) |
+| LOOK iPad after-tap card | — | the LIVE end card (Đại kết cục) shows under, reveal gone ✔ |
+| author: quickcheck vs LIVE c9f2eca8 PASS (core 18, perf median-3 within), kit-std-scan 23 rules 0 Fold+iPad | — | — |
+Note for the sếp LOOK (not a FAIL): «full-screen» = the KIT §107 area under the top bar (status bar stays visible); her word was «full-screen painting» — the videos show it; she rules.
+Laws touched so far: 7 (words: kit's «Một kiếp nhìn lại», cổ trang) ✔ · 9 (kit part, keeper OK, KIT.md) ✔ · 10 (big picture only when the text fits, no scroll) ✔ · 12 (Fold + iPad LOOKED) ✔. Pending: QC line + sếp LOOK → then PASS (rebuild on then-LIVE).
