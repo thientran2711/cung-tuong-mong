@@ -26,7 +26,8 @@ npwReg("j70Guard",{grp:"G2",who:c=>c.p?[c.p]:[],why:(x,c)=>{const B=npwB().g2b.g
  if(x===S.emp)return (S.sung||0)>=B.sung?{s:B.base+(S.sung-B.sung),r:"thương ngươi"}:null;
  return !S.thDead&&(S.th||0)>=netTh("th","than2")?{s:B.base+(S.th-netTh("th","than2")),r:"quý ngươi"}:null}});
 npwReg("j70Face",{grp:"G2",who:c=>c.p?[c.p]:[],why:(p,c)=>{const B=npwB().g2b.face,sc=p.scar;if(!sc)return null;const v=(p.sac||0)*B.sac+sc.sev*B.sev;
- if(c.cure)return sc.sev>=B.cureSev&&(p.bac||0)>=B.cureBac?{s:v,r:"sợ mất nhan sắc, bỏ bạc mua thuốc quý"}:null;return {s:v,r:"lo giữ nhan sắc, mời thái y"}}});
+ if(c.cure){/* F-LAW1-GAPS-B: her three cure roads (j70 scarNpcCure) — the Ngọc dung cao in her own chest, bạc to buy one, or begging the Thái hậu for Tuyết liên */if(sc.sev<B.cureSev)return null;
+  const ndc=((p.inv||[]).some(e=>e.k==="ngocdungcao"&&!e.h)),bac=(p.bac||0)>=B.cureBac;if(!ndc&&!bac&&S.thDead)return null;return {s:v,r:ndc?"sợ mất nhan sắc, lấy hộp Ngọc dung cao trong rương ra thoa":bac?"sợ mất nhan sắc, bỏ bạc mua thuốc quý":"sợ mất nhan sắc, cầu Thái hậu ban Tuyết liên"}}return {s:v,r:"lo giữ nhan sắc, mời thái y"}}});
 /* ---- j10 / j25: a faction leader acts from the faction's grudge or its need for an ally ---- */
 function g2bFacFoe(f,l){const M=facMembers(f);const B=npwB().g2b.joint;const E=consorts().filter(x=>!M.includes(x)&&M.reduce((s,m)=>s+oan(m,x),0)/M.length>=B.min).filter(x=>!sameHouse(l,x));
  const t=npwPick(E,x=>M.reduce((s,m)=>s+oan(m,x),0));return t?{t,g:M.reduce((s,m)=>s+oan(m,t),0)/M.length}:null}
