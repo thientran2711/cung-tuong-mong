@@ -99,3 +99,17 @@ Fix asked (one rule, foreman picks the meaning):
  (a) give the servant life a real way home in homeWay (her palace = srvMisHome / «home», same walk + spill rule as consorts), or
  (b) hide #k3room (and every homeWay reader) whenever homeWay() is null AND she is away (generalise homeUnplaced to «no way home»).
  Check the Kính sự / kc home-road life (mode «kc») the same way. psync-header (or a home-way test) must cover placed-away for srv (+kc) on both sizes.
+
+## RE-REVIEW 12/02 — review/f-psync-2 07730463 (r2: one gate homeNoWay) — FAIL (1 small item)
+FF of LIVE (merge-base check true). psync-header.js on the branch: ALL PASS, 24 ok (STATIC 0).
+Gate check (probe vp4/vp6, Fold 755x1000 one-page view + iPad 1180x820; placed cung nữ at Nội vụ phủ = no way home; consort control):
+| Case | #k3room | tap result |
+|---|---|---|
+| iPad, placed cnv away, room page or any tab | hidden | — |
+| Fold, placed cnv away, on her room/place page | hidden | — |
+| Fold, placed cnv away, tab Hậu cung (staff) / Ân oán (rv) | shown «Về phòng» (no «· N khắc») | panel hides, place page (stage) back = real navigation ✔ (F's condition met) |
+| **Fold, placed cnv away, tab Dư đồ (go)** | **shown «Về phòng»** | **panel (map) stays, stage stays hidden, tab stays «go»: only the plaque vanishes = nothing visible happens ✘** |
+| Fold, consort at home, tab Dư đồ | hidden (LIVE rule) | — |
+| unplaced cnv (both sizes) | hidden always | — |
+FAIL (law 3, F c5's own condition «FAIL it if it … does nothing»): on the Dư đồ tab k3Home() does not bring the room page back (map tab keeps the panel), so the no-way plaque there is a dead button. Fix: show the no-way plaque only where k3Home really changes the screen — exclude the map tab (same as the consort-at-home rule), or make k3Home leave the map tab; add Fold «placed-away + Dư đồ tab → plaque hidden or tap shows the stage» to psync-header.
+UI-tour (touched frame = top bar plaque) deferred to the PASS round. Context of this seat ≈ 36 % (rollover 44 %).
