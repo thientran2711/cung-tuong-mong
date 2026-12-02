@@ -141,3 +141,8 @@ Object.assign(BAL.eff.j68f,{fishSwapBac:-10,fishSwapSuc:2/* poisonedFish «Thay 
    clearSpend / clearTrace / clearEv = defence odds: «Trình chứng cứ» bonus, traced planter, per piece on a lost-item case (typed 25 / 15 / 10);
    wdConfessBand = an NPC confesses when her best defence odds are below BAL.odds.cut[this] (Hiểm or worse); wdFrameSev = the cleared framer's punishment. */
 Object.assign(BAL.eff.j92,{wdNtSev:2,warnMat:6,warnWatch:15,clearSpend:25,clearTrace:15,clearEv:10,wdConfessBand:1,wdFrameSev:2});
+/* E2-J92-PARITY-2 (law 4 / law 11, RV-E2-66 #4; values = the typed ones, no balance change): wdNtFind + eyes·wdNtFindMat = «Sai người tìm / sửa» odds for a lost ngự tứ (her card + an NPC's road);
+   wdFindDue = when a failed search comes out (wk + [0] + R([1])); wdAccuseSev = punishment level of a quốc-tang «hặc» that lands; wdFrameDue = her warning stage before a plant is cried (wk + [0] + R([1]));
+   wdGuessWit = below this wit an observer only guesses her rank fit; wdFrameItemPr = least price of an own piece used to frame; wdMindMalice = malice that puts giá họa in an NPC mind menu;
+   vpW = an NPC's «hặc sai phẩm» pull (ghen line, base + hostility/host + ghen/ghenDiv); sellLoy = sell % from the agent's loyalty (dflt with no agent, (loyal − base)/div). */
+Object.assign(BAL.eff.j92,{wdNtFind:50,wdNtFindMat:5,wdFindDue:[3,4],wdAccuseSev:2,wdFrameDue:[1,2],wdGuessWit:35,wdFrameItemPr:30,wdMindMalice:50,vpW:{ghen:70,base:.4,host:100,ghenDiv:150},sellLoy:{dflt:50,base:40,div:3}});
