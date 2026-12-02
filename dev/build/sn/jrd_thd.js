@@ -214,7 +214,7 @@ SNADD({
 "Nhờ hắn đưa {n1} vào thành":"Nhờ đưa vào thành",
 "Nhờ học sĩ Hàn lâm giảng câu ấy":"Nhờ học sĩ giảng",
 "Nhờ học trò của cha chép":"Nhờ học trò chép",
-"Nhờ một Ngự sử xin cho chủ sự ấy hồi tị":"Xin Ngự sử hồi tị",
+"Nhờ một Ngự sử xin cho chủ sự ấy hồi tị":"Ngự sử hồi tị",
 "Nhờ người dò kẻ đốt":"Nhờ dò kẻ đốt",
 "Nhờ sĩ lâm dâng sớ xin tha":"Nhờ sĩ lâm dâng",
 "Nhờ {dad} viết thư giải nghĩa":"Nhờ viết giải nghĩa",
