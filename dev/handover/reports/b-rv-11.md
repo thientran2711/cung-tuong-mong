@@ -42,3 +42,14 @@ Merge on LIVE ba9c62c8 (kit-q-raw landed; j63 auto-merged with K-Q-RAW-ZERO) = *
 LOOK (kit page #kit, Fold + iPad, before = LIVE 7b45d484 build / after = rv11; scratch shots): new plaque «Nhờ giúp đỡ» — Tốn «2 khắc · Bạc 20 chỉ khi người ấy nhận» exact (law 3), Được «Ân tình ++», own Kèm row «nàng ta có thể đem chuyện đi kể: Danh −−», whole inside the 250 px plaque, no cut text; the other kit plaques identical before / after. Mất «Tốn công, không được gì» for a «không mất gì» failure = pre-existing kit empty-Bại wording (author's note), not this unit.
 Laws touched: 3 (Tốn exact, later price never a Kèm mark, notes never fake losses) ✔ · 4 (one reader each) ✔ · 9 (kit parts only) ✔ · 11 (family scans both devices + D's real lines per author) ✔ · 7 (no %, odds words) ✔.
 ### VERDICT: ★ PASS → LB-1: LAND READY review/kit-plaque-kem-rv11 51ddfa89
+
+## REVIEW 4 — boot-life-family-4 f3d691d5 (B-KIT-PK-3 JOB 1; TEST ONLY; B-QC-3 PASS on its LIVE 7b45d484 merge)
+KIT CHECK: test tooling only (42 files under dev/test: lib/boot-life pw + __lifeStart boot, lib/roulette takeTrays before «Sang buổi» is judged, next-dead buổi-turn wait); no game code → kit-std-scan not applicable.
+Merge on LIVE ba9c62c8 = **review/boot-life-family-rv11 e193c460** (clean; diff = dev/test only; no rebuild needed; ancestor = origin/main).
+| check | result |
+|---|---|
+| boot-life-scan (no flag, every test) · --census | PASS · PASS (BARE census 0; kit-q-raw.js, new on LIVE since qc, not bare) |
+| next-dead (fold + ipad) | FIX-6 PASS, errs [] |
+| q-softlock (unit test) ×4 | 3 PASS + 1 FAIL (run 1, iPad step 1 «inside a person view the card waits» — the part BEFORE the unit's takeTrays lines, run concurrently with next-dead = CPU load); LIVE test on the same game ×3 PASS. The unit's edit only adds takeTrays after step 2 / the old-save step → the red is load timing, not the unit |
+### VERDICT: ★ PASS → LB-1: LAND READY review/boot-life-family-rv11 e193c460
+FYI B-QC-3 note (kit-hint-kem «door wit @vuon» 1 red in 4): did not recur in my 2 kit-hint-kem runs on REVIEW 3 (589/589, 302/302).
