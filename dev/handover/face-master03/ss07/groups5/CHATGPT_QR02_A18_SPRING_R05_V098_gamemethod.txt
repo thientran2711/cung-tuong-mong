@@ -1,13 +1,17 @@
+IMAGES TO ATTACH WITH THIS PROMPT (exactly two, in this order):
+IMAGE1 = M09_anh_mau.png (the style sample girl: drawing style, skin and light ONLY)
+IMAGE2 = ANH2_QuyenRu_s16.png (Quyến rũ s16: this woman's face ONLY)
+
 PROMPT ID: CTC-STD-QR02-A18-SPRING-R05-V098-8H
 CHARACTER: QR02; FAMILY: Alluring; SEASON: Spring; RANK: Fei / Consort, 5/8; AGE: 18.
 
-FRESH GENERATION: create one new image from this complete text; never edit an old render. IMAGE1 (the style sample girl) supplies only drawing style, painted skin and soft neutral light, never her face, anatomy, hairstyle, pose, outfit, book or palette.
+FRESH GENERATION: create one new image from this complete text; never edit an old render. IMAGE1 (the style sample girl, M09_anh_mau.png) supplies only drawing style, painted skin and soft neutral light, never her face, anatomy, hairstyle, pose, outfit, book or palette.
 
 ANATOMY:
 Natural graceful adult proportions, about EIGHT anatomical head units from skull crown to soles. Judge actual skull/face-to-body balance separately from the bun and ornaments; never shrink the bun instead of the head. A healthy slender feminine body with natural shoulders, waist and hips, never skinny, pinched, frail or bony; ordinary neck, coherent ribcage/pelvis and proportional limbs. Rank changes neither the body frame nor age. Exactly two connected arms and two hands.
 
 INDIVIDUAL FACE / IDENTITY:
-A long rounded diamond face with high soft cheeks and a softly tapered jaw. Medium-wide-set amber-brown eyes have elongated outer contours and clear inner corners. Medium-thick brows, a softly convex nose bridge and a small full-lipped mouth make her distinct. Keep one tiny distinctive beauty mark just beside the right outer eye corner. Its location is fixed for this identity at all five ages. No mark near the nose, mouth or ear. Keep this same individual feature arrangement at every rank and season. Never copy SS07 or another woman. No second reference is required; identity is specified by this individual text fingerprint.
+TWO REFERENCES: IMAGE2 (this woman, ANH2_QuyenRu_s16.png) supplies only her face structure: face shape, eyes, nose, lips and brows, rendered with soft, smooth, healthily full cheeks (never hollow, gaunt or bony) and the requested AGE; never copy its smile or expression, hair, outfit, colours, pose or held object. Her face: a soft HEART-OVAL face with smooth full cheeks and a delicate rounded chin, PEACH-BLOSSOM eyes (đào hoa nhãn): large glossy, liquid-bright almond eyes with long sweeping upper lashes whose outer corners curve softly UP, long curled lashes, fully open and bright, slender softly curved brows, a small fine nose, FULL plump glossy lips with a soft rose tint and a soft curved bow, closed, ONE tiny beauty mark (a single small dark dot) just below the outer corner of her LEFT eye, the only mark on her face.
 Both eyes look at the viewer together, irises aligned and clearly visible. Mouth FULLY CLOSED: both lips touch along one continuous seam, NO teeth, white slit or dark opening. Keep only this identity's existing marks; no automatic forehead mark, new mole or cosmetics. Soften cheek/jaw painted transitions, never hollow or gaunt, without changing the individual geometry or flattening personality.
 
 AGE READABILITY:
