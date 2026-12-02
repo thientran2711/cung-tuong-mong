@@ -88,3 +88,4 @@ F-RV17 advisory (law 6 + 3), added by F c7: pzNang now uses the antidote she OWN
 
 ## Commits
 07beadc6 (kiet / sgAcc / vlget / illness door / NPC rash + test) · e2bc41be (illness door one road + tests overwritten) · a2299a71 (owned antidote first) = HEAD
+- F-LAW2-FAM2 QC line (perf): quickcheck.js ×5 vs LIVE 3ca8c801: open 2706 ms, old save ok, medians new/live render 361/349, tab 556/500, buổi 2884/2547, tasks>200ms 53/60 → only the longTaskMaxMs ceiling 5596 > 5000 (the single-worst-task ceiling that flaked for F-RV17 and F-LAW2-CURE too). Core gates this run: G1–G3 PASS; G4 only 90-button-crawl «vacuous home, room not crawled» (0 sure faults); coop, look-family, next-dead, press-keep, q-softlock PASS.
