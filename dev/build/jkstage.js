@@ -149,6 +149,13 @@ function kstgPlace(dl){try{if(!dl||!dl.classList.contains("kstage"))return;const
   const top=fy+ob.t*fh;el.style.setProperty("--tagy",Math.max(T0+16-fy,Math.round(ob.t*fh-2))+"px");faceBot=Math.max(faceBot,Math.round(top+K.faceK*fh*(ob.b-ob.t)));
   if(side<0)midL=Math.max(midL,Math.round(fx+ob.r*fw)+6);else midR=Math.min(midR,Math.round(fx+ob.l*fw)-6)};
  const pm=mb.querySelector(".kpmain");const fm=document.documentElement.dataset.kstfold||K.fold;
+ /* K-FIG-FLIP (keeper 21, UI tour hand-q72 Fold: the Việc nhờ asker's name + head under the talk box): the dialogue asker of a person frame
+    (kdper column .kpsubj.kes > figure.kesf, sized by kitDpFit — never by the stage) counts as the LEFT speaker here too: the speech / talk box keeps
+    clear of his face + name (Fold: under them; iPad: beside them), the same rule as a stage figure (faceBot / midL). */
+ if(!sp){try{const D=dl.getBoundingClientRect();[...mb.querySelectorAll(".kpsubj.kes>figure.kesf:not(.kesno)")].forEach(f=>{const im=f.querySelector("img.kesimg");if(!im||!im.naturalWidth||!f.getClientRects().length||getComputedStyle(f).visibility==="hidden")return;const r=im.getBoundingClientRect();if(r.width<8||r.height<8)return;const ob=kstgOb(im)||{l:.08,r:.92,t:.02,b:1};
+  const top=r.top-D.top+ob.t*r.height,ph=(ob.b-ob.t)*r.height;faceBot=Math.max(faceBot,Math.round(top+K.faceK*ph));midL=Math.max(midL,Math.round(r.left-D.left+ob.r*r.width)+6);
+  const cp=mb.querySelector(".kpsubj.kes>.kpsn")||f.querySelector(".kpsn");if(cp&&cp.getClientRects().length){const q=cp.getBoundingClientRect();if(q.right-D.left<W/2)midL=Math.max(midL,Math.round(q.right-D.left)+6);faceBot=Math.max(faceBot,Math.round(q.bottom-D.top))}})}catch(e){}}
+ dl.__kstAsk=faceBot+","+midL;
  try{const nm=e=>((e&&e.textContent)||"").replace(/\s+/g," ").trim();const tags=[sp,me].map(f=>nm(f&&f.querySelector(".kt3"))).filter(Boolean);if(pm)pm.querySelectorAll(":scope>.faces>figure").forEach(f=>{const t=nm(f.querySelector("figcaption"))||nm(f);f.classList.toggle("kstg-dup",!!t&&tags.some(x=>x===t||x.replace(/\s/g,"")===t.replace(/\s/g,"")))})}catch(e){}
  const box=(bx,by,bw,bh)=>{pm.style.setProperty("--bx",bx+"px");pm.style.setProperty("--by",by+"px");pm.style.setProperty("--bw",bw+"px");pm.style.setProperty("--bh",bh+"px");dl.__kstBox={bx,by,bw,bh}};
  /* one page, «top»: the slim band goes first under the plaque; the figures stand from under it to the hand (their faces never under the band) */

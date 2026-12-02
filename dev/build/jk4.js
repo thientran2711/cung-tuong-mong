@@ -720,7 +720,7 @@ function kitFestKey(m){try{if(typeof FEST!=="object")return"";const pp=m.pp||{};
    leave the options list less than ~280 px, about two rows (a tiny scroll box, rows cut in half) scrolls its WHOLE right column as one list (picture, text, then the long option
    rows, nothing cut); the person stays pinned on the left (sticky). Otherwise the §32.5 rule stands (text fixed, only the options scroll). Class `kdpall`. */
 function kitDpAll(){try{const o=kitDpOn();if(!o||!o.d.classList.contains("kdper"))return;const {d,mb}=o;const op=mb.querySelector(":scope > .opts");if(!op)return;
- d.classList.remove("kdpall");const tiny=op.scrollHeight>op.clientHeight+2&&op.clientHeight<280;if(tiny){d.classList.add("kdpall");if(!d.__kdpTop){d.__kdpTop=1;mb.scrollTop=0}}mb.style.setProperty("--kdpmbh",mb.clientHeight+"px")}catch(e){}}
+ d.classList.remove("kdpall");const tiny=op.scrollHeight>op.clientHeight+2&&op.clientHeight<280;/* K-FIG-FLIP (keeper 21): a figure column with NO height of its own (a stage dialog whose hand / talk box leave the grid rows empty: col 0 px) gave kitDpFit nothing to size (H<80 → the kitEsFit size stayed: the asker 367 px instead of 417 px, by timing) → it takes the kdpall column (= #mb height) too, ONE size every time */const flat=!tiny&&o.col&&o.col.clientHeight<80&&mb.clientHeight>=80;if(tiny||flat){d.classList.add("kdpall");if(!d.__kdpTop){d.__kdpTop=1;mb.scrollTop=0}}mb.style.setProperty("--kdpmbh",mb.clientHeight+"px")}catch(e){}}
 window.kitDpAll=kitDpAll;
 function kitDpNat(d,mb,col){try{const cs=e=>getComputedStyle(e);const items=[...mb.querySelectorAll(":scope > *, :scope > .kpb > *")].filter(e=>e!==col&&e.offsetParent&&cs(e).display!=="contents"&&cs(e).gridColumnStart==="2");
  let sum=0;items.forEach(e=>{const c=cs(e);let h=e.offsetHeight;if(e.classList.contains("kpmain")&&e.scrollHeight>e.clientHeight+1)h=e.scrollHeight+(e.offsetHeight-e.clientHeight);/* KIT 32.7d: a scrolling text side counts its full text */if(e.classList.contains("opts")){const K=[...e.children].filter(x=>x.offsetParent);if(K.length){const t=e.getBoundingClientRect().top;h=Math.max(...K.map(x=>x.getBoundingClientRect().bottom))-t+e.scrollTop+parseFloat(c.paddingBottom||0)}}
@@ -729,7 +729,9 @@ function kitDpNat(d,mb,col){try{const cs=e=>getComputedStyle(e);const items=[...
  return d.offsetHeight-mb.offsetHeight+sum}catch(e){return d.scrollHeight}}
 (function(){const f0=kitDpFit;kitDpFit=function(){const r=f0.apply(this,arguments);try{const o=kitDpOn(),d=o&&o.d,a0=d&&d.classList.contains("kdpall"),h0=o&&o.col.clientHeight;kitDpAll();
  /* 32.2b: kdpall (whole right column scrolls, figure column = #mb height) changes the column box → lay the people out again so the gaps stay equal */
- if(d&&(d.classList.contains("kdpall")!==a0||o.col.clientHeight!==h0))f0.apply(this,arguments)}catch(e){}return r};window.kitDpFit=kitDpFit})();
+ if(d&&(d.classList.contains("kdpall")!==a0||o.col.clientHeight!==h0))f0.apply(this,arguments);
+ /* K-FIG-FLIP (keeper 21): a stage frame places its speech / talk box clear of the asker's face + name (kstgPlace reads this figure) → once the figure moved, the stage lays out again */
+ if(d&&d.classList.contains("kstage")&&typeof kstgPlace==="function"){const im=o.col.querySelector(":scope>figure.kesf:not(.kesno) img.kesimg");const q=im&&im.getBoundingClientRect();const sg=q?[q.left,q.top,q.width,q.height].map(Math.round).join(","):"";if(sg!==d.__kdpStg){d.__kdpStg=sg;kstgPlace(d);if(typeof kstgReplate==="function")kstgReplate(d)}}}catch(e){}return r};window.kitDpFit=kitDpFit})();
 (function(){const st=document.createElement("style");st.id="kit-dp-all";st.textContent=`
 html body #modal .dlg.kdper.kdpall>#mb{overflow-y:auto!important;overscroll-behavior:contain;grid-template-rows:max-content max-content!important;align-content:start}
 html body #modal .dlg.kdper.kdpall>#mb>.kpb>.kpsubj.kes{position:sticky!important;top:0;align-self:start;grid-row:1/-1;height:var(--kdpmbh,100%)!important}

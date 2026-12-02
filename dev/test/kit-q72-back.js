@@ -3,6 +3,7 @@
    For EVERY dealt card: R1 a rolled card (its source has «thành:» / an odds word, or its face shows Thành) shows Thành AND Bại on the FRONT;
    R2 a REAL tap turns it and the BACK (.khplate) shows Thành AND Bại too; R3 «Nhận lời» is always rolled (it can fail);
    K1/K2 the turned card covers no person FACE / NAME (lib/flip-measure, incl. the dialogue asker figure.kesf img.kesimg + figcaption).
+   F1/F2 (K-FIG-FLIP) the dialogue asker stands at ONE size (a fresh kitDpFit keeps it ±1 px) and his face + name tag lie under nothing (talk box, plaque, card).
    usage: node dev/test/kit-q72-back.js <index.html>   (SEEDS=a,b,…; SHOTS=<dir outside git>)   exit 1 on a FAIL */
 const {chromium}=require('playwright');const fs=require('fs');const {MEASURE}=require('./lib/flip-measure');const [,,SRC]=process.argv;
 const SEEDS=(process.env.SEEDS||'11,23,37,41,59,73,89,97,101,113,127,131,149,157')/* 14 seeds (B-RV-11 REVIEW 5: 8 seeds reached only 4/5 lives on LIVE b11f392e) */.split(',').map(Number);const NEED=+(process.env.NEED||6);/* lives with a real ask needed per device */
@@ -28,6 +29,13 @@ const ROWS=([sel,all])=>[...document.querySelectorAll(sel)].map(k=>[...k.querySe
   const asker=await p.evaluate(()=>[...document.querySelectorAll('#modal figure.kesf>figcaption')].map(e=>e.textContent.trim()).join('+').slice(0,30)).catch(()=>'');
   if(Array.isArray(fr))for(const c of fr){c.Ld=(await p.evaluate(ROWS,[`#modal .opts.khand>button.kopt[data-kq72i="${c.i}"] .kb`,1]))[0]||[];c.L=c.Ld.map(x=>x.l)}
   if(!Array.isArray(fr)){R.push({dev,sd,who,FAIL:true,why:'no hand dealt '+(fr||'')});return}
+  /* F1/F2 (K-FIG-FLIP, keeper 21): the dialogue asker of a person frame (kdper .kpsubj.kes > figure.kesf) stands at ONE size (a fresh kitDpFit leaves it unchanged ±1 px: no stale kitEsFit size by timing)
+     and his NAME tag + FACE are not under anything (talk / speech box, title plaque, a card): elementFromPoint at the name centre and at the face lands on the asker himself */
+  {const fg=await p.evaluate(()=>{const im=document.querySelector('#modal .dlg.kdper .kpsubj.kes>figure.kesf:not(.kesno) img.kesimg');if(!im||!im.getClientRects().length)return null;const r0=im.getBoundingClientRect();try{kitDpFit()}catch(e){}const r1=im.getBoundingClientRect();
+     const ob=(typeof kscnOpaque==='function'&&kscnOpaque(im))||{l:.1,r:.9,t:0,b:1};const fx=r1.left+(ob.l+ob.r)/2*r1.width,fy=r1.top+(ob.t+.06*(ob.b-ob.t))*r1.height;const fc=im.closest('figure');const cap=document.querySelector('#modal .kpsubj.kes>.kpsn')||fc.querySelector('.kpsn');
+     const who=(x,y)=>{const e=document.elementFromPoint(x,y);return !e?'nothing':(fc.contains(e)||(cap&&cap.contains(e)))?'':String(e.className||e.tagName).slice(0,40)};let cr=null,cw='';if(cap&&cap.getClientRects().length){const q=cap.getBoundingClientRect();cr=[q.left,q.top,q.right,q.bottom].map(Math.round);cw=who(q.left+q.width/2,q.top+q.height/2)}
+     return {h0:Math.round(r0.height),h1:Math.round(r1.height),w:Math.round(r1.width),face:who(fx,fy),cap:cr,capOn:cw,nm:cap?cap.textContent.trim().slice(0,24):''}});
+   if(fg){const o={dev,sd,who:who+' '+asker,card:'(asker figure)',front:'',back:'',C:`${fg.w}x${fg.h1}`,K1:0,K2:0,bad:[]};if(Math.abs(fg.h1-fg.h0)>1)o.bad.push(`F1 asker size not stable ${fg.h0} → ${fg.h1} after a fresh kitDpFit`);if(fg.face)o.bad.push(`F2 asker face under ${fg.face}`);if(!fg.cap)o.bad.push('F2 asker has no visible name tag');else if(fg.capOn)o.bad.push(`F2 asker name «${fg.nm}» under ${fg.capOn}`);o.FAIL=o.bad.length>0;R.push(o)}}
   for(const c of fr){const rolled=c.src||c.L.includes('Thành');const o={dev,sd,who:who+' '+asker,card:c.n,front:c.L.join('/'),back:'',K1:0,K2:0,bad:[]};
    if(rolled&&!(c.L.includes('Thành')&&c.L.includes('Bại')))o.bad.push('R1 front lacks Thành/Bại');
    if(/Nhận lời/.test(c.n)&&!rolled)o.bad.push('R3 «Nhận lời» not rolled');
