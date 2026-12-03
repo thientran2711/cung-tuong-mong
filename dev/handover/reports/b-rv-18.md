@@ -94,3 +94,8 @@ Sorted-line md5 cannot hold (KPPB edits lines union's K-ACT-ART-ALL added) → 3
 - both changed: j79.js, jk4.js, KIT.md, jkpp.js, kit-person-panel.js — every line added by union AND by KPPB present in lb1-71 (0 missing) ✔; KIT_REQUESTS.md — 1 union line absent = the old r1 status line «BUILT (review/kit-act-art-kppb 1b071758 …)», replaced IN PLACE by r6's status (law 14) ✔; ACTS.json = LIVE + exactly 7 keys (Rời phe, Bán đứng, Xin vào phe, Chăm thú nuôi, Cho thú theo hầu, Tìm gặp → den-gap, Ghé cung → den-tham), every key of both sides as in lb1-71 ✔.
 - removed: dev/test/kit-wear-row.js only (union's, retired on purpose) ✔ · built index.html == assemble ✔ · FF of LIVE 32d2c3f5 ✔.
 → RV PASS of union (B) and KPPB r6 both carry to lb1-71. Perf of the combination: QC-4b. LAND STEP stays: CDN img/ACTS.json push.
+
+## CARRY CHECK 5 (~04:55Z) — LIVE 32d2c3f5 (= a2299a71 + lb1-60 test files)
+Source delta md5 over 32d2c3f5 = the carried restack's over a2299a71; all FF of 32d2c3f5; built index.html byte-identical to the a2299a71 restack:
+lb1-72 ca16970d = lb1-61 union (B) d0884769 (rm kit-wear-row = union's) · lb1-73 ac17ed8d = lb1-62 coop stack db2df195 · lb1-74 4ae74bce = lb1-68 K-CARD-KEEP d47773a2 · lb1-75 aeec9eaa = lb1-69 ladder + end-fit PAIR c22b50a2 · lb1-76 0a9400a8 = lb1-71 union (B) + KPPB r6 9d2e2d80 (rm kit-wear-row).
+→ RV verdicts carry; land waits only each unit's perf line (QC / PK-8) as before.
