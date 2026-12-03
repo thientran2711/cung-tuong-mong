@@ -1388,3 +1388,5 @@ F-ONECORE-4 (RASH/FXF + BBAC load order + twin bounds j65/jlogsync evidence + fi
 F-LAW2-CHAIN (law 2 no-chains sweep: night2 Thì thầm nặng, pmPick→pmStake, tsmend→tsgift, giftpick, giftto, pgpick, ge→ge2, story progressions — owner check per item; + jveil VL numbers → BAL) | review/f-law2-chain | session_01UV1Szm6e4pPvrAKPhaYK7W | RUNNING | 03/12 01:55Z (FOREMAN F c7)
 F-LAW2-GIFT (gift picker family one tap + tsmend tiers) | review/f-law2-gift | session_01UV1SziUbqf6UFFTGsnAuxF | RUNNING | 03/12 02:45Z (FOREMAN F c7)
 FOREMAN F = session_01UV1SzjMSkfVkFscCd7q9j1 (ROOT 11, depth 0; c8 session_01UV1SzkqGqnmPsrUDCBqepu stops) | RUNNING | 03/12 02:42Z
+F-RV17 review f-onecore-4 | review/f-onecore-4 | session_01UV1SziNcR5Zz7yYVSLUFni | RUNNING | 03/12 02:57Z (FOREMAN F ROOT 11)
+F-ONECORE-5 (content tables batch 2 → BAL.tbl) | review/f-onecore-5 | session_01UV1SzkdJGNToMrPA7t98iU | RUNNING | 03/12 02:57Z (FOREMAN F ROOT 11)
