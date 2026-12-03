@@ -1,6 +1,6 @@
 /* ================= j53 TÀI HỌC HOÀNG TỰ: Văn · Võ · Đức theo mẹ và cha, Thượng thư phòng, thầy dạy, khảo hạch; lập hiền (cùng một luật cho mọi người mẹ) ================= */
 /* tv Văn, tw Võ, td Đức (số thực, hiện làm tròn); tal = trung bình (giữ cho mã cũ); _t = tal lần đồng bộ trước */
-const KT={v:[.15,.3,.5,.75],d:[.1,.18,.27,.38],wm:[.25,.8],wf:[0,.7],fee:[0,4,12,25],feeFav:8,feeVo:10,cap:125,nat:.05,cool:2,exc:8,poor:-10,prep:8,prepC:15,favO:35};
+Object.assign(BAL.tbl,{KT:{v:[.15,.3,.5,.75],d:[.1,.18,.27,.38],wm:[.25,.8],wf:[0,.7],fee:[0,4,12,25],feeFav:8,feeVo:10,cap:125,nat:.05,cool:2,exc:8,poor:-10,prep:8,prepC:15,favO:35}});const KT=BAL.tbl.KT;
 const TUT=["Học chung","Thầy đồ","Hàn lâm biên tu","Đại học sĩ"];
 const TUTD=["lớp chung của Thượng thư phòng","thầy đồ","một Hàn lâm biên tu","Đại học sĩ, bậc danh sư trong triều,"];
 /* nết học: ẩn, mỗi nết có mặt lợi và mặt hại; lộ ra khi thầy tâu, khi khảo hạch hay khi mẹ tự dạy */
@@ -92,7 +92,7 @@ function ktSea(){return Math.floor((S.turn||0)/3)}/* mỗi mùa (3 tháng) mẹ 
 function ktTeachG(k,p,f){const st=f==="tv"?(p.tai||0):(p.duc||0);return Math.round((.8+cl(st,0,100)/60)*Math.max(0,1-k[f]/KT.cap)*ktD(k).m*tcMul(k)*10)/10}
 function ktG(g){return String(g).replace(".",",")}
 function ktTeach(k,p,f){ktSync(k);const g=ktTeachG(k,p,f);k[f]=cl(k[f]+g,0,100);k[f==="tv"?"mtv":"mtd"]=ktSea();ktTal(k);return g}
-const KTPT={"Ân cần":[.35,.55,.3],"Khiêm nhường":[.35,.55,.35],"Tham vọng":[.45,.3,.6],"Kiêu ngạo":[.3,.25,.5],"Xảo quyệt":[.4,.15,.5],"Kín đáo":[.35,.3,.4]};
+Object.assign(BAL.tbl,{KTPT:{"Ân cần":[.35,.55,.3],"Khiêm nhường":[.35,.55,.35],"Tham vọng":[.45,.3,.6],"Kiêu ngạo":[.3,.25,.5],"Xảo quyệt":[.4,.15,.5],"Kín đáo":[.35,.3,.4]}});const KTPT=BAL.tbl.KTPT;
 function ktPT(v){return tv(KTPT,v)||[.35,.35,.4]}
 /* NPC chọn thầy theo tính nết và hầu bao (người cũng có khi chọn sai) */
 function ktNpcTutor(k,v){if(!ktLive(v))return;const TB=BAL.ag.why.g2b.tier,ideal=nv(v,"tutorWant")+(ktHien(k)>=TB.hien?1:0);let want=npwPick([0,1,2,3],x=>TB.base-Math.abs(x-ideal)*TB.step)||0;/* npc-purpose G2: the master her nature and the child's promise ask for (near-best: she may misjudge by one) */
@@ -128,7 +128,7 @@ function ktEdge(k,E,prep){return ktDom(k,E)-ktExp(k.age)+(prep?KT.prep:0)+(E.f.t
 function ktPEx(d){return cl(Math.round((21-KT.exc+d)/41*100),0,100)}function ktPPoor(d){return cl(Math.round((21+KT.poor-d)/41*100),0,100)}
 function ktOdds(k,E,prep){return oddsCl(ktPEx(ktEdge(k,E,prep)))}
 function ktList(E){return allKids().filter(([k])=>ktEl(k,E))}
-const KTG={ex:{fond:6,sung:3,danh:2},top:{fond:3,sung:2,danh:2},ok:{fond:1},poor:{fond:-3,danh:-1},skip:{fond:-2}};
+Object.assign(BAL.tbl,{KTG:{ex:{fond:6,sung:3,danh:2},top:{fond:3,sung:2,danh:2},ok:{fond:1},poor:{fond:-3,danh:-1},skip:{fond:-2}}});const KTG=BAL.tbl.KTG;
 function ktGain(){return `con xuất sắc: Hoàng thượng thương con +${KTG.ex.fond}, ${sgStat(KTG.ex.sung)}, Danh +${KTG.ex.danh} (đứng đầu thêm thương +${KTG.top.fond}, ${sgStat(KTG.top.sung)}, Danh +${KTG.top.danh})`}
 function ktLoss(){return `con thi kém: Hoàng thượng thương con ${KTG.poor.fond}, Danh ${KTG.poor.danh}`}
 PEND.kt53=pp=>{const E=KTE[pp.e];if(!E||!S)return null;const L=ktList(E);const mine=L.filter(([,v])=>!v).map(([k])=>k).filter(k=>k.hp>=35);if(!mine.length)return null;

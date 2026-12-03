@@ -11,7 +11,7 @@
    the time part through mgPace (ONE CORE, law 4; harder as she climbs, law 5). Score road unchanged: raw 0..10 → mgGrade(raw, kind) with BAL.mgTier.kG.
    No words in play (OD 20/11 ~05:10Z): every cue is a picture; signs only (★ ✗ ✓). Pictures: crArt draws the painted sprite when Foreman C has delivered it
    (name listed in CR_HAVE), else the canvas stand-in and the name is recorded once in CTM_MISSING_PICS (kitPhNote "mg") = the «tạm» marker of the kit. */
-const CRAFT={speed:1};/* tests only: CRAFT.speed > 1 runs the craft boards' clocks faster (crNow); the game never changes it */
+Object.assign(BAL.tbl,{CRAFT:{speed:1}});const CRAFT=BAL.tbl.CRAFT;/* tests only: CRAFT.speed > 1 runs the craft boards' clocks faster (crNow); the game never changes it */
 const CR_B={r:null,g:0,s:1};/* the craft clock: continuous when CRAFT.speed changes (tests only) */
 function crNow(){const n=performance.now();if(CR_B.r==null){CR_B.r=n;CR_B.g=n;CR_B.s=CRAFT.speed}if(CRAFT.speed!==CR_B.s){CR_B.g+=(n-CR_B.r)*CR_B.s;CR_B.r=n;CR_B.s=CRAFT.speed}return CR_B.g+(n-CR_B.r)*CR_B.s}
 /* register an engine; switch the kind to it from KG82_CRAFT (rules text, move picture, lesson label) */

@@ -139,6 +139,30 @@ for(const f of ORDER){const src=fs.readFileSync(path.join(B,f),'utf8');const J=j
  const M=maskBal(J);let m;LIT.lastIndex=0;while((m=LIT.exec(J))){const v=m[0].replace(/\s+/g,'');if(M.slice(m.index,m.index+m[0].length).trim()==='')balLits.set(v,f);else outLits.push([f,v])}}
 for(const n in topFns)if(topFns[n].length>1&&!SHADOW_OK.has(n))fail.push(`function ${n} is defined at the top level of ${topFns[n].join(' + ')}: the later copy replaces the earlier — keep ONE (second copy = second table)`);
 for(const [f,v] of outLits)if(balLits.has(v)&&!/^\[(?:0,)*0\]$|^\[(?:1,)*1\]$/.test(v))fail.push(`${f}: typed table ${v.slice(0,70)} is a copy of the one in BAL (${balLits.get(v)}): read the BAL key`);
+/* 6. PRIVATE RULE TABLES (F-ONECORE-3, MAIN 222 / main-audit-1 part 3.2): a module may not type its own numeric rule table outside BAL.
+   Seen: every `const NAME={…}` / `const NAME=[…]` with an ALL-CAPS name, at any depth, whose literal is pure data (numbers, true / false /
+   null, keys; no string value, no code) and holds a non-zero number. Such a table lives in BAL.tbl (the module writes
+   Object.assign(BAL.tbl,{NAME:{…}}) — a rulebook body — and keeps const NAME=BAL.tbl.NAME). The tables below are NOT rules and stay
+   where they are, each with its reason; a NEW one fails until it is moved (or, if truly not a rule, listed here by the reviewer). */
+const TBL_KEEP=(()=>{const o={};const add=(why,list)=>list.split(/\s+/).filter(Boolean).forEach(k=>o[k]=why);
+ add('timing (ms / retry), not a game rule','jcdn.js:MRETRY jcdn.js:RETRY j11.js:VIB j38.js:VD j59.js:J59SW jfxkit.js:KFK_FIG jfxkit.js:KFK_EO jmapz.js:KIT_MAPWAIT jrank.js:RK_HOLD jtd.js:TD_MOOD');
+ add('layout / art / colour / sound geometry','jkit.js:KIT_SLOTS j73.js:KIDBANDS j73.js:KIDH jmgpool.js:ROT jmgpool.js:MGP_ES jmgpool.js:MAN jmgpool.js:MGP_LAYLE jmgpool.js:MGP_PAL jmgpool_b.js:MGP_DAN_PH j79.js:KIT_DAYT j79.js:KIT_ODFIT j82.js:KG82_FIT jcraft_theu.js:CRT_PCS jcraft_ve.js:K91VE_SZ jnwp.js:NW_MARK jpal.js:PAL_PLAN jnwq.js:NWQ_LAY jnwq.js:NWQ_SPLIT jmen.js:MEN_NT jload.js:KIT_SILBB jfxkit.js:KFK_LIGHT jtoil.js:TOIL_MIR jtoil.js:TOIL_LOOKS jtoil.js:BLP jtoil.js:TOIL_PLATE jne.js:FOC jne.js:ATL jmcal.js:KIT_DESKCAL jsfx.js:SFXL jsfx.js:RATE jopic.js:KIT_OPT jopic.js:KIT_OPT_NARROW jbuoi.js:BTR_POS jbuoi.js:BTR_ICON jksize.js:KIT_PIC_SUBJ jk3.js:KIT_RCOL jkpick.js:KIT_SILK jkitsel.js:KIT_SQOPT jscrv.js:KIT_FIGAR jsl.js:SE jstory.js:MG67H');
+ add('flag set (1 = member), no amount','j1.js:KLOW j8.js:OUT j39.js:SKIP j41.js:ACC_DAY j66.js:FIG_LISTK jst14.js:F14ROLE j79.js:KIT_LOWER_UP j82.js:KG82_KNOW j98.js:ITEM_ART_G jveil.js:VL_OWN jlost.js:LO_EV jres.js:RANK_ROOM jfx.js:KF_WIDE jfxkit.js:KFK_LSP jnight.js:NIGHTP jwkr.js:WKR_ART jbuoi.js:BTR_ART jbuoi.js:BTR_MOONBAND jwkpics.js:SKIP jagharm.js:HA_CAUGHT jsvt.js:SVT_COVERT jsvt.js:SVT_TURN jsvt.js:SVT_NOLEAK jworldc.js:XK jlooks.js:LK_MK jstagehere.js:ACT_REMOTE jky.js:COOPSKIP jone.js:ONE');
+ add('index / enum map','jhall.js:HALL_IDX jsgame.js:SG_TR jkpick.js:KPK_TIER jtalkset.js:ORD');
+ add('runtime state / counters','jcraft.js:CR_B jtsb.js:TSB jmoodknow.js:MK jmoodknow.js:MW jky.js:KY');
+ add('RULE, open: loads before jbal.js (index 36 < 58), BAL does not exist yet; moves with a load-order change','j20.js:BBAC');
+ add('RULE, open: review/f-law2-cure edits jrash / jface; moves after it lands (F asks)','jrash.js:RASH');
+ return o})();
+{const end=(J,i)=>{let d=0;for(let j=i;j<J.length;j++){const c=J[j];if('{[('.includes(c))d++;else if('}])'.includes(c)){d--;if(!d)return j+1}}return J.length};
+ const NZ=/(?<![\w.])(?:[1-9]\d*(?:\.\d+)?|0?\.\d*[1-9]\d*)/;const seen=new Set();
+ for(const f of ORDER){if(!/^j[\w]*\.js$/.test(f)||/^jbal/.test(f))continue;const J=joinCode(lex(fs.readFileSync(path.join(B,f),'utf8')));
+  const re=/\bconst\s+([A-Z][A-Z0-9_]+)\s*=\s*(?=[\[{])/g;let m;while((m=re.exec(J))){const a=m.index+m[0].length,lit=J.slice(a,end(J,a));
+   if(/=>|\bfunction\b|\(|\bnew\b|``|\/r\//.test(lit)||/""(?!\s*:)/.test(lit))continue;
+   const rem=lit.replace(/(?:[\w$]+|"")\s*:/g,'').replace(/\b(?:null|true|false|Infinity)\b/g,'');if(!/^[\s\d.+\-eE{}\[\],\/*]*$/.test(rem)||!NZ.test(rem))continue;
+   const id=f+':'+m[1];seen.add(id);if(!TBL_KEEP[id])fail.push(`${id} is a private numeric rule table typed outside BAL: write it as Object.assign(BAL.tbl,{${m[1]}:…}) and keep const ${m[1]}=BAL.tbl.${m[1]} (one core, G6)`)}
+  /* a moved table must stay an alias of its BAL.tbl entry (never a typed copy beside it) */
+  const re2=/\bconst\s+([A-Z][A-Z0-9_]+)\s*=\s*BAL\.tbl\.([A-Z][A-Z0-9_]+)\s*(?=[;,)\n])/g;while((m=re2.exec(J)))if(m[1]!==m[2])fail.push(`${f}: const ${m[1]}=BAL.tbl.${m[2]} — an alias keeps its own name (G6)`)}
+ for(const id in TBL_KEEP)if(!seen.has(id))fail.push(`G6 keep-list entry ${id} no longer seen: drop it from TBL_KEEP (the list only shrinks)`)}
 /* 1. one value per BAL key */
 const sets={};
 function objKeys(src,i){let d=0,inS=null,keys=[],tok='',want=true;for(let j=i;j<src.length;j++){const c=src[j];

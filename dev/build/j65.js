@@ -141,7 +141,7 @@ try{const rs0=resultShow;resultShow=function(){const r=rs0.apply(this,arguments)
 function fixTitles(){const R=[];document.querySelectorAll("[title]").forEach(e=>{const a=T(e.getAttribute("title")).replace(/^·\s*/,""),b=T(e.textContent).replace(/^·\s*/,"");if(a&&a===b&&e.scrollWidth<=e.clientWidth+1&&e.clientWidth>0)R.push(e)});R.forEach(e=>e.removeAttribute("title"))}
 
 /* ===== stated deltas = real deltas (owner 11/14: "Lòng cung nữ +6" when only +3 fitted under 100) ===== */
-const BOUNDS={th:[-100,100],hh:[-100,100]};
+Object.assign(BAL.tbl,{BOUNDS:{th:[-100,100],hh:[-100,100]}});const BOUNDS=BAL.tbl.BOUNDS;
 function realD(b){const o={};if(!b||!S)return o;for(const k in NAMES){const now=k==="maid"?(S.maid?S.maid.loyal:null):(typeof rkVal==="function"?rkVal(k):(S[k]||0))/* F-PNUM: the bar's value, as rsnap took it */;const was=k==="maid"?b.maid:b[k];if(now==null||was==null)continue;o[NAMES[k]]={k,d:now-was,now}}return o}
 function trueText(h,R){if(!h)return h;for(const L in R){const {k,d,now}=R[L];const bd=BOUNDS[k]||[0,100];const at=now>=bd[1]||now<=bd[0];if(!at&&d!==0)continue;
   const esc=L.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");

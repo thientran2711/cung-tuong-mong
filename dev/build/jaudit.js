@@ -191,7 +191,7 @@ window.kitThey=kitThey;
    no caught risk. They now use the same outcome texts as the consort card (AOUT, with real numbers for this target) and their
    real cost in Tốn (the act itself pays it, so the talk() pre-charge is refunded at once). Khiêu khích: relAdd −15, not "oán +10". */
 (function(){if(typeof placeHarms!=="function")return;const p0=placeHarms;const KEY={"Dò la":"spy","Tung tin đồn":"rumor","Bỏ độc vào trà nàng":"poison","Bỏ xạ hương vào thuốc nàng":"musk","Đẩy con nàng xuống hồ":"pond","Đẩy nàng xuống hồ sen":"pushp","Ngáng chân nàng":"trip"};
- const COST={pushp:{duc:-12},trip:{duc:-4}};
+ Object.assign(BAL.tbl,{COST:{pushp:{duc:-12},trip:{duc:-4}}});const COST=BAL.tbl.COST;
  placeHarms=function(v,k){const H=p0.apply(this,arguments);return H.map(h=>{const key=KEY[h.n];if(!key||!AOUT[key])return h;const c=(ACT[key]&&ACT[key].c&&Object.keys(ACT[key].c).length?ACT[key].c:COST[key])||null;
   return Object.assign({},h,{k:key,c,tgt:v,run:()=>{if(c)apply(Object.fromEntries(Object.entries(c).map(([a,b])=>[a,-b])));return h.run()}})})}})();
 (function(){if(typeof optLine!=="function")return;const o0=optLine;optLine=function(a){if(!a||!a.tgt||typeof J78!=="object")return o0.apply(this,arguments);const pv=J78.cardV;J78.cardV=a.tgt;try{return o0.apply(this,arguments)}finally{J78.cardV=pv}}})();

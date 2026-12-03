@@ -13,12 +13,12 @@
    Vượt phẩm: a veil of a phẩm above hers makes the outfit Vượt phẩm (j92 rule: hidden until someone remarks; hặc confiscates it).
    Old saves: p.scar.veil = 1 without an item → she is given the matching Thường veil of her own phẩm (worn, phẩm known).
    Knobs: VL below. Balance notes in dev/ITEMS_EARNED.md. ================= */
-const VL={base:[6,10,15,22,35,50,75,110,160],gMul:[1,1.5,2.2,3.2],cover:[2/3,.6,.53,.47,.4],
+Object.assign(BAL.tbl,{VL:{base:[6,10,15,22,35,50,75,110,160],gMul:[1,1.5,2.2,3.2],cover:[2/3,.6,.53,.47,.4],
  mat:[0,6,45],               /* craft material cost: vải sa · dây bạc, trai · kim tuyến, ngọc */
  outX:.8,outRisk:12,outDanh:3, /* mua lén: price factor, % the errand leaks, Danh lost */
  askHH:15,askTH:10,askFail:2, /* xin ban: odds = base + favour/2; favour lost on refusal */
  craftSuc:10,                /* Sức spent on a crafting session (2 khắc) */
- npcBuy:45,npcCraft:30,npcAsk:15,giftP:12,empP:35}; /* NPC monthly chances; a friend sends one; a bestowal adds one */
+ npcBuy:45,npcCraft:30,npcAsk:15,giftP:12,empP:35}});const VL=BAL.tbl.VL; /* NPC monthly chances; a friend sends one; a bestowal adds one */
 const VL_NAME=["Mạng sa","Mạng chuỗi bạc lưu ly","Mạng dây lụa hồng kết trai","Mạng bạc chạm hoa","Mạng vàng nhạt kết mã não","Mạng kim hoa ngọc bích","Mạng kim vân trân châu","Mạng kim ty mẫu đơn","Mạng phượng điểm thúy"];
 const VL_COVER=["che được ít","che khá kín","che kín","che rất kín","che kín, lại là ân điển"];
 function vlKey(P,g){return g>=4?"mcnt":`mc${cl(P|0,0,8)}${cl(g|0,0,3)}`}
@@ -94,7 +94,7 @@ const VL_OWN={nvp:1,ngoai:1,tay:1,cu:1,mua:1};
 function vlGain(p,k,src){src=src||{};p.inv=p.inv||[];const f=src.from||"mua";const e=VL_OWN[f]?{k,src:f}:{k,from:f};if(src.giver)e.giver=src.giver;try{e.d=wdWhen()}catch(x){}if(k==="mcnt")e.own=wdKey(p);
  invAdd(p,e);if(src.known)vlReveal(p,k,src.known===1?"":src.known);return e}
 /* craft: material m 0..2 sets the band; q = mini-game raw 0..10 + art grade + material (+ Công) picks phẩm and grade */
-const VL_CRAFT=[[[0,0],[0,1],[0,2],[0,3]],[[1,0],[2,0],[3,1],[4,1]],[[4,1],[5,2],[6,2],[7,3]]];
+Object.assign(BAL.tbl,{VL_CRAFT:[[[0,0],[0,1],[0,2],[0,3]],[[1,0],[2,0],[3,1],[4,1]],[[4,1],[5,2],[6,2],[7,3]]]});const VL_CRAFT=BAL.tbl.VL_CRAFT;
 const VL_MATN=["vải sa, chỉ thêu","dây bạc, trai, lưu ly","kim tuyến, ngọc, trân châu"];
 function vlArt(){try{return ARTS.some(a=>a.k==="theu")?"theu":"hoa"}catch(e){return "hoa"}}
 function vlLv(p){const a=vlArt();try{return typeof wkLv==="function"?wkLv(p,a):((p.arts||{})[a]||0)}catch(e){return 0}}

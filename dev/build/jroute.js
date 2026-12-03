@@ -8,7 +8,7 @@
    Cùng luật cho phi tần NPC: tư thông (j22), mưu trốn cung (v.rtEsc), xin xuất gia; con riêng (k.tf) cũng có thể bị đồn.
    Tắt khi đo cân bằng: window.__rtOff=1.
    ======================================================================================================================== */
-const RTC={heat:{vuon:14,home:8,tyv:10,tn:24,lc:6,kn:24},decay:6,maxFinal:45,npcEsc:1.2,npcSee:30,kidRoll:3,fire:1.2};
+Object.assign(BAL.tbl,{RTC:{heat:{vuon:14,home:8,tyv:10,tn:24,lc:6,kn:24},decay:6,maxFinal:45,npcEsc:1.2,npcSee:30,kidRoll:3,fire:1.2}});const RTC=BAL.tbl.RTC;
 const RT_ROUTE={tt:"Tư tình",tc:"Trốn khỏi cung",hl:"Rời cung hợp lệ",ad:"Ẩn dật trong cung"};
 const RT_END={tt_lo:["tt","Tư thông bại lộ"],tt_hoa:["tt","Giọt máu vẫn hòa"],ng_oan:["tt","Bị vu oan qua bát nước"],ng_vach:["tt","Vạch mặt kẻ gian lận"],tt_kin:["tt","Một đời giấu kín"],tc_dan:["tc","Trốn khỏi cung, sống đời thường dân"],
  tc_cung:["tc","Cao chạy xa bay cùng người thương"],tc_lien:["tc","Thoát thân, nhà bị liên lụy"],tc_bat:["tc","Bị bắt khi trốn"],
