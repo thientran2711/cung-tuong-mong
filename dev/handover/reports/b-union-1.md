@@ -150,3 +150,13 @@ Medians (B): union tasks 38 / max 5510 / tab 538 / buổi 1548 / render 189 vs L
 | (A) r6 (live-new) | 31 / 3679 / 480 / 1867 / 0 / 215 | 34 / 3443 / 438 / 1624 / 0 / 275 |
 Medians (A) ×6: union tasks 44 vs LIVE 34 (limit 51) PASS; day ceiling 72 PASS (max 62); longTaskMax union ≤4561 all 6 PASS; tab 479 vs 443.5 PASS; buổi 1966 vs 1515 PASS on medians.
 ⚠ WATCH (A only): a buổi with 4–5 LEFTOVER CARDS and ~10 s (9585 / 10250 ms) in 2 of 6 (A) runs; LIVE 0 such in its 6 (A) runs (max 1 card, 2906 ms) and 1 in 12 session-wide (B-r2: 3 cards, 7449 ms); (B) 0 cards in 3/3. Not a ceiling FAIL (buổi ceiling 45000) but a likely real (A)-only shape (W8 co-op code is the (A)-only delta) → flagged for RV / W8 author; not bisected here.
+
+### RV READY (B) sent (≈23:45Z) → B-RV-17 + B-QC-2b: review/lb1-43-union-now8-l90 @ 6dcbabdd
+- hcring-frame-close on 6dcbabdd: 36/36 ×2 alone, armed=false Fold+iPad; one run made while a co-op thin-g ran = 35/36 (iPad staff F6 race, picker not closed) → load-sensitive, flagged to RV.
+### (A) thin-g week 2/3 stall — diagnosed (watchdog probe, uncommitted)
+- Ring on the guest = the PLACE ring opened on arrival: kitRing.cur.o = {mode, arrive, at} (dev/build/jkring.js:376 arrive(), called from the goTo wrapper :378 and renderStage :382); cur.hc false, HCR.armed false, tab «act», place home. NOT the Hậu cung picker.
+- Shape 1: «Tuần mới» #modal ABOVE it; elementFromPoint at the card button = #modal ✕ → reachable (RING-YIELD jkring.js:42/64: #modal z 280 above the ring by design). Shape 2: no card, ring live at home, «Sẵn sàng» under it → a player taps the ring's ✕.
+- The bot (dev/test/lib/coop-clear.js SCN :121 / MAKING :141) exempted only kitRing.cur.hc (B-COOP-N14), no step knew the arrival ring → waited for good = HARNESS shape. LIVE A/B impossible (LIVE has no ring-all; coop-thin-g needs W8). Foreman B c7 accepted the diagnosis.
+- Test-only fix (A) **9d8880b9** lib/coop-clear.js: SCN/MAKING also exempt the arrival ring (tab view); step 0d: no card up + arrival ring → tap its ✕ ONLY when the ✕ is really on top (elementFromPoint), no hidden close (a ring with no reachable ✕ stays a stall → FAIL).
+- Pre-fix-variant run (with a close fallback, before Foreman's no-self-heal rule): coop-thin-g 31/31. ×10 (swap 0/1 alternating) on 9d8880b9 running.
+- Note to ring keeper (filed by Foreman to keeper 27): arrive() via the goTo wrapper (jkring.js:378) ignores window.__bot / __kringOff / __kringArriveOff that renderStage (:382) honours.
