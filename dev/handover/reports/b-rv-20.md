@@ -116,3 +116,11 @@ Laws: 4 ✔ (gap from KIT_SIZE) · 9 ✔ kit part · 10 ✔ «whole but never to
 TICKETS (not this unit): T6 Fold cover 412: the «Kiếp thứ nhất» chip runs under the «TRẦN NỮ» seal and «100/100» Sức touches the right edge (bar layout, not the box; check LIVE) → kit keeper. T7 perf note: the bar observer repaints the box on every class/style change of header.hud (coalesced per frame); watch the quickcheck day longTasks on landing.
 ### VERDICT: ★ RV PASS b4887e63 (K-TB-FIT r2; FF of LIVE a98f9b96).
 
+## REVIEW 9 + CARRY 6 (~21:25Z) — unit 80 K-CARD-KEEP: lb1-101-a98 8c56ee492d7 = lb1-101 b861436b (LB-1, on c1d9d1bd) + PK-9 KIT_KEEP→BAL ed85809f, on LIVE a98f9b96
+PRIORITY #1 CHECK: Foreman B 20:30Z order + PK-9 RV READY | QC-5 FAULT 1 (one-core-guard G6b: jk4 KIT_KEEP outside BAL, FOREMAN_B_STATUS 12/03) | claims B-KIT-PK-9 / LB-1.
+KIT CHECK: reuses KIT §56.19b keep (KIT_KEEP); no look change.
+CARRY: FF of a98 ✔ · same 5 source files · j3.js / j79.js / card-pick-keep.js delta md5 = lb1-101 over c1d9d1bd ✔ · jk4.js + KIT.md differ ONLY by the PK-9 delta (KIT_KEEP literal → Object.assign(BAL.tbl,{KIT_KEEP}) + const alias, same values; KIT.md line) ✔ · removed 0 · j3.js shared with the LIVE move (different hunk: LIVE affTxt wording) ✔.
+READ ed85809f: one object, same values, BAL loads before jk4 (assemble order jbal → jbal2 → … jk4) ✔; runtime KIT_KEEP === BAL.tbl.KIT_KEEP {ms 3000, again [0,120,360,700], sel 5} ✔ (law 4 one core).
+Runs on the build: one-core-guard PASS (was the QC-5 FAULT 1 on lb1-89) · card-pick-keep PASS (R0–R4 + control C1, Fold + iPad).
+### VERDICT: ★ RV PASS ed85809f (KIT_KEEP→BAL) · ★ CARRY PASS lb1-101-a98 8c56ee492d7 (unit 80; perf = lander's line on a98).
+
