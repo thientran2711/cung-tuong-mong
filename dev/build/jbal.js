@@ -552,10 +552,6 @@ Object.assign(BAL.tbl,{BBAC:{night:0,contest:20,son:30,dau:15,promo:20,accuse:10
    tables: jlogsync {th,hh,mat:[0,10],bac:[0,1e9]} and j65 {th,hh} whose fallback [0,100] took Tai mắt as full only at 100 and Bạc as full at 100.
    The real rules: th / hh clamp -100..100 (j1 apply), Tai mắt = her real list capped at BAL.ag.know.tm.cap (jagknow tmSync), Bạc ≥ 0 with no top. */
 Object.assign(BAL.tbl,{STATBD:{th:[-100,100],hh:[-100,100],get mat(){return [0,BAL.ag.know.tm.cap]},bac:[0,1e9]}});const STATBD=BAL.tbl.STATBD;
-/* F-ONECORE-5 (law 4): j1.js RANKS, written here because j1.js loads before the rulebook; read only at play time. Same literal. */
-Object.assign(BAL.tbl,{RANKS:[
- {n:"Đáp ứng",s:0,d:0},{n:"Thường tại",s:15,d:10},{n:"Quý nhân",s:25,d:20},{n:"Tần",s:38,d:30},
- {n:"Phi",s:52,d:42},{n:"Quý phi",s:66,d:55},{n:"Hoàng quý phi",s:78,d:68},{n:"Hoàng hậu",s:85,d:78}]});const RANKS=BAL.tbl.RANKS;
 /* F-ONECORE-5 (law 4): j1.js ORIGINS, written here because j1.js loads before the rulebook; read only at play time. Same literal. */
 Object.assign(BAL.tbl,{ORIGINS:[
  {k:"tt",n:"Con gái Tể tướng",r:2,t:"Nhà quyền thế. Hoàng hậu coi ngươi là mối lo."},
