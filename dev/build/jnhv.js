@@ -345,7 +345,7 @@ function holdOn(srcIn,readyFn){holdOff();try{const hud=document.querySelector("h
   holdOn(cur,()=>{if(!ok||typeof tab==="undefined"||tab!=="go")return false;const im=document.querySelector("#panel .nhv-map .mapimg");return !!im&&im.complete&&im.naturalWidth>0})}catch(x){}},true);
 })();
 /* the area scene owns the people of its place: no place ring (kitRing, jkring.js wants()) opens over it — the ring layer (z 57, whole stage) would cover the plaques (RV-172 FAIL-1) */
-function owns(){try{const h=S&&S.hall;return !!(document.documentElement.classList.contains("nhvon")||(h&&h.part&&areaByK(h.part)))}catch(e){return false}}
+function owns(){try{const h=S&&S.hall;return !!(document.documentElement.classList.contains("nhvon")||(S.place===K&&h&&h.k===K&&h.part&&areaByK(h.part)))}catch(e){return false}}/* RING-ALL: only while she stands in the garden — a stale S.hall of the garden (an entry that does not walk: lãnh cung, a summons) never keeps the place ring out elsewhere */
 window.NHV={owns,plan,entries,count,areaArt,areaOfP,hall,on,mount,unmount,layout,pickGroup,stepOut,openPk,unsel,figSrc,tagsFix,get cur(){return CUR},get kp(){return KP}};
 try{if(window.KIT_SAMPLES)KIT_SAMPLES.push({id:"§76.nhv",title:"kitPalaceMap · Ngự hoa viên",html:()=>kitPalaceMap({slot:SLOT,k:K})})}catch(e){}
 }catch(e){console.error("jnhv",e)}})();

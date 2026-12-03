@@ -17,7 +17,7 @@
    (quỳ, trượng, tịch thu, yến…), co-op friend joining, pets (review/pets: petAdd + tap on a pet picture), kitGain / kitLose / kitFx
    (review/gift-chest, review/game-feel) when those modules are present.
    Test hook: window.KSFX {log:[{n,m,ui,t}], on, live}. */
-const KSFX=window.KSFX={log:[],drop:[],live:[],last:{},mg:"",on:true};
+const KSFX=window.KSFX={log:[],drop:[],live:[],last:{},mg:"",on:true};try{if(typeof lifeStore==="function")lifeStore("KSFX sound log / drop ring / last-played keys (lines of that life)",()=>{KSFX.log.length=0;KSFX.drop.length=0;KSFX.last={};KSFX.card=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 /* "sfx-x" / "vo-x" / "bgm-x" = a file; a moment key ("tap") = its file; any other stem ("learn-good") = "sfx-"+stem */
 function ksfxFile(n){n=String(n);if(/^(sfx|vo|bgm)-/.test(n))return n;return SFXN[n]||("sfx-"+n)}
 function ksfxDrop(n,why){KSFX.drop.push({n,why,t:Math.round(performance.now())});if(KSFX.drop.length>300)KSFX.drop.splice(0,100);return false}

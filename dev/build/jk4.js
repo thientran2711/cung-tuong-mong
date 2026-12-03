@@ -664,7 +664,7 @@ function kitDpFit(){try{const o=kitDpOn();if(!o||!o.d.classList.contains("kdper"
   /* target scale: 1 = the tallest person fills the column; a short column zooms (crop at the floor) up to minVis of the body in view */
   /* KIT 56.4 (owner 18/11 ~07:50Z, step 2 of 56.3): no zoom-and-cut at the floor any more; the ONE body skull top -> feet is sized by the column HEIGHT only (the tallest crown's room, `kT` above) */const mT=1;
   let m=mT,A=at(m);if(L.length>1&&A.tot+12>Wmax){/* only SEVERAL people side by side are scaled to the column width (so they never overlap); ONE person is never shrunk for a wide robe: it spreads under the text (KIT 56.4) */let lo=.1,hi=mT;for(let i=0;i<22;i++){const md=(lo+hi)/2;if(at(md).tot+12<=Wmax)lo=md;else hi=md}m=lo;A=at(m)}
-  const {sz,tot}=A;const need=Math.min(Wmax,Math.max(tot,capW)+12);if(!narrow)d.style.setProperty("--kdpw",Math.round(need)+"px");
+  const {sz,tot}=A;/* KIT §84.0 ONE FRAME LAYOUT (owner OD 01/12 ~22:00Z (5)): ONE person = the kit ratio column (kitFigColW of the body, the book ratio), never the painted robe width; several people keep the slot width */const body1=sz.length===1?kT*Math.min(1,L[0].fac)*m:0;const need=Math.min(Wmax,sz.length===1&&typeof kitFigColW==="function"?Math.max(kitFigColW(body1),capW+12):Math.max(tot,capW)+12);if(!narrow)d.style.setProperty("--kdpw",Math.round(need)+"px");
   const W=narrow?col.clientWidth:need;const kN=sz.length;
   /* the tallest person sets the chip line: right above the painted top when the people are shorter than the column */
   const gap=Math.max(0,Hu-Math.max(...sz.map(s=>s.ih*s.span)));col.dataset.kdpcrop=sz.some(s=>s.fv<.995)?"1":"0";
@@ -672,7 +672,7 @@ function kitDpFit(){try{const o=kitDpOn();if(!o||!o.d.classList.contains("kdper"
    const ftop=s.fv<.995?top-ih*s.t:floor-gap/2-ih*s.b;/* cropped: painted top under the chips, the rest runs past the floor (cut); 32.2b: full figure centred, equal gaps */
    Object.assign(it.f.style,{left:left.toFixed(1)+"px",top:ftop.toFixed(1)+"px",width:iw.toFixed(1)+"px",zIndex:String(2+i),visibility:""});
    const wr=it.f.querySelector(".kesfi");if(wr)Object.assign(wr.style,{width:iw.toFixed(1)+"px",height:ih.toFixed(1)+"px",margin:"0",maxWidth:"none"});
-   Object.assign(it.im.style,{width:iw.toFixed(1)+"px",height:ih.toFixed(1)+"px"});
+   Object.assign(it.im.style,{width:iw.toFixed(1)+"px",height:ih.toFixed(1)+"px",maxWidth:"none",maxHeight:"none"});it.f.style.maxWidth="none";/* KIT §84.0 (keeper 17 F1): the kit-ratio column is narrower than a wide robe; the picture keeps the column-height body and spreads under the text (56.4), never clamped by a max-width to the column (that shrank / squashed the q72 asker on iPad) */
    if(it.cap){it.cap.style.left=Math.max(0,Math.min(W,cxs)).toFixed(1)+"px";it.cap.style.translate="";it.cap.dataset.row=rows&&i%2?"1":"0";it.cap.style.top=(top-(rows?2*capH+10:capH+6)+gap/2+(rows&&i%2?capH+4:0)).toFixed(1)+"px"}});
   /* chips never cut: clamp inside the column; report whether two touch */
   const C=col.getBoundingClientRect();let prev=null,touch=false;L.forEach(it=>{const c=it.cap;if(!c)return;const r=c.getBoundingClientRect();let s=0;if(r.left<C.left+2)s=C.left+2-r.left;else if(r.right>C.right-2)s=C.right-2-r.right;if(s)c.style.translate=s.toFixed(1)+"px 0";
@@ -1178,18 +1178,28 @@ window.kitCatchOn=kitCatchOn;window.kitCatchOff=kitCatchOff;
    dialog's option buttons and its tap catcher ate the first tap) =================
    While any dialog is open (#modal, every [role=dialog] layer: reward box, game frame, book, item sheet, podium…) the floating cards — the act
    result card #rtoast and the one-line pill #kupdline (kitLine) — are PARKED: hidden, no tap catcher. When the last dialog closes, a parked
-   result card comes back with a fresh timer (its lines are also in Sổ ghi). One body class `kdlg-on`, set by kitDialogOpen(). */
-function kitDialogOpen(){for(const d of document.querySelectorAll('#modal,[role="dialog"]')){if(d.closest("#rtoast,#kupdline"))continue;
+   result card comes back with a fresh timer (its lines are also in Sổ ghi). One body class `kdlg-on`, set by kitDialogOpen().
+   32.10b (KIT-MG-BACK): the day-title card #kdaytc parks while a mini-game frame (#ov) is open — see the CSS line below. */
+function kitDialogOpen(){/* 32.10b: the mini-game ground #ov open = a dialog open, also while its frame is still VEILED (j82 kg82Veil: visibility hidden until its
+   pictures decode, then only its style changes — no hidden / class mutation re-ran this sync, so a result card + catcher armed during the veil
+   stayed over the frame's ✕; mg-layer-scan LIVE 3 / 5 kinds covered) */
+ {const ov=document.getElementById("ov");if(ov&&!ov.hidden&&ov.getClientRects().length)return true}
+ for(const d of document.querySelectorAll('#modal,[role="dialog"]')){if(d.closest("#rtoast,#kupdline"))continue;
   if(d.id==="modal"){if(!d.hidden&&getComputedStyle(d).display!=="none")return true;continue}
   if(d.closest("#modal"))continue;if(!d.getClientRects().length)continue;const cs=getComputedStyle(d);if(cs.visibility==="hidden"||+cs.opacity===0)continue;return true}return false}
 window.kitDialogOpen=kitDialogOpen;
 (function(){let pend=0,on=false;const css=document.createElement("style");css.id="kit-dlg-park";
- css.textContent="body.kdlg-on #rtoast,body.kdlg-on #kupdline{visibility:hidden!important;pointer-events:none!important;transition:none!important}";document.head.appendChild(css);
+ css.textContent="body.kdlg-on #rtoast,body.kdlg-on #kupdline{visibility:hidden!important;pointer-events:none!important;transition:none!important}"+
+  /* 32.10b (KIT-MG-BACK, law 11): the day-title card #kdaytc (z 12000, takes the tap) stands over the day-change book / reward layer by design, but
+     NEVER over a mini-game frame (#ov: every kg82 kind + the j5 lesson panel) — while #ov is open it is parked the same way (not drawn, no tap; its
+     own timer still ends it). CSS :has() = no frame gap: the frame's ✕ «Quay lại» is reachable from the first frame on. */
+  "body.kov-on #kdaytc{visibility:hidden!important;pointer-events:none!important;transition:none!important}";/* K-UNION-PERF (B-UNION-2 bisect: union day-life +~20 long tasks): was body:has(#ov:not([hidden])) — a page-wide :has() re-matched on every style recalc; now ONE body class kov-on, set in the MutationObserver callback itself (before paint = still no frame gap), from the #ov hidden attribute only (no layout read) */document.head.appendChild(css);
  const sync=()=>{pend=0;const d=kitDialogOpen();if(d===on)return;on=d;document.body.classList.toggle("kdlg-on",d);const t=document.getElementById("rtoast");
   if(d){if(typeof kitCatchOff==="function")kitCatchOff();return}
   if(t&&t.classList.contains("on")&&!t.hidden){clearTimeout(window.__rtT);window.__rtT=setTimeout(()=>t.classList.remove("on"),7000);
    if(typeof kitCatchOn==="function")kitCatchOn(t,()=>{t.classList.remove("on");clearTimeout(window.__rtT)})}};
- const kick=()=>{if(!pend)pend=requestAnimationFrame(sync)};
+ const ovSync=()=>{const ov=document.getElementById("ov"),v=!!ov&&!ov.hidden;if(document.body.classList.contains("kov-on")!==v)document.body.classList.toggle("kov-on",v)};
+ const kick=()=>{ovSync();if(!pend)pend=requestAnimationFrame(sync)};
  const go=()=>{new MutationObserver(kick).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["hidden","class"]});kick()};
  if(document.body)go();else document.addEventListener("DOMContentLoaded",go)})();
 /* the result card's own catcher never turns on under an open dialog */
@@ -1217,6 +1227,19 @@ function kitActCompactOn(root){try{const R0=root||document;
    const key=typeof kitActKey==="function"?kitActKey(nm):"";const has=!!key||(typeof kitPhActReady==="function"&&kitPhActReady());/* KIT §59: no own picture → the placeholder (jph) */b.classList.toggle("kanoart",!has);if(has&&!b.classList.contains("kart")&&typeof kpActArt==="function"){delete b.dataset.kart;kpActArt(b)}}catch(e){}});
  R0.querySelectorAll(".pc>.pcr button.ka.kart .klead, .kpanec button.ka.kart .klead").forEach(e=>{if(!e.title)e.title=e.textContent.trim()})}catch(e){}}
 window.kitActCompactOn=kitActCompactOn;
+/* ACT-ART (owner OD 01/12 ~22:00Z «Bất kỳ một cái nút hành động nào đều phải có cái hình minh họa chứ. Coi lại toàn bộ game.», B-ACT-ART-1, law 9/11):
+   EVERY act button list in a tab view (a `.rbtn` / `.pcb` holding kit act cards `button.ka`: Giao tình › Phe phái Mời / Rời phe / Bán đứng / Ly gián,
+   Thư nhà, Thú cưng, every builder's priced button row) is an act area of the kit = `.kpanec` (KIT §43 / §6.3 compact act card: picture square LEFT,
+   title + odds, Tốn / Được, the info box under). Its own picture from ACTS.json (kitActKey; `data-kactn` names the act when the title carries a name),
+   else the §59 placeholder (recorded by kitPhNote for the art list). Dialog panels too (#modal / .kmbox: a kit panel's own act row, e.g. the pet-care panel Cho ăn / Tắm / Chơi). Not touched: the Hành sự deck (.cards), dialog OPTIONS (.opts / .kpscopts: §6.2 kpOptArt),
+   person cards (.pc > .pcr, already this rule), segment switches (.tdseg), nav rows. One place: runs before kitActCompactOn on every pass. */
+function kitActAreaOn(root){try{const R0=root||document;const L=[];if(R0.matches&&R0.matches(".rbtn,.pcb"))L.push(R0);R0.querySelectorAll(".rbtn,.pcb").forEach(x=>L.push(x));
+ for(const x of L){if(x.classList.contains("kpanec")||x.classList.contains("tdseg"))continue;if(!x.closest("#panel,#modal,.kmbox"))continue;if(x.closest(".kpanec,.pc>.pcr,.cards,.opts,.kpscopts"))continue;
+  if(![...x.children].some(c=>c.matches&&c.matches("button.ka")))continue;x.classList.add("kpanec","kpanec-auto")}}catch(e){}}
+window.kitActAreaOn=kitActAreaOn;
+(function(){const st=document.createElement("style");st.id="kit-act-area";st.textContent=`.kpanec-auto[data-kac="1"]{grid-template-columns:minmax(0,1fr)!important}`;document.head.appendChild(st)})();/* law 10 with act-2col (jkactcol): a kit act area whose titles are long (kitActCols → data-kac="1") is ONE column like a person card's acts (the .rbtn auto-fill 260 px grid put long «Mời <rank> <name>» cards two-up on iPad, act-cols-scan C2); data-kac="2" stays jkactcol's id-weighted 2-column rule */
+try{KIT_ACT_CATS.unshift(["muu-ke",/bán đứng/i])}catch(e){}/* ACT-ART: «Bán đứng» (sell out a faction) is a scheme, not trade (the «bán» of Buôn bán coloured its card brown) */
+(function(){const c0=kitActCompactOn;kitActCompactOn=function(root){kitActAreaOn(root||document.getElementById("panel")||document);return c0.apply(this,arguments)};window.kitActCompactOn=kitActCompactOn})();
 /* owner 11/15 14:30Z + 15:45Z ("no group images"): EVERY act card (Hành sự deck, person cards, Ân oán, panes) shows its OWN act picture only.
    No own picture (ACTS.json key via kitActKey) → no picture at all: no act-cat-* category picture, no brocade category tile; the card is
    marked .kanoart and its text takes the full width. (kitActArt keeps returning cat / label for the category edge colour.) */
