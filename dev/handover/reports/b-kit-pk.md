@@ -407,3 +407,31 @@ OPEN (in order):
 3. Ticket at keeper 26 session_01N1tNP6o1J9WAZYmvLF4iYv: SRV/PEND night2 + SRV ksp XL choice .kpmain 130/127 · 114/108 (law 10, LIVE).
 PEOPLE: Foreman B c7 session_01N1tNP2L8uvGXQ9qNqjQPxz · keeper 26 session_01N1tNP6o1J9WAZYmvLF4iYv · QC-5 session_01N1tNP3TGZnAL3N3KFQWvQy · QC-4b session_01N1tNP33oRzMguFBN7njvm3 · RV-15 session_01N1tNP5oUJ7ubwXR8Uwikic · RV-17 session_01N1tNP5xz3uvmoLYeC6KFin · UNION-2 session_01N1tNP3PC11yy3hsVvANRnu · LB-1 session_01N1tNP6VmxsKFvgvw4UcDCK.
 TREES (this container only, recreate from branches): /home/user/wt/pd7 = kit-pdlg-pic-r3, /home/user/wt/ef7 = test-end-fit-pend-open (on kit-end-fit-r5), /home/user/wt/au7 = kit-audit1-rows (http 8837), /home/user/wt/up7 = kit-union-perf, /home/user/wt/live7 = LIVE 3046dde8, /home/user/wt/ho7 = handover; probes in /home/user/wt/au7-out (kspprobe.js = open PEND.ksp after a main-life clear), /home/user/wt/pd7-out.
+
+## SEAT 8 — B-KIT-PK-8 = session_01N1tNP2vnkrKmK5QaGEF3Wu; START_CTX ~4 % of 1M (roll at 44 %, ceiling 60 %); depth 8
+PRIORITY #1 CHECK: OD (coach Lời dặn band = MAIN-AUDIT-1 (C); Foreman B c7 ruling 22:24Z option (a)) | main dev/build/jpdlg.js kitPersonDlgFit | review/lb1-54 18133af0 (pdlg-pic r3 on LIVE 3ca8c801) | claims K-AUDIT1-ROWS = B-KIT-PK seat (this seat).
+KIT CHECK: reuses kitPersonDlg / kitPersonDlgFit (§50.2, §32.2b, §56.15/56.16), KIT_SIZE (jksize), kitFigTop / __KITFB body boxes. dev/kit/KIT_CHECKLIST.md.
+
+### K-COACH-BAND (MAIN-AUDIT-1 (C), ruling (a)) → review/kit-coach-band 028fd4a8 (one commit on review/lb1-54 18133af0) → RV READY
+Fault: the person-dialog figure column keeps the room of the tallest Hoàng hậu crown (cRef × body) for everybody; Tống ma ma (no crown) left that room + the gap EMPTY between the name tag and her head (Fold coach: tag bottom 100, painted top 145–160 → band 46–61 px; header → head ~100 px).
+Fix (kit, whole family): `kitPersonDlgFit` (jpdlg.js), after the figure is laid, moves the name tag `.kpsn` DOWN by CSS transform so its bottom stands `KIT_SIZE.tagCrown` (8 px, new key in jksize.js, one core) above THIS figure's painted top `b.t` (crown / hair). Never up, never over the painting; a crowned Hoàng hậu keeps the tag where it was. No layout change: ONE body, feet line, column, frame size unchanged. offsetTop ignores the transform → no reset read, no extra layout.
+Family (law 11) = every `.kpdlg` with a figure column = `kitPersonDlg` without noPerson: tutorial coach `kitCoach` (jtut.js:99, «Lời dặn tân thủ») + person tips `kitTip({person:true})` (jtut.js:176). `.kpdnp` (no person) has no tag/figure. #modal person frames use kitDpFit / kszFigFill3 (not this part).
+Docs: KIT.md §32.2e new (rule + numbers + gate), §32.2b coach bullet and §50.2 Figure line overwritten in place; kit sample page §50.2 «where» note (jkitpage.js, its live tip sample shows the rule). New gate: `node dev/test/ui-tour-states/pdlg-band-scan.js <fold|ipad> [tut]` (band = tag bottom → painted top ≤ 24, feet 0–14, exit 1 on miss / no card).
+| scan (LIVE 3ca8c801 → branch 028fd4a8) | frame | tag | band tag→painted top | body | feet |
+|---|---|---|---|---|---|
+| coach Fold 755x1000 (15 / 14 cards) | 560x574 = | 85–100 → 122–137 | 61 / 46 → 8 (BAND 15/15 → 0/14) | 401 = | 12 = |
+| coach iPad 1180x820 (8 / 8 cards) | 560x574 = | 85–100 → 122–137 | 61 → 8 (BAND 8/8 → 0/8) | 401 = | 12 = |
+| person tip Fold + iPad (kitTip person) | 560x504 = | bottom 96 → 128 | 40 → 8 | = | 12 = |
+Looked (Fold + iPad side by side, cap.js tut, LIVE left / branch right): name «Tống ma ma» now sits right above her hair; figure, text, picture, buttons unchanged. Shots kept local only (/home/user/wt/band8-out/cmp-*.jpg), not in git.
+GATES (branch 028fd4a8):
+- core gates (quickcheck.sh --cpu 4): G1 / G2 / G3 kit-conform / G5 PASS; G4 all hooks PASS except 50-coop-one-world (seed 3 «merge differs from the host», path S.court.tq). Twin check alone (law: red counts only with LIVE twin or ×5 both): branch 3/10 red, LIVE 3ca8c801 0/10, BASE review/lb1-54 18133af0 WITHOUT this unit 1/5 red (run 6) → the red comes with the lb1-54 base, not with this unit (a CSS transform on the dialog tag cannot touch world state). NOT self-healed → FOR FOREMAN B: lb1-54 (pdlg-pic r3 on 3ca8c801) shows coop-one-world seed-3 S.court.tq merge flake ~1 in 5 vs LIVE 0/10; logs /home/user/wt/band8-out/coop/.
+- kit-std-scan hook PASS; pdlg-pic-scan (law 10, no regress) Fold 0/15 · iPad 0/8.
+- perf quickcheck --cpu 4 ×3 interleaved vs LIVE 3ca8c801, alternating first run (all day lives, ceiling 72):
+| run (order) | tasks>200 branch | LIVE | buổi ms branch | LIVE | verdict |
+|---|---|---|---|---|---|
+| 1 new-live | 47,48,54 | 51,56,54 | 2415,2088,2341 | 6102,2258,2885 | PASS |
+| 2 live-new | 32,48,42 | 44,60,42 | 1161,2268,1607 | 1843,2015,5152 | PASS |
+| 3 new-live | 36,32,37 | 41,37,45 | 2704,1214,1567 | 5177,3425,4007 | PASS |
+Merge test with sibling review/lb1-55 1d988f7e (K-PIC-LADDER + K-END-FIT r5, also jpdlg.js / KIT.md): jpdlg.js + KIT.md auto-merge; conflicts only jksize.js (adjacent new KIT_SIZE keys tagCrown / infoMin: keep both) + index.html / sw.js (rebuild). LIVE moved to bc4a38e4 meanwhile → restack (built-only) when the lander asks.
+ALSO: K-END-FIT r5 not on LIVE yet (main bc4a38e4; lb1-55 not landed) → «FOR FOREMAN E2: K-END-FIT KIT READY <sha>» NOT written yet; whoever lands lb1-55 (LB-1) writes it, else next PK seat.
+TREES (this container): /home/user/wt/band8 = kit-coach-band, /home/user/wt/live8 = LIVE 3ca8c801 (+ untracked pdlg-band-scan.js), /home/user/wt/base8 = lb1-54 18133af0, /home/user/wt/ho8 = handover; out /home/user/wt/band8-out.
