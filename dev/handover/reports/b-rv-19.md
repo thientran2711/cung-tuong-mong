@@ -72,3 +72,9 @@ FF of c1d9d1bd ✔ · same 4 source files, per-file +/- delta md5 == 9c0e92a7 ov
 LIVE's new player bytes (j2/j3/j6/j8/j10): courtNew() + normAll repair builds S.court / S.maid / S.emp ONLY when missing; a fresh court has no .gen → the gen rule never fires on a repaired court ✔ (no co-op merge code touched).
 On the new base (built ef2c7576): merge.test «merge ok» · coop-court-gen PASS 7/7 · coop-one-world seeds 1–5 PASS.
 ### VERDICT: ★ CARRY PASS lb1-ccg ef2c7576 (= REVIEW 3 PASS). Land: perf line + MAIN watches coop-worker.yml deploy.
+
+## CARRY CHECK 4 (16:55Z) — unit 85 lb1-105 dc42a23dfff on LIVE c1d9d1bd (was carried inside train-3 on 8424b65f)
+FF of c1d9d1bd ✔ · removed 0 ✔ · same source files as unit 85 (ada49018 over 052e8a4f), per-file sorted +/- delta identical (0 differ) ✔ · no file shared with LIVE's move 8424b65f→c1d9d1bd (j2/j3/j6/j8/j10, F-ORIGIN-NULL) except built index.html / sw.js ✔.
+On the new base (built dc42a23d): kit-end-reveal Fold 755x1000 + iPad 1180x820 «all pass», page errors 0; LOOKED: iPad final frame «Hương tiêu ngọc vẫn» + «Một kiếp nhìn lại» ✔; Fold card after the reveal — card opens, ✕ + text fine; the tiny figure in a tall XL frame = the known LIVE XL-figure fault (kszFeetFit, frozen in the guard baseline), not unit 85.
+KEEPER 28 «SIZE OK dc42a23dfff» on record.
+### VERDICT: ★ CARRY PASS lb1-105 dc42a23dfff.
