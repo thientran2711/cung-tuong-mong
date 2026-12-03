@@ -69,9 +69,11 @@ function kaModelStr(str){str=String(str||"").replace(/(nàng |hắn )?thù -(\d+
 const KA_NOTHING=/^(chắc chắn · )?(không (được )?(không )?mất( không được)? gì|không được không mất|không mất không được|không được gì|không mất gì)( thêm)?\.?$/i;
 const KA_RISK=/^(có thể bị|bị người của nàng phát giác|bị lộ|bị khám|Đức \d+ → \d+|dễ lộ|có khi bị)/i;
 /* place every value in its row by meaning */
-function kaRows(M){const R={why:[],ton:[],duoc:[],mat:[],kem:[],note:[],one:true};
- /* kaEfTag(html): add .kef1 to a pre-built «<span class="ef X">…</span>» item whose text is a stat unit (used by kitRows info rows, j79) */
+/* kaEfTag(html): add .kef1 to a pre-built «<span class="ef X">…</span>» item whose text is a stat unit (used by kitRows info rows, j79).
+   K-EF-TAG (B-KIT-D-5 JOB E, keeper 19): it sat INSIDE kaRows' body (a nested declaration) → undefined for j79 kitRows, whose `typeof kaEfTag`
+   guard silently skipped it: info-row stat items never got .kef1 (KIT K-EF-UNIT «info rows tag their stat items the same way»). Top level now. */
 function kaEfTag(x){x=String(x);return /^\s*<span class="ef [^"]*"/.test(x)&&!/kef1/.test(x.slice(0,60))&&kaUnit(x)?x.replace(/^(\s*<span class="ef [^"]*)"/,'$1 kef1"'):x}
+function kaRows(M){const R={why:[],ton:[],duoc:[],mat:[],kem:[],note:[],one:true};
 /* kit-thanh-bai: every Được / Mất / Kèm value carries its block b: "t" THÀNH, "b" BẠI, "a" gained either way ("được ngay"); Cần / Tốn / Ghi chú carry none (Tốn = paid either way, shown once above both blocks).
     A sure act (no roll, nothing under "hỏng") has ONE block: every b collapses to "t". */
  /* K-Q-RAW-ZERO (B-RV-10 REVIEW 2 FYI, LIVE family; law 3): a piece that moves 0 WITHOUT a sign («Hoàng hậu thiện cảm 0», a liking at its floor) is a zero
@@ -400,7 +402,7 @@ window.kaWalkKn=kaWalkKn;
    «Lệ phi Tô Mạn: Sủng −5 (42 → 37), thiện cảm −3» (a stranger / a deed that lands later: «chưa rõ — tai mắt sẽ báo»), and for an NPC's
    deed on HER (two-way, law 1) one «Ai làm» row «Lệ phi Tô Mạn: nói xấu ngươi bên gối · thành» — only when the span's Sổ ghi names that person
    (law 6: what she cannot know stays hidden). ok may be a function (read when the card is built). */
-const KA_AIM=[];
+const KA_AIM=[];try{if(typeof lifeStore==="function")lifeStore("KA_AIM her last aimed acts (people of that life)",()=>{KA_AIM.length=0})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 const KA_AIMK=[["sung","Sủng"],["danh","Danh"],["suc","Sức"],["loyal","thiện cảm"]];
 function kaAim(v,o){try{if(!S||!v)return null;const b0={};for(const [k] of KA_AIMK)if(typeof v[k]==="number")b0[k]=v[k];b0.rank=v.rank;b0.confined=v.confined||0;b0.out=!!v.out;b0.alive=v.alive!==false;
   const x=Object.assign({seq:S.logSeq||0,t:Date.now(),v,b0},o||{});KA_AIM.push(x);if(KA_AIM.length>40)KA_AIM.splice(0,KA_AIM.length-40);return x}catch(e){return null}}
@@ -495,7 +497,7 @@ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.targ
    noteAdd (j21: «every line written in her Sổ is something she learned»), kitKnow (jnotice KNOW-NOTICE) and intelAdd (j78 tin / secrets), also when the act's own card
    already told it (shown) — so the result card lists those lines under «Được» and never says «ta không được gì» after a talk taught a nết,
    a secret or a tin. rsnap() marks where the act starts (before.kak); one line per key, the richer text (higher pri) wins. */
-const KAK={L:[],base:0,on:0};
+const KAK={L:[],base:0,on:0};try{if(typeof lifeStore==="function")lifeStore("KAK act-knowledge lines (name people of that life)",()=>{KAK.base+=KAK.L.length;KAK.L=[]})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function kaKnowHook(){if(KAK.on)return;KAK.on=1;const add=(k,p,t)=>{KAK.L.push({k,p,t});if(KAK.L.length>400){KAK.L.splice(0,200);KAK.base+=200}};
  if(typeof noteAdd==="function"){const n0=noteAdd;noteAdd=function(id,t){const r=n0.apply(this,arguments);try{let v=null;try{v=typeof RV==="function"&&id!=null?RV(+id):null}catch(e){}
   add("n:"+id,-1,`Sổ ghi thêm${v&&typeof knowWho==="function"?" về "+knowWho(v):""}: ${String(t).replace(/<[^>]+>/g,"")}`)}catch(e){}return r}}

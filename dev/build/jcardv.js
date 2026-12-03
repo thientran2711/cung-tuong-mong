@@ -39,7 +39,7 @@ const cvG=()=>cvB().gate;
    The night (cvNight) is measured whole (the gain + the LIVE scent taste); a punishment's feeling (LIVE jemo → Tâm) is measured and printed after.
    cvW / cvLn print a change object. Records [who, key, n]: CV_SEE (the face being built: a.see Thành+Kèm, a.seeL Bại) and CV_REC (the last tap) —
    read by dev/test/card-acts-shown.test.js (every card × tier × win/loss: face = line = the stat really changed). Unit 2 (jcardv2.js) uses the same. */
-var CV_V=null,CV_SEE=null,CV_REC=null;
+var CV_V=null,CV_SEE=null,CV_REC=null;try{if(typeof lifeStore==="function")lifeStore("CV_V CV_SEE CV_REC card-act sandbox + face + records of the last tap (hold people of that life)",()=>{CV_V=null;CV_SEE=null;CV_REC=null})}catch(e){}
 const CV_FAKE="báo có thai mà mạch án ghi không hề có thai",CV_THU="lén gửi thư ra ngoài cung";
 function cvR(p){return p&&p.__cvR||p}/* the face shows a rival as «nàng» through a proxy; numbers are read on the real person */
 function cvK(p){p=cvR(p);return p===S?"me":(p&&p.id!=null?String(p.id):"?")}
