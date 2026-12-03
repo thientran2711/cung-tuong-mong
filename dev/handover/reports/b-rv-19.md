@@ -94,3 +94,8 @@ Worker diff (auto-deploys on land): NOADD list + NOADDM + 2 lines in m3 — read
 Laws: 4 (no typed number; same list both roads) ✔ · 6 (one world: no day / carry neither seat saw; her real act on the new man lands) ✔ · 11 (whole pace family incl. maps; relay + merge) ✔.
 Edge (FYI, not blocking): a guest offline / rejoining the same week never received the relayed gen → first rule (host whole) → her acts on the successor that week are dropped; rare.
 ### VERDICT: ★ RV PASS 6d278d71 (logic-only). Stacked on 9c0e92a7 (LIVE 8424b65f) → LB-1 restacks on lb1-ccg (LIVE c1d9d1bd) → I carry-check. Land step: Worker auto-deploy (watch coop-worker.yml).
+
+## CARRY CHECK 5 (17:10Z) — lb1-cpn 7c0dd6fbfc7 (= coop-pace-noadd 6d278d71 on lb1-ccg ef2c7576, LIVE c1d9d1bd)
+FF of ef2c7576 ✔ · delta = merge.js + merge.test.mjs + jcoophl.js (+ built) — each file's +/- delta md5 == 6d278d71 over 9c0e92a7 (b9e6341a63 / a6318ca0c1 / 1ac11e3c8b) ✔ (NB: LB-1's note «exactly jcoophl.js» counted dev/build only; the Worker files ARE there).
+On the build: worker tests chat / merge / seat / stale / thin / vault / ws all OK · coop-court-gen 7/7 · coop-one-world seeds 1–3 PASS.
+### VERDICT: ★ CARRY PASS lb1-cpn 7c0dd6fbfc7 (= REVIEW 5 + CARRY 3). Land: perf line + coop-worker.yml deploy watch.
