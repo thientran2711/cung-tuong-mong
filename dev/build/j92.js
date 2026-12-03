@@ -46,7 +46,7 @@ try{KIT_SCAR.load()}catch(e){}
    Nobody knows an item's P until it is revealed (a remark, an accusation, tai mắt, a ma ma tinh ý); the player's
    knowledge is S.wdk[k], recorded in the Sổ ghi. NPCs also judge with noise (two-way, equal).
    ===================================================================================================================== */
-const WD={/* KNOBS (dev/WARDROBE.md §Núm) */
+Object.assign(BAL.tbl,{WD:{/* KNOBS (dev/WARDROBE.md §Núm) */
  wT:.4,wY:.6,            /* outfit level L = wT*P(trâm) + wY*P(y phục); an empty trâm counts P 0 */
  over:.75,               /* L - P(self) >= over  → Vượt phẩm */
  under:-1.75,            /* L - P(self) <= under → Quá giản dị (one step lower is fine, two or more is looked down on) */
@@ -62,9 +62,9 @@ const WD={/* KNOBS (dev/WARDROBE.md §Núm) */
  rewardGarment:45,ntSon:35,ntPromo:25,ntContest:15,ntStory:60,ntTH:1, /* % chances a bestowal brings a garment / a ngự tứ */
  frameMalice:60,frameP:3,            /* NPC giá họa: needs malice and hostility, % per month */
  warnBase:20,                                     /* tai mắt warning before a frame-up lands */
- traceBase:35,traceMat:5,clearBase:55,clearMat:5};
+ traceBase:35,traceMat:5,clearBase:55,clearMat:5}});const WD=BAL.tbl.WD;
 const WD_GRADE=["Thường","Tinh phẩm","Trân phẩm","Tuyệt phẩm","Ngự tứ","“Phẩm của {P} mà dùng được món này, e là có ai ban riêng?”","“Người ngoài nhìn vào còn tưởng {P} là cung nữ.”"];
-const WD_PR=[12,20,30,45,70,100,150,220,320];
+Object.assign(BAL.tbl,{WD_PR:[12,20,30,45,70,100,150,220,320]});const WD_PR=BAL.tbl.WD_PR;
 function wdPName(P){return P<=0?"cung nhân":P>=9?"Thái hậu":P>=8?"Hoàng hậu":RANKS[P-1]?RANKS[P-1].n:"?"}
 /* catalogue: [key, slot, name, P, grade, colour, effect, note]; colour do/vang count as festive (forbidden in quốc tang) */
 const WD_LIST=[
@@ -228,7 +228,7 @@ function wdGain(p,k,src){src=src||{};const it=WD_ITEMS[k];if(!p||!it)return null
  return {e,txt:r}}
 /* the Emperor's bestowals also bring garments or hairpins from the real store; a ngự tứ (one of a kind) on the big occasions */
 const WD_NTCH={son:"ntSon",promo:"ntPromo",contest:"ntContest",story:"ntStory"};
-const WD_GMIN={night:0,contest:1,son:2,promo:2,birthday:1,accuse:0,story:1,sinhthan:1,nurse:0};
+Object.assign(BAL.tbl,{WD_GMIN:{night:0,contest:1,son:2,promo:2,birthday:1,accuse:0,story:1,sinhthan:1,nurse:0}});const WD_GMIN=BAL.tbl.WD_GMIN;
 (function(){if(typeof bestow!=="function")return;const b0=bestow;bestow=function(p,why){const r=b0.apply(this,arguments);try{if(!p||p.dead||(p!==S&&!p.alive))return r;
   const knob=WD_NTCH[why];const free=wdNtFree();let k=null,nt=false;
   if(knob&&free.length&&roll(WD[knob])){const P=wdPOf(p);k=free.slice().sort((a,b)=>Math.abs(WD_ITEMS[a].P-P)-Math.abs(WD_ITEMS[b].P-P))[0];nt=true}

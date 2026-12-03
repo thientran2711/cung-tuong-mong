@@ -118,9 +118,16 @@ function cal(el){el.style.left="0px";el.style.top="0px";const a=el.getBoundingCl
  return{A:a.left,B:a.top,sx:(b.left-a.left)/100||1,sy:(b.top-a.top)/100||1,w:a.width,h:a.height}}
 function setAt(el,c,x,y){el.style.left=((x-c.A)/c.sx).toFixed(1)+"px";el.style.top=((y-c.B)/c.sy).toFixed(1)+"px"}
 /* header obstacles: every visible leaf / button / picture of the top bar except the given element and the stage rail dock (which places itself around us) */
-function hudRects(hud,skip){const R=[];for(const e of hud.querySelectorAll("*")){if(skip&&(skip===e||skip.contains(e)))continue;if(e.closest("#krail"))continue;
- if(e.children.length&&!e.matches("button,img,svg,canvas,[role=button]"))continue;if(!e.getClientRects().length)continue;const r=e.getBoundingClientRect();if(r.width<2||r.height<2)continue;
- const cs=getComputedStyle(e);if(cs.visibility==="hidden"||+cs.opacity===0)continue;
+const kntAl=c=>{const m=/rgba?\(([^)]+)\)/.exec(c||"");if(!m)return 0;const p=m[1].split(",");return p.length>3?+p[3]:1};
+const kntFramed=cs=>["Top","Right","Bottom","Left"].some(k=>parseFloat(cs["border"+k+"Width"])>0&&kntAl(cs["border"+k+"Color"])>0)||kntAl(cs.backgroundColor)>0||cs.backgroundImage!=="none";
+function hudRects(hud,skip,drawn){const R=[];for(const e of hud.querySelectorAll("*")){if(skip&&(skip===e||skip.contains(e)))continue;if(e.closest("#krail"))continue;
+ if(!e.getClientRects().length)continue;const cs=getComputedStyle(e);
+ /* K-TB-FIT r2 (RV-15 REVIEW 9, Fold cover: the box sat on the «TRẦN NỮ» seal): a hit = what is DRAWN — every word, every picture (seal, portrait, icon) and
+    every box with its own frame (border / fill / picture: chips, ☰, framed rows), whole. A holder with no frame and no words of its own (the «me» button around
+    portrait + name + chips) counts by what it holds, so its empty corner is free room (else the cover bar has no free spot and the box fell on the seal).
+    drawn = the BOX's reading; the passing chip (§42.2a) keeps its own reading (it may stand on a quiet track). */
+ if(e.children.length&&(drawn?!e.matches("img,svg,canvas")&&!kntFramed(cs)&&![...e.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim()):!e.matches("button,img,svg,canvas,[role=button]")))continue;const r=e.getBoundingClientRect();if(r.width<2||r.height<2)continue;
+ if(cs.visibility==="hidden"||+cs.opacity===0)continue;
  r.__t=e.children.length?e.matches("img,svg,canvas"):!!(e.textContent.trim()||e.matches("img,svg,canvas,button,[role=button]")||e.closest("svg"));/* a tappable ROW counts by its own words, not its whole box *//* a word / number / picture / button (not a bare bar track, even inside a tappable row) */
  R.push(r)}return R}
 const hits=(R,x,y,w,h,m)=>R.some(r=>x<r.right+m&&x+w>r.left-m&&y<r.bottom+m&&y+h>r.top-m);
@@ -138,7 +145,7 @@ function boxPaint(){try{const hud=hudEl();let b=$("kntbox");const L=NT.list,U=un
  const lab=U.length?`Tin báo: ${U.length} tin mới`:"Tin báo";b.setAttribute("aria-label",lab);b.title=lab;
  if(b.parentNode!==hud){hud.appendChild(b);b.__ok=0}
  /* keep the spot while it is still free (no jumping on every render); else the first free spot from the top-right corner of the bar */
- const H=hud.getBoundingClientRect(),R=hudRects(hud,b),cur=b.getBoundingClientRect();
+ const H=hud.getBoundingClientRect(),R=hudRects(hud,b,1),cur=b.getBoundingClientRect();
  /* re-checked on every paint: the spot must still be free of every word / picture / button of the bar (a render can change the bar's text) */
  /* K-TB-FIT: the box keeps the kit gap (KIT_SIZE.edge, «whole but never touching») from every word / picture / button of the bar — at 3 px its frame read as
     cutting the word beside it (Fold «sương sớm», RV-17) */const gp=(typeof KIT_SIZE==="object"&&KIT_SIZE.edge)||12;

@@ -5,17 +5,17 @@
    Sau đó mỗi đường là một khúc vĩ thanh 3 chương (lựa chọn sự kiện: chỉ hiện chi phí), có kết cục riêng và một kết hiếm,
    ghi Sổ luân hồi (danh hiệu) và Phúc duyên (j52 PD_END). Hai chiều: mẹ ruột tân đế là phi tần khác cũng buông rèm được.
    Mọi thẻ là PEND (succ0 / succC) nên ghi sổ, nạp sổ, tải lại vẫn còn; khi đang ở vĩ thanh thế gian dừng (S.succ.on). */
-const SUCC={b:{min:15,max:92},c:{min:5,max:80},yrs:3};
+Object.assign(BAL.tbl,{SUCC:{b:{min:15,max:92},c:{min:5,max:80},yrs:3}});const SUCC=BAL.tbl.SUCC;
 /* pictures (dev/SUCCESSION_PLAN.md §7): the choice card = Tiên đế băng hà (owner APPROVED 15/11 03:15Z, st-* style); the 9 epilogue chapters
    reuse approved event pictures already on the CDN (no new art): kit 31.16 headArt band at the top of each card */
 const SUCC_ART={"succ-card":"img/ev-tien-de-bang-ha.webp",
  a1:"img/ev-tan-phong.webp",a2:"img/ev-trieu-chinh.webp",a3:"img/ev-am-muu.webp",
  b1:"img/ev-trieu-chinh-2.webp",b2:"img/ev-canh-phong.webp",b3:"img/ev-trieu-chinh.webp",
  c1:"img/ev-dai-xa.webp",c2:"img/ev-thang-tran.webp",c3:"img/ev-fest-nguyentieu-b.webp"};
-const SUCC_END={
+Object.assign(BAL.tbl,{SUCC_END:{
  a_ok:{h:"Hoàng thái hậu",pd:40},a_dm:{h:"Mẫu hậu Hoàng thái hậu",pd:30},a_bad:{h:"Thái hậu bị giam lỏng",pd:20},a_rare:{h:"Thái hoàng thái hậu",pd:80,rare:1},
  b_ok:{h:"Nhiếp chính Thái hậu",pd:55},b_keep:{h:"Thái hậu chấp chính",pd:45},b_bad:{h:"Bị ép trả rèm",pd:20},b_rare:{h:"Nhị thánh lâm triều",pd:90,rare:1},
- c_ok:{h:"Nữ đế",pd:100},c_abd:{h:"Nữ đế thoái vị",pd:70},c_bad:{h:"Nữ đế bị phế",pd:10},c_rare:{h:"Thiên cổ nhất đế",pd:150,rare:1},c_fail:{h:"Mưu nghịch bất thành",pd:5}};
+ c_ok:{h:"Nữ đế",pd:100},c_abd:{h:"Nữ đế thoái vị",pd:70},c_bad:{h:"Nữ đế bị phế",pd:10},c_rare:{h:"Thiên cổ nhất đế",pd:150,rare:1},c_fail:{h:"Mưu nghịch bất thành",pd:5}}});const SUCC_END=BAL.tbl.SUCC_END;
 try{if(typeof PD_END==="object")for(const k in SUCC_END){const e=SUCC_END[k];if(PD_END[e.h]==null)PD_END[e.h]=e.pd}}catch(e){}
 const SUCC_ERA=["Thiên Thụ","Thánh Lịch","Trường An","Cửu Thị","Như Ý","Vĩnh Xương","Kim Thiên","Phượng Nghi"];
 /* ---------- the court behind her ---------- */

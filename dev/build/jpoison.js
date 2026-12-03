@@ -79,7 +79,7 @@ function pgLine(t,pk,X){/* previews: pgGive */const P=PGX[pk];const q=queenP();c
  return `${word(X.o)} · tốn: ${BAL.pg.khac} khắc, ${P.n} -1, Đức -${P.duc} · thành: ${P.won} · hỏng: ${t.name} với ngươi ${balSg(BAL.eff.jpoison.pgGive)} vì nhận ra vị lạ · kèm: hỏng mà bị lần ra (khả năng ${chanceLo(X.cp)}): nàng nắm ${balAb(BAL.eff.j8.evCaught)} chứng cứ của ngươi${hh}`}
 PEND.pgpick=p=>{const e=S.inv[p.ix];if(!e||!pgFood(e))return null;const dn=e.wk?e.wk.n:itm(e.k).n;const O=[];
  for(const t of liveRivals(true)){if(t.out)continue;for(const pk of pgHeld(S)){const P=PGX[pk];if(P.preg&&!(t.preg&&!t.hidden))continue;const X=pgOdds(S,t,e);
-  O.push({n:`${P.n} vào ${dn} tặng ${rkName(t)} ${t.name}`,fx:{},x:pgLine(t,pk,X),o:X.o,base:BAL.pg.base,why:()=>pgOdds(S,t,e).F,
+  O.push({n:`${P.n} vào ${dn} tặng ${rkName(t)} ${t.name}`,pgt:t,pgk:pk,fx:{},x:pgLine(t,pk,X),o:X.o,base:BAL.pg.base,why:()=>pgOdds(S,t,e).F,
    go:()=>{spend(BAL.pg.khac);const i=S.inv.indexOf(e);const r=fzRun(X.o,null,()=>pgGive(S,t,i,pk));/* X.o = the odds on this option, read before the spend (j9 fzRun) */if(r)log(r)}})}}
  O.sort((x,y)=>y.o-x.o);O.push({n:"Thôi",fx:{}});
  return{t:`<p>Lén bỏ độc vào <b>${dn}</b> rồi tặng ai? Hoàng thượng và Thái hậu luôn có người nếm thử, không thể.</p><p class="past">Thành hay bại tùy: Tâm cơ của ngươi, người nhận tin ngươi đến đâu, món đồ khéo đến đâu; người nhận càng cảnh giác, có thái y tâm phúc, kim bạc thử độc hay cung nữ nếm trước thì càng khó.</p>`,o:O}};
@@ -104,16 +104,39 @@ PEND.pgin=p=>{const f=byKey(p.f);if(!f)return null;const P=p.pk?PGX[p.pk]:null;c
  return{who:pv(f),t:`<p>${f.name} sai người mang <b>${p.dn}</b> sang tặng ngươi.</p><p class="past">Lòng người không viết trên mặt món ăn.</p>`,o:O}};
 /* every food gift that reaches her uses the same card, poisoned or not (no tell) */
 (function(){const g0=PEND.giftin;PEND.giftin=function(p){try{if(p&&p.e&&pgFood(p.e)&&!p.e.t)return PEND.pgin({f:p.f,dn:iname(p.e),pk:null,o:0,e:p.e,kg:p.kg||null})}catch(x){console.error("pg in",x)}return g0.apply(this,arguments)}})();
+/* F-LAW2-GIFT (law 2 NO MULTI-STEP CHAINS + ONE FLAT SET, law 1, law 6c): «Bỏ độc vào…» opened PEND.pgpick — a 2nd card of every target × every poison.
+   Now the gift dialog itself carries, under its own kit sub-tab «Bỏ độc», per target ONE flat set Nhẹ · Vừa · Nặng over the poisons she holds (r2, Foreman F
+   ruling: tier map BAL.tbl.PGTIER — Nhẹ Mê dược / Phấn hủy nhan · Vừa Độc ngấm dần / Xạ hương (pregnant only) · Nặng Hạc đỉnh hồng); inside a tier ONE draw
+   among her held poisons of it. The NPC poisoner (ACT.pgift, jpq pqNpc) picks its tier by the same table (by oán) and draws the same way (pgNpcPick).
+   Each row keeps its odds word (word(oddsCl), BAL.odds.cut), Tốn / Thành / Hỏng / Kèm, Vì sao; the tap runs pgGive / pqGive at once; the dish and the
+   poison leave her rương. PEND.pgpick stays as the row builder (and for a card held in an old save). */
+const PG_TW=["nhẹ","vừa","nặng"];
+function pgTierOf(k){const T=BAL.tbl.PGTIER.k;return T[k]!=null?T[k]:1}
+/* the poisons giver a holds that can go to t (xạ hương only on a known pregnancy; Hoàng thượng / Thái hậu: the slow ones of PQ_K) */
+function pgFit(a,t){if(t==="emp"||t==="th")return typeof pqKinds==="function"?pqKinds(a):[];return pgHeld(a).filter(k=>!PGX[k].preg||(t&&t.preg&&!t.hidden))}
+/* ONE draw inside a tier among the held poisons of that tier (her row and the NPC: the same) */
+function pgDraw(L){return L.length>1?L[Math.floor(Math.random()*L.length)]:L[0]||null}
+/* the NPC poisoner's pick by the SAME table: its tier by oán toward the target (BAL.tbl.PGTIER.npcOan), then the nearest tier it holds, lower first */
+function pgNpcTier(a,t){const C=BAL.tbl.PGTIER.npcOan;let h=0;try{h=t==="emp"||t==="th"?C[1]:oan(a,t)}catch(e){}return h>=C[1]?2:h>=C[0]?1:0}
+function pgNpcPick(a,t){const L=pgFit(a,t);if(!L.length)return null;const w=pgNpcTier(a,t);const by=n=>L.filter(k=>pgTierOf(k)===n);
+ for(const n of [w,w-1,w-2,w+1,w+2])if(n>=0&&n<=2&&by(n).length)return pgDraw(by(n));return null}
+/* her «Bỏ độc» rows in the gift dialog: per target ONE flat set Nhẹ · Vừa · Nặng over the poisons she holds (a tier she holds none of is not shown);
+   inside a tier ONE draw among her held poisons of it; the face names the drawn poison (law 3) and keeps its odds word, Tốn / Thành / Hỏng / Kèm. */
+function pgRows(ix){let d=null;try{d=PEND.pgpick({ix})}catch(x){d=null}if(!d||!d.o)return[];const G=new Map();
+ for(const o of d.o){if(!o||!o.pgk||!o.pgt)continue;const key=(typeof o.pgt==="object"?"v"+o.pgt.id:o.pgt)+"|"+pgTierOf(o.pgk);if(!G.has(key))G.set(key,[]);G.get(key).push(o)}
+ const R=[];for(const L of G.values()){const pk=pgDraw([...new Set(L.map(o=>o.pgk))]);const o=L.find(x=>x.pgk===pk);const tw=PG_TW[pgTierOf(pk)];
+  R.push(Object.assign(o,{n:`${o.n} · ${tw}`,kgg:"pg",kgt:o.pgt,pgTier:pgTierOf(pk)}))}
+ return R}
 /* the kit gift dialog (jgift giftDialog): one more row "Bỏ độc vào…" (kgg "all": shown in every recipient tab); j83's old Hạc đỉnh hồng rows go */
 function pgRow(ix){return{n:"Bỏ độc vào…",fx:{},kgg:"all",kgift:"(chọn người nhận và thứ độc; không được với Hoàng thượng, Thái hậu)",
  go:()=>setTimeout(()=>{pushDil(mkP("pgpick",{ix}),"Bỏ độc vào quà");showModal()},0)}}
 for(const k of ["giftpick","wkgive"])(function(k){const g0=PEND[k];if(!g0)return;PEND[k]=function(p){const d=g0.apply(this,arguments);try{if(d&&d.o&&p&&p.ix!=null&&p.v==null){
   d.o=d.o.filter(o=>!(o&&/^Lén bỏ Hạc đỉnh hồng/.test(o.n||"")));const e=S.inv[p.ix];
-  if(e&&pgFood(e)&&pgHeld(S).length){const i=d.o.findIndex(o=>o&&(o.kgx||o.n==="Thôi"));d.o.splice(i<0?d.o.length:i,0,pgRow(p.ix))}}}catch(x){console.error("pg gift",x)}return d}})(k);
+  if(e&&pgFood(e)&&pgHeld(S).length){const i=d.o.findIndex(o=>o&&(o.kgx||o.n==="Thôi"));d.o.splice(i<0?d.o.length:i,0,...pgRows(p.ix))}}}catch(x){console.error("pg gift",x)}return d}})(k);
 /* NPC act (same function): a malicious consort with a poison and a dish */
 A("pgift","Tặng quà ăn có độc",{c:{},ok:(a,t)=>a!==t&&pgHeld(a).length>0&&(a.inv||[]).some(pgFood),o:(a,t)=>{const e=(a.inv||[]).find(pgFood);return e?pgOdds(a,t,e).o:BAL.odds.lo},x:'thành: <span class="g">nàng trúng độc nếu ăn</span>'/* E-GAIN3b law 3: her gain (explicit green, kit KP12) */,
  why:(a,t)=>{const e=(a.inv||[]).find(pgFood);return e?pgOdds(a,t,e).F:[]},
- f:(a,t)=>{const ix=(a.inv||[]).findIndex(pgFood);const L=pgHeld(a).filter(k=>!PGX[k].preg||(t.preg&&!t.hidden));if(ix<0||!L.length)return"";return pgGive(a,t,ix,L.sort((x,y)=>PGX[y].duc-PGX[x].duc)[0])}});
+ f:(a,t)=>{const ix=(a.inv||[]).findIndex(pgFood);const pk=pgNpcPick(a,t);if(ix<0||!pk)return"";return pgGive(a,t,ix,pk)}});
 try{ACTDOM.pgift="Mưu kế";J78VERB.pgift="tặng {t} quà ăn có độc";const G=RVGRP.find(x=>x[0]==="Sát hại");if(G&&!G[1].includes("pgift"))G[1].push("pgift");if(BANDS[3]&&!BANDS[3][2].includes("pgift"))BANDS[3][2].push("pgift");
  LACK.pgift=()=>!pgHeld(S).length?"cần một thứ độc (đồ cấm)":!(S.inv||[]).some(pgFood)?"cần một món ăn, túi hương hay đồ bổ để tặng":""}catch(e){}
 (function(){if(typeof mindMenu!=="function")return;const m0=mindMenu;mindMenu=function(v,t){const O=m0.apply(this,arguments);try{if(Array.isArray(O)&&v!==S&&bandVT(v,t)>=3&&ACT.pgift.ok(v,t)){const w=BAL.pg.npc.w*persW(v,"pgift");if(w>0)O.push(["pgift",w])}}catch(e){}return O}})();
