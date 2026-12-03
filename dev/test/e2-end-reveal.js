@@ -48,7 +48,7 @@ const LIFE=async(quietOn)=>{quiet=true;document.getElementById('title').hidden=t
  if(!AR.includes('--skip-a')){const {ctx,p,errs}=await boot(b,755,1000,NEW);await p.evaluate(LIFE,true);await p.evaluate(()=>{window.__base=JSON.stringify(ser())});
   const res=await p.evaluate(({CODE,SPEC,DEATHS})=>{const out=[];window.__rv=[];const k0=window.kitEndReveal;window.kitEndReveal=o=>{window.__rv.push(o);return false};
    const reset=()=>{try{deser(JSON.parse(window.__base))}catch(e){}S.dead=false;['ecEp','lvEp','endDir','kesT','fate','kend'].forEach(k=>delete S[k]);S.ge=null;S.r97=[];Q.length=0;try{KIT_END.next=''}catch(e){}window.__rv=[]};
-   const K=BAL.endc.rev.kick,KV=Object.values(K);
+   const K=(BAL.endc.rev||{kick:{}}).kick,KV=Object.values(K);/* BEFORE build: no table → every ending FAILS (non-vacuous) */
    const run=(fam,id,go,o={})=>{reset();let e='';try{go()}catch(x){e=String(x).slice(0,120)}const rv=window.__rv.slice();const a=rv[0]||{};const bad=[];
     if(e)bad.push('ERR '+e);if(rv.length!==1)bad.push(`reveal called ${rv.length}×`);
     if(!BAL.endc.dir[a.dir])bad.push('dir not in BAL.endc.dir: '+a.dir);if(a.dir!==S.endDir)bad.push(`dir ${a.dir} ≠ S.endDir ${S.endDir}`);
