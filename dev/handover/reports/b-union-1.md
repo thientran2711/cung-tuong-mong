@@ -178,3 +178,22 @@ Medians (A) ×6: union tasks 44 vs LIVE 34 (limit 51) PASS; day ceiling 72 PASS 
 | 2 | 0 | 0 |
 | 3 | 1: «Việc chủ sai» (pid err) | 0 |
 The 4–5-card buổi did not recur in these 3 runs; every leftover is a normal pending card (options, waits for the player), none clears by itself in 3 s.
+
+### KEEPER OK (keeper 27, session_01N1tNP6wuLXhTUJ8fLgfyAQ) on ce849552 jhcring hcMark/hcIs/hcKey; nit answered: kitRing.close(now) (jkring.js:356) never calls o.onClose (only the ✕ handler does), same as the existing hcGuard path → HCR.off is not flipped.
+### (A) thin-g ×10 on 9d8880b9 (swap 0/1 alternating; container restart lost run 5+)
+| run | swap | result | s |
+|---|---|---|---|
+| 1 | 0 | 31/31 | 316 |
+| 2 | 1 | 31/31 | 329 |
+| 3 | 0 | 31/31 | 339 |
+| 4 | 1 | **30/31 FAIL G6** (her pick not tapped): guest Q[0] «Lễ Phật đản» (+ Việc tháng, Nội vụ phủ điều người, Ngự giá tuần du) but #modal hidden; the hidden #modal still holds «Lễ ra mắt» buttons (Cúi đầu chờ xét / Dâng điệu múa Ba Tư); body kscn-on with #ov display none; jdayq dq {h:true, qh:true} (queue held); same after +4 s | 318 |
+| 5 | 0 | lost (container restart) | – |
+G6 shape = B-UNION-1's «clean run FAILED G6 (pick not tapped)». Next: compare with pure W8 3dfba227 same swap (own build + own local Worker), and rerun (A) after restack on bc4a38e4 + jhcring fix.
+### REVIEW 18 r2 (B-RV-17): union (B) ce849552 ★ RV PASS (hcring under load 36/36 ×3 armed=false; source = 6dcbabdd delta + jhcring fix, FF of bc4a38e4).
+### FINAL PERF (B) ce849552 vs LIVE bc4a38e4 — ×3 interleaved, alternating order, quiet box (loadavg 0.2 before), quickcheck.js --runs 1 each
+| run (order) | union tasks / max / tab / buổi / cards / render | LIVE tasks / max / tab / buổi / cards / render | quickcheck perf fails |
+|---|---|---|---|
+| 1 (new-live) | 60 / 4924 / 553 / 4713 / 1 / 295 | 51 / 5430 / 581 / 4312 / 1 / 283 | none |
+| 2 (live-new) | 70 / 5691 / 426 / 4657 / 1 / 350 | 70 / 4222 / 518 / 6610 / 1 / 390 | none |
+| 3 (new-live) | 62 / 4261 / 609 / 1516 / 0 / 242 | 64 / 3694 / 489 / 10349 / 3 / 291 | none |
+Medians: union tasks 62 vs LIVE 64 (day ceiling 72: all ≤70); longTaskMax 4924 vs 4222 (>5000 once each side: union 5691, LIVE 5430 = noise rule); tab 553 vs 518 (limit 674); buổi 4657 vs 6610; leftover cards 1/1/0 vs 1/1/3. → (B) final perf PASS. (Note: LIVE bc4a38e4's own day-life count sits at 51–70, higher than earlier LIVEs 30–64.)
