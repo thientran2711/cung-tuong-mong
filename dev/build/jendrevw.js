@@ -31,7 +31,7 @@ function endRevArgs(h,t,fate,alive){const B=R()||{kick:{}},K=B.kick||{};
     ③ a death: the card's own cause row («Nguyên do: …», j32 deathChain — the very row the card prints), else its own cause sentence t;
     ④ only then the passage's opening (direction / jleave), then t, then the fate. Existing text only — no new words (law 7). */
  const mw=B.minW||1,bare=x=>{const y=x.replace(/[.!?…\s]+$/,"");return !y||[H,strip(fate),nm].some(z=>z&&z.replace(/[.!?…\s]+$/,"")===y)};
- const own=sents(strip(t).replace(/\s*\([^()]*\)/g,"")).filter(x=>x.split(/\s+/).length>=mw&&!bare(x));
+ const own=sents(strip(t).replace(/\s*\([^()]*\)/g,"")).filter(x=>x.split(/\s+/).length>=mw&&!bare(x)&&!/(^|\s)[+\-−]\d/.test(x));/* RV-E2-85: a stat-ledger sentence («thế lực nhà X -30, … Danh -8», jpq pqClan) is the card's result row, never the epilogue line */
  const ec=S.ecEp&&S.ecEp.f===S.fate?S.ecEp:null,lv=S.lvEp&&S.lvEp.f===S.fate?S.lvEp:null;
  const ex=lv||ec,L=ex?sents(ex.txt):[];/* the same passage the card prints (j32: ep || ec) */
  const leg=ex===ec&&L.length&&/“[^”]+”/.test(L[L.length-1])?L[L.length-1]:"";

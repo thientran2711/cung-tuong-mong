@@ -104,6 +104,7 @@ const LIFE=async(quietOn)=>{quiet=true;document.getElementById('title').hidden=t
   console.log(`distinct lines: ${Object.keys(by).length} / ${res.out.length}`);
   for(const [l,v] of shBad.slice(0,12))log(false,`(A) line shared by ${v.length} endings (${new Set(v.map(r=>r.title)).size} titles)`,{line:l,ids:v.slice(0,6).map(r=>r.id)});
   log(shBad.length===0,'(A) every epilogue line belongs to its ending (none shared by ≥3 titles outside plain deaths)');
+  {const sg=res.out.filter(r=>/(^|\s)[+\-−]\d/.test(r.line));log(sg.length===0,'(A) no epilogue line is a stat ledger (no signed number, RV-E2-85)',sg.slice(0,6).map(r=>r.id+': '+r.line))}
   for(const f in fams)for(const m of fams[f].miss.slice(0,15))log(false,`(A) ${f} ${m}`);
   if(AR.includes('--rows'))for(const r of res.out)console.log(`ROW | ${r.fam} | ${r.id} | ${r.dir} | ${r.title} | ${r.line}`);
   console.log('\n| dir | first picture | loads (px wide) | C END-DIR-ART on CDN |\n|---|---|---|---|');
