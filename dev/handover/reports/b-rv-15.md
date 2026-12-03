@@ -112,3 +112,18 @@ KIT CHECK: reuses kitPick «CHỌN» confirm v2 (jkpick.js:133, owner OD 27/11 ~
 Note: the scan calls kitInfoOneLine(document) in-page before measuring (the state a player sees ~100 ms later) — accepted because QC-4b's mutant proves a row without «!» still fails; a row the game never marks would also stay cut (the kit pass only adds «!» where its own rule applies).
 LIVE bc4a38e7 has not touched these 2 files since 3ca8c801; merge clean.
 ### VERDICT: ★ PASS — LAND READY review/kit-audit1-rows 26369475 (test-only).
+
+## REVIEW 7 — co-op stack: N14 r5 review/coop-n14-keepgap-r5 6daf32a0 + B-SEED3-TQ-DRIFT review/coop-seed3-drift-r2 409dcdea (B-COOP-N14-3 session_01N1tNP3FtwuFAK4Rjxnxv1H; drift is ON r5)
+KIT CHECK: no UI part (number rule + seeded streams). Laws: 4 (keepGap .25 = BAL.coop.keepGap, clamped into BAL.coop.keepBand [.2,.3] = the owner's «20-30%», no typed number; one-core-guard PASS) · 1 (both seats by the same rule) · 6b/11 (one world on every seat; face-rng-scan over the whole asset-gated drawing family: 6 functions, all on the face stream, PASS).
+coop-e2e A/B interleaved (COOP_B_BANHOA=1 COOP_B_ORIGIN=tt, local wrangler worker :8787, one at a time; LIVE = 3046dde8 dev build; round 4 void: my worker hit its time limit mid-round):
+| round | LIVE 3046dde8 | N14 r5 alone | N14 r5 + drift-r2 |
+|---|---|---|---|
+| 1 | FAIL 1 «same world, week 2» S.fidUsed.67 (face) | **HANG** after week 1 (iPad seat stuck: kdlg/kscn/kring/kbh-modal leak, ~1 h, killed) | 143/143 |
+| 2 | 143/143 | FAIL 1 «same world, week 2» n 17 R#3.emoH (emotion) | FAIL 1 «same world, week 2» n 16 R#6.emoH |
+| 3 | 143/143 | FAIL 1 «buổi 3:3 advanced for both» | 143/143 |
+| 5 | 143/143 | 143/143 | 143/143 |
+| 6 | 143/143 | FAIL 1 «same world, week 3» n 14 R#7.emoH | 143/143 |
+| total not-clean | **1/5** | **4/5 (1 hang)** | **1/5** |
+coop-one-world SEED 3 + 7 ×3 each: LIVE 6/6, N14 6/6, stack 6/6 (PK-8's 10× seed 3: LIVE bc4a38e7 3/10 red → +409dcdea 0/10). one-core-guard (stack) PASS. face-rng-scan PASS.
+Reading: N14 alone is clearly worse than LIVE in the same interleaved rounds (4/5 vs 1/5; the «emoH» world split appears only with N14 code) → N14 must NOT land alone. With the drift fix (seeded story/face streams, no wall-clock batch cut) the stack is at LIVE's level (1/5) and fixes a LIVE split (S.court.tq seed 3, PK-8; my LIVE round-1 face split S.fidUsed is the same face family). One «emoH» split remains on the stack (1/5) → OPEN ticket (law 11 family, not a waiver): R#n.emoH (emotion key + why) differs between seats after week 2–3 → B-COOP seat to find the unseeded draw behind emoH.
+### VERDICT: ★ PASS for the STACK only — LAND READY review/coop-seed3-drift-r2 409dcdea (contains N14 r5 6daf32a0; LB-1 restacks on LIVE a2299a71: only index.html / sw.js conflict → rebuild). N14 r5 6daf32a0 alone = FAIL (never land without 409dcdea). Ticket: emoH world split 1/5 on the stack. GO-LIVE note: co-op Worker unchanged by both units.
