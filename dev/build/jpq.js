@@ -119,7 +119,7 @@ function pqMonth(){const Z=pqS();let ev="";if(Z.alert>0)Z.alert--;if(Z.cd>0)Z.cd
 function pqNpc(v){if(!pqHost()||!S||S.dead||!v||!v.alive||v.out||v.confined)return"";const Z=pqS();if(Z.cd>0||Z.done||Z.inq||Z.slow)return"";
  const ks=pqKinds(v);if(!ks.length)return"";const ix=(v.inv||[]).findIndex(pgFood);if(ix<0)return"";
  for(const who of ["emp","th"]){const M=pqMotive(v,who);if(!M.ok)continue;const w=persW(v,"pgift");if(!(w>0)||!roll(BAL.pq.npc.try*w))continue;
-  Z.cd=BAL.pq.npc.cd;pqCount("npc_try");return pqGive(v,who,ix,ks[0])}return""}
+  Z.cd=BAL.pq.npc.cd;pqCount("npc_try");return pqGive(v,who,ix,pgPickK(v,who)||ks[0])/* F-LAW2-GIFT: the same pick as her row */}return""}
 (function(){if(typeof npcMonthly!=="function")return;const m0=npcMonthly;npcMonthly=function(v){const r=m0.apply(this,arguments);let x="";try{x=pqNpc(v)}catch(e){console.error("pq npc",e)}return x?(r||"")+x:r}})();
 /* her card: two more targets in jpoison's "Bỏ độc vào…" picker (kit options; closed ones say why) */
 function pqLine(who,k,X){const P=PGX[k],Q=BAL.pq;const won=k==="hacdinh"?`${PQ_N[who]} băng hà`:`${PQ_N[who]} suy dần, thọ bớt ${Q.slowCut} năm`;
@@ -128,7 +128,7 @@ function pqLine(who,k,X){const P=PGX[k],Q=BAL.pq;const won=k==="hacdinh"?`${PQ_N
   d.t=String(d.t).replace("Hoàng thượng và Thái hậu luôn có người nếm thử, không thể.","Hoàng thượng và Thái hậu luôn có người nếm thử: chỉ khi có nguyên cớ mới dám, bị lần ra là tội chết, nhà mẹ đẻ liên lụy.");
   const R=[];for(const who of ["emp","th"]){if(who==="th"&&S.thDead)continue;const M=pqMotive(S,who);
    for(const k of pqKinds(S)){const vgC=M.ok&&M.road==="vg";const X=pqOdds(S,who,e,k,vgC||!!(S.heir&&S.heir.k&&S.heir.k.alive&&!S.heir.v));
-    const O={n:`${PGX[k].n} vào ${dn} dâng ${PQ_N[who]}`,fx:{},kgt:who/* kit: the target's own portrait (jopic kitOptPic), like every other target row */,x:pqLine(who,k,X),o:X.o,base:BAL.pg.base,why:()=>pqOdds(S,who,e,k).F,
+    const O={n:`${PGX[k].n} vào ${dn} dâng ${PQ_N[who]}`,pgt:who,pgk:k,fx:{},kgt:who/* kit: the target's own portrait (jopic kitOptPic), like every other target row */,x:pqLine(who,k,X),o:X.o,base:BAL.pg.base,why:()=>pqOdds(S,who,e,k).F,
      go:()=>{spend(BAL.pg.khac);const i=S.inv.indexOf(e);const r=pqGive(S,who,i,k);if(r&&!S.dead){log(r);Q.push({t:`Dâng món lên ${PQ_N[who]}`,who:who==="emp"?pEmp():pTH(),h:`<p>${r}</p>`})}}};
     if(!M.ok)kitOff(O,M.miss,"mở khi có nguyên cớ");R.push(O)}}
   if(R.length){const i=d.o.findIndex(o=>o&&o.n==="Thôi");d.o.splice(i<0?d.o.length:i,0,...R)}}catch(x){console.error("pq pick",x)}return d}})();

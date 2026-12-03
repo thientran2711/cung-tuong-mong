@@ -138,8 +138,13 @@ function giftLearn(a,p,kind,k,why){if(!a||!p||a===p)return null;
  if(a===S)return kind==="l"?(learnLike(p,why)?k||mindLikeRaw(p):null):learnDis(p,k,why);
  const K=gkS(a,p);if(!K)return null;const L=kind==="l"?mindLike(p):mindDis(p),have=K[kind];k=k||L.find(x=>!have.includes(x));if(!k||have.includes(k)||!L.includes(k))return null;have.push(k);return k}
 /* the NPC picks WHICH piece to give t: never one she knows t dislikes, a known like first; else the first giftable (as before). -1 = none fit. */
-function giftPickIx(a,t,ok){const inv=(a&&a.inv)||[];const who=t==="emp"?S.emp:t;let best=-1,bs=-1;const KL=giftKnLikes(a,who),KD=giftKnDis(a,who);
- inv.forEach((e,i)=>{if(!e||e.h||!(ok?ok(e):(IT[e.k]&&itm(e.k).gv&&!e.t)))return;const G=giftKeys(e);if(G.some(k=>KD.includes(k)))return;const s=G.some(k=>KL.includes(k))?1:0;if(s>bs){bs=s;best=i}});return best}
+/* F-LAW2-GIFT (law 1 + law 11): ONE «best piece for <receiver>» chooser for every giver — her one-tap «Dâng lễ vật» (jamove) and every NPC gift
+   (j8 npc monthly, jagacts cx:gift, jmind giftHand): no known dislike, a known like first, then the piece worth most to the receiver (giftWorthTo:
+   the same value the gift preview sorts by — wkEval for a work, giftVal for an item); ties keep the chest order. */
+function giftWorthTo(a,e,t){try{if(e.wk){const ev=wkEval(a,e.wk,t);return ev&&ev.ok?(ev.v||0):-1}const it=IT[e.k];return it?giftVal(Object.assign({k:e.k},it),t):-1}catch(x){return 0}}
+function giftPickIx(a,t,ok){const inv=(a&&a.inv)||[];const who=t==="emp"?S.emp:t;let best=-1,bs=-1,bw=-Infinity;const KL=giftKnLikes(a,who),KD=giftKnDis(a,who);
+ inv.forEach((e,i)=>{if(!e||e.h||!(ok?ok(e):(IT[e.k]&&itm(e.k).gv&&!e.t)))return;const G=giftKeys(e);if(G.some(k=>KD.includes(k)))return;const s=G.some(k=>KL.includes(k))?1:0;
+  if(s<bs)return;const w=giftWorthTo(a,e,t);if(s>bs||w>bw){bs=s;bw=w;best=i}});return best}
 /* regard of the receiver toward the GIVER (her: bump above; an NPC giver: the receiver's own line toward that giver) */
 function bumpTo(who,a,n){if(a===S)return bump(who,n);if(!a||typeof a!=="object")return;if(who==="th"){ap(a,{th:n});return}
  if(who===S){affAdd(S,a,n);return}if(typeof who==="object"&&(who.rl||isRiv(who)))affAdd(who,a,n)}

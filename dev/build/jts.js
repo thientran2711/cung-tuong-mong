@@ -195,16 +195,26 @@ function tsTalkOpt(a,n,need0){if(!a)return null;const k=talkK(a),run=!!a.run,sur
 function tsTalkL(p){return typeof doorRaw==="function"?doorRaw(p):talkOpts(p)}
 function tsMendL(v){const p=v&&v.queen&&rivals[0]===v?{kind:"hh",ref:v}:{kind:"rival",ref:v};let A=[];try{A=tsTalkL(p)}catch(e){}
  return ["Tạ lỗi","Nhún nhường","Thỉnh an"].map(n=>A.find(a=>a.n===n)).filter(Boolean)}
+/* the opener's Được names the flat set the card opens (F-LAW2-GIFT): Nhẹ Tạ lỗi / Nhún nhường · Vừa Thỉnh an · Nặng Biếu quà làm lành */
+function tsMendFace(L){const n=L.filter(a=>tsMendTier[a.n]==="nhẹ").map(a=>a.n),t=L.some(a=>a.n==="Thỉnh an");
+ return [n.length?`nhẹ: ${n.join(" hay ")}`:"",t?"vừa: Thỉnh an":"","nặng: Biếu quà làm lành"].filter(Boolean).join(" · ")}
 function tsOptMend(v){if(!v)return null;const L=tsMendL(v),G=BAL.tsGift;const can0=L.length>0||S.bac>=G.bac;
- return tsOpt({n:`Làm lành với ${tsNm(v)}`,need:can0?[]:[{t:`Bạc ${G.bac} để biếu quà (có ${S.bac})`,ok:false}],duoc:[L.map(a=>a.n).concat(["Biếu quà làm lành"]).join(", ")],kem:[`${tsOanTxt(v)} · ghen ${v.ghen||0}`],
+ return tsOpt({n:`Làm lành với ${tsNm(v)}`,need:can0?[]:[{t:`Bạc ${G.bac} để biếu quà (có ${S.bac})`,ok:false}],duoc:[tsMendFace(L)],kem:[`${tsOanTxt(v)} · ghen ${v.ghen||0}`],
   later:1,go:()=>{tsOpener();/* an opener: the act it opens shows its own result */tsDil(mkP("tsmend",{v:v.id}),`Làm lành với ${tsNm(v)}`)}})}
 PEND.tsmend=p=>{const v=RV(p.v);if(!v||v.alive===false||v.out)return null;const G=BAL.tsGift;
  /* Tạ lỗi / Nhún nhường are gạt đi while her oán is at or above her own forgiving line (jnet netForgive, the same check the act runs): said on the card */
  const fg=netForgive(v,S),th=netTh(v,"nguoi");
- const o=tsMendL(v).map(a=>tsTalkOpt(a,null,/^(Tạ lỗi|Nhún nhường)$/.test(a.n)?[{t:`nàng còn chịu nghe: oán dưới ${th} (đang ${Math.round(oan(v,S))})`,ok:fg}]:[]));
- o.push(tsGiftOne([v]));/* F-LAW2-CHAIN: one tap, the road tsGiftPick names (no 2nd / 3rd card) */
- o.push({n:"Thôi",fx:{}});
- return{who:pv(v),t:`<p>${tsNm(v)}: ${tsOanTxt(v)} · ghen ${v.ghen||0} · ${tsWhy(v)}.</p>${tsRows([["Cách giảm",tsLowerTxt("oan"),"n"]].concat(fg?[]:[["Lưu ý",`oán còn quá sâu (từ ${th} trở lên), lời tạ lỗi bị gạt đi: biếu quà làm lành cho nguôi bớt trước`,"r"]]))}`,o}};
+ /* F-LAW2-GIFT (law 2 ONE FLAT SET, F-LAW2-CHAIN item 6): the card showed 4 untiered buttons (Tạ lỗi · Nhún nhường · Thỉnh an · Biếu quà làm lành).
+    Tạ lỗi / Nhún nhường = one result kind (bớt oán) → ONE NHẸ button (the ev3 fold: the road she can pay with the best odds, the lighter load first;
+    the face names it, the other stays a real variant); VỪA = Thỉnh an (the Hoàng hậu only: Sức, bớt ghen); NẶNG = Biếu quà làm lành (bạc or a piece). */
+ const T=tsMendTier;const o=tsMendL(v).map(a=>tsTalkOpt(a,`${a.n} · ${T[a.n]}`,/^(Tạ lỗi|Nhún nhường)$/.test(a.n)?[{t:`nàng còn chịu nghe: oán dưới ${th} (đang ${Math.round(oan(v,S))})`,ok:fg}]:[]));
+ o.push(Object.assign(tsGiftOne([v]),{n:"Biếu quà làm lành · nặng"}));/* F-LAW2-CHAIN: one tap, the road tsGiftPick names (no 2nd / 3rd card) */
+ const F=typeof ev3CureFold==="function"?ev3CureFold(o.filter(Boolean),[L=>tsMendNhe(v,L),null,null]):o;
+ F.push({n:"Thôi",fx:{}});
+ return{who:pv(v),t:`<p>${tsNm(v)}: ${tsOanTxt(v)} · ghen ${v.ghen||0} · ${tsWhy(v)}.</p>${tsRows([["Cách giảm",tsLowerTxt("oan"),"n"]].concat(fg?[]:[["Lưu ý",`oán còn quá sâu (từ ${th} trở lên), lời tạ lỗi bị gạt đi: biếu quà làm lành cho nguôi bớt trước`,"r"]]))}`,o:F}};
+const tsMendTier={"Tạ lỗi":"nhẹ","Nhún nhường":"nhẹ","Thỉnh an":"vừa"};
+/* NHẸ pick by the matter (both roads stay real faces): she humbles herself before a person who outranks her (Nhún nhường), else she apologises (Tạ lỗi) */
+function tsMendNhe(v,L){const f=re=>L.find(c=>re.test(String(c.n||"")));return (rkOf(v)>S.rank?f(/^Nhún nhường/):null)||f(/^Tạ lỗi/)||L[0]}
 /* the patrons (Xin Hoàng hậu che chở / Xin Thái hậu đỡ lời: the same talkOpts options, odds and gates) */
 function tsHelpL(){const A=[];try{if(typeof qOn==="function"&&qOn()&&rivals[0]&&rivals[0]!==S){const h=tsTalkL({kind:"hh",ref:rivals[0]}).find(a=>a.n==="Xin Hoàng hậu che chở");if(h)A.push(h)}}catch(e){}
  try{if(!S.thDead){const t=tsTalkL({kind:"th"}).find(a=>a.n==="Xin Thái hậu đỡ lời");if(t)A.push(t)}}catch(e){}return A}
@@ -235,18 +245,23 @@ function tsOptGuard(){const s=tsS(),A=tsGuardW(),G=BAL.tsGuard;if(s.guard>wk())r
    The piece goes through giveTo (ONE gift rule for her and every consort). The same functions serve every NPC (tsNpcGift): a consort whom
    many want to harm sends the cheapest road that is enough. Ghen is only ever aimed at her (j28 danger), so a consort's gift eases oán. */
 function tsGiftL(D){return D.top.filter(x=>x.b>=1).slice(0,4)}
-function tsGiftNo(e){if(!e||e.h)return true;try{if(typeof wdIsNt==="function"&&wdIsNt(e))return true;if(typeof isDh==="function"&&isDh(e))return true}catch(x){}return e.k==="mcnt"}
+/* F-LAW2-GIFT: the one-tap gift roads (Biếu quà làm lành, Gửi lễ mừng, Dâng lễ vật, Tặng quà) pick the piece themselves, so a piece that is never a
+   gift is out of every pick: forbidden goods (il: Hạc đỉnh hồng …), poisons (Độc dược), letters (Thư từ, may be evidence), keepsakes (Kỷ vật), a
+   tainted piece. They stay hers to give by hand from the chest (Tặng quà dialog of that item). */
+const TS_GIFT_NOKD=["Độc dược","Thư từ","Kỷ vật"];
+function tsGiftNo(e){if(!e||e.h||e.t)return true;try{if(typeof wdIsNt==="function"&&wdIsNt(e))return true;if(typeof isDh==="function"&&isDh(e))return true}catch(x){}
+ if(!e.wk){const it=IT[e.k];if(!it||it.il||TS_GIFT_NOKD.includes(it.kd)||(typeof PGX==="object"&&PGX[e.k]))return true}return e.k==="mcnt"}
 /* worth of a piece TO THE RECEIVER, in bạc: what it sells for (econPrice) × her taste (the ONE gift scale: wkEval v / WVAL of its grade for a
    work — chân tình, her art, Tham vọng, fatigue; giftVal / its value to someone who likes it for an item). Enough = at least the bạc share. */
-function tsGiftWorth(e,v,a){a=a||S;if(tsGiftNo(e))return{ok:false,why:"",q:-1,bac:0,wb:0};const G=BAL.tsGift;let bac=0;try{bac=econPrice(a,e)}catch(x){}
- const fin=(f,why0,note)=>{const wb=Math.round(bac*f),ok=wb>=G.bac;return{ok,why:ok?"":why0,q:Math.round(f*100)/100,bac,wb,note}};
+function tsGiftWorth(e,v,a,need){a=a||S;if(tsGiftNo(e))return{ok:false,why:"",q:-1,bac:0,wb:0};const G=BAL.tsGift;need=need==null?G.bac:need;let bac=0;try{bac=econPrice(a,e)}catch(x){}
+ const fin=(f,why0,note)=>{const wb=Math.round(bac*f),ok=wb>=need;return{ok,why:ok?"":why0,q:Math.round(f*100)/100,bac,wb,note}};
  if(e.wk){const ev=wkEval(a,e.wk,v);if(!ev.ok)return{ok:false,why:ev.why||"nàng không nhận đồ này",q:-1,bac,wb:0};const b0=WVAL[Math.max(0,Math.min(3,e.wk.ti|0))]||1;
   return fin(ev.v/b0,"tác phẩm còn mỏng, chưa đủ lễ",ev.notes.join("; "))}
  const it=IT[e.k];if(!it)return{ok:false,why:"",q:-1,bac,wb:0};if(e.t)return{ok:false,why:"đồ đã tẩm, không thể biếu",q:-1,bac,wb:0};
  const q=giftVal(Object.assign({k:e.k},it),v),full=giftVal(Object.assign({k:e.k},it,{tg:["rv","hh"]}),v)||1;let lg=null;try{lg=luxGift(e.k,a,v)}catch(x){}
  return fin(q/full,q<full?"nàng không ưa món này, chưa đủ lễ":"món còn nhẹ, chưa đủ lễ",lg?lg.word:"")}
 /* the pieces of a kind ("wk" works, "it" items, null both) that could go to v: [{e,i,w}], enough first, then the cheapest to give up */
-function tsGiftPieces(a,v,kind){return (a.inv||[]).map((e,i)=>({e,i})).filter(({e})=>!tsGiftNo(e)&&(kind==null||(kind==="wk")===!!e.wk)).map(o=>Object.assign(o,{w:tsGiftWorth(o.e,v,a)}))
+function tsGiftPieces(a,v,kind,need){return (a.inv||[]).map((e,i)=>({e,i})).filter(({e})=>!tsGiftNo(e)&&(kind==null||(kind==="wk")===!!e.wk)).map(o=>Object.assign(o,{w:tsGiftWorth(o.e,v,a,need)}))
  .sort((x,y)=>(y.w.ok-x.w.ok)||(x.w.bac-y.w.bac))}
 /* what the gift eases: ghen (aimed only at her) and oán toward the giver */
 /* d19-gift-npc (OPEN «bớt oán 5 has no effect», law 4 + 3): the line names what REALLY eases — at most BAL.tsGift.ghen / .oan, never more
@@ -272,7 +287,9 @@ function tsOptGifts(D){const L=tsGiftL(D);if(!L.length)return null;return tsGift
    three levels. Now ONE tap runs the road tsGiftPick names — the SAME pick the NPC makes (tsNpcGift): the cheapest piece that is enough in her eyes and worth
    no more than the bạc share, else the bạc share, else the cheapest piece that is enough. The face names the piece (or the bạc) with its cost; the result names
    it (tsGiftBacGo / tsGiftPieceGo). PEND.tsgift / tsgiftpick stay only for a card held in an old save. */
-function tsGiftPick(a,L){const G=BAL.tsGift,c=L.length*G.bac,v=L[0];if(!v)return null;const A=tsGiftPieces(a,v,null).filter(o=>o.w.ok);
+/* F-LAW2-GIFT (law 11): the SAME picker serves every «bạc share or a piece worth as much to the receiver» road — need = the bạc share per person
+   (default BAL.tsGift.bac; Lễ tấn phong «Gửi lễ mừng» passes BAL.tsx.leBac), kind = "it" / "wk" / null (both) */
+function tsGiftPick(a,L,need,kind){const G=BAL.tsGift;need=need==null?G.bac:need;const c=L.length*need,v=L[0];if(!v)return null;let A=[];try{A=tsGiftPieces(a,v,kind||null,need).filter(o=>o.w.ok)}catch(x){A=[]}
  if(A.length&&A[0].w.bac<=c)return{k:"piece",o:A[0],v,c};if((a.bac||0)>=c)return{k:"bac",c};if(A.length)return{k:"piece",o:A[0],v,c};return{k:"bac",c,none:true}}
 function tsGiftOne(L){const G=BAL.tsGift,P=tsGiftPick(S,L),v=L[0];
  if(P&&P.k==="piece"){const {e,w}=P.o,nm=giftName(e);return Object.assign(tsOpt({n:"Biếu quà làm lành",need:[],ton:[`${nm} −1 (bán được ${w.bac} bạc; nàng coi như ${w.wb} bạc)`,`${G.khac} khắc`],
@@ -372,19 +389,38 @@ const tsLeMeCard=rcpReg("tsLeMe",(to,G,lines,gl)=>{const n=G.length,hi=8*n,lo=4*
    opts:[tsOpt({n:"Phát lì xì hậu",fx:{bac:-hi},need:[tsNeedBac(hi)],duoc:[`${n} vị khách bớt ghen 6`,`khách: ${pvQuy(null,4,"thiện cảm")}`,`Danh ${balSg(BAL.eff.jts.danhGo)}`],go:()=>{G.forEach(v=>{v.ghen=cl((v.ghen||0)-6,0,100);tsAff(v,4)});apply({danh:BAL.eff.jts.danhGo});log(`Lễ tấn phong: ngươi phát lì xì hậu cho ${n} vị khách.`)}}),
     tsOpt({n:"Phát lì xì vừa phải",fx:{bac:-lo},need:[tsNeedBac(lo)],duoc:[`${n} vị khách bớt ghen 3`,`khách: ${pvQuy(null,BAL.eff.jts.liXiAff,"thiện cảm")}`],go:()=>{G.forEach(v=>{v.ghen=cl((v.ghen||0)-3,0,100);tsAff(v,BAL.eff.jts.liXiAff)});log(`Lễ tấn phong: ngươi phát lì xì cho ${n} vị khách.`)}}),
     tsOpt({n:"Không phát",mat:[`Danh ${balSg(BAL.eff.jts.danhGo_2)}`,"người đang ghen: ghen +3 (chê keo kiệt)"],go:()=>{apply({danh:BAL.eff.jts.danhGo_2});G.forEach(v=>{if((v.ghen||0)>=40)ghenUp(v,3,"chê ngươi keo kiệt ngày tấn phong",S)});log("Lễ tấn phong: ngươi không phát lì xì; có người xì xào chê keo kiệt.")}})]})});
+/* F-LAW2-GIFT (law 2: one matter = one button, look-alikes merge; NO MULTI-STEP CHAINS; law 3, law 1, law 6c): the NPC rite card had «Gửi lễ mừng»
+   (15 bạc) beside «Gửi quà mừng» (opened the gift picker PEND.giftpick = a 2nd level) — one result kind, two buttons. Now ONE «Gửi lễ mừng»: the road
+   tsGiftPick names with need BAL.tsx.leBac (the SAME picker as «Biếu quà làm lành», law 11) — a chest piece worth the lễ bạc in the host's eyes when it
+   costs her no more than the bạc, else the lễ bạc, else that piece; none → the bạc face, locked with its need. Every NPC guest gives by the same pick
+   (tsLeGifts, law 1). The face names the piece (or the bạc) with its cost; the result names exactly what went (the piece leaves her rương: giveTo). */
+function tsLePick(a,host){return tsGiftPick(a,[host],BAL.tsx.leBac,null)}
+function tsLeMungOpt(p){const X=BAL.tsx,P=tsLePick(S,p);
+ if(P&&P.k==="piece"){const {e,w}=P.o,nm=giftName(e);let gain="";try{const ge=giftEval(e,p);const m=ge&&ge.ok&&/thành: (.*?)(?: · kèm: |$)/.exec(ge.x||"");gain=m?m[1]:""}catch(x){}
+  return Object.assign(tsOpt({n:"Gửi lễ mừng",need:[{t:`còn ${BAL.time.cost.give} khắc`,ok:can(BAL.time.cost.give)}],ton:[`${nm} −1 (bán được ${w.bac} bạc)`,`${BAL.time.cost.give} khắc`],
+   duoc:[gain||pvQuy(p,X.leAff,"thiện cảm")],kem:w.note?[w.note]:[],/* the small rite card: the piece stands for the ${X.leBac} bạc lễ (said in its need line) */
+   go:()=>{tsLeMungPieceGo(p,e)}}),{tsg:"piece",tsgk:e.k})}
+ return Object.assign(tsOpt({n:"Gửi lễ mừng",fx:{bac:-X.leBac},need:[P&&P.none?{t:`Bạc ${X.leBac} (có ${S.bac}), hoặc một món trong rương đáng ${X.leBac} bạc với ${p.name}`,ok:false}:tsNeedBac(X.leBac)],
+  duoc:[pvQuy(p,X.leAff,"thiện cảm")],go:()=>{tsLeMungBacGo(p)}}),{tsg:"bac"})}
+/* her two roads as ONE function each (the card's choice ends here) */
+function tsLeMungBacGo(p){const X=BAL.tsx;tsAff(p,X.leAff);p.bac=(p.bac||0)+X.leBac;log(`Ngươi gửi lễ mừng ${p.name}. Mất: ${X.leBac} bạc.`)}
+function tsLeMungPieceGo(p,e){const j=(S.inv||[]).indexOf(e);if(j<0||!can(BAL.time.cost.give))return;const nm=giftName(e);spend(BAL.time.cost.give);const r=giveTo(S,p,j);const back=giveTo.out==="back"||giveTo.out==="refused";
+ log((back?giftPlain(r||""):`Ngươi gửi lễ mừng ${p.name}: ${nm}. ${giftPlain(r||"").replace(/^Ngươi tặng [^:.]*[:.]\s*/,"")} Mất: ${nm} −1.`).replace(/\s+/g," ").trim())}
 const tsLeNpcCard=rcpReg("tsLeNpc",(p,to,k,rich)=>{if(!p||p.alive===false)return null;
  return tsPanel({t:`Lễ tấn phong ${p.name}`,who:pv(p),h:`<p>${p.name} vừa được tấn phong ${RANKS[cl(to,0,7)].n}. Cung nàng mở tiệc, mời lục cung sang chúc.</p>${tsRows([[kitRel("them",KIT_REL.affThem),knows(p)?`${tsQuy(aff(p,S))} · ${aff(p,S)}`:KIT_REL.unknown,aff(p,S)>netTh(p,"quen")?"g":aff(p,S)<netTh(p,"ky")?"r":"n"],["Lì xì",rich?"nhà nàng có của, hẳn phát cho khách":"nàng không dư dả, chưa chắc có lì xì","n"]])}`,
   opts:[tsOpt({n:"Đến chúc mừng",fx:{suc:-5},need:[tsNeedSuc(5)],duoc:[pvQuy(p,5,"thiện cảm"),rich?`lì xì Bạc ${balSg(BAL.eff.jts.bacGo)}`:"nàng nhớ ngươi đến"],kem:k==="gượng"?["ngươi đang ghen với nàng, khó giấu nét mặt"]:[],go:()=>{tsAff(p,5);if(rich){apply({bac:BAL.eff.jts.bacGo});p.bac=(p.bac||0)-6}log(`Ngươi sang dự lễ tấn phong của ${p.name}.`)}}),
-   tsOpt({n:"Gửi lễ mừng",fx:{bac:-15},need:[tsNeedBac(15)],duoc:[pvQuy(p,6,"thiện cảm")],go:()=>{tsAff(p,6);
-p.bac=(p.bac||0)+15;log(`Ngươi gửi lễ mừng ${p.name}.`)}}),
-   ...(S.inv.some(e=>e&&!e.h&&!tsGiftNo(e))?[tsOpt({n:"Gửi quà mừng",need:[{t:"một món trong rương",ok:true}],duoc:["thiện cảm theo món quà, nàng ưa thì thêm"],ton:["món quà −1"],go:()=>{pushDil(mkP("giftpick",{v:p.id}),"Quà mừng")}})]:[]),
+   tsLeMungOpt(p),
    tsOpt({n:"Không đến",duoc:[`Sức +${BAL.cv.rest}`],kem:[`thiện cảm -${BAL.cv.skipAff}`,`${pvOan(p,BAL.eff.jts.go,"oán ta")}`],go:()=>{apply({suc:BAL.cv.rest});tsAff(p,-BAL.cv.skipAff);oanAdd(p,S,BAL.eff.jts.go);log(`Ngươi không sang dự lễ tấn phong của ${p.name}.`)}})]})});
 /* other NPC guests at an NPC rite follow the same rule silently: lì xì from a rich host lowers their envy a little */
 /* LAW 1 + 6c (review/law1-gifts): a rite gift is a REAL piece from the guest's own chest (was: a piece made from nothing), given through giveTo — the ONE
    gift rule (her choice card PEND.giftin when she is the host; the NPC host's own answer rcvGiftIn; tastes both ways, jmind / jdis). The same for an
-   NPC host (her guests are the other consorts) and, as a guest, she may send a piece too ("Gửi quà mừng", the gift picker PEND.giftpick). */
-function tsLeGifts(G,host){const gl=[];for(const v of G.filter(v=>v!==host&&aff(v,host)>=netTh(v,"than")&&v.inv&&v.inv.length)){if(gl.length>=2)break;
-  const i=typeof giftPickIx==="function"?giftPickIx(v,host,e=>!!IT[e.k]&&!e.t&&!tsGiftNo(e)):-1;if(i<0)continue;const nm=giftName(v.inv[i]);const r=giveTo(v,host,i);if(r)gl.push(`${v.name}: ${nm}`)}return gl}
+   NPC host (her guests are the other consorts) and, as a guest, she sends hers by the same pick («Gửi lễ mừng», tsLeMungOpt; F-LAW2-GIFT). */
+/* F-LAW2-GIFT (law 1): a guest's lễ mừng = the SAME pick as hers (tsLePick: the piece worth the lễ bạc to the host, else the lễ bạc); the piece goes through
+   giveTo, the bạc leaves the guest's purse into the host's (law 6c, both real). */
+function tsLeGifts(G,host){const gl=[],X=BAL.tsx;for(const v of G.filter(v=>v!==host&&aff(v,host)>=netTh(v,"than"))){if(gl.length>=2)break;
+  const P=tsLePick(v,host);if(!P||P.none)continue;
+  if(P.k==="piece"){const i=(v.inv||[]).indexOf(P.o.e);if(i<0)continue;const nm=giftName(P.o.e);const r=giveTo(v,host,i);if(r)gl.push(`${v.name}: ${nm}`);continue}
+  if((v.bac||0)<X.leBac)continue;ap(v,{bac:-X.leBac});if(host===S)apply({bac:X.leBac});else host.bac=(host.bac||0)+X.leBac;relAdd(v,host,X.leAff);gl.push(`${v.name}: ${X.leBac} bạc`)}return gl}
 function tsLeNpc(p){const G=tsGuests(p).filter(x=>x!==S);try{tsLeGifts(G,p)}catch(e){console.error("tsLe gifts",e)}if((p.bac||0)<4*G.length)return;p.bac-=4*G.length;for(const v of G){if(v.rl)affAdd(v,p,BAL.eff.jts.liXiAff)}}/* stat-pace: the one rise rule (affAdd); the same lì xì gain as hers (law 1) */
 (function(){const p0=promoteP;promoteP=function(p){const r0=rkOf(p),al=p===S||p.alive;const r=p0.apply(this,arguments);try{if(al&&rkOf(p)>r0&&!quiet&&!(typeof NLP!=="undefined"&&NLP)){if(p===S){if(tsOn()&&!S.out)tsLeHost(S,S.rank)}else{tsLeNpc(p);tsLeHost(p,rkOf(p))}}}catch(e){console.error("tsLe",e)}return r}})();
 
