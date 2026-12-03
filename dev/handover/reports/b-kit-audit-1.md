@@ -56,7 +56,13 @@ Measured: person tip (Tống ma ma) 560x504; no-person tip 560x368 (short) / 560
 - kit-std-scan (REPORT_ONLY, Fold + iPad): only X08 ×1 (court-tab «Trong cung: Một vị Tần tâu xin Hàm An cu…» ellipsis = MAIN-AUDIT-1 family D, on LIVE too; baseline 28).
 - Pre-existing, not this unit: LIVE coop-one-world flake; the court-row ellipsis.
 
-## Handover (12/03 ~06:45Z, ctx 42.6 % of 1M, roll line ≈ 45 %)
-Order from Foreman B c8 06:39Z: restack onto **lb1-81 af2eab3e** (LIVE 052e8a4f) → n22 Fold + iPad → quickcheck ×3 vs 052e8a4f → QC READY to QC-5 (session_01N1tNP3TGZnAL3N3KFQWvQy) + RV READY to Foreman B c8 for B-RV-19 (RV-18 rolled).
-How (if this seat stops before it is done): in a sparse worktree of review/kit-audit1-xl: `git reset --hard af2eab3e; git cherry-pick -n e6a3130b; git checkout af2eab3e -- index.html sw.js` (sources apply clean: jend.js, jksize.js, KIT.md, dev/test/n22-endcard-fit.js), then `python3 dev/build/assemble.py && bash dev/site/build_site.sh`, commit, `git push -f`. Gates: `DEV=Fold node dev/test/n22-endcard-fit.js` + `DEV=iPad …` (48/48 each, quiet box: under load a stale scroll cue gives false Fold FAILs), `node dev/test/xl-one-size.js "" 755x1000@1,1180x820@1`, then `CTM_LIVE_REF=052e8a4f bash dev/tools/quickcheck.sh HEAD --cpu 4` ×3 one after another (restore index.html/sw.js after each). A G4 50-coop-one-world red = known LIVE flake (alone ×5: branch 1/5, LIVE 2/5).
-Worktrees /home/user/wt/xl + /home/user/wt/ho are container-local.
+## Restack 3 — a9dd5641 on lb1-81 af2eab3e (LIVE 052e8a4f), Foreman B c8 order 12/03 06:39Z
+Same source as e6a3130b (cherry-pick clean; built files rebuilt). n22-endcard-fit Fold 48/48 + iPad 48/48 PASS; xl-one-size all pass.
+quickcheck `CTM_LIVE_REF=052e8a4f … --cpu 4` ×3 one after another (new/live alternate inside each run), per run render/tab/buổi/tasks>200:
+- run 1 PASS (core PASS) · medians 285/280, 376/407, 2076/4584, 39/39 · new 270/449/1545/41, 307/363/2076/39, 285/376/5207/38 · live 280/441/4584/40, 277/407/1930/39, 306/390/5415/33.
+- run 2 PASS (core PASS) · medians 273/308, 470/587, 2257/5099, 46/44 · new 273/479/2084/46, 266/453/4794/54, 309/470/2257/44 · live 308/389/5873/43, 357/621/5099/44, 216/587/2785/45.
+- run 3 perf PASS · medians 233/311, 451/495, 1225/2062, 35/38 · new 223/496/1194/35, 288/380/1773/36, 233/451/1225/29 · live 324/513/2062/43, 294/495/1535/35, 311/380/4093/38; core: G4 50-coop-one-world red = the known LIVE flake (alone ×5 on a2299a71: branch 1/5, LIVE 2/5, same «merge differs from the host»).
+★ QC READY / RV READY **a9dd5641**.
+
+## Handover
+None open: the restack-3 order is done in this seat (ctx ≈ 44 %). If LIVE moves again: in /home/user/wt/xl `git reset --hard <new lb1 base>; git cherry-pick -n a9dd5641; git checkout <base> -- index.html sw.js`, rebuild, commit, push -f, then the gates above.
