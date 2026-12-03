@@ -161,6 +161,22 @@ const TBL_KEEP=(()=>{const o={};const add=(why,list)=>list.split(/\s+/).filter(B
   /* a moved table must stay an alias of its BAL.tbl entry (never a typed copy beside it) */
   const re2=/\bconst\s+([A-Z][A-Z0-9_]+)\s*=\s*BAL\.tbl\.([A-Z][A-Z0-9_]+)\s*(?=[;,)\n])/g;while((m=re2.exec(J)))if(m[1]!==m[2])fail.push(`${f}: const ${m[1]}=BAL.tbl.${m[2]} — an alias keeps its own name (G6)`)}
  for(const id in TBL_KEEP)if(!seen.has(id))fail.push(`G6 keep-list entry ${id} no longer seen: drop it from TBL_KEEP (the list only shrinks)`)}
+/* G6b CONTENT TABLES (F-ONECORE-4): a top-level ALL-CAPS table that mixes words with numbers (pure data, no code). The rule ones move into BAL.tbl
+   batch by batch (F-ONECORE-4 batch 1: DIL KTE M70 ORD70 KG82_F KG82_F85 SUCC_END RANKED_B RANKED_S TH_ARCH KC KC2HAB SHELF_TASTE_W CDC). The ones
+   still in their module are listed here; a NEW one fails, a listed one that is gone fails until its entry is dropped (the list only shrinks). */
+const CONTENT_OPEN=(()=>{const o={};const add=(why,list)=>list.split(/\s+/).filter(Boolean).forEach(k=>o[k]=why);
+ add('RULE, next batch; loads before jbal.js (needs the BBAC pattern: written in jbal, read at play time — check every load-time use first)','j1.js:RANKS j1.js:ORIGINS j1.js:TRAITS j13.js:ILL j13.js:LOTS j22.js:MROLES j24.js:BANDS j24.js:SCAUSE j28.js:PERS');
+ add('RULE, next batch','jrd_bd.js:BDP jwhy.js:WHYK jitev.js:IEV_IT jwkr.js:WKR j95.js:J95 jkc.js:KCPL jkc3.js:KC3THAY jmcal.js:MCAL jpres.js:KPG');
+ add('art / layout / kit sizes / colour / sound','j26.js:MAPH jkit.js:KIT_PET jcraft_ve.js:K91VE_PAINT jcraft_hoa.js:KCH_SEAS jcraft_hoa.js:KCH_OTHER jtd.js:TD_VOICE jpal.js:PAL_WEST j93.js:KEG jface.js:FXILLX jface.js:FXDOC jface.js:FXDOCX jpetcare.js:PETC jtitle.js:KIT_TITLES jfx.js:FX jfxkit.js:KFK_SP jfxkit.js:KFK_SHEET jpres.js:KPC jph.js:KIT_PH jpm.js:KPM_DATA jbuoi.js:BTR_SEA jbuoi.js:BTR_FEST jksize.js:KIT_SIZE jmapz.js:MAPZ_DTV jmapz.js:KIT_MAPZ jkitsel.js:KIT_SCN jkhand.js:KIT_HAND jkstage.js:KIT_STAGE jkpp.js:KPP jaccr.js:ACCR jktop.js:KTB');
+ return o})();
+{const end=(J,i)=>{let d=0;for(let j=i;j<J.length;j++){const c=J[j];if('{[('.includes(c))d++;else if('}])'.includes(c)){d--;if(!d)return j+1}}return J.length};const seen=new Set();
+ for(const f of ORDER){if(!/^j[\w]*\.js$/.test(f)||/^jbal|sd\.js$|^jgecat|^jgedata|^jselxd/.test(f))continue;const J=joinCode(lex(fs.readFileSync(path.join(B,f),'utf8')));
+  const re=/(^|[;\n}])\s*const\s+([A-Z][A-Z0-9_]+)\s*=\s*(?=[\[{])/g;let m;while((m=re.exec(J))){const a=m.index+m[0].length,lit=J.slice(a,end(J,a));
+   if(/=>|\bfunction\b|\(|\bnew\b|``|\/r\//.test(lit)||!/""(?!\s*:)/.test(lit))continue;
+   const rem=lit.replace(/(?:[\w$]+|"")\s*:/g,'').replace(/""/g,'').replace(/\b(?:null|true|false|Infinity)\b/g,'');if(!/^[\s\d.+\-eE{}\[\],\/*]*$/.test(rem)||!/(?<![\w.])(?:[1-9]\d*(?:\.\d+)?|0?\.\d*[1-9]\d*)/.test(rem))continue;
+   let d=0;for(let k=0;k<m.index;k++){const c=J[k];if(c==='{')d++;else if(c==='}')d--}if(d!==0)continue;
+   const id=f+':'+m[2];seen.add(id);if(!CONTENT_OPEN[id])fail.push(`${id} is a content table with rule numbers typed outside BAL: move it into BAL.tbl (or, if not a rule, the reviewer lists it in CONTENT_OPEN) (G6b)`)}}
+ for(const id in CONTENT_OPEN)if(!seen.has(id))fail.push(`G6b list entry ${id} no longer seen: drop it from CONTENT_OPEN (the list only shrinks)`)}
 /* 1. one value per BAL key */
 const sets={};
 function objKeys(src,i){let d=0,inS=null,keys=[],tok='',want=true;for(let j=i;j<src.length;j++){const c=src[j];

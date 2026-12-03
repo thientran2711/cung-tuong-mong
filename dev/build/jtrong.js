@@ -29,12 +29,12 @@ Object.assign(BAL.tbl,{DEED:{greet:{"Hiếu":1,"Lễ":1},greetHH:{"Lễ":1,"Khi�
  serveTH:{"Hiếu":1,"Cần":1},provoke:{"Lễ":-1,"Khiêm":-1},humiliate:{"Lễ":-1,"Nhân":-1},flaunt:{"Kiệm":-1,"Khiêm":-1},spy:{"Tín":-1},drop:{"Nghĩa":-1},
  bribeksp:{"Liêm":-1},gossip:{"Tín":-1},feign:{"Tín":-1},steal:{"Nghĩa":-1}}});const DEED=BAL.tbl.DEED;
 /* Thái hậu archetypes: trait (PERS) · trọng · greeting base · odds · repetition fade · ceiling · scolding · monthly neglect loss · rank weight */
-const TH_ARCH={
+Object.assign(BAL.tbl,{TH_ARCH:{
  tuai:{n:"Từ ái",trait:"Ân cần",tr:["Nhân","Hiếu"],base:5,o:80,rep:.12,cap:58,scold:1,neg:0,rk:0},
  nghiem:{n:"Nghiêm khắc",trait:"Thật thà",tr:["Lễ","Cần"],base:4,o:65,rep:.2,cap:48,scold:2,neg:3,rk:.04},
  danghi:{n:"Đa nghi",trait:"Kín đáo",tr:["Tín","Trung"],base:4,o:65,rep:.3,cap:45,scold:2,neg:2,rk:0},
  quyen:{n:"Quyền uy",trait:"Kiêu ngạo",tr:["Lễ","Trung"],base:4,o:70,rep:.15,cap:52,scold:1,neg:2,rk:.08},
- phat:{n:"Sùng Phật",trait:"Mê tín",tr:["Nhân","Kiệm"],base:4,o:75,rep:.1,cap:55,scold:1,neg:1,rk:0}};
+ phat:{n:"Sùng Phật",trait:"Mê tín",tr:["Nhân","Kiệm"],base:4,o:75,rep:.1,cap:55,scold:1,neg:1,rk:0}}});const TH_ARCH=BAL.tbl.TH_ARCH;
 const TH_FROM={"Ân cần":"tuai","Kín đáo":"danghi","Kiêu ngạo":"quyen","Vì gia tộc":"tuai"};
 /* per-life seed: the co-op room (both seats agree; thO is a world key) else her name (random per life) */
 function trLifeSeed(){try{if(window.COOPW&&COOPW.on&&typeof COOP==="object"&&COOP.state&&COOP.state.room)return "room:"+COOP.state.room}catch(e){}return "me:"+(S.name||"")+":"+((S.year||0)-Math.floor((S.turn||0)/12))}
