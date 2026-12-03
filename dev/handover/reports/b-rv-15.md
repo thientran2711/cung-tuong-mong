@@ -112,3 +112,63 @@ KIT CHECK: reuses kitPick «CHỌN» confirm v2 (jkpick.js:133, owner OD 27/11 ~
 Note: the scan calls kitInfoOneLine(document) in-page before measuring (the state a player sees ~100 ms later) — accepted because QC-4b's mutant proves a row without «!» still fails; a row the game never marks would also stay cut (the kit pass only adds «!» where its own rule applies).
 LIVE bc4a38e7 has not touched these 2 files since 3ca8c801; merge clean.
 ### VERDICT: ★ PASS — LAND READY review/kit-audit1-rows 26369475 (test-only).
+
+## REVIEW 7 — co-op stack: N14 r5 review/coop-n14-keepgap-r5 6daf32a0 + B-SEED3-TQ-DRIFT review/coop-seed3-drift-r2 409dcdea (B-COOP-N14-3 session_01N1tNP3FtwuFAK4Rjxnxv1H; drift is ON r5)
+KIT CHECK: no UI part (number rule + seeded streams). Laws: 4 (keepGap .25 = BAL.coop.keepGap, clamped into BAL.coop.keepBand [.2,.3] = the owner's «20-30%», no typed number; one-core-guard PASS) · 1 (both seats by the same rule) · 6b/11 (one world on every seat; face-rng-scan over the whole asset-gated drawing family: 6 functions, all on the face stream, PASS).
+coop-e2e A/B interleaved (COOP_B_BANHOA=1 COOP_B_ORIGIN=tt, local wrangler worker :8787, one at a time; LIVE = 3046dde8 dev build; round 4 void: my worker hit its time limit mid-round):
+| round | LIVE 3046dde8 | N14 r5 alone | N14 r5 + drift-r2 |
+|---|---|---|---|
+| 1 | FAIL 1 «same world, week 2» S.fidUsed.67 (face) | **HANG** after week 1 (iPad seat stuck: kdlg/kscn/kring/kbh-modal leak, ~1 h, killed) | 143/143 |
+| 2 | 143/143 | FAIL 1 «same world, week 2» n 17 R#3.emoH (emotion) | FAIL 1 «same world, week 2» n 16 R#6.emoH |
+| 3 | 143/143 | FAIL 1 «buổi 3:3 advanced for both» | 143/143 |
+| 5 | 143/143 | 143/143 | 143/143 |
+| 6 | 143/143 | FAIL 1 «same world, week 3» n 14 R#7.emoH | 143/143 |
+| total not-clean | **1/5** | **4/5 (1 hang)** | **1/5** |
+coop-one-world SEED 3 + 7 ×3 each: LIVE 6/6, N14 6/6, stack 6/6 (PK-8's 10× seed 3: LIVE bc4a38e7 3/10 red → +409dcdea 0/10). one-core-guard (stack) PASS. face-rng-scan PASS.
+Reading: N14 alone is clearly worse than LIVE in the same interleaved rounds (4/5 vs 1/5; the «emoH» world split appears only with N14 code) → N14 must NOT land alone. With the drift fix (seeded story/face streams, no wall-clock batch cut) the stack is at LIVE's level (1/5) and fixes a LIVE split (S.court.tq seed 3, PK-8; my LIVE round-1 face split S.fidUsed is the same face family). One «emoH» split remains on the stack (1/5) → OPEN ticket (law 11 family, not a waiver): R#n.emoH (emotion key + why) differs between seats after week 2–3 → B-COOP seat to find the unseeded draw behind emoH.
+### VERDICT: ★ PASS for the STACK only — LAND READY review/coop-seed3-drift-r2 409dcdea (contains N14 r5 6daf32a0; LB-1 restacks on LIVE a2299a71: only index.html / sw.js conflict → rebuild). N14 r5 6daf32a0 alone = FAIL (never land without 409dcdea). Ticket: emoH world split 1/5 on the stack. GO-LIVE note: co-op Worker unchanged by both units.
+
+## REVIEW 8 — K-COACH-BAND review/kit-coach-band 028fd4a8 (B-KIT-PK-8; one commit on review/lb1-54 18133af0; MAIN-AUDIT-1 C, Foreman B ruling a)
+KIT CHECK: reuses kitPersonDlg + kitPersonDlgFit (jpdlg, §50.2), KIT_SIZE (new key tagCrown 8 in jksize — one core), KIT §32.2e text + kit sample note. Change = ONE place (kitPersonDlgFit) → the whole family (kitCoach + kitTip person dialogs); only the name tag moves (transform), body / feet / frame unchanged. Laws: 9 ✔ · 10 (no empty band above the head) ✔ · 11 (one fit for every person dialog; pdlg-band-scan walks every coach card) ✔ · 4 (tagCrown in KIT_SIZE, no typed px elsewhere) ✔.
+| check (one at a time) | base lb1-54 18133af0 | 028fd4a8 |
+|---|---|---|
+| pdlg-band-scan Fold (branch scan run on both) | **15/15 cards band 46** (tag 85-100, crown 145) | **0/14 over**: band 8, body 401, feet 12, frame 560x574 ✔ |
+| pdlg-band-scan iPad | (author: 8/8 band 61) | **0/7 over**: band 8, body 401, feet 12 ✔ |
+| pdlg-pic-scan Fold / iPad | — | 0/15 · 0/8 ✔ |
+| kit-std-scan REPORT_ONLY | — | PASS ✔ |
+LOOK (ui-tour cap «tut», Fold + iPad, looked 3×): branch — «Tống ma ma» tag sits just above her hair ornament on both devices, figure/feet/frame identical to base; base — the tag floats ~46 px above her head with an empty band. Same frame shape on both devices (consistency ✔). Pre-existing, NOT this unit (same on base): Fold coach «Chơi thế nào · trang 3/4» text column runs under the «Bỏ qua lời dặn / Tiếp» row («Tư trang …» cut at the bottom) → ticket to keeper (law 10 coach text fit).
+### VERDICT: ★ PASS — LAND READY review/kit-coach-band 028fd4a8 with/after its base review/lb1-54 18133af0 (LB-1 restacks on LIVE).
+
+## REVIEW 9 — K-TB-FIT review/kit-topbar-fit 9b479bb8 (keeper 27; FF of LIVE a2299a71; Foreman B ticket 6)
+KIT CHECK: reuses KIT §42.2 box #kntbox (jnotice boxPaint / scan), KIT_SIZE.edge (12, one core). Change: box spot keeps KIT_SIZE.edge from the bar's hits (was 3 px), one MutationObserver on header.hud re-checks on bar word change, re-check on font landing. Laws 9 ✔ · 4 ✔ · 10/11 (whole top-bar family) — see item 1.
+| check | LIVE a2299a71 | 9b479bb8 |
+|---|---|---|
+| topbar-box-gap (88 cases = every WX_BUOI word × 4 buổi, font held + landed) Fold 755x1000 | min gap 6 px, under the gap 19 / 35 | min 14 px, 0 / 0 ✔ |
+| iPad 1180x820 | min 3.7 px, under 9 / 1 | min 12 px, 0 / 0 ✔ |
+| Fold cover 412x1058 | min 13.5, 0 / 0 | min 24.5, 0 / 0 |
+| kit-std-scan REPORT_ONLY | — | PASS |
+LOOK (my header shots @2, sticky notice up, «sương sớm», looked 3×): Fold — the «!» box stands clear of «Buổi sáng ●●●● / sương sớm» with room ✔ (LIVE: box touching «sương sớm»). iPad — box clear left of «Buổi sáng … Chưa điểm trang», «Quẻ Hạ», «Về phòng» ✔. **Fold cover 412x1058 — the box now sits ON the «TRẦN NỮ» seal picture (covers about half of it), top-right corner**; on LIVE the same width put the box in the free room of row 2 (beside «sương sớm»), seal whole.
+Test read: the gap scan measures TEXT nodes only (TreeWalker SHOW_TEXT) — a box over a picture / button of the bar reads as a pass, so the cover regression is invisible to it. No self-heal (render() is the game's own path when the word changes).
+### VERDICT: FAIL (1) → keeper 27 (+ Foreman B c8)
+1. Fold cover (412x1058): the «!» box covers the bar's seal picture «TRẦN NỮ» (law 10 «whole but never touching» / law 11 whole bar family: words AND pictures AND buttons). Fix in the box scan (the seal / portrait / chips / ☰ are hits too, kept KIT_SIZE.edge away) and extend topbar-box-gap to every element of header.hud (img, button, chip boxes), not only text; proof: gap scan 0 under on Fold + iPad + cover with pictures counted, mutant LIVE still red, + LOOK of the cover. (Side note, check on r2: on the cover the «Kiếp thứ nhất» chip ran off the right edge in my branch shot — longer rank line in that life; confirm it is the same on LIVE with that name, else part of item 1.)
+
+## HANDOVER (B-RV-15 → next B reviewer) — 03/12 ~03:45Z, ctx ~42 % (START ~4 %, roll at 44 %), depth 4
+Foreman B = c8 session_01N1tNP3rZY3vS5io8LfsCgR (depth 8: cannot open children → standby / MAIN opens the next reviewer). LIVE = a2299a71 at handover.
+DONE (verdicts above): REVIEW 1 lost-tap lb1-45 PASS (landed) · 2/2 r2 test-newlife-4b 9cdc0b29 PASS (LAND READY; not yet on LIVE — LIVE tut-replay lacks «Nhận việc») · 3 K-END-FIT r4/r5 PASS (stack passed by RV-17) · 4 r3 newlife-5b 09bd1d4f PASS (LAND READY, after 4b) · 5 test-end-fit-pend-open 6e80a481 PASS · 6 K-AUDIT1-ROWS 26369475 PASS · 7 co-op stack coop-seed3-drift-r2 409dcdea PASS (N14 r5 alone FAIL) · 8 K-COACH-BAND 028fd4a8 PASS · 9 K-TB-FIT 9b479bb8 FAIL (1).
+OPEN for the next reviewer:
+1. K-TB-FIT r2 from keeper 27 (via Foreman B c8): item 1 of REVIEW 9 — box must keep KIT_SIZE.edge from the seal / portrait / chips / ☰ (Fold cover 412x1058 box covered «TRẦN NỮ»), test must count every header.hud element, not only text. Re-run: `node dev/test/topbar-box-gap.js file://<tree>/index.html 755x1000,1180x820,412x1058` branch + LIVE (LIVE must stay red), my LOOK script /home/user/wt/rv15-out/tblook.js `<url> <out-prefix>` (header shots fold/ipad/cover @2), kit-std REPORT_ONLY.
+2. Tickets raised (not mine to fix): PEND:pmLad text scroll Fold 639/612 + iPad 457/431 (kit keeper) · Fold coach «Chơi thế nào · trang 3/4» text under the button row (keeper, pre-existing) · co-op «same world» emoH split 1/5 on the 409dcdea stack (co-op seat N14-3) · iPad hand-entry tap 450–550 ms lost (choice/3opt, night/2opt; keeper 22, ksz-late-tap 787be39f/LIVE).
+TOOLS (this box; a container restart wipes running jobs, not /home/user/wt): one browser test at a time; background jobs die at 2 h — keep each script < 2 h and start the co-op worker INSIDE the script (see scratchpad coop3.sh pattern: `npx wrangler dev --local --port 8787 --ip 127.0.0.1` in coop/worker after `npm install`; coop-e2e needs `python3 dev/build/assemble.py` first → dev/index.html; `COOP_B_BANHOA=1 COOP_B_ORIGIN=tt node dev/test/coop-e2e.js <out> http://127.0.0.1:8787`, cap each run with `timeout 1500` — one N14 run hung 1 h). quickcheck perf: `node dev/tools/quickcheck.js <tree> <live index.html> --runs 5 --out <dir>` (per-run day-life in quickcheck.json steps.perfRuns). Handover push: fetch `+branch:refs/remotes/...` under flock, reset, re-append, push (retry loop).
+
+HANDOVER addendum (03/12 ~03:20Z): queue item 3 = review/test-stale-harness 3af4dd5e (NEWLIFE-5, test-only, on LIVE bc4a38e4; gate bash dev/test/stale-harness-gate.sh index.html 14/14; mutants dev/test/mutants/stale-harness/*; report b-newlife-3.md «SEAT 5») — not started by me. REVIEW 9 shots: shots never go into git (OD 16/11 18:50Z, img-allowlist); regenerate them with this LOOK script (header shots @2, sticky notice, «sương sớm»; run per tree: node tblook.js file://<tree>/index.html <out-prefix> → -fold/-ipad/-cover.png):
+```js
+// B-RV-15 LOOK: top bar with a sticky notice «!» box, per device; usage: node tblook.js <url> <out-prefix>
+const {chromium}=require('playwright');const [,,URL,OUT]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
+(async()=>{const b=await chromium.launch();
+ for(const [W,H,tag] of [[755,1000,'fold'],[1180,820,'ipad'],[412,1058,'cover']]){const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:2,hasTouch:true,isMobile:W<1100,serviceWorkers:'block'});
+  const p=await ctx.newPage();await p.goto(URL+'?khost=0',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&window.__ctmBuilt===1,null,{timeout:120000});
+  await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0});
+  await sleep(4000);await p.evaluate(()=>{Q.length=0;['modal','dawn','klife'].forEach(i=>{const e=document.getElementById(i);if(e)e.hidden=true});kitNotice({id:'tbgap',kind:'tin',line:'Có tin thử',text:'Có tin thử',sticky:true});S.buoi=0;S.wx.n='sương sớm';render()});
+  await sleep(2500);const h=await p.$('header.hud');await h.screenshot({path:`${OUT}-${tag}.png`});await ctx.close()}
+ await b.close()})();
+```
