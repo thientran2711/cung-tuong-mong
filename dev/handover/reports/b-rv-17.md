@@ -120,3 +120,14 @@ Hand hunks: assemble.py list = LIVE + jhcring.js only; every non-list line ident
 1. F6 race is load-sensitive (mine 1 of 2 under load, iPad rv; UNION-2 1 of N, iPad staff): the picker can stay open over a card when .hc lands late — exactly the thin-g week-3 stall the fix is for (co-op, real players on weak devices = «under load»). The close must not depend on a timer window: close on the .hc assignment itself (or re-check on every #modal show until .hc is known), then prove hcring-frame-close ×5 under load (a heavy scan beside it) = 36/36 every run.
 2. Restack on LIVE bc4a38e4 (built-only here) and run the union's final perf ×3 interleaved on THAT LIVE (Foreman B point 3; 3ca8c801 is no longer LIVE).
 Not faults: hand hunks, assemble, K-UNION-PERF code, act-art (not worse than LIVE on either device), kit-wear-row retirement.
+
+## REVIEW 16 r2 — VEIL-KEEP-TOP review/kit-veil-keep 3cd592f0 (keeper 27; REVIEW 16 FAIL fixes) on LIVE bc4a38e4
+PRIORITY #1 CHECK: REVIEW 16 FAIL (1) K2 Fold card never shown, (2) KIT §97 not overwritten | keeper 27 RV READY 00:31Z | claims B-RV-17.
+KIT CHECK: reuses kitScreenVeil §97 (scrvDest); no new part. FF of LIVE bc4a38e4; delta jscrv.js 1 line (same rule as reviewed) + veil-keep-top.js + dev/test/lib/pend-open.js (byte-identical to PK-7's in b297c0b5 → no conflict when both land) + KIT.md.
+FAIL (2) fixed: KIT §97 (a) rewritten IN PLACE («a place change SEEN by her keeps the veil — a place that changes UNDER a top layer that stays the same |q/|v/|o is not a scene change, no veil») + 97.4 states scrvDest's order ✔ (law 14, OD:L1096 (4)).
+| veil-keep-top.js fold,ipadAir (mine, same box) | result |
+|---|---|
+| branch run 1 / 3 / 4 | PASS ×3: K1 + K3 ✔ both devices; K2 shown='shown', open0.open true, place nvp, veil n 0 — Fold AND iPad every run (clearOpen player taps 11/0/11, 0/14/… ) |
+| LIVE bc4a38e4 run 2 (mutant) | FAIL 4 (K1 + K2 red both devices) ✔ |
+FAIL (1) fixed: K2 reaches the real «Tuyển chọn» card on Fold 3/3 through lib/pend-open (held = FAIL, no private retry) ✔.
+### VERDICT: ★ RV PASS 3cd592f0 (= author sha, FF of LIVE bc4a38e4). Land waits its QC line (QC-4b).
