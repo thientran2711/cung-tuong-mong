@@ -25,7 +25,7 @@
 (function(){
 const LK=[["sac","Sắc"],["tai","Tài"],["tamco","Tâm cơ"],["duc","Đức"],["danh","Danh"],["sung","Sủng"],["bac","Bạc"],["suc","Sức"],["an","Ân tình"],["mat","Tai mắt"],["th",""],["hh",""]];
 const NM=k=>(typeof NAMES==="object"&&NAMES[k])||(LK.find(x=>x[0]===k)||[])[1]||k;
-Object.assign(BAL.tbl,{BD:{th:[-100,100],hh:[-100,100],mat:[0,10],bac:[0,1e9]}});const BD=BAL.tbl.BD;const bd=k=>BD[k]||[0,100];
+const bd=k=>STATBD[k]||[0,100];/* BAL.tbl.STATBD (jbal.js), one table with j65 trueText (F-ONECORE-4) */
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const REL=w=>`${w}(?: → (?:ta|ngươi):| quý (?:ngươi|ta)| với (?:ngươi|ta):?)?(?: thiện cảm)?`;
 const LAB={th:REL("Thái hậu"),hh:REL("Hoàng hậu")};

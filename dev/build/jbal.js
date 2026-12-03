@@ -548,3 +548,7 @@ function prepJb(p){try{const wb=wearBonus(p),js=(wb.sac||0)-(wb.shSac||0),J=BAL.
 /* F-ONECORE-4 (law 4): j20's bestow bạc table, written here because j20 loads before the rulebook (assemble index 36 < jbal 58). j20 reads it only at
    play time (bestow wrapper, awCard); jecon turns its night entry into a getter of BAL.nightBac. Same literal as j20 had. */
 Object.assign(BAL.tbl,{BBAC:{night:0,contest:20,son:30,dau:15,promo:20,accuse:10,story:10,birthday:15,sinhthan:20,nurse:15}});const BBAC=BAL.tbl.BBAC;
+/* F-ONECORE-4 (law 4, one table): the bounds of her stats as the log texts see them (j65 trueText «đã đầy / chạm đáy», jlogsync lsFix / lsReplay). Was two
+   tables: jlogsync {th,hh,mat:[0,10],bac:[0,1e9]} and j65 {th,hh} whose fallback [0,100] took Tai mắt as full only at 100 and Bạc as full at 100.
+   The real rules: th / hh clamp -100..100 (j1 apply), Tai mắt = her real list capped at BAL.ag.know.tm.cap (jagknow tmSync), Bạc ≥ 0 with no top. */
+Object.assign(BAL.tbl,{STATBD:{th:[-100,100],hh:[-100,100],get mat(){return [0,BAL.ag.know.tm.cap]},bac:[0,1e9]}});const STATBD=BAL.tbl.STATBD;
