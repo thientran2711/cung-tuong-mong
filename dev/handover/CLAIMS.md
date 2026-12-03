@@ -1424,3 +1424,5 @@ E2-END-REVEAL-3 (opus fixer: life-start wait card over end reveal, whole family)
 FOREMAN E2 ROOT child 5 session_01DgYSWnQKyyBLNBW1bUXfXs → ROLLED to ROOT child 6 session_01DgYSWpcCRMZpSF7MTotKhR | 03/12 20:27Z
 FOREMAN E2 ROOT child 6 session_01DgYSWpcCRMZpSF7MTotKhR | foreman E2 | RUNNING | 03/12 20:40Z
 | 03/12 20:50Z | d-face-pace-5 | D-FACE-PACE-5 session_01964izCm95zLJ99K2RMUv81 | FOREMAN D c5 | reputation-title multipliers in faces (law 3/4) |
+RV-E2-86 (opus reviewer: end-reveal-3 life gate) | review/e2-end-reveal-3-rv-e2 | session_01DgYSWkmZcpiwsaSeA7HU6H | RUNNING | 03/12 21:50Z
+E2-END-REVEAL-3 session_01DgYSWoHFcEBqA4fQuDRK8D | DONE c64ab6ff RV READY, archived | 03/12 21:50Z
