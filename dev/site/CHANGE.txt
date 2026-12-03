@@ -9,6 +9,7 @@ Khi một kiếp khép lại, thẻ «Một kiếp nhìn lại» nay gom phúc d
 Khách tới thăm cung ngươi nay mỗi người chỉ một thẻ «Có khách tới thăm» trong một buổi, không còn hiện hai thẻ cho cùng một lần thăm; khách đã về thì thẻ cũng thôi.
 Lệnh của chủ, lời mời, lời nhờ gửi tới ngươi: xong việc đang làm là thẻ trả lời hiện ra một lần (nhẹ từ chối · vừa nhận lời · nặng mách lẻo), có ✕ để sau; tin vẫn nằm ở Tin báo đến hạn; quá hạn không đáp là coi như từ chối, ghi rõ việc gì và mất gì; việc không còn nữa thì nói rõ vì sao, không mất gì. Cung nữ không còn bị mời «ghé chơi cung» nơi chính mình ở; «Có người đến» gộp lời hỏi han thành một nút «Hầu chuyện» và khách đứng ngay trên sân khấu.
 Sổ ghi nay chỉ chỉnh số của ngươi cho khớp với bảng; số của phi tần khác, cung nhân, con cái ghi đúng phần họ thật được hay mất, không còn bị chỉnh nhầm theo số của ngươi; Tuần lục cũng ghi số ấy vào trang của chính người đó, không ghi sang trang của ngươi.
+Mọi nơi có người, dù chỉ một hai người, nay đều hiện vòng người (đông thì vòng nhóm), không còn xếp hai bốn ô cố định; vào Lãnh cung cũng vậy. Tab Hậu cung nay là vòng người theo từng nhóm, Phi tần chia theo phẩm bậc, thông tin bên trái, nút bên phải.
 Lần đầu vào cung nhẹ hơn: trang game chỉ tải về một lần, những lần mở sau chỉ hỏi xem có bản mới, còn ấn cảm xúc động chỉ tải khi dùng tới.
 Việc làm ngoài trời hay việc bếp núc để lại tóc rối, áo móc chỉ, ám khói thì thẻ kết quả nay ghi luôn Sắc giảm bao nhiêu (trước chỉ ghi trong Sổ).
 Thẻ làm chứng nhẹ và nặng nay ghi rõ phần Đức chắc chắn trong khoản Tốn, đúng số thật.
@@ -69,3 +70,4 @@ Tên thẻ bài nay luôn đứng trên vạch kẻ dưới tên, dòng cuối k
 Thanh trên cùng nay đi theo đúng buổi và số khắc của ba ngày tuyển tú, không còn đứng mãi ở Buổi sáng; cung nữ mới vào chưa qua tuyển chọn thì chưa ghi là người hầu của ai; số kiếp ghi trong sổ nên hai máy nối sổ mây cùng đọc một kiếp.
 
 Cung nữ chưa được chia về cung nào thì chưa hiện nút «Về phòng» nữa, không còn nút bấm mà chẳng đi đâu.
+Nút ✕ «Quay lại» của trò chơi nhỏ nay luôn bấm được ngay: thẻ kết quả, lớp chạm và thẻ tên ngày không còn che lên khung trò chơi.

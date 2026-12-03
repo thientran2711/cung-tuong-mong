@@ -27,6 +27,17 @@ function q72A(k,id){try{
  const a=evActor(k,id);if(!a)return null;if(a.k==="eun"&&k==="ksp")a.k="ksp";return a}catch(x){return null}}
 function q72Dad(){try{if(typeof trS!=="function")return null;const T=trS();for(const c in T.H)if(T.H[c].dadOf==="me")return T.H[c]}catch(x){}return null}
 function q72Key(a){return a?(a.k==="fam"?"fam":["emp","th","doc","eun","ksp","maid"].includes(a.k)?a.k:a.k+":"+a.id):""}
+/* K-RAW-ID (B-ACT-ART-1 LIVE fault: Việc nhờ › Nợ ân «TA NỢ HỌ» showed «rv:6» as the name; law 6 real person + real name, law 11 every surface that prints a debt key):
+   ONE reader from a q72 debt key ("rv:6" / "sv:3" / "off:Lý" / "ak:<name>" / "emp" / "fam" …, q72Key) back to the real person: q72KeyA → the asker {o,n,f,k,id} (a consort
+   who left / died still resolves to her own record), q72KeyName → the name at render time (live record first, then the name stored when the debt was made, never the key) */
+function q72KeyA(k){k=String(k||"");if(!k)return null;const i=k.indexOf(":"),kk=i<0?k:k.slice(0,i),r=i<0?null:k.slice(i+1),id=r!=null&&/^\d+$/.test(r)?+r:r;
+ let a=null;try{a=q72A(kk,id)}catch(e){}if(!a&&kk==="rv")try{a=q72A("fallen",id)}catch(e){}
+ if(!a&&(kk==="rv"||kk==="fallen"||kk==="hh"))try{const v=RV(id);if(v&&v.name)a={o:v,n:v.name,f:typeof pv==="function"?pv(v):null,k:"rv",id}}catch(e){}
+ if(!a&&(kk==="sv"||kk==="rsv"))try{const s=servById(id);if(s&&s.name)a={o:s,n:s.name,f:typeof pServ==="function"?pServ(s):null,k:kk,id}}catch(e){}
+ if(a&&a.k!==kk&&kk==="rv")a=Object.assign({},a,{k:"rv"});/* the key stays the key it came from (q72Key(a) === k), so a debt write lands on the same row */
+ return a}
+function q72KeyName(k){const a=q72KeyA(k);if(a&&a.n)return a.n;try{const q=q72();if(q.dn&&q.dn[k])return q.dn[k]}catch(e){}
+ const kk=String(k||"").split(":")[0];return kk==="emp"?"Hoàng thượng":kk==="th"?"Thái hậu":kk==="fam"?"nhà ngươi":"người ấy"}
 /* requester picker: spec string "rv" | "rv+" friend | "rvk" gentle | "rva" ambitious | "rvp" pregnant | "rvc" confined | "hh" | "fallen" | "th" | "emp" | "maid"
    | "sv" | "svm" adult maid servant | "sve" eunuch servant | "doc" | "eun" | "ksp" | "man:<rw>" | "off" | "ak" | "akf" adult princess | "rsv" | "fam" */
 function q72Pick(sp,not,ff){not=not||[];const nk0=a=>a&&!not.includes(q72Key(a));const nk=a=>{if(!nk0(a))return false;if(!ff)return true;const z=q72A(a.k==="rv"&&sp==="hh"?"hh":a.k,a.id);try{return !!(z&&ff(z.o,z))}catch(e){return false}};const wpick=(L,wf)=>{if(!L.length)return null;const w=L.map(x=>Math.max(.01,wf?wf(x):1));let r=Math.random()*w.reduce((a,b)=>a+b),i=0;while(r>w[i]&&i<L.length-1){r-=w[i];i++}return L[i]};
@@ -298,7 +309,7 @@ function q72HTML(){const q=q72();const mo=q.mo[S.turn]||0;
  if(D.length)h+=`<div class="rbtn">`+D.slice(0,8).map(([a,n,k])=>{const r=q72CallFx(a);const cd=evCooldownLeft("q72call:"+k,Q72CFG.cdCall);const tk=q72Fx(r.fx);if(r.gi&&IT[r.gi])tk.push(G72(itm(r.gi).n));if(r.rel)tk.push(q72Tok(a,r.rel));
   return pbtn(`data-q72c="${k}"`,`Nhờ ${q72Short(a)} trả ân (còn nợ ${n})`,`tốn: ${BAL.btn.q72.k} khắc, ${R72(`nợ ân của ${q72Short(a)} -1`)} · thành: ${r.t}, ${tk.join(", ")}`,S.dead?"đã hết kiếp":Q.length?"đang có việc chờ":cd>0?`vừa nhờ, đợi ${cd} tuần`:!can(BAL.btn.q72.k)?"hết khắc":"")}).join("")+`</div>`;
  const owe=Object.entries(q.d).filter(([k,v])=>v<0);
- h+=owe.length?`<p class="past">Ngươi đang nợ ân: ${owe.map(([k,v])=>`${(q.dn&&q.dn[k])||k} (${-v})`).join(", ")}. Họ có thể tìm đến nhờ lại; từ chối thì mếch lòng gấp đôi.</p>`:"";
+ h+=owe.length?`<p class="past">Ngươi đang nợ ân: ${owe.map(([k,v])=>`${q72KeyName(k)} (${-v})`).join(", ")}. Họ có thể tìm đến nhờ lại; từ chối thì mếch lòng gấp đôi.</p>`:"";
  if(!D.length&&!owe.length)h+=`<p class="past">Chưa ai nợ ngươi, ngươi cũng chưa nợ ai. Giúp xong một việc thì người nhờ nợ ngươi một ân; ngươi có thể nhờ họ trả lại sau.</p>`;
  h+=`<h3>Việc nhờ trong cung (ngươi biết)</h3><div class="logs">${q.np.map(z=>{const v=RV(z.a);return `<div>${v?mdH(pv(v),"xs"):""}<span class="ld">${z.w}</span>${z.t}</div>`}).join("")||"<div>Chưa nghe chuyện gì.</div>"}</div>`;
  return h}

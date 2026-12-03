@@ -34,7 +34,7 @@ const URL='file://'+path.resolve(process.argv[2]||path.join(__dirname,'../index.
   const roll0=roll;let cap=null;
   const SIDE=/^(runAct|caught|servCaught|mindBelief|punish|framed|confessRisk)$/;
   const OWN=/(^|\.)f$|^(loSteal|tsbFire|wdFrame|plantItem|trip|pushPond|wdAccuse|xxAccuse|stealNight|bribeServ|spyMaidRun|overhear|scout|kmEmpAct|k61Ask|petBuyOne|ktAct|h54Act)$/,LAST=/^tsbBulNpc$/;
-  const who=()=>{const L=(new Error().stack||'').split('\n');const nm=i=>{const m=(L[i]||'').match(/at (?:new )?([\w.$<>\[\] ]+?) \(/);return m?m[1]:'?'};const w=nm(3);return w==='aRoll'?nm(4):w};
+  const who=()=>{const L=(new Error().stack||'').split('\n');const nm=i=>{const m=(L[i]||'').match(/at (?:new )?([\w.$<>\[\] ]+?) \(/);return m?m[1]:'?'};let i=3;while(/(^|\.)aRoll$/.test(nm(i))&&i<12)i++;return nm(i)};/* look through EVERY aRoll frame: modules wrap aRoll (the wrapper and the core are both named aRoll), a single look-through stopped at the inner aRoll → the act's own roll was missed (noroll) or a later detail roll (phonghoa roll(35) = how many things burn) was taken as the act's roll (B-KIT-PK-2 job 7b) */
   roll=function(o){if(!cap)return roll0(o);const w=who();cap.all.push(Math.round(o)+'@'+w);if(SIDE.test(w))return false;if(cap.o==null&&OWN.test(w))cap.o=o;if(LAST.test(w))cap.last=o;return roll0(o)};
   const R2=o=>o==null?null:oddsCl(Math.round(Math.min(o,BAL.odds.hi)));
   const out=[];
