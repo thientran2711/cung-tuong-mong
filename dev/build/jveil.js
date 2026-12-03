@@ -136,8 +136,8 @@ function vlOpt(o){const fx=String(fmt(o.fx||{})).replace(/<[^>]+>/g,"");let L=o.
    the material and the veil by her purse and skill with the SAME functions the NPC uses (vlNpcMonth, law 1); the face shows the real bạc (Tốn) and the very veil /
    material she gets (Được), the result names it. vlcraft / vlnvp / vlout stay as the builders of that one road (their go, jptime's errand on vlout), never a 2nd card. */
 function vlLight(p,pr){return !(typeof cureHeavy==="function"?cureHeavy(p,pr,true):pr>(BAL.ev3&&BAL.ev3.purseCap!=null?BAL.ev3.purseCap:1)*Math.max(0,p.bac||0))}
-/* material: the finest one her purse pays lightly (purseCap, the cureHeavy rule) and her skill can use (kim tuyến from Thêu bậc 1); else vải sa (no bạc) */
-function vlMatPick(p){const b=p.bac||0;for(let m=2;m>=1;m--){const c=VL.mat[m];if(b>=c&&vlLight(p,c)&&(m<2||vlLv(p)>=1))return m}return 0}
+/* material: the finest one her purse pays lightly (purseCap, the cureHeavy rule) and her skill can use (kim tuyến from Thêu bậc BAL.ag.why.vlGet.kimLv); else vải sa (no bạc) */
+function vlMatPick(p){const b=p.bac||0;for(let m=2;m>=1;m--){const c=VL.mat[m];if(b>=c&&vlLight(p,c)&&(m<2||vlLv(p)>=BAL.ag.why.vlGet.kimLv))return m}return 0}
 /* Nội vụ phủ: the finest grade of her own phẩm she pays lightly; else the cheapest she can pay (plain sa when her own phẩm is out of reach); else the cheapest (locked) */
 function vlNvpPick(p){const L=vlNvpList(p).slice().sort((a,b)=>itm(b).pr-itm(a).pr),b=p.bac||0;const ok=L.filter(k=>b>=itm(k).pr);
  return ok.find(k=>vlLight(p,itm(k).pr))||ok[ok.length-1]||L[L.length-1]}
