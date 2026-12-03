@@ -72,10 +72,15 @@ function pillowDo(a,t,o){const G=BAL.tw.g.pillow;const fx=(p,d)=>p===S?apply(d):
  relAdd(t,a,-G.relF);fx(a,DG()?{sung:-G.dg[0],danh:-G.dg[1]}:{sung:-G.fail,danh:-G.danhF});return{ok:0}}
 /* the NPC on her night: keep quiet (BAL.ag.routine, as when she keeps her schedule) or speak against the one she resents most (her spite need,
    agSpite = hostility less what she already vented), mindPick with jmind's slip; the deed's own cost/odds as hers */
-function pillowNpc(v,sc){try{const T=others(v).filter(x=>x&&x!==v&&x.alive!==false&&!(x.out&&x!==S)&&agSpite(v,x)>0&&motiveOK(v,x,"provoke").ok);if(!T.length)return null;
-  const t=mindPickBy(T,x=>agSpite(v,x),v);if(!t)return null;const o=odA(v,pillowO(v,sc,t));const W=BAL.ag.road[agOrg(v)]||BAL.ag.road._;
-  const sp=agSpN(agSpite(v,t))*W.spite;const G=BAL.tw.g.pillow;const u=sp*(G.hit/BAL.ag.unit)*(o/100)*agMW(v,"scheme");
+/* E2-NIGHT-SUBLINK (CA-E1, law 1 + law 2): ONE chooser of the pillow target for her and every NPC = her spite need (agSpite = hostility less what
+   she already vented). pillowDef(a,L) = the one she resents most of L (her Nặng card's DEFAULT person, one tap; ties keep L's order);
+   an NPC picks with the same score through jmind's slip (mindPickBy). She changes the person only through the card's «Đổi người ›» link. */
+function pillowScore(a,x){try{return typeof agSpite==="function"?agSpite(a,x):0}catch(e){return 0}}
+function pillowDef(a,L){let b=null,bs=-Infinity;for(const x of (L||[])){if(!x||x===a)continue;const s=pillowScore(a,x);if(s>bs){b=x;bs=s}}return b}
+function pillowNpc(v,sc){try{const T=others(v).filter(x=>x&&x!==v&&x.alive!==false&&!(x.out&&x!==S)&&pillowScore(v,x)>0&&motiveOK(v,x,"provoke").ok);if(!T.length)return null;
+  const t=mindPickBy(T,x=>pillowScore(v,x),v);if(!t)return null;const o=odA(v,pillowO(v,sc,t));const W=BAL.ag.road[agOrg(v)]||BAL.ag.road._;
+  const sp=agSpN(pillowScore(v,t))*W.spite;const G=BAL.tw.g.pillow;const u=sp*(G.hit/BAL.ag.unit)*(o/100)*agMW(v,"scheme");
   if(mindPick([["quiet",BAL.ag.routine/BAL.ag.unit],["say",u*BAL.ag.needW]],v)!=="say")return null;
   const r=pillowDo(v,t,o);AG.stat.by.pillow=(AG.stat.by.pillow||0)+1;try{agVent(v,t,"provoke")}catch(e){}
   return Object.assign({t},r)}catch(e){agErr("pillow",e);return null}}
-Object.assign(window,{pillowO,pillowDo,pillowNpc});
+Object.assign(window,{pillowO,pillowDo,pillowNpc,pillowScore,pillowDef});

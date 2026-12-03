@@ -506,7 +506,8 @@ function n2AskDo(a,n){const J=BAL.eff.j8,fx=(d)=>a===S?apply(d):ap(a,d);
 function n2AskO(a,s){const X=BAL.pillow.vua;return od(BAL.odb.j8.odO1+(a.an||0)/X.anD+s*X.sK)}
 function n2Knows(v){try{if(typeof kitKnownName==="function"&&typeof kitKnown==="function")return kitKnown(v)!==false&&kitKnownName(v)!==false}catch(e){}return knows(v)}
 function n2Known(){return liveRivals(false).filter(v=>v&&v!==S&&n2Knows(v)).sort((a,b)=>a.rel-b.rel)}
-function n2SlX(o){const G=BAL.tw.g.pillow;return `${word(o)} · thành: nàng Sủng -${G.hit}, nàng quý ngươi -${G.rel}, có khi ngài sinh nghi nàng: Danh -${G.susp[1]} · hỏng: bị lộ, nàng thù ngươi (quý ngươi -${G.relF}), ${DG()?`ngài đa nghi quay ra nghi ngươi: Sủng -${G.dg[0]}, Danh -${G.dg[1]}`:`ngài chán ghét: Sủng -${G.fail}, Danh -${G.danhF}`}`}
+/* E2-NIGHT-SUBLINK (law 3): with the target t the face names her (the one-tap Nặng card and each picker card) */
+function n2SlX(o,t){const G=BAL.tw.g.pillow,N=t&&t.name?t.name:"nàng";return `${word(o)} · thành: ${N} Sủng -${G.hit}, ${N} quý ngươi -${G.rel}, có khi ngài sinh nghi ${N}: Danh -${G.susp[1]} · hỏng: bị lộ, ${N} thù ngươi (quý ngươi -${G.relF}), ${DG()?`ngài đa nghi quay ra nghi ngươi: Sủng -${G.dg[0]}, Danh -${G.dg[1]}`:`ngài chán ghét: Sủng -${G.fail}, Danh -${G.danhF}`}`}
 /* the hidden risk of a night while the pregnancy is not announced (OD ~13:35Z, law 6): động thai (BAL.pillow.hid.mis) or Kính sự phòng /
    thái y notice → whoever holds the palace's ear (the Hoàng hậu, else her worst foe) holds the «khi quân giấu thai» pieces (jpregroads pgKqFound) */
 function nightHid(p,noSee){const H=BAL.pillow.hid;if(!p||!p.preg||p.fake||!p.hidden)return "";const me=p===S;
@@ -517,11 +518,14 @@ function nightHid(p,noSee){const H=BAL.pillow.hid;if(!p||!p.preg||p.fake||!p.hid
  if(!f)f=(me?liveRivals(true):[S].concat(liveRivals(true))).filter(x=>x&&x!==p&&(x===S?!S.dead:x.alive&&!x.out)).sort((a,b)=>rel(a,p)-rel(b,p))[0]||null;
  return f?pgKqFound(p,f,"nghe Kính sự phòng kể đêm thị tẩm, thái y bắt mạch thấy có thai"):""}
 PEND.ksp=p=>PEND.night2(Object.assign(p||{},{src:(p&&p.src)||"ksp"}));
-PEND.night2=p=>{nightPP(p);const s=p.s,T=n2Known(),v=T[0],X=BAL.pillow,oT=t=>od(pillowO(S,s,t));
+/* E2-NIGHT-SUBLINK (CA-E1 «The Nặng card names the rival it will hit (the one she resents most) with a small «đổi người» link, so one tap is
+   enough; the picker opens only on that link»; law 2 no multi-step chain): v = pillowDef (jagemp, the ONE chooser an NPC's pillow talk uses,
+   law 1) over the rivals she really knows; the picker lists v first. The link is the kit K-CARD-SUBLINK option (KIT §101.14 {sub, subOf}). */
+PEND.night2=p=>{nightPP(p);const s=p.s,T0=n2Known(),v=(typeof pillowDef==="function"&&pillowDef(S,T0))||T0[0],T=v?[v].concat(T0.filter(x=>x!==v)):T0,X=BAL.pillow,oT=t=>od(pillowO(S,s,t));
  const st=()=>{if(p.src&&!p.go1){const f=NSTART[p.src]||nsDirect;if(!f())return false;p.go1=1}nightVp(p);return true};
  const go=f=>()=>{if(!st())return;if(p.src!=="am")nightFx(s);f()};/* a maid's night (jagmaid amMeNight) is not a consort night */const back={n:"Thôi",fx:{},go:()=>pushFront(mkP("night2",Object.assign({},p,{pick:null})),"Đêm thị tẩm")};
  const twGo=t=>go(()=>pillowDo(S,t,oT(t)));/* its named result line: jverdict (one sentence in her Sổ ghi) */
- if(p.pick==="tw"&&T.length)return{cls:"night",who:pEmp(),rpic:"img/act-thi-tham-noi-xau-h.webp",t:`<p class="past">Lời bên gối, nhắm vào ai?</p>`,o:T.map(t=>({kgt:t,n:t.name,fx:{},x:n2SlX(oT(t)),go:twGo(t)})).concat([back])};
+ if(p.pick==="tw"&&T.length)return{cls:"night",who:pEmp(),rpic:"img/act-thi-tham-noi-xau-h.webp",t:`<p class="past">Lời bên gối, nhắm vào ai?</p>`,o:T.map(t=>({kgt:t,n:t.name,fx:{},x:n2SlX(oT(t),t),go:twGo(t)})).concat([back])};
  const txt=s>=BAL.nightEnd.warm?`Ngài khẽ cười, kéo ngươi vào lòng. Rèm uyên ương buông, nến đỏ lụi dần, ${nightSky()}.`:s>=BAL.nightEnd.normal?"Hương trầm vấn vít. Ngài nắm tay ngươi rất lâu, chẳng nói một lời.":"Ngài nằm quay lưng. Một tấc gối mà như cách cả sông Ngân.";/* VOICE-SIEVE wording */
  const nt=nightNote(p),hidP=p.src!=="am"&&S.preg&&S.hidden&&!S.fake&&!S.pregUnk;
  const O=[{n:"Tựa vai lắng nghe · nhẹ",fx:{},tier:"nhẹ",x:`thành: Sủng +${X.nhe.sung}, Ân tình +${X.nhe.an}, có khi ngài kể chuyện lòng (${chanceW(X.nhe.disc)}): ngươi biết thêm một điều ngài thích`/* RV-E2-36 (law 3, LB-1 face rule «kèm without a number = a loss»): the chance talk is a GAIN, so it sits under thành — it showed under «Mất» on the card face */,
@@ -530,7 +534,8 @@ PEND.night2=p=>{nightPP(p);const s=p.s,T=n2Known(),v=T[0],X=BAL.pillow,oT=t=>od(
    go:()=>{if(!st())return;nightHid(S,1);if(!S.preg){nightFx(s);return}a.go();apply(a.fx);nightFx(s);log(`Gối đầu, ngươi báo tin có thai: Sủng +${A[0]}, Thái hậu +${A[1]}; từ nay thôi thị tẩm.`)}})}
  else{const n=n2Ask(S),o=n2AskO(S,s);O.push({n:"Xin ân · vừa",fx:{},tier:"vừa",x:`${word(o)} · xin cho: ${n.who} · thành: ${n2AskG(n)} · hỏng: ngài mệt, Sủng ${balSg(BAL.eff.j8.sungGo)}`,
    go:go(()=>{const m=n2Ask(S);if(roll(n2AskO(S,s))){n2AskDo(S,m);log(`Xin ân cho ${m.who}: ${n2AskG(m)}.`)}else{apply({sung:BAL.eff.j8.sungGo});log(`<span class="r">Xin ân cho ${m.who}: ngài mệt, phẩy tay. Sủng ${balSg(BAL.eff.j8.sungGo)}.</span>`)}})})}
- if(v)O.push({n:"Thì thầm bên gối · nặng",fx:{},tier:"nặng",x:`${n2SlX(oT(v))} · chọn người: ${T.length>1?`${v.name} hay ${T.length-1} người khác ngươi biết`:v.name}`,go:()=>pushFront(mkP("night2",Object.assign({},p,{pick:"tw"})),"Đêm thị tẩm")});
+ if(v){O.push({n:"Thì thầm bên gối · nặng",fx:{},tier:"nặng",twT:v.id,x:`${n2SlX(oT(v),v)}`,go:twGo(v)});
+  if(T.length>1)O.push({n:"Đổi người",sub:"Đổi người",subOf:O.length-1,fx:{},x:`nói xấu người khác: ${T.length-1} người ngươi biết`,go:()=>pushFront(mkP("night2",Object.assign({},p,{pick:"tw"})),"Đêm thị tẩm")})}
  const ch=p.chT?String(p.chT).replace(/<p[^>]*>/g,"").replace(/<\/p>/g," ").trim():"";
  const hidW=S.preg&&S.hidden&&!S.fake&&!S.pregUnk&&p.src!=="am"?`<p class="past">Ngươi đang giấu thai: đêm nay có thể động thai (${chanceW(X.hid.mis)}); Kính sự phòng, thái y có thể biết (${chanceW(X.hid.see)}) thì mắc tội khi quân giấu thai.</p>`:"";
  return{cls:"night",who:pEmp(),t:`${nt?`<p>${nt}</p>`:""}${hidW}${ch&&!nt/* OD 30/11 ~14:20Z short notices: with the messenger's line the chamber line is dropped */?`<p class="past">${ch}</p>`:""}<p>${txt}</p><p class="past">Canh ba, ngài chưa ngủ. Một lời bên gối, nặng hơn trăm tờ tấu.</p>`,o:O}};
