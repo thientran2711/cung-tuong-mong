@@ -70,8 +70,9 @@ const HTML=path.resolve(process.argv[2]||path.join(__dirname,'..','index.html'))
   /* the card first (as the deal would show it), then the night */
   A.cur=A.ms.b;const pp={t:thKey67(A),a:A.a,b:A.ms.b,o:O.map(o=>oOf67(A,o,b))};const card=PEND.j67(pp);A.cur=null;
   const cn=card&&card.o.find(c=>c.tsw==='vừa');const d=PEND.night2({s:60});const opt=d&&d.o.find(x=>/Việc tháng/.test(String(x.x||'')));
-  const tiers=(d&&d.o||[]).map(x=>x.tier);const r={found,card:cn&&cn.n,night:opt&&String(opt.x).slice(0,120),set:(d&&d.o||[]).map(x=>x.n)};if(!opt)return Object.assign(r,{ok:false,why:'night has no mission line'});
-  r.flat=d.o.length<=3&&new Set(tiers).size===tiers.length&&tiers.every(t=>['nhẹ','vừa','nặng'].includes(t));r.slot=opt.tier==='vừa'&&/^Xin ân · vừa$/.test(opt.n)&&d.o.filter(x=>/Việc tháng/.test(String(x.x||''))).length===1;
+  /* E2-NIGHT-SUBLINK: the K-CARD-SUBLINK option «Đổi người» ({sub, subOf}, KIT §101.14) is a link on the Nặng card, not a card of the set */
+  const C=(d&&d.o||[]).filter(x=>x&&x.subOf==null);const tiers=C.map(x=>x.tier);const r={found,card:cn&&cn.n,night:opt&&String(opt.x).slice(0,120),set:C.map(x=>x.n)};if(!opt)return Object.assign(r,{ok:false,why:'night has no mission line'});
+  r.flat=C.length<=3&&new Set(tiers).size===tiers.length&&tiers.every(t=>['nhẹ','vừa','nặng'].includes(t));r.slot=opt.tier==='vừa'&&/^Xin ân · vừa$/.test(opt.n)&&d.o.filter(x=>/Việc tháng/.test(String(x.x||''))).length===1;
   const i=(A.ms.sst||pp.sst||{})['vừa'];const o=O[i];const want=o?o.n:null;r.same=!!(cn&&want&&String(cn.n).startsWith(require67n(o.n,A)));
   r.ton=/tốn:/.test(opt.x);const c=o.c||{};
   /* the cost goes through the card pipeline: chooseM applies the option's fx (= the member's Tốn) with the one stat writer apply() */
