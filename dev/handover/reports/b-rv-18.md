@@ -17,3 +17,25 @@ Method: sorted +/- line md5 of the source delta (excl. built index.html / sw.js)
 Land conditions (RV-17): (a) final perf ×3 interleaved on LIVE bc4a38e4 — B-UNION-2 table (reports/b-union-1.md «FINAL PERF (B) ce849552»): tasks 60/70/62 vs LIVE 51/70/64 (day ceiling 72 all runs), longTaskMax >5000 once each side (union 5691, LIVE 5430 in the SAME interleaved run set, medians 4924 vs 4222 within noise), tab 553 vs 518 (limit 674), quickcheck perf fails none ×3 ✔; (b) KEEPER OK keeper 27 on jhcring (Foreman B c7 01:05Z) ✔. Head still ce849552 (ls-remote) ✔.
 ### ★ LAND READY ce849552 (FF of LIVE bc4a38e4).
 OVERLAP NOTE: KPPB r6 (review/kit-act-art-kppb-6) carries the same K-ACT-ART-ALL hunks (j10 data-kactn, jk4 kitActAreaOn, jpet / jpetcare PET_KACTN, ACTS.json) as union (B) → whichever lands second must restack on the first (KPPB after union).
+
+## REVIEW 1 (PRE-REVIEW done; verdict on keeper 27's RV READY of the same sha) — KPPB r6 review/kit-act-art-kppb-6 d836acab (keeper 27; K-ACT-ART-ALL + K-ACT-ART-KPPB on LIVE bc4a38e4)
+PRIORITY #1 CHECK: RV-14 REVIEW 2 FAIL (r4 91fea8b3: iPad footer odds chip «Tùy duyê|» cut, act-art-scan iPad OVF) | r5 27b02792 (K-PP-FOOT-LAY / FOOT-WIDE, never RV-reviewed) | KIT §6.4 footer, §6.1 act art, KIT_REQUESTS K-ACT-ART-KPPB | claims B-RV-18.
+KIT CHECK: reuses kitActKey / ACTS.json (one act table), kitPhPick / kitPhNote §59 placeholder, oddsChip (K-PP-ODDS), the §6.3 compact act card (.kpanec) for every tab act area, kitActCompactOn; KIT.md §6.4 + §6.1 written in place; kit-std-scan (mine, REPORT_ONLY SUBS=0, Fold + iPad on d836acab): X01–X23 all 0, page errors 0 → PASS.
+Restack by meaning: per-file sorted-line md5 of the delta r5 (on 6c72039e) vs r6 (on bc4a38e4) — 10 of 11 source files identical (ACTS.json, j10, j79, jk4, jpet, jpetcare, KIT.md, KIT_REQUESTS.md, act-art-scan.js, kit-person-panel.js); jkpp.js differs ONLY in the KPP const line = LIVE's newer const (no dead «qt», D-N6-NITS) + artPx:44 ✔. KIT_REQUESTS: LIVE's sections untouched + the K-ACT-ART-KPPB section added ✔. FF of bc4a38e4, 0 removed, built index.html = assemble output ✔.
+ACTS.json +7 keys (Rời phe, Bán đứng, Xin vào phe, Chăm thú nuôi, Cho thú theo hầu, Tìm gặp, Ghé cung); 0 removed. GO-LIVE note stands: the CDN img/ACTS.json must get these keys at land (CDN copy 404 from here; scans route the branch manifest).
+| my runs (ACTS_JSON = each build's own manifest) | branch d836acab | LIVE bc4a38e4 |
+|---|---|---|
+| act-art-scan iPad 1180x820 | run 1 (beside kit-person-panel): 140 · REAL 117 · PH 13 · EMPTY 8 · NONE 2 · OVF 0; solo r1 138 · REAL 124 · PH 12 · NONE 2 · OVF 0; solo r2 140 · REAL 124 · PH 14 · NONE 2 · OVF 0 | 142 · REAL 55 · PH 24 · EMPTY 5 · NONE 58 · OVF 0 |
+| act-art-scan Fold 755x1000 | 136 · REAL 121 · PH 13 · NONE 2 · OVF 0 | ran (json kept) |
+| buttons REAL on LIVE but not on branch | run 1 iPad: 7 Hành sự deck cards EMPTY (picture not loaded in time; the unit does not touch the deck) → solo r1 / r2: 0; Fold 0 | — |
+| person-card footer (Tìm gặp / Ghé cung) | 32 buttons REAL every run, both devices; OVF 0 = RV-14 REVIEW 2 FAIL 1 fixed | — |
+| NONE left | «Đi làm: Hành sự» ×2 = navigation, «Not asked» in KIT_REQUESTS ✔ | |
+| kit-person-panel Fold + iPad (SEED 20261121 / 7) | 4/4 bad 0, noart 0, page errors 0 | |
+| kit-person-panel iPad A/B ×3 alone | 0 scrolling tabs ×3 | 0 ×3 |
+| kit-person-panel iPad A/B ×3 under load (side by side + kit-std-scan, loadavg 4.9–5.7) | 0 ×3 | 0 ×3 |
+Observation (not reproduced): one iPad run with shots, beside kit-std-scan, had rv #3 «Tống Khê Nguyệt» Thông tin 39 px / Thói quen 30 px scroll (bad 1). SEED does not pin the world (other people every run), 9 further branch iPad runs (alone and under load) 0 → not attributable to this unit; FYI keeper 27 (KIT §6.4 last step = the tab scrolls, never cut).
+LOOK (my shots, scratch, deleted after): Fold 755x1000 + iPad 1180x820, Phi tần «Thông tin»: footer «Tìm gặp» with its act picture (lantern scene) left, odds chip «Tùy duyên» whole, «1 khắc» wraps under, «Ghé cung» picture + place line; footer in the right column on both; the cut «Dạo này» row carries the kit «!» ✔.
+Laws: 9 (pictures through kitActKey / §59 placeholder; act areas become the kit .kpanec; no private part) ✔ · 10 (ONE picture size KPP.artPx; footer layout by content: one row → full width → 2 / 1 per row) ✔ · 11 (every person card footer, every tab act area incl. pet panel) ✔ · 12 (Fold + iPad) ✔ · 7 (odds = oddsChip word) ✔ · 4 (artPx is a kit UI size, no game number) ✔ · 14 (KIT.md written in place) ✔.
+Nit (keeper, not a gate): KIT_REQUESTS K-ACT-ART-KPPB «Status: BUILT (review/kit-act-art-kppb 1b071758 …)» names the r1 sha — set it to the landing sha at land.
+OVERLAP: union (B) ce849552 (LAND READY) carries the same K-ACT-ART-ALL hunks → if union lands first, KPPB needs a restack on it (I re-check by meaning: only the KPPB part may remain).
+STATE: RV gates all PASS. Verdict «★ RV PASS d836acab» is issued when keeper 27 sends RV READY for THIS sha (and QC-4b's line comes).
