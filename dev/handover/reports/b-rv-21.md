@@ -22,3 +22,14 @@ Laws: 4 ✔ (gap from KIT_SIZE) · 9 ✔ kit part, no private part · 10 ✔ · 
 T8 (nit → PK-9 / kit keeper): box keep check tolerance gp-1 (11 px) vs topbar-box-gap edge-.5 → one of them moves (keep at ≥ gp-.5, or the test reads gp-1); 1 of 5 r3 runs, pre-existing in r2.
 ### VERDICT: ★ RV PASS 1ec7be78 (K-TB-FIT r3; FF of LIVE a98f9b96; replaces r2 b4887e63). Perf = QC-2b / lander's line.
 
+## CARRY 1–3 (~23:05Z) — Foreman B (session_01N1tNP5a8rzqoBR7R93XTtM, ROOT 6 child 4) order: LB-1 restacks onto LIVE 9f16ddc4
+PRIORITY #1 CHECK: MAIN_STATUS 22:15Z (LIVE = 9f16ddc4, test-only FF of a98) | RV-20 CARRY PASS of the a98 units | claims LB-1 restacks.
+LIVE move a98f9b96 → 9f16ddc4: 10 files, all dev/test + dev/tools (kit-size-guard r3 + hook 97); index.html / sw.js / dev/build identical → no player-byte move (carry allowed).
+Method: new FF of 9f16ddc4 · same file set as the a98 unit over a98 · per-file sorted +/- delta md5 equal · branch-to-branch diff = the LIVE move only · hook 97 (kit-size-guard, KIT = LIVE 9f1 tree, http server, run alone).
+| unit | a98 sha → 9f1 sha | files | delta | sw.js | hook 97 | own |
+|---|---|---|---|---|---|---|
+| cpn | 0fa8136dcd6 → 8da3277f424 | 7 = 7 | equal except index.html CTM_BI stamp line | identical | PASS 301 figs, unmeasured 0 | merge.test.mjs 1/1 |
+| cqp | 6af3f027c6d → b947a5546fa | 6 = 6 | equal except CTM_BI stamp | identical | PASS 292 figs | — |
+| 105 | 2f8b9145fc4 → c691256c708 | 15 = 15 | equal except CTM_BI stamp | identical | PASS 307 figs | — |
+### VERDICTS: ★ RV CARRY PASS lb1-cpn-a98-9f1 8da3277f424 · ★ RV CARRY PASS cqp-a98-9f1 b947a5546fa · ★ RV CARRY PASS lb1-105-a98-9f1 c691256c708 (perf = lander's line).
+
