@@ -99,3 +99,15 @@ Sorted-line md5 cannot hold (KPPB edits lines union's K-ACT-ART-ALL added) → 3
 Source delta md5 over 32d2c3f5 = the carried restack's over a2299a71; all FF of 32d2c3f5; built index.html byte-identical to the a2299a71 restack:
 lb1-72 ca16970d = lb1-61 union (B) d0884769 (rm kit-wear-row = union's) · lb1-73 ac17ed8d = lb1-62 coop stack db2df195 · lb1-74 4ae74bce = lb1-68 K-CARD-KEEP d47773a2 · lb1-75 aeec9eaa = lb1-69 ladder + end-fit PAIR c22b50a2 · lb1-76 0a9400a8 = lb1-71 union (B) + KPPB r6 9d2e2d80 (rm kit-wear-row).
 → RV verdicts carry; land waits only each unit's perf line (QC / PK-8) as before.
+
+## REVIEW 3 — K-PDLG-BTNROOM review/kit-pdlg-btnroom 7d003faf (B-KIT-PK-8; one commit on lb1-67 523bfe40; RV-15 ticket «Chơi thế nào · trang 3/4» Fold text under the buttons)
+PRIORITY #1 CHECK: RV-15 ticket 1 (reports/b-rv-15.md) | KIT §56.15 --kpbh, §32.2d/e person dialog | reports/b-kit-pk.md SEAT 8 | claims B-RV-18.
+KIT CHECK: kit part changed in place (jpdlg kitPersonDlgFit → new kitPersonDlgBtnRoom, the ONE fit pass of every .kpdlg); KIT §32.2f added + §56.15 line overwritten in place (law 14) ✔; no private part.
+Code: --kpbh = .kpdr bottom − floating .kpopts TOP + the column's own row-gap (was row height + 10 typed — law 4 spirit: measured, no typed number) ✔; static row (.kpdnp no-person variant) → 0 ✔; not laid out → re-measure next fit ✔; row and column both hang from the frame bottom → no loop ✔. Same once-per-viewport cadence as before (__hFit).
+| pdlg-btn-scan (each worktree's own copy; the lib serves the site from the script's own tree) | branch 7d003faf | base lb1-67 523bfe40 (mutant) |
+|---|---|---|
+| Fold 755x1000 run 1 / 2 | 0 of 15 / 0 of 15 covered (kpbh 62 px, text ends 8 px above the row) | 13 of 13 / 15 of 15 covered (cover 4 px) = RED ✔ |
+| iPad 1180x820 run 1 / 2 | 0 of 7 / 0 of 8 (kpbh 54 px, 8 px clear) | 0 of 8 / 0 of 7 (4 px clear) |
+LOOK (my shots, scratch, deleted): Fold «Chơi thế nào · trang 3/4» — the fact list ends at «y phục, trang sức; sáng» with a clear band above «Bỏ qua lời dặn / Tiếp», the rest scrolls inside the column, nothing under the buttons ✔; iPad same page — same, clear gap ✔; Fold «Sang buổi» 12/12 — picture + short text, buttons clear ✔.
+Laws: 9 (kit part in place) ✔ · 10 (text never under the button row; frame unchanged) ✔ · 11 (every .kpdlg through the one fit pass; scan walks every coach card) ✔ · 12 (Fold + iPad) ✔ · 14 ✔ · 4 (measured, no typed px) ✔.
+### VERDICT: ★ RV PASS 7d003faf. Lands ON its base lb1-67 line (one commit on 523bfe40) → LB-1 restacks it on the current lb1-67 restack (LIVE 32d2c3f5); I carry-check. Perf: author ×3 neutral vs base; land waits the stack's perf line.
