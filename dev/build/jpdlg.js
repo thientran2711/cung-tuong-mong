@@ -48,8 +48,28 @@ function kitPersonDlgFit(root){try{const R=root||document;R.querySelectorAll(".k
  const fx=kitFullFigX(b,iw,W,(box.getBoundingClientRect().left-(col.closest(".kpdlg")||col).getBoundingClientRect().left-((typeof KIT_SIZE==="object"&&KIT_SIZE.edge)||12)),W);
  f.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;margin:0";
  const wr=f.querySelector(".kesfi");if(wr)wr.style.cssText=`position:absolute;left:${fx.toFixed(1)}px;top:${(Hf-ih*b.b).toFixed(1)}px;width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px;margin:0;max-width:none`;
- im.style.cssText=`width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px;max-width:none;max-height:none`;col.dataset.kpdfit="1"})}catch(e){console.error("kitPersonDlgFit",e)}}
-window.kitPersonDlg=kitPersonDlg;window.kitPersonDlgFit=kitPersonDlgFit;
+ im.style.cssText=`width:${iw.toFixed(1)}px;height:${ih.toFixed(1)}px;max-width:none;max-height:none`;
+ /* KIT 32.2e K-COACH-BAND (MAIN-AUDIT-1 (C), Foreman B ruling (a)): the name tag sits just above THIS figure's painted top (crown / hair), not at the column top:
+    a person without the tallest crown left the crown room (cRef x body) + the gap empty between the tag and her head (Fold coach 46–61 px). Only the tag moves
+    (transform: no layout change): the ONE body, the feet line, the column and the frame size stay. offsetTop ignores the transform → no reset read. */
+ const tg=col.querySelector(":scope>.kpsn");if(tg){const tc=(typeof KIT_SIZE==="object"&&KIT_SIZE.tagCrown)||8,dy=Math.max(0,box.offsetTop+Hf-ih*(b.b-b.t)-tc-(tg.offsetTop+tg.offsetHeight));tg.style.transform=dy>.5?`translateY(${dy.toFixed(1)}px)`:""}
+ col.dataset.kpdfit="1"});kitPersonDlgPicSoon()}catch(e){console.error("kitPersonDlgFit",e)}}
+/* r2 (B-QC-5 perf): the fit's figure retries call it many times a frame → ONE pass per frame over the open person dialogs */
+let kpdPicQ=0;function kitPersonDlgPicSoon(){if(kpdPicQ)return;kpdPicQ=requestAnimationFrame(()=>{kpdPicQ=0;kitPersonDlgPic(document)})}
+/* KIT 32.2d K-PDLG-PIC (law 10 «a big scene picture only when the content fits without scrolling»; B-RV-11 FYI 02/12: «Lời dặn tân thủ» iPad 4/8 + Fold 3/14 coach cards
+   showed the 139 px scene picture while the text .kpdt scrolled; law 11: EVERY kit person dialog .kpdlg — the tutorial coach cards and the tips, with or without the person).
+   The same ladder as the v3 frames (56.32b text first): the text reads unscrolled with the picture at full height → keep; else the picture at its kit minimum (--kpdpmin, the
+   floor of its own clamp) → keep if the text now fits; else the picture is out (.kpdnopic), the text takes its room. Measured from the full picture on every fit (a later card
+   with a short text gets its picture back). Runs at the end of kitPersonDlgFit (every caller, resize, late picture / figure loads). */
+function kitPersonDlgPic(R){try{R=R||document;const L=[...(R.matches&&R.matches(".kpdlg")?[R]:[]),...R.querySelectorAll(".kpdlg")];
+ L.forEach(d=>{const t=d.querySelector(".kpdr>.kpdt"),pb=d.querySelector(".kpdr>.kdlgart.kdpban");if(!t||!pb){if(d.__kpdK){d.__kpdK="";d.classList.remove("kpdpicmin","kpdnopic")}return}
+  /* r2 (B-QC-5 perf): kitPersonDlgFit re-runs on every figure retry / late load; the ladder (class writes + up to 3 layout reads) runs only when what it depends on changed:
+     viewport, the text box width, the frame cap --kph, the text, the scene picture loaded, the picture step it left. Same key → read-only, no style write. */
+  const im=pb.querySelector("img"),key=[innerWidth,innerHeight,t.clientWidth,d.style.getPropertyValue("--kph"),t.textContent.length,t.textContent.slice(0,48),im&&im.naturalWidth?1:0].join("|");
+  const st=d.classList.contains("kpdnopic")?2:d.classList.contains("kpdpicmin")?1:0;if(d.__kpdK===key+"|"+st)return;
+  if(st)d.classList.remove("kpdpicmin","kpdnopic");const ov=()=>t.scrollHeight>t.clientHeight+2;let n=0;
+  if(ov()){d.classList.add("kpdpicmin");n=1;if(ov()){d.classList.remove("kpdpicmin");d.classList.add("kpdnopic");n=2}}d.__kpdK=[innerWidth,innerHeight,t.clientWidth,d.style.getPropertyValue("--kph"),t.textContent.length,t.textContent.slice(0,48),im&&im.naturalWidth?1:0].join("|")+"|"+n})}catch(e){console.error("kitPersonDlgPic",e)}}
+window.kitPersonDlg=kitPersonDlg;window.kitPersonDlgFit=kitPersonDlgFit;window.kitPersonDlgPic=kitPersonDlgPic;
 (function(){let t=0;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>kitPersonDlgFit(),140)})})();
 (function(){const st=document.createElement("style");st.id="kit-pdlg";st.textContent=`
 html body .dlg.kpanel.kpdlg{box-sizing:border-box;width:var(--kpw);min-width:0;max-width:var(--kpw);height:var(--kph);min-height:var(--kph);max-height:var(--kph);display:flex;flex-direction:column;overflow:hidden;margin:0}
@@ -64,7 +84,10 @@ html body .dlg.kpanel.kpdlg{box-sizing:border-box;width:var(--kpw);min-width:0;m
 .kpdlg .kpdfig .kesf>.kpsn{display:none}
 .kpdlg .kpdr{position:relative;z-index:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}/* KIT 56.4: text drawn ON TOP of the figure */
 .kpdlg .kdpban{flex:none;margin:0;padding:0}
-.kpdlg .kdpban>.ksart{width:100%;height:clamp(84px,calc(17*var(--kvh,1dvh)),150px);aspect-ratio:auto}
+.kpdlg{--kpdpmin:84px;--kpdpmax:150px}/* KIT 32.2d size table: the scene picture's two ends (keeper 20 nit) */
+.kpdlg .kdpban>.ksart{width:100%;height:clamp(var(--kpdpmin),calc(17*var(--kvh,1dvh)),var(--kpdpmax));aspect-ratio:auto}
+.kpdlg.kpdpicmin .kdpban>.ksart{height:var(--kpdpmin)}/* KIT 32.2d: text scrolled under the full picture */
+.kpdlg.kpdnopic .kpdr>.kdlgart.kdpban{display:none}/* KIT 32.2d: still scrolls at the minimum: the picture is out */
 .kpdlg .kdpban>.ksart img:not(.ksart-mark){width:100%;height:100%;object-fit:cover}
 .kpdlg .kpdt{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;font-size:.9rem;line-height:1.45;color:var(--ink)}
 .kpdlg .kpdt p{margin:0 0 6px}
