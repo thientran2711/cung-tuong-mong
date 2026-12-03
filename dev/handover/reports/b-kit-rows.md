@@ -1016,3 +1016,13 @@ For UNION-3: cherry-pick b2b4168e (jkstage.js + KIT.md + KIT_REQUESTS.md; rebuil
 - Backlog (5) press-keep families (klifewait cover; idle fit-pass write loop): press-keep.js ×3 on LIVE a98 (Fold + iPad, quiet box) = 3/3 PASS, including «idle dialog writes nothing for 2 s». Not reproduced → WATCH: a gate that sees either again sends me the log.
 - Backlog (4) TICKET 3 look-family «mood ✕»: look-family-scan ×2 quiet + ×3 under a 3-core CPU hog (4 cores) on LIVE a98 = 5/5 PASS. Not reproduced → WATCH, same rule.
 - Backlog (3) SRV law-10 family (ksp / night2 / pmLad / prep text column scroll in a picture frame): seen only on builds with unit 81 (END-FIT r5); on 81+82 iPad: night2 130/127, prep 130/127, pmLad intermittent. Waits for 81 (held on the MAIN KIT 56.17 ruling); I fix it on 81's line once 81 moves.
+
+### KEEPER 29 — SIZE on the a98 restacks (guard 9f16ddc4, LIVE a98f9b96 baseline, seed 7, Fold + iPad, anchors on) — 03/12 ~22:35Z
+| unit | branch | sha | verdict | rows |
+|---|---|---|---|---|
+| 85 | review/lb1-105-a98 | 2f8b9145fc4 | **SIZE OK** | no NEW size fault |
+| 84 | review/lb1-100-a98 | 83fabe82197 | **SIZE OK** | no NEW size fault |
+| 83 | review/lb1-104-a98 | d934c8d75a8 | **SIZE OK** | no NEW size fault |
+| 82 r9 (+ K-SPK-FACE-FIT) | review/lb1-82r9-a98 | 5a047c5c295 | **SIZE FAIL** (b) only | L/XL growth: iPad L 442–470 / XL 442–454, Fold L 601–630 / XL 601–613 vs 351 / 393 (KIT 56.17 fill → MAIN). Stage OK, Fold ring waived (WHEEL CAP 7), no two-scale row |
+| union A | review/lb1-43-union-a-r8-a98 | f64fd7742d9 | **SIZE FAIL** (b) only | same L/XL growth (iPad L 454–470 / XL 442–454, Fold L 613–630 / XL 601); Fold ring waived (WHEEL CAP 7) |
+The only SIZE blocker left on the B line is the MAIN ruling on KIT 56.17 «fill» vs L2985 (KEEPER 28 canon question). With «keep fill», I put ONE fill number per tier per device into KIT_SIZE and re-sign; with «drop fill», the kit line fixes kszFeetFit (T-SZ-1) and the figures go to the KIT_SIZE tier.
