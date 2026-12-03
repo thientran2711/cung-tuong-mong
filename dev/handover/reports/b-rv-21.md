@@ -59,3 +59,8 @@ Git: FF of 9f16ddc4 ✔ · files 20 = 21 of d934c8d7 over a98 minus dev/test/lib
 hook 97 KIT SIZE GUARD PASS (305 figs, unmeasured 0, groups 11). G1 + hook 93 ×3 per LB-1.
 ### VERDICT: ★ RV CARRY PASS lb1-104-a98-9f1 f6b1d871bb6 (unit 83; RV-20 CARRY PASS of d934c8d7 carried).
 
+## CARRY 6 (~01:05Z 04/12) — unit 84 review/lb1-100-a98-9f1 b9e7642787c (= lb1-100-a98 83fabe82197 on LIVE 9f16ddc4; Foreman B child 5 order)
+Git: FF of 9f16ddc4 ✔ · same files minus dev/test/lib/pend-open.js, absorbed by LIVE 9f1 with the same blob (046374c6) ✔ · per-file delta equal except index.html CTM_BI stamp ✔ · sw.js identical ✔.
+hook 97 KIT SIZE GUARD PASS (311 figs, unmeasured 0, groups 11). G1 + hook 93 ×3 per LB-1.
+### VERDICT: ★ RV CARRY PASS lb1-100-a98-9f1 b9e7642787c (unit 84; RV-20 CARRY PASS of 83fabe82 carried).
+
