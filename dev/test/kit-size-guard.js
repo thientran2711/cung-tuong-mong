@@ -25,17 +25,18 @@ const BUILD=process.env.KSG_BUILD||path.join(HERE,'..','build');
 const BASE=process.env.KSG_BASE||path.join(HERE,'kit-size-baseline.json');
 /* the case drivers (reused, unchanged): kit-conform = every #modal frame case (+ PEND the player way); kit-focus-fig = the person focus (kitFocus, OD L2466) */
 const DRIVERS=(process.env.KSG_DRIVERS||'kit-conform.js,kit-focus-fig.js').split(',').map(f=>path.isAbsolute(f)?f:path.join(HERE,f)).filter(f=>fs.existsSync(f)).map(f=>({f,args:/kit-conform/.test(f)?vp=>[URL,path.join(OUTD,'driver-'+vp+'.json'),vp,String(MAXP||0)]:vp=>[URL,path.join(OUTD,'shots-'+vp),vp]}));const DRIVER=DRIVERS.map(d=>path.basename(d.f)).join(' + ');
-const MUT=!!process.env.KSG_MUTANT;
+const MUT=process.env.KSG_MUTANT||'';/* 1 = M1 size frames · 2 = M2 stage / focus / ring · ring = the ring only */
+const MUTCSS={'1':'.kszfig>.kszfs>img{height:150px!important}','2':'.kfoc-fig,.kstg-fig img,#kring img,.kring img{height:150px!important}','ring':'#kring img,.kring img{height:150px!important}'};
 const VPS=(SIZES||'755x1000,1180x820').split(',');
 const ST=require('./lib/ksg-static');
 /* ---- static ---- */
 let SROWS=ST.scan(BUILD);
-if(MUT){const tmp=fs.mkdtempSync(path.join(OUTD,'mut-'));fs.writeFileSync(path.join(tmp,'jmutant.js'),'const KSG_MUT=`.kszfig>.kszfs>img{height:300px}`;');SROWS=SROWS.concat(ST.scan(tmp));fs.rmSync(tmp,{recursive:true,force:true})}
+if(MUT==='1'){const tmp=fs.mkdtempSync(path.join(OUTD,'mut-'));fs.writeFileSync(path.join(tmp,'jmutant.js'),'const KSG_MUT=`.kszfig>.kszfs>img{height:300px}`;');SROWS=SROWS.concat(ST.scan(tmp));fs.rmSync(tmp,{recursive:true,force:true})}
 /* ---- runtime: the driver, one device at a time (one heavy suite at a time, GATE NOTE RV-165) ---- */
 const ROWS=[],DRV={};
 if(process.env.KSG_ROWS){fs.readFileSync(process.env.KSG_ROWS,'utf8').split('\n').filter(Boolean).forEach(l=>{try{ROWS.push(JSON.parse(l))}catch(e){}})}
 const run1=(vp,D)=>new Promise(res=>{const tag=path.basename(D.f,'.js')+'-'+vp;const jl=path.join(OUTD,'rows-'+tag+'.jsonl');try{fs.unlinkSync(jl)}catch(e){}
- const env=Object.assign({},process.env,{KC_V:'1',KSG_OUT:jl});if(MUT)env.KSG_MUT_CSS='.kszfig>.kszfs>img,.kfoc-fig{height:150px!important}';
+ const env=Object.assign({},process.env,{KC_V:'1',KSG_OUT:jl});if(MUT)env.KSG_MUT_CSS=MUTCSS[MUT]||MUTCSS['1'];
  const t0=Date.now();let log='';const c=cp.spawn('node',['-r',path.join(HERE,'lib','ksg-preload.js'),D.f].concat(D.args(vp)),{env});
  const kill=setTimeout(()=>{log+='\nKSG: driver timeout';c.kill('SIGKILL')},+(process.env.KSG_TIMEOUT||1500)*1000);
  c.stdout.on('data',d=>log+=d);c.stderr.on('data',d=>log+=d);
@@ -55,33 +56,58 @@ for(const x of ROWS){if(x.err||x.body==null){UNM.push(x);continue}/* a picture t
 /* same frame, same scale: every person of one opened frame (dev + case + seq) — body / kid factor must agree within TOL */
 const SAME=[];{const g={};J.forEach(x=>{const k=x.dev+'|'+x.name+'|'+x.seq+'|'+x.frame+'|'+(x.id||'');/* one opened frame element (a layer behind it is another frame) */(g[k]=g[k]||[]).push(x)});
  for(const k in g){const L=g[k];if(L.length<2||/^ring/.test(L[0].kind))continue;/* the people ring draws its people by ring depth (perspective, KIT §ring): listed in the table, never a «two scales» row */const n=L.map(x=>x.body/(x.kid||1));const d=Math.max(...n)-Math.min(...n);if(d>TOL)SAME.push({dev:L[0].dev,name:L[0].name,kind:L[0].kind,n:L.length,spread:Math.round(d*10)/10,who:L.map(x=>x.src+' '+x.body).join(' · ')})}}
-/* groups */
-const bk=x=>x.v==='FAIL'&&x.tierJ?'@'+Math.round(x.body/(x.kid||1)/5)*5:'';/* a FAIL group is keyed by its normalised body in 5 px steps: the same fault stays the same key, a NEW typed size makes a new key */
-const G={};J.forEach(x=>{const k=[x.kind,x.dev,x.tierJ||'—',x.ksz||'',x.v==='FAIL'?x.cause+bk(x):'ok'].join('|');const o=G[k]=G[k]||{kind:x.kind,dev:x.dev,tier:x.tierJ||'—',ksz:x.ksz||'',exp:new Set(),meas:[],v:x.v,cause:x.cause,cases:new Set(),key:k};o.exp.add(x.expJ==null?'—':x.expJ);o.meas.push(x.body);o.cases.add(x.name)});
-const GL=Object.values(G).map(o=>({kind:o.kind,dev:o.dev,tier:o.tier,ksz:o.ksz,exp:[...o.exp].sort((a,b)=>a-b).join('/'),min:Math.min(...o.meas),max:Math.max(...o.meas),n:o.meas.length,cases:[...o.cases].slice(0,6),ncases:o.cases.size,v:o.v,cause:o.cause,key:o.key}))
+/* ---- baseline r2 (RV-19 REVIEW 4): every frozen LIVE fault is a CASE with its measured range (normalised body = body / kid), stage / focus / ring
+   included; a FAIL row passes only when its own case is frozen AND it measures inside that range ±TOL. Floor: per kind × device, LIVE's figure count. ---- */
+const nb=x=>Math.round(x.body/(x.kid||1)*10)/10;
+/* key: a size-frame fault = kind | device | tier | frame size | cause (its value ±TOL); a kind with no KIT_SIZE tier = kind | device (its LIVE band ±BAND:
+   who stands there — a different person, room, ring depth — moves the body a few %, measured over 6 LIVE runs ≤ 5 %) */
+const BAND=.06;
+const ckey=x=>x.tierJ?[x.kind,x.dev,x.tierJ,x.ksz||'',x.cause].join('|'):[x.kind,x.dev].join('|');
+const fkey=x=>[x.kind,x.dev].join('|');
+const mkBase=(rowsets,static_,sames)=>{const faults={},floor={},same={},cases={};
+ const C=rowsets.map(R=>{const cnt={};R.forEach(x=>{cnt[fkey(x)]=(cnt[fkey(x)]||0)+1;if(x.v!=='FAIL')return;const k=ckey(x),b=nb(x);const f=faults[k]=faults[k]||[b,b];f[0]=Math.min(f[0],b);f[1]=Math.max(f[1],b);(cases[k]=cases[k]||new Set()).add(x.name)});return cnt});
+ new Set([].concat(...C.map(c=>Object.keys(c)))).forEach(k=>{floor[k]=Math.min(...C.map(c=>c[k]||0))});/* floor = what EVERY LIVE run reached (absent in one run = 0) */
+ sames.forEach(L=>L.forEach(x=>{const k=x.kind+'|'+x.dev;same[k]=Math.max(same[k]||0,x.spread)}));
+ const cs={};for(const k in cases)cs[k]=[...cases[k]].sort();
+ return{note:'KIT SIZE GUARD r2 frozen LIVE faults: size-frame fault key -> [min,max] normalised body (±'+TOL+' px); tier-less kind -> LIVE band (±'+BAND*100+' %); floor = figures per kind x device every LIVE run reached; same = max two-scale spread per kind x device; cases = the LIVE cases of each fault (a new case at a frozen value is a WATCH line). B kit keeper only; may only shrink. '+new Date().toISOString().slice(0,10),faults,floor,same,cases:cs,static:[...new Set(static_)].sort()}};
+let B={};try{B=JSON.parse(fs.readFileSync(BASE,'utf8'))}catch(e){}
+const strict=!!process.env.KSG_STRICT,BF=B.faults||{},BFl=B.floor||{},BSm=B.same||{},BC=B.cases||{},bS=new Set(B.static||[]);const WATCH=[];
+J.forEach(x=>{if(x.v!=='FAIL'){x.bl='';return}const k=ckey(x),f=BF[k],b=nb(x);let ok=false;
+ if(f&&!strict)ok=x.tierJ?(b>=f[0]-TOL&&b<=f[1]+TOL):(b>=f[0]*(1-BAND)-TOL&&b<=f[1]*(1+BAND)+TOL);
+ x.bl=ok?'LIVE':(f?'NEW (out of the frozen '+f[0]+'–'+f[1]+(x.tierJ?' ±'+TOL:' ±'+BAND*100+'%')+')':'NEW');
+ if(ok&&x.tierJ&&BC[k]&&!BC[k].includes(x.name))WATCH.push(x.dev+' '+x.name+' '+x.kind+' '+x.tierJ+' '+x.body)});
+/* groups (table rows): kind | device | tier | frame size | verdict */
+const G={};J.forEach(x=>{const k=[x.kind,x.dev,x.tierJ||'—',x.ksz||'',x.v==='FAIL'?x.cause:'ok'].join('|');const o=G[k]=G[k]||{kind:x.kind,dev:x.dev,tier:x.tierJ||'—',ksz:x.ksz||'',exp:new Set(),meas:[],v:x.v,cause:x.cause,cases:new Set(),newc:new Set()};o.exp.add(x.expJ==null?'—':x.expJ);o.meas.push(x.body);o.cases.add(x.name);if(/^NEW/.test(x.bl))o.newc.add(x.name+' '+x.body+(x.bl.length>3?' '+x.bl.slice(4):''))});
+const GL=Object.values(G).map(o=>({kind:o.kind,dev:o.dev,tier:o.tier,ksz:o.ksz,exp:[...o.exp].sort((a,b)=>a-b).join('/'),min:Math.min(...o.meas),max:Math.max(...o.meas),n:o.meas.length,cases:[...o.cases].slice(0,6),ncases:o.cases.size,v:o.v,cause:o.cause,newc:[...o.newc]}))
  .sort((a,b)=>(a.v===b.v?0:a.v==='FAIL'?-1:1)||a.kind.localeCompare(b.kind)||a.dev.localeCompare(b.dev)||a.tier.localeCompare(b.tier));
-/* baseline (frozen LIVE faults) */
-let B={groups:[],static:[]};try{B=JSON.parse(fs.readFileSync(BASE,'utf8'))}catch(e){}
-const bG=new Set(B.groups||[]),bS=new Set(B.static||[]),bM=new Set(B.same||[]);const strict=!!process.env.KSG_STRICT;
-const newG=GL.filter(g=>g.v==='FAIL'&&(strict||!bG.has(g.key))),newS=SROWS.filter(r=>strict||!bS.has(r.key));
+const newRows=J.filter(x=>/^NEW/.test(x.bl));
+const newS=SROWS.filter(r=>strict||!bS.has(r.key));
+const newM=SAME.filter(x=>{const f=BSm[x.kind+'|'+x.dev];return strict||f==null||x.spread>f+TOL});
+/* coverage floor: a kind × device LIVE measured must be measured at least as often (fewer = the driver stopped reaching it = never a silent PASS) */
+const cnt={};J.forEach(x=>cnt[fkey(x)]=(cnt[fkey(x)]||0)+1);const low=Object.entries(BFl).filter(([k,n])=>(cnt[k]||0)<n).map(([k,n])=>k+' '+(cnt[k]||0)+' < floor '+n);
 const nFig=J.length,why=[];
-if(newG.length)why.push(newG.length+' FAIL group(s) not in the LIVE baseline');if(newS.length)why.push(newS.length+' typed figure size(s) not in the LIVE baseline');
-const newM=SAME.filter(x=>strict||!bM.has(x.kind+'|'+x.dev));/* a frame kind that ALREADY draws two scales on LIVE is frozen per kind + device (listed every run); a new kind is a FAIL */
-if(newM.length)why.push(newM.length+' frame(s) with two scales not in the LIVE baseline');if(!nFig)why.push('0 figures measured (the driver opened nothing: never a silent PASS)');
+if(newRows.length)why.push(newRows.length+' figure(s) off size and not a frozen LIVE fault');if(newS.length)why.push(newS.length+' typed figure size(s) not in the LIVE baseline');
+if(newM.length)why.push(newM.length+' frame(s) with two scales beyond LIVE');if(low.length)why.push('coverage below the LIVE floor: '+low.join(' · '));
+if(!nFig)why.push('0 figures measured (the driver opened nothing: never a silent PASS)');
 const bad=why.length>0;
 /* ---- report ---- */
-const md=[];md.push('# KIT SIZE GUARD — '+new Date().toISOString().slice(0,16)+'Z'+(MUT?' (MUTANT RUN)':''));md.push('');
+const md=[];md.push('# KIT SIZE GUARD r2 — '+new Date().toISOString().slice(0,16)+'Z'+(MUT?' (MUTANT RUN '+MUT+')':''));md.push('');
 md.push('url '+URL+' · drivers '+DRIVER+' · tolerance ±'+TOL+' px · figures measured '+nFig+' · static typed sizes '+SROWS.length);
 for(const vp in DRV)md.push('- driver '+vp+': rc '+DRV[vp].rc+', '+DRV[vp].s+' s, '+DRV[vp].count+(DRV[vp].cov?' · '+DRV[vp].cov:''));
+md.push('');md.push('Coverage (figures per kind × device, LIVE floor): '+Object.keys(Object.assign({},cnt,BFl)).sort().map(k=>k+' '+(cnt[k]||0)+(BFl[k]!=null?'/'+BFl[k]:'')).join(' · '));
 md.push('');md.push('| frame kind | device | tier | frame size | expected | measured (min–max, n) | verdict | cases (first) |');md.push('|---|---|---|---|---|---|---|---|');
-GL.forEach(g=>md.push(`| ${g.kind} | ${g.dev} | ${g.tier} | ${g.ksz} | ${g.exp} | ${g.min===g.max?g.min:g.min+'–'+g.max} (${g.n}) | ${g.v==='PASS'?'PASS':'FAIL '+g.cause+(bG.has(g.key)&&!strict?' (LIVE baseline)':' **NEW**')} | ${g.cases.join(', ')}${g.ncases>6?' +'+(g.ncases-6):''} |`));
+GL.forEach(g=>md.push(`| ${g.kind} | ${g.dev} | ${g.tier} | ${g.ksz} | ${g.exp} | ${g.min===g.max?g.min:g.min+'–'+g.max} (${g.n}) | ${g.v==='PASS'?'PASS':'FAIL '+g.cause+(g.newc.length?' **NEW: '+g.newc.slice(0,4).join(', ')+'**':' (LIVE baseline)')} | ${g.cases.join(', ')}${g.ncases>6?' +'+(g.ncases-6):''} |`));
 md.push('');md.push('Unmeasured figures (picture not loaded in 20 s / measure error): '+UNM.length+(UNM.length?' · '+UNM.slice(0,8).map(x=>x.dev+' '+x.name+' '+(x.src||x.err||'')).join(' · '):''));
-md.push('');md.push('## Two people in one frame (same scale, ±'+TOL+')');if(!SAME.length)md.push('none');else SAME.forEach(s=>md.push(`- ${s.dev} ${s.kind} ${s.name}: spread ${s.spread} px · ${s.who}${bM.has(s.kind+'|'+s.dev)&&!strict?' (LIVE baseline)':' **NEW**'}`));
+md.push('');md.push('WATCH (a frozen LIVE fault value in a case LIVE did not reach in its baseline runs — the same kit fault, listed, not failed): '+(WATCH.length?WATCH.slice(0,12).join(' · '):'none'));
+md.push('');md.push('## Two people in one frame (same scale, ±'+TOL+')');if(!SAME.length)md.push('none');else SAME.forEach(s=>md.push(`- ${s.dev} ${s.kind} ${s.name}: spread ${s.spread} px · ${s.who}${newM.includes(s)?' **NEW**':' (LIVE baseline)'}`));
 md.push('');md.push('## Static: figure sizes typed outside KIT_SIZE');if(!SROWS.length)md.push('none');else SROWS.forEach(r=>md.push(`- ${r.file}:${r.line} \`${r.sel}\` ${r.prop}: ${r.val}${bS.has(r.key)&&!strict?' (LIVE baseline)':' **NEW**'}`));
-md.push('');md.push('VERDICT: '+(bad?'KIT SIZE GUARD FAIL · '+why.join(' · '):'KIT SIZE GUARD PASS (no NEW size fault; LIVE baseline faults still listed: '+GL.filter(g=>g.v==='FAIL').length+' group(s), '+SROWS.length+' typed)'));
+const PASSL='KIT SIZE GUARD PASS (no NEW size fault; LIVE baseline faults still listed: '+J.filter(x=>x.v==='FAIL').length+' figure(s), '+SROWS.length+' typed)';
+md.push('');md.push('VERDICT: '+(bad?'KIT SIZE GUARD FAIL · '+why.join(' · '):PASSL));
 fs.writeFileSync(path.join(OUTD,'kit-size-guard.md'),md.join('\n')+'\n');
-fs.writeFileSync(path.join(OUTD,'kit-size-guard.json'),JSON.stringify({url:URL,driver:DRV,groups:GL,same:SAME,static:SROWS,rows:J,baselineKeys:{groups:GL.filter(g=>g.v==='FAIL').map(g=>g.key),static:SROWS.map(r=>r.key)}},null,1));
-if(process.env.KSG_UPDATE_BASE){fs.writeFileSync(BASE,JSON.stringify({note:'KIT SIZE GUARD frozen LIVE faults (B kit keeper only; may only shrink). '+new Date().toISOString().slice(0,10),groups:GL.filter(g=>g.v==='FAIL').map(g=>g.key).sort(),static:SROWS.map(r=>r.key).sort(),same:[...new Set(SAME.map(x=>x.kind+'|'+x.dev))].sort()},null,1)+'\n');console.log('baseline written',BASE)}
-console.log(md.filter(l=>/^\| (?!---|frame kind)/.test(l)&&/FAIL/.test(l)).slice(0,40).join('\n'));
-console.log((bad?'KIT SIZE GUARD FAIL · '+why.join(' · '):'KIT SIZE GUARD PASS (no NEW size fault; LIVE baseline faults still listed: '+GL.filter(g=>g.v==='FAIL').length+' group(s), '+SROWS.length+' typed)')+' · figures '+nFig+' (unmeasured '+UNM.length+') · groups '+GL.length+' (FAIL '+GL.filter(g=>g.v==='FAIL').length+') · static '+SROWS.length);
+fs.writeFileSync(path.join(OUTD,'kit-size-guard.json'),JSON.stringify({url:URL,driver:DRV,groups:GL,same:SAME,static:SROWS,rows:J,unmeasured:UNM.length},null,1));
+/* KSG_MAKE_BASE=dir1,dir2,… : write the baseline from several LIVE runs (their kit-size-guard.json) — B kit keeper only */
+if(process.env.KSG_MAKE_BASE){const D=process.env.KSG_MAKE_BASE.split(',').map(d=>JSON.parse(fs.readFileSync(path.join(d,'kit-size-guard.json'),'utf8')));
+ fs.writeFileSync(BASE,JSON.stringify(mkBase(D.map(d=>d.rows),[].concat(...D.map(d=>d.static.map(r=>r.key))),D.map(d=>d.same)),null,1)+'\n');console.log('baseline written',BASE,'from',D.length,'runs')}
+console.log(md.filter(l=>/\*\*NEW/.test(l)).slice(0,30).join('\n'));
+console.log((bad?'KIT SIZE GUARD FAIL · '+why.join(' · '):PASSL)+' · figures '+nFig+' (unmeasured '+UNM.length+') · groups '+GL.length+' · static '+SROWS.length);
 process.exit(bad&&!process.env.REPORT_ONLY?1:0)})();

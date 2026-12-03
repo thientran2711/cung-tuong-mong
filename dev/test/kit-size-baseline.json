@@ -1,16 +1,138 @@
 {
- "note": "KIT SIZE GUARD frozen LIVE 8424b65f faults (union of 2 seeded runs, KSG_SEED 7; B kit keeper only; may only shrink). 2026-12-03",
- "groups": [
-  "focus (kitFocus)|1180x820|\u2014||no KIT_SIZE tier",
-  "focus (kitFocus)|755x1000|\u2014||no KIT_SIZE tier",
-  "kitStage (.kstage)|1180x820|\u2014|XL|no KIT_SIZE tier",
-  "kitStage (.kstage)|755x1000|\u2014|NL|no KIT_SIZE tier",
-  "ring (kitRing)|1180x820|\u2014||no KIT_SIZE tier",
-  "ring (kitRing)|755x1000|\u2014||no KIT_SIZE tier",
-  "size frame (.kszf)|1180x820|XL3|XL|shrunk@120",
-  "size frame (.kszf)|755x1000|NL3|NL|shrunk@60",
-  "size frame (.kszf)|755x1000|XL3|XL|shrunk@120"
- ],
+ "note": "KIT SIZE GUARD r2 frozen LIVE faults: size-frame fault key -> [min,max] normalised body (±2 px); tier-less kind -> LIVE band (±6 %); floor = figures per kind x device every LIVE run reached; same = max two-scale spread per kind x device; cases = the LIVE cases of each fault (a new case at a frozen value is a WATCH line). B kit keeper only; may only shrink. 2026-12-03",
+ "faults": {
+  "ring (kitRing)|755x1000": [
+   233.7,
+   536.1
+  ],
+  "size frame (.kszf)|1180x820|XL3|XL|shrunk": [
+   117.9,
+   117.9
+  ],
+  "ring (kitRing)|1180x820": [
+   184.6,
+   424.1
+  ],
+  "kitStage (.kstage)|1180x820": [
+   505,
+   527.8
+  ],
+  "focus (kitFocus)|755x1000": [
+   531.3,
+   542.5
+  ],
+  "focus (kitFocus)|1180x820": [
+   412.4,
+   419.3
+  ],
+  "kitStage (.kstage)|755x1000": [
+   631.2,
+   668.7
+  ],
+  "size frame (.kszf)|755x1000|XL3|XL|shrunk": [
+   117.9,
+   117.9
+  ],
+  "size frame (.kszf)|755x1000|NL3|NL|shrunk": [
+   60,
+   61.8
+  ],
+  "event stage (.kesdlg)|755x1000": [
+   384.1,
+   384.1
+  ]
+ },
+ "floor": {
+  "ring (kitRing)|755x1000": 51,
+  "size frame (.kszf)|1180x820": 4,
+  "ring (kitRing)|1180x820": 47,
+  "kitStage (.kstage)|1180x820": 0,
+  "focus (kitFocus)|755x1000": 1,
+  "focus (kitFocus)|1180x820": 1,
+  "kitStage (.kstage)|755x1000": 0,
+  "size frame (.kszf)|755x1000": 0,
+  "event stage (.kesdlg)|755x1000": 0
+ },
+ "same": {
+  "kitStage (.kstage)|1180x820": 13,
+  "kitStage (.kstage)|755x1000": 22
+ },
+ "cases": {
+  "ring (kitRing)|755x1000": [
+   "PEND:evpick",
+   "PEND:itarget",
+   "PEND:j7c",
+   "PEND:plantsv",
+   "SRV:evpick",
+   "SRV:itarget",
+   "SRV:plantsv"
+  ],
+  "size frame (.kszf)|1180x820|XL3|XL|shrunk": [
+   "PEND:giftpick",
+   "PEND:j7c",
+   "PEND:night1",
+   "PEND:plantpick",
+   "PEND:pmLad",
+   "PEND:selxD",
+   "PEND:tsgiftpick",
+   "PEND:tshelp",
+   "PEND:vlout",
+   "PEND:vnight",
+   "SRV:giftpick",
+   "SRV:night1",
+   "SRV:plantpick",
+   "SRV:shop"
+  ],
+  "ring (kitRing)|1180x820": [
+   "PEND:evpick",
+   "PEND:itarget",
+   "PEND:j7c",
+   "PEND:plantsv",
+   "SRV:evpick",
+   "SRV:itarget",
+   "SRV:plantsv"
+  ],
+  "kitStage (.kstage)|1180x820": [
+   "PEND:adStroll",
+   "PEND:cmTt",
+   "PEND:thbirthday",
+   "SRV:thbirthday"
+  ],
+  "focus (kitFocus)|755x1000": [
+   "shot:focus-755x1000-0"
+  ],
+  "focus (kitFocus)|1180x820": [
+   "shot:focus-1180x820-0"
+  ],
+  "kitStage (.kstage)|755x1000": [
+   "PEND:cmTd",
+   "PEND:cmTt",
+   "PEND:thbirthday",
+   "SRV:thbirthday"
+  ],
+  "size frame (.kszf)|755x1000|XL3|XL|shrunk": [
+   "PEND:j7c",
+   "PEND:night1",
+   "PEND:selxD",
+   "PEND:tsgiftpick",
+   "PEND:tshelp",
+   "PEND:tsmend",
+   "PEND:vlget",
+   "PEND:vlnvp",
+   "PEND:vnight",
+   "SRV:giftpick",
+   "SRV:night1",
+   "SRV:plantpick",
+   "SRV:shop"
+  ],
+  "size frame (.kszf)|755x1000|NL3|NL|shrunk": [
+   "PEND:pmLad",
+   "PEND:vlout"
+  ],
+  "event stage (.kesdlg)|755x1000": [
+   "PEND:shop"
+  ]
+ },
  "static": [
   "j79.js|.kgfig|min-height|240px",
   "j79.js|.modal.kpscene.kpfig>img.kidfig2|width|42vw",
@@ -18,9 +140,5 @@
   "jpromo.js|.kprev-fig|min-height|180px",
   "jtoil.js|.kdpk-fig .kesfi>.kesimg|max-height|calc(min(calc(52*var(--kvh,1dvh)),460px)*var(--kfr,1))",
   "jtoil.js|.kdpk-fig|min-height|min(420px,calc(52*var(--kvh,1dvh)))"
- ],
- "same": [
-  "kitStage (.kstage)|1180x820",
-  "kitStage (.kstage)|755x1000"
  ]
 }
