@@ -13,7 +13,13 @@ function eq(a, b) {
 }
 /* numbers that are states/indices, not amounts: never add deltas, host wins when both changed */
 const NOADD = new Set(["mood", "rank", "buoi", "tuan", "month", "year", "turn", "age", "era", "face", "hue", "fid", "fc", "fk", "id", "sid", "rid", "week",
-  "life", "step", "done", "pal", "used", "lastPromo", "vacSince", "pregWk", "preg", "srk", "pid", "v", "seatBan", "until", "at", "wx"]);
+  "life", "step", "done", "pal", "used", "lastPromo", "vacSince", "pregWk", "preg", "srk", "pid", "v", "seatBan", "until", "at", "wx",
+  /* B-COOP-N14-4 (pace side-state, laws 4 / 6 / 11): the pacing STAMPS (day of the last cause) and fraction CARRIES of the jealousy / dislike / oán
+     pace (j1 ghenUp v.gUc / pgUp v.pUc, joanpace v.gLw / v.pLw / x.agw{who: day}, j28 v.gcc / v.pcc / p.occ{who}, joanpace h.agc{who}) are states,
+     not amounts: two seats moving one in the same week summed to a day neither saw (gLw 10 → 14 / 13 = 17) or a carry ≥ 1 (gUc .2 → .5 / .7 = 1) */
+  "gLw", "pLw", "gUc", "pUc", "gcc", "pcc", "agw", "agc", "occ"]);
+/* a map of such states keyed by person (agw / agc / occ): its entries take the map's rule */
+const NOADDM = new Set(["agw", "agc", "occ"]);
 /* coop-room-faces (Foreman D #16, MAIN 95): the face registries are SETS ("never hand this face out again"), not values: when both seats
    added to one, the host's list was taken whole and the guest's new faces were lost, so the host drew them again (mama:k01 / maid:m14 worn by
    two people). Union, de-duplicated, host-canon: host list first (its removals stand: figGC frees, figThPick re-roll), then every entry the
@@ -41,7 +47,7 @@ function m3(base, a, b, inP, key) {
     const bs = isObj(base) ? base : {}; const out = {};
     const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
     for (const k of keys) {
-      const v = m3(bs[k], a[k], b[k], inP || k === "P", k);
+      const v = m3(bs[k], a[k], b[k], inP || k === "P", NOADDM.has(key) ? key : k);
       if (v !== undefined) out[k] = v;
     }
     return out;
