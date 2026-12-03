@@ -7,6 +7,7 @@
    Checks: 1 the card is on screen (#modal shown, «Việc chủ sai»); 2 control: a tick that queues nothing opens nothing; 3 a card already on screen
    stays (no repaint over it); 4 family scan: every step wrapper (nextBuoi / spend / endTurn) whose after-step code can queue a card goes through
    ptTick (the one painted door). FAILS on LIVE 8424b65f (1).
+   5 (B-COOP-N14-5): the co-op held week end paints a card left in Q (coopQPaint; a scene keeps it waiting). FAILS on LIVE c1d9d1bd (1, 5).
    usage: node dev/test/queued-paint.js   (env QC_WT = worktree; ~20 s) */
 const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
 const ROOT=path.resolve(process.env.QC_WT||path.join(__dirname,'../..'));const {serve,BASE}=require('./coop-serve.js');
@@ -32,10 +33,17 @@ const r=await p.evaluate(()=>{window.__nlInner=1;document.getElementById('title'
  o.one={Q:Q.map(m=>m.t),hid:M.hidden,mt:mt()};
  /* 3. a card already on screen: a later tick that queues one more never paints over it */
  const top=Q[0];S.srv.err=Object.assign({b:2},srvErrPick());S.ordQ=[];ptErrFrame();PTIME.tick();o.three={same:Q[0]===top,hid:M.hidden,mt:mt(),n:Q.length};
+ /* 5. (B-COOP-N14-5, the whole family) the co-op held week end paints a card left in Q that nobody painted — any door, not only ptTick */
+ {const on0=COOPW.on,p0=COOPW.pend;COOPW.on=true;COOPW.pend=true;try{clr();Q.push({t:'Việc chủ sai',h:'thử',opts:[{t:'Vâng',f:()=>{}}]});
+   document.body.classList.add('kscn-on');window.coopQPaint();o.fiveScene={hid:M.hidden};document.body.classList.remove('kscn-on');
+   window.coopQPaint();o.five={hid:M.hidden,mt:mt(),body:document.body.className,dlg:typeof kitDialogOpen==='function'&&kitDialogOpen(),dl:[...document.querySelectorAll('[role=dialog]')].filter(d=>d.getClientRects().length).map(d=>d.id||d.className).join('|')}}finally{COOPW.on=on0;COOPW.pend=p0}}
  return o});
 ok(r.srv,'setup: a cung nữ life with a master (srvInit)',r);
 ok(r.ctl.Q===0&&r.ctl.hid,'control: a tick that queues nothing opens nothing',r.ctl);
 ok(r.frame&&r.one.Q[0]==='Việc chủ sai'&&!r.one.hid&&r.one.mt==='Việc chủ sai','the errand card the after-step tick queued is ON SCREEN (co-op switch on)',r.one);
 ok(r.three.same&&!r.three.hid,'a card already on screen stays the top card (no repaint over it)',r.three);
+ok(r.fiveScene.hid,'held week end: a scene on screen → the card waits (showModal gates kept)',r.fiveScene);
+ok(!r.five.hid&&r.five.mt==='Việc chủ sai','held week end: a card in Q that nobody painted is painted by the wait itself (any door)',r.five);
+{const s=fs.readFileSync(path.join(ROOT,'dev/build/jcoopworld.js'),'utf8');const m=s.match(/function tryEnd\(\)\{[\s\S]*?\nfunction soonEnd/);ok(!!m&&/qPaint\(\)/.test(m[0]),'family: the co-op wait (tryEnd: week end / next buổi / wantB) goes through qPaint')}
 ok(!errs.length,'no page errors',errs.slice(0,3));
 console.log((fail?'FAIL':'PASS')+' queued-paint '+pass+'/'+(pass+fail));await b.close();process.exit(fail?1:0)})().catch(e=>{console.log('FAIL '+e.message);process.exit(1)});

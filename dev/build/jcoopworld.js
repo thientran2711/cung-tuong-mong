@@ -883,7 +883,18 @@ COOP.on("act",onAct);COOP.on("res",onRes);COOP.on("actr",onActr);
 /* my acts on her not yet acknowledged (10 s at most: she may have dropped; the freeze covers that) */
 function resWait(){const n=Date.now();for(const id in CW.rpend)if(n-CW.rpend[id]>10000)delete CW.rpend[id];return Object.keys(CW.rpend).length>0}
 let tryT=0;function tryEnd(){tryT=0;if(CW.on&&CW.pend&&resWait()){tryT=setTimeout(tryEnd,400);return}if(CW.on&&CW.pendBuoi&&S&&!Q.length&&!S.mg){onBuoi(CW.pendBuoi);return}
- if(CW.on&&CW.wantB&&S){if(CW.wantB!==bkey()||S.dead||CW.bend||CW.pend||nReady())CW.wantB=null;else if(!Q.length&&!S.mg&&!whereWait()&&!waiting()&&!frozen()&&CW.base){T("wantB go "+CW.wantB);CW.wantB=null;nextBuoi();return}}nCheck();if(CW.on&&S&&CW.pend&&!Q.length&&!S.mg&&!S.dead&&!frozen())sendEnd();else if(CW.on&&S&&CW.pend){/* debug: name the gate a held week end waits on (once per change) */const g="endHold "+(Q.length?"Q"+Q.length:"")+(S.mg?"mg":"")+(S.dead?"dead":"")+(frozen()?"frozen":"");if(CW.endHoldT!==g){CW.endHoldT=g;T(g)}}}
+ if(CW.on&&CW.wantB&&S){if(CW.wantB!==bkey()||S.dead||CW.bend||CW.pend||nReady())CW.wantB=null;else if(!Q.length&&!S.mg&&!whereWait()&&!waiting()&&!frozen()&&CW.base){T("wantB go "+CW.wantB);CW.wantB=null;nextBuoi();return}}nCheck();if(CW.on&&S&&CW.pend&&!Q.length&&!S.mg&&!S.dead&&!frozen())sendEnd();else if(CW.on&&S&&CW.pend){/* debug: name the gate a held week end waits on (once per change) */const g="endHold "+(Q.length?"Q"+Q.length:"")+(S.mg?"mg":"")+(S.dead?"dead":"")+(frozen()?"frozen":"");if(CW.endHoldT!==g){CW.endHoldT=g;T(g)}}
+ if(CW.on&&S&&(CW.pend||CW.pendBuoi||CW.wantB)&&Q.length)qPaint()}
+/* B-COOP-N14-5 (coop-e2e fix run 1: HOST «endHold Q2 → Q4», Q[0] «Việc chủ sai», #modal hidden, after cyFree → flip; laws 6 / 11, the whole
+   family of B-COOP-N14-4's ptTick door): the week end / next buổi waits for an EMPTY Q, so a card left in Q that nobody painted (a gate of
+   showModal held it — night choice, scene, stage — and the gate lifted with no repaint; or any door that pushes into Q after the paint) stalls
+   BOTH seats for ever. The wait itself now paints it: Q has a card, #modal is hidden, no dialog / scene / game is open → showModal() (its own
+   gates still decide). One try per top card per BAL.coopTm.qPaintMs; a gate that lifts later is caught by the held-end beat (2.5 s, below). */
+window.coopQPaint=()=>qPaint();
+function qPaint(){try{if(!CW.on||!S||S.dead||S.mg||!Array.isArray(Q)||!Q.length)return;const M=document.getElementById("modal");if(!M||!M.hidden)return;
+ const B=document.body;if(B&&B.classList.contains("kscn-on"))return;/* not body.kdlg-on: it lags one frame (rAF) behind; kitDialogOpen() is the live answer */if(typeof kitDialogOpen==="function"&&kitDialogOpen())return;
+ const ms=BAL.coopTm.qPaintMs,n=Date.now();if(CW.qpTop===Q[0]&&n-CW.qpAt<ms)return
+ CW.qpTop=Q[0];CW.qpAt=n;CW.qpN=(CW.qpN||0)+1;T("qPaint Q"+Q.length);showModal()}catch(e){console.error("qPaint",e)}}
 function soonEnd(){if(CW.on&&(CW.pend||CW.pendBuoi||CW.wantB||CW.ngoW===wk()||CW.nrdy===wk())&&!tryT)tryT=setTimeout(tryEnd,0)}
 
 /* ---------- receiving ---------- */
