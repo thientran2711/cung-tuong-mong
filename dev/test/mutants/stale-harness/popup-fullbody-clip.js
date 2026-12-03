@@ -1,0 +1,2 @@
+/* MUTANT (review/test-stale-harness): every person figure column of a dialog squeezed to 40 px tall (figure clipped by its frame) — evaluated in the page by PO_MUTANT=<this file>; popup-fullbody MUST go RED. Never shipped in the game. */
+(()=>{const s=document.createElement("style");s.textContent="#modal .k3body > .kszfig,#modal .kpsubj.kes{max-height:40px !important;overflow:hidden !important}";document.head.appendChild(s)})();

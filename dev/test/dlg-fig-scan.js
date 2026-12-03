@@ -6,7 +6,7 @@
 const {chromium}=require('./lib/dlgs-off').pw('off');/* cards / screens: side-line dialogue scenes off */const PO=require('./lib/pend-open');const fs=require('fs');
 const [,,URL,OUT]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
 (async()=>{const px=process.env.HTTPS_PROXY;const b=await chromium.launch(px?{proxy:{server:px,bypass:'127.0.0.1,localhost'}}:{});
- const ctx=await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block',reducedMotion:'reduce',ignoreHTTPSErrors:true});
+ const [VW,VH]=(process.env.VP||'1180x820').split('x').map(Number);/* VP=WxH: law 12 two devices (Fold 755x1000, iPad 1180x820 default) */const ctx=await b.newContext({viewport:{width:VW,height:VH},hasTouch:VW<1100,isMobile:VW<1100,serviceWorkers:'block',reducedMotion:'reduce',ignoreHTTPSErrors:true});
  const p=await ctx.newPage();p.setDefaultTimeout(240000);const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
  await p.goto(URL,{waitUntil:'domcontentloaded'});
  const bt=await PO.boot(p,{timeout:240000});if(!bt||!bt.ok){console.log('BOOT FAIL '+JSON.stringify(bt));process.exit(1)}/* lib/pend-open: sync life, no Luân hồi card in the way */
@@ -48,6 +48,7 @@ const [,,URL,OUT]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
     const mine=L.filter(im=>want&&(im.getAttribute('src')||'').split('/').pop()===want);return{L,mine,where}};
    for(let t=0;t<(window.__DFSW||48);t++){const f=find();if(f.mine.length&&f.mine.every(im=>im.complete&&im.naturalWidth>0))return{dlg:'ok',via:f.where(f.mine[0])};if(M.hidden)return{dlg:'hidden'};await W(250)}
    const f=find();if(f.mine.length)return{dlg:'ok(slow CDN)',via:f.where(f.mine[0])};
+   const d0=M.querySelector('.dlg');if(d0&&d0.dataset.pres==='one'){const pi=d0.querySelector('.k3mpor img.kpor');if(pi&&pi.complete&&pi.naturalWidth>0)return{dlg:'ok',via:'s-one portrait'}}/* KIT §84 size S = presentation «one»: the person is the rank-framed portrait pcPort, not a figure */
    const col=!!M.querySelector('#mb .kpsubj.kes,#mb .k3body > .kszfig');return{dlg:col?'EMPTY-FRAME(figure column without her picture) want '+want:'no-figure (none of column / v3 / stage shows her) want '+want}},it.i).catch(e=>({dlg:'ERR '+e.message.slice(0,80)}));
   Object.assign(res[it.i],r);await PO.reset(p)}
  const tab={};res.forEach(r=>{const k=r.grp+' | '+r.state+' | '+r.dlg;tab[k]=(tab[k]||0)+1});

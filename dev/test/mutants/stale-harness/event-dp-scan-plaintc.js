@@ -1,0 +1,2 @@
+/* MUTANT (review/test-stale-harness): every opened dialog gets a plain «thiện cảm» sentence in a bare <div> (outside any kit row) — evaluated in the page by PO_MUTANT=<this file>; event-dp-scan MUST go RED. Never shipped in the game. */
+(()=>{const s0=showModal;showModal=function(){const r=s0.apply(this,arguments);const mb=document.querySelector('#modal:not([hidden]) #mb');if(mb&&!mb.querySelector('.mutx')){const d=document.createElement('div');d.className='mutx';d.textContent='Nàng có thiện cảm với ngươi.';mb.appendChild(d)}return r};window.showModal=showModal})();

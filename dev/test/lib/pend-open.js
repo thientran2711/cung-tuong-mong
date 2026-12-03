@@ -12,7 +12,7 @@
      await reset(p)              fixture reset between probes: Q emptied, #modal hidden, item card closed, dawn closed
      await shown(p, ms)          wait until #modal is visible with a .dlg and its pictures are decided (default 9 s) → true / false (never a fixed sleep)
      await openFn(p, fn, arg, o) run fn(arg) in the page (pushes to Q), showModal(), wait → 'shown' | 'held' | 'dropped'   (o.must: mark Q cards must=1, o.ms: wait)
-     await pendOpen(p, id, o)    PEND[id] through the variants [{v,ix},{ix},{v},{}] → {st:'shown'|'held'|'dropped', id, pp}   (o.ms, o.must)
+     await pendOpen(p, id, o)    PEND[id] through the variants [{v,ix},{ix},{v},{}] → {st:'shown'|'held'|'dropped', id, pp}   (o.ms, o.must, o.person = only builders that carry a person: who / stage / who2)
      await pendIds(p)            Object.keys(PEND)
      new Cov(label)              .add(st, name) per card; .line() = «COVERAGE <label>: shown N / held M / n/a K» ; .ok() = shown>0 && held==0
      cov.exit(extra)             prints the line (+ held names), returns the process exit code (1 on COVERAGE FAIL)
@@ -51,9 +51,9 @@ async function pendIds(p){return p.evaluate(()=>Object.keys(PEND))}
 
 /* PEND[id] through the parameter variants every census uses; 'dropped' only when the builder returns nothing / the card never reaches Q */
 async function pendOpen(p,id,o){o=o||{};
- const pre=await p.evaluate(id=>{const R=typeof liveRivals==='function'?liveRivals(true):[];const v=R[0];const iix=(S.inv||[]).findIndex(e=>e&&e.k==='tramngoc');
-  const out=[];for(const pp of [{v:v&&v.id,ix:iix},{ix:iix},{v:v&&v.id},{}]){let d=null;try{d=PEND[id](Object.assign({},pp))}catch(e){d=null}if(!d||!(d.o||d.t))continue;out.push(pp)}return out},id).catch(()=>[]);
- if(!pre.length)return {st:'dropped',id,why:'PEND builder returned nothing'};
+ const pre=await p.evaluate(([id,person])=>{const R=typeof liveRivals==='function'?liveRivals(true):[];const v=R[0];const iix=(S.inv||[]).findIndex(e=>e&&e.k==='tramngoc');
+  const out=[];for(const pp of [{v:v&&v.id,ix:iix},{ix:iix},{v:v&&v.id},{}]){let d=null;try{d=PEND[id](Object.assign({},pp))}catch(e){d=null}if(!d||!(d.o||d.t))continue;if(person&&!(d.who||d.stage||d.who2))continue;out.push(pp)}return out},[id,!!o.person]).catch(()=>[]);
+ if(!pre.length)return {st:'dropped',id,why:o.person?'PEND builder returned nothing / no person':'PEND builder returned nothing'};
  for(const pp of pre){const r=await p.evaluate(`(async(id,pp)=>{try{Q.length=0;document.getElementById('modal').hidden=true;pushDil(mkP(id,pp),id);${o.must?'Q.forEach(m=>{if(m&&m.must==null)m.must=1});':''}showModal();return Q.length}catch(e){return 'ERR '+String(e.message).slice(0,100)}})(${JSON.stringify(id)},${JSON.stringify(pp)})`).catch(e=>'ERR '+e.message.slice(0,100));
   if(typeof r==='number'&&r>0){return {st:(await shown(p,o.ms))?'shown':'held',id,pp}}}
  return {st:'dropped',id,why:'card never reached Q'}}
