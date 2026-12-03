@@ -99,10 +99,11 @@ function pvOan(t,n,lab,own){if(n<0)return lab?`${lab} ${balSg(Math.round(n))}`:`
    BAL.oanPace.day is peeked too (opUpSee), as opStep cuts it (a nết ×2.1 rise of 8 = 16.8 lands 16 on a fresh day). */
 /* relAdd's own oán (j9: a fall → oán ×BAL.relOan.hurt, a rise → bớt ×mend) — law 4: the BAL keys, never typed .6 / .3 */
 /* NB-b: oán over several cases (tiers / win-or-caught): L = [[chunk, chunk…] per case] — each chunk is one oanAdd (× nết slight, rounded), no target → every nết */
-function pvOanSet(t,L,lab){const [a,b]=t&&t!==S?aaMulRange(t,"slight"):aaAnyRange("slight");const w=t&&t!==S?t:null;/* D-FACE-PACE: a case = its chunks (each one oanAdd) landed in a row by the live step (opSeeSeq), then spG once */
- const s=(c,f)=>{const R=c.filter(n=>n>0).map(n=>Math.round(n*f));const tot=w&&typeof opSeeSeq==="function"?opSeeSeq(w,S,R,"opz",BAL.oanPace,0):R.reduce((z,n)=>z+n,0);return tot?spSee("oan",tot,w,0,1):0};const V=L.map(c=>s(c,a)).concat(L.map(c=>s(c,b)));const r={a:Math.round(Math.min(...V)),b:Math.round(Math.max(...V))};return aaSay(lab||KIT_REL.oan,r)}
-/* Tát (jface): thiện cảm both ways B.rel[sev], her oán = relAdd ×hurt + B.oan[sev]; tier 1..3 is chosen in the slap game → the range over the tiers */
-function tatRelTxt(t){const B=BAL.slap,k=BAL.relOan.hurt,S3=[1,2,3];const R=S3.map(s=>B.rel[s]);return `${aaSay(KIT_REL.aff,{a:Math.max(...R),b:Math.min(...R)})}, ${pvOanSet(t,S3.map(s=>[-B.rel[s]*k,B.oan[s]||0]),"nàng oán ngươi")}`}
+function pvOanSet(t,L,lab){const [a,b]=t&&t!==S?aaMulRange(t,"slight"):aaAnyRange("slight");const w=t&&t!==S?t:null;/* D-FACE-PACE-2 (RV-D-45 1): each chunk is one oanAdd, × nết UNROUNDED (j28 persF), then the live chain chunk by chunk (spSeeRel: fold + day cap, then spG with the carry and the value moving on) */
+ const s=(c,f)=>spSeeRel("oan",c.filter(n=>n>0).map(n=>n*f),w);const V=L.map(c=>s(c,a)).concat(L.map(c=>s(c,b)));const r={a:Math.round(Math.min(...V)),b:Math.round(Math.max(...V))};return aaSay(lab||KIT_REL.oan,r)}
+/* Tát (jface): relAdd(her, t, B.rel[sev]) + oanAdd(t, her, B.oan[sev]); tier 1..3 is chosen in the slap game → the range over the tiers.
+   D-FACE-PACE-2 (RV-D-45 2): t's thiện cảm fall is the real affAdd chain (affPreview: ghét fold + day cap + stat-pace), not the raw BAL.slap.rel */
+function tatRelTxt(t){const B=BAL.slap,k=BAL.relOan.hurt,S3=[1,2,3];const R=S3.map(s=>t&&t!==S&&typeof affPreview==="function"?affPreview(t,S,B.rel[s]):B.rel[s]);return `${aaSay(KIT_REL.aff,{a:Math.max(...R),b:Math.min(...R)})}, ${pvOanSet(t,S3.map(s=>[-B.rel[s]*k,B.oan[s]||0]),"nàng oán ngươi")}`}
 function pvRel(t,n){const k=BAL.relOan;return n<0?`${pvQuy(t,n)}, ${pvOan(t,-n*k.hurt)}`:`${pvQuy(t,n)}, ${pvOan(t,-n*k.mend)}`}
 
 /* caught by the target's people (j8 caught): evA 2 + relAdd(−10) */

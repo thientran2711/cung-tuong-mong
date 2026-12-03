@@ -39,9 +39,11 @@ let OP_OWN=0;function opOwn(f){OP_OWN++;try{return f()}finally{OP_OWN--}}
 function opCalc(e,s,own,P){const add=Math.max(0,own?s:s-e[3]);return Math.min(add,Math.max(0,P.day-e[1]))}
 /* the read-only entry as opStep would find it (stale day → fresh; another buổi → no fold) */
 function opEntry(x,y,st){const k=opKey(y);if(k==null)return null;const [w,b]=opNow();const z=x[st]&&typeof x[st]==="object"?x[st]:{};const e=Array.isArray(z[k])&&z[k][0]>=w?z[k].slice():[w,0,b,0];if(e[2]!==b){e[2]=b;e[3]=0}return e}
-/* preview of one or several causes in a row (each one oanAdd / affAdd fall), as opStep would land them now; returns the total that lands */
-function opSeeSeq(x,y,L,st,P,own){try{if(!opOn()||!x||typeof x!=="object")return L.reduce((a,n)=>a+(n>0?n:0),0);const e=opEntry(x,y,st);if(!e)return L.reduce((a,n)=>a+(n>0?n:0),0);let t=0;
- for(const n of L){if(!(n>0))continue;const s=P.band?opBand(n,P.band):n;const add=opCalc(e,s,own,P);if(!own)e[3]=Math.round((e[3]+add)*100)/100;e[1]=Math.round((e[1]+add)*100)/100;t+=add}return t}catch(err){return L.reduce((a,n)=>a+(n>0?n:0),0)}}
+/* preview of one or several causes in a row (each one oanAdd / affAdd fall), as opStep would land them now: opSeeEach = what each cause lands
+   (a cause <= 0 passes through, as opUp / opDn skip it), opSeeSeq = the total of the positive ones */
+function opSeeEach(x,y,L,st,P,own){try{const e=opOn()&&x&&typeof x==="object"?opEntry(x,y,st):null;if(!e)return L.slice();
+ return L.map(n=>{if(!(n>0))return n;const s=P.band?opBand(n,P.band):n;const add=opCalc(e,s,own,P);if(!own)e[3]=Math.round((e[3]+add)*100)/100;e[1]=Math.round((e[1]+add)*100)/100;return add})}catch(err){return L.slice()}}
+function opSeeSeq(x,y,L,st,P,own){return opSeeEach(x,y,L,st,P,own).reduce((a,n)=>a+(n>0?n:0),0)}
 function opSee(x,y,n,st,P,own){return n>0?opSeeSeq(x,y,[n],st,P,own):n}
 function opStep(x,y,n,st,P){if(!opOn()||!(n>0)||!x||typeof x!=="object")return n;try{const k=opKey(y);if(k==null)return n;
  const [w,b]=opNow();const z=x[st]=x[st]&&typeof x[st]==="object"?x[st]:{};

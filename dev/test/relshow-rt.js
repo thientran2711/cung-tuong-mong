@@ -23,7 +23,10 @@ const GAME=process.argv[2]||path.join(__dirname,'..','index.html');
   if(L.length>=2){const [v,w]=L;const g0=v.ghen||0,o0=oan(v,w);const d=ghenUp(v,10,"thử",w);const g1=v.ghen||0,o1=oan(v,w);
    out.ghen.push(`NPC-caused: ghen of her ${g0}→${g1} (want same), oán ${v.name}→${w.name} ${o0}→${o1} (want +${Math.round(Math.max(1,Math.round(10*BAL.oanCool.ghen.npc))*persF(v,"slight",1))})`);
    if(g1!==g0||d!==0)out.miss.push("ghenUp by an NPC still raised her ghen");if(o1-o0!==Math.round(Math.max(1,Math.round(10*BAL.oanCool.ghen.npc))*persF(v,"slight",1))&&o0+10<BAL.linkRange.ro[1])out.miss.push(`ghen→oán ${o1-o0}`);
-   const h0=v.ghen||0;ghenUp(v,5,"thử",S);if((v.ghen||0)!==Math.min(100,h0+5))out.miss.push("ghenUp by her did not raise");
+   const h0=v.ghen||0;/* D-FACE-PACE-2 (RV-D-45): ghenUp by her runs the ghen pace (joanpace opGhenIn: band × relative favour opRelF, day cap; then the dm step with the v.gUc carry) — expect THAT step (peeked on the same book), not a raw +5 */
+   const G=BAL.oanPace&&BAL.oanPace.ghen,M=BAL.oanCool&&BAL.oanCool.on&&BAL.oanCool.ghen.dm;let e5=5;if(opOn()&&G){const w=wk(),q=bq(),z=v.opg||{},e=Array.isArray(z.me)&&z.me[0]>=w?z.me.slice():[w,0,q,0];if(e[2]!==q)e[3]=0;e5=Math.min(Math.max(0,opBand(5,BAL.stp.band.ghen)*opRelF((+S.sung||0)-(+v.sung||0))-e[3]),Math.max(0,G.day-e[1]))}/* the test's own reading of the day book (opStep: [day, landed today, buổi, folded]), independent of the game's preview helpers */
+   const x5=(+v.gUc||0)+e5*(M?Math.max(M.min,1-Math.pow(h0/100,M.pow)):1),want=Math.min(100,h0+Math.max(0,Math.round(x5)))-h0;const d5=ghenUp(v,5,"thử",S);out.ghen.push(`ghenUp by her: +${d5} (ghen pace step +${want}, Sủng ${S.sung} vs ${v.sung})`);
+   if(!(want>0)||d5!==want||(v.ghen||0)!==h0+want)out.miss.push(`ghenUp by her: +${d5} landed, the ghen pace gives +${want}`);
    const c60=ghenCool(v,60,false),s60=ghenCool(S,60,false);out.ghen.push(`ghenCool 60 → NPC ${c60} · her ${s60}`);if(!(c60<60&&s60<60))out.miss.push("ghenCool")}
   // (3) text builders
   for(const v of L.slice(0,6)){for(const [nm,f] of [["j78out",()=>["uyhiep","banphe","tieuhuy"].map(k=>j78out(k,S,v)).flat().join(" | ")],["evidenceActs",()=>JSON.stringify(evidenceActs(v)).slice(0,400)],["apHostOpts",()=>apHostOpts(v).map(o=>o.x).join(" | ")],["talkOpts",()=>talkOpts(v).map(o=>o.n+": "+(o.x||"")).join(" | ")]]){
@@ -31,5 +34,5 @@ const GAME=process.argv[2]||path.join(__dirname,'..','index.html');
   return out});
  const byK={};for(const x of r.rows){const k=x[0];byK[k]=byK[k]||[0,0];byK[k][x[5]==="ok"?0:1]++}
  console.log(`| kind | ok | miss |\n|---|---|---|`);for(const k in byK)console.log(`| ${k} | ${byK[k][0]} | ${byK[k][1]} |`);
- console.log(r.ghen.join("\n"));console.log(r.txt.join("\n"));if(r.miss.length)console.log("MISS:\n"+r.miss.slice(0,30).join("\n"));if(errs.length)console.log("page errors:",errs.slice(0,5));
+ console.log(r.ghen.join("\n"));console.log(r.txt.join("\n"));if(r.miss.length)console.log("MISS:\n"+r.miss.join("\n"));if(errs.length)console.log("page errors:",errs.slice(0,5));
  await b.close();const bad=r.miss.length||errs.length;console.log(bad?"FAIL":"PASS: relshow-rt");process.exit(bad?1:0)})().catch(e=>{console.error(e);process.exit(1)});
