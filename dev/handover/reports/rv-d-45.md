@@ -63,3 +63,36 @@ face-pace on LIVE: FAIL 21 (exit 1) — as expected.
 «không đổi» (VANPHONG «không đổi gì» family), «đã tới mức, không thêm» (VANPHONG row 39 cap text). No %, no typed odds.
 
 Scratch: /home/user/wt/ab (abrun.js, pvreal.js, probe.js, logs). No shots taken into git; no CDN review folder used.
+
+---
+# RV-D-45 delta — review/d-face-pace-r2 6b85af61 (433153c1 restacked on LIVE c747167e = 7d12d44e + 1 fix commit) — **PASS 6b85af61**
+PRIORITY #1 CHECK: OD none new | main c747167e (origin/main is an ancestor of 6b85af61 → fast-forward OK) | review/* d-face-pace (superseded), d-face-pace-r2 (this) | claims: D-FACE-PACE-2 session_01964izC8TE1GRE9i2kZWa1S.
+KIT CHECK: text + logic only — reuses aaSay / affTxt / spGainOr; 0 CSS / kit / size hunks; 77 added lines, 0 comments inside template literals (scan lexer, my run).
+Note: this file and d-face-pace.md were deleted on the handover branch by 72f8154f and restored by 971930bb; my first section is byte-identical to 8a1b6686 (blob 0af68497).
+
+## The 4 FAIL items + nit — all fixed (own harnesses, not the author's)
+| item | before (433153c1) | r2 6b85af61 |
+|---|---|---|
+| 1 pvOanSet / Tát oán, Hoàng hậu | HH «+10», real 9 | Tát probe: 9 consorts incl. HH × fresh + after a slap in the same buổi: every real oán inside the face range (HH «+9 đến +10» real 9; after: «0 đến +4» real 0) — 18/18 |
+| 2 Tát thiện cảm raw «-15 đến -40» | real -10/-15 | reads affPreview per tier: «-10» real -10, «-14 đến -15» real -15, after a slap «không đổi» real 0 — 18/18 |
+| 3 relMS men / servants | «+9» real 12 (cause 1) | pvreal seeds 1/2/3: 0 fails (incl. 4 men/servants × 3 causes each seed). spSeeRel takes the live msOanAdd / msAffAdd branch (no stat-pace) |
+| 4 «thiện cảm 0» | beside «oán không đổi» | affSg → affTxt: «thiện cảm không đổi, oán ta không đổi»; j7 ×12 / j3 / j2 / jgift same family |
+| nit j76 typed cap text | literal | spGainOr(…, "có khi ") (spGainOr gained `pre`) |
+pvreal totals: r2 seeds 1/2/3 = 0/95, 0/92, 0/95 fails; LIVE c747167e 71/95. Also checked the new spSeeRel on a thiện cảm RISE (j7 «Kết minh» path: spSee("rel",n,v) vs real spAdd(v,"rel",n), 6 consorts × 3): 18/18 equal.
+
+## (a) live byte-same on the new base — PASS
+My abrun.js A/B, LIVE c747167e vs r2, 4 seeds × 72 weeks (24 months, all modals answered): applied oán/rel call logs equal (7992 / 12769 / 9764 / 8669 calls), weekly S hash 72/72, final S equal, RNG 82991 / 101065 / 87009 / 87590 both sides.
+
+## relshow-rt — PASS
+The ghen assertion now expects the ghen-pace step read independently from v.opg (band × opRelF, fold, day cap, dm + gUc carry) and fails on 0; output «ghenUp by her: +1 (ghen pace step +1, Sủng 8 vs 87)». miss.slice(0,30) removed. PASS ×3.
+
+## Tests ×3 on r2
+face-pace PASS ×3 (LIVE: FAIL 64) · relshow-rt PASS ×3 · one-core-guard PASS ×3 · one-core-bind PASS ×3 · tell-face PASS ×3 · deed-duc-face PASS ×3 · face-pace-scan FAIL 0 ×3 (LIVE: 46).
+
+## (f) quickcheck.js --runs 5 (Fold open + old save, iPad perf) vs LIVE c747167e
+open 3179 ms, old LIVE save loads + plays a buổi, 0 errors. Medians new/live: render 329/275 ms, tab 799/720, buổi 3359/3117, tasks>200 ms 106/95, worst 5872/5914 — no RELATIVE perf gate failed; only the absolute ceilings (tasks 72, worst 5000 ms), which LIVE also exceeds on this box (first run of this review: render 360/351). Core gates not re-run for the delta (text/logic only; first run showed every G4 fail identical on LIVE).
+
+## Observations (not FAIL, pre-existing)
+- j7 «Kết minh» / «về cung» print and apply a typed 25 / 40 (spAdd(v,"rel",25) + spSee("rel",25,v)) — rule and text agree, but the number is typed on LIVE too (law 4 → one-core owner).
+- Tát range with a 0 end reads «0 đến +4» / «0 đến -1» (aaSay range); honest, wording owner may prefer «không đổi đến +4».
+Scratch: /home/user/wt/ab. No shots, no CDN review folder.
