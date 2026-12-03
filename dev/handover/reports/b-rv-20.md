@@ -102,3 +102,17 @@ CORRECTION to the READY note (not a fault): «event stage stays 0 … any figure
 Laws: 4 ✔ (sizes read from KIT_SIZE, no typed number) · 9/10 ✔ (guard enforces one kit size per tier, OD L2985) · 11 ✔ (every frame kind) · 12 ✔ both devices · 16 ✔ (wheel cap waived, not changed).
 ### VERDICT: ★ RV PASS 9f16ddc4 (kit-size-guard r3; FF of LIVE a98f9b96). fae320fe818 = same guard minus the 1-line waiver listing → land 9f16ddc4.
 
+## REVIEW 8 (~21:00Z) — K-TB-FIT r2 review/kit-topbar-fit-r2 b4887e63 (B-KIT-PK-9; RV-15 REVIEW 9 FAIL item 1 + Foreman B T6; FF of LIVE a98f9b96)
+PRIORITY #1 CHECK: PK-9 RV READY 20:27Z | RV-15 REVIEW 9 (b-rv-15.md) | reports/b-kit-pk.md SEAT 9 | claims B-KIT-PK-9.
+KIT CHECK: reuses the kit «!» notice box (jnotice kntbox, §42), KIT_SIZE.edge gap, chip §42.2 (b) keep list (kitToastKeepRects). Kit file only (jnotice.js) + KIT.md line + test.
+READ: hudRects(drawn) counts every DRAWN thing of header.hud — words, pictures (seal / portrait / icons), framed boxes (border / fill / picture: chips, ☰, framed rows); a frameless holder (the «me» button) by its parts ✔. Gap = KIT_SIZE.edge (law 4/10) ✔. No free spot → the box hangs just under the bar at the right, over nothing kept; seal only last resort; re-scanned each paint ✔. One MutationObserver on the bar (childList / text / class·style·hidden), own moves ignored, coalesced to one rAF; fonts loadingdone repaint ✔.
+Runs (topbar-box-gap.js r2, Fold 755x1000 + iPad 1180x820 + Fold cover 412x1058, font held + landed, 88 cases each):
+| build | result |
+---|---|
+| branch b4887e63 | PASS — min gap 12 / 12.1 / 12.9 / 12.5 / 12.5 px, under the gap 0, no box 0 |
+| LIVE a98f9b96 | FAIL 362 — e.g. iPad «hoa đào bay» 3.7 px to «Buổi sáng», cover «gió lớn» 6.7 px to #kstrow (non-vacuous) |
+LOOK (DSF 1, looked; life opened the player way): Fold 755 — «!» right of «sương sớm», clear of the seal ✔; iPad 1180 — «!» left of «Buổi sáng», clear ✔; Fold cover 412 — «!» on the right under the seal, clear of seal and words ✔.
+Laws: 4 ✔ (gap from KIT_SIZE) · 9 ✔ kit part · 10 ✔ «whole but never touching» · 11 ✔ every element of the bar · 12 ✔ both devices + cover.
+TICKETS (not this unit): T6 Fold cover 412: the «Kiếp thứ nhất» chip runs under the «TRẦN NỮ» seal and «100/100» Sức touches the right edge (bar layout, not the box; check LIVE) → kit keeper. T7 perf note: the bar observer repaints the box on every class/style change of header.hud (coalesced per frame); watch the quickcheck day longTasks on landing.
+### VERDICT: ★ RV PASS b4887e63 (K-TB-FIT r2; FF of LIVE a98f9b96).
+
