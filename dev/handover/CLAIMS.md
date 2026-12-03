@@ -1419,5 +1419,5 @@ KIT_KEEP→BAL (80) + K-TB-FIT r2 | review/kit-card-keep-bal, review/kit-tb-fit 
 B reviews queue (b-rv-18/15 handovers) | — | B-RV-19 (Foreman B ROOT 6, opening) | RUNNING | 03/12 15:15Z
 co-op hang ~1/10 + jmort:73 drift | review/coop-hang-probe | B-COOP-N14-4 (Foreman B ROOT 6, opening) | RUNNING | 03/12 15:15Z
 union (A) G2 + 82 ring-all/ttw/kc2Sel fixes | review/union-* | B-UNION-3 (Foreman B ROOT 6, opening) | RUNNING | 03/12 15:15Z
-| 03/12 17:50Z | d-face-pace-3 | D-FACE-PACE-2 session_01964izC8TE1GRE9i2kZWa1S | FOREMAN D c5 | string-face pace gap + j7 rel numbers + 0-end range wording |
+| 03/12 17:50Z | d-face-pace-3 | D-FACE-PACE-4 session_01964izDo6CNUd9SdhZ1qdA4 | FOREMAN D c5 | string-face pace gap + j7 rel numbers + 0-end range wording |
 E2-END-REVEAL-3 (opus fixer: life-start wait card over end reveal, whole family) | review/e2-end-reveal-3 from review/le4-bundle-8 2f6c7ab7 | session_01DgYSWoHFcEBqA4fQuDRK8D | RUNNING | 03/12 18:21Z
