@@ -22,9 +22,19 @@ function rshOf(p){p=p||S;const r=p&&p.rash;if(!r)return null;const left=Math.max
  const lost=Math.round(RASH.d[r.sev]*(vg>=0?VL.cover[vg]:1));return{sev:r.sev,name:RASH_N[r.sev],lost,weeksLeft:left,veiled:vg>=0,chip:`Nổi mẩn (${RASH_N[r.sev]}) · còn ${left} tuần`}}
 window.rshOf=rshOf;
 function rashNote(p){const r=rshOf(p);return r?[`Mặt nổi mẩn (${r.name}) · ${r.veiled?"đang che":"chưa che"}, Sắc mất ${r.lost}`,r.veiled?"n":"no"]:["Mặt lành, chưa cần đeo","ok"]}
+/* F-LAW2-FAM2 (law 2 + law 1): ONE pick of the rash card's NẶNG road for her button (jev3 cure fold) and the NPC: the bạc thái y when payable and not heavier than
+   BAL.ev3.purseCap of the purse while the Sức road stands (cureHeavy, jface), else the Sức road (Thái y viện); the NPC takes the heaviest tier it can pay */
+function rashPay(p,c){return (!c.bac||(p.bac||0)>=-c.bac)&&(!c.suc||(p.suc||0)>=-c.suc)}
+function rashNang(p){const F=BAL.fcond,ty=rashPay(p,{bac:-RASH.medBac}),xin=rashPay(p,{suc:-F.xinSuc});return ty&&!(typeof cureHeavy==="function"&&cureHeavy(p,RASH.medBac,xin))?"ty":xin?"xin":ty?"ty":null}
+window.rashNang=rashNang;
+function rashNpcRoad(p){const r=p&&p.rash;if(!r)return null;const F=BAL.fcond;const k=rashNang(p);
+ if(k==="ty"){ap(p,{bac:-RASH.medBac});r.tr=F.rashTr;return k}if(k==="xin"){ap(p,{suc:-F.xinSuc});r.tr=F.xinTr;return k}
+ if(rashPay(p,{suc:-F.rashSuc})){ap(p,{suc:-F.rashSuc});if(aRoll(oddsCl(F.rashO+((p.arts&&p.arts.y)||0)*F.rashY),p))r.tr=F.rashTr;else r.until++;return "self"}return null}
+window.rashNpcRoad=rashNpcRoad;
 /* weekly healing, the same rule for everyone */
 function rashHeal(p){const r=p&&p.rash;if(!r)return;const me=p===S;let fast=false;
- if(r.tr>0){r.tr--;fast=true}else if(me?(S.arts&&S.arts.y>=yCareT()):((p.arts&&p.arts.y>=yCareT())||roll(RASH.npcMed)))fast=true;
+ if(!me&&!(r.tr>0)&&roll(RASH.npcMed))rashNpcRoad(p);/* F-LAW2-FAM2 law 1: the NPC takes HER roads at her prices (was a free roll), deciding at RASH.npcMed */
+ if(r.tr>0){r.tr--;fast=true}else if((p.arts&&p.arts.y>=yCareT()))fast=true;
  if(fast)r.until--;if(wk()>=r.until){p.rash=null;if(me)log("Mẩn đỏ trên mặt ngươi đã lặn hết.");else if(fxSeen(p))log(`${fxName(p)} đã khỏi nổi mẩn.`)}}
 (function(){const e0=endTurn;endTurn=function(){const w0=S&&!S.dead?wk():null;const r=e0.apply(this,arguments);try{if(S&&!S.dead&&w0!=null&&wk()!==w0){rashHeal(S);for(const v of KIT_FACEFX.everyone())if(v&&v!==S&&v.rash)rashHeal(v);
   if(S.rash&&!Q.some(m=>m.pid==="rashcard")&&(typeof evCooldown!=="function"||evCooldown("rashcard",RASH.cd))){const d=mkP("rashcard",{});if(d){Q.push({t:"Nổi mẩn",h:d.t,opts:d.o,who:pMe(),pid:d.pid,pp:d.pp});if($("modal").hidden)showModal()}}}}catch(x){console.error(x)}return r}})();
