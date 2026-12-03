@@ -75,3 +75,17 @@ Tree: 6821991f + 9cdc0b29 on LIVE 3046dde8 (file://, one at a time).
 Cause (read): the 2.2 s idle settle in lib/roulette passNewLifePopups now waits long enough to see STORY-SPINE's «Việc tháng» card (jss.js, pushed after the opening settles); the shared pass does not tap it like a player («Nhận việc» / «Tạ ơn»), so every caller that does not handle it locally ends NOT idle / stuck. tut-replay handles it locally (9cdc0b29) after the pass — but the pass itself already reports not idle; ton-exact does not handle it at all. LIVE's lib returns before the card arrives (clean on LIVE, blind to it).
 ### VERDICT: FAIL (1) → B-NEWLIFE-4 (+ Foreman B c7)
 1. Whole group (law 11): the ONE shared new-life pass must pass the «Việc tháng» card the player's way (tap «Nhận việc» / its single «Tạ ơn» button) — or end idle with it listed, never «NOT idle / stuck» — so no caller flakes on it. Proof on r3: tut-replay ×5 Fold + iPad, ton-exact N=8 Fold ×2 + iPad ×2 all rc 0, tutorial Fold + iPad ×2 (ghostQ still = FAIL if it shows).
+
+## REVIEW 5 — review/test-end-fit-pend-open 6e80a481 (B-KIT-PK-7 → PK-8 session_01N1tNP2vnkrKmK5QaGEF3Wu; test-only on K-END-FIT r5 3130200b; lands with/after the K-PIC-LADDER + r5 stack)
+KIT CHECK: test-only (end-fit-scan + new lib/pend-open.js = the one way card scans open main-life PEND cards), no UI. Laws: 3/6 by proxy (a scan that measured 0 main-life cards and printed PASS = false PASS → now exit 1) · 11 (one opener for kit-conform / pic-scroll-scan / end-fit-scan) · 10 (the scan now reaches the main-life frames).
+| check (file://, REPORT_ONLY=1, one at a time) | Fold 755x1000 | iPad 1180x820 |
+|---|---|---|
+| branch: main-life PEND shown / held | **52 / 0** (dropped 1 «embezzle» = j68 gate, listed) | **51 / 0** |
+| branch: servant PEND shown / held | 25 / 0 | 25 / 0 |
+| branch: figure frames · scroll · shrunk | 64 · **1 (PEND:pmLad kpmain 639/612)** · 0 | 65 · **2 (PEND:pmLad 457/431, SRV:night2 130/127)** · 0 |
+| mutant PO_NOCLEAR=1 (= LIVE harness, no player clear) | **rc 1 COVERAGE FAIL: shown 0, held 281** | **rc 1: shown 0, held 276** ✔ red |
+| my probe PO_NOSHOW (pend-open without its showModal() after a layer tap; local copy, restored) | shown 52 / held 0 | shown 53 / held 0 |
+| r5 base scan (old end-fit-scan) | 17 figure frames, main-life none | 17 |
+No self-heal: the probe shows the game shows every card by itself after the player's tap (same counts without the test's showModal) → the extra showModal is not hiding a softlock. The opener only taps like a player (coop-clear, the cover's «Vào», real taps by the first-run priority list), never removes a host.
+REAL GAME FAULT (new, surfaced by this scan, not the unit's): main-life card **PEND:pmLad** (choice XL, picture already out, figure at class) scrolls its text on BOTH devices (Fold .kpmain 639/612, iPad 457/431) = law 10 → ticket to the kit keeper (same family as SRV:night2 130/127 / SRV:ksp, keeper 26 ticket).
+### VERDICT: ★ PASS (6e80a481, test-only). Lands with/after the K-PIC-LADDER 219bfe21 + END-FIT r5 3130200b stack (LB-1 restacks on LIVE bc4a38e7; built files unaffected — test files only). Ticket: PEND:pmLad text scroll Fold + iPad.
