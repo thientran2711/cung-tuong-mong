@@ -1,0 +1,27 @@
+{
+ "note": "KIT SIZE GUARD frozen LIVE faults (B kit keeper only; may only shrink). 2026-12-03",
+ "groups": [
+  "dlg.kpsc.kipdlg|1180x820|XL3|XL|shrunk@120",
+  "dlg.kpsc.kpanel|755x1000|NL3|NL|shrunk@60",
+  "focus (kitFocus)|1180x820|—||no KIT_SIZE tier",
+  "focus (kitFocus)|755x1000|—||no KIT_SIZE tier",
+  "kitStage (.kstage)|1180x820|—|XL|no KIT_SIZE tier",
+  "kitStage (.kstage)|755x1000|—|NL|no KIT_SIZE tier",
+  "ring (kitRing)|1180x820|—||no KIT_SIZE tier",
+  "ring (kitRing)|755x1000|—||no KIT_SIZE tier",
+  "size frame (.kszf)|1180x820|XL3|XL|shrunk@120",
+  "size frame (.kszf)|755x1000|XL3|XL|shrunk@120"
+ ],
+ "static": [
+  "j79.js|.kgfig|min-height|240px",
+  "j79.js|.modal.kpscene.kpfig>img.kidfig2|width|42vw",
+  "j79.js|:where(.kv1) .modal.kpscene.kpfig>img.kidfig2|width|100vw",
+  "jpromo.js|.kprev-fig|min-height|180px",
+  "jtoil.js|.kdpk-fig .kesfi>.kesimg|max-height|calc(min(calc(52*var(--kvh,1dvh)),460px)*var(--kfr,1))",
+  "jtoil.js|.kdpk-fig|min-height|min(420px,calc(52*var(--kvh,1dvh)))"
+ ],
+ "same": [
+  "kitStage (.kstage)|1180x820",
+  "kitStage (.kstage)|755x1000"
+ ]
+}
