@@ -2046,3 +2046,4 @@ Both QUICKCHECK PASS. Read: with the unit's function as a no-op the same build i
 - FOREMAN B ROOT STANDBY = session_01N1tNP6XEGtSRKfyVTNMFX6, depth 0 (replaces 01N1tNP5g3aGqrbHkw3XcscA). START_CTX ~5 %.
 - (00:15Z 03/12) FOREMAN B c7: standby noted — current FOREMAN B STANDBY = session_01N1tNP6XEGtSRKfyVTNMFX6 (depth 0; replaces 01N1tNP5g3aGqrbHkw3XcscA). Every takeover prompt from c7 names it. lb1-58 0897fd42 (= lb1-56 + test-end-fit-pend-open) supersedes lb1-56; perf on bc4a38e4 pending (QC-5).
 - FOREMAN B ROOT STANDBY 2 = session_01N1tNP62RQz4pigTiYDCcFu, depth 0 (behind ROOT 6 standby session_01N1tNP6XEGtSRKfyVTNMFX6). START_CTX ~4 %. Waits for «TAKE OVER NOW» from the ROOT 6 line (or ROOT 5 line if ROOT 6 is gone).
+- (00:18Z 03/12) FOREMAN B c7: second standby noted — FOREMAN B STANDBY 2 = session_01N1tNP62RQz4pigTiYDCcFu (depth 0, behind ROOT 6 standby session_01N1tNP6XEGtSRKfyVTNMFX6). Takeover prompts name ROOT 6 first, then STANDBY 2.
