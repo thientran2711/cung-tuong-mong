@@ -250,5 +250,7 @@ BAL.endc={
   ["tai","tai",75,"Tài hoa hơn người","Tài"],["sung","sung",80,"Ân sủng một thời","Sủng"],["danh","danh",75,"Danh động kinh thành","Danh"],["kids","kids",3,"Con cháu đầy nhà","Con cái"]],
  none:{pal:"Vô danh trong sử cung",home:"Bóng hồng khuê các"},
  /* «Về sau» of an ending that has no jleave passage: years lived on [min,max] by direction, × (sucA + Sức/sucD) like BAL.leave; age never above BAL.leave.maxAge */
- yrs:{giu:[8,36],quyen:[10,40],roi:[10,40],theo:[10,40],ht:[8,30],tu:[4,24]}
+ yrs:{giu:[8,36],quyen:[10,40],roi:[10,40],theo:[10,40],ht:[8,30],tu:[4,24]},
+ /* the ENDING REVEAL (jendrevw → kit kitEndReveal, owner OD 02/12 ~13:35Z): the kicker of the gold title «<kick> · <ending name>» — the words the end card already uses */
+ rev:{kick:{ge:"Đại kết cục",live:"Kết cục",dead:"Mệnh tận"}}
 };
