@@ -39,8 +39,8 @@ EVD.day={nm:w=>w.x.sex==="m"?"Yến đầy tháng hoàng tử":"Yến đầy th�
   return `Hoàng thượng ban yến đầy tháng cho ${w.x.kid}${m?`, con của ${nmOf(m)}`:""}; mẹ được thêm Danh, Sủng.${r.G.length?` Mang quà mừng: ${nmList(r.G)}.`:""}${r.C.length?` Quà lạnh nhạt hoặc cáo bệnh không tới: ${nmList(r.C)}.`:""}`},
  end(w){return `Yến đầy tháng ${w.x.kid} đã tan; quà các cung đã ghi sổ.`},
  card(w){const b=B().day;const m=byPid(w.x.who);if(!meCons())return info(w);
-  if(m===S)return Object.assign(info(w),{opts:[{n:"Mở tiệc lớn mời các cung",fx:{bac:-b.feastBac},x:`thành: Danh +${b.feastDanh}`,go:()=>apply({danh:b.feastDanh})},
-   {n:"Giữ lễ đơn sơ",fx:{},x:`thành: Đức +${b.plainDuc}`,go:()=>apply({duc:b.plainDuc})}]});
+  if(m===S)return Object.assign(info(w),{opts:[{n:"Mở tiệc lớn mời các cung",fx:{bac:-b.feastBac},x:`thành: ${spPiece("Danh","danh",b.feastDanh)}`,go:()=>apply({danh:b.feastDanh})},
+   {n:"Giữ lễ đơn sơ",fx:{},x:`thành: ${spPiece("Đức","duc",b.plainDuc)}`,go:()=>apply({duc:b.plainDuc})}]});
   if(!m)return info(w);
   return Object.assign(info(w),{who:pv(m),opts:[{n:"Dâng quà quý",fx:{bac:-b.big},x:`thành: ${m.name} ${pvQuy(m,b.bigAff,"quý ngươi")}`,go:()=>affAdd(m,S,b.bigAff)},
    {n:"Quà vừa phải",fx:{bac:-b.mid},x:`thành: ${m.name} ${pvQuy(m,b.midAff,"quý ngươi")}`,go:()=>affAdd(m,S,b.midAff)},
@@ -78,7 +78,7 @@ EVD.thb={place:()=>"tn",
  end(){return S.thDead?"":"Bệnh Thái hậu đã thuyên giảm; Đức Thọ cung thôi chia phiên."},
  card(w){const b=B().thb;if(!meCons())return info(w);const o=od(b.nurse.o[0]+((S.arts&&S.arts.y)||0)*b.nurse.o[1]);
   return Object.assign(info(w),{who:pTH(),opts:[{n:"Xin vào hầu bệnh",fx:{suc:-b.nurse.suc},x:`${word(o)} · thành: Thái hậu +${b.nurse.th} · hỏng: không được gì`,go:()=>{if(roll(o))apply({th:b.nurse.th})}},
-   {n:"Chép kinh cầu an",fx:{suc:-b.pray.suc},x:`thành: Đức +${b.pray.duc}, Thái hậu +${b.pray.th}`,go:()=>apply({duc:b.pray.duc,th:b.pray.th})},
+   {n:"Chép kinh cầu an",fx:{suc:-b.pray.suc},x:`thành: ${spPiece("Đức","duc",b.pray.duc)}, Thái hậu +${b.pray.th}`,go:()=>apply({duc:b.pray.duc,th:b.pray.th})},
    {n:"Gửi thuốc bổ",fx:{bac:-b.med.bac},x:`thành: Thái hậu +${b.med.th}`,go:()=>apply({th:b.med.th})}]})},
  nightMul(){return B().thb.nightMul},feast:1};
 /* ---------- 5 KHOA THI ĐÌNH (row 5): calendar, every 3 years in spring (the Hàn lâm clock). The house whose students win gains power
@@ -103,7 +103,7 @@ EVD.vuong={place:()=>"tn",
   return `${m?m.name:"Vương gia"} về kinh triều kiến; Hoàng thượng mở gia yến, nữ quyến vương phủ vào Đức Thọ cung thỉnh an.${T&&T.bien<b.bien?" Biên cương chưa yên, ngài có phần dè chừng.":""}${g?` Lời đồn bay quanh ${g.name}.`:""}`},
  end(w){const m=vgOf();return `${m?m.name:"Vương gia"} đã về phiên trấn.`},
  card(w){const b=B().vuong;const m=vgOf();if(!meCons()||!m)return info(w);const o=od(b.meet.o[0]+(S.tai||0)/b.meet.o[1]);
-  return Object.assign(info(w),{opts:[{n:`Ra mắt ${m.name} ở Đức Thọ cung`,fx:{},x:`${word(o)} · thành: ${m.name} ${typeof tinhW==="function"?"có cảm tình":"quý ngươi"} hơn · hỏng: bị đồn, Danh ${b.meet.danh}`,go:()=>{if(roll(o))m.tinh=cl((m.tinh||0)+b.meet.tinh,0,100);else apply({danh:b.meet.danh})}},
+  return Object.assign(info(w),{opts:[{n:`Ra mắt ${m.name} ở Đức Thọ cung`,fx:{},x:`${word(o)} · thành: ${m.name} ${typeof tinhW==="function"?"có cảm tình":"quý ngươi"} hơn · hỏng: bị đồn, ${spPiece("Danh","danh",b.meet.danh)}`,go:()=>{if(roll(o))m.tinh=cl((m.tinh||0)+b.meet.tinh,0,100);else apply({danh:b.meet.danh})}},
    {n:"Tránh mặt cho phải lễ",fx:{},x:"không được mất gì"}]})},
  night(){return false}};
 /* ---------- 7 ĐẠI HÀN (row 7): heavy snow (j12 WX "tuyết dày", f 4) `run` tuần in a row. Charcoal by rank: low ranks buy or suffer
@@ -117,7 +117,7 @@ EVD.ret={place:()=>"home",
  end(){phongAfter(B().ret.phongP,"Sau trận đại hàn, Hoàng thượng cho giảm bớt người trong cung");return "Tuyết đã tan; Nội vụ phủ phát than như thường."},
  card(w){const b=B().ret;if(!meCons())return info(w);if(rkOf(S)<=b.rank)return Object.assign(info(w),{opts:[{n:"Bỏ bạc mua thêm than",fx:{bac:-b.buy.bac},x:"thành: qua mùa rét yên ổn"},
    {n:"Chịu rét cho qua",fx:{suc:-b.cold.suc},x:`thành: giữ lại ${b.buy.bac} lượng bạc · kèm: nhiễm phong hàn: ${chanceW(b.catch)}`/* law 4: the side chance it rolls (b.catch) */,go:()=>{if(roll(b.catch)){const r=catchIll(S,b.ill);if(r)log(r)}}}]});
-  return Object.assign(info(w),{opts:[{n:"Chia than cho các cung thấp",fx:{bac:-b.share.bac},x:`thành: Đức +${b.share.duc}, Danh +${b.share.danh}`,go:()=>apply({duc:b.share.duc,danh:b.share.danh})},{n:"Giữ than cho cung mình",fx:{},x:`thành: giữ lại ${b.share.bac} lượng bạc`}]})},
+  return Object.assign(info(w),{opts:[{n:"Chia than cho các cung thấp",fx:{bac:-b.share.bac},x:`thành: ${spPiece("Đức","duc",b.share.duc)}, ${spPiece("Danh","danh",b.share.danh)}`,go:()=>apply({duc:b.share.duc,danh:b.share.danh})},{n:"Giữ than cho cung mình",fx:{},x:`thành: giữ lại ${b.share.bac} lượng bạc`}]})},
  night(){return false}};
 /* ---------- 8 NẠN CHÂU CHẤU (row 8): a flood / drought whose relief failed (j55) left Kho lúa low but not yet famine (dis.kho..kho),
    in the growing months. Kho lúa falls more, pay in kind cut (stipend gate), the Emperor eats less; NPCs donate or hoard; plague may follow. */
@@ -126,8 +126,8 @@ EVD.trung={place:()=>"cnh",
   for(const v of liveR())if(npcPick(v,[["give",mW(v,"help")*(B().dis.npcW.base+Math.min(B().dis.npcW.cap,(v.bac||0)/B().dis.npcW.per))],["keep",mW(v,"bribe")*B().dis.npcW.keep]])==="give"&&(v.bac||0)>=b.give){ap(v,{bac:-b.give,danh:b.giveDanh});spAdd(v,"th",b.giveTh);G.push(v)}
   return `Châu chấu kéo qua đồng, lúa mất trắng; Kho lúa -${b.khoCut}, giá gạo trong cung lên cao, bổng lộc bớt ${Math.round(b.payCut*10)} phần 10.${G.length?` Quyên bạc mua gạo: ${nmList(G)}.`:""}`},
  end(w){if(roll(B().trung.xaP))ws("xa","Qua nạn châu chấu, ban ân điển");return "Nạn châu chấu đã qua; giá gạo trở lại."},
- card(w){const b=B().trung;if(!meCons())return info(w);return Object.assign(info(w),{opts:[{n:"Quyên bạc mua gạo",fx:{bac:-b.give},x:`thành: Danh +${b.giveDanh}, Thái hậu +${b.giveTh}`,go:()=>apply({danh:b.giveDanh,th:b.giveTh})},
-  {n:"Bớt chi dùng trong cung",fx:{},x:`thành: Đức +${b.thrift.duc}`,go:()=>apply(b.thrift)},{n:"Làm như không biết",fx:{suc:BAL.cv.rest},x:"giữ sức, không bớt gì của cung mình"}]})},
+ card(w){const b=B().trung;if(!meCons())return info(w);return Object.assign(info(w),{opts:[{n:"Quyên bạc mua gạo",fx:{bac:-b.give},x:`thành: ${spPiece("Danh","danh",b.giveDanh)}, Thái hậu +${b.giveTh}`,go:()=>apply({danh:b.giveDanh,th:b.giveTh})},
+  {n:"Bớt chi dùng trong cung",fx:{},x:`thành: ${spPiece("Đức","duc",b.thrift.duc)}`,go:()=>apply(b.thrift)},{n:"Làm như không biết",fx:{suc:BAL.cv.rest},x:"giữ sức, không bớt gì của cung mình"}]})},
  night(){return false},pay:1};
 /* ---------- 10 ĐẠI ÁN VU CỔ (row 10): a REAL bùa frame is found (j8 frame / j42 plant / month search / jtruth → framed()) while the
    Emperor, Thái hậu or a child is ill. Every cung searched: planted spies may be caught (s.spyFor), the real planter may be caught by her
@@ -147,9 +147,9 @@ EVD.vuco={place:()=>"home",
   if(!got&&roll(b.innocent)){const L=liveR().filter(v=>!v.out&&v.id!==w.x.tgt&&!(by&&v===by)).sort((x,y)=>rkOf(x)-rkOf(y));const v=L[0];if(v){punish(v,"bị nghi dính vào vu cổ",1);got=v;r=`Không tra ra kẻ chủ mưu; ${v.name} bị bắt làm người chịu tội.`}}
   if(got&&roll(b.toCam))ws("cam","Án vu cổ khép lại, cung cấm giới nghiêm");return (r||"Án vu cổ không tra ra ai; Thận hình ti đóng hồ sơ.")+" Thị tẩm trở lại."},
  card(w){const b=B().vuco;if(!meCons())return info(w);const t=liveR().filter(v=>!v.out).sort((x,y)=>(typeof oan==="function"?oan(S,y)-oan(S,x):0))[0];
-  const O=[{n:"Tự mở cửa cho khám xét",fx:{},x:`thành: Đức +${b.open.duc}, ngay thẳng thì khỏi bị nghi`,go:()=>{meSet(w,"me","open");apply(b.open)}},
+  const O=[{n:"Tự mở cửa cho khám xét",fx:{},x:`thành: ${spPiece("Đức","duc",b.open.duc)}, ngay thẳng thì khỏi bị nghi`,go:()=>{meSet(w,"me","open");apply(b.open)}},
    {n:"Ngầm dọn dẹp tẩm cung trước",fx:{bac:-b.clean.bac},x:"thành: đồ vật khả nghi được giấu kín",go:()=>{meSet(w,"me","clean")}}];
-  if(t)O.push({n:`Tố giác ${t.name}`,fx:{},x:`thành nếu đúng người: Danh +${b.accuse.danh} · sai: Danh ${b.accuse.miss}`,go:()=>{meSet(w,"acc",t.id)}});return Object.assign(info(w),{opts:O})},
+  if(t)O.push({n:`Tố giác ${t.name}`,fx:{},x:`thành nếu đúng người: ${spPiece("Danh","danh",b.accuse.danh)} · sai: ${spPiece("Danh","danh",b.accuse.miss)}`,go:()=>{meSet(w,"acc",t.id)}});return Object.assign(info(w),{opts:O})},
  night(){return true},pay:1};
 /* ---------- 11 CẤM CUNG GIỚI NGHIÊM (row 11): after a vu cổ / ngoại thích verdict, or Biên cương below BAL after a lost battle. Gates shut:
    the open places close for everyone (place 0; her walk too), schemes thrive with no witnesses, guards watch. */
@@ -174,8 +174,8 @@ EVD.trom={place:()=>"home",
   const Cn=(w.x.Cn||[]).slice(0,6);if(n&&Cn.length)r=` Kẻ trộm rương lụa và vàng của ngự khố: ${Cn.join(", ")}; đã bị bắt giải đi.`+r;else if(n)r=` Đã bắt được ${n} kẻ trộm của ngự khố.`+r;else if(!r)r=" Không tra ra kẻ gian; ngự khố đành chịu mất.";
   phongAfter(b.phongP,"Sau án trộm, Hoàng thượng cho giảm bớt người trong cung");return `Án trộm ngự khố đã xong.${r}`},
  card(w){const b=B().trom;if(!meCons())return info(w);return Object.assign(info(w),{opts:[{n:"Mở kho cung mình cho kiểm",fx:{},x:"thành: tỏ ra trong sạch, kẻ gian trong cung ngươi lộ mặt",go:()=>{meSet(w,"me","open")}},
-  {n:"Lo lót Nội vụ phủ cho qua",fx:{bac:-b.bribe.bac},x:`thành: kho cung ngươi không bị lục · kèm: Đức ${b.bribe.duc}`,go:()=>{meSet(w,"me","bribe");apply({duc:b.bribe.duc})}},
-  {n:"Tự tra người của mình",fx:{},x:`thành: kẻ tham trong cung ngươi bị lôi ra, Đức +${b.self.duc}`,go:()=>{meSet(w,"me","self");apply({duc:b.self.duc})}}]})},
+  {n:"Lo lót Nội vụ phủ cho qua",fx:{bac:-b.bribe.bac},x:`thành: kho cung ngươi không bị lục · kèm: ${spPiece("Đức","duc",b.bribe.duc)}`,go:()=>{meSet(w,"me","bribe");apply({duc:b.bribe.duc})}},
+  {n:"Tự tra người của mình",fx:{},x:`thành: kẻ tham trong cung ngươi bị lôi ra, ${spPiece("Đức","duc",b.self.duc)}`,go:()=>{meSet(w,"me","self");apply({duc:b.self.duc})}}]})},
  night(){return false},pay:1};
 /* ---------- 13 ĐẠI PHÓNG CUNG NHÂN (row 13): maids at BAL.srvAge.ask (j42 rule, ageing j17) leave every household at once (spring, or
    after a trộm / rét); rich NPCs pay Nội vụ phủ to keep a good one; Nội vụ phủ refills (fillStaff) at the end. Her: send them off with silver,
@@ -202,7 +202,7 @@ EVD.phong={place:()=>"home",
  end(w){const keep=EVD.phong.home(w);
   for(const v of liveR())try{if(v.staff&&typeof fillStaff==="function")fillStaff(v,true)}catch(e){}
   return `Nội vụ phủ đã đưa cung nữ mới về các cung.${keep?` ${keep.name} được giữ lại bên ngươi.`:""}`},
- card(w){const b=B().phong;const n=w.x.mine||0;if(!meCons()||!n)return info(w);return Object.assign(info(w),{opts:[{n:"Tặng bạc hồi hương",fx:{bac:-b.gift.bac*n},x:`thành: Đức +${b.gift.duc}, người đi nhớ ơn`,go:()=>{meSet(w,"me","let");apply({duc:b.gift.duc})}},
+ card(w){const b=B().phong;const n=w.x.mine||0;if(!meCons()||!n)return info(w);return Object.assign(info(w),{opts:[{n:"Tặng bạc hồi hương",fx:{bac:-b.gift.bac*n},x:`thành: ${spPiece("Đức","duc",b.gift.duc)}, người đi nhớ ơn`,go:()=>{meSet(w,"me","let");apply({duc:b.gift.duc})}},
   {n:"Lo lót Nội vụ phủ giữ lại một người thân tín",fx:{bac:-b.keep.bac},x:"thành: người trung thành nhất ở lại",go:()=>{meSet(w,"me","keep")}},{n:"Để các nàng ra đi",fx:{},x:"không được mất gì",go:()=>{meSet(w,"me","let")}}]})},
  night(){return false}};
 /* ---------- 14 CÔNG CHÚA XUẤT GIÁ (row 14): a real daughter's wedding (j54 ban hôn / hòa thân, k.wed). Hồi môn from Kho lúa; the
@@ -236,7 +236,7 @@ EVD.phat={nm:w=>w.x.big?"Đại trai đàn cầu phúc":"Lễ Phật đản",pla
   return `${w.x.big?"Thái hậu mở đại trai đàn cầu phúc cho thiên hạ; ngự thiện ăn chay, đêm ấy không ai thị tẩm.":"Chùa trong cung mở lễ Phật đản; ngự thiện ăn chay, các cung tụng kinh."}${n?` ${n} cung cúng dường.`:""}`},
  end(w){const b=B().phat;if(w.x.big&&roll(b.endDis)){const d=["dis","dich","trung"].map(ww).find(Boolean);if(d){d.t1=Math.min(d.t1,now()+1);return "Trai đàn tan; lòng người yên lại, cơn nạn sắp qua."}}return "Lễ Phật đã xong."},
  card(w){const b=B().phat;if(!meCons())return info(w);return Object.assign(info(w),{opts:[{n:"Cúng dường hậu hĩnh",fx:{bac:-b.big.bac},x:`thành: Thái hậu +${b.big.th}`,go:()=>{if(!S.thDead)apply({th:b.big.th})}},
-  {n:"Chép kinh cầu phúc",fx:{suc:-b.sutra.suc},x:`thành: Đức +${b.sutra.duc}, Thái hậu +${b.sutra.th}`,go:()=>apply(S.thDead?{duc:b.sutra.duc}:{duc:b.sutra.duc,th:b.sutra.th})},{n:"Lễ Phật rồi về",fx:{},x:"không được mất gì"}]})},
+  {n:"Chép kinh cầu phúc",fx:{suc:-b.sutra.suc},x:`thành: ${spPiece("Đức","duc",b.sutra.duc)}, Thái hậu +${b.sutra.th}`,go:()=>apply(S.thDead?{duc:b.sutra.duc}:{duc:b.sutra.duc,th:b.sutra.th})},{n:"Lễ Phật rồi về",fx:{},x:"không được mất gì"}]})},
  night(w){return !!w.x.big}};
 /* ---------- 17 LONG THỂ BẤT AN (row 17): S.emp.ill reaches stage BAL (j3 monthly). Silence: no yến, no thị tẩm; consorts from BAL rank take
    the medicine shifts at Dưỡng Hòa điện (force slot); heirs' mothers scheme (act). Her: ask to nurse (odds), send ginseng, pray. */
@@ -246,8 +246,8 @@ EVD.benh={place:()=>"dtd",
  tick(w){if(!(S.emp&&S.emp.ill))w.t1=Math.min(w.t1,now()+1)},
  end(){return S.emp&&S.emp.ill?"Long thể đã đỡ phần nào; hậu cung dần trở lại.":"Long thể đã an; hậu cung trở lại như thường."},
  card(w){const b=B().benh;if(!meCons())return info(w);const ok=rkOf(S)>=b.force[0].rank;const o=od(b.nurse.o[0]+((S.arts&&S.arts.y)||0)*b.nurse.o[1]);
-  const O=[];if(ok)O.push({n:"Xin vào hầu thuốc",fx:{suc:-b.nurse.suc},x:`${word(o)} · thành: Sủng +${b.nurse.sung}`,go:()=>{if(roll(o))apply({sung:b.nurse.sung})}});
-  O.push({n:"Dâng sâm quý",fx:{bac:-b.gin.bac},x:`thành: Sủng +${b.gin.sung}`,go:()=>apply({sung:b.gin.sung})},{n:"Cầu phúc ở chùa",fx:{},x:`thành: Đức +${b.pray.duc}`,go:()=>apply({duc:b.pray.duc})});
+  const O=[];if(ok)O.push({n:"Xin vào hầu thuốc",fx:{suc:-b.nurse.suc},x:`${word(o)} · thành: ${spPiece("Sủng","sung",b.nurse.sung)}`,go:()=>{if(roll(o))apply({sung:b.nurse.sung})}});
+  O.push({n:"Dâng sâm quý",fx:{bac:-b.gin.bac},x:`thành: ${spPiece("Sủng","sung",b.gin.sung)}`,go:()=>apply({sung:b.gin.sung})},{n:"Cầu phúc ở chùa",fx:{},x:`thành: ${spPiece("Đức","duc",b.pray.duc)}`,go:()=>apply({duc:b.pray.duc})});
   return Object.assign(info(w),{opts:O})},
  night(){return true},feast:1};
 /* ---------- 18 TỈNH THÂN (row 18): yearly after Tết (j68g mệnh phụ vào cung). Families come by their house power (j55 S.dad / T.H pow):
@@ -258,7 +258,7 @@ EVD.tinh={place:()=>"home",
  end(){return "Gia quyến đã ra về; cửa cung đóng lại như cũ."},
  card(w){const b=B().tinh;if(!meCons()||S.out)return info(w);const g=Math.round((S.dad!=null?S.dad:b.base)*b.bacK);const o=od(b.ask.o[0]+(S.dad||0)/b.ask.o[1]);
   return Object.assign(info(w),{opts:[{n:"Nhận quà nhà gửi vào",fx:{},x:`thành: Bạc +${g}`,go:()=>apply({bac:g})},
-   {n:"Nhờ cha nói giúp trước triều",fx:{},x:`${word(o)} · thành: Danh +${b.ask.danh} · hỏng: không được gì`,go:()=>{if(roll(o))apply({danh:b.ask.danh})}}]})},
+   {n:"Nhờ cha nói giúp trước triều",fx:{},x:`${word(o)} · thành: ${spPiece("Danh","danh",b.ask.danh)} · hỏng: không được gì`,go:()=>{if(roll(o))apply({danh:b.ask.danh})}}]})},
  night(){return false}};
 /* LUẬT SỬA CẢ NHÓM (world_scan, batch 2): the j7 weekly "empnight" card (the Emperor at her door at night) ignored the night gate — while
    a window bars the night for her (long thể bất an, ôn dịch, vu cổ, away, the first weeks of a quốc tang, đại trai đàn) it leaves the pool. */

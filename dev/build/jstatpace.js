@@ -62,9 +62,19 @@ function spPart(lab,k,n,who,pre){let v=n;try{v=spSee(k,n,who)}catch(e){}v=Math.r
 function spGainOr(lab,k,n,who,pre){return spPart(lab,k,n,who,pre)||`${lab} đã tới mức, không thêm`}
 /* D-FACE-PACE-3 (laws 3 + 4 + 11): HER stat piece typed inside a face string («Danh ${…}») — the number apply() really lands, as j1 fmt prints an fx:
    Sủng through sgStat (sgReal: the Sủng pace, and what landed after the tap), a paced rise through spSee, a fall of an unsigned stat whole; 0 → «không đổi» */
-function spPiece(lab,k,n){let v=+n||0;const c=S&&+S[k]||0,cap=w=>Math.max(-c,Math.min(100-c,w))/* apply clamps her stat to 0..100 (EV-POP-CLAMP): Sủng 8 − 10 lands −8 */;
+/* the range of a stat = the ONE bounds table BAL.tbl.STATBD (jbal; j65 trueText and jlogsync read it too) */
+function spLim(k){return typeof STATBD==="object"&&STATBD&&STATBD[k]||null}
+function spPiece(lab,k,n){let v=+n||0;const c=S&&+S[k]||0,L=spLim(k),cap=w=>L?Math.max(L[0]-c,Math.min(L[1]-c,w)):w/* apply clamps her stat to its range, BAL.tbl.STATBD (EV-POP-CLAMP): Sủng 8 − 10 lands −8 */;
  if(k==="sung"){let w=v;try{w=sgReal(v)}catch(e){}w=Math.round(cap(+w||0));if(!w)return `${lab} không đổi`;const t=statTxt("sung",w,lab);return w!==v?t.replace(/ (?=[+\-−]?\d+$)/,SG_NB):t}
  try{if(SP_K[k]&&(v>0||SP_SIGN[k]))v=spSee(k,v)}catch(e){}return `${lab} ${affTxt(Math.round(cap(+v||0)))}`}
+/* D-FACE-PACE-3-R2 (laws 1 + 3): a stat piece of ANOTHER person p in a face — p's own rule, never her pace. ap(p,…) on someone else runs p's own
+   spG (peeked here, no carry written); the stat stays in its range (spLim) as every NPC write lands (ap, fall() cl(…,0,100), Math.max(0,…)):
+   Danh 3 − 10 lands −3. p === her → spPiece; p unknown (no card target) → the raw amount, as before */
+function spPieceOf(p,lab,k,n){if(p&&typeof S==="object"&&p===S)return spPiece(lab,k,n);let v=+n||0;if(!p||typeof p!=="object")return `${lab} ${balSg(v)}`;
+ try{if(SP_K[k]&&typeof spG==="function")v=spG(k,p,p[k],v,spRk(p),k,1)}catch(e){}const L=spLim(k);if(L){const c=+p[k]||0;v=Math.max(L[0]-c,Math.min(L[1]-c,v))}
+ return `${lab} ${affTxt(Math.round(+v||0))}`}
+/* D-FACE-PACE-3-R2 (law 3 after the tap): a RESULT line names what really landed — her stat k read before and after fn (the tap's apply) */
+function spGot(k,fn){const b=typeof S==="object"&&S?+S[k]||0:0;fn();return Math.round((typeof S==="object"&&S?+S[k]||0:0)-b)}
 /* PVQUY-POST-2 (law 4; MAIN 189 ruling: a display job must not change results): the dry run of LIVE's apply({hh:n}) — apply paces the rise
    (spG, her own carry), then S.hh's setter (j24 hhSet) hands that paced number to affAdd(Empress, her), which runs its own chain (traits,
    titles, feelings, mood, pace). No live Empress bond (no accessor) → apply's pace alone is the change. Writes nothing. */

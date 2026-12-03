@@ -190,7 +190,7 @@ const lkCard=rcpReg("lkNpc",(a,k,extra,sev)=>{const D=LK_ACT[k];if(!a||a.alive==
  return pushModal({t:D.n,who,h:`<p>${a.name||"Nàng"} bước tới, định ${D.verb.replace("{t}","ngươi")}. Ngươi có kịp né không?</p>`,opts:[
   /* mg-trim: «Né» = ONE roll of the odds the card shows, no game */
   (()=>{const dOd=BAL.slap.dodgeOdds[slapMg(true,a).tier];return tsOpt({n:"Né",odds:dOd,duoc:["nhẹ đi một bậc","nhẹ thì tránh hẳn"],mat:["dính trọn"],go:()=>show(fin(roll(dOd)?sev-1:sev))})})(),
-  tsOpt({n:"Đứng yên",odds:null,duoc:[`nhẫn nhịn: Đức +${BAL.cv.duc}`],kem:["dính trọn"],go:()=>{apply({duc:BAL.cv.duc});const r=fin(sev);if(r){log(r);pushModal({t:D.n,who,h:`<p>${r}</p>`})}}})]})})})();
+  tsOpt({n:"Đứng yên",odds:null,duoc:[`nhẫn nhịn: ${spPiece("Đức","duc",BAL.cv.duc)}`],kem:["dính trọn"],go:()=>{apply({duc:BAL.cv.duc});const r=fin(sev);if(r){log(r);pushModal({t:D.n,who,h:`<p>${r}</p>`})}}})]})})})();
 /* ---------- thủy đậu + đậu mùa (j13 rulebook) ---------- */
 try{const X=lkB().pox.thuydau;if(typeof ILL==="object"&&!ILL.thuydau)ILL.thuydau={n:"Thủy đậu",sea:X.sea,cont:X.cont,die:X.die}}catch(e){}
 (function(){if(typeof catchIll!=="function")return;const c0=catchIll;catchIll=function(p,k){const r=c0.apply(this,arguments);

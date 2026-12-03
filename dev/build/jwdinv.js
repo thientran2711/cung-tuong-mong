@@ -89,8 +89,8 @@ function wdActBtns(e,g){const w=wdItem(e);if(!w)return[];const B=[];const ag=wdA
  B.push(pbtn(`data-kinvact="gift" data-ix="${ix}"`,"Tặng",`tốn: ${BAL.time.cost.give} khắc · thành: chọn người nhận`,w.nt?"đồ ngự tứ: không được đem tặng":whyTime(BAL.time.cost.give)));
  const ntWhy=w.nt?"đồ ngự tứ: bán, cầm là bất kính":"",agWhy=ag?"":"chưa có ma ma hay thái giám tin cẩn";const pr=w.pr||0;
  const lo=Math.round(pr*WD.sellLo/100),hi=Math.round(pr*WD.sellHi/100),pct=ag?wdSellPct(S,ag):0;
- B.push(pbtn(`data-wd="sell" data-ix="${ix}"`,"Bán lén",`${word(100-wdLeak(S,ag))} · tốn: ${BAL.btn.wdTrade.k} khắc · thành: Bạc +${ag?Math.round(pr*pct/100):lo+"–"+hi} · kèm: lộ ra thì mang tiếng túng thiếu, Danh -${WD.sellDanh}`,ntWhy||agWhy||whyTime(BAL.btn.wdTrade.k)));
- B.push(pbtn(`data-wd="pawn" data-ix="${ix}"`,"Cầm cố",`${word(100-wdLeak(S,ag,true))} · tốn: ${BAL.btn.wdTrade.k} khắc · thành: Bạc +${Math.round(pr*WD.pawnPct/100)}, chuộc lại ${Math.round(pr*WD.redeemPct/100)} bạc trong ${WD.pawnWeeks} tuần · kèm: lộ ra thì Danh -${WD.sellDanh}`,ntWhy||agWhy||whyTime(BAL.btn.wdTrade.k)));
+ B.push(pbtn(`data-wd="sell" data-ix="${ix}"`,"Bán lén",`${word(100-wdLeak(S,ag))} · tốn: ${BAL.btn.wdTrade.k} khắc · thành: Bạc +${ag?Math.round(pr*pct/100):lo+"–"+hi} · kèm: lộ ra thì mang tiếng túng thiếu, ${spPiece("Danh","danh",-WD.sellDanh)}`,ntWhy||agWhy||whyTime(BAL.btn.wdTrade.k)));
+ B.push(pbtn(`data-wd="pawn" data-ix="${ix}"`,"Cầm cố",`${word(100-wdLeak(S,ag,true))} · tốn: ${BAL.btn.wdTrade.k} khắc · thành: Bạc +${Math.round(pr*WD.pawnPct/100)}, chuộc lại ${Math.round(pr*WD.redeemPct/100)} bạc trong ${WD.pawnWeeks} tuần · kèm: lộ ra thì ${spPiece("Danh","danh",-WD.sellDanh)}`,ntWhy||agWhy||whyTime(BAL.btn.wdTrade.k)));
  return B}
 function wdOpen(x){const g=x.g,e=wdEntryOf(g),w=wdItem(e);if(!w)return;const B=wdActBtns(e,g);const pawn=g.wdPawn!=null?S.wdPawn[g.wdPawn]:null;
  const F=[];if(g.n>1)F.push(`Trong rương: ${g.n} món.`);if(g.wdSlot)F.push("Ngươi đang mặc.");if(g.wdSlot==="y")F.push("Muốn thay, chạm ô Y phục ở Đang mang rồi chọn bộ khác.");

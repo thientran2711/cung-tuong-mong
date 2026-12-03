@@ -175,7 +175,7 @@ function vlCraftRun(m){if(!can(BAL.btn.veilCraft.k)||S.suc<VL.craftSuc){if(VL.ma
 PEND.vlnvp=pp=>{const L=vlNvpList(S);const O=L.map(k=>vlOpt({n:`${itm(k).n} · ${WD_GRADE[vlG({k})]}`,vlk:k,fx:{bac:-itm(k).pr},x:`tốn: ${BAL.btn.veil.k} khắc · thành: đồ phẩm ${wdPName(+k[2])}, ${VL_COVER[vlG({k})]}`,go:()=>{spend(BAL.btn.veil.k);S.bac+=itm(k).pr;log(vlBuyNvp(S,k))}}));
  O.push({n:"Thôi",fx:{},j67:"tốn: không tốn gì"});return{who:pEunCourt("ped"),t:"<p>Thái giám Nội vụ phủ dâng sổ mẫu: “Mạng che theo phẩm của "+kSay({srv:"m"},S,"{goi}")+", xin người chọn.”</p>",o:O}};
 PEND.vlout=pp=>{const ag=vlAgent(S);if(!ag)return null;const L=vlOutList(S);const lk=vlLeak(S,ag);
- const O=L.map(k=>vlOpt({n:`${itm(k).n} · ${WD_GRADE[vlG({k})]}`,vlk:k,fx:{bac:-vlOutPrice(k)},x:`${word(100-lk)} · tốn: ${BAL.btn.veil.k} khắc · thành: ${VL_COVER[vlG({k})]} · kèm: chưa rõ phẩm; lộ ra thì Danh -${VL.outDanh}`,go:()=>{spend(BAL.btn.veil.k);S.bac+=vlOutPrice(k);log(vlBuyOut(S,k))}}));
+ const O=L.map(k=>vlOpt({n:`${itm(k).n} · ${WD_GRADE[vlG({k})]}`,vlk:k,fx:{bac:-vlOutPrice(k)},x:`${word(100-lk)} · tốn: ${BAL.btn.veil.k} khắc · thành: ${VL_COVER[vlG({k})]} · kèm: chưa rõ phẩm; lộ ra thì ${spPiece("Danh","danh",-VL.outDanh)}`,go:()=>{spend(BAL.btn.veil.k);S.bac+=vlOutPrice(k);log(vlBuyOut(S,k))}}));
  O.push({n:"Thôi",fx:{},j67:"tốn: không tốn gì"});return{who:pMe(),t:`<p>${ag.name} thưa: “Chợ ngoài cửa Thần Vũ có đủ kiểu mạng, rẻ hơn Nội vụ phủ, chỉ là không biết đồ phẩm nào.”</p>`,o:O}};
 function vlWearUI(ix){const n=vlWear(S,ix);if(!n)return;window.__vlPick=null;log(`Ngươi đeo ${n}.`);render()}
 function vlOffUI(){const n=vlOff(S);if(n)log(`Ngươi tháo ${n}, cất vào rương.`);render()}

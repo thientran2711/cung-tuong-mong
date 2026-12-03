@@ -139,7 +139,7 @@ function kidDanger(k){if(!k||!k.alive)return"";const K=BAL.kidIll,X=BAL.ag.cx2,P
  else if(k.kIll){P.push(`${k.name} ${k.kIll.n}. Sức khỏe con còn ${k.hp}.`);
   P.push(`Không chữa, mỗi tháng bệnh trở nặng: ${chanceW(K.worse)}; Sức khỏe con như lúc này thì mỗi tháng không qua khỏi: ${chanceW(Math.round(K.worse*kidDieP(S,k)))}. Sức khỏe con lên ${K.well} là khỏi.`)}
  else return"";
- const R=[`Thái y viện: «Xin thuốc cho ${k.name}» (Tốn bạc ${-X.kidMed.c.bac}) hay «Cầu xin ngự y cho ${k.name}» (Tốn Sủng ${-X.kidAsk.c.sung}), Sức khỏe con +${X.kidMed.up}`,
+ const R=[`Thái y viện: «Xin thuốc cho ${k.name}» (Tốn bạc ${-X.kidMed.c.bac}) hay «Cầu xin ngự y cho ${k.name}» (Tốn ${spPiece("Sủng","sung",X.kidAsk.c.sung)}), Sức khỏe con +${X.kidMed.up}`,
   `trong cung: «Thức trông ${k.name}» (Tốn Sức ${-X.kidWatch.c.suc}), Sức khỏe con +${X.kidWatch.up}`];
  if(S.arts&&S.arts.y>=X.kidHeal.y)R.push(`«Chữa bệnh cho con» (Y thuật, Tốn Sức ${-X.kidHeal.c.suc}), Sức khỏe con +${X.kidHeal.up}`);
  P.push(`Đường chữa: ${R.join(" · ")}.`);return P.join(" ")}

@@ -247,7 +247,7 @@ const to0=talkOpts;talkOpts=function(p){const A=to0.apply(this,arguments);try{if
   const r=Math.min(7,S.rank||0),cost=B().read[r],af=(S.court&&S.court.ksp&&S.court.ksp.af.me)||0;const po=oddsCl(Math.round(B().peekO+af*B().peekAf+(S.tamco||0)/B().peekTc));
   const lk=A[0]&&A[0].k61?{lock:true,t:"Chưa biết người này là ai"}:{};/* j61 stranger gate: greet first, like every other talk card */
   A.push(Object.assign({n:"Xem sổ nguyệt sự",c:{bac:-cost},o:100,x:"thấy từng người báo kỳ ngày nào, ai tháng này không báo",run:()=>cyBook("đút lót xem sổ")},lk));
-  A.push(Object.assign({n:"Hầu chuyện, xem lén sổ nguyệt sự",c:{suc:-B().peekSuc},o:po,act:1,x:`thấy từng người báo kỳ ngày nào · hỏng: bị Tổng quản bắt gặp (thiện cảm -${B().peekAfLoss}), Danh -${B().peekDanh}`,
+  A.push(Object.assign({n:"Hầu chuyện, xem lén sổ nguyệt sự",c:{suc:-B().peekSuc},o:po,act:1,x:`thấy từng người báo kỳ ngày nào · hỏng: bị Tổng quản bắt gặp (thiện cảm -${B().peekAfLoss}), ${spPiece("Danh","danh",-(B().peekDanh))}`,
    run:()=>{if(roll(po))return cyBook("xem lén");apply({danh:-B().peekDanh});if(S.court&&S.court.ksp)S.court.ksp.af.me=af-B().peekAfLoss;return "bị Tổng quản bắt gặp đang liếc sổ; Danh -"+B().peekDanh+"."}},lk));
  }catch(e){console.error(e)}return A};
 

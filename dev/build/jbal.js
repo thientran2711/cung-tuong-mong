@@ -551,7 +551,7 @@ Object.assign(BAL.tbl,{BBAC:{night:0,contest:20,son:30,dau:15,promo:20,accuse:10
 /* F-ONECORE-4 (law 4, one table): the bounds of her stats as the log texts see them (j65 trueText «đã đầy / chạm đáy», jlogsync lsFix / lsReplay). Was two
    tables: jlogsync {th,hh,mat:[0,10],bac:[0,1e9]} and j65 {th,hh} whose fallback [0,100] took Tai mắt as full only at 100 and Bạc as full at 100.
    The real rules: th / hh clamp -100..100 (j1 apply), Tai mắt = her real list capped at BAL.ag.know.tm.cap (jagknow tmSync), Bạc ≥ 0 with no top. */
-Object.assign(BAL.tbl,{STATBD:{th:[-100,100],hh:[-100,100],get mat(){return [0,BAL.ag.know.tm.cap]},bac:[0,1e9]}});const STATBD=BAL.tbl.STATBD;
+Object.assign(BAL.tbl,{STATBD:{sung:[0,100],danh:[0,100],suc:[0,100],sac:[0,100],tai:[0,100],tamco:[0,100],duc:[0,100],ghen:[0,100],an:[0,100]/* D-FACE-PACE-3-R2: the 0..100 stats named (readers defaulted to [0,100]; jstatpace spPiece / spPieceOf read them) */,th:[-100,100],hh:[-100,100],get mat(){return [0,BAL.ag.know.tm.cap]},bac:[0,1e9]}});const STATBD=BAL.tbl.STATBD;
 /* F-LAW2-GIFT r2 (Foreman F ruling 03/12, law 2 + law 4): «Bỏ độc» = ONE flat set Nhẹ · Vừa · Nặng per target over the poisons the giver HOLDS.
    k: poison → tier (0 nhẹ, 1 vừa, 2 nặng); inside a tier the game draws one held poison of that tier. npcOan: an NPC poisoner's tier by its oán toward
    the target (below [0] → nhẹ, from [0] → vừa, from [1] → nặng), then the nearest tier it holds (lower first). Read by jpoison pgTierOf / pgNpcPick. */

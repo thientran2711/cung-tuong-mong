@@ -73,7 +73,7 @@ function tyDressOpt(k){const K=BAL.ty.dressK,nm=tyDressPick();if(!nm||S.coop)ret
    Q.push({t:"Ra ngoài khi mặc trung y?",kind:"notice",act:1,h:`<p class="past">${when()}</p><p>Ngươi đang mặc trung y (${TY_COL[tyTier(S)]}), chưa khoác y phục.</p><p>Mặc trung y ra khỏi tẩm cung là thiếu lễ, người trong cung sẽ chê cười: ${c.L.join("; ")}.</p>`,
     /* review/event-cull (owner 30/11 ~02:50Z, law 3): «Ở lại — không đổi gì» is gone (the kit ✕ stays home); «Khoác y phục rồi đi» REALLY dresses her
        (wdAutoFor: the robe that suits her phẩm, her own chest first, the issued one always at hand) for BAL.ty.dressK khắc, then she walks out unshamed */
-    opts:[].concat(tyDressOpt(k),[{n:"Vẫn đi",fx:{},x:`được: ra ngoài ngay${tyDressPick()&&!S.coop?`, giữ ${BAL.ty.dressK} khắc thay y phục`:""} · mất: Danh -${c.danh}${c.duc?` · Đức -${c.duc}`:""}`/* RV-218 law 3: never loss-only */,go:()=>{try{S.tyWent=`${wk()}.${S.buoi||0}`}catch(e){}setTimeout(()=>{window.__tyGo=1;try{goTo(k)}finally{window.__tyGo=0}},0)}},
+    opts:[].concat(tyDressOpt(k),[{n:"Vẫn đi",fx:{},x:`được: ra ngoài ngay${tyDressPick()&&!S.coop?`, giữ ${BAL.ty.dressK} khắc thay y phục`:""} · mất: ${spPiece("Danh","danh",-c.danh)}${c.duc?` · ${spPiece("Đức","duc",-c.duc)}`:""}`/* RV-218 law 3: never loss-only */,go:()=>{try{S.tyWent=`${wk()}.${S.buoi||0}`}catch(e){}setTimeout(()=>{window.__tyGo=1;try{goTo(k)}finally{window.__tyGo=0}},0)}},
           {n:"Thôi",fx:{},go:()=>{}}])});render();return}
   const r=g0.apply(this,arguments);try{if(S&&S.place===k)tyCharge(k)}catch(e){}return r};window.goTo=goTo})();
 /* a visitor at home while she is in trung y */
@@ -162,7 +162,7 @@ A("tyrob","Giật y phục",{get c(){return S&&tyBac(S)?{bac:-BAL.ty.act.bac}:{}
   ducSure:()=>BAL.ty.act.duc/* EV-FACE-C-FIX: tyActDo takes it on every tap (now cover.ownDuc: taken once) → Tốn (jcover actCSee) */,
   f:(a,t)=>{if(tyBac(a)){ap(a,{bac:-BAL.ty.act.bac});return tyActDo(a,t,false)}return tyActDo(a,t,true)}});
  A("tyrobl","Sai cung nữ thân tín giật y phục",{c:{},ok:(a,t)=>!!tyM(a)&&tyActOk(a,t),o:(a,t)=>tyActO(a,t,true),get x(){return `không tốn bạc · cung nữ thân tín thiện cảm -${balAb(BAL.loyalCost)} · khó hơn`},ducSure:()=>BAL.ty.act.duc,f:(a,t)=>tyActDo(a,t,true)});/* internal only (old saves / plans); not offered: «Giật y phục» is the one road */
- AOUT.tyrob=aoLz(()=>`y phục nàng về rương ngươi, nàng mặc trung y, Danh -${BAL.ty.robDanh}${S&&!tyBac(S)?` · cung nữ thân tín thiện cảm -${balAb(BAL.loyalCost)}`:""}`,()=>`về tay không · bị bắt: nàng nắm ${balAb(BAL.eff.j8.evCaught)} chứng cứ`);
+ AOUT.tyrob=aoLz(()=>`y phục nàng về rương ngươi, nàng mặc trung y, ${spPieceOf(typeof J78==="object"&&J78.cardV||null,"Danh","danh",-BAL.ty.robDanh)}${S&&!tyBac(S)?` · cung nữ thân tín thiện cảm -${balAb(BAL.loyalCost)}`:""}`,()=>`về tay không · bị bắt: nàng nắm ${balAb(BAL.eff.j8.evCaught)} chứng cứ`);
  AOUT.tyrobl=aoLz(()=>`y phục nàng về rương ngươi · cung nữ thân tín thiện cảm -${balAb(BAL.loyalCost)}`,()=>`về tay không · bị bắt: nàng nắm ${balAb(BAL.eff.j8.evCaught)} chứng cứ`);
  const why=t=>{try{return tyOn(t)?"nàng đang mặc trung y":!(wdOf(t).y&&wdItem(wdOf(t).y))?"nàng không mặc y phục nào":""}catch(e){return""}};
  LACK.tyrob=t=>!tyBac(S)&&!tyM(S)?`cần Bạc ${BAL.ty.act.bac} để thuê người, hoặc cung nữ thân tín (Thiện cảm ${balAb(BAL.loy.low)}+)`:why(t);

@@ -52,12 +52,12 @@ function fgGo(p,t,way){const F=fgF(),T=F[t];if(!T||!fgCan(p,t,way))return null;c
 function fgOpt(t,way){const F=fgF(),T=F[t],m=fgHome(S);if(!m)return null;const why=!fgCan(S,t,way);
  const lab={nhe:"Nhẹ",vua:"Vừa",nang:"Nặng"}[t];const mt=m.t.toLowerCase();
  if(t==="nhe")return{n:`${lab}: thư kèm ${itm(T.item).n.toLowerCase()} tự tay thêu`,fx:{},dis:why?`Sức dưới ${T.suc}`:"",
-  x:`tốn: ${F.k/* F-ODDS-TYPED (law 7, OD 26/11): Nhẹ never rolls (fgGo ok=true) → no ladder word (was a typed full-odds word «Rất vững») */} khắc, Sức -${T.suc} · thành: ${mt} thiện cảm +${T.af}, Đức +${T.duc}`,go:()=>fgDo(t,way)};
+  x:`tốn: ${F.k/* F-ODDS-TYPED (law 7, OD 26/11): Nhẹ never rolls (fgGo ok=true) → no ladder word (was a typed full-odds word «Rất vững») */} khắc, Sức -${T.suc} · thành: ${mt} thiện cảm +${T.af}, ${spPiece("Đức","duc",T.duc)}`,go:()=>fgDo(t,way)};
  const e=way==="item"?fgPiece(S,t):null;const pay=way==="bac"?`Bạc -${F.fee+T.bac}`:`Bạc -${F.fee}`;/* the piece itself is named in the option title (the Tốn row holds amounts only) */
  const ret=t==="nang"?`tháng sau nhà gửi đồ vào, tiền nhà gửi thêm Bạc +${T.up} trong ${T.m} kỳ`:"tháng sau nhà gửi đồ vào";
  return{n:`${lab}: ${way==="bac"?`gửi bạc giúp nhà`:`gửi ${e?fgPieceN(e).toLowerCase():"một món đồ trong rương"}`}`,fx:{},
   dis:why?(way==="item"&&!e?"không có món đồ hợp":"không đủ bạc"):"",
-  x:`${word(fgO(S,t))} · tốn: ${F.k} khắc, ${pay} · thành: ${mt} thiện cảm +${T.af}, Đức +${T.duc}, Danh +${T.danh}, ${ret} · hỏng: Kính sự phòng giữ ở cửa cung${way==="item"?" (đồ về kho Nội vụ phủ)":""}, Danh -${T.lostDanh}${T.lostDuc?`, Đức -${T.lostDuc}`:""}`,go:()=>fgDo(t,way)}}
+  x:`${word(fgO(S,t))} · tốn: ${F.k} khắc, ${pay} · thành: ${mt} thiện cảm +${T.af}, ${spPiece("Đức","duc",T.duc)}, ${spPiece("Danh","danh",T.danh)}, ${ret} · hỏng: Kính sự phòng giữ ở cửa cung${way==="item"?" (đồ về kho Nội vụ phủ)":""}, ${spPiece("Danh","danh",-T.lostDanh)}${T.lostDuc?`, ${spPiece("Đức","duc",-T.lostDuc)}`:""}`,go:()=>fgDo(t,way)}}
 function fgDo(t,way){if(!S||S.dead||!can(fgF().k))return;const b=rsnap();spend(fgF().k);const r=fgGo(S,t,way);if(!r)return;log(r.txt);try{resultShow("Gửi quà về nhà",b,r.ok)}catch(e){}try{render()}catch(e){}}
 PEND.fgSend=()=>{const m=fgHome(S);if(!m)return null;
  const o=[fgOpt("nhe"),fgOpt("vua","item"),fgOpt("vua","bac"),fgOpt("nang","item"),fgOpt("nang","bac")].filter(Boolean)

@@ -92,7 +92,7 @@ function srvRoadActs(s){const A=[],H=BAL.house,B=srB();if(!s||!srOn())return A;c
  /* XỬ TRÍ · Nặng */
  const sell=servSellO(S,s);
  A.push(mk("nặng","Trả về Nội vụ phủ",Object.assign({o:H.fireOk,fix:1,c:{bac:-H.swapBac,danh:-H.swapDanh},x:`${nm} rời cung ngươi, Nội vụ phủ đưa người khác đến thay (nết chưa rõ)`,
-  risk:`đuổi 2 người trong nửa năm: Danh -${H.swapTwiceDanh} · ${nm} mang hận, về Nội vụ phủ vẫn sống, có thể sang hầu cung khác${sell>0?` · ${he} đem chuyện của ngươi bán cho kẻ thù: ${chanceW(sell)}`:""}`},S.bac<H.swapBac?{lock:true,t:`thiếu bạc (cần ${H.swapBac})`}:{},
+  risk:`đuổi 2 người trong nửa năm: ${spPiece("Danh","danh",-H.swapTwiceDanh)} · ${nm} mang hận, về Nội vụ phủ vẫn sống, có thể sang hầu cung khác${sell>0?` · ${he} đem chuyện của ngươi bán cho kẻ thù: ${chanceW(sell)}`:""}`},S.bac<H.swapBac?{lock:true,t:`thiếu bạc (cần ${H.swapBac})`}:{},
   {run:()=>{if(S.bac<H.swapBac)return;if(isM)log(srFireMaid());else servAct("doi",s.sid)}})));
  /* every row: the run is wrapped with the result frame (one result per tier: real numbers + the person, MAIN 210 (a)) */
  A.forEach(a=>{try{srFace(s,a)}catch(e){console.error("srFace",e)}const f=a.run;delete a.run;const lab=`${a.n} · ${nm}`;a.open=()=>{if(a.lock)return;const bf=rsnap();const kk=a.nopay?0:talkK(a);const ok=f();srPay(kk);srDone(lab,bf,ok===false?false:ok===true?true:null);try{render()}catch(e){}}});
@@ -105,7 +105,7 @@ function srFace(s,a){const H=BAL.house,B=srB(),nm=s.name,he=srHe(s),mk=v=>typeof
  const isM=srIsM(s),am=typeof amOn==="function"&&amOn(),close=am?BAL.mline.riseLoy:BAL.loy.close,c=s.cause,E=BAL.eff.j24;
  if(n==="Ban thưởng"){const v=c&&!c.fault?E.loyalJudgeServ_7:E.loyalJudgeServ_9;G.push(`${nm} thiện cảm ${balSg(v)}`);if(c&&!c.fault)G.push(`kẻ hầu khác thiện cảm ${balSg(E.loyalJudgeServ_8)}`);P.push(`Bạc -${H.thuongBac}`)}
  else if(/^Tha lỗi/.test(n)){G.push(`${nm} thiện cảm ${balSg(E.loyalJudgeServ_5)}`);K.push(`kẻ hầu khác thiện cảm -${balAb(E.loyalJudgeServ_6)}`)}
- else if(n==="Xin ghi công"){G.push(`${nm} công lao +${BAL.ag.par3.house.merit}`,`còn thiếu ${BAL.dbMerit-(s.mp||0)} công lao mới đủ thăng phẩm`);P.push(`Bạc -${H.upBac}`,`Danh -${H.upDanh}`)}
+ else if(n==="Xin ghi công"){G.push(`${nm} công lao +${BAL.ag.par3.house.merit}`,`còn thiếu ${BAL.dbMerit-(s.mp||0)} công lao mới đủ thăng phẩm`);P.push(`Bạc -${H.upBac}`,`${spPiece("Danh","danh",-H.upDanh)}`)}
  else if(/^Thăng phẩm lên /.test(n)&&!a.lock){G.push(`${nm} lên ${n.replace(/^Thăng phẩm lên /,"")}`,`${nm} thiện cảm +${BAL.dbGain}`);K.push(`kẻ hầu khác ghen tị — thiện cảm -${BAL.dbEnvy}`);f=`Nội vụ phủ không duyệt: không mất bạc · ${nm} thiện cảm -${BAL.dbFail}`;P.push(`Bạc -${dbCost(s)}${!isM?" (hoặc xin Hoàng hậu / Thái hậu chuẩn)":""}`)}
  else if(n==="Tiến cử lên hầu Hoàng thượng"&&!a.lock){const room=roomFor("consort");
   if(room)G.push(`${nm} được phong ${RANKS[0].n}`,`${nm} đủ thân (thiện cảm từ ${close}) thì nhớ ơn ta`);else G.push(`${nm} được Hoàng thượng sủng hạnh`,`hậu cung có chỗ thì được phong ${RANKS[0].n}`);
@@ -116,7 +116,7 @@ function srFace(s,a){const H=BAL.house,B=srB(),nm=s.name,he=srHe(s),mk=v=>typeof
  else if(n==="Điều đi việc ngoài"){G.push(`${nm} ít nghe chuyện trong phòng — lỡ miệng ít đi một nửa`,`người cung khác khó gặp ${nm}`);K.push(`${nm} thiện cảm -${B.ngoai.loy}`,`không sai ${nm} dò la · việc kín · phòng bị được`.replace(/ · /g," hay "));if(typeof thcIs==="function"&&thcIs(S,s))K.push(`${nm} thôi làm cung nữ thân cận`)}
  else if(n==="Gọi về hầu trong"){G.push(`${nm} thiện cảm ${balSg(B.ngoai.back)}`,`lại sai ${nm} việc kín được`)}
  else if(n==="Trả về Nội vụ phủ"){const sell=servSellO(S,s);G.push(`${nm} rời cung ta`,`Nội vụ phủ đưa người khác đến thay (nết chưa rõ)`);f=`Nội vụ phủ không duyệt: ${nm} ở lại · Bạc và Danh vẫn mất`;
-  K.push(`${nm} mang hận — về Nội vụ phủ vẫn sống và có thể sang hầu cung khác`);if(sell>0)K.push(`${nm} đem chuyện của ta bán cho kẻ thù (${chanceW(sell)})`);P.push(`Bạc -${H.swapBac}`,`Danh -${H.swapDanh} (đuổi 2 người trong nửa năm: Danh -${H.swapTwiceDanh})`)}
+  K.push(`${nm} mang hận — về Nội vụ phủ vẫn sống và có thể sang hầu cung khác`);if(sell>0)K.push(`${nm} đem chuyện của ta bán cho kẻ thù (${chanceW(sell)})`);P.push(`Bạc -${H.swapBac}`,`${spPiece("Danh","danh",-H.swapDanh)} (đuổi 2 người trong nửa năm: ${spPiece("Danh","danh",-H.swapTwiceDanh)})`)}
  else return a;
  /* the odds word leads (Tiến cử shows it even when sure: MAIN 211 (1)); a failed roll is its own «hỏng:» row in her words (the kit's soft «Tốn công» line never stands in for it) */
  const od=oddsOf(a)<100&&typeof word==="function"?word(oddsOf(a))+" · ":"";/* a sure row (o 100: a free seat under jagmaid) carries no word, else the kit adds a «Bại» that cannot happen */
