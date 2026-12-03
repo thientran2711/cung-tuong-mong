@@ -199,3 +199,42 @@ G6 shape = B-UNION-1's «clean run FAILED G6 (pick not tapped)». Next: compare 
 Medians: union tasks 62 vs LIVE 64 (day ceiling 72: all ≤70); longTaskMax 4924 vs 4222 (>5000 once each side: union 5691, LIVE 5430 = noise rule); tab 553 vs 518 (limit 674); buổi 4657 vs 6610; leftover cards 1/1/0 vs 1/1/3. → (B) final perf PASS. (Note: LIVE bc4a38e4's own day-life count sits at 51–70, higher than earlier LIVEs 30–64.)
 ### (A) restack on LIVE bc4a38e4 + jhcring REVIEW 18 fix folded → review/lb1-43-union-l90 @ **cca16734** (d22e3092 fold + merge bc4a38e4, rebuilt). Gate: 549 modules; lost = list hand-hunk + K-UNION-PERF 2 lines + jhcring 7 lines + coop-clear 2 SCN/MAKING lines (all replaced on purpose); «thin G her week» = 1.
 ### (A) thin-g A/B vs pure W8 3dfba227 (own build in /home/user/wt/w8, own local Worker :8788; (A) Worker :8787), one room test at a time, order A1 W1 A0 W0 A1 W1 A0 W1 A1 A0 W1 A1 A0 — running (results in the handover below).
+| # | build | swap | result | s | note |
+|---|---|---|---|---|---|
+| 1 | (A) cca16734 | 1 | 31/31 | 396 | |
+| 2 | W8 3dfba227 | 1 | **30/31 FAIL G6** | 241 | same shape as (A) 9d8880b9 run 4: pick «Cúng dường hậu hĩnh» not tapped (guest queue held) |
+| 3 | (A) | 0 | 31/31 | 301 | |
+| 4 | W8 | 0 | 31/31 | 343 | |
+| 5 | (A) | 1 | 31/31 | 329 | |
+| 6 | W8 | 1 | **STALL** (timeout 1500 s) | 1500 | |
+| 7 | (A) | 0 | **30/31 FAIL G2** «her month on the host = the solo rules, same dice (personal keys)» [["inv",16,15]] (host 16 items vs solo twin 15; twin ran with q 3 cards) | 380 | OPEN |
+| 8 | W8 | 1 | 31/31 | 324 | |
+| 9 | (A) | 1 | 31/31 | 323 | |
+| 10 | (A) | 0 | 31/31 | 343 | |
+| 11 | W8 | 1 | **31/32 FAIL setup** «week merged once» (thq: «Việc khó xử» j7c live card) | 1040 | |
+| 12 | (A) | 1 | 31/31 | 436 | |
+| 13 | (A) | 0 | 31/31 | 356 | |
+Reading: (A) cca16734 7/8 PASS (G6 0/8 this batch); pure W8 2/5 PASS (G6 ×1, stall ×1, setup ×1) → the G6 pick-not-tapped shape is W8's OWN (pre-existing, not the union). (A)'s one G2 inventory mismatch (16 vs 15) has no W8 twin in 5 runs → OPEN until shown on W8 or explained (a FAIL until then).
+
+## HANDOVER (B-UNION-2 → B-UNION-3) — context 40 % of 1M (START ~4 %, roll 44 %), depth 7
+State (all pushed review/*, never main):
+- (B) review/lb1-43-union-now8-l90 **ce849552** (FF of LIVE bc4a38e4): RV PASS (B-RV-17 REVIEW 18 r2) + KEEPER OK (keeper 27) + final perf ×3 PASS → LAND READY, with LB-1 (READY TO PUSH posted). Nothing left for (B) unless LIVE moves before landing (then: restack = built-only merge + rebuild + gate + perf ×3 interleaved alternating vs the new LIVE).
+- (A) review/lb1-43-union-l90 **cca16734** (= (B)'s content + W8 coop 3dfba227 + test-only bot fix 9d8880b9 lib/coop-clear.js arrival ring + LIVE bc4a38e4). NOT RV READY yet.
+Next steps for (A):
+1. G2 inv 16/15 (run 7, swap 0): rerun (A) swap 0 ×5 + pure W8 swap 0 ×5 (A/B as above). If W8 shows G2 too → W8's own; if only (A) → find which item differs (DBG=1 dumps; G2 prints personal keys) and route to the unit that adds/removes items (act-art pets / newlife-leak / ring-all gift ring are suspects; not checked).
+2. (A) gates still owed on cca16734: hcring-frame-close Fold+iPad ×5 under load (36/36, armed=false); kit-std-scan Fold+iPad = LIVE; final perf ×3 interleaved alternating vs LIVE bc4a38e4 (quiet box) with leftover cards; source gate.
+3. Then RV READY (A) → B-RV-18 session_01N1tNP64hM3saMkv5E9KgDv + B-QC-2b session_01N1tNP51jU8S9vbh5sknv4c + Foreman B (c8 = session_01N1tNP3rZY3vS5io8LfsCgR) + LB-1 session_01N1tNP6VmxsKFvgvw4UcDCK; quote KEEPER OK keeper 24 (hcArm…) + keeper 27 (hcMark/hcIs/hcKey) and the arrival-ring diagnosis (Foreman c7 accepted: test-side, not a self-heal).
+Recipes (this box's files are gone in a new session — rebuild them):
+- worktree: sparse (`'/*' '!/dev/shots/' '!/dev/owner-shots/' '!/dev/figwork/'`), fetch --depth=30 under flock /home/user/wt/fetch.lock; `bash dev/site/hooks/install.sh`.
+- restack: `git merge --no-commit origin/main`; built files `git checkout --theirs index.html sw.js`; assemble list conflicts = union (HEAD order + new names after their predecessor); CHANGE.txt keep both; `bash dev/site/build_site.sh`; commit. Gate: every assemble module's first lines present in index.html + every '+' line of base..side present (only replaced hand-hunks «lost»).
+- perf: `node dev/tools/quickcheck.js <wt> <live index.html> --runs 1 --out <dir>`; for live-new order run it with the LIVE worktree as <wt> and the union's index.html as the old file; read steps.perfRuns (longTasks200, longTaskMaxMs, tabMs, buoiMs, buoiCards). Quiet box only.
+- thin-g: `cd coop/worker && npm install && npx wrangler dev --local --port 8787 --ip 127.0.0.1` in the (A) worktree; `WEEKS=4 timeout 1500 node dev/test/coop-thin-g.js http://127.0.0.1:8787 13 <0|1>`; pure W8: worktree at 3dfba227, `python3 dev/build/assemble.py && bash dev/site/build_site.sh`, its own Worker on :8788. One room test at a time. Stall probe: a 60 s watchdog dumping both seats (#modal, Q, .kscn, kitRing.cur.o keys, elementFromPoint at the card button) — uncommitted, rebuild if needed.
+- under-load proof: run the gate while a heavy test (thin-g or act-art-scan) runs beside it; note loadavg.
+Takeover prompt lines (copy verbatim):
+ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217)
+- The "Lượt n/30" counter from the owner's global chat preferences is ONLY a display counter here. It is NOT the rollover trigger for the Cung Tường Mộng main chat or any foreman. Never hand over because n reached 30.
+- Trigger = context (owner OD:L1217 + ceiling 16/11 08:15Z s13): at session start note your starting context as a % of the window (START_CTX; get_session context_usage.used_tokens, or your own estimate when it reads 0) in your first handover line. Roll over when context >= START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), and NEVER above 60 % of the window (hard ceiling). Then write the handover, open the next session yourself (create_session), and stop.
+- Every takeover prompt you write MUST copy these three lines verbatim. Workers roll over too (owner 16/11 08:22Z s14, option 1): at START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), ceiling 60 %; a worker may finish if only push + report remain; it writes its handover in its report file and tells its coordinator, and the COORDINATOR opens the successor (never the worker).
+LINEAGE (owner 17/11, every foreman and main): your first STATUS/HANDOVER line states "depth <get_session lineage.depth>"; open workers as your children; ALWAYS roll over by opening your own child (create_session) at EVERY depth the system allows, up to the limit (8) — never stop early; ONLY when create_session is refused (limit reached or any error) write the handover — write the handover + a FOR MAIN line so the owner opens a ROOT from claude.ai. Every takeover prompt copies this line. (As a WORKER: you do not open your own child; write the handover in your report and tell Foreman B.)
+SLEEP = STANDBY PASTE BLOCK (owner 18/11 ~07:45Z): when the owner says she is going to sleep, your SAME reply gives her, unasked, this paste block: "You are FOREMAN B ROOT STANDBY (depth 0) of Cung Tường Mộng. Read dev/handover/TAKEOVER_FOREMAN_STANDBY.md on branch claude/cung-tuong-mong-handover-hj0h8w with <X> = B and follow ONLY the STANDBY FIRST part until your line sends TAKE OVER NOW." Register the standby id in FOREMAN_B_STATUS. Every takeover prompt copies this line.
+FOR MAIN: Foreman B c8 is at depth 8 (cannot open seats) → B-UNION-3 is to be opened by MAIN / B standby from this handover.
