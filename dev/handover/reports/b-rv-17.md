@@ -131,3 +131,4 @@ FAIL (2) fixed: KIT §97 (a) rewritten IN PLACE («a place change SEEN by her ke
 | LIVE bc4a38e4 run 2 (mutant) | FAIL 4 (K1 + K2 red both devices) ✔ |
 FAIL (1) fixed: K2 reaches the real «Tuyển chọn» card on Fold 3/3 through lib/pend-open (held = FAIL, no private retry) ✔.
 ### VERDICT: ★ RV PASS 3cd592f0 (= author sha, FF of LIVE bc4a38e4). Land waits its QC line (QC-4b).
+(REVIEW 17 carry ~01:20Z: K-CARD-KEEP restack review/kit-card-keep 7b8b7836 on LIVE bc4a38e4 — source md5 1efb2492 = cab4921a's, FF, 0 removed → RV PASS carries; land waits only the QC-4b line.)
