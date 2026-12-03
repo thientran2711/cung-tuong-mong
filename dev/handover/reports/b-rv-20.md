@@ -3,3 +3,29 @@ PRIORITY #1 CHECK: seat continues RV-19 queue (HANDOVER end of b-rv-19.md) | FOR
 UP 03/12 (container clock) — depth 2 — START_CTX ~6 % → roll line 46 %, ceiling 60 %. LIVE c1d9d1bd.
 Queue: (a) kit-size-guard r3 (KEEPER 29) → (b) K-TB-FIT r2 (PK-9) → (c) union A / 82 (UNION-3) → (d) stale-harness → (e) kit-audit1-xl a9dd5641 carry (LB-1); coop-queued-paint when RV READY; unit 80 waits PK-9.
 
+## REVIEW 1 — unit 82 r8 review/lb1-82-r8 bda0803b (B-UNION-3; = lb1-102 888c9b94 on LIVE c1d9d1bd + c6485b61 + 510089ac + bda0803b)
+PRIORITY #1 CHECK: Foreman B 17:18Z order + UNION-3 RV READY | reports/b-union-1.md «B-UNION-3 r8» | KEEPER 28 SIZE FAIL row (b-kit-rows.md) | OD L2835/L2840 (WHEEL CAP) | unit 82 body = lb1-82 b2f68fee LAND READY (QC-5, Foreman B 09:50Z) | claims B-UNION-3.
+KIT CHECK: reuses §102.7b faces row (.faces.kstg-spk), kitNameRank tag, j39 porOf, kitRingItem + kitWheelMax / BAL.kring.maxWheel (KIT_CHECKLIST.md). kit-std-scan (full, Fold + iPad): 82 = X01 1 (see T1: a LIVE fault reached by this life), all other rules 0; LIVE = PASS (that card not reached).
+CARRY (body): FF of LIVE ✔ · lb1-102 per-file sorted +/- delta md5 over c1d9d1bd == b2f68fee over 052e8a4f for every non-built file ✔ (0 differ, 0 extra files) · removed only dev/test/kit-wear-row.js (same in b2f68fee, intended) ✔ · files shared with the LIVE move (j10 j3 jamove jopic) → scans run on this build ✔ · build_site.sh rebuild = committed index.html except the build line; sw.js identical ✔.
+DELTA read: 510089ac — HER face object (w0===S / __kp===S / w ["me"]) → pr=S → no speaker row (one check for all 83 who:pMe() sites, law 11) ✔. bda0803b — nameless/title-only speaker row shows a PORTRAIT: .who own non-fig picture, else porOf(person), else fig-→por- twin of the frame figure (src attr is always the 900 file; jfighd keeps src, only srcset gets hd) ✔. c6485b61 — kit-ring-all B wants min(bag, kitWheelMax()), KIT.md §104 line overwritten in place (law 14) ✔.
+Runs (my box, worktree root over http):
+| check | result |
+|---|---|
+| kit-ring-all | PASS — A 10/24/40/120 all tiles both devices; bag sample Fold 7/7 · iPad 12/12 (cap from BAL); errs 0 |
+| hcring-frame-close | PASS 36/36 (Fold + iPad × court/rv/staff × F1–F6) — run via http.server: the test's own node server boot timed out ×2 on this box (harness, T2) |
+| kk89b-wheel7 | PASS, 0 page errors |
+| one-core-guard | PASS (inline 2328 = baseline, fails 0) |
+| end-fit-scan (lb1-103 copy) iPad | 62 frames · scrolls 1 = PEND:pmLad 457/367 (LIVE baseline) · shrunk 0 · **PEND:ttw gone** (no speaker row) |
+| end-fit-scan Fold | 64 frames · scrolls 0 · shrunk 0 |
+| speaker faces row probe (same runs) | 48 rows (24 Fold + 24 iPad: ch1 ch2 trungcuu dongchi j7c ksp night2 giu prep cmBrawl/Land/Sec kc2Sel nfsum pmPick ctnsum + SRV ×8) — every src = por-*, loaded, 39–41 px; 0 fig-* |
+LOOK (DSF 1, looked): Fold ksp — «Hoàng thượng» face portrait + name tag in the story box, text + 3 tier cards unscrolled ✔; iPad ch1 — «Thái hậu» face portrait + tag ✔. A face, not a body.
+(c) RULING CHECK (Foreman B asked): OD 29/11 ~20:12Z/~20:13Z verbatim «12 người hay 7 người thì nó phụ thuộc vào cái iPad hay là cái điện thoại màn hình dọc» → BAL.kring.maxWheel {kv1 7, kv2 12}, over the cap = grid / list. Fold itarget 11 / plantsv 9–10 → list IS the owner's rule, not a fault ✔. The guard's Fold ring floor 51 was frozen on a LIVE without the cap → the floor is the keeper's (KEEPER 29) to lower; the cap itself changes only with the owner (law 16).
+Laws: 1 n/a · 2/3 n/a (no choice changed) · 4 ✔ (cap read from BAL; no typed number) · 6c ✔ (sample shows N, Tư trang grid holds every piece) · 9 ✔ kit parts only · 11 ✔ (whole speaker family; one HER check) · 12 ✔ both devices · 14 ✔ KIT.md in place · 16 ✔ cap untouched.
+TICKETS (not blocking 82):
+- T1 (LIVE fault, kit keeper): a Tốn TIME RANGE is painted red — j19 KNEU only knows «\d+ khắc», so kaRows gives «1 đến 2 khắc» class r (kit X01: time = dark ink). Proved on LIVE c1d9d1bd and 82 alike: kaBody(kaRows(kaModelStr('tốn: 1 đến 2 khắc, Đức 0 đến 1 · …'))) → <span class="ef r">1 đến 2 khắc</span>. Seen on 82 in «Làm nhục · vừa» (Hoàng hậu, Giao thiệp, disabled). Family = every tier door with a khắc range.
+- T2 (harness): hcring-frame-close's own createReadStream server (no content-type) → kit-ring-boot waitForFunction 240 s timeout ×2 here; the same test against python http.server PASS. Point it at QC_URL / a typed server.
+- T3 (nit): fig-→por- twin has no fallback when no por- exists (img/fig-eunuch-ndp-tray.webp, a tray prop) → a broken face if a prop is ever the frame figure with a tag.
+- Still owed (not mine): KEEPER 29 SIZE re-sign on bda0803b (+ Fold ring floor), K-SPK-FACE-FIT (kc2Sel 164/126 on 81+82), (b) L/XL growth = MAIN.
+No CDN shots uploaded (scratch only, deleted).
+### VERDICT: ★ RV PASS bda0803b (unit 82 r8). FF of LIVE c1d9d1bd. Land needs KEEPER 29 SIZE OK + CDN img/ACTS.json 7 keys (go-live note).
+
