@@ -254,3 +254,29 @@ same-world family once — LIVE failed the same family's rebirth row once in the
 review/coop-n14-keepgap (c348f7fee), review/coop-n14-keepgap-r2 (94707d07), -r3 (1cac33f3), -r4 (ea0e858f); review/coop-seed3-drift (a9559f2e, replaced by -r2).
 
 ### SEAT 3 state (ctx ≈ 22 %): DONE both jobs; waiting RV-15 verdicts. Container-local: worktrees /home/user/wt/{live,r5,drift,drift2}, traces /home/user/wt/proof, workers :8798/:8799.
+
+### SEAT 3 — TICKET emoH «same world» split (Foreman B c8, from RV-15 REVIEW 7) → **review/coop-e2e-feelgroup b690c2a8** (on stack 409dcdea; test only)
+PRIORITY #1 CHECK ('emoH same world FEEL'): OD 0 | ledger 0 | main a2299a71 coop-e2e.js FEEL rule (mk/emo only) | review/* none | reports: coop-host-lag.md L54
+(the hhBind emoH fault, fixed), coop-rebirth-resync.md L27 «emoH / mk … test prints as other family; KEEP (already info-only)» — but FEEL = /\.(mk\.\d+|emo)(\.|$)/
+never matched emoH / mck: the documented intent was never in the regex. KIT CHECK: no UI. LAWS: 1, 6, 11, 13.
+ROOT (not an unseeded draw): every split = the HOST's own act on an NPC AFTER the week merge (stack-3 «Tiếp rồi đem chuyện đi kể», stack-5 / drift2-3 / stack-8
+«Tiếp đón nồng hậu» + «được ngươi đối đãi tử tế» gift). An NPC's feeling group (jcoopone EMO_G: emo / mk / emoH / mck) is HOST-ONLY and travels only in the
+week merge (jcoopone (2)), never relayed live. The host's new emoH causes are strings → the gate's moved() rule (excuses only NUMBERS the host moved after the
+merge) gated them. B's list = A's shifted by the new entries; at the next check they are equal (drift2-3: «after rejoin» no split) → carried, not lost.
+Same visit also leaves jshelf p.shn={} (shelfLook makes the map, then drops the key) → an empty-container leaf vs absent.
+FIX (test, strict — same rule as the numbers, no blanket excuse): moved() also passes a path of the feeling group (FEELG /\.(emo|emoH|mck|mk)(\.|$)/) or an
+empty-container leaf ('{}' / '[]') when it was EQUAL on both seats at the merge AND only the host moved it; new info line «feeling group … carried by the next
+merge». Not a self-heal: a guest-side or merge-time one-seat write (the hhBind kind) still gates (equal-at-merge fails), and a lost cause would gate at the next check.
+| coop-e2e A/B ×10 interleaved, same build 409dcdea (COOP_B_BANHOA=1 COOP_B_ORIGIN=tt, local worker) | stack test | fix test b690c2a8 |
+|---|---|---|
+| clean 143/143 | 5/10 | 8/10 |
+| emoH split | **3/10** (runs 3, 5, 8) | **0/10** |
+| hang «week 1 advanced» (host modal «Kẻ hầu xin đi» never pressed; iPad kdlg/kpk open) | 1/10 (run 2) | 1/10 (run 1) |
+| other same-world rows | 1/10 R#1.spc.rel:me A=0 B=-0.005 | 1/10 R#1/R#2 opg.901.*, gLw, gUc (both seats moved) |
+Honest note: the host's post-merge act came up in 1 of the 10 fix runs only (chance); direct proof the rule fires = fix run fg-3: 53 feeling paths of the
+host's in-week gift excused (mk strings kd/k included), only R#8.shn={} left → empty-container rule added.
+Law 11 family (host-only groups that ride the merge, per jcoopone EMO_G + jcoopworld HOST_ONLY): emo / mk / emoH / mck → now classified; __mkAt/__mkL →
+DERIVED already; HOST_ONLY S keys tn / thIll / cm / men / menG2 / wxDay / nmReg / nmOrd / selxRm → NOT changed (S.wxDay.sk host-mark splits are logged
+PRE-EXISTING in coop-qcard.md L42; flag for a follow-up with evidence). OPEN, not this ticket: (a) the «week 1 advanced» hang (both builds, 1/10 each);
+(b) opg / gLw / gUc split (both seats moved numbers); (c) spc.rel float -0.005.
+→ RV READY review/coop-e2e-feelgroup b690c2a8 (lands on top of the stack).
