@@ -280,3 +280,44 @@ DERIVED already; HOST_ONLY S keys tn / thIll / cm / men / menG2 / wxDay / nmReg 
 PRE-EXISTING in coop-qcard.md L42; flag for a follow-up with evidence). OPEN, not this ticket: (a) the «week 1 advanced» hang (both builds, 1/10 each);
 (b) opg / gLw / gUc split (both seats moved numbers); (c) spc.rel float -0.005.
 → RV READY review/coop-e2e-feelgroup b690c2a8 (lands on top of the stack).
+
+## SEAT 4 — B-COOP-N14-4 = session_01N1tNP6GZigW5cCVZ42LkDP (opus), depth 1; START_CTX ≈ 3 % of 1M → roll at 43 %, ceiling 60 %
+PRIORITY #1 CHECK ('coop-hang|jmort|gLw|gUc|opg|merge3 NOADD'): OD 1 | ledger 0 | claims 8 (this seat) | main 15 (jmort:73, merge.js, jcoophl NOADD) | review/* review/coop-hang-probe b12956e5 (reused: probe), review/coop-seed3-drift-r2 409dcdea (reused: its probe's crypto seeding + FIGS wait) | reports f-onecore-5.md L47–50 (F-RV20 root), seat 2/3 above.
+KIT CHECK: reuses no UI part — logic only (co-op merge + host op apply + relay list) + tests; no size / layout hunk → no SIZE OK needed.
+NOTE: «SEAT 3 → SEAT 4 HANDOVER» c29915de was never pushed (not on the handover branch); worked from FOREMAN_B_STATUS L2263 + seat-3 OPEN list.
+LAWS TOUCHED: 4 (no BAL key), 6 (one world), 11 (whole family, tables below), 13.
+
+### JOB 3 (MAIN 224) — jmort:73 court official reused → **review/coop-court-gen 9c0e92a7** (on LIVE 8424b65f; code ae94fe64 + rebuild)
+Root (F-RV20 confirmed by a real-life test): jmort kill reuses S.court[k] for the successor (af = {}, .gen + 1). A guest's row / number on the dead man
+(af[902], a delta she moved this week) was merged ONTO the successor on BOTH co-op roads: (1) the week merge, server merge3 (guest-added key / numeric add);
+(2) the host applying her live op, jcoopthinc m3 (TH.C.m3). FIX (one rule, both roads): the host's person whose .gen moved since base (and the guest's did
+not) stands whole. Family scan (law 11): `grep '\.gen=' dev/build` → jmort:73 is the ONLY in-place person reuse with a generation; S.maid / staff are NEW
+objects (new sid → id-array merge), rivals keep their object and die (alive=false) — no other member.
+Co-op Worker CHANGED (coop/worker/src/merge.js): lands → coop-worker.yml auto-deploys on main (its merge.test.mjs runs first).
+| test | LIVE 8424b65f | fix 9c0e92a7 |
+|---|---|---|
+| dev/test/coop-court-gen.js (new; real life, game's own mortKill, both roads + Thái y control) | **FAIL 5/7** (week merge: successor af {902:-8}, kh 7 vs host {} 5; live op apply: same) | **PASS 7/7** |
+| coop/worker/test/merge.test.mjs (+ court case) | FAIL (AssertionError) | merge ok |
+| coop-one-world, crypto + FIGS seeded probe (409dcdea's seeding, NOT its PID-map leaf rule), seeds 1–10, interleaved | 10/10 PASS | 10/10 PASS |
+Honest note: with crypto seeded no seed 1–10 reaches the year-end Tổng quản death (F-RV20's 4/17 were crypto-unseeded runs); the drift's game-path proof is the
+targeted coop-court-gen test (FAILS on LIVE). The probe's own crypto seeding + PID-map rule already ride the coop stack 409dcdea (lb1-83) — not redone here.
+
+### JOB 2 (seat-3 OPEN b) — opg / gLw / gUc «both seats moved» → **review/coop-pace-noadd 0e38121d** (stacked on coop-court-gen)
+Root: the jealousy / dislike / oán PACE keeps day STAMPS and fraction CARRIES on the NPC (j1 ghenUp v.gUc, pgUp v.pUc; joanpace v.gLw, v.pLw, x.agw{who:day};
+j28 v.gcc, v.pcc, p.occ{who}; joanpace h.agc{who}). merge3 treated them as AMOUNTS: both seats moved in one week → A + (B − base): proved
+`merge3({gLw:10,gUc:.2},{14,.5},{13,.7})` = **gLw 17** (a day neither seat saw) and **gUc 1.0** (a carry ≥ 1 = one extra point on the next rise). opg/opa/opz
+(arrays) were already host-wins. FIX: these 9 keys join NOADD in merge.js AND the same list in jcoophl (relay: the host's value goes live, as the other
+state numbers); the per-person maps agw / agc / occ pass the rule to their entries (NOADDM). An amount (suc) still adds; a value only the guest moved still lands.
+| test | LIVE | fix |
+|---|---|---|
+| merge.test.mjs pace case | FAIL «gLw» | merge ok (+ vault ok, seat ALL OK) |
+| coop-e2e A/B (local worker per tree) | running | running |
+Deeper (NOT done, needs a ruling — co-op canonical change): ghen is a per-viewer row (VIEW/ROWS rel/oan/ghen/ev), but its pace side-state and HER jealousy
+v.pg (+ pUc/pLw/pcc) are single world scalars, so both seats still write them (the gate can still show «both moved» between merges). Full fix = add them
+to the per-viewer rows (jcoopthin ROWS, jcoophl VIEW, jcoopworld canon, NET_OWN, e2e __wFlat) — FOR FOREMAN B.
+
+### JOB 1 — co-op hang ~1/10: IN PROGRESS
+Probe = b12956e5's _e2e-hang.js hook re-applied on LIVE's coop-e2e.js (local wrangler :8799, COOP_B_BANHOA=1 COOP_B_ORIGIN=tt). So far LIVE 8 runs: 0 hangs
+(other LIVE-own rows seen: emoH/dlog/ky.got same-world 1, «#next heal» 1, fidUsed maid faces 1). Static read so far: jkpick P.away / dropAway never block a
+player's tap (pointerdown capture, no preventDefault); the bot's first() waits while body.kscn-on + a .kscn layer exist, and TAP0 0b returns 'x' with no tap
+while kitRing.cur.o.modal stays set without plaques → both are bot-side holds; need a HANGDUMP to tell game vs harness.
