@@ -63,7 +63,7 @@ let EV3_MUTE=0;
 function ev3Mute(n,fn){if(!(n>0))return fn();const sv=EV3_MUTE;EV3_MUTE=n;try{return fn()}finally{EV3_MUTE=sv}}
 (function(){if(typeof popNum!=="function")return;const p0=popNum;popNum=function(k,v,i){if(EV3_MUTE>0&&k==="bac"&&v<0&&-v<=EV3_MUTE){EV3_MUTE-=-v;return}return p0.apply(this,arguments)}})();
 function ev3Strip(x){return String(x||"").replace(/(<span class="r">)?Bạc -\d+(<\/span>)?(, )?/g,"").replace(/,? ?<span class="r"><\/span>/g,"").replace(/ · kèm: (?=( · |$))/g,"").replace(/ · $/,"")}
-function ev3Name(o,v,tier,vars){const g0=v.go,nm=ev3Pl(v.n);o.ev3={tier:tier==null?null:tier,pick:nm,vars:vars.map(x=>ev3Pl(x.n))};
+function ev3Name(o,v,tier,vars){const g0=v.go,nm=ev3Pl(v.n).replace(/ · (nhẹ|vừa|nặng)(?: \(mệt\))?$/,"")/* F-LAW2-CURE: the road, not its tier word */;o.ev3={tier:tier==null?null:tier,pick:nm,vars:vars.map(x=>ev3Pl(x.n))};
  const cb=v.fx&&v.fx.bac<0?0:(v.ev3bac||0);if(cb>0){o.fx=Object.assign({},o.fx||{},{bac:-cb});o.x=ev3Strip(o.x);if(o.ev3bac!=null)o.ev3bac=0;o.ev3pay=cb}
  o.go=function(){if(cb>0)S.bac=(S.bac||0)+cb;/* the fx took it: the act takes its own price now */try{if(vars.length>1)log(`<span class="past">Ngươi liệu theo cách: ${nm}.</span>`)}catch(e){}return ev3Mute(cb,()=>g0?g0.apply(this,arguments):undefined)};return o}
 /* (A) fold every bạc twin into its way's button (in place: the way's index is kept, the twins after it leave the list) */
@@ -173,3 +173,28 @@ function ev3Hand(m,O){const pid=m&&m.pid;if(!pid||O.length-(ev3Cx(m,O)>=0?1:0)<=
  for(const [t,res,pk] of G){const L=O.filter(c=>!used.has(c)&&res.some(r=>r.test(ev3Pl(c.n))));if(!L.length)continue;L.forEach(c=>used.add(c));R.push(ev3Tier(null,t,L,pk?(X=>pk(X,m)):null))}
  return R.concat(O.filter(c=>!used.has(c)))}
 function ev3Cx(m,O){try{return typeof kitCancelIx==="function"?kitCancelIx({opts:O,mustChoose:m&&m.mustChoose}):-1}catch(e){return -1}}
+/* ---------- F-LAW2-CURE (FOREMAN F, law 2 ONE FLAT SET, found by F-RV17): the cure family — «Trúng độc» (jface PEND.pzcard), «Chữa vết thương» (j70 PEND.j70scar,
+   after jveil's veil road) and «Nổi mẩn» (jrash PEND.rashcard) had 2–3 buttons inside one tier (3 × «· nặng» / 2 × «· nhẹ» + 2 × «· vừa» + 2 × «· nặng» / 2 + 2).
+   Each card becomes ONE flat set NHẸ · VỪA · NẶNG through ev3Tier (name null: the button keeps the NAME of the road that runs now, with its own Tốn / Được / Mất / odds,
+   law 3; the result log names it «Ngươi liệu theo cách: …», OD L2897). Every road stays a real variant of its tier (keep every FEATURE); the road that runs is picked by
+   the SAME function the NPC chooser uses (law 1): pzNang (jface), scarTrRoad / scarCureRoad (j70); rash NẶNG = the bạc thái y unless it is heavy (cureHeavy), else its Sức road.
+   NHẸ: «Đeo <mạng>» runs when a veil lies in her chest unworn, else the wait-it-out road; «Tháo / Tìm mạng» stay on Tư trang's veil block (jveil vlInvHTML). Done at PEND
+   level, so the Thái y viện page (jfcond FC.docOpts reads mkP(card).o) shows the same ONE button per tier. ---------- */
+const EV3_TIER_RE=/ · (nhẹ|vừa|nặng)(?: \(mệt\))?$/;/* j68 evChoice adds « (mệt)» to a Sức road she can hardly pay */
+function ev3TierOf(c){const m=ev3Pl(c&&c.n).match(EV3_TIER_RE);return m?({"nhẹ":0,"vừa":1,"nặng":2})[m[1]]:null}
+function ev3CureFold(O,pickT){if(!ev3On()||!Array.isArray(O)||!O.length)return O;const T=[[],[],[]],rest=[];
+ O.forEach(c=>{if(!c)return;const t=ev3TierOf(c);if(t==null)rest.push(c);else T[t].push(c)});
+ const R=[];for(let t=0;t<3;t++){const L=T[t];if(!L.length)continue;if(L.length===1){R.push(L[0]);continue}const pk=pickT[t];R.push(ev3Tier(null,t,L,pk?(X=>pk(X)):null,true)||L[0])}
+ return R.concat(rest)}
+const ev3Find=(L,re)=>L.find(c=>re.test(ev3Pl(c.n)));
+/* NHẸ of the face cards: the veil from her chest when one lies there unworn, else the wait road */
+const ev3NheFace=L=>ev3Find(L,/^Đeo /)||ev3Find(L,/^(Để tự|Nằm nghỉ)/)||L[0];
+(function(){if(typeof PEND==="undefined")return;
+ const wrap=(pid,pickT,prep)=>{const p0=PEND[pid];if(!p0)return;PEND[pid]=function(){const d=p0.apply(this,arguments);try{if(d&&Array.isArray(d.o)){if(prep)prep(d.o);d.o=ev3CureFold(d.o,pickT)}}catch(e){console.error("ev3 cure "+pid,e)}return d}};
+ /* jveil's veil road on the wound card has no tier word: it is the card's NHẸ */
+ const veilNhe=O=>O.forEach(c=>{const n=ev3Pl(c.n);if(/^(Đeo|Tháo) |^Tìm mạng che mặt$/.test(n)&&ev3TierOf(c)==null)c.n=n+" · nhẹ"});
+ wrap("pzcard",[ev3NheFace,null,L=>{const k=typeof pzNang==="function"?pzNang(S):null;return ev3Find(L,{doc:/^Mời thái y/,item:/^Uống thuốc giải/,xin:/^Sang Thái y viện/}[k]||/^Mời thái y/)||L[0]}]);
+ wrap("j70scar",[ev3NheFace,L=>ev3Find(L,scarTrRoad(S)==="xin"?/^Sang Thái y viện/:/^Mời thái y/)||L[0],
+  L=>ev3Find(L,{ndc:/^Thoa Ngọc dung cao/,buy:/^Mua Ngọc dung cao/,lotus:/^Xin Thái hậu/}[scarCureRoad(S)]||/^Mua Ngọc dung cao/)||L[0]],veilNhe);
+ wrap("rashcard",[ev3NheFace,null,L=>{const ty=ev3Find(L,/^Mời thái y/),xin=ev3Find(L,/^Sang Thái y viện/);const pay=c=>c&&ev3Can(c);
+  return pay(ty)&&!cureHeavy(S,RASH.medBac,pay(xin))?ty:pay(xin)?xin:ty||xin}])})();

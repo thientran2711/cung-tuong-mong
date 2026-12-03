@@ -110,7 +110,7 @@ function hcRankLine(r){return r.L.length+" người"+(r.mine?" · bậc của ng
 function hcOpen(){if(HCR.busy||!hcCan()||kitRing.cur)return;hcArm();const G=(window.__kringPG||{})[tab];if(!G||!G.items||!G.items.length)return;
  const key=tab,bg=hcBg(key),tabs=hcTabs(),ch=HCR.chunk||(HCR.chunk={}),rk=HCR.rk||(HCR.rk={});
  if(HC_RANKED.includes(key)&&!window.__hcRankOff){const RK=hcRanks(G.items);if(RK.length>1){const sel=RK.find(r=>r.id===rk[key]);
-  const done=R=>{HCR.busy=0;if(!R)return;if(R!==kitRing.cur)return;if(typeof tab==="undefined"||tab!==key||!hcCan()){kitRing.close(true);return}R.hc=key};
+  const done=R=>{HCR.busy=0;if(!R)return;if(R!==kitRing.cur)return;if(typeof tab==="undefined"||tab!==key||!hcCan()){kitRing.close(true);return}hcMark(R,key)};
   const allT=tabs.concat([{label:"Tất cả bậc",on:false,fn:()=>{rk[key]=null;ch[key]=null;HCR.off={};try{render()}catch(e){}}}]);
   if(!sel){rk[key]=null;ch[key]=null;HCR.busy=1;const N=(BAL.hcring&&BAL.hcring.rankShow)||1;
    Promise.resolve(kitRing.open({groups:RK.map(r=>({name:r.name,line:hcRankLine(r),people:r.L.slice(0,N).map(x=>hcReal(x.t.p))})),bg,tabs,
@@ -128,7 +128,7 @@ function hcOpen(){if(HCR.busy||!hcCan()||kitRing.cur)return;hcArm();const G=(win
   if(ch[key]==null||!C[ch[key]]){HCR.busy=1;/* vòng nhóm: one slot per group, «Xem từng người» opens that group's ring */
    Promise.resolve(kitRing.open({groups:C.map(g=>({name:g.name,line:g.L.length+" người",people:g.L.map(x=>hcReal(x.t.p))})),bg,tabs,
     gacts:gi=>[{id:"in",n:"Xem từng người",pic:(kitRing.actPic&&kitRing.actPic("Xem"))||"",word:"",ton:"",off:false,why:""}],onGroupPick:gi=>{ch[key]=gi;setTimeout(hcAfter,60)},
-    onClose:()=>{HCR.off[key]=1;try{render()}catch(e){}}})).then(R=>{HCR.busy=0;if(!R)return;/* RV-208 fix 5 (race): kitRing.open is async (figure decode); if she left this Hậu cung tab (or a frame came up) while it loaded, the late ring must not stay over the new tab — it would block the place's own crowd ring (goTo tick sees kitRing.cur) */if(R!==kitRing.cur)return;if(typeof tab==="undefined"||tab!==key||!hcCan()){kitRing.close(true);return}R.hc=key}).catch(e=>{HCR.busy=0;console.error("hcRing group",e)});return}
+    onClose:()=>{HCR.off[key]=1;try{render()}catch(e){}}})).then(R=>{HCR.busy=0;if(!R)return;/* RV-208 fix 5 (race): kitRing.open is async (figure decode); if she left this Hậu cung tab (or a frame came up) while it loaded, the late ring must not stay over the new tab — it would block the place's own crowd ring (goTo tick sees kitRing.cur) */if(R!==kitRing.cur)return;if(typeof tab==="undefined"||tab!==key||!hcCan()){kitRing.close(true);return}hcMark(R,key)}).catch(e=>{HCR.busy=0;console.error("hcRing group",e)});return}
   return hcPeople(key,C[ch[key]].L,bg,tabs,()=>{ch[key]=null;setTimeout(hcAfter,60)})}
  return hcPeople(key,G.items.map((t,i)=>({t,i})),bg,tabs,()=>{HCR.off[key]=1;try{render()}catch(e){}})}
 function hcPeople(key,L,bg,tabs,onClose){const people=L.map(x=>hcReal(x.t.p)),idx=L.map(x=>x.i),pg=(typeof PG!=="undefined"&&PG[key])||0,at=Math.max(0,idx.indexOf(pg));HCR.busy=1;
@@ -141,10 +141,10 @@ function hcPeople(key,L,bg,tabs,onClose){const people=L.map(x=>hcReal(x.t.p)),id
    if(m){if(m[1]==="run"){const ri=rivals.indexOf(hcV(p));try{if(ri>=0){if(m[2]==="e")empAct(ri,m[3]);else doorFireAct(ri,m[3])}}catch(e){console.error("hcRing reach act",e)}}
     else{const src=route[i+":"+m[1]];if(src)hcRunRoute(src)}setTimeout(hcAfter,400);return}
    const src=route[i+":"+id];if(src)hcRunRoute(src);setTimeout(hcAfter,400)},
-  onClose})).then(R=>{HCR.busy=0;if(!R)return;/* RV-208 fix 5 (race): kitRing.open is async (figure decode); if she left this Hậu cung tab (or a frame came up) while it loaded, the late ring must not stay over the new tab — it would block the place's own crowd ring (goTo tick sees kitRing.cur) */if(R!==kitRing.cur)return;if(typeof tab==="undefined"||tab!==key||!hcCan()){kitRing.close(true);return}R.hc=key}).catch(e=>{HCR.busy=0;console.error("hcRing open",e)})}
+  onClose})).then(R=>{HCR.busy=0;if(!R)return;/* RV-208 fix 5 (race): kitRing.open is async (figure decode); if she left this Hậu cung tab (or a frame came up) while it loaded, the late ring must not stay over the new tab — it would block the place's own crowd ring (goTo tick sees kitRing.cur) */if(R!==kitRing.cur)return;if(typeof tab==="undefined"||tab!==key||!hcCan()){kitRing.close(true);return}hcMark(R,key)}).catch(e=>{HCR.busy=0;console.error("hcRing open",e)})}
 /* after every render: on a Hậu cung group tab → its ring; leaving the Hậu cung tabs → the ring this file opened closes, the «card view» choice resets */
-function hcAfter(){try{if(typeof tab==="undefined")return;hcWatch();if(!HCR.keys.includes(tab)){HCR.off={};HCR.rk={};HCR.chunk={};const R=kitRing.cur;if(R&&R.hc)kitRing.close(true);return}
- const R=kitRing.cur;if(R&&R.hc&&R.hc!==tab)kitRing.close(true);else if(R&&R.hc&&hcFrameUp())kitRing.close(true);if(!kitRing.cur)setTimeout(hcOpen,0)}catch(e){console.error("hcRing after",e)}}
+function hcAfter(){try{if(typeof tab==="undefined")return;hcWatch();if(!HCR.keys.includes(tab)){HCR.off={};HCR.rk={};HCR.chunk={};const R=kitRing.cur;if(hcIs(R))kitRing.close(true);return}
+ const R=kitRing.cur;if(hcIs(R)&&hcKey(R)!==tab)kitRing.close(true);else if(hcIs(R)&&hcFrameUp())kitRing.close(true);if(!kitRing.cur)setTimeout(hcOpen,0)}catch(e){console.error("hcRing after",e)}}
 HCR.open=hcOpen;HCR.after=hcAfter;HCR.ranks=hcRanks;HCR.acts=hcActs;HCR.here=hcHere;
 if(typeof render==="function"){const r0=render;render=window.render=function(){const x=r0.apply(this,arguments);hcAfter();return x}}
 /* the ring holds only while no frame is up: a frame (Q / #modal) opening closes the Hậu cung ring (never a ring over a frame); the frame ending re-checks */
@@ -154,12 +154,18 @@ if(typeof render==="function"){const r0=render;render=window.render=function(){c
    observer (hidden + class), after every render (hcAfter) and by a light guard tick from a picker's opening until it is gone, so the late finish of an opening can never leave it on. */
 function hcFrameUp(){try{const m=document.getElementById("modal");if(m&&m.classList.contains("kring-held"))return false;/* a card the ring holds on purpose (jkring DAYQ-RING / jdayq gate c) */
  return !!(m&&!m.hidden&&m.getClientRects().length)}catch(e){return false}}
-function hcGuard(){try{const R=kitRing.cur;if(R&&R.hc&&hcFrameUp()){kitRing.close(true);return true}}catch(e){}return false}
-HCR.frameUp=hcFrameUp;HCR.guard=hcGuard;
+/* RV-17 REVIEW 18 (F6 under load): the picker is known as OURS from the moment its open resolves — a WeakMap ring → tab key (HCM), not only R.hc —
+   and the frame check runs AT the mark itself: a card already up when the late ring lands closes it at once (no timer window). hcIs(R) = an hc picker
+   (R.hc or marked); hcKey(R) = its tab. The guard, the #modal observer, hcAfter and the tick all read hcIs, so a picker whose .hc is not set yet / was
+   lost is still closed under a frame, and the tick never self-clears while such a ring is up. */
+const HCM=new WeakMap();function hcIs(R){return !!(R&&(R.hc||HCM.has(R)))}function hcKey(R){return R?(R.hc||HCM.get(R)||null):null}
+function hcMark(R,key){R.hc=key;HCM.set(R,key);if(hcFrameUp())kitRing.close(true)}
+function hcGuard(){try{const R=kitRing.cur;if(hcIs(R)&&hcFrameUp()){kitRing.close(true);return true}}catch(e){}return false}
+HCR.frameUp=hcFrameUp;HCR.guard=hcGuard;HCR.is=hcIs;
 /* keeper 23 OK (no polling while nothing is open): the guard tick runs ONLY from a picker's opening (hcOpen) until no hc picker is open or opening;
    the #modal observer is (re)attached after every render (hcAfter), so a replaced #modal element is watched too */
 let hcMo=null,hcMel=null,hcT=0;
 function hcWatch(){try{const m=document.getElementById("modal");if(!m||m===hcMel)return;if(hcMo)hcMo.disconnect();hcMel=m;hcMo=new MutationObserver(()=>{try{if(m.hidden)setTimeout(hcAfter,120);else hcGuard()}catch(e){}});hcMo.observe(m,{attributes:true,attributeFilter:["hidden","class"]})}catch(e){}}
-function hcArm(){if(hcT)return;hcT=setInterval(()=>{try{const R=kitRing.cur;if(!(R&&R.hc)&&!HCR.busy){clearInterval(hcT);hcT=0;return}hcGuard()}catch(e){clearInterval(hcT);hcT=0}},400)}
+function hcArm(){if(hcT)return;hcT=setInterval(()=>{try{const R=kitRing.cur;if(!hcIs(R)&&!HCR.busy){clearInterval(hcT);hcT=0;return}hcGuard()}catch(e){clearInterval(hcT);hcT=0}},400)}
 HCR.arm=hcArm;HCR.armed=()=>!!hcT;hcWatch();
 })();
