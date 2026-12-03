@@ -48,3 +48,9 @@ Laws: 4 ✔ · 6 (one world, real people) ✔ better than LIVE · 11 ✔ whole f
 T9 (author / co-op seat, follow-up, not blocking): spc.rel:me number drift 1 of 6 author r3 runs (and 1/6 r2) — viewer-relative number, family not traced; plus (b) S.fidUsed maid face reserve at rejoin (1/6 r2), (c) coop-clear bot vs kstg chapter-end card (harness).
 ### VERDICT: ★ RV PASS 669d07f0 (T5 coop-rejoin-world on cqp-a98). Carries to the -9f1 restack when range-diff equal + same player-byte delta (send me the sha).
 
+## CARRY 4 (~00:15Z 04/12) — review/coop-rejoin-world-a98-9f1 9b3f7bc8a77 (LB-1: 669d07f0 restacked on cqp-a98-9f1 b947a5546fa, LIVE 9f16ddc4)
+Foreman B is now session_01N1tNP2we6XqsTkTqtddv5g (ROOT 6 child 5).
+Git: on cqp-9f1 ✔ · FF of 9f16ddc4 ✔ · same 6 files as 669d07f0 over cqp-a98 ✔ · per-file delta equal except index.html CTM_BI stamp lines; sw.js identical ✔.
+hook 97 KIT SIZE GUARD PASS (305 figs, unmeasured 0). Hook 93 press-keep (Foreman FYI «Tuyển chọn» iPad veil): alone, alternating ×3 — T5-9f1 3/3 PASS · LIVE 9f16ddc4 2/3 PASS + 1 × «ipad · Tuyển chọn · row text covered: DIV#kveil.kscrv» → same FAIL on LIVE = pre-existing (picture-wait veil, asset arrival; T10 FOR MAIN), not T5 (its jcoophl lines are inert solo; r3 = hash for pick).
+### VERDICT: ★ RV CARRY PASS coop-rejoin-world-a98-9f1 9b3f7bc8a77 (REVIEW 2 verdict carried; QC-2b PERF PASS per Foreman B).
+
