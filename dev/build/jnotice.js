@@ -150,7 +150,12 @@ function boxPaint(){try{const hud=hudEl();let b=$("kntbox");const L=NT.list,U=un
  /* K-TB-FIT: the box keeps the kit gap (KIT_SIZE.edge, «whole but never touching») from every word / picture / button of the bar — at 3 px its frame read as
     cutting the word beside it (Fold «sương sớm», RV-17) */const gp=(typeof KIT_SIZE==="object"&&KIT_SIZE.edge)||12;
  if(!b.__ok||hits(R,cur.left,cur.top,cur.width,cur.height,gp-1)){const c=cal(b);const p=scan({left:H.left+4,right:H.right-4,top:H.top+3,bottom:H.bottom-3},c.w,c.h,R,gp,"right");
-  if(p){setAt(b,c,p.x,p.y);b.__ok=1}else{const sl=hud.querySelector(".kseal-hud,#emp,.kseal")||null;const r=sl&&sl.getClientRects().length?sl.getBoundingClientRect():null;
+  /* K-TB-FIT r2: no free spot IN the bar (Fold, the longest weather word «hoa đào bay dưới trăng» once the web font lands) → the box hangs just UNDER the
+     bar at its right, the kit gap below the bar and over nothing kept (people, cards, the Dư đồ tools — the same keep list as the chip §42.2 (b)); re-scanned
+     on every paint (__ok 0) so it goes back into the bar as soon as a spot there is free. Only when that fails too it sits at the seal (last resort). */
+  let q=null;if(!p){try{const keep=typeof kitToastKeepRects==="function"?kitToastKeepRects(b):[];const mt=[...document.querySelectorAll(".maptools")].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
+   q=scan({left:H.left+4,right:H.right-4,top:H.bottom+gp,bottom:H.bottom+gp+c.h},c.w,c.h,keep.concat(mt),gp,"right")}catch(e){q=null}}
+  if(p){setAt(b,c,p.x,p.y);b.__ok=1}else if(q){setAt(b,c,q.x,q.y);b.__ok=0}else{const sl=hud.querySelector(".kseal-hud,#emp,.kseal")||null;const r=sl&&sl.getClientRects().length?sl.getBoundingClientRect():null;
    setAt(b,c,r?r.left+(r.width-c.w)/2:H.right-c.w-6,r?r.bottom-c.h:H.top+4);b.__ok=0}}
  return b}catch(e){console.error("kntbox",e);return null}}
 /* ---------- the CHIP ---------- */
@@ -243,9 +248,11 @@ try{const r1=render;render=function(){const r=r1.apply(this,arguments);try{paint
 /* K-TB-FIT (Foreman B ticket 6, RV-17: Fold «sương sớm» cut by the «!»; law 11 = every top-bar word vs the box): the bar's words are also written AFTER
    render's repaint (kitWxChip weather word, the k3 bar layout, clocks) — the box re-checks its spot whenever ANY word / picture of the bar changes
    (one observer on the bar, coalesced to one frame; the box's own moves are ignored), so it never stays over a word that grew under it */
+/* r2: a LAYOUT change of the bar (class / style / hidden — the k3 bar re-flows a word to the next row after render, Fold «trời quang», «mai nở trong tuyết» once the
+   web font lands) also re-checks the box; the box's own moves are still ignored */
 let boxMo=null,boxMoEl=null,boxMoF=0;function boxWatch(){try{const h=document.querySelector("header.hud");if(!h||h===boxMoEl)return;if(boxMo)boxMo.disconnect();boxMoEl=h;
  boxMo=new MutationObserver(L=>{const b=$("kntbox");if(!L.some(m=>!(b&&(m.target===b||b.contains(m.target)))&&!(m.type==="childList"&&[...m.addedNodes,...m.removedNodes].every(n=>n===b))))return;
-  if(boxMoF)return;boxMoF=requestAnimationFrame(()=>{boxMoF=0;try{boxPaint()}catch(e){}})});boxMo.observe(h,{childList:true,characterData:true,subtree:true})}catch(e){}}
+  if(boxMoF)return;boxMoF=requestAnimationFrame(()=>{boxMoF=0;try{boxPaint()}catch(e){}})});boxMo.observe(h,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["class","style","hidden"]})}catch(e){}}
 try{document.fonts&&document.fonts.addEventListener("loadingdone",()=>{try{boxPaint()}catch(e){}})}catch(e){}/* K-TB-FIT: a web font that lands late (display=swap) widens the bar's words without a DOM change */
 let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const b=$("kntbox");if(b)b.__ok=0;boxPaint();const c=$("kntchip");if(c)chipPlace(c)},80)});
 const st=document.createElement("style");st.id="kit-notice";st.textContent=`
