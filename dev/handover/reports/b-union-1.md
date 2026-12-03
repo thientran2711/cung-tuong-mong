@@ -160,3 +160,21 @@ Medians (A) ×6: union tasks 44 vs LIVE 34 (limit 51) PASS; day ceiling 72 PASS 
 - Test-only fix (A) **9d8880b9** lib/coop-clear.js: SCN/MAKING also exempt the arrival ring (tab view); step 0d: no card up + arrival ring → tap its ✕ ONLY when the ✕ is really on top (elementFromPoint), no hidden close (a ring with no reachable ✕ stays a stall → FAIL).
 - Pre-fix-variant run (with a close fallback, before Foreman's no-self-heal rule): coop-thin-g 31/31. ×10 (swap 0/1 alternating) on 9d8880b9 running.
 - Note to ring keeper (filed by Foreman to keeper 27): arrive() via the goTo wrapper (jkring.js:378) ignores window.__bot / __kringOff / __kringArriveOff that renderStage (:382) honours.
+
+### REVIEW 18 (B-RV-17) FAIL → fix: jhcring F6 late-.hc race under load (no timer window) + restack on LIVE bc4a38e4
+- Cause: the 400 ms tick self-cleared when it saw «no .hc AND not busy» — exactly the window between an open resolving and R.hc being set (F6: card shown, .hc lands 50 ms later); under load the tick lands in that window, stops, and nothing closes the picker (= co-op week-3 stall on a weak device).
+- Fix dev/build/jhcring.js (in (B) **ce849552** = merge LIVE bc4a38e4 + fix): the picker is marked OURS at the moment its open resolves — `hcMark(R,key)` sets R.hc AND a WeakMap HCM ring→tab, and runs the frame check AT the mark (a card already up closes it at once). `hcIs(R)` (R.hc or marked) / `hcKey(R)` are read by hcGuard, the #modal observer, hcAfter (both tab-change and frame closes) and the tick (never self-clears while a marked ring is up). No wall-clock dependence. HCR.is exported. 3 call sites (rank ring, chunk ring, plain ring) `R.hc=key` → `hcMark(R,key)`.
+- Proof, hcring-frame-close Fold+iPad under load (co-op thin-g ×10 + quickcheck probe running beside it, loadavg 4.5–8.1 on 4 cores):
+| build | runs | result |
+|---|---|---|
+| old 6dcbabdd | 3 | 36/36, 36/36, **35/36 (Fold court F6: picker not closed)** |
+| fix ce849552 | 5 | 36/36 ×5, armed=false Fold+iPad every run |
+- Source gate ce849552: 548 modules; lost = list hand-hunk + K-UNION-PERF's 2 replaced lines + the 7 jhcring lines this fix replaces. Built-only conflicts with bc4a38e4.
+- Needs KEEPER OK again (jhcring changed) → via Foreman B.
+### (A) leftover-card probe (quickcheck copy, untracked; 3 runs (A) 9d8880b9-base vs LIVE 3ca8c801)
+| run | union cards (after the buổi; still there after 3 s) | LIVE cards |
+|---|---|---|
+| 1 | 1: «Việc chủ sai» (pid err, 3 opts) at [turn 0, buổi 1, month 3, year 1] | 2: «Có khách tới thăm» (ev id 1), «Có khách đến chơi» (pid rcvAsk) |
+| 2 | 0 | 0 |
+| 3 | 1: «Việc chủ sai» (pid err) | 0 |
+The 4–5-card buổi did not recur in these 3 runs; every leftover is a normal pending card (options, waits for the player), none clears by itself in 3 s.
