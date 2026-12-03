@@ -941,3 +941,4 @@ F-QC2 qc review/f-law1-rolls-rv3 127616c1 (FF of LIVE 0f13127a, --cpu 4): QUICKC
 - FOREMAN F ROOT STANDBY = session_01UV1SzjMSkfVkFscCd7q9j1, depth 0 (ROOT 11; START_CTX ~5 %; 02/12 23:59Z)
 - (03/12 00:01Z) F c7: STANDBY registered = FOREMAN F ROOT 11 session_01UV1SzjMSkfVkFscCd7q9j1 (depth 0). c7 is depth 7 → next roll opens child 8 (limit); if create_session is refused, c7/c8 sends «TAKE OVER NOW» to ROOT 11.
 - FOREMAN F ROOT STANDBY 2 = session_01UV1Szm4TMeWCGVaKxoviwW, depth 0 (behind ROOT 11 standby session_01UV1SzjMSkfVkFscCd7q9j1; START_CTX ~5 %; 03/12 00:06Z)
+- (03/12 00:08Z) F c7: STANDBY 2 registered = ROOT 12 session_01UV1Szm4TMeWCGVaKxoviwW (behind ROOT 11 session_01UV1SzjMSkfVkFscCd7q9j1). Every F takeover prompt names both, in that order.
