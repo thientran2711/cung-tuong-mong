@@ -292,3 +292,22 @@ ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217)
 - Every takeover prompt you write MUST copy these three lines verbatim. Workers roll over too (owner 16/11 08:22Z s14, option 1): at START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), ceiling 60 %; a worker may finish if only push + report remain; it writes its handover in its report file and tells its coordinator, and the COORDINATOR opens the successor (never the worker).
 LINEAGE (owner 17/11, every foreman and main): your first STATUS/HANDOVER line states "depth <get_session lineage.depth>"; open workers as your children; ALWAYS roll over by opening your own child (create_session) at EVERY depth the system allows, up to the limit (8) — never stop early; ONLY when create_session is refused (limit reached or any error) write the handover — write the handover + a FOR MAIN line so the owner opens a ROOT from claude.ai. Every takeover prompt copies this line.
 SLEEP = STANDBY PASTE BLOCK (owner 18/11 ~07:45Z): when the owner says she is going to sleep, your SAME reply gives her, unasked, this paste block: "You are FOREMAN B ROOT STANDBY (depth 0) of Cung Tường Mộng. Read dev/handover/TAKEOVER_FOREMAN_STANDBY.md on branch claude/cung-tuong-mong-handover-hj0h8w with <X> = B and follow ONLY the STANDBY FIRST part until your line sends TAKE OVER NOW." Register the standby id in FOREMAN_B_STATUS. Every takeover prompt copies this line.
+
+### B-UNION-3 (A) r8 gates (review/lb1-43-union-a-r8 5035e84d vs LIVE c1d9d1bd) — final numbers
+- thin-g ×10 (swaps 0 1 0 1 0 0 1 0 1 0): 7 PASS · G3 ×1 (run 1, closeSeen/plWarn 7-0→8-0) · G6 ×1 (W8-own shape) · setup «week merged once» ×1 (run 4, W8-own shape seen on pure W8 before). After the writer-stack trace was armed (runs 4–10), G3 did NOT fire again (0 of 7) → G3 cause still UNPROVEN (reading in the section above). G2 0 of 10.
+- kit-std-scan Fold+iPad (SUBS=0): (A) PASS · LIVE PASS.
+- hcring-frame-close under co-op load: (A) 7/9, (B) r8 4/6 — same F5 «taps -» shape on both (see above).
+- PERF quickcheck --runs 1, quiet box (loadavg 1.3–2.4), two sets, alternating order. tasks>200 / longMax (union then the LIVE run of the same invocation):
+| set | run (order) | (A) | LIVE | (B) r8 | LIVE |
+|---|---|---|---|---|---|
+| 1 | r1 new-live | 69 / 4942 | 64 / 5440 | | |
+| 1 | r2 live-new | 76 / 5521 | 54 / 5665 | | |
+| 1 | r3 new-live | **81 / 6225** | 46 / 4468 | | |
+| 2 | B1 live-new | | | 87 / 4635 | **108 / 7781** |
+| 2 | A4 new-live | 72 / 5896 | 68 / 4661 | | |
+| 2 | B2 new-live | | | 62 / 5019 | 52 / 5526 |
+| 2 | A5 live-new | 72 / 5297 | 71 / 5903 | | |
+| 2 | B3 live-new | | | 59 / 5385 | 71 / 4958 |
+| 2 | A6 new-live | 63 / 5436 | 65 / 5018 | | |
+(A) pooled 6: median 72 (mean 72.2) vs its LIVE runs median 64.5 (mean 61.3); (A) over the day ceiling 72 in 2 of 6 (76, 81), LIVE in 0 of those 6 (but LIVE hit 108 beside (B) in B1). Set 1 alone = a FAIL shape (81 vs 46, r3); set 2 = tie (72/72/63 vs 68/71/65). (B) r8: median 62 vs LIVE 71 (no added cost). → (A) PERF FLAG (+~8–10 day tasks over LIVE, (A)-only delta = W8 co-op code, as B-UNION-2's WATCH) — needs a profiled set (QC attribution) before RV READY. buổi / tab medians: (A) tab 500 vs 495, buổi 2402–6508 noisy both sides.
+- (A) NOT RV READY: open = G3 unproven, perf flag, F5 under load.
