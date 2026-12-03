@@ -197,3 +197,5 @@ G6 shape = B-UNION-1's «clean run FAILED G6 (pick not tapped)». Next: compare 
 | 2 (live-new) | 70 / 5691 / 426 / 4657 / 1 / 350 | 70 / 4222 / 518 / 6610 / 1 / 390 | none |
 | 3 (new-live) | 62 / 4261 / 609 / 1516 / 0 / 242 | 64 / 3694 / 489 / 10349 / 3 / 291 | none |
 Medians: union tasks 62 vs LIVE 64 (day ceiling 72: all ≤70); longTaskMax 4924 vs 4222 (>5000 once each side: union 5691, LIVE 5430 = noise rule); tab 553 vs 518 (limit 674); buổi 4657 vs 6610; leftover cards 1/1/0 vs 1/1/3. → (B) final perf PASS. (Note: LIVE bc4a38e4's own day-life count sits at 51–70, higher than earlier LIVEs 30–64.)
+### (A) restack on LIVE bc4a38e4 + jhcring REVIEW 18 fix folded → review/lb1-43-union-l90 @ **cca16734** (d22e3092 fold + merge bc4a38e4, rebuilt). Gate: 549 modules; lost = list hand-hunk + K-UNION-PERF 2 lines + jhcring 7 lines + coop-clear 2 SCN/MAKING lines (all replaced on purpose); «thin G her week» = 1.
+### (A) thin-g A/B vs pure W8 3dfba227 (own build in /home/user/wt/w8, own local Worker :8788; (A) Worker :8787), one room test at a time, order A1 W1 A0 W0 A1 W1 A0 W1 A1 A0 W1 A1 A0 — running (results in the handover below).
