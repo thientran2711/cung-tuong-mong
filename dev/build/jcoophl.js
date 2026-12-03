@@ -27,7 +27,7 @@ const host=()=>CW.seat==="a";
 const lvl3=()=>{try{return typeof thinW==="function"&&thinW()}catch(e){return false}};
 const live=()=>!!(CW.on&&CW.seat&&S&&!lvl3());
 const pidOf=seat=>seat==="a"?901:902;
-const NOADD=new Set(["mood","rank","buoi","tuan","month","year","turn","age","era","face","hue","fid","fc","fk","id","sid","rid","week","life","step","done","pal","used","lastPromo","vacSince","pregWk","preg","srk","pid","v","seatBan","until","at","wx",/* B-COOP-N14-4: pace stamps + carries (same list as merge.js) */"gLw","pLw","gUc","pUc","gcc","pcc","agw","agc","occ"]);const NOADDM=new Set(["agw","agc","occ"]);/* entries of these maps take the map's rule */
+const NOADD=new Set(["mood","rank","buoi","tuan","month","year","turn","age","era","face","hue","fid","fc","fk","id","sid","rid","week","life","step","done","pal","used","lastPromo","vacSince","pregWk","preg","srk","pid","v","seatBan","until","at","wx",/* B-COOP-N14-4: pace stamps + carries (same list as merge.js) */"gLw","pLw","gUc","pUc","gcc","pcc","agw","agc","occ","gen"/* RV-19: jmort successor generation, relayed live */]);const NOADDM=new Set(["agw","agc","occ"]);/* entries of these maps take the map's rule */
 /* world housing (jpal palFix: who heads which house, who lives in whose side hall) is DERIVED from the world; at level < 3 the HOST alone
    authors it: the guest's own palFix (deser / render / month) leaves every world person's housing as it was (her own S housing is hers), her
    week end carries the room base's housing (so m3 never adds two seats' resHead ids: R#11.resHead A=2 B=3 → 4 = a third consort), and the

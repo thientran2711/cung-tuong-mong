@@ -41,4 +41,10 @@ assert.equal(merge3({emp:{mood:1}},{emp:{mood:3}},{emp:{mood:0}}).emp.mood,3); /
   assert.equal(r.suc, 48); // an amount still adds (control)
   assert.equal(merge3(b0, b0, g0).R[0].gLw, 13); // only the guest moved: hers lands
 }
+/* RV-19 ticket: the guest already sees the successor (gen relayed live, = host) and acts on HIM this week → her act lands on the successor */
+{ const b0 = { W: { S: { court: { tq: { name: "Old", af: { 902: -8 }, kh: 5, gen: 1 } } } } };
+  const a0 = { W: { S: { court: { tq: { name: "New", af: {}, kh: 0, gen: 2 } } } } };
+  const g0 = { W: { S: { court: { tq: { name: "New", af: { 902: 4 }, kh: 0, gen: 2 } } } } };
+  const t = merge3(b0, a0, g0).W.S.court.tq; assert.equal(t.name, "New"); assert.equal(t.gen, 2); assert.deepEqual(t.af, { 902: 4 });
+}
 console.log("merge ok");
