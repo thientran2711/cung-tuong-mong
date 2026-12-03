@@ -15,7 +15,8 @@
    Wraps only (npcEncounters, placeWhere, spend, goTo, countAt, places, tryst, runAct, newPlot70, j78facts, seeLoc).
    Off switch for measuring: window.__j95off=1 (old dice, no record).
    ===================================================================================================================== */
-const J95={errs:[],OWN:[8,12,8,36],SUR:22,FOLLOW:70,IT:70,KH:4,B4:["Buổi sáng","Buổi trưa","Buổi chiều","Buổi tối"],LOGW:4,stat:{gate:0,gateBy:{},pass:0,bad:[]}};
+/* F-ONECORE-5 (law 4): J95 = runtime state (errs, stat; SUR is switched at run time) + its knobs; the knobs live in BAL.tbl.J95K (same values, same key order) */
+Object.assign(BAL.tbl,{J95K:{OWN:[8,12,8,36],SUR:22,FOLLOW:70,IT:70,KH:4,B4:["Buổi sáng","Buổi trưa","Buổi chiều","Buổi tối"],LOGW:4}});const J95=Object.assign({errs:[]},BAL.tbl.J95K,{stat:{gate:0,gateBy:{},pass:0,bad:[]}});
 const ACT95={offduty:"nghỉ tay ở dãy nhà cung nhân",laundry:"chịu phạt giặt giũ",teach:"dạy học",oversee:"trông coi việc giặt giũ",read:"đọc sách",eat:"dùng bữa",rest:"nghỉ trong cung",sleep:"ngủ",greet:"thỉnh an Hoàng hậu",receive:"nhận thỉnh an",pray:"lễ Phật, tụng kinh",
  music:"gảy đàn",paint:"vẽ tranh, ngắm hoa",poem:"ngâm thơ",dance:"tập múa",herb:"học y thuật",walk:"dạo vườn",spy:"dò la tin tức",visit:"sang chơi",
  seekemp:"chờ gặp Hoàng thượng",ambush:"rình chờ",provoke:"tìm đến gây sự",tryst:"hẹn hò lén",meet:"gặp tay chân",scheme:"chuẩn bị mưu",heal:"bắt mạch, uống thuốc",
