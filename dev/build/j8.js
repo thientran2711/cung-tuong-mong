@@ -727,6 +727,7 @@ function artW2(p,k){const l=p.arts[k];return l*(((["cam","ky","thi","hoa"].inclu
 /* ================= PLAYER-SIDE UI for acts and items ================= */
 function wk2(){return 0}
 function doAct(i,k){const v=rivals[i],a=ACT[k];const hk=typeof harmK==="function"?harmK(v,k):BAL.time.cost.harm;if(!v||!a||!can(hk)||S.dead||Q.length||!v.alive||v.out||!a.ok(S,v))return;
+ if(k==="gift"&&typeof giftToGo==="function"){giftToGo(v);render();return}/* F-LAW2-GIFT: one tap, the piece giftToPick names */
  if(k==="plant"||k==="gift"){pushDil(mkP(k==="plant"?"plantpick":"giftpick",{v:v.id}),k==="plant"?"Cài đồ vào rương":"Tặng quà");render();return}
  const fz=ACTFZ&&ACTFZ.k===k?ACTFZ.o:actOdds(S,v,k);/* the odds she saw, read before the spend (j9 fzRun); from the card game (jsgame sgRun) = its result odds */
  /* parallel time (jptime): a deed done by a SENT servant — she pays the order, the servant goes, the deed lands at the due khắc */if(typeof ptHarmSend==="function"&&ptHarmSend(v,k,fz)){spend(hk);render();return}spend(BAL.time.cost.harm);const r=fzRun(fz,k,()=>runAct(S,v,k));if(r)log(r);render()}

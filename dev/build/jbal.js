@@ -464,7 +464,7 @@ Object.assign(BAL,{
  srvx:{tinOut:10,keepTin:60,secNeed:2,friendAf:30,colN:10,tinUp:35}, /* cung nữ road (j42): Chủ tin below tinOut = sent to Tân Giả khố; from keepTin the chủ keeps her past
                            the age; secNeed = secrets of the chủ she must know to betray; friendAf = quý from which a colleague counts as a friend  tinUp = the Chủ tin she needs to rise a rung (j42 srvMonth; jts Xét phẩm box prints it)  colN = rows in her Đồng liêu list (j42 srvColleagues: her palace first, then friends, ill-wishers, the rest). */
  virx:{hanhCap:80,camSung:40},               /* j85: Hạnh bậc 3 monthly Đức +1 stops at hanhCap; Cầm bậc 5 cheers the Emperor when Sủng is at least camSung */
- tsx:{empSung:30,denSung:20},                /* jts: at a birth the Emperor bestows when Sủng is at least empSung; he sees the lake lantern from denSung */
+ tsx:{empSung:30,denSung:20,leBac:15,leAff:6},                /* jts: at a birth the Emperor bestows when Sủng is at least empSung; he sees the lake lantern from denSung; Lễ tấn phong «Gửi lễ mừng»: leBac bạc (or a chest piece worth as much to the host), leAff thiện cảm on the bạc road (F-LAW2-GIFT) */
  sucNeed:{self:25,wk:15,rcp:10,kid:5,yKid:15}, /* Sức an act needs (the lock, its «Sức dưới N» word and the act's own check read the same key): self = «Tự học»
                            (j23 / j85 / jtabs / j83 deck card); wk = «Tự học, làm tác phẩm» (j83 / jtabs Tác phẩm tab); rcp = master / teacher lessons (jrcp);
                            kid = teaching a child chữ / lễ nghi / nghệ (j53 / j54); yKid = Y thuật care of a sick child (jact) */
@@ -552,3 +552,7 @@ Object.assign(BAL.tbl,{BBAC:{night:0,contest:20,son:30,dau:15,promo:20,accuse:10
    tables: jlogsync {th,hh,mat:[0,10],bac:[0,1e9]} and j65 {th,hh} whose fallback [0,100] took Tai mắt as full only at 100 and Bạc as full at 100.
    The real rules: th / hh clamp -100..100 (j1 apply), Tai mắt = her real list capped at BAL.ag.know.tm.cap (jagknow tmSync), Bạc ≥ 0 with no top. */
 Object.assign(BAL.tbl,{STATBD:{th:[-100,100],hh:[-100,100],get mat(){return [0,BAL.ag.know.tm.cap]},bac:[0,1e9]}});const STATBD=BAL.tbl.STATBD;
+/* F-LAW2-GIFT r2 (Foreman F ruling 03/12, law 2 + law 4): «Bỏ độc» = ONE flat set Nhẹ · Vừa · Nặng per target over the poisons the giver HOLDS.
+   k: poison → tier (0 nhẹ, 1 vừa, 2 nặng); inside a tier the game draws one held poison of that tier. npcOan: an NPC poisoner's tier by its oán toward
+   the target (below [0] → nhẹ, from [0] → vừa, from [1] → nặng), then the nearest tier it holds (lower first). Read by jpoison pgTierOf / pgNpcPick. */
+BAL.tbl=Object.assign(BAL.tbl||{},{PGTIER:{k:{meduoc:0,phanhuy:0,docngam:1,xahuong:1,hacdinh:2},npcOan:[40,70]}});
