@@ -78,8 +78,8 @@ KIT_FACEFX.person=function(ref){try{if(ref==null||typeof S==="undefined"||!S)ret
 .kfx>img.kslap.s1,.kfxf>img.kslap.s1{opacity:.42}.kfx>img.kslap.s2,.kfxf>img.kslap.s2{opacity:.68;filter:saturate(1.3) brightness(.93)}.kfx>img.kslap.s3,.kfxf>img.kslap.s3{opacity:.88;filter:saturate(1.55) brightness(.8)}.kfx>img.kswell,.kfxf>img.kswell{opacity:.85;filter:none}`;document.head.appendChild(st)})();
 
 /* ---------- shared helpers ---------- */
-const FXF={ill:[0,2,4,6],weakSuc:25,kidHp:[35,20],doc:[0,4,7],docWk:[0,3,4],slowWk:9,docMed:40,docNpcHeal:35,
- tat:3,tatWk:2,tatDuc:-2,tatRel:-20,penQuy:BAL.rl.jface.penQuy,penWk:[0,1,2],phatDuc:-1,phatRel:-15,cd:3};
+Object.assign(BAL.tbl,{FXF:{ill:[0,2,4,6],weakSuc:25,kidHp:[35,20],doc:[0,4,7],docWk:[0,3,4],slowWk:9,docMed:40,docNpcHeal:35,
+ tat:3,tatWk:2,tatDuc:-2,tatRel:-20,penQuy:BAL.rl.jface.penQuy,penWk:[0,1,2],phatDuc:-1,phatRel:-15,cd:3}});const FXF=BAL.tbl.FXF;
 function fxSeen(p){return KIT_FACEFX.seen(p)}                        /* the one "seen" rule: herself, or she knows / has seen the person (group rule) */
 function fxLive(p){return KIT_FACEFX.live(p)}
 function fxKey(by){try{return by&&["consort","player"].includes(KIT_FACEFX.kind(by))?key(by):null}catch(e){return null}}

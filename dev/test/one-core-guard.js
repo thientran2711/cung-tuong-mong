@@ -138,7 +138,7 @@ for(const f of ORDER){const src=fs.readFileSync(path.join(B,f),'utf8');const J=j
  for(let i=0;i<J.length;i++){const c=J[i];if(c==='{')d++;else if(c==='}')d--;else if(d===0&&c==='f'&&J.startsWith('function',i)&&!/[\w$]/.test(J[i-1]||'')){const m=J.slice(i).match(/^function\s+([\w$]+)\s*\(/);if(m)(topFns[m[1]]=topFns[m[1]]||[]).push(f)}}
  const M=maskBal(J);let m;LIT.lastIndex=0;while((m=LIT.exec(J))){const v=m[0].replace(/\s+/g,'');if(M.slice(m.index,m.index+m[0].length).trim()==='')balLits.set(v,f);else outLits.push([f,v])}}
 for(const n in topFns)if(topFns[n].length>1&&!SHADOW_OK.has(n))fail.push(`function ${n} is defined at the top level of ${topFns[n].join(' + ')}: the later copy replaces the earlier — keep ONE (second copy = second table)`);
-for(const [f,v] of outLits)if(balLits.has(v)&&!/^\[(?:0,)*0\]$|^\[(?:1,)*1\]$/.test(v))fail.push(`${f}: typed table ${v.slice(0,70)} is a copy of the one in BAL (${balLits.get(v)}): read the BAL key`);
+for(const [f,v] of outLits)if(balLits.has(v)&&!/^\[(?:0,)*0\]$|^\[(?:1,)*1\]$/.test(v)&&!(v.slice(1,-1).split(',').every((x,i)=>+x===i))/* an index range [0,1,2,3] (a slot count, jagstaff) is not a table */)fail.push(`${f}: typed table ${v.slice(0,70)} is a copy of the one in BAL (${balLits.get(v)}): read the BAL key`);
 /* 6. PRIVATE RULE TABLES (F-ONECORE-3, MAIN 222 / main-audit-1 part 3.2): a module may not type its own numeric rule table outside BAL.
    Seen: every `const NAME={…}` / `const NAME=[…]` with an ALL-CAPS name, at any depth, whose literal is pure data (numbers, true / false /
    null, keys; no string value, no code) and holds a non-zero number. Such a table lives in BAL.tbl (the module writes
@@ -150,8 +150,6 @@ const TBL_KEEP=(()=>{const o={};const add=(why,list)=>list.split(/\s+/).filter(B
  add('flag set (1 = member), no amount','j1.js:KLOW j8.js:OUT j39.js:SKIP j41.js:ACC_DAY j66.js:FIG_LISTK jst14.js:F14ROLE j79.js:KIT_LOWER_UP j82.js:KG82_KNOW j98.js:ITEM_ART_G jveil.js:VL_OWN jlost.js:LO_EV jres.js:RANK_ROOM jfx.js:KF_WIDE jfxkit.js:KFK_LSP jnight.js:NIGHTP jwkr.js:WKR_ART jbuoi.js:BTR_ART jbuoi.js:BTR_MOONBAND jwkpics.js:SKIP jagharm.js:HA_CAUGHT jsvt.js:SVT_COVERT jsvt.js:SVT_TURN jsvt.js:SVT_NOLEAK jworldc.js:XK jlooks.js:LK_MK jstagehere.js:ACT_REMOTE jky.js:COOPSKIP jone.js:ONE');
  add('index / enum map','jhall.js:HALL_IDX jsgame.js:SG_TR jkpick.js:KPK_TIER jtalkset.js:ORD');
  add('runtime state / counters','jcraft.js:CR_B jtsb.js:TSB jmoodknow.js:MK jmoodknow.js:MW jky.js:KY');
- add('RULE, open: loads before jbal.js (index 36 < 58), BAL does not exist yet; moves with a load-order change','j20.js:BBAC');
- add('RULE, open: review/f-law2-cure edits jrash / jface; moves after it lands (F asks)','jrash.js:RASH');
  return o})();
 {const end=(J,i)=>{let d=0;for(let j=i;j<J.length;j++){const c=J[j];if('{[('.includes(c))d++;else if('}])'.includes(c)){d--;if(!d)return j+1}}return J.length};
  const NZ=/(?<![\w.])(?:[1-9]\d*(?:\.\d+)?|0?\.\d*[1-9]\d*)/;const seen=new Set();
