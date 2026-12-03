@@ -191,5 +191,5 @@ ev("rvmusk",()=>liveRivals(false).length>=2,()=>{const t=rvPair("rvHarm");if(!t)
 ev("rvbribe",()=>liveRivals(false).length>=2,()=>rvPair("rvHarm"),p=>{const a=RV(p.a),b=RV(p.b);if(!a||!b)return null;return{who:pEunCourt("ksp"),
  t:`${a.name}${rvY(p,", vốn ")}, đút lót Kính sự phòng giấu thẻ bài của ${b.name}. Tổng quản thái giám đánh tiếng: ngươi muốn chen một chân không?`,o:[
  {n:"Góp bạc, giấu cả thẻ nàng",fx:{bac:-30},x:"tuần này và tuần sau dễ được thị tẩm",go:()=>{S.tablet=2;b.sung=cl(b.sung-5,0,100)}},
- {n:`Mách ${b.name}`,fx:{},x:`${b.name} thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.rel.bribeTell,b))} · ${a.name} ghen +${BAL.eff.j7.rel.bribeGhen}`,go:()=>{spAdd(b,"rel",BAL.eff.j7.rel.bribeTell);ghenUp(a,BAL.eff.j7.rel.bribeGhen,`bị ngươi mách với ${b.name}`,S)}},
+ {n:`Mách ${b.name}`,fx:{},x:`${b.name} thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.rel.bribeTell,b))} · ${a.name} ghen +${BAL.eff.j7.ghen.bribeTell}`,go:()=>{spAdd(b,"rel",BAL.eff.j7.rel.bribeTell);ghenUp(a,BAL.eff.j7.ghen.bribeTell,`bị ngươi mách với ${b.name}`,S)}},
  {n:"Không dính vào",fx:{}}]}});
