@@ -1525,7 +1525,8 @@ window.kitActPicSize=kitActPicSize;try{addEventListener("resize",()=>{clearTimeo
      (now, next frame, after the late fit passes); a tap on a pinned action (outside every scroller: Nhận / Đổi thân phận, ✕) or another card starts at the top;
    - a tap on a layer opened over the card (item ring) keeps the record until the card is drawn again;
    - her own scroll / wheel / touch after the redraw stops the restore (never fights her finger). */
-const KIT_KEEP={ms:3000,again:[0,120,360,700],sel:["#mb",".kpscroll",".opts",".k3right",".k3body"]};
+/* one core (law 4, one-core-guard G6b): the keep window + the late re-put times live in BAL.tbl.KIT_KEEP (same values, one object); KIT_KEEP = its alias */
+Object.assign(BAL.tbl,{KIT_KEEP:{ms:3000,again:[0,120,360,700],sel:["#mb",".kpscroll",".opts",".k3right",".k3body"]}});const KIT_KEEP=BAL.tbl.KIT_KEEP;
 let kitKeepRec=null;
 function kitKeepKey(m){try{if(!m)return null;return [m.t||"",m.cls||"",m.pid||"",(m.faces||[]).map(f=>f&&f[1]).join(",")].join("|")}catch(e){return null}}
 function kitKeepScrollers(M){const L=[];try{const mb=document.getElementById("mb");KIT_KEEP.sel.forEach(s=>{(s==="#mb"?[mb]:[...M.querySelectorAll(s)]).forEach((e,i)=>{if(e&&M.contains(e))L.push([s,i,e])})})}catch(e){}return L}
