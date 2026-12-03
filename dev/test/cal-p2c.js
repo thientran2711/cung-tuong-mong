@@ -2,7 +2,7 @@
    1 BAL: BAL.orig.id knobs; BAL.orig.doan never names an art of that identity's own BAL.orig.art row (every origin × road + "")
    2 classes: sở trường = an art of her identity row, sở đoản = BAL.orig.doan, else bình thường (player and NPC read the same table)
    3 hand b: never played = prior 7.5 (any player); the owner's device seeds her Thử tay first tries (cal.k b × n rounds); noSeed kinds start from the prior
-   4 offset = target − b: owner examples (b 9 → +0 / −1.5 / −3 · b 5 → +4 / +2.5 / +1), gap share 0
+   4 offset = target − b + keepGap·(b − 7.5): owner examples (b 9 → +0 / −1.5 / −3 · b 5 → +4 / +2.5 / +1) + the kept share (BAL.coop.keepGap, co-op part H)
    5 every real play: result = clamp(graded + offset), her b learns the play brought back to a matching board; many plays at x → b → x; Thử tay / raw = no change
    6 a real game through kg82Play (playArt): the result carries the identity row (kit rows, no %), S.mgB saved; Thử tay path (raw) learns nothing
    7 skip / odds: her skip = median on her board + her class shift; an NPC's play moves by the same class shift (law 1)
@@ -21,7 +21,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  const p=await boot(A);await p.evaluate(fresh);
  const r=await p.evaluate(async(oldSave)=>{const o={};const I=BAL.orig.id,AR=BAL.orig.art,D=BAL.orig.doan;
   /* 1 */
-  o.knobs=['on','tgt','trAt','prior','pw','a','age','seedW','noSeed','gap','npc','lo','hi'].every(k=>k in I)&&I.tgt.tr===9&&I.tgt[""]===7.5&&I.tgt.doan===6&&I.prior===7.5&&I.pw===3&&I.a===.2&&I.gap===0;
+  o.knobs=['on','tgt','trAt','prior','pw','a','age','seedW','noSeed','npc','lo','hi'].every(k=>k in I)&&!('gap' in I)&&I.tgt.tr===9&&I.tgt[""]===7.5&&I.tgt.doan===6&&I.prior===7.5&&I.pw===3&&I.a===.2&&BAL.coop.keepGap===.25&&BAL.coop.keepBand[0]===.2&&BAL.coop.keepBand[1]===.3&&mgIdKeep()===.25;/* co-op part H: the kept share lives ONLY in BAL.coop.keepGap (the old orig.id.gap key is gone, canon overwrite) */
   o.clash=[];o.roads=0;for(const og in AR)for(const rd in AR[og]){o.roads++;const L=(D[og]&&(D[og][rd]||D[og][""]))||[];if(!L.length)o.clash.push(og+'/'+rd+':none');L.forEach(a=>{if(AR[og][rd][a])o.clash.push(og+'/'+rd+':'+a)})}
   /* 2 */
   const P=(og,rd)=>({name:'X'+og+rd,id:777,nr:{o:og,r:rd}});
@@ -54,7 +54,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
   const sB=JSON.stringify(S.mgB);let rr=null;kg82Open({art:'Thử tay',title:'t'});kg82Play('co',x=>{rr=x},{raw:1});await new Promise(r=>{let n=0;const t=()=>{if(rr!=null||++n>60)r();else setTimeout(t,100)};t()});
   o.cal={r:rr,want:mgGrade(6,'co'),same:JSON.stringify(S.mgB)===sB};try{kg82Close()}catch(e){}KG82_ENG[KG82_KIND.co.e]=e0;
   /* 7 */
-  Q('tt','tt_co');const t0=mgTier('co',{occ:'hoi',lv:0});o.skip={co:mgSkipRaw(t0),want:Math.round(mgMedD(t0.d)+9-7.5),noKind:mgSkipRaw({d:t0.d})};
+  Q('tt','tt_co');const t0=mgTier('co',{occ:'hoi',lv:0});o.skip={co:mgSkipRaw(t0),want:Math.round(mgMedD(t0.d)+9-7.5+mgIdKeep()*(mgIdB('co',S)-7.5)),noKind:mgSkipRaw({d:t0.d})};
   const n1=P('tt','tt_co'),n2=P('tt','tt_co');const avg=(k,p,on)=>{I.npc=on;let s=0;for(let i=0;i<4000;i++)s+=mgNpcRaw(k,p,{d:0});return s/4000};
   o.npc={tr:Math.round((avg('co',n1,1)-avg('co',n1,0))*100)/100,doan:Math.round((avg('mua',n2,1)-avg('mua',n2,0))*100)/100,bt:Math.round((avg('ve',n2,1)-avg('ve',n2,0))*100)/100};I.npc=1;
   /* 8 */
@@ -64,17 +64,17 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
   /* 9 */
   
   const A1={origin:S.origin,st:S.st,mgB:{co:{s:90,w:10,n:9}}},A2={origin:S.origin,st:S.st,mgB:{co:{s:50,w:10,n:9}}};const S0=S;
-  S=A1;const off1=mgIdOff('co',S),c1=mgIdClass(S,'co');S=A2;const off2=mgIdOff('co',S);S=S0;const tg=BAL.orig.id.tgt[c1];o.coop={off1:Math.round(off1*100)/100,off2:Math.round(off2*100)/100,want1:tg-9,want2:tg-5};
+  S=A1;const off1=mgIdOff('co',S),c1=mgIdClass(S,'co');S=A2;const off2=mgIdOff('co',S);S=S0;const tg=BAL.orig.id.tgt[c1];o.coop={off1:Math.round(off1*100)/100,off2:Math.round(off2*100)/100,want1:Math.round((tg-9+mgIdKeep()*1.5)*100)/100,want2:Math.round((tg-5-mgIdKeep()*2.5)*100)/100};o.K=mgIdKeep();
   return o},oldSave);
  r.world=/\"mgB\"/.test((require('fs').readFileSync(path.join(__dirname,'../build/jcoopworld.js'),'utf8').match(/const W_KEYS=\[[^\]]*\]/)||['"mgB"'])[0]);console.log(JSON.stringify(r));
- ok(r.knobs&&r.clash.length===0&&r.roads>=40,'1 BAL.orig.id knobs; BAL.orig.doan never names an art of the identity row ('+r.roads+' rows)',{clash:r.clash});
+ ok(r.knobs&&r.clash.length===0&&r.roads>=40,'1 BAL.orig.id knobs + BAL.coop.keepGap .25 (band .2–.3, no second gap key); BAL.orig.doan never names an art of the identity row ('+r.roads+' rows)',{clash:r.clash});
  ok(r.cls.co_ttco==='tr'&&r.cls.dan_ttco==='tr'&&r.cls.mua_ttco==='doan'&&r.cls.hoa_ttco===''&&r.cls.theu_nctuc==='tr'&&r.cls.tho_nctuc==='doan'&&r.cls.srv===''&&r.cls.none==='','2 identity classes per kind from BAL.orig.art / BAL.orig.doan',r.cls);
  ok(r.b0===7.5&&r.bNew===7.5&&r.bSeed===r.bSeedX&&r.bNoSeed===7.5,'3 never played = 7.5; owner device seeds her Thử tay (worth n plays); noSeed (broken board) = prior',{b0:r.b0,seed:r.bSeed,want:r.bSeedX,noSeed:r.bNoSeed});
- const near=(a,b)=>Math.abs(a-b)<1e-9;
- ok(r.clsS.co==='tr'&&r.clsS.ve===''&&r.clsS.mua==='doan'&&near(r.r9.tr,0)&&near(r.r9.bt,-1.5)&&near(r.r9.doan,-3)&&near(r.r5.tr,4)&&near(r.r5.bt,2.5)&&near(r.r5.doan,1),'4 offset = target − b (owner examples b 9 / b 5)',{r9:r.r9,r5:r.r5});
+ const near=(a,b)=>Math.abs(a-b)<1e-9,K=r.K;
+ ok(r.clsS.co==='tr'&&r.clsS.ve===''&&r.clsS.mua==='doan'&&near(r.r9.tr,0+1.5*K)&&near(r.r9.bt,-1.5+1.5*K)&&near(r.r9.doan,-3+1.5*K)&&near(r.r5.tr,4-2.5*K)&&near(r.r5.bt,2.5-2.5*K)&&near(r.r5.doan,1-2.5*K),'4 offset = target − b + keepGap·(b − 7.5) (owner examples b 9 / b 5; keepGap '+K+' = BAL.coop.keepGap)',{r9:r.r9,r5:r.r5});
  ok(r.res1.r===r.res1.want&&r.res1.n===1&&r.note&&r.note.cls==='tr'&&/Sở trường/.test(r.row)&&!/%/.test(r.row),'5 result = clamp(graded + offset); b learns; kit row',{res1:r.res1,row:r.row.replace(/<[^>]+>/g,' ')});
  ok(Math.abs(r.learnD.x-r.learnD.want)<.01,'5 a play on a harder board is brought back to a matching board before it joins b',r.learnD);
- ok(Math.abs(r.bLong-4)<.05&&Math.abs(r.offLong-5)<.05&&r.resLong===9&&r.raw&&r.clamp===10,'5 many plays at 4 → b ≈ 4, sở trường lifts to 9; raw path untouched; clamp 10',{b:r.bLong,off:r.offLong,res:r.resLong,clamp:r.clamp});
+ ok(Math.abs(r.bLong-4)<.05&&Math.abs(r.offLong-(5-3.5*K))<.05&&r.resLong===Math.round(4+5-3.5*K)&&r.raw&&r.clamp===10,'5 many plays at 4 → b ≈ 4, sở trường lifts to 9 − keepGap·3.5; raw path untouched; clamp 10',{b:r.bLong,off:r.offLong,res:r.resLong,clamp:r.clamp});
  ok(r.play.n===1&&r.play.hasRow&&!r.play.pct&&r.cal.r===r.cal.want&&r.cal.same,'6 a real play (kg82Play): identity row on the result, b saved; Thử tay raw learns nothing',{play:r.play,cal:r.cal});
  ok(r.skip.co===r.skip.want&&Math.abs(r.npc.tr-1.5)<.15&&Math.abs(r.npc.doan+1.5)<.15&&Math.abs(r.npc.bt)<.05,'7 skip = her class level on her board; NPC play shifts by the same class shift (law 1)',{skip:r.skip,npc:r.npc});
  ok(r.old.no&&r.old.has&&r.old.kept&&(!OLD||(r.mainOld&&r.mainOld.no&&r.mainOld.has&&r.mainOld.play)),'8 old save (no S.mgB'+(OLD?', also from the old build':'')+') loads, plays, gets a store; ser → deser keeps it',{old:r.old,mainOld:r.mainOld});
