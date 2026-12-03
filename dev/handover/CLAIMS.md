@@ -1382,3 +1382,4 @@ K-AUDIT1-ROWS (C) coach band moved: B-KIT-PK-7 rolled → session_01N1tNP2vnkrKm
 KEEPER line (veil-keep fixes, KPPB r5 restack, SRV law-10, look-family ✕, press-keep families) moved: B-KIT-ROWS-26 rolled → session_01N1tNP6wuLXhTUJ8fLgfyAQ (B-KIT-ROWS-27, Foreman B c7) | review/kit-veil-keep, review/kit-act-art-kppb-5 | RUNNING | 02/12 23:46Z
 F-RV18 review f-law2-fam2 | review/f-law2-fam2-rv | session_01UV1Szk1ZhS3VZq35aXML1g | RUNNING | 02/12 23:50Z (FOREMAN F c7)
 F-LAW2-FAM3 (law-2/3 cleanup: jone dead both branch + comments, poison Nhẹ «Được: Bạc +», vlget Nặng/Vừa 2nd card + hidden bạc price) | review/f-law2-fam3 | session_01UV1Szm6e4pPvrAKPhaYK7W (succ. of …SzhzRSPZ) | RUNNING | 03/12 00:47Z (FOREMAN F c7)
+TEST-STALE-HARNESS (MAIN ruling (b): stage-fig-size, dlg-fig-scan, fig-fill, kit-conform, panel-size, popup-fullbody PEND, event-dp-scan) | review/test-stale-harness | session_01N1tNP45DHtbPNGB7Ja1BJa (B-NEWLIFE-5, Foreman B c7) | RUNNING | 03/12 01:10Z
