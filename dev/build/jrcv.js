@@ -85,7 +85,7 @@ function rcvNoO(p,t,o){const F=BAL.ag.cx2.help.fail,me=t===S;
   go:()=>{if(!me&&o.fx)rcvAp(t,o.fx);affAdd(t,p,-F);affAdd(p,t,-F);if(o.go)o.go();return{ok:0,r:o.r}}}}
 function rcvSabO(p,t,o){const H=BAL.road.hp,R=BAL.rcv.help,me=t===S,tq=rcvQ(p,t),pn=p===S?"ngươi":p.name;
  return{i:3,id:"sab",n:(o.n||rcvKw(3))+(tq?` với ${rcvQn(tq)}`:""),fx:{duc:-H.sab.duc},
-  x:`được: ${tq?rcvQn(tq)+" quý "+(me?"ngươi":t.name)+" "+balSg(R.qAf):o.g} · mất: Đức ${balSg(-H.sab.duc)}, ${pvOan(p,H.sab.oan,`${pn} oán`)} · ${p===S?"ngươi":pn} mang tiếng: Danh ${balSg(-R.danh)}`,
+  x:`được: ${tq?rcvQn(tq)+" quý "+(me?"ngươi":t.name)+" "+balSg(R.qAf):o.g} · mất: ${spPiece("Đức","duc",-H.sab.duc)}, ${pvOan(p,H.sab.oan,`${pn} oán`)} · ${p===S?"ngươi":pn} mang tiếng: ${spPiece("Danh","danh",-R.danh)}`,
   go:()=>{if(!me)ap(t,{duc:-H.sab.duc});if(tq&&tq!==S)affAdd(tq,t,R.qAf);oanAdd(p,t,H.sab.oan);const d0=p===S?S.danh:0;rcvAp(p,{danh:-R.danh});const dd=p===S?S.danh-d0:0;if(o.go)o.go();let r=typeof o.r==="function"?o.r(tq):o.r;
    /* EV-FACE-RESCAN-3 (law 3 after the tap): when SHE asked, the line names her REAL Danh change */if(dd&&r&&!/Danh/.test(r))r=String(r).replace(/[.\s]*$/,"")+`, ngươi mang tiếng: Danh ${balSg(dd)}.`;return{ok:0,r}}}}
 /* EV-FACE-RESCAN-3 (law 3 before the tap, whole RCVK family): when SHE is the asker of any RCVK ask (Nhờ giúp đỡ, Kết giao, Ghé chơi, Hòa giải, Lập phe / Mời / Xin vào phe,
@@ -126,9 +126,9 @@ RCVK.ally={t:"Lời kết giao",act:"xin kết giao với",kind:"help",
  line:p=>`<p>${p.name} sai người mang ${BAL.actBac.ally} lượng bạc làm lễ sang: “Nương nương nhà ta muốn kết tình tỷ muội.”</p><p class="past">Kết giao là đứng về phía nàng: kẻ đối đầu của nàng sẽ ghét ngươi. Ngươi có thể nhận lời, nhận nửa lễ mà giữ khoảng cách, trả lễ từ chối, hoặc đem chuyện đi mách.</p>`,
  opts:(p,t)=>{const g=BAL.actBac.ally,H=BAL.rcv.help.half,hl=Math.round(g*H),me=t===S,keep=()=>rcvAp(t,{bac:g}),A=BAL.rcv.ally,F=BAL.eff.j8.f_2,fo=rcvFoe(p,t),fh=Math.round(F*H),dh=Math.round(A.danh*H);
   const foeAdd=n=>{if(fo)affAdd(fo,t,n)};return[
-  rcvYesO(p,t,0,{n:"Nhận lời kết giao",fx:{danh:-A.danh},g:`lễ ${g} lượng, thiện cảm ${affSg(p,t,F)}${me?"":`, bớt ghen ${BAL.rcv.prop.ghen}`}`,c:[`kết bè: Danh ${balSg(-A.danh)}`,rcvFoeX(fo,t,-F)].filter(Boolean).join(", "),go:()=>{keep();relAdd(p,t,F);foeAdd(-F);if(!me)t.ghen=cl((t.ghen||0)-BAL.rcv.prop.ghen,0,100);return `${NMc(p)} kết giao với ${NM(t)}: <span class="g">thành</span>`}}),
+  rcvYesO(p,t,0,{n:"Nhận lời kết giao",fx:{danh:-A.danh},g:`lễ ${g} lượng, thiện cảm ${affSg(p,t,F)}${me?"":`, bớt ghen ${BAL.rcv.prop.ghen}`}`,c:[`kết bè: ${spPiece("Danh","danh",-A.danh)}`,rcvFoeX(fo,t,-F)].filter(Boolean).join(", "),go:()=>{keep();relAdd(p,t,F);foeAdd(-F);if(!me)t.ghen=cl((t.ghen||0)-BAL.rcv.prop.ghen,0,100);return `${NMc(p)} kết giao với ${NM(t)}: <span class="g">thành</span>`}}),
   rcvYesO(p,t,1,{n:"Nhận nửa lễ, giữ khoảng cách",fx:dh?{danh:-dh}:{},g:`lễ ${hl} lượng (trả lại ${g-hl})`,c:[dh?`Danh ${balSg(-dh)}`:"",rcvFoeX(fo,t,-fh)].filter(Boolean).join(", "),go:()=>{rcvAp(t,{bac:hl});rcvAp(p,{bac:g-hl});foeAdd(-fh);return `${me?"Ngươi":t.name} nhận nửa lễ của ${NM(p)} nhưng giữ khoảng cách`}}),
-  rcvNoO(p,t,{g:[`không dính bè phái, Danh ${balSg(A.danh)}`,rcvFoeX(fo,t,fh)].filter(Boolean).join(", "),fx:{danh:A.danh},go:()=>{rcvAp(p,{bac:g});foeAdd(fh)},r:`${me?"Ngươi":t.name} trả lễ, khéo từ chối kết giao với ${NM(p)}`}),
+  rcvNoO(p,t,{g:[`không dính bè phái, ${spPiece("Danh","danh",A.danh)}`,rcvFoeX(fo,t,fh)].filter(Boolean).join(", "),fx:{danh:A.danh},go:()=>{rcvAp(p,{bac:g});foeAdd(fh)},r:`${me?"Ngươi":t.name} trả lễ, khéo từ chối kết giao với ${NM(p)}`}),
   rcvSabO(p,t,{g:`giữ lễ ${g} lượng`,go:keep,r:tq=>`${me?"Ngươi":t.name} nhận lễ của ${NM(p)} rồi đem chuyện đi kể${tq?" với "+rcvQn(tq):""}`})]}};
 /* Lập phe cùng (j10 found: her button, NPC cx3:facFound) */
 RCVK.facFound={t:"Lời rủ lập phe",act:"rủ lập phe với",kind:"help",ok:(p,t)=>facIn(p)&&facIn(t)&&!facOf(p)&&!facOf(t),/* cold-faction: founding needs both present */
@@ -250,9 +250,9 @@ PEND.rcvJudge=pp=>{const sv=/^s\d+$/.test(String(pp.a||"")),D=RCVJ[pp.k],a=sv?se
 RCVJ.xinhh={t:"Lời xin giáng",say:(a,t)=>`${NMc(a)} sai người dâng lễ, xin ngươi tâu giáng ${NM(t)}. `,
  line:(a,t)=>`<p>${a.name} sai người dâng ${rcvXinPr(a,t)} lượng bạc làm lễ: “Xin nương nương tâu với Hoàng thượng giáng ${t.name} một phẩm.”</p>`,
  opts:(a,t,q)=>{const me=q===S,J=BAL.rcv.judge,P=BAL.rcv.prop,pr=rcvXinPr(a,t),qn=me?"Ngươi":"Hoàng hậu";return[
-  {id:"yes",n:"Nhận lễ, tâu xin giáng",fx:{bac:pr,duc:-J.duc},x:`được: lễ ${pr} lượng${punResTxt(t,"giang")?`, ${t.name} ${punResTxt(t,"giang")}`:""} · mất: Đức ${balSg(-J.duc)}, ${t.name} oán ${me?"ngươi":"Hoàng hậu"} ${balSg(J.oan)}`,
+  {id:"yes",n:"Nhận lễ, tâu xin giáng",fx:{bac:pr,duc:-J.duc},x:`được: lễ ${pr} lượng${punResTxt(t,"giang")?`, ${t.name} ${punResTxt(t,"giang")}`:""} · mất: ${spPiece("Đức","duc",-J.duc)}, ${t.name} oán ${me?"ngươi":"Hoàng hậu"} ${balSg(J.oan)}`,
    go:()=>{if(!me)ap(q,{bac:pr,duc:-J.duc});econPayWin(a,"xinhh",t,BAL.actBac.xinhh);oanAdd(t,q,J.oan);return `${qn} nghe lời ${NM(a)}, tâu xin giáng ${NM(t)}. `+demote(t,"bị Hoàng hậu tâu giáng")}},
-  {id:"no",n:"Gạt đi, trả lễ",fx:{danh:P.danh},x:`được: tiếng công minh, Danh ${balSg(P.danh)} · mất: ${me?"ngươi":"Hoàng hậu"} quý ${a.name} ${balSg(BAL.eff.jaudit.f)}`,
+  {id:"no",n:"Gạt đi, trả lễ",fx:{danh:P.danh},x:`được: tiếng công minh, ${spPiece("Danh","danh",P.danh)} · mất: ${me?"ngươi":"Hoàng hậu"} quý ${a.name} ${balSg(BAL.eff.jaudit.f)}`,
    go:()=>{if(!me)ap(q,{danh:P.danh});affAdd(q,a,BAL.eff.jaudit.f);return `${qn} gạt lời ${NM(a)} đi, lễ vật trả lại. `}}]}};
 /* Xin son phấn (jration lxBegCard, kind "hh"; NPC cx4:rougeBeg): the Hoàng hậu decides — she as the Hoàng hậu gets the card; t = the asker (no third person).
    yes = a box from the palace stores (the same item an NPC queen gives) · the asker quý her af[0]; no = the asker's Hoàng hậu regard − BAL.ration.beg.fail (as today) · Danh + prop.danh */
@@ -261,13 +261,13 @@ RCVJ.rougeBeg={t:"Xin son phấn",ok:a=>lxMiss(a).length>0,say:a=>`${NMc(a)} sai
  opts:(a,t,q)=>{const me=q===S,B=BAL.ration.beg,P=BAL.rcv.prop,af=BAL.rcv.help.af[0],M=lxMiss(a),part=M[0],tr=BAL.ration.tier[Math.min(7,a.rank||0)],lbl=part?TOIL_COL[part].label.toLowerCase():"son phấn";return[
   {id:"yes",n:"Ban một hộp",fx:{},x:`được: ${a.name} quý ${me?"ngươi":"Hoàng hậu"} ${balSg(af)} · mất: một hộp ${lbl} trong kho cung`,
    go:()=>{if(!part)return"";affAdd(a,q,af);let n;if(a===S)n=goodsGive(S,lxKey(part,tr),{from:"hh"});else{const e={k:lxKey(part,tr),from:"hh",d:S.turn};invAdd(a,e);n=lxName(e)}lxFix(a);return `${me?"Ngươi":"Hoàng hậu"} ban cho ${lxNm(a)} ${n}.`}},
-  {id:"no",n:"Không ban",fx:{danh:P.danh},x:`được: giữ phép, Danh ${balSg(P.danh)} · mất: ${a.name} được lòng ${me?"ngươi":"Hoàng hậu"} ${balSg(B.fail)}`,
+  {id:"no",n:"Không ban",fx:{danh:P.danh},x:`được: giữ phép, ${spPiece("Danh","danh",P.danh)} · mất: ${a.name} được lòng ${me?"ngươi":"Hoàng hậu"} ${balSg(B.fail)}`,
    go:()=>{if(!me)ap(q,{danh:P.danh});if(a===S)apply({hh:B.fail});else ap(a,{hh:B.fail});return `${me?"Ngươi":"Hoàng hậu"} cho là ${lxNm(a)} không biết giữ phận.`}}]}};
 function rcvXinPr(a,t){return (typeof econSchemePrice==="function"?econSchemePrice("xinhh",a,t):0)||BAL.actBac.xinhh}
 RCVJ.trinhhh={t:"Trình chứng cứ",say:(a,t)=>`${NMc(a)} trình chứng cứ về ${NM(t)} lên ngươi. `,
  line:(a,t)=>`<p>${a.name} dâng lên chứng cứ về ${t.name}: “Xin nương nương xét tội cho công bằng.”</p>`,
  opts:(a,t,q)=>{const me=q===S,J=BAL.rcv.judge,P=BAL.rcv.prop,af=BAL.rcv.help.af[1],qn=me?"Ngươi":"Hoàng hậu";return[
-  {id:"yes",n:"Xét tội theo chứng cứ",fx:{danh:P.danh},x:`được: ${t.name} ${punResTxt(t,"cam")}; tiếng công minh, Danh ${balSg(P.danh)} · mất: ${t.name} oán ${me?"ngươi":"Hoàng hậu"} ${balSg(J.oan)}`,/* B-MAID-ACCUSE-2: the real result (punish(t,…,1) → punResTxt "cam") */
+  {id:"yes",n:"Xét tội theo chứng cứ",fx:{danh:P.danh},x:`được: ${t.name} ${punResTxt(t,"cam")}; tiếng công minh, ${spPiece("Danh","danh",P.danh)} · mất: ${t.name} oán ${me?"ngươi":"Hoàng hậu"} ${balSg(J.oan)}`,/* B-MAID-ACCUSE-2: the real result (punish(t,…,1) → punResTxt "cam") */
    go:()=>{if(!me)ap(q,{danh:P.danh});oanAdd(t,q,J.oan);punish(t,"bị Hoàng hậu xét tội theo chứng cứ",1);affAdd(t,a,BAL.eff.jaudit.f_2);return `${j78Who(a)} trình chứng cứ lên ${me?"ngươi":"Hoàng hậu"}: ${j78who(t)} bị xét tội. `}},
   {id:"no",n:"Bác chứng cứ",fx:{},x:`được: ${t.name} không bị xét tội, ${t.name} quý ${me?"ngươi":"Hoàng hậu"} ${balSg(af)} · mất: ${me?"ngươi":"Hoàng hậu"} quý ${a.name} ${balSg(BAL.eff.jaudit.f_3)}`,
    go:()=>{affAdd(t,q,af);affAdd(q,a,BAL.eff.jaudit.f_3);return `${qn} bác chứng cứ ${j78who(a)} trình về ${j78who(t)}. `}}]}};

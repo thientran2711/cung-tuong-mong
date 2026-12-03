@@ -137,7 +137,7 @@ function offer(k){if(!B.on||!S||S.dead||S.out||Q.length)return;const pt=painter(
  Q.push({t:"Họa sư đang vẽ",who:typeof pMan==="function"?pMan(pt):null,
   h:`<p>${pt.name} bày giá vẽ ${M.fest?"giữa ngày hội":"giữa cảnh"} «${M.n}», ngỏ ý mời ngươi ngồi cho vẽ.${emp?" Hoàng thượng đang ở gần, ngài cũng dừng chân xem.":""}</p>`,
   opts:[{n:"Ngồi cho họa sư vẽ",p:p0,x:`tốn: ${B.kh} khắc · được: tranh «${M.n}»`,off:typeof can==="function"&&!can(B.kh),go:()=>{spend(B.kh);done(roll(p0),"ngồi cho vẽ")}},
-   {n:"Lót tay họa sư",p:p1,fx:{bac:-br},x:`không mất khắc · được: tranh «${M.n}» · kèm: bị đồn đút lót họa sư, Danh ${balSg(B.rumorDanh)}: ${chanceW(B.rumor)}`,
+   {n:"Lót tay họa sư",p:p1,fx:{bac:-br},x:`không mất khắc · được: tranh «${M.n}» · kèm: bị đồn đút lót họa sư, ${spPiece("Danh","danh",B.rumorDanh)}: ${chanceW(B.rumor)}`,
     go:()=>{const ok=roll(p1);if(roll(B.rumor)){S.danh=(S.danh||0)+B.rumorDanh;log(`Có người đồn ngươi đút lót họa sư. Danh ${balSg(B.rumorDanh)}.`)}done(ok,"lót tay họa sư")}},
    {n:"Thôi, để dịp khác",go:()=>{S.moBusy={k:busyKey(),who:"none"}}}]});
  setTimeout(()=>{try{const Md=$("modal");if(Md&&Md.hidden&&Q.length)showModal()}catch(e){}},0)}

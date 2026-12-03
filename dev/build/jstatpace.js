@@ -60,6 +60,11 @@ function spSeeRel(k,L,who,own,noFold){const x=who&&who!==S&&typeof who==="object
    spGainOr: the same, but when it lands 0 it names the cap (VANPHONG «đã tới mức, không thêm») — for a face whose only gain it is */
 function spPart(lab,k,n,who,pre){let v=n;try{v=spSee(k,n,who)}catch(e){}v=Math.round(+v||0);return v?`${pre||""}${lab} ${balSg(v)}`:""}
 function spGainOr(lab,k,n,who,pre){return spPart(lab,k,n,who,pre)||`${lab} đã tới mức, không thêm`}
+/* D-FACE-PACE-3 (laws 3 + 4 + 11): HER stat piece typed inside a face string («Danh ${…}») — the number apply() really lands, as j1 fmt prints an fx:
+   Sủng through sgStat (sgReal: the Sủng pace, and what landed after the tap), a paced rise through spSee, a fall of an unsigned stat whole; 0 → «không đổi» */
+function spPiece(lab,k,n){let v=+n||0;const c=S&&+S[k]||0,cap=w=>Math.max(-c,Math.min(100-c,w))/* apply clamps her stat to 0..100 (EV-POP-CLAMP): Sủng 8 − 10 lands −8 */;
+ if(k==="sung"){let w=v;try{w=sgReal(v)}catch(e){}w=Math.round(cap(+w||0));if(!w)return `${lab} không đổi`;const t=statTxt("sung",w,lab);return w!==v?t.replace(/ (?=[+\-−]?\d+$)/,SG_NB):t}
+ try{if(SP_K[k]&&(v>0||SP_SIGN[k]))v=spSee(k,v)}catch(e){}return `${lab} ${affTxt(Math.round(cap(+v||0)))}`}
 /* PVQUY-POST-2 (law 4; MAIN 189 ruling: a display job must not change results): the dry run of LIVE's apply({hh:n}) — apply paces the rise
    (spG, her own carry), then S.hh's setter (j24 hhSet) hands that paced number to affAdd(Empress, her), which runs its own chain (traits,
    titles, feelings, mood, pace). No live Empress bond (no accessor) → apply's pace alone is the change. Writes nothing. */

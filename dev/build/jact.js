@@ -181,7 +181,7 @@ PEND.adStroll=pp=>{pp=pp||{};const K=S.emp.known,L=S.emp.likes;const C=qinCard(S
  /* E2-REPEAT (law 2): the opening line reads the real season / weather / his mood, never the last ones again (jrepeat strollTxt); kept on pp */
  if(pp.it==null)pp.it=typeof strollTxt==="function"?strollTxt(pp):"Hoàng thượng đang dạo bước trong Ngự hoa viên, thái giám theo hầu cách xa mấy bước.";
  return{who:pEmp(),t:`<p>${pp.it}</p>`,o:[
-  {n:"Đánh đàn chờ ngự giá",fx:{...C.c},x:`${word(o)} · thành: Sủng +${w}${K.music?` (tấu ${L.music}, khúc ngài thích)`:""} · hỏng: Sủng ${balSg(C.l.sung)}`,go:()=>{const b=rsnap();if(agTry(o)){apply({sung:w});log(`Tiếng đàn làm Hoàng thượng dừng bước. ${sgStat(w)}.`)}else if(agSoft(o))agSoftTxt(S,"Đánh đàn chờ ngự giá");else{apply({sung:C.l.sung});log(`Ngài đi qua, không để ý tiếng đàn. ${sgStat(C.l.sung)}.`)}}},
+  {n:"Đánh đàn chờ ngự giá",fx:{...C.c},x:`${word(o)} · thành: Sủng +${w}${K.music?` (tấu ${L.music}, khúc ngài thích)`:""} · hỏng: ${spPiece("Sủng","sung",C.l.sung)}`,go:()=>{const b=rsnap();if(agTry(o)){apply({sung:w});log(`Tiếng đàn làm Hoàng thượng dừng bước. ${sgStat(w)}.`)}else if(agSoft(o))agSoftTxt(S,"Đánh đàn chờ ngự giá");else{apply({sung:C.l.sung});log(`Ngài đi qua, không để ý tiếng đàn. ${sgStat(C.l.sung)}.`)}}},
   {n:"Ra vấn an",fx:{},x:"chạm vào ngài trên cảnh để nói chuyện"},
   {n:"Lánh đi lối khác",fx:{suc:BAL.cv.rest},x:"giữ sức, không gặp ngài"}]}};
 (function(){const st=document.createElement("style");st.textContent=`

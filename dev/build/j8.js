@@ -533,7 +533,7 @@ PEND.night2=p=>{nightPP(p);const s=p.s,T=n2Known(),v=T[0],X=BAL.pillow,oT=t=>od(
    go:go(()=>{apply({sung:X.nhe.sung});S.an=cl(S.an+X.nhe.an,0,100);const k=roll(X.nhe.disc)&&discover();log(`Tựa vai lắng nghe: ngài nhớ tới ngươi, Sủng +${X.nhe.sung}, Ân tình +${X.nhe.an}${k?"; ngài kể chuyện lòng":""}.`)})}];
  if(hidP){const A=BAL.tw.g.ann,a=pregAnnRoad(0,1);O.push({n:"Báo tin có thai · vừa",fx:{},tier:"vừa",x:`thành: Sủng +${A[0]}, Thái hậu +${A[1]}, từ nay thôi thị tẩm tới khi sinh · ${a.x}`,
    go:()=>{if(!st())return;nightHid(S,1);if(!S.preg){nightFx(s);return}a.go();apply(a.fx);nightFx(s);log(`Gối đầu, ngươi báo tin có thai: Sủng +${A[0]}, Thái hậu +${A[1]}; từ nay thôi thị tẩm.`)}})}
- else{const n=n2Ask(S),o=n2AskO(S,s);O.push({n:"Xin ân · vừa",fx:{},tier:"vừa",x:`${word(o)} · xin cho: ${n.who} · thành: ${n2AskG(n)} · hỏng: ngài mệt, Sủng ${balSg(BAL.eff.j8.sungGo)}`,
+ else{const n=n2Ask(S),o=n2AskO(S,s);O.push({n:"Xin ân · vừa",fx:{},tier:"vừa",x:`${word(o)} · xin cho: ${n.who} · thành: ${n2AskG(n)} · hỏng: ngài mệt, ${spPiece("Sủng","sung",BAL.eff.j8.sungGo)}`,
    go:go(()=>{const m=n2Ask(S);if(roll(n2AskO(S,s))){n2AskDo(S,m);log(`Xin ân cho ${m.who}: ${n2AskG(m)}.`)}else{apply({sung:BAL.eff.j8.sungGo});log(`<span class="r">Xin ân cho ${m.who}: ngài mệt, phẩy tay. Sủng ${balSg(BAL.eff.j8.sungGo)}.</span>`)}})})}
  if(v)O.push({n:"Thì thầm bên gối · nặng",fx:{},tier:"nặng",x:`${n2SlX(oT(v))} · chọn người: ${T.length>1?`${v.name} hay ${T.length-1} người khác ngươi biết`:v.name}`,go:()=>pushFront(mkP("night2",Object.assign({},p,{pick:"tw"})),"Đêm thị tẩm")});
  const ch=p.chT?String(p.chT).replace(/<p[^>]*>/g,"").replace(/<\/p>/g," ").trim():"";
@@ -543,7 +543,7 @@ window.NSTART=NSTART;window.nsDirect=nsDirect;window.pregShown=pregShown;window.
 PEND.giu=()=>{const o1=od(BAL.odb.j8.odO1_2+S.tamco/3),o2=od(BAL.odb.j8.odO2+S.an/2);return{who:pTH(),t:`<p>Tổng quản Kính sự phòng quỳ ngoài điện: “Thái hậu có lời, phẩm vị chưa tới thì không được giữ long thai. Theo lệ, nô tài xin hỏi: giữ, hay không giữ?”</p>`,o:[
  {n:"Cúi đầu tuân lệnh",fx:{th:5},x:"lần này không thể có thai"},
  {n:"Đút bạc xin giữ",fx:{bac:-40},x:`${word(o1)} · thành: được giữ long thai (nếu có) · hỏng: Thái hậu ${balSg(BAL.eff.j8.thGo)}`,go:()=>{if(roll(o1))night(S);else apply({th:BAL.eff.j8.thGo})}},
- {n:"Cầu xin Hoàng thượng",fx:{},x:`${word(o2)} · thành: được giữ long thai (nếu có) · hỏng: Sủng ${balSg(BAL.eff.j8.sungGo_2)}`,go:()=>{if(roll(o2))night(S);else apply({sung:BAL.eff.j8.sungGo_2})}}]}};
+ {n:"Cầu xin Hoàng thượng",fx:{},x:`${word(o2)} · thành: được giữ long thai (nếu có) · hỏng: ${spPiece("Sủng","sung",BAL.eff.j8.sungGo_2)}`,go:()=>{if(roll(o2))night(S);else apply({sung:BAL.eff.j8.sungGo_2})}}]}};
 /* a rival's night: same formula, no modal */
 function rivalNight(v){v.nights++;v.nightLog.push(wk());const q=Math.round(effSac(v)/20+Math.max(...Object.values(v.arts))+R(4)-1);ap(v,{sung:2+Math.round(q/2),an:2+Math.max(0,q)});pgUp(v,BAL.mood2.ghen.pgNight,`${v.name} được thị tẩm`);v.tablet=0;
  let r=`Đêm qua thẻ bài của ${v.name} được lật. `;

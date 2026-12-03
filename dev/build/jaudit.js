@@ -82,7 +82,7 @@ function aaMulRange(t,f){if(!t||t===S||typeof persF!=="function")return[1,1];con
  const free=Object.keys(G).filter(g=>!T.some(x=>K.includes(x)&&gOf(x)===g));const all=Object.keys(PERS).map(fv);
  for(let k=0;k<unk.length;k++){const g=unk.every(x=>gOf(x))?free[k]:null;const vs=g?G[g].map(fv):all;lo*=Math.min(...vs);hi*=Math.max(...vs)}return[lo,hi]}
 function aaNum(base,t,f){const sg=base<0?-1:1;if(base<=0||!f)return{a:base,b:base};const [lo,hi]=aaMulRange(t,f);return{a:Math.round(base*lo),b:Math.round(base*hi)}}
-function aaSay(lab,r){const s=n=>(n>0?"+":"")+n;if(!r.a&&!r.b)return `${lab} không đổi`;/* D-FACE-PACE law 3: a paced 0 reads «không đổi» (as affTxt), never «+0» */return r.a===r.b?`${lab} ${s(r.a)}`:`${lab} ${s(r.a)} đến ${s(r.b)}`}
+function aaSay(lab,r){return `${lab} ${rgSay(r.a,r.b)}`}/* D-FACE-PACE(-3) law 3: a paced 0 — alone or as a range end — reads «không đổi» (j9 rgSay / affTxt), never «+0» / «0 đến +4» */
 /* affAdd(t,S,n): how much she likes you; oanAdd(t,S,n): her grudge */
 /* ONE set of relation words (owner 09:55Z, VANPHONG §1): the value her → you is "thiện cảm" (chip "Nàng → ta: thiện cảm"),
    yours → her "Ta → nàng: thiện cảm"; the grudge stays "oán". Cards: "thiện cảm +10", "oán ta +8". */
@@ -113,7 +113,7 @@ function pvRel(t,n){const k=BAL.relOan;return n<0?`${pvQuy(t,n)}, ${pvOan(t,-n*k
  def("spy",t=>[`chứng cứ ${balSg(BAL.eff.jtruth.evN)} nếu tìm ra${spPart("Tâm cơ","tamco",BAL.eff.j8.spyTam,null,", ")}`/* D-SPY-EMPTY */,`bị lộ: ${pvRel(t,BAL.eff.j8.f)}`/* D-BIND-FIX law 4: the miss = relAdd(a,t,BAL.eff.j8.f) in jwhy spyActF (was a typed -8) */]);
  def("ally",t=>[`${pvRel(t,BAL.eff.j8.f_2)}, nàng bớt ghen ${BAL.rcv.prop.ghen}`,`bị lạnh nhạt: ${pvRel(t,-5)}`]);
  def("rumor",t=>[`Danh nàng ${balSg(BAL.eff.j8.rumorDanh)}`,`không ai tin: nàng nắm ${balAb(BAL.eff.j8.evF)} chứng cứ, ${pvRel(t,BAL.eff.j8.f_4)}`]);
- def("frame",t=>[`nàng mất Danh và Sủng -${BAL.eff.j8.framedSung}, Danh ${balSg(BAL.eff.j8.frameDanh)}${spPart("Tâm cơ","tamco",BAL.eff.j8.frameTam,null,", ")}`,`bị lộ: Danh ${balSg(BAL.eff.j8.frameFailDanh)}, ${sgStat(BAL.eff.j8.frameFailSung)}, ${pvRel(t,BAL.eff.j8.f_5)}, nàng nắm ${balAb(BAL.eff.j8.evF_2)} chứng cứ, bị cấm túc 2 tháng`]);})();
+ def("frame",t=>[`nàng mất Danh và Sủng -${BAL.eff.j8.framedSung}, ${spPiece("Danh","danh",BAL.eff.j8.frameDanh)}${spPart("Tâm cơ","tamco",BAL.eff.j8.frameTam,null,", ")}`,`bị lộ: ${spPiece("Danh","danh",BAL.eff.j8.frameFailDanh)}, ${sgStat(BAL.eff.j8.frameFailSung)}, ${pvRel(t,BAL.eff.j8.f_5)}, nàng nắm ${balAb(BAL.eff.j8.evF_2)} chứng cứ, bị cấm túc 2 tháng`]);})();
 /* Tranh sủng / Chặn ngự giá (stealWin: relAdd −15, ghen +25) */
 (function(){if(typeof stealX!=="function")return;const s0=stealX;stealX=function(v,road){const h=s0.apply(this,arguments);try{return h.replace(/kèm: (.+?) ghen \+25, thù -15/,(m,n)=>`kèm: ${n} ghen +25, ${n} ${pvRel(v,-15)}`)}catch(e){return h}}})();
 /* talk options on a consort's card: "thiện cảm ±N" / "oán ±N" are affAdd/oanAdd on her → scaled, in the new labels */
@@ -287,9 +287,9 @@ odT=function(a,base){return odA(a,base+(a.tamco||0)/4)};
 /* 19. an oán preview when the target is not chosen yet (j55 "Dò la nhà ngoại": relAdd −8 + oán +8 → oán ≈ 12.8 × her nết) */
 /* review/net-ghen: the factor range over ANY person (one nết from each group BAL.net.F, as traitsOf gives): [Π min, Π max] of PERS[x][f] */
 function aaAnyRange(f){let lo=1,hi=1;for(const g in BAL.net.F){const vs=BAL.net.F[g].map(x=>PERS[x]&&PERS[x][f]!=null?PERS[x][f]:1);lo*=Math.min(...vs);hi*=Math.max(...vs)}return[lo,hi]}
-function pvOanAny(n,lab){const L=lab||"oán ta";try{const [a,b]=aaAnyRange("slight");const lo=Math.max(1,Math.round(n*a)),hi=Math.max(lo,Math.round(n*b));return lo===hi?`${L} +${spSee("oan",lo)}`:`${L} +${spSee("oan",lo)} đến +${spSee("oan",hi)}`}catch(e){return `${L} +${spSee("oan",Math.round(n))}`}}
+function pvOanAny(n,lab){const L=lab||"oán ta";try{const [a,b]=aaAnyRange("slight");const lo=Math.max(1,Math.round(n*a)),hi=Math.max(lo,Math.round(n*b));return `${L} ${rgSay(spSee("oan",lo),spSee("oan",hi))}`}catch(e){return `${L} ${affTxt(spSee("oan",Math.round(n)))}`}}
 /* review/net-ghen: the thiện cảm twin of pvOanAny — a rise toward her from a person not chosen yet (a static outcome line): the honest range over every nết trust */
-function pvQuyAny(n,lab){const L=lab||KIT_REL.aff;if(!(n>0))return `${L} ${balSg(Math.round(n))}`;try{const [a,b]=aaAnyRange("trust");const lo=Math.round(n*a),hi=Math.max(lo,Math.round(n*b));return lo===hi?`${L} +${spSee("rel",lo)}`:`${L} +${spSee("rel",lo)} đến +${spSee("rel",hi)}`}catch(e){return `${L} +${spSee("rel",Math.round(n))}`}}
+function pvQuyAny(n,lab){const L=lab||KIT_REL.aff;if(!(n>0))return `${L} ${balSg(Math.round(n))}`;try{const [a,b]=aaAnyRange("trust");const lo=Math.round(n*a),hi=Math.max(lo,Math.round(n*b));return `${L} ${rgSay(spSee("rel",lo),spSee("rel",hi))}`}catch(e){return `${L} ${affTxt(spSee("rel",Math.round(n)))}`}}
 
 /* 20. "bị phạt" on cards = what punish() (j8) does, by weight (BAL.punW, review/home-way): nhẹ (sev 0) khất bổng / cảnh cáo; vừa (sev 1)
    cấm túc BAL.punW.mid.m; nặng (sev 2) cấm túc BAL.punW.heavy.m or one rank lost (chance BAL.punW.heavy.demo) */

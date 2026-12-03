@@ -15,6 +15,11 @@ FAIL rows:
   CHUNK   pvOanSet rounds a chunk × nết before the pace (Math.round(n*f)) or paces the case total once — live oanAdd paces each chunk unrounded.
   PATH    jstatpace spSee does not hand thiện cảm / oán to the ONE relation peek spSeeRel, or spSeeRel lacks the relMS branch (men / servants:
           msOanAdd / msAffAdd, no stat-pace, as live) — law 1 + law 3.
+  D-FACE-PACE-3:
+  PACEGAP HER stat piece typed in a FACE string — «Danh|Đức|Sủng|Tâm cơ|Sắc|Tài ${balSg(…)}» inside a template opened as a card face (x: / w: / wt / G…( /
+          accX / pbtn / <small> / aoLz / ()=> …) — prints the unpaced, unclamped number; must be jstatpace spPiece (the apply() number, 0 → «không đổi»).
+          Result lines (log / return / += …) and the help page (PACE_ALLOW) are not faces.
+  RANGE0  a signed range built by hand «${balSg(lo)} đến ${balSg(hi)}» / «+${spSee(…)} đến +${spSee(…)}» — a 0 end prints «0 đến +4»; must be j9 rgSay.
 usage: python3 dev/test/face-pace-scan.py [build_dir]    exit 1 on any FAIL."""
 import re, sys, os, glob
 D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'build')
@@ -30,7 +35,30 @@ R = [
  ('ZEROREL', re.compile(r'function affSg\(.*return balSg\(a\)\}')),
  ('CHUNK', re.compile(r'(map\(n=>|n>0\?)Math\.round\(n\*f\)')),
  ('CHUNK', re.compile(r'spSee\("oan",tot\b')),
+ ('RANGE0', re.compile(r'\$\{balSg\([^`]{0,60}\)\} đến \$\{balSg\(|\+\$\{spSee\([^`]{0,40}\)\} đến \+\$\{spSee\(')),
 ]
+LABS = re.compile(r'(Sủng|Danh|Đức|Tâm cơ|Sắc|Tài) \$\{balSg\(')
+FACECTX = re.compile(r'(\bx|\bw|accX|wt|risk|win|fail|gain|cost|sub|sm|lose|kem|tip)\s*:\s*\[?$|G\w*\($|\(\)=>$|pbtn\($|<small>$|aoLz\($|,\s*$|\[$')
+RESCTX = re.compile(r'log\w*\($|ev\+=$|ev=$|\+=$|return\s*$|lwOf\([^,]*,$|say\w*\($|r\+=$|msg\w*\($|=$')
+PACE_ALLOW = {'j85.js:180': 'help page: the rule table lists base amounts, not a card about to be tapped', 'j85.js:28': 'art-skill help getter (rule text)', 'j55.js:120': 'monthly result line (<p> news), not a face'}
+def opener(ln, pos):
+    st = []; ops = []; i = 0
+    while i < pos:
+        c = ln[i]; top = st[-1] if st else None
+        if top in ("'", '"'):
+            if c == '\\': i += 2; continue
+            if c == top: st.pop()
+        elif top == '`':
+            if c == '\\': i += 2; continue
+            if c == '`': st.pop(); ops.pop()
+            elif ln.startswith('${', i): st.append('{'); i += 2; continue
+        else:
+            if c in ("'", '"'): st.append(c)
+            elif c == '`': st.append('`'); ops.append(i)
+            elif c == '{': st.append('{')
+            elif c == '}' and top == '{': st.pop()
+        i += 1
+    return ops[-1] if ops else -1
 PAT = re.compile(r'BAL\.\w+\.(rel|aff)\b|\bB\.rel\[')
 PACED = re.compile(r'affPreview|spSee|aaSee|affSg|spSeeRel')
 def leaks(ln):
@@ -62,6 +90,10 @@ for f in sorted(glob.glob(os.path.join(D, 'j*.js'))):
         for tag, rx in R:
             for m in rx.finditer(ln):
                 rows.append((tag, f'{b}:{i}', ln[max(0, m.start() - 40):m.end() + 50].strip()))
+        for m in LABS.finditer(ln):
+            o = opener(ln, m.start()); ctx = ln[max(0, o - 24):o].rstrip() if o >= 0 else ''
+            if FACECTX.search(ctx) and not RESCTX.search(ctx) and f'{b}:{i}' not in PACE_ALLOW:
+                rows.append(('PACEGAP', f'{b}:{i}', ln[max(0, m.start() - 40):m.end() + 50].strip()))
         if 'aaSay(KIT_REL.' in ln and PAT.search(ln) and not PACED.search(ln):
             m = ln.index('aaSay(KIT_REL.'); rows.append(('RAWREL', f'{b}:{i}', ln[max(0, m - 60):m + 90].strip()))
         if 'D-FACE-PACE' in ln:
