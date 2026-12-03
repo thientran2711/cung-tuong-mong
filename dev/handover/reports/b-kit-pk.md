@@ -531,3 +531,17 @@ Side note RV-15 (cover «Kiếp thứ nhất» chip off the right edge): not see
 93-press-keep re-run (branch b4887e63 vs LIVE a98f9b96, alternating ×3, plus 1 single): branch 3/3 PASS (+ the single 1 FAIL = 1/4 red) · LIVE 1/3 FAIL (same summary «PRESS-KEEP FAIL · 1») → flaky on LIVE too, twinned; not this unit (box code does not touch dialogs / veil rows).
 RV READY → B-RV-20 session_01N1tNP6rRBk7SdPF1h31Hwq: (1) review/kit-card-keep-bal ed85809f (on LIVE a98f9b96); (2) review/kit-topbar-fit-r2 b4887e63 (on LIVE a98f9b96). Re-run: `node dev/one-core-guard` → `node dev/test/one-core-guard.js`; `node dev/test/topbar-box-gap.js file://<tree>/index.html` (default = Fold + iPad + cover); LIVE / 9b479bb8 must stay red.
 OPEN: perf red of unit 80 line (alias-only delta here) → QC vs base lb1-89; if LIVE moves again both branches restack by merge + rebuild (built-only conflicts so far).
+
+### SEAT 9 · K-TB-FIT r3 (Foreman B c3 order, QC-2b T7: observer + boxPaint cost) → review/kit-topbar-fit-r3 1ec7be78 (one commit on r2b b4887e63, LIVE a98f9b96)
+PRIORITY #1 CHECK: QC-2b T7 counters (Foreman msg 20:53Z) | main a98f9b96 | review/kit-topbar-fit-r2 b4887e63 | claims PK-9.
+Cause: render() rebuilds the bar (childList on every render) → every paint ran the full spot search (hudRects = a style read of every bar element).
+Fix (jnotice.js): (1) the spot is searched again only when the bar's LAYOUT signature changed — bar size + child count + offset boxes (offsetLeft/Top/Width/Height, no style reads) of the shown named parts / buttons / seal / word rows (pictures by their holder #me-p, so the portrait's per-render zoom does not count) — or font / resize marked it dirty; (2) observer narrowed to childList + attributes class / hidden (no characterData, no style); one ResizeObserver on the bar (a word re-flowing to the next row grows the bar); still one rAF, own writes ignored; (3) the under-bar spot is kept while the bar is unchanged (__ok 2), searched again on any bar change.
+Counters (tb9out/cnt.js: fresh life + sticky notice, 40 render() 250 ms apart + 10 s idle; MutationObserver callbacks of ALL header.hud observers, getComputedStyle calls on bar elements):
+| build | Fold 755 MO cb | Fold getComputedStyle (bar) | iPad 1180 | cover 412 |
+|---|---|---|---|---|
+| LIVE a98f9b96 | 451 · 451 | 3167 · 3134 | — | — |
+| r2b b4887e63 | 859 · 859 | 13826 · 14040 | — | — |
+| r3 1ec7be78 | 837 · 821 · 878 | 1160 · 954 · 1504 | 931 cb · 1354 | 859 cb · 1180 |
+(MO cb include LIVE's own bar observers; ours are now ~0 cost each: total callback time 3–6 ms per window; one early r3 try read 19.5k = the under-bar state rescanning every paint → fixed by (3).)
+topbar-box-gap on r3 ×2 (Fold / iPad / cover, font held + landed): 0 under, min 12 · 12.3 · 12.5 px. LOOK: forced no-room case → box under the bar between the stage people, clear; normal Fold box right top beside the seal 12+ px.
+→ QC-2b perf re-run on 1ec7be78 + RV-20.
