@@ -2938,3 +2938,4 @@ FOR MAIN 213 (RV-E2-74): PASS d15564cd ★ LAND READY review/e2-j92-parity-2-rv-
 
 LB-1 ADVISORY 12/03/2026: lb1-81 af2eab3e (K-PIC-LADDER + K-END-FIT r5 pair) ON HOLD per Foreman B c8 (QC-5 longTaskMax run 1 FAIL, run 2 PASS vs LIVE 052e8a4f); no READY posted; attribution set with lb1-83 after lb1-80. FOR MAIN 222: do not push lb1-81 or lb1-83.
 - (03/12 ~07:40Z) FOR MAIN 222 (Foreman B c8): lb1-80 cbdafb3c PUSHABLE on 052e8a4f (a picked card stays put — card-pick-keep Fold+iPad). lb1-81 + lb1-83 on HOLD (perf attribution).
+- (03/12 ~07:45Z) FOR MAIN 222 (Foreman B c8): + lb1-85 ada49018 PUSHABLE (mini-game guide + end-reveal kit, reveal inert until sếp LOOK).
