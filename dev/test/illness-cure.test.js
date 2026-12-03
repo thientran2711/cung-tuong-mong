@@ -16,38 +16,39 @@ const card=p=>p.evaluate(()=>{const m=document.querySelector('#modal');return m&
   ok(/Bắt mạch, chữa bệnh/.test(t)&&/· nhẹ/.test(t)&&/· vừa/.test(t)&&/· nặng/.test(t),`${name} chip opens the tier card nhẹ·vừa·nặng: ${t.slice(0,260)}`);
   ok(/Lao phổi · nặng\./.test(t)&&/không qua khỏi: khả năng/.test(t)&&new RegExp('Sức tối đa chỉ '+BAL_CAP2).test(t),`${name} card shows the honest danger line in words + the Sức cap`);
   ok(!/\d+ ?%/.test(t),`${name} no % on the card (law 7)`);
-  ok(/Tĩnh dưỡng · nhẹ|Tự bốc thuốc · nhẹ/.test(t)&&/Sang Thái y viện xin thuốc · vừa/.test(t)&&/Truyền thái y · nặng/.test(t)&&/Cầu xin ngự y · nặng/.test(t),`${name} every tier is a CURE road (no pulse-only road while ill)`);
+  ok(/Tĩnh dưỡng · nhẹ|Tự bốc thuốc · nhẹ/.test(t)&&/Sang Thái y viện xin thuốc · vừa/.test(t)&&/(Truyền thái y|Cầu xin ngự y) · nặng/.test(t)&&!(/Truyền thái y · nặng/.test(t)&&/Cầu xin ngự y · nặng/.test(t)),`${name} every tier is a CURE road, ONE button per tier (F-LAW2-FAM2 law 2: the bạc road and its matching road = one button) (no pulse-only road while ill)`);
   await p.screenshot({path:`${OUT}/${name}-1-ill-card.png`});
   /* the nặng plaque (main kit-stage-r17: the card shows each way's Tốn / Thành / odds on its plaque; ONE tap runs it — RV-183 test update, no tap here):
      Tốn + odds word (law 7) + a REAL gain «khỏi bệnh», never its own cost read as a gain («Bạc +» / «Sủng +», law 3 / 4) */
-  const nk=p.locator('#modal :is(button.ka,button.kpk-b,.kpk)',{hasText:'Truyền thái y'}).first();const flipped=await nk.count();await p.waitForTimeout(600);
-  t=await card(p);const back=await p.evaluate(()=>!!S.ill);ok(flipped&&back&&/Tốn/i.test(t)&&/(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững)/.test(t)&&/Truyền thái y · nặng/.test(t)&&!/Thành:? ?\|? ?(Bạc|Sủng|Sức) \+ \| ! \| (Truyền thái y|Cầu xin)/i.test(t)&&!/(Truyền thái y|Cầu xin ngự y|xin thuốc)[^!]*THÀNH \| (Bạc|Sủng|Sức) \+/.test(t),`${name} nặng plaque shows Tốn + odds word, no cost read as its gain: ${t.slice(-300)}`);
+  const nk=p.locator('#modal :is(button.ka,button.kpk-b,.kpk)',{hasText:/(Truyền thái y|Cầu xin ngự y) · nặng/}).first();const flipped=await nk.count();await p.waitForTimeout(600);
+  t=await card(p);const back=await p.evaluate(()=>!!S.ill);ok(flipped&&back&&/Tốn/i.test(t)&&/(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững)/.test(t)&&/(Truyền thái y|Cầu xin ngự y) · nặng/.test(t)&&!/Thành:? ?\|? ?(Bạc|Sủng|Sức) \+ \| ! \| (Truyền thái y|Cầu xin)/i.test(t)&&!/(Truyền thái y|Cầu xin ngự y|xin thuốc)[^!]*THÀNH \| (Bạc|Sủng|Sức) \+/.test(t),`${name} nặng plaque shows Tốn + odds word, no cost read as its gain: ${t.slice(-300)}`);
   /* r5c (RV-189 F1, law 2/4): every road's plaque Tốn prints its OWN price — «Cầu xin ngự y» shows «Sủng 4», «Truyền thái y» «Bạc 40», «xin thuốc» «Sức 8» */
   const tons=await p.evaluate(()=>{const o={};for(const b of document.querySelectorAll('#modal button')){const n=(b.querySelector('.kan')||b).textContent;const t=b.querySelector('.kr-ton');if(t)o[/Cầu xin/.test(n)?'cau':/Truyền/.test(n)?'ty':/xin thuốc/.test(n)?'vien':'x']=t.textContent.replace(/\s+/g,' ')}return o});
   const cauN=await p.evaluate(()=>-sgNow(BAL.illCure.cau.c.sung));/* RV-193: the Sủng price is shown AND charged through sg() (trait «nồng nảy» ×1.3: −4 → 5) — read the real number, never a typed 4 */
-  ok(new RegExp('Sủng '+cauN+'(?!\\d)').test(tons.cau||'')&&/Bạc 40/.test(tons.ty||'')&&/Sức 8/.test(tons.vien||''),`${name} r5c each road's Tốn prints its own price (Sủng 4 · Bạc 40 · Sức 8) ${JSON.stringify(tons)}`);
+  ok((tons.cau?new RegExp('Sủng '+cauN+'(?!\\d)').test(tons.cau)&&!tons.ty:/Bạc 40/.test(tons.ty||''))&&/Sức 8/.test(tons.vien||''),`${name} r5c the NẶNG button prints the price of the ONE road it runs (Sủng ${cauN} or Bạc 40) · vừa Sức 8 ${JSON.stringify(tons)}`);
+  const nN=tons.cau?'Cầu xin ngự y':'Truyền thái y';const sg0=await p.evaluate(()=>S.sung);const ill0=await p.evaluate(()=>JSON.stringify(S.ill));
   /* LIVE R11 (owner 27/11 ~06:42Z, DOOR.card tabdoor): a tab door is the LIVE list frame — ONE tap runs the road (Truyền thái y on LIVE = a summons, jptime) */
-  const nk2=p.locator('#modal button.ka',{hasText:'Truyền thái y · nặng'}).first();const tapped=await nk2.count();if(tapped)await nk2.click();await p.waitForTimeout(1100);
-  const ran=await p.evaluate(()=>{const r={busy:typeof ptBusy==="function"&&ptBusy(ptDocId()),ill:!!S.ill};try{S.away=[]}catch(e){}return r});
-  ok(tapped&&ran.busy&&ran.ill,`${name} one tap on «Truyền thái y · nặng» runs it (the thái y is summoned, LIVE jptime) ${JSON.stringify(ran)}`);
+  const nk2=p.locator('#modal button.ka',{hasText:nN+' · nặng'}).first();const tapped=await nk2.count();if(tapped)await nk2.click();await p.waitForTimeout(1100);
+  const ran=await p.evaluate(()=>{const r={busy:typeof ptBusy==="function"&&ptBusy(ptDocId()),ill:!!S.ill,sung:S.sung};try{S.away=[]}catch(e){}return r});
+  ok(tapped&&(nN==='Truyền thái y'?ran.busy&&ran.ill:ran.sung<sg0),`${name} one tap on «${nN} · nặng» runs that road (thái y summoned / Sủng paid) ${JSON.stringify(ran)}`);
   await p.screenshot({path:`${OUT}/${name}-2-nang-back.png`});
-  await p.evaluate(()=>{Q.length=0;try{$("modal").hidden=true}catch(e){}render()});await p.waitForTimeout(400);
+  await p.evaluate(i=>{Q.length=0;try{$("modal").hidden=true}catch(e){}if(!S.ill&&i)S.ill=JSON.parse(i);/* the tapped road may have cured her (Cầu xin ngự y): the checks below need her ill */render()},ill0);await p.waitForTimeout(400);
   /* (2) law 2: the bạc road always has its matching road in the SAME tier, both shown side by side (each its own Tốn / odds); the one she cannot pay is greyed with the reason */
   const nang=await p.evaluate(()=>{const r=(DOOR.D||[]).find(x=>x.k==="hs-thaiy");const run=()=>{IC.deck();const L=[];deck.forEach((a,i)=>{if(a&&r.re.test(a.n)){const off=!!(a.lock||!canPay(a));L.push({id:"d:"+a.n,n:a.n,a,x:optLine(a),off,why:off?(a.lock&&a.t)||"không đủ bạc":""})}});
     return ONE.tierRows(r,L,"me").filter(y=>y.t==="nặng").map(y=>(y.m?y.m.n:"—")+(y.off?" [off: "+y.off.why+"]":"")+(/Tốn|tốn/.test(y.x)?" +ton":""))};
    const b0=S.bac,s0=S.sung;S.bac=200;S.sung=30;deal();const both=run();S.bac=0;S.sung=30;deal();const poor=run();S.bac=200;S.sung=0;deal();const nos=run();S.bac=b0;S.sung=s0;deal();return{both,poor,nos}});
   const has=(L,n,off)=>L.some(x=>x.startsWith(n)&&(/\[off/.test(x)===off)&&/\+ton/.test(x));
-  ok(nang.both.length===2&&has(nang.both,"Truyền thái y",false)&&has(nang.both,"Cầu xin ngự y",false),`${name} nặng tier shows BOTH roads with Tốn: ${JSON.stringify(nang.both)}`);
-  ok(has(nang.poor,"Truyền thái y",true)&&has(nang.poor,"Cầu xin ngự y",false),`${name} no bạc: Truyền thái y greyed, Cầu xin open: ${JSON.stringify(nang.poor)}`);
-  ok(has(nang.nos,"Cầu xin ngự y",true)&&has(nang.nos,"Truyền thái y",false),`${name} no Sủng: Cầu xin greyed, Truyền open: ${JSON.stringify(nang.nos)}`);
+  ok(nang.both.length===1&&(has(nang.both,"Truyền thái y",false)||has(nang.both,"Cầu xin ngự y",false)),`${name} nặng tier = ONE row, the road that runs now, with its Tốn (F-LAW2-FAM2 law 2): ${JSON.stringify(nang.both)}`);
+  ok(nang.poor.length===1&&has(nang.poor,"Cầu xin ngự y",false),`${name} no bạc: the NẶNG button runs Cầu xin ngự y: ${JSON.stringify(nang.poor)}`);
+  ok(nang.nos.length===1&&has(nang.nos,"Truyền thái y",false),`${name} no Sủng: the NẶNG button runs Truyền thái y: ${JSON.stringify(nang.nos)}`);
   const cardRows=await p.evaluate(()=>{S.bac=200;S.sung=30;Q.length=0;try{$("modal").hidden=true}catch(e){}illOpen();const o=(Q[0]&&Q[0].opts||[]).map(x=>x.n);Q.length=0;try{$("modal").hidden=true}catch(e){}return o});
-  ok(cardRows.includes("Truyền thái y · nặng")&&cardRows.includes("Cầu xin ngự y · nặng"),`${name} the illness card lists both nặng roads: ${cardRows}`);
+  ok(cardRows.filter(x=>/ · nặng$/.test(x)).length===1&&(cardRows.includes("Truyền thái y · nặng")||cardRows.includes("Cầu xin ngự y · nặng")),`${name} the illness card has ONE nặng button: ${cardRows}`);
   /* (3) not ill: the door is the pulse door again (regression) */
   const well=await p.evaluate(()=>{S.ill=null;deal();const r=(DOOR.D||[]).find(x=>x.k==="hs-thaiy");return deck.filter(a=>a&&r.re.test(a.n)).map(a=>a.n+":"+ONE.tierOf(r,a))});
   ok(well.includes("Mời thái y bắt mạch:vừa")&&well.includes("Xin bắt mạch:vừa"),`${name} well: the two equal pulse roads share ONE tier (law 2, RV-195) ${well}`);
   /* RV-195 (law 2): the well door card shows BOTH pulse roads as their own «· vừa» rows, each with its own Tốn (no «vừa 3 khắc < nặng 1 khắc» ladder) */
   const wrows=await p.evaluate(()=>{S.bac=200;S.suc=80;const r=(DOOR.D||[]).find(x=>x.k==="hs-thaiy");const L=[];deck.forEach((a,i)=>{if(a&&r.re.test(a.n))L.push({id:"d:"+a.n,n:a.n,a,x:optLine(a),off:false,cost:1,go:()=>{}})});return ONE.tierRows(r,L,"me").map(x=>x.n+"|"+x.t+"|"+JSON.stringify(x.c||{}))});
-  ok(wrows.length===2&&wrows.every(x=>/\|vừa\|/.test(x))&&wrows.some(x=>/^Mời thái y bắt mạch · vừa\|vừa\|\{"bac":-\d+\}/.test(x))&&wrows.some(x=>/^Xin bắt mạch · vừa\|vừa\|\{"suc":-\d+\}/.test(x)),`${name} well card: both pulse roads, one tier, own Tốn ${JSON.stringify(wrows)}`);
+  ok(wrows.length===1&&(/^Mời thái y bắt mạch · vừa\|vừa\|\{"bac":-\d+\}/.test(wrows[0])||/^Xin bắt mạch · vừa\|vừa\|\{"suc":-\d+\}/.test(wrows[0])),`${name} well card: the two pulse roads = ONE vừa button, the road that runs with its own Tốn (F-LAW2-FAM2 law 2) ${JSON.stringify(wrows)}`);
   if(name==='fold'){
    /* (4) numbers from BAL (law 4): the road odds = lot + BAL.illCure.way + care */
    const nb=await p.evaluate(()=>{S.ill={k:"lao",st:2,known:true};const c=careOdds(S),l=lotB(S,"Sức khỏe");return ["ty","cau","vien","rest"].every(w=>treatO(S,w)===oddsCl(l+BAL.illCure.way[w]+c))&&illCards().find(a=>a.n==="Truyền thái y").c.bac===-BAL.illCure.tyBac});
