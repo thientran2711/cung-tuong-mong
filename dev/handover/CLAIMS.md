@@ -1404,3 +1404,4 @@ RV-E2-83 session_01DgYSWoDC32jcTbkNjVF9TC DONE PASS review/e2-night-sublink-rv-e
 RV-E2-84 (reviewer review/e2-end-reveal 9687d62a, E2-END-REVEAL) | reports/e2-end-reveal-rv-e2.md | (opening, opus, Foreman E2 ROOT child 3) | RUNNING | 03/12 06:33Z
 RV-E2-84 session id = session_01DgYSWnXkiAm5k4At9bXrkX (opus) | RUNNING | 03/12 06:32Z · E2-END-REVEAL session_01DgYSWnFEY4BkkPeNKoqxSt DONE RV READY 9687d62a (archived)
 - (03/12 06:35Z) CLAIM E2: FOREMAN E2 = session_01DgYSWkrVnn5ySqaAXyTKyL (ROOT child 4, depth 4) | RUNNING. child 3 session_01DgYSWnuadnwTx7cVs3Lkd7 handed over / stops.
+FOREMAN E2 ROOT child 4 = session_01DgYSWkrVnn5ySqaAXyTKyL (depth 4) | FOREMAN_E_STATUS | RUNNING | 03/12 06:34Z · RV-E2-84 = session_01DgYSWnXkiAm5k4At9bXrkX
