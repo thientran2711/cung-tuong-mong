@@ -61,3 +61,7 @@ Method: sorted +/- line md5 of the source delta (excl. built index.html / sw.js)
 | lb1-66 80ddf2bf | K-MG-GUIDE + K-END-REVEAL (no newlife-4b) | lb1-53 on 3ca8c801 minus tut-replay.js (4b) | cd9fab06 = | 0 | carries (RV-16 REVIEW 6 / 10); perf pending |
 | lb1-67 523bfe40 | lb1-65 + K-COACH-BAND | delta 65→67 vs 028fd4a8 commit (RV-15 REVIEW 8) | d3d73019 = | 0 | carries; perf pending |
 | lb1-68 b401f5bb | K-CARD-KEEP | 7b8b7836 on bc4a38e4 (RV-17 PASS + QC-4b PASS) | d47773a2 = | 0 | ★ LAND READY |
+
+## REVIEW 16 r2 land line — VEIL-KEEP review/kit-veil-keep 3cd592f0 (RV-17 ★ RV PASS on bc4a38e4)
+QC-4b line (02:55Z): DELTA QC PASS on a QC-local merge with LIVE a2299a71 (f31f596c, not pushed; built-only conflict); jscrv.js blob = 7aba78e5 (core gates + perf carry); veil-keep-top Fold+iPad ×3 PASS (K2 «Tuyển chọn» 3/3), LIVE a2299a71 ×2 FAIL 4 (mutant red); white-veil3 + kk83-veil-cap PASS.
+### ★ LAND READY (content of 3cd592f0) — LB-1 restacks on LIVE a2299a71 (built-only conflict), I carry-check the restack (source md5 = 3cd592f0's over bc4a38e4).
