@@ -41,8 +41,25 @@ function spAdd(p,k,n,tgt){if(!p)return 0;if(!n||(n<0&&!SP_SIGN[k])){p[k]=(p[k]||
  if(k==="rel")p[k]=cl(p[k],-100,100);else if(k==="oan")p[k]=cl(p[k],0,100);else if(typeof statSet==="function")statSet(p,k,p[k]);return p[k]}
 /* what a rise of n would REALLY add now (no carry change) — every preview that prints a rise reads this, so the button and the result chip
    say the same number (law 4): her own stats (k = sung / danh / duc / th / hh), or a person's thiện cảm / oán toward her (who = that person) */
-function spSee(k,n,who){try{if(!n)return n;if(k==="hh")return hhSee(n);if(k==="th"&&typeof cmMul==="function"){n=cmMul("th",n);if(!n)return n}/* EV-FACE-RESCAN-2: apply's mood step (jcmood) first */if(typeof BAL!=="object"||!BAL.stp||!BAL.stp.on)return n;if(k==="rel"||k==="oan"){const x=who&&who!==S?who:null;
-  return spG(k,x,x?(x[k]||0):0,n,spRk(S),k+":me",1)}return spG(k,S,S[k],n,spRk(S),k,1)}catch(e){return n}}
+function spSee(k,n,who,own,noFold){try{if(!n)return n;if(k==="hh")return hhSee(n);if(k==="rel"||k==="oan")return spSeeRel(k,[n],who,own,noFold);if(k==="th"&&typeof cmMul==="function"){n=cmMul("th",n);if(!n)return n}/* EV-FACE-RESCAN-2: apply's mood step (jcmood) first */if(typeof BAL!=="object"||!BAL.stp||!BAL.stp.on)return n;
+  return spG(k,S,S[k],n,spRk(S),k,1)}catch(e){return n}}
+/* D-FACE-PACE-2 (laws 1 + 3 + 4): THE relation peek. What oanAdd (k "oan") / affAdd (k "rel") of who toward her lands now, the live chain in the
+   live order on read-only copies: opUp / opDn (incident fold + day cap) → a man / servant (relMS): msOanAdd / msAffAdd, no stat-pace, as live →
+   else spG with the holder's carry, then the clamp. L = the causes in a row (each one oanAdd / affAdd call, already × nết): the day book, the carry
+   and the value move from one cause to the next as they would. Returns the total that lands (a fall: negative). */
+function spSeeRel(k,L,who,own,noFold){const x=who&&who!==S&&typeof who==="object"?who:null,O=k==="oan",sg=O?1:-1,P=BAL.oanPace||{};
+ let M=L.map(n=>+n||0);if(x&&!noFold&&typeof opSeeEach==="function"&&typeof opOn==="function"&&opOn())M=opSeeEach(x,S,M.map(n=>n*sg),O?"opz":"opa",O?P:P.ghet,O&&own?1:0).map(n=>n*sg);
+ const on=typeof BAL==="object"&&BAL.stp&&BAL.stp.on;let t=0;
+ if(!x){for(const n of M)if(n)t+=on?spG(k,null,0,n,spRk(S),k+":me",1):n;return t}
+ const ms=typeof relMS==="function"&&relMS(x),ck=k+":me",h={spc:Object.assign({},x.spc||{})},R=BAL.linkRange[O?"ro":"rl"];
+ let v=ms?(O?(+x.oan||0):aff(x,S)):(+x[k]||0);
+ for(const n of M){if(!n)continue;let w;if(ms)w=O?cl(Math.round(v+n),0,100):cl(v+n,-100,100);
+  else{const g=on?spG(k,h,v,n,spRk(S),ck,0):n;w=O?cl(Math.round(v+g),R[0],R[1]):cl(v+g,R[0],R[1])}t+=w-v;v=w}
+ return t}
+/* D-FACE-PACE (law 3): a paced gain piece of a face. spPart: «<pre><lab> +N» with the REAL paced N, or "" when it lands 0 (a 0 piece is no gain);
+   spGainOr: the same, but when it lands 0 it names the cap (VANPHONG «đã tới mức, không thêm») — for a face whose only gain it is */
+function spPart(lab,k,n,who,pre){let v=n;try{v=spSee(k,n,who)}catch(e){}v=Math.round(+v||0);return v?`${pre||""}${lab} ${balSg(v)}`:""}
+function spGainOr(lab,k,n,who,pre){return spPart(lab,k,n,who,pre)||`${lab} đã tới mức, không thêm`}
 /* PVQUY-POST-2 (law 4; MAIN 189 ruling: a display job must not change results): the dry run of LIVE's apply({hh:n}) — apply paces the rise
    (spG, her own carry), then S.hh's setter (j24 hhSet) hands that paced number to affAdd(Empress, her), which runs its own chain (traits,
    titles, feelings, mood, pace). No live Empress bond (no accessor) → apply's pace alone is the change. Writes nothing. */
