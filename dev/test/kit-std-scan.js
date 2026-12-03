@@ -16,6 +16,10 @@ const SCAN=function(rootSel){
  const rowVis=r=>vis(r)||vis(r.querySelector('.krv')||r);
  const vis=e=>{if(!e||!e.getClientRects||!e.getClientRects().length)return false;const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none'||+cs.opacity===0)return false;const r=e.getBoundingClientRect();if(r.width<2||r.height<2)return false;for(let a=e.parentElement;a&&a!==document.body;a=a.parentElement){const c=getComputedStyle(a);if(c.display==='none'||c.visibility==='hidden'||+c.opacity===0)return false}return true};
  const roots=[...document.querySelectorAll(rootSel)].filter(vis);
+ /* B-KIT-PK-7 (MAIN-AUDIT-1 D, X08 «Trong cung: … cu»): the person info rows are ONE line + «…» + the kit «!» by owner rule (KIT §6.3h, 21/11 #86 option A);
+    kitInfoOneLine (jk4) splits a long row into .kone-t + «!» on its observer ~100 ms AFTER a render — a view measured inside that window read the row as a bare cut.
+    The kit's own pass runs first (the state a player sees a moment later); a row still cut WITHOUT its «!» stays X08. */
+ try{if(typeof kitInfoOneLine==='function')kitInfoOneLine(document)}catch(e){}
  const ALL=[];roots.forEach(r=>{ALL.push(r);r.querySelectorAll('*').forEach(e=>{if(vis(e))ALL.push(e)})});const uniq=[...new Set(ALL)];
  const rgb=s=>{const m=/rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)/.exec(s||'');return m?[+m[1],+m[2],+m[3]]:[0,0,0]};
  const col=e=>rgb(getComputedStyle(e).color);
