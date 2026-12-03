@@ -43,3 +43,8 @@ STATE: RV gates all PASS. Verdict «★ RV PASS d836acab» is issued when keeper
 ## REVIEW 17 land line — K-CARD-KEEP review/kit-card-keep 7b8b7836 (RV-17 ★ RV PASS cab4921a, carried to 7b8b7836 on bc4a38e4)
 QC-4b line (02:15Z): QC PASS — card-pick-keep Fold+iPad PASS (LIVE FAIL 12), kpanel-reach / khost-reach / empty-modal 20 / kit-std-scan PASS; 94-q-softlock red = flaky on LIVE too (standalone branch 2/2, LIVE 1 FAIL); perf 5+5 alternating: run A longTaskMax 5129 > 5000 while LIVE 5258 in the SAME run (LIVE-shared ceiling rule), run B PASS. Head 7b8b7836 unchanged.
 ### ★ LAND READY 7b8b7836 (FF of LIVE bc4a38e4).
+
+## REVIEW 1 — VERDICT — KPPB r6 review/kit-act-art-kppb-6 e42a0c0a (keeper 27 RV READY 02:20Z)
+e42a0c0a = d836acab (pre-reviewed above) + 9a79c5e9 (my nit: KIT_REQUESTS status names r6 + the CDN ACTS.json LAND step; text only) + merge of LIVE a2299a71 (F-LAW2-FAM2; touches jev3 / jface / jone / jrash / jsign / jveil + tests — none of KPPB's files; only built index.html / sw.js overlap, rebuilt).
+Check: source delta excl. built + KIT_REQUESTS — bc4a38e4..d836acab = a2299a71..e42a0c0a = md5 72715d02 ✔ · FF of LIVE a2299a71 ✔ · 0 removed ✔ · my assemble of e42a0c0a == committed index.html ✔. Gates of d836acab (REVIEW 1 above) carry.
+### VERDICT: ★ RV PASS e42a0c0a. LAND waits the QC-4b line. LAND STEP (MAIN/LB-1): push the branch ACTS.json keys to CDN img/ACTS.json at land (else footer = placeholder). Union (B) ce849552 overlaps (K-ACT-ART-ALL hunks) — whichever lands second restacks; I re-check by meaning.
