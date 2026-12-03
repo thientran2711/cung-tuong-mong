@@ -5,6 +5,7 @@
      E6     die() (a death) → the kit death ink (KIT §91) → the reveal (tu)
      E7     lãnh cung for life (over «Một đời nơi lãnh cung») → the reveal
      E8     a save that is ON its end card loaded while the cover is up (deser + render + showModal: the end card reopens)
+     R1     guard: a NEW life started (start()) from a dead life's end card keeps its own cover (the step-aside is for the dead life only)
      N1     NOT an ending: an ordinary queued dialog opened under the cover (kept as is: the cover is a loading screen, the dialog shows when it lifts — listed only)
    Per E case: the cover was up when the end fired (else SKIP); ≤1.5 s later the top element at the centre of the end scene (reveal / ink / end card) is NOT the cover;
    a REAL tap on the scene button works (ink → reveal → «Một kiếp nhìn lại»); 4 s later the cover has not come back on top (KLIFE.on false, no #klife over the card).
@@ -23,7 +24,7 @@ const CASES=[['E1','giu',`over('Thái phi','Tiên đế băng hà, ngươi đư�
  ['E5','ht',`over('Cùng người du ngoạn thiên hạ','Hoàng thượng nhường ngôi.','Theo Hoàng thượng du ngoạn thiên hạ',true)`],
  ['E6','tu',`die('Bệnh nặng')`],
  ['E7','lc',`over('Một đời nơi lãnh cung','Tuổi xuân qua đi trong lãnh cung.','Sống trọn đời nơi lãnh cung',true)`],
- ['E8','load',null],['N1','dlg',null]].filter(c=>!ONLY||ONLY.includes(c[0]));
+ ['E8','load',null],['N1','dlg',null],['R1','new',null]].filter(c=>!ONLY||ONLY.includes(c[0]));
 /* the cover: what is on top at (x,y) */
 const TOP=`(sel)=>{const e=document.querySelector(sel);if(!e)return{el:0};const b=e.getBoundingClientRect();const x=b.left+b.width/2,y=b.top+b.height/2;const h=document.elementFromPoint(x,y);
  const kl=document.getElementById('klife');return{el:1,x,y,mine:!!h&&(h===e||e.contains(h)),cover:!!h&&!!h.closest('#klife'),hit:h?(h.id||h.className||h.tagName).toString().slice(0,60):'',klife:!!kl&&!kl.classList.contains('out'),on:!!(window.KLIFE&&KLIFE.on)}}`;
@@ -69,6 +70,12 @@ async function one(b,w,h,c){const [id,d,code]=c;const T=`${w}x${h} ${id} ${d}`;
   try{kmReset()}catch(e){}document.querySelectorAll('.kmov').forEach(e=>e.remove());Q.length=0;try{document.getElementById('modal').hidden=true}catch(e){}quiet=false;try{OPT.fxon=true}catch(e){}});
  const up=await p.evaluate(()=>({on:!!(window.KLIFE&&KLIFE.on),el:!!document.querySelector('#klife:not(.out)')}));
  if(!up.on){rows.push([T,'SKIP (cover not up)','','']);console.log('SKIP',T,'the cover was not up',up);await ctx.close();return}
+ if(id==='R1'){/* the life dies, its end card is up; then a new life starts from it: the new life's cover must show (pictures of the new life still held) */
+  await p.evaluate(()=>over('Xuất cung','Ngươi rời cung theo lệ.','Xuất cung',true));await p.waitForTimeout(1500);
+  const r=await p.evaluate(async()=>{try{kmReset()}catch(e){}window.__nlInner=1;start();window.__nlInner=0;await new Promise(r=>setTimeout(r,1200));
+   return{on:!!(window.KLIFE&&KLIFE.on),go:!!(window.KLIFE&&KLIFE.go),el:!!document.querySelector('#klife:not(.out)'),dead:!!S.dead}});
+  log(r.on&&r.el&&!r.go&&!r.dead,`${T} a new life from a dead life's end card keeps its loading cover`,r);rows.push([T,r.on&&r.el?'new life covered (right)':'NO cover','—','—']);
+  release=true;held.splice(0).forEach(r=>r.continue().catch(()=>{}));log(errs.length===0,`${T} page errors 0`,errs);await ctx.close();return}
  if(id==='N1'){await p.evaluate(()=>{Q.push({t:'Thử',h:'Một tin nhỏ',x:'Một tin nhỏ trong cung.',o:[{t:'Biết rồi',f:()=>{}}]});showModal()});await p.waitForTimeout(1500);
   const t=await p.evaluate(`(${TOP})('#modal .dlg')`);console.log('INFO',`${T} ordinary dialog under the loading cover: ${t.cover?'covered (waits, by design §35.3)':'on top'}`);
   rows.push([T,t.cover?'covered (by design: loading)':'on top','—','—']);release=true;held.splice(0).forEach(r=>r.continue().catch(()=>{}));await ctx.close();return}
