@@ -202,8 +202,7 @@ PEND.tsmend=p=>{const v=RV(p.v);if(!v||v.alive===false||v.out)return null;const 
  /* Tạ lỗi / Nhún nhường are gạt đi while her oán is at or above her own forgiving line (jnet netForgive, the same check the act runs): said on the card */
  const fg=netForgive(v,S),th=netTh(v,"nguoi");
  const o=tsMendL(v).map(a=>tsTalkOpt(a,null,/^(Tạ lỗi|Nhún nhường)$/.test(a.n)?[{t:`nàng còn chịu nghe: oán dưới ${th} (đang ${Math.round(oan(v,S))})`,ok:fg}]:[]));
- o.push(tsOpt({n:"Biếu quà làm lành",need:[{t:`Bạc ${G.bac} (có ${S.bac}), hoặc một tác phẩm hay món đồ đủ lễ`,ok:S.bac>=G.bac||tsGiftPieces(S,v,null).some(x=>x.w.ok)}],duoc:[tsGiftEaseTxt(S,v)],
-  kem:[`lễ bạc ${G.bac}, hoặc một tác phẩm tự tay làm hay một món trong rương`],later:1,go:()=>{tsOpener();/* an opener: the act it opens shows its own result */tsDil(mkP("tsgift",{L:[v.id]}),"Biếu quà làm lành")}}));
+ o.push(tsGiftOne([v]));/* F-LAW2-CHAIN: one tap, the road tsGiftPick names (no 2nd / 3rd card) */
  o.push({n:"Thôi",fx:{}});
  return{who:pv(v),t:`<p>${tsNm(v)}: ${tsOanTxt(v)} · ghen ${v.ghen||0} · ${tsWhy(v)}.</p>${tsRows([["Cách giảm",tsLowerTxt("oan"),"n"]].concat(fg?[]:[["Lưu ý",`oán còn quá sâu (từ ${th} trở lên), lời tạ lỗi bị gạt đi: biếu quà làm lành cho nguôi bớt trước`,"r"]]))}`,o}};
 /* the patrons (Xin Hoàng hậu che chở / Xin Thái hậu đỡ lời: the same talkOpts options, odds and gates) */
@@ -268,10 +267,19 @@ function tsGiftPiece(a,v,i){const e=a.inv[i];const w=tsGiftWorth(e,v,a);if(!w.ok
     (same item key / same work), is back in her chest — a second guard beside giveTo.out. */
  const o=giveTo.out;if(o==="back"||o==="refused"||home)return{r,nm,bac:w.bac,kept:true};if(o==="found"||o==="caught")return{r,nm,bac:w.bac,lost:true};const N=tsGiftEase(a,v);return{r,nm,bac:w.bac,N}}
 /* the act card (one card, in the panel and in the warning) */
-function tsOptGifts(D){const L=tsGiftL(D);if(!L.length)return null;const G=BAL.tsGift,c=L.length*G.bac,x=L[0];
- const nW=tsGiftPieces(S,x.v,"wk").filter(o=>o.w.ok).length,nI=tsGiftPieces(S,x.v,"it").filter(o=>o.w.ok).length;
- return tsOpt({n:"Biếu quà làm lành",need:[{t:`Bạc ${c} (có ${S.bac}), hoặc một tác phẩm hay món đồ đủ lễ`,ok:S.bac>=c||nW+nI>0}],duoc:L.map(y=>tsGiftEaseTxt(S,y.v)),
-  kem:[`trả bằng lễ bạc (${G.bac} bạc mỗi người), hoặc một tác phẩm tự tay làm hay một món trong rương cho ${x.v.name}`],later:1,go:()=>{tsOpener();/* an opener: the act it opens shows its own result */tsDil(mkP("tsgift",{L:L.map(y=>y.v.id)}),"Biếu quà làm lành")}})}
+function tsOptGifts(D){const L=tsGiftL(D);if(!L.length)return null;return tsGiftOne(L.map(y=>y.v))}
+/* F-LAW2-CHAIN (law 2 NO MULTI-STEP CHAINS, law 3, law 1): «Biếu quà làm lành» was door → tsgift (Lễ bạc / Tác phẩm / Đồ trong rương) → tsgiftpick (the piece):
+   three levels. Now ONE tap runs the road tsGiftPick names — the SAME pick the NPC makes (tsNpcGift): the cheapest piece that is enough in her eyes and worth
+   no more than the bạc share, else the bạc share, else the cheapest piece that is enough. The face names the piece (or the bạc) with its cost; the result names
+   it (tsGiftBacGo / tsGiftPieceGo). PEND.tsgift / tsgiftpick stay only for a card held in an old save. */
+function tsGiftPick(a,L){const G=BAL.tsGift,c=L.length*G.bac,v=L[0];if(!v)return null;const A=tsGiftPieces(a,v,null).filter(o=>o.w.ok);
+ if(A.length&&A[0].w.bac<=c)return{k:"piece",o:A[0],v,c};if((a.bac||0)>=c)return{k:"bac",c};if(A.length)return{k:"piece",o:A[0],v,c};return{k:"bac",c,none:true}}
+function tsGiftOne(L){const G=BAL.tsGift,P=tsGiftPick(S,L),v=L[0];
+ if(P&&P.k==="piece"){const {e,w}=P.o,nm=giftName(e);return Object.assign(tsOpt({n:"Biếu quà làm lành",need:[],ton:[`${nm} −1 (bán được ${w.bac} bạc; nàng coi như ${w.wb} bạc)`,`${G.khac} khắc`],
+   duoc:[tsGiftEaseTxt(S,v),"thiện cảm theo món quà, nàng ưa thì thêm"],kem:[`biếu ${v.name} ${nm} thay cho ${P.c} bạc lễ`].concat(w.note?[w.note]:[]),
+   go:()=>{const j=(S.inv||[]).indexOf(e);if(j>=0)tsGiftPieceGo(v,j)}}),{tsg:"piece",tsgk:e.k})}
+ return Object.assign(tsOpt({n:"Biếu quà làm lành",fx:{bac:-P.c},need:[P.none?{t:`Bạc ${P.c} (có ${S.bac}), hoặc một tác phẩm hay món đồ đủ lễ với ${v.name}`,ok:false}:tsNeedBac(P.c)],
+  duoc:L.map(y=>tsGiftEaseTxt(S,y)),kem:[`mỗi người ${G.bac} bạc lễ · ${L.length} người`],go:()=>tsGiftBacGo(L)}),{tsg:"bac"})}
 PEND.tsgift=p=>{const L=(p.L||[]).map(RV).filter(v=>v&&v.alive!==false&&!v.out);if(!L.length)return null;const G=BAL.tsGift,c=L.length*G.bac,v=L[0];
  const P=k=>tsGiftPieces(S,v,k).filter(o=>o.w.ok),W=P("wk"),I=P("it");const cheap=A=>A.length?Math.min(...A.map(o=>o.w.bac)):0;
  const piece=(k,n,A,what)=>tsOpt({n,need:[{t:`${what} đủ lễ với ${v.name} (có ${A.length})`,ok:A.length>0}],duoc:[tsGiftEaseTxt(S,v),"thiện cảm theo món quà, nàng ưa thì thêm"],
@@ -294,9 +302,9 @@ function tsGiftPieceGo(v,i){const G=BAL.tsGift;const R=tsGiftPiece(S,v,i);if(!R)
 /* both are pickers she opened herself: full act cards (Được / Mất), not hidden event outcomes (jk2b KIT_ACT_PIDS, as jpoison) */
 try{KIT_ACT_PIDS.add("tsgift");KIT_ACT_PIDS.add("tsgiftpick")}catch(e){}
 /* NPC side, the same rule: the cheapest road that is enough (a piece worth less bạc than her bạc share, else bạc, else nothing) */
-function tsNpcGift(a,D){const L=tsGiftL(D);if(!L.length)return"";const G=BAL.tsGift,v=L[0].v;const A=tsGiftPieces(a,v,null).filter(o=>o.w.ok&&o.w.bac<=G.bac*L.length);
+function tsNpcGift(a,D){const L=tsGiftL(D);if(!L.length)return"";const G=BAL.tsGift,v=L[0].v;const P=tsGiftPick(a,L.map(x=>x.v));/* F-LAW2-CHAIN: her pick (law 1) */
  /* d19-gift-npc: a piece sent back (or refused) stays hers and eases nothing; she then tries the bạc road as before, and the news keeps the refusal */
- let pre="";if(A.length){const R=tsGiftPiece(a,v,A[0].i);if(R&&!R.kept)return R.r;if(R&&R.kept)pre=R.r}
+ let pre="";if(P&&P.k==="piece"){const R=tsGiftPiece(a,v,P.o.i);if(R&&!R.kept)return R.r;if(R&&R.kept)pre=R.r}
  if((a.bac||0)>=L.length*G.bac){tsGiftBac(a,L.map(x=>x.v));return `${pre}${rkName(a)} ${a.name} sai người mang quà sang ${kitNameList(L.map(x=>x.v))}.`}return pre.trim()}
 /* the guard: same rule for everyone (a target who keeps to herself is harder to reach) */
 (function(){if(typeof npcAct!=="function")return;const n0=npcAct;npcAct=function(v,t){try{const g=t===S?tsS().guard:t&&t.tsGuard;if(g>wk()&&roll(BAL.odb.jts.rlTop))return""}catch(e){}return n0.apply(this,arguments)}})();
