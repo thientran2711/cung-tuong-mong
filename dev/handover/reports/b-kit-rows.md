@@ -989,3 +989,11 @@ Proof on LIVE c1d9d1bd (this box, one guard at a time):
 | synthetic: thbirthday pair body +21 px (r2b) | RED |
 Command: `KSG_SEED=<n> KSG_BUILD=<wt>/dev/build node dev/test/kit-size-guard.js <url> <out>` (one run ≈ 8–12 min with anchors).
 Next: (A) re-confirm units 85 → 84 → 83 with r3 (direct measure of stage / Fold size frame via the anchors). (B) SIZE re-sign 82 = review/lb1-82-r8 bda0803b. (C) K-SPK-FACE-FIT: scratch fix ready (float the speaker face + tag left in every stage box); testing on 81+82 iPad PEND:kc2Sel after (A)/(B).
+
+### KEEPER 29 — per-unit SIZE with guard r3 (0e634f32 / 986f5785 = waiver line once), seed 7, Fold 755x1000 + iPad 1180x820, anchors on (stage + Fold size frame now measured directly)
+| unit | sha | verdict | coverage (kitStage Fold/iPad · size frame Fold/iPad · ring Fold/iPad) | rows |
+|---|---|---|---|---|
+| 85 | dc42a23dfff | **SIZE OK** (re-confirmed) | 14/12 · 14/14 · 118/115 | no NEW size fault (stage + Fold size frame measured directly via the anchors) |
+| 84 | 371c010c9a6 | **SIZE OK** (re-confirmed) | 14/14 · 13/17 · 119/118 | no NEW size fault (stage + Fold size frame measured directly via the anchors) |
+| 83 | 8d806d7a750 | **SIZE OK** (re-confirmed) | 12/14 · 17/16 · 118/115 | no NEW size fault (stage + Fold size frame measured directly via the anchors) |
+| 82 | bda0803bba5 | **SIZE FAIL** | 12/4 · 12/16 · 0/120 | L/XL growth only: iPad L 453.6–470.4 / XL 442.1–453.6, Fold XL 612.7 vs 351/393 (KIT 56.17 fill, = 81; waits MAIN). KEEPER 28 (a) kitStage 38 px = FIXED (stage rows in band); (c) Fold ring 0 = owner WHEEL CAP 7 → waived (listed) |
