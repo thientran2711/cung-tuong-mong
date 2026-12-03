@@ -311,3 +311,24 @@ SLEEP = STANDBY PASTE BLOCK (owner 18/11 ~07:45Z): when the owner says she is go
 | 2 | A6 new-live | 63 / 5436 | 65 / 5018 | | |
 (A) pooled 6: median 72 (mean 72.2) vs its LIVE runs median 64.5 (mean 61.3); (A) over the day ceiling 72 in 2 of 6 (76, 81), LIVE in 0 of those 6 (but LIVE hit 108 beside (B) in B1). Set 1 alone = a FAIL shape (81 vs 46, r3); set 2 = tie (72/72/63 vs 68/71/65). (B) r8: median 62 vs LIVE 71 (no added cost). → (A) PERF FLAG (+~8–10 day tasks over LIVE, (A)-only delta = W8 co-op code, as B-UNION-2's WATCH) — needs a profiled set (QC attribution) before RV READY. buổi / tab medians: (A) tab 500 vs 495, buổi 2402–6508 noisy both sides.
 - (A) NOT RV READY: open = G3 unproven, perf flag, F5 under load.
+
+## B-UNION-4 (session_01N1tNP5eXJCZSwpt7Jg5omk, depth 3, START_CTX ~5 %) — (A)-a98 gates
+PRIORITY #1 CHECK: this file (A) r8 gates + HANDOVER B-UNION-3→4 | main a98f9b96 | review/lb1-43-union-a-r8-a98 f64fd774 (LB-1 restack) | claims B-UNION-4.
+- CARRY CHECK f64fd774: every added line (dev/build + coop) of (A) 5035e84d vs base c1d9d1bd present (0 lost of 2009), of LIVE a98f9b96 (0 lost of 77); assemble.py reproduces the committed build.
+- Pushed **999ff2bc** on review/lb1-43-union-a-r8-a98 = f64fd774 + test-only: thin-g write trap on the HOST's closeSeen / plWarn / fiN (B-UNION-3's __tk trace sat on HER seat b, so the host-side G3 shape had no writer stack).
+### PERF ATTRIBUTION (scripts untracked: dev/tools/qcprof*.js = quickcheck.js + CDP Profiler 1 ms (+ call counters, + seeded Math.random per pair); qcdom.js = same-save DOM probe)
+18 (A) + 18 LIVE profiled runs (all day lives; profiler adds ~25 tasks both sides), ×3 interleaved alternating ×3 sets.
+| set | tasks>200 per pair (A − LIVE) |
+|---|---|
+| 1 | −23 +14 +22 +17 −5 +16 |
+| 2 (+counters) | +12 +23 +11 +48 −5 +10 |
+| 3 (seeded per pair) | −17 +6 +16 −19 −18 +3 |
+Pooled medians 100 vs 90. Call counts equal (render 50.5/48, showModal 122/120, chooseM 26.5/25.5) = same play; DOM churn per life (19k–67k scrvLateBg calls) drives the count; joint fit lt = a + b·churn + d·isA → d = +6.2 ± 4.2 (~1.5σ). Same save in both builds: added nodes +0.1 %, render×10 +2 %.
+Δ>25 ms/run in (A)-CHANGED code: jcoopthing.js:47 Storage P.setItem wrapper (W8) +72–81 (part = native setItem moved off save/slotEnc, −30..−72); jkstage kstgSpkFace caps() getClientRects (unit 82) +38–45; jkitsel kscnGeo +44; j8/jkc consorts +34; jkring overOn +26; jk4 kitOptFit +27 / ovSync +25.
+Largest deltas in UNCHANGED code (forced layout landing on the next reader): jk3 k3Shell +58/+147/+193, jk4 kitHdFit→jseal kitSealHud +188/+193, jkhand kitHandLay fit +95..+775 (unseeded only), grArc rows +200..+1350. Suspect (unproven): jk4 kitDialogOpen #ov.getClientRects() (KIT-MG-BACK) + ACT-ART kitActAreaOn class writes per kitActCompactOn pass.
+→ no single (A) path > ~0.2 s/run; residual ≤ ~+6 tasks.
+### thin-g ×10 on f64fd774 + host trap (local Worker :8787, WEEKS=4, swaps 0 1 0 1 0 0 1 0 1 0, alone)
+- run 1: setup «G1 week 3: week merged once» → timeout before G3 (W8-own shape, seen before).
+- runs 2–9: PASS. Run 5 trap: where[902] written in HIS context (ctx undefined, keepFriendPos via render) = the allowed key.
+- run 10: **G1 week 3 FAIL: her phone inv 35 vs host store 34** (did not settle; hw [2,3]). New G1 shape, same «inv off by one» family as B-UNION-3's G2 inv 16/15 (1 of 13). OPEN.
+- **G3: reached 9 of 10, 0 fails, host trap armed (0 writes to host closeSeen / plWarn / fiN in any context).** Reasoned bound: closeSeen/plWarn = jstagehere tick() keyed bkey() = wk()-buổi in the render() wrapper; the probe sets the WORLD tuan 2 (wk 7→8) before the baseline, so the earlier 7-0→8-0 can only come from a repaint at the new wk; with her context open none happened in 9 runs; across B-UNION-3+4 G3 fired 1 of 16 reached runs. Next time it fires, the trap names the writer and whose context.
