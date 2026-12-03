@@ -65,3 +65,10 @@ Method: sorted +/- line md5 of the source delta (excl. built index.html / sw.js)
 ## REVIEW 16 r2 land line — VEIL-KEEP review/kit-veil-keep 3cd592f0 (RV-17 ★ RV PASS on bc4a38e4)
 QC-4b line (02:55Z): DELTA QC PASS on a QC-local merge with LIVE a2299a71 (f31f596c, not pushed; built-only conflict); jscrv.js blob = 7aba78e5 (core gates + perf carry); veil-keep-top Fold+iPad ×3 PASS (K2 «Tuyển chọn» 3/3), LIVE a2299a71 ×2 FAIL 4 (mutant red); white-veil3 + kk83-veil-cap PASS.
 ### ★ LAND READY (content of 3cd592f0) — LB-1 restacks on LIVE a2299a71 (built-only conflict), I carry-check the restack (source md5 = 3cd592f0's over bc4a38e4).
+
+## CARRY CHECK 3 (~03:05Z) — LIVE a2299a71
+| LB-1 sha | holds | compared with | md5 | FF | removed | verdict |
+|---|---|---|---|---|---|---|
+| lb1-70 9bbccaab | VEIL-KEEP | 3cd592f0 over bc4a38e4 (RV-17 PASS + QC-4b DELTA PASS) | 13ec4ce1 = | yes | 0 | carries; ★ LAND READY on RV side (perf on a2299a71 pending at QC-4b per Foreman B rule 2). Keeper's 814c3fc4 = duplicate restack, not the landing unit. |
+| lb1-69 aee87bf0 | pair lb1-63 + lb1-64 (K-PIC-LADDER + JOB 7 + K-END-FIT r5 + pend-open test) | lb1-58 over bc4a38e4 | c22b50a2 = | yes | 0 | carries (the pair) — the landing unit for that stack; QC-5 combined run pending. |
+K-TB-FIT 9b479bb8: Foreman B c8 assigned it to RV-15 → not reviewed here (my partial setup deleted, no verdict). Code read only (no finding): MutationObserver on header.hud ignores the box's own moves (attributes unobserved, box children filtered), rAF-coalesced → no loop.
