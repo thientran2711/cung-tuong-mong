@@ -98,6 +98,9 @@ function kstgLate(dl,im){try{if(!im||(im.complete&&im.naturalWidth)||im.__kstL==
    household maid «Cầm Nhi»). The speaker then gets the SAME §102.7b faces row as on an event stage; re-checked when a figure picture fails late (kstgLate) */
 function kstgSpkFace(mb,m,two){const spF=mb&&mb.querySelector(":scope>.kstg-sp"),stands=!!(two&&spF&&!spF.classList.contains("kstg-nofig"));
  try{const pm=mb.querySelector(".kpmain"),w0=m&&m.who&&typeof m.who==="object"?m.who:null;let pr=w0&&typeof kitWhoPerson==="function"?kitWhoPerson(w0):w0;if(pr&&pr.src&&!pr.kind&&!pr.name)pr=null;
+  /* r3 (B-UNION-3, QC-5 end-fit PEND:ttw): HER own face object (j3 pMe: w ["me"], e.g. PEND ttw who:pMe()) is HER — never a speaker; it fell to the nameless branch
+     below and showed her own frame figure + her rank tag («Tú nữ») as «the one who speaks» */
+  if(w0&&(w0===S||w0.__kp===S||Array.isArray(w0.w)&&w0.w.indexOf("me")>=0))pr=S;
   /* r2b (B-KIT-D-4): a person known ONLY by title (Thái hậu / Hoàng thượng: kitWhoPerson gives the state object, kszRankName → [title, ""]) has no own name — the
      named branch drew nothing for them (thbirthday / adStroll / rg c1b: no face, no name); they take the nameless branch below (frame figure picture + its tag) */
   if(pr&&pr!==S){try{if(typeof kszRankName==="function"&&!String(kszRankName(pr)[1]||"").trim())pr=null}catch(e){}}
