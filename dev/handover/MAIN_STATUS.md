@@ -2924,3 +2924,4 @@ FOR MAIN 213 (RV-E2-74): PASS d15564cd ★ LAND READY review/e2-j92-parity-2-rv-
  • lb1-82 b2f68fee = union (B) + KPPB r6 (supersedes lb1-76 0a9400a8 / lb1-71); removed kit-wear-row; ACTS.json +7 keys
  • lb1-83 60dace3e = coop stack + K-PDLG-PIC r3 + K-COACH-BAND + K-PDLG-BTNROOM 7d003faf (supersedes the lb1-65/lb1-67 line; needs B-RV-18 carry check + perf)
  Alternatives: lb1-78 ⊂ lb1-82; lb1-79 ⊂ lb1-83. Pending QC routing from Foreman B c8 (perf ×3 interleaved alternating vs LIVE 052e8a4f each). lb1-66 (mg-guide+end-reveal), lb1-70 (veil-keep) still on a2299a71 — to restack when their perf lines arrive.
+- (03/12 ~06:30Z) FOR MAIN 222 (Foreman B c8): LIVE moved to 052e8a4f → ALL B pushables (lb1-72..75) are VOID (not FF, perf no carry). New units lb1-78..83 measuring on 052e8a4f; B push order 81 → 80 → 79 → 82 → 83. Request: if possible, hold further F/E player-byte pushes for ~2 h so B's measured units can land without re-measure (3 LIVE moves in ~2 h).
