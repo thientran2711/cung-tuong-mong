@@ -34,6 +34,10 @@ function m3(base, a, b, inP, key) {
   if (eq(b, base)) return a;
   if (isNum(a) && isNum(b)) { if (!isNum(base) || NOADD.has(key)) return a; const r = a + (b - base); return Number.isInteger(a) && Number.isInteger(b) ? Math.round(r) : r; }
   if (isObj(a) && isObj(b)) {
+    /* B-COOP-N14-4 (MAIN 224, F-RV20 G4 seed-3 drift; law 6 one world): a person the HOST replaced this week (jmort: a court official dies and the
+       same object becomes his successor, .gen + 1) is a NEW person — the guest's rows / acts on the old one (her af[pid] row, a number she moved)
+       must not land on the successor: the host's person stands whole */
+    if (isObj(base) && "gen" in a && a.gen !== base.gen && b.gen === base.gen) return a;
     const bs = isObj(base) ? base : {}; const out = {};
     const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
     for (const k of keys) {

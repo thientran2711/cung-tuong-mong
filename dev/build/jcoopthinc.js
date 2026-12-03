@@ -241,6 +241,8 @@ function m3(b,h,a){const sb=JSON.stringify(b),sa=JSON.stringify(a);if(sa===sb)re
    for(let i=0;i<h.length;i++){const k=kh[i];if(mb.has(k)&&!ma.has(k))continue;/* she took it out */out.push(ma.has(k)&&mb.has(k)?m3(mb.get(k),h[i],ma.get(k)):h[i])}
    for(let i=0;i<a.length;i++){const k=ka[i];if(!mb.has(k)&&!kh.includes(k))out.push(a[i])}/* she put it in */return out}
   return J(a)}
+ /* B-COOP-N14-4 (law 6 / 11, same rule as merge.js): the person she acted on was replaced by the host meanwhile (jmort court official: same object, .gen + 1) = her act stays with the dead man, never on his successor */
+ if(plain(b)&&plain(h)&&!Array.isArray(b)&&!Array.isArray(h)&&"gen" in h&&h.gen!==b.gen&&plain(a)&&a.gen===b.gen)return h;
  if(plain(a)&&plain(b)&&plain(h)&&!Array.isArray(a)&&!Array.isArray(b)&&!Array.isArray(h)){const o={};
   for(const k of new Set([...Object.keys(h),...Object.keys(a),...Object.keys(b)])){const inA=k in a,inB=k in b,inH=k in h;
    if(inB&&!inA){if(JSON.stringify(b[k])===JSON.stringify(h[k]))continue;/* she removed it, the host did not touch it */if(inH)o[k]=h[k];continue}
