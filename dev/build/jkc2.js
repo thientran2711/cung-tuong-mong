@@ -167,10 +167,10 @@ function kc2Init(d){const sur=tdSur(S.name);const fam=[];const gm=()=>nmNew("m",
 (function(){const f0=kcFix;kcFix=function(){const r=f0.apply(this,arguments);try{if(S&&S.kc&&S.kc.kd){S.kc.le=cl(S.kc.le||0,0,5);S.kc.kim=cl(S.kc.kim||0,0,5)}}catch(e){}return r}})();
 
 /* ---------- who is where (one ledger per buổi, the jkc rule) ---------- */
-const KC2HAB={dan:{cha:[["dn_ruong",4],["dn_nha",2],["dn_dinh",1]],me:[["dn_nha",5],["dn_ben",1],["dn_cho",1]],huynh:[["dn_ruong",3],["dn_cho",2],["",2]],
+Object.assign(BAL.tbl,{KC2HAB:{dan:{cha:[["dn_ruong",4],["dn_nha",2],["dn_dinh",1]],me:[["dn_nha",5],["dn_ben",1],["dn_cho",1]],huynh:[["dn_ruong",3],["dn_cho",2],["",2]],
   xd:[["dn_ben",3],["dn_cho",1],["dn_chua",1],["",1]],ly:[["dn_dinh",5],["",2]],ba:[["dn_ba",6],["dn_chua",1]]},
  nc:{cha:[["dien",5],["vien",1],["",2]],me:[["vien",3],["tam",1],["mieu",1]],huynh:[["dien",2],["ho",2],["",2]],huynh2:[["ho",2],["cho",1],["",2]],thuc:[["dien",3],["",3]],
-  muoi:[["vien",3],["mieu",1],["cho",1]],sx:[["dich",5],["dien",2]]}};
+  muoi:[["vien",3],["mieu",1],["cho",1]],sx:[["dich",5],["dien",2]]}}});const KC2HAB=BAL.tbl.KC2HAB;
 (function(){const w0=kcWhere;kcWhere=function(){if(!S||!S.kc||!S.kc.kd)return w0.apply(this,arguments);const b=S.buoi||0;const d=S.kc.kd;S.kc.at={};
  for(const m of S.kc.fam){if(!m.alive||m.hide&&!S.kc.sx)continue;let L=(KC2HAB[d][m.r]||[["",1]]).map(([k,w])=>[k?(d==="dan"?k:kc2P(k)):"",w]);
   if(b===3&&!["ly","ba","sx"].includes(m.r))L=L.filter(x=>!x[0]||KCPL[x[0]][2]).concat([["",1]]);
@@ -193,7 +193,7 @@ const KC2HAB={dan:{cha:[["dn_ruong",4],["dn_nha",2],["dn_dinh",1]],me:[["dn_nha"
 (function(){const c0=kcCards;kcCards=function(){if(!S||!S.kc||!S.kc.kd)return c0.apply(this,arguments);try{return S.kc.kd==="dan"?kc2CardsDan():kc2CardsNc()}catch(e){console.error("kc2 cards",e);return[]}}})();
 function kc2Twin(X){for(const a of X.filter(x=>x.tw)){const i=X.indexOf(a);X.splice(i,1);const j=X.findIndex(x=>!x.tw&&x.n===a.tw);X.splice(j<0?X.length:j+1,0,a)}
  for(const a of X){if(a.onceM&&kcOnce(a.onceM,"m"))a.done=1}return X}
-const TRW={"Ham lợi":1.4,"Xu nịnh":1.1,"Cương trực":.5,"Kín đáo":.8};/* how a man of this nature takes a gift */
+Object.assign(BAL.tbl,{TRW:{"Ham lợi":1.4,"Xu nịnh":1.1,"Cương trực":.5,"Kín đáo":.8}});const TRW=BAL.tbl.TRW;/* how a man of this nature takes a gift */
 function kc2CardsDan(){const X=[];const cha=kcR("cha"),me=kcR("me"),hu=kcR("huynh"),xd=kcR("xd"),ly=kcR("ly"),ba=kcR("ba");const P="dn_";const K=S.kc;
  /* Nhà tranh */
  X.push(kcNeed(kcCard({g:"khue",n:"Nghỉ ngơi",t:"Nằm chõng tre sau bếp, ngủ một giấc.",k:2,w:{suc:BAL.kc2.nghiNgoi_w_suc},rep:1}),null,P+"nha"));
@@ -252,7 +252,7 @@ function kc2CardsNc(){const X=[];const L=kc2L();const cha=kcR("cha"),me=kcR("me"
 /* ---------- the week, the month ---------- */
 (function(){const w0=kcWeek;kcWeek=function(){if(!S||!S.kc||!S.kc.kd)return w0.apply(this,arguments);return kc2Week()}})();
 /* weekly events: one-off events once; the rest come back after a cool-down in months (a road of two years must not repeat one event every month) */
-const KC2CD={d_benh:10,d_ghe:12,d_lai:6,d_lu:12,d_thue:12,d_bac:12,n_hoi:12,n_benh:14,n_yen:10,n_le:99,n_muoi:99,n_thich:99,d_xd:99,d_moi:99};
+Object.assign(BAL.tbl,{KC2CD:{d_benh:10,d_ghe:12,d_lai:6,d_lu:12,d_thue:12,d_bac:12,n_hoi:12,n_benh:14,n_yen:10,n_le:99,n_muoi:99,n_thich:99,d_xd:99,d_moi:99}});const KC2CD=BAL.tbl.KC2CD;
 function kc2Week(){if(Q.length>2)return;const E=[];const K=S.kc;K.evT=K.evT||{};const ok=e=>K.evT[e]==null||S.turn-K.evT[e]>=(KC2CD[e]||99);const add=(e,w)=>{if(w>0&&KCE[e]&&ok(e))E.push([e,w])};
  if(K.kd==="dan"){const me=kcR("me"),ly=kcR("ly"),xd=kcR("xd"),hu=kcR("huynh");
   if(me)add("d_benh",.8);if(ly)add("d_ghe",.6*BAL.kcSch/100);if(xd)add("d_xd",.6);add("d_lai",.5);if(hu&&hasT(hu,"Ham vui"))add("d_bac",.8);

@@ -93,7 +93,7 @@ function mg67(A,b,L){if(!BAL.mg67||L.length<=BAL.mg67.max)return L;const bid=bea
  let K=A.mg[bid];if(!K||K.sig!==sig||K.v!==2){const raw=o=>Array.isArray(b.o)?b.o.indexOf(src67(o)):-1;let G=L.map((o,i)=>[i]);const join=(p,q)=>{G[p]=G[p].concat(G[q]);G.splice(q,1)};
    for(const hg of MG67H[A.a+"."+bid]||[]){if(G.length<=BAL.mg67.max)break;const m=G.map((g,p)=>g.some(i=>hg.includes(raw(L[i]))&&!L[i].rare)?p:-1).filter(p=>p>=0);if(m.length===2)join(m[0],m[1])}
    for(let p=0;p<G.length;p++)for(let q=G.length-1;q>p;q--)if(G[p].every(i=>G[q].every(j=>mgDupe67(A,L[i],L[j]))))join(p,q);
-   const ER={win:3,win2:3,mid:2,lose:1};const pick=g=>{const pay=o=>Object.entries(o.c||{}).every(([k,v])=>!(v<0)||(k==="bac"?(S.bac||0)+v>=0:(S[k]==null)||(S[k]+v>=0)));
+   Object.assign(BAL.tbl,{ER:{win:3,win2:3,mid:2,lose:1}});const ER=BAL.tbl.ER;const pick=g=>{const pay=o=>Object.entries(o.c||{}).every(([k,v])=>!(v<0)||(k==="bac"?(S.bac||0)+v>=0:(S[k]==null)||(S[k]+v>=0)));
     const od=o=>{try{const x=typeof o.o==="function"?o.o(A):o.o;return x==null?80:+x||0}catch(e){return 0}};const ton=o=>Object.values(o.c||{}).reduce((t,v)=>t+Math.abs(v<0?v:0),0);
     const end=o=>ER[[].concat(o.e||[])[0]]||0;const get=o=>Object.values(o.w||{}).reduce((t,v)=>t+(v>0?v:0),0);const rnd=g.map(()=>Math.random());
     return g.map((i,x)=>[i,rnd[x]]).sort(([i,ri],[j,rj])=>(pay(L[j])-pay(L[i]))||(end(L[j])-end(L[i]))||(get(L[j])-get(L[i]))||(od(L[j])-od(L[i]))||(ton(L[i])-ton(L[j]))||(ri-rj))[0][0]};

@@ -8,7 +8,7 @@
    Wraps only (mindTell, jointScheme, doAct, goTo, endTurn); edits no other module. Off switch: window.__j70off=1.
    True information only reaches her: what she is told is what really happens (NPCs may still blame the wrong person). */
 /* mot 3 / prep 10 = the measured balance values (BALANCE_REPORT 11/14); one-core: they were 1.5 / 0 here and set again in jbal2 */
-const J70CFG={cap:4,capMe:2,capOwn:2,mot:3,prep:10,npcSeen:.55,cool:2,waitMax:3};
+Object.assign(BAL.tbl,{J70CFG:{cap:4,capMe:2,capOwn:2,mot:3,prep:10,npcSeen:.55,cool:2,waitMax:3}});const J70CFG=BAL.tbl.J70CFG;
 const G70=t=>`<span class="g">${t}</span>`,R70=t=>`<span class="r">${t}</span>`;
 function j70(){if(!S)return null;const z=S.j70=S.j70||{};z.pl=z.pl||[];z.n=z.n||0;z.sh=z.sh||[];z.done=z.done||0;z.types=z.types||{};return z}
 function j70On(){return !!(S&&!S.dead&&!S.out&&!window.__j70off&&!(typeof isSrv==="function"&&isSrv()))}
@@ -35,7 +35,7 @@ const OPP70={
 /* ---------- methods x routes (stage templates). k = the existing act that executes it ---------- */
 /* route: n name · tl [tell of step 1, tell of step 2] (what her people see, third person, no subject) · pl place key where it can be seen
    vis tell visibility · need prep weeks · bac price · acc accomplice ('tsv' a servant of the target) · gd her guard · st how she can cut it */
-const M70={
+Object.assign(BAL.tbl,{M70:{
  poison:{k:"poison",band:3,n:"Hạ độc vào điểm tâm",opp:["fest","ill","night"],R:[
   {id:"tyv",n:"Mua thạch tín ở Thái y viện",tl:["vào Thái y viện hỏi mua thạch tín, nói là để trừ chuột","lén cất một gói bột trắng dưới đáy hộp phấn"],pl:"tyv",vis:"hi",need:"s",bac:"s",gd:"Cho người nếm thử mọi món ăn",st:"Nhờ thái y tâm phúc đánh tráo gói thạch tín"},
   {id:"bep",n:"Mua chuộc người ở Ngự thiện phòng",tl:["có người Ngự thiện phòng lén nhận bạc lúc canh ba","hỏi kỹ giờ nấu điểm tâm cho các cung"],pl:null,vis:"lo",need:"m",bac:"m",gd:"Chỉ dùng bếp nhỏ trong cung mình",st:"Bỏ bạc mua lại tên đầu bếp, bắt hắn khai"},
@@ -98,7 +98,7 @@ const M70={
   {id:"tin",n:"Tung tin con nàng đần độn",tl:["hỏi han thầy dạy về bài vở của hoàng tự","đồn nhỏ rằng hoàng tự học mãi không thuộc"],pl:null,vis:"mid",need:"m",bac:"s",gd:"Cho con trả bài trước mặt mọi người",st:"Mời thầy dạy nói rõ trước Hoàng thượng"}]},
  joint:{k:"joint",band:2,n:"Phe cánh liên thủ vu cáo",opp:["lonely","night"],R:[
   {id:"hop",n:"Họp phe ban đêm",tl:["người trong phe họp kín ở cung chủ phe ban đêm","người các cung trong phe qua lại dày đặc"],pl:null,vis:"mid",need:"l",bac:"0",gd:"Tìm người làm chứng cho mình",st:"Chia rẽ phe ấy bằng quà"},
-  {id:"chu",n:"Cùng nhau gom tội",tl:["người trong phe lần lượt hỏi chuyện kẻ hầu của nạn nhân","một ma ma trong phe ghi chép giờ giấc nạn nhân"],pl:null,vis:"mid",need:"l",bac:"0",gd:"Giữ mình, không để sơ hở",st:"Gặp riêng kẻ yếu nhất trong phe"}]}};
+  {id:"chu",n:"Cùng nhau gom tội",tl:["người trong phe lần lượt hỏi chuyện kẻ hầu của nạn nhân","một ma ma trong phe ghi chép giờ giấc nạn nhân"],pl:null,vis:"mid",need:"l",bac:"0",gd:"Giữ mình, không để sơ hở",st:"Gặp riêng kẻ yếu nhất trong phe"}]}}});const M70=BAL.tbl.M70;
 const MOT70={band:"oán hận đã lâu",nhuc:"vừa bị làm nhục",ghen:"ghen vì ân sủng của nạn nhân tăng nhanh",ngoi:"lo hoàng tử của nạn nhân tranh ngôi",fac:"phe cánh ra lệnh"};
 /* her own plots: which act buttons open the chain */
 const OWN70={poison:["poison","poison2"],musk:["musk"],catswap:["catswap"],kpoison:["kpoison"],pond:["pond"],kframe:["kframe"],frame:["frame"],ksab:["ksab"],rumor:["rumor"],block:["block"]};
@@ -296,7 +296,7 @@ function tick70(){const z=j70();if(!z)return;z.sh.push(S.sung||0);if(z.sh.length
    ROBOT-10 bug B: «Ra tay ngay» → jtamco's road card → «Làm như thường» called doAct again with __j70inst already back to 0, so «Bày mưu» came
    again, then the road card again … for ever, the act never ran and no khắc was spent. */
 function j70Wants(v,k){try{const h=window.ECON_HER;if(h&&v&&h.k===k&&h.t===v.id)return false;
- return !!(j70On()&&v&&OWN70[k]&&!window.__j70inst&&ACT[k]&&can(2)&&!Q.length&&v.alive&&!v.out&&ACT[k].ok(S,v)&&!(typeof sameHouse==="function"&&sameHouse(S,v)))}catch(e){console.error(e);return false}}
+ return !!(j70On()&&v&&OWN70[k]&&!window.__j70inst&&ACT[k]&&can(BAL.btn.plot70.k)&&!Q.length&&v.alive&&!v.out&&ACT[k].ok(S,v)&&!(typeof sameHouse==="function"&&sameHouse(S,v)))}catch(e){console.error(e);return false}}
 window.j70Wants=j70Wants;
 (function(){const d0=doAct;doAct=function(i,k){const v=rivals[i];
   /* her own plot: a big act can be done at once (as before) or prepared as a chain */
@@ -352,7 +352,7 @@ PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const 
    const dS=(()=>{try{return ((typeof actCSee==="function"?actCSee(M.k,actCAt(M.k,S,v)):{})||{}).duc||0}catch(e){return 0}})();/* EV-FACE-C-FIX (RV-D-26 F2, law 3): the act strikes later through runAct (j70 L215) and takes this Đức win or lose */
    const c=ch70(`Bày mưu: ${nb?twinN(r.n.toLowerCase()):r.n.toLowerCase()}`,{c:nb?{suc:-twinSuc(r.bac,null,x.i)}:r.bac&&!pw?{bac:-r.bac}:{}/* EV-FACE-SVT-FIX: dS left c (= the option fx, APPLIED at the pick by chooseM: Đức taken twice, at the pick and at the strike) → c.ton below */,need:pw?[{t:`cần ${r.bac} bạc`,ok:(S.bac||0)>=r.bac}]:undefined,wt:[G70(`chuẩn bị ${r.need} tuần, chờ ${OPP70[M.opp[0]].n}`),G70(o1!=null?`lúc ra tay: ${word(o1)}`:"dễ thành hơn")].concat(AO[0]?[G70(`thành: ${AO[0]}`)]:[]),k:(()=>{/* EV-FACE-RESCAN-4 (law 3): exec70 runs the act itself (runAct) → it pays its own jecon price then (actBac, the same function the tap pays); the «không dùng bạc» twin pays it in Sức of its tier instead (exec70 S.nb70 → nbRun70, the ngay twin flow) */const P=actBac(M.k,S,v);return P>0?[R70(nb?`Sức -${twinSuc(P,null,x.i)} khi ra tay${ECON_WIN.includes(M.k)?", chỉ khi mưu thành":""}`:`Bạc -${P} khi ra tay${ECON_WIN.includes(M.k)?", chỉ khi mưu thành":""}`)]:[]})().concat(AO[1]?[R70(`ra tay mà hỏng: ${AO[1]}`)]:[]).concat([R70(`dấu vết: ${r.tl[0].replace(/nạn nhân/g,v.name)}`),R70(`${v.name} có thể phát hiện: mưu khó thành hơn, có khi nàng nắm ${balAb(seeEv70())} chứng cứ`)]).concat(pw?[R70(`Bạc -${r.bac} chỉ khi ${r.win?"mưu thành":"người ấy nhận"}`)]:[]).concat(r.acc==="tsv"&&typeof tellMarks==="function"?[R70(`người ấy có thể không nhận mà kể với chủ: ${tellMarks(v,null,BAL.eff.j70.evNewPlot70)}`)]:[])/* EV-FACE-B-FIX (law 3 / 11): the refusal newPlot70 runs (evA + spyLearn) */});
    {const dT=typeof covDeedSee==="function"?covDeedSee("plot",dS):dS;if(dT)c.ton={duc:dT}}/* EV-FACE-SVT-FIX (RV-D-35 F2, OD L2677 Tốn exact; law 3 / 4): the plan's SURE Đức = the «plot» deed newPlot70 writes at the tap (jcover covDeedN) + the act's strike Đức (-c dS), one sum clamped at her Đức, in the Tốn row (kit §13.16 ton: display only, nothing charged at the pick) */
-   c.go=()=>{if(!canNew70("me",v.id)){log("Ngươi đang theo đuổi đủ mưu rồi.");return}spend(2);const p=newPlot70(S,v,m,r.id,"own",nb?{nb:1}:undefined);if(p&&!p.end)log(`Ngươi bắt đầu bày mưu ${M.n.toLowerCase()} nhắm vào ${v.name}: ${r.n.toLowerCase()}.`);if(p&&p.pend==="ownfail"){push70(p,true)}};c.tier=x.i;if(nb)c.twin=1;return c};
+   c.go=()=>{if(!canNew70("me",v.id)){log("Ngươi đang theo đuổi đủ mưu rồi.");return}spend(BAL.btn.plot70.k);const p=newPlot70(S,v,m,r.id,"own",nb?{nb:1}:undefined);if(p&&!p.end)log(`Ngươi bắt đầu bày mưu ${M.n.toLowerCase()} nhắm vào ${v.name}: ${r.n.toLowerCase()}.`);if(p&&p.pend==="ownfail"){push70(p,true)}};c.tier=x.i;if(nb)c.twin=1;return c};
  /* E2-EV-TIER7 r2 (law 2 ONE FLAT SET ≤3, «cost and result rise together by tier», «a bạc road always has another road of matching tier»;
     RV-E2-29 item 3): «<act> ngay» has NO tier by fiat — its tier follows its Tốn on the SAME BAL scale as the routes (BAL.j70c.tier.pts: no prep
     weeks, the act's Bạc band; cut → NHẸ · VỪA · NẶNG). The buttons stand in tier order (Tốn rising); ngay and a route of the SAME tier are
@@ -386,11 +386,11 @@ window.j70Tick=function(){tick70();if(Q.length&&$("modal").hidden)showModal();re
    Each has a real effect, a real price (bạc per month, the servant's lòng, the servant is busy and cannot be sent on her errands) and a real risk
    (a servant already bribed by someone else gives no protection and tells that mistress). The old automatic "loyal maid guards you" bonus is now
    an explicit standing order (canh by her head maid) she can see and change. Data for the kit: defenceOrders(), threatsAgainstMe(), resolveNotices(). */
-const ORD70={
+Object.assign(BAL.tbl,{ORD70:{
  canh:{n:"Canh chừng cung",d:"bắt kẻ lẻn vào cài đồ, đẩy ngã, tung tin; thấy dấu vết mưu sớm hơn",bac:0,lo:0,acts:["plant","frame","pushp","trip","rumor","bribe","kframe","pond","ksab","catswap","block"]},
  thudoc:{n:"Thử độc đồ ăn",d:"nếm trước mọi món; dễ phát hiện độc, xạ hương; có khi chính kẻ thử ngã thay ngươi",bac:10,lo:-2,acts:["poison","kpoison","musk"]},
  theodoi:{n:"Theo dõi một người",d:"bám theo một phi tần: thấy mưu của nàng sớm hơn nhiều, mỗi tháng có thể lấy thêm chứng cứ",bac:10,lo:0,tgt:1},
- giuchung:{n:"Giữ sổ sách, làm chứng",d:"ghi chép giờ giấc, giữ đồ đạc: vu oan, cài đồ, tung tin, tố giác nhắm vào ngươi khó thành hơn",bac:5,lo:0,acts:["frame","plant","kframe","rumor","accuse","vp"]}};
+ giuchung:{n:"Giữ sổ sách, làm chứng",d:"ghi chép giờ giấc, giữ đồ đạc: vu oan, cài đồ, tung tin, tố giác nhắm vào ngươi khó thành hơn",bac:5,lo:0,acts:["frame","plant","kframe","rumor","accuse","vp"]}}});const ORD70=BAL.tbl.ORD70;
 function ords70(){const z=j70();if(!z)return[];if(!z.ord)z.ord=[];
  for(let i=z.ord.length-1;i>=0;i--)if(!sv70(z.ord[i].sid))z.ord.splice(i,1);return z.ord}
 function sv70(sid,p){if(p&&p!==S)return(p.staff||[]).find(s=>s.sid===sid)||null;if(sid==="maid")return S.maid||null;return(S.staff||[]).find(s=>s.sid===sid)||null}
@@ -573,8 +573,8 @@ function stage70(p){const M=pm70(p);return p.st==="prep"?`đang chuẩn bị (${
    son phấn hỏng (nhẹ-vừa). Scar: p.scar={sev 1-3, d Sắc lost now, need weeks, pg, perm, veil, cure, by}. Effective Sắc (effSac) carries the scar, so
    nights, contests and jealousy follow by themselves. Recovery weekly for everyone: base 1 step, +1 trusted physician, +1 Y talent ≥2, +1 under treatment.
    nhẹ heals fully, vừa leaves −3 Sắc, nặng leaves −15 unless a rare cure (Ngọc dung cao / Tuyết liên). Defence: thử độc (son phấn), canh cung. */
-const SCAR70=[null,{n:"nhẹ",d:10,sung:4,danh:1,need:4,perm:0},{n:"vừa",d:25,sung:8,danh:3,need:8,perm:3},{n:"nặng",d:45,sung:14,danh:5,need:14,perm:15}];
-const HDR70={phan:[.2,.45,.35],canh:[.3,.5,.2],meo:[.65,.3,.05],son:[.5,.4,.1]};
+Object.assign(BAL.tbl,{SCAR70:[null,{n:"nhẹ",d:10,sung:4,danh:1,need:4,perm:0},{n:"vừa",d:25,sung:8,danh:3,need:8,perm:3},{n:"nặng",d:45,sung:14,danh:5,need:14,perm:15}]});const SCAR70=BAL.tbl.SCAR70;
+Object.assign(BAL.tbl,{HDR70:{phan:[.2,.45,.35],canh:[.3,.5,.2],meo:[.65,.3,.05],son:[.5,.4,.1]}});const HDR70=BAL.tbl.HDR70;
 /* F-LAW1-ROLLS (law 3): «còn N tuần» = real tuần at heal70's fixed steps (1 + thái y tâm phúc + Y thuật ≥ yCareT + a running treatment), not steps */function scarWk70(p,s){const b=1+(p.doctor?1:0)+(p.arts&&p.arts.y>=yCareT()?1:0);let pg=s.pg||0,tr=s.tr||0,w=0;while(pg<s.need&&w<99){pg+=b+(tr>0?1:0);if(tr>0)tr--;w++}return w}function scarOf(p){p=p||S;const s=p&&p.scar;if(!s)return null;const left=scarWk70(p,s);return{sev:s.sev,name:SCAR70[s.sev].n,sacLost:Math.round(s.d*(s.veil?2/3:1)),weeksLeft:left,veil:!!s.veil,treated:(s.tr||0)>0,permanent:s.cure?0:SCAR70[s.sev].perm,chip:`Hủy dung (${SCAR70[s.sev].n}) · còn ${left} tuần`}}
 window.scarOf=scarOf;
 (function(){const e0=effSac;effSac=function(p){let r=e0.apply(this,arguments);try{if(p&&p.scar)r=cl(r-Math.round(p.scar.d*(p.scar.veil?2/3:1)),0,130)}catch(e){}return r}})();
@@ -601,7 +601,7 @@ try{ORD70.thudoc.acts.push("huydung");ORD70.canh.acts.push("huydung");ORD70.thud
 /* the route chooses the severity spread */
 (function(){const x0=exec70;exec70=function(p,opp){const pw=window.__j70hd;if(p&&p.m==="huydung")window.__j70hd=p.r;try{return x0.apply(this,arguments)}finally{window.__j70hd=pw}}})();
 /* her button on a rival card (same markup as the other scheme buttons) */
-(function(){const r0=rvButtons;rvButtons=function(v,i){let h=r0.apply(this,arguments);try{if(!S||!v||h.indexOf('data-a="huydung"')>=0||h.indexOf('data-a="poison"')<0)return h;const a=ACT.huydung,dis=!can(2)||!v.alive||v.out||S.dead,ok=a.ok(S,v),o=actOdds(S,v,"huydung");
+(function(){const r0=rvButtons;rvButtons=function(v,i){let h=r0.apply(this,arguments);try{if(!S||!v||h.indexOf('data-a="huydung"')>=0||h.indexOf('data-a="poison"')<0)return h;const a=ACT.huydung,dis=!can(BAL.actK)||!v.alive||v.out||S.dead,ok=a.ok(S,v),o=actOdds(S,v,"huydung");
   const btn=`<button data-r="${i}" data-a="huydung" ${dis||!ok?"disabled":""}>${a.n}<small>${[ok?word(oddsCl(o)):"",fmt(actCSee("huydung",actCAt("huydung",S,v)))/* RV-D-32 merge: -e price + -c Đức */,v.scar?"nàng đang có sẹo":S.bac<actBac("huydung",S,v)?"cần "+actBac("huydung",S,v)+" bạc":a.x].filter(Boolean).join(" · ")}</small></button>`;
   h=h.replace(/(<button[^>]*data-a="poison")/,btn+"$1")}catch(e){}return h}})();
 /* F-LAW1-GAPS-B (law 1 + law 2 + law 6): the wound roads, ONE table for her «Chữa vết thương» card and the NPC chooser (same price, odds, effect).
@@ -638,7 +638,7 @@ PEND.j70scar=pp=>{const s=S&&S.scar;if(!s)return null;const sc=scarOf(S);const o
  if(!s.cure&&s.sev>=2)o.push(ch70("Mua Ngọc dung cao · nặng",{c:{bac:SCRD.buy.c.bac},wt:[G70("lành không để sẹo")],k:[R70("giá rất đắt")],ok:()=>{s.cure=1;return "Ngươi có được hộp Ngọc dung cao, vết thương sẽ lành không sẹo."}}));
  if(!s.cure&&s.sev>=2&&!S.thDead)o.push(ch70("Xin Thái hậu ban Tuyết liên · nặng",{p:scarLotusO(S),wt:[G70("lành không để sẹo")],lt:[R70(`Thái hậu với ngươi ${balSg(BAL.eff.j70.thLotus)}`)],ok:()=>{s.cure=1;return "Thái hậu thương tình, ban cho một đóa Tuyết liên."},no:()=>{apply({th:BAL.eff.j70.thLotus});return "Thái hậu bảo Tuyết liên để dành cho việc lớn."}}));
  o.push(ch70(s.veil?"Bỏ mạng che mặt · nhẹ":"Che mạng khi ra ngoài · nhẹ",{wt:[G70(s.veil?"không còn vướng víu":`người ta ít thấy vết thương, phần Sắc mất còn ${Math.round(s.d*2/3)}`)],k:[R70(s.veil?`Sắc mất trở lại ${s.d}`:"Hoàng thượng thấy lạ, ít hứng thú hơn lúc không che")],ok:()=>{s.veil=s.veil?0:1;return s.veil?"Ngươi đeo mạng che mặt.":"Ngươi bỏ mạng che mặt."}}));
- o.push(ch70("Để tự lành · nhẹ",{wt:[G70("giữ bạc trong rương, khỏi uống thuốc đắng hao sức")],k:[R70(`còn ${sc.weeksLeft} tuần${SCAR70[s.sev].perm&&!s.cure?`, sẽ để lại sẹo (Sắc -${SCAR70[s.sev].perm})`:""}`)],ok:()=>"Ngươi để vết thương tự lành."}));
+ o.push(ch70("Để tự lành · nhẹ",{wt:[G70(`vết thương tự lành sau ${sc.weeksLeft} tuần`)]/* F-LAW2-FAM3 (law 3, family of the poison NHẸ fix): the real result, not a kept price */,k:[R70(`còn ${sc.weeksLeft} tuần${SCAR70[s.sev].perm&&!s.cure?`, sẽ để lại sẹo (Sắc -${SCAR70[s.sev].perm})`:""}`)],ok:()=>"Ngươi để vết thương tự lành."}));
  const nl=o.filter(x=>/· nhẹ$/.test(x.n)),rest=o.filter(x=>!/· nhẹ$/.test(x.n));o.length=0;o.push(...nl,...rest);/* KK87 law 2: nhẹ · vừa · nặng in order */
  return{t:`<p>Mặt ngươi bị thương (${sc.name}).${SCAR70[s.sev].perm&&!s.cure?` Không có thuốc quý thì sẽ để lại sẹo (${lwOther(`Sắc -${SCAR70[s.sev].perm}`)}).`:""}</p>`+(typeof kitRows==="function"?kitRows([["Vì sao",(window.KIT_FCOND&&s.how&&{phan:"phấn trộn độc",canh:"bát canh nóng hắt vào mặt",meo:"mèo dữ, ong độc",son:"son phấn hỏng","tai nan":"tai nạn"}[s.how])||"vết thương trên mặt","t"],["Mất",`Sắc −${window.KIT_FCOND&&KIT_FCOND.scarLoss?KIT_FCOND.scarLoss(S,sc):sc.sacLost}`,"r"],["Còn",`${sc.weeksLeft} tuần nữa mới lành`,"t"]]):""),o}};
 /* the chip on person cards (kit chip) */

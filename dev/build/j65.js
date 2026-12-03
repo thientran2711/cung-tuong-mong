@@ -141,9 +141,9 @@ try{const rs0=resultShow;resultShow=function(){const r=rs0.apply(this,arguments)
 function fixTitles(){const R=[];document.querySelectorAll("[title]").forEach(e=>{const a=T(e.getAttribute("title")).replace(/^·\s*/,""),b=T(e.textContent).replace(/^·\s*/,"");if(a&&a===b&&e.scrollWidth<=e.clientWidth+1&&e.clientWidth>0)R.push(e)});R.forEach(e=>e.removeAttribute("title"))}
 
 /* ===== stated deltas = real deltas (owner 11/14: "Lòng cung nữ +6" when only +3 fitted under 100) ===== */
-const BOUNDS={th:[-100,100],hh:[-100,100]};
+/* the stat bounds = BAL.tbl.STATBD (jbal.js), the ONE table jlogsync reads too (F-ONECORE-4: this module had its own copy without mat / bac, so Tai mắt counted as full at 100 and Bạc at 100) */
 function realD(b){const o={};if(!b||!S)return o;for(const k in NAMES){const now=k==="maid"?(S.maid?S.maid.loyal:null):(typeof rkVal==="function"?rkVal(k):(S[k]||0))/* F-PNUM: the bar's value, as rsnap took it */;const was=k==="maid"?b.maid:b[k];if(now==null||was==null)continue;o[NAMES[k]]={k,d:now-was,now}}return o}
-function trueText(h,R){if(!h)return h;for(const L in R){const {k,d,now}=R[L];const bd=BOUNDS[k]||[0,100];const at=now>=bd[1]||now<=bd[0];if(!at&&d!==0)continue;
+function trueText(h,R){if(!h)return h;for(const L in R){const {k,d,now}=R[L];const bd=STATBD[k]||[0,100];const at=now>=bd[1]||now<=bd[0];if(!at&&d!==0)continue;
   const esc=L.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
   h=h.replace(new RegExp(`${esc} ([+-])(\\d+)(?![\\d.,]| \\((?:đã đầy|chạm đáy))`,"g"),(m,sg,n)=>{const st=(sg==="-"?-1:1)*+n;if(st===d)return m;
    if(d!==0&&Math.sign(d)!==Math.sign(st))return m;if(Math.abs(d)>Math.abs(st))return m;if(!at)return m;

@@ -73,7 +73,7 @@ function sgGraph(){/* layered: 0 = Ngươi, columns 1–3 two courtiers each, 4 
  const roles=sgShuf(SG_ROLE);const N=[{c:0,j:0,n:"Ngươi"}];let r=0;for(let c=1;c<=3;c++)for(let j=0;j<2;j++)N.push({c,j,n:roles[r++]});N.push({c:4,j:0,n:"Cung nàng"});
  const col=c=>N.map((x,i)=>[x,i]).filter(([x])=>x.c===c).map(([,i])=>i);const E=[];const has=(a,b)=>E.some(x=>x.a===a&&x.b===b);
  const add=(a,b,t)=>{if(!has(a,b))E.push({a,b,t})};const tr=()=>1+Math.floor(Math.random()*3);
- for(let c=0;c<4;c++){const A=col(c),B=col(c+1);for(const a of A)for(const b of B)if(Math.random()<.6)add(a,b,tr());
+ for(let c=0;c<4;c++){const A=col(c),B=col(c+1);for(const a of A)for(const b of B)if(roll(BAL.odb.jsgame.edge))add(a,b,tr());
   for(const a of A)if(!E.some(x=>x.a===a&&B.includes(x.b)))add(a,B[Math.floor(Math.random()*B.length)],tr());
   for(const b of B)if(!E.some(x=>x.b===b&&A.includes(x.a)))add(A[Math.floor(Math.random()*A.length)],b,tr())}
  for(let s=0;s<2;s++){const c=Math.floor(Math.random()*3);const A=col(c),B=col(c+2);add(A[Math.floor(Math.random()*A.length)],B[Math.floor(Math.random()*B.length)],1)}

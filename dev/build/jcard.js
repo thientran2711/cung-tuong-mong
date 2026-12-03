@@ -18,7 +18,7 @@ const CD_FAM={cong:"Công",thu:"Thủ",thoi:"Thời cơ",hm:"Hộ mệnh",an:"Â
 const CD_GR={pham:"Phàm",luong:"Lương",thuong:"Thượng",tuyet:"Tuyệt"};
 /* the catalogue: fam · grade · nature (once = Một lần, keep = Thường trực) · acts (ACT keys) · giver (who gives the strength; law 6b)
    gate:"th" = the giver is Thái hậu: works only while the holder's own Thái hậu favour reaches BAL.cd.real.th (her and NPCs alike) */
-const CDC={
+Object.assign(BAL.tbl,{CDC:{
  c_gie:{n:"Lời gièm đúng lúc",fam:"cong",g:"pham",once:1,acts:["accuse","vp","xx","rumor"],by:"một người phe ngươi gần thánh giá"},
  c_hai:{n:"Kẻ hầu hai lòng",fam:"cong",g:"pham",acts:["trip","pushp","tat","phatquy","tyrob","tyrobl"],by:"một tiểu thái giám bên nàng ta"},
  c_tai:{n:"Tai mắt trong cung nàng",fam:"cong",g:"luong",acts:["spy","spyk","frame","plant","giahoa","laydo","laydol"],by:"cung nữ ngươi cài vào"},
@@ -34,7 +34,7 @@ const CDC={
  h_chen:{n:"Có người đổi chén",fam:"hm",g:"tuyet",once:1,hm:"poison",by:"một người hầu tận trung"},
  h_kim:{n:"Miễn tử kim bài",fam:"hm",g:"tuyet",once:1,hm:"death",by:"Hoàng thượng"},
  an:{n:"Ân tình",fam:"an",g:"thuong",once:1,guard:["frame","accuse","vp","xx","plant","giahoa","tocao","expose"],by:""}
-};
+}});const CDC=BAL.tbl.CDC;
 /* STARTER decks by birth (6 grade points each; shape = real strengths / weaknesses, owner ~02:20Z); NPCs pick theirs by identity (BAL.cd.npcDeck) */
 const CD_START={
  tt:["c_mon","c_gie","o_bac","t_ngan","c_hai"],
