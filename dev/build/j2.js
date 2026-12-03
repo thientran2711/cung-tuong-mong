@@ -6,7 +6,7 @@ function start(){
   const o=(window.__forceOrigin&&originByKey(window.__forceOrigin))||(o0=>originByKey(originBrPick(o0.k,Math.random()))||o0)(pick(ORIGINS));/* hòa thân: country branch (j1) */quiet=true;Q=[];popIdx=null;popMsg="";
   const B0=origStartRow(o.k);/* ONE table BAL.start.o (owner OD:L1485, review/f-origin): every start number of her origin */
   S={year:1,month:3,tuan:0,age:BAL.ageMin+R(3),rank:o.r,sung:B0.sung,danh:B0.danh,bac:origRoll(B0.bac),suc:B0.suc,th:B0.th,hh:B0.hh,tai:origRoll(B0.tai),sac:origRoll(B0.sac),tamco:origRoll(B0.tamco),duc:B0.duc,thu:B0.thu||0,
-     schemes:0,moreRivals:0,maid:newMaid(nmNew("maid"),50+R(31)),origin:o,name:"",
+     schemes:0,moreRivals:0,maid:maidStart(),origin:o,name:"",
      preg:0,hidden:false,fake:0,fert:0,anthai:0,doctor:0,pray:0,kids:[],heir:null,lastPromo:0,turn:0,dead:false,
      arts:{cam:0,ky:0,thi:0,hoa:0,vu:0,y:0},artp:{cam:0,ky:0,thi:0,hoa:0,vu:0,y:0},master:0,confined:0,shield:0,tablet:0,
      place:"home",visit:null,tonight:null,inv:[],an:0,nightLog:[],evm:{},rl:{},hieu:"",block:0,dress:null,asthma:false,shop:[],seen:{},emp:mkEmp(),st:{step:0,done:0,tag:""},recorded:false,nights:0,thDead:false,logs:[],caseEv:0,avenged:false,lad6:1/* maid-ladder-6: born on the six-rung maid ladder */};
