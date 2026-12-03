@@ -54,3 +54,8 @@ Git: on cqp-9f1 ✔ · FF of 9f16ddc4 ✔ · same 6 files as 669d07f0 over cqp-a
 hook 97 KIT SIZE GUARD PASS (305 figs, unmeasured 0). Hook 93 press-keep (Foreman FYI «Tuyển chọn» iPad veil): alone, alternating ×3 — T5-9f1 3/3 PASS · LIVE 9f16ddc4 2/3 PASS + 1 × «ipad · Tuyển chọn · row text covered: DIV#kveil.kscrv» → same FAIL on LIVE = pre-existing (picture-wait veil, asset arrival; T10 FOR MAIN), not T5 (its jcoophl lines are inert solo; r3 = hash for pick).
 ### VERDICT: ★ RV CARRY PASS coop-rejoin-world-a98-9f1 9b3f7bc8a77 (REVIEW 2 verdict carried; QC-2b PERF PASS per Foreman B).
 
+## CARRY 5 (~00:45Z 04/12) — unit 83 review/lb1-104-a98-9f1 f6b1d871bb6 (= lb1-104-a98 d934c8d75a8 on LIVE 9f16ddc4; Foreman B child 5 order)
+Git: FF of 9f16ddc4 ✔ · files 20 = 21 of d934c8d7 over a98 minus dev/test/lib/pend-open.js, which LIVE 9f1 now carries with the SAME blob (046374c6 on unit, LIVE and restack) → absorbed by the base, not lost ✔ · per-file delta equal except index.html CTM_BI stamp line ✔ · sw.js identical ✔.
+hook 97 KIT SIZE GUARD PASS (305 figs, unmeasured 0, groups 11). G1 + hook 93 ×3 per LB-1.
+### VERDICT: ★ RV CARRY PASS lb1-104-a98-9f1 f6b1d871bb6 (unit 83; RV-20 CARRY PASS of d934c8d7 carried).
+
