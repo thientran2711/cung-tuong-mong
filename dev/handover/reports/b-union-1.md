@@ -260,3 +260,14 @@ PRIORITY #1 CHECK: B-UNION-2 handover (this file) + QC-5 owner table FOREMAN_B_S
 | (A) cca16734 swap 0 | 5 | 4 | run 5: G6 (pick not tapped, = W8's own shape) + **G3 host fiN 1→2** (new shape, OPEN) |
 | W8 3dfba227 swap 0 | 5 | 3 | G6 ×2 (W8 own) |
 G2 did not recur: (A) 1 of 13 runs so far (B-UNION-2 run 7 only), W8 0 of 10. 5 more (A) swap-0 runs (6–10) are running; still OPEN (no dump of the one G2 case).
+
+### B-UNION-3 r8 — unit 82 on LIVE c1d9d1bd → review/lb1-82-r8 **bda0803b** (= lb1-102 888c9b94 + r7 fixes c6485b61 / 510089ac + r3b) — RV READY 82
+PRIORITY #1 CHECK: KEEPER 28 SIZE table 03/12 ~16:57Z (reports/b-kit-rows.md row «82 … lb1-102 888c9b94cc6 SIZE FAIL») | guard review/kit-size-guard-r2 6a7b9bab | claims B-UNION-3.
+- (a) «kitStage figures ~38 px» = the K-SPK-FACE-2 r2b speaker faces row: the frame FIGURE (fig-*, full body) sat in the 34 px face frame (guard rows: src fig-emperor-a18-1.webp, cont kin<pcp.pfr<pfwrap<figure, body 38.4–38.8, Fold ch1 ksp night2 prep nfsum ctnsum · iPad ch1 ch2 trungcuu ksp night2 giu · dongchi). Fix r3b (jkstage kstgSpkFace): the row shows a PORTRAIT — the .who face object's own picture, else j39 porOf(person), else the file's por-* twin (9341 of 9342 fig-* have one in assets.json; the 1 without is a tray prop). Whole family = every stage card with a title-only / nameless speaker.
+| guard run (Fold + iPad, KSG_SEED 7) | kitStage 38 px rows | two-scale NEW | other NEW |
+|---|---|---|---|
+| lb1-102 (KEEPER 28) | many (ch2 ksp night2 giu trungcuu …) | – | (b) L/XL grown · (c) Fold ring 0 < 51 |
+| r8 portrait from .who / porOf only | 3 (dongchi Fold + iPad, no .who) | cmTd 19.6 (once) | (b) · (c) |
+| **r8 bda0803b** | **0** | **0** | (b) L/XL grown only (shared with 81, waits MAIN — not touched) · (c) |
+- (c) Fold ring 0 < floor 51 = the owner WHEEL CAP (OD L2835/L2840: Fold ≤ 7, iPad ≤ 12; over the cap = the frame's list, KK89b row 12), not a ring that cannot open. Proof on this build (u82s, Fold 755x1000, same lives): cap 7 → itarget 11 options / plantsv 9–10 → ring false (list); the SAME run with BAL.kring.maxWheel.kv1 forced to 12 in the page → itarget ring true (10 people), plantsv ring true (9). iPad (cap 12): evpick ring 10, plantsv ring 8. The guard's Fold ring floor 51 was frozen on LIVE, which has no cap → the floor is the keeper's to lower for Fold (changing the cap needs the owner, law 16).
+- Also on r8: ttw HER-as-speaker fix (510089ac), kit-ring-all test/KIT.md WHEEL CAP overwrite (c6485b61), KIT REQUEST K-SPK-FACE-FIT (kc2Sel 164/126 iPad) open for KEEPER 29. kit-ring-all PASS, hcring-frame-close PASS.
