@@ -40,6 +40,11 @@ function rstats(v,rank){rank=rank==null?(v.queen?7:v.rank):rank;
  d("lastPromo",0);d("inv",[]);d("evm",{});d("rl",{});d("ro",{});d("oan",0);d("an",0);d("nightLog",[]);d("th",origRoll(ND.th)+(O?O.th:0));d("hh",origRoll(ND.hh)+(O?O.hh:0));d("schemes",0);d("hieu","");d("dress",null);d("asthma",R(7)===0);d("pray",0);d("fert",0);d("thu",0);
  if(O&&typeof sucCap==="function")v.suc=Math.min(v.suc,sucCap(v));/* F-RV4: a new consort never starts above her own Sức cap (jkh; Sức 100 rows dtq/bd/pf), the same clamp ap() and every load apply */
  return v}
+/* F-ORIGIN-NULL (whole family, dev/test/f-origin-null-scan.js): the fields a save can lack that the resume reads unguarded (deser itself: homePeople,
+   allKids; then render / buổi) — start()'s own defaults. Called by deser right after S is set, before anything reads her. The ones that make a person
+   (court, close maid, Emperor) are built only when missing, so a whole save draws nothing new. */
+function saveFill(){if(S.name==null)S.name="";if(S.kids==null)S.kids=[];if(S.turn==null)S.turn=0;if(S.st==null)S.st={step:0,done:0,tag:""};if(S.logs==null)S.logs=[]/* RV22: log() unshifts into it (rtCards / every log line) */;
+ if(S.court==null)S.court=courtNew();if(S.maid==null&&!(typeof noHomeMaid==="function"&&noHomeMaid()))S.maid=maidStart()/* RV22: a thôn nữ at home has NO maid by canon (jroad8 noHomeMaid) — never draw one for her */;if(S.emp==null)S.emp=mkEmp()}
 function normAll(){const d=(k,x)=>{if(S[k]==null)S[k]=x};
  d("inv",[]);d("evm",{});d("rl",{});d("ro",{});d("chat",{});d("an",0);d("nightLog",[]);d("hieu","");d("block",0);d("dress",null);d("asthma",false);d("shop",[]);d("seen",{});d("ghen",0);
  itClean();rivals.forEach(v=>rstats(v));if(!S.shop.length)restock();if(typeof staffInit==="function")staffInit();if(typeof ageInit==="function")ageInit();if(!S.where)placeWhere();if(typeof tmInstall==="function")tmInstall(S)}
