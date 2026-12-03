@@ -539,3 +539,7 @@ if(typeof IT!=="undefined")for(const k in BAL.itFx)if(IT[k])Object.assign(IT[k],
 Object.assign(BAL,{tier:Object.assign(BAL.tier||{},{prep:{bac:[0,5,15],q:[1,2,3],suc:5,sucMin:30,jb:{min:2,base:1,per:3}}})});
 /* the +«được ưa» the jewellery a consort really wears adds to her night (law 6c: wearBonus reads her own chest; the shelf set Sắc is not jewellery) */
 function prepJb(p){try{const wb=wearBonus(p),js=(wb.sac||0)-(wb.shSac||0),J=BAL.tier.prep.jb;return js>0?Math.max(J.min,J.base+Math.round(js/J.per)):0}catch(e){return 0}}
+/* F-LAW2-GIFT r2 (Foreman F ruling 03/12, law 2 + law 4): «Bỏ độc» = ONE flat set Nhẹ · Vừa · Nặng per target over the poisons the giver HOLDS.
+   k: poison → tier (0 nhẹ, 1 vừa, 2 nặng); inside a tier the game draws one held poison of that tier. npcOan: an NPC poisoner's tier by its oán toward
+   the target (below [0] → nhẹ, from [0] → vừa, from [1] → nặng), then the nearest tier it holds (lower first). Read by jpoison pgTierOf / pgNpcPick. */
+BAL.tbl=Object.assign(BAL.tbl||{},{PGTIER:{k:{meduoc:0,phanhuy:0,docngam:1,xahuong:1,hacdinh:2},npcOan:[40,70]}});

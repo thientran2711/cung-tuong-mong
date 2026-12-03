@@ -104,7 +104,7 @@ function amEmpOpts(p,A){const gate=!!(A[0]&&A[0].k61);/* a stranger (j61 gate: g
  try{if(p.kind==="emp")return amEmpOpts(p,A);
   if(p.kind==="th"&&!S.thDead&&!A.some(a=>a&&a.n==="Dâng lễ vật")){const n=S.inv.filter(e=>e&&!e.h&&(e.wk||IT[e.k])).length;
    const why=n?giftToWhy("th"):"rương trống";/* F-LAW2-GIFT: one tap — the piece giftToPick names (the NPC chooser), no 2nd card */
-   A.push({n:"Dâng lễ vật",o:100,lock:!!why&&!/khắc/.test(why),t:why||"rương trống",x:giftToLine("th")||`tốn: ${BAL.time.cost.give} khắc · thành: dâng món người ưng nhất trong rương`,open:()=>{giftToGo("th");render()}})}
+   A.push({n:"Dâng lễ vật",o:100,lock:!!why/* advisory 3: khắc too */,t:why||"rương trống",x:giftToLine("th")||`tốn: ${BAL.time.cost.give} khắc · thành: dâng món người ưng nhất trong rương`,open:()=>{giftToGo("th");render()}})}
   if((p.kind==="rival"||p.kind==="hh")&&p.ref&&typeof k61Named==="function"&&!k61Named(p.ref)&&typeof k61Ask==="function"&&typeof kOf61==="function"&&!A.some(a=>a&&a.n==="Hỏi người hầu: đó là ai?")){
    const v=p.ref;A.push({n:"Hỏi người hầu: đó là ai?",o:100,lock:!can(BAL.time.cost.ask),t:"hết khắc buổi này",x:`tốn: ${BAL.time.cost.ask} khắc · thành: biết người này là ai (lời thật) · hỏng: người hầu cũng không biết`,open:()=>k61Ask(kOf61(v))})}}
  catch(e){console.error("amove talkOpts",e)}return A}})();
