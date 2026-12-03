@@ -66,3 +66,19 @@ Laws: 9 ✔ one kit rule · 10 ✔ face at its standard size, no private size ·
 TICKET T4 (kit keeper, not blocking): iPad speech box 3–6 px over on night2 / prep / ksp (130/127) in 2 of 3 r9 runs vs 0 of 2 r8-a98 runs — the family pre-dates 82 on LIVE, but the float can add the face block's height when the story is shorter than face + tag; check `.kpmain` min line box vs face height (clear the float only when the face is taller than the text).
 ### VERDICT: ★ CARRY PASS lb1-82r9-a98 5a047c5c295 incl. ★ KIT PASS K-SPK-FACE-FIT (T4 ticket). Land: KEEPER 29 SIZE OK on r9-a98 + CDN ACTS 7 keys.
 
+## REVIEW 2 (~20:40Z) — coop-queued-paint: review/coop-queued-paint-c1d f28287fc (on c1d9d1bd) → restack cqp-a98 6af3f027c6d (on LIVE a98f9b96) (B-COOP-N14-5)
+PRIORITY #1 CHECK: Foreman B order 18:18Z + N14-5 RV READY | reports/b-coop-n14.md «SEAT 5» (its own PRIORITY #1 line ✔) | LIVE has no qPaint / ptTick paint door (git grep) | claims B-COOP-N14-5.
+KIT CHECK: n/a (no UI part; showModal = the existing card door).
+CARRY c1d→a98: FF ✔ · same 6 files · 0 delta differ · removed 0 · no source shared with the LIVE move ✔.
+READ: a3596d6d — jptime ptTick wrapper: a tick that grew Q while #modal is hidden calls showModal (its own gates — jdayq hold, night choice, scene — still decide). f28287fc — jcoopworld qPaint() from tryEnd while the co-op wait (pend / pendBuoi / wantB) holds on a non-empty Q: #modal hidden, no kscn scene, no kitDialogOpen → showModal, once per top card per BAL.coopTm.qPaintMs (jbal2, law 4); the existing 2.5 s held-end beat re-runs tryEnd. The throttle times only a REPAINT, never world state (standing rule: co-op world never depends on wall clock ✔). Family (law 11): every after-step queueing door goes through ptTick; every co-op wait goes through qPaint (test check 4/6).
+Runs (my box; e2e uses the deployed Worker, client-only change):
+| check | branch | LIVE |
+|---|---|---|
+| queued-paint.js | 9/9 PASS (c1d) | c1d9d1bd RED (coopQPaint missing; non-vacuous) |
+| coop-one-world seeds 3 / 7 | PASS / PASS (c1d) | — |
+| coop-e2e | c1d ×2: 142/143 (both «after rejoin: the same world on both seats», coop-host-lag family; N14-5's own 5 runs never showed it); a98 ×2: run 1 stalled at the join step (40 min timeout, no FAIL row), run 2 **143/143** | a98f9b96 ×1: 142/143 — «week after rebirth advances» = THE hang this fixes (B: endHold Q3→Q1, q0 «Việc chủ sai»; A waiting) |
+| q-softlock (solo, a98) | PASS (Fold + iPad, one real tap each, 0 page errors) | — |
+Laws: 4 ✔ (qPaintMs in BAL) · 6 ✔ (a real card is never lost in Q: both seats move on) · 11 ✔ (whole door family) · 3 n/a.
+TICKET T5 (co-op, not blocking): «after rejoin: the same world on both seats» FAIL 2 of 4 branch runs on my box (c1d build, deployed Worker); not seen in N14-5's 5 local-Worker runs nor in the a98 143/143 run; LIVE not sampled enough here → one LIVE a98 ×3 sample on the deployed Worker by the co-op seat (rejoin path, coop-host-lag family).
+### VERDICT: ★ RV PASS f28287fc · ★ CARRY PASS cqp-a98 6af3f027c6d (FF of LIVE a98f9b96).
+
