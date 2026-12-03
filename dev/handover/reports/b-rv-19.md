@@ -99,3 +99,8 @@ Edge (FYI, not blocking): a guest offline / rejoining the same week never receiv
 FF of ef2c7576 ✔ · delta = merge.js + merge.test.mjs + jcoophl.js (+ built) — each file's +/- delta md5 == 6d278d71 over 9c0e92a7 (b9e6341a63 / a6318ca0c1 / 1ac11e3c8b) ✔ (NB: LB-1's note «exactly jcoophl.js» counted dev/build only; the Worker files ARE there).
 On the build: worker tests chat / merge / seat / stale / thin / vault / ws all OK · coop-court-gen 7/7 · coop-one-world seeds 1–3 PASS.
 ### VERDICT: ★ CARRY PASS lb1-cpn 7c0dd6fbfc7 (= REVIEW 5 + CARRY 3). Land: perf line + coop-worker.yml deploy watch.
+
+## CARRY CHECK 6 + 7 (17:25Z) — on LIVE c1d9d1bd (SIZE OK KEEPER 28 on both)
+- unit 84 lb1-100 371c010c9a6 (veil-keep = lb1-84 1af9ea6b over 052e8a4f): FF ✔ · removed 0 ✔ · same files, sorted +/- delta per file identical ✔ · no file shared with the LIVE move 052e8a4f→c1d9d1bd ✔ · veil-keep-top on the build: «PASS: no place veil over a top layer that stays; a plain walk still veils» ✔.
+- unit 83 lb1-104 8d806d7a750 (= lb1-83 60dace3e over 052e8a4f: coop seed-3 stack + K-COACH-BAND + K-PDLG-BTNROOM): FF ✔ · removed 0 ✔ · same files, deltas identical ✔ · only shared file with the LIVE move = jbal.js (LIVE's lines kept: FF; unit lines identical) ✔ · on the build: pdlg-btn-scan Fold 0/15 · iPad 0/8 ✔; pdlg-band-scan iPad 0/8 ✔, Fold run 1 = 1 of 14 over (box loaded by a parallel guard run), rerun 0 of 15 (band 8 everywhere) → intermittent, not a carry fault (ticket to PK: rerun under QC-5).
+### VERDICT: ★ CARRY PASS lb1-100 371c010c9a6 · ★ CARRY PASS lb1-104 8d806d7a750.
