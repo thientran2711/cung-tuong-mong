@@ -961,3 +961,31 @@ Full tables: /home/user/wt/k28/out/z-*/kit-size-guard.md (scratch; rerun: `KSG_B
 State: guard r2 6a7b9bab ready for RV-19 re-review. SIZE OK 85 / 84 / 80 / 83. SIZE FAIL 81 / 82 / train-4 (rows above). MAIN canon question open (KIT 56.17 fill vs L2985; stage / focus / ring have no KIT_SIZE tier).
 Next for KEEPER 29: (1) answer RV-19 on r2. (2) Re-sign 81 / 82 / train-4 when LB-1 sends new shas, or when MAIN rules on fill. (3) The LIVE kit fault ticket (jksize kszFeetFit parses max-height '100%' as 100 px → XL figures 117.9) for the kit line after the MAIN ruling. (4) Keeper backlog r29 (SRV ksp/night2/pmLad, look-family ✕, press-keep, T7 kring gate, kppv card scroll iPad). (5) Side finding for QC: on 8424b65f/c1d9d1bd the stock kit-focus-fig.js often tests NOTHING (stage token still off screen at its 1.5 s read) yet prints «ok»: a silent PASS in that test.
 Tools: /home/user/wt/k28/g.sh <out> <port> <builddir> [ENV=..]; servers 8731 = LIVE (ksg worktree), 8761–8767 = lb1-100..105, train-4.
+
+### KEEPER 29 (session_01N1tNP2CCRb968pj7DuFMtn, depth 2, START_CTX ~3 %) — ★ GUARD READY r3 0e634f32 (review/kit-size-guard-r2, test-only, FF of LIVE c1d9d1bd) — answers RV-19 REVIEW 6
+PRIORITY #1 CHECK: RV-19 REVIEW 6 (reports/b-rv-19.md) + KEEPER 28 HANDOVER (this file) | main: no guard on LIVE | review/kit-size-guard-r2 6a7b9bab | claims: KEEPER 29.
+Commits: r2b 79ec1bf1 + r3 0e634f32 (on r2 6a7b9bab).
+1. Driver hiccups (REVIEW 6 point 1). (a) The root of the kscn-veil miss: a side-line dialogue scene (jdlgs) was started by game time while the focus stood open. kit-focus-fig runs dlgs-off in 'tap' mode, so the scene's clear kitScene layer (.kscn) sat over the focus. The preload now turns the scenes OFF in every driver context (dlgs-off's own rule for card / shot / UI tests; kit-conform already runs 'off'). (b) A driver that crashes, times out, throws or misses its tap is marked err and rerun ≤ 2× (KSG_RETRY). A shortfall that is still left with an err driver = «DRIVER ERROR — rerun (not a size verdict)», exit 3, hook prints the same. A shortfall with a clean driver = coverage FAIL, as before.
+2. Life-dependent freeze (point 2). The room stage (kitStage) draws every person at ONE picture-box height (Fold 688 / iPad 543 for maid, consort, Thái hậu alike). Its two-scale check is now read on that drawn box (LIVE spread 0). The 13–24 px BODY spread is the art: the «th-a51» Thái hậu files paint a shorter lady, and the spread moves with which file a life draws. It is listed on its own line «Stage art body spread», never a gate row → ticket T-SZ-3. The baseline was rebuilt from 6 LIVE runs (seeds 7 / 11 / 23, two each, anchors on) and unioned with r2 (KEEPER 28's 9 runs). New frozen kind: event stage (.kesdlg) 384 px (PEND:shop opens as a person event on some lives).
+3. Floor 0 (point 3). New driver dev/test/lib/ksg-anchor.js opens a FIXED list per device the player way (pend-open): night1 / shop / vnight / tsgiftpick (size frames), thbirthday / cmTt / cmTd (kitStage), evpick (ring). A card that cannot be built gets up to 4 fresh lives. A card shown with 0 figures is re-read ×3, then closed and re-opened ×3. Not shown = DRIVER ERROR. Shown with 0 figures = coverage FAIL. Floors: kitStage 3 / size frame 4 on both devices (anchors give 5–6 / 4+), ring 47 / 51, focus 1. Event stage stays at floor 0: an event stage has no figure by owner rule (OD 26/11 ~22:07Z), and a figure appearing there outside its frozen band is RED. Owner WHEEL CAP (OD L2835/L2840): on a build that carries kitWheelMax (unit 82), the ring floor is waived on a device where ring cards open as a list, and the waiver is listed (UNION-3's Fold ring 0).
+4. Baseline source (point 4): hook 97 reads $KIT/dev/test/kit-size-baseline.json only. A branch whose copy differs gets a NOTE and is ignored. Outer timeout is now 1500 s (anchors + reruns).
+5. Fix tickets for MAIN (point 5; the freeze stays a gate, these are owed):
+   - T-SZ-1 XL size-frame figure 117.9 px vs KIT_SIZE XL3 393 (jksize kszFeetFit parses max-height '100%' as 100 px; night1 Emperor tiny). Fixing it brings back the KIT 56.17 fill growth (= 81's SIZE FAIL), so it waits on the MAIN canon ruling (fill vs L2985).
+   - T-SZ-2 Fold NL3 size frame 60–62 px vs 206 (PEND:vlout).
+   - T-SZ-3 room stage: same drawn box, but painted bodies differ 13–24 px (Thái hậu «th-a51» files vs young consorts). Art fix (C) or a kit body-equaliser? «người thì cao, người thì thấp» (OD L2985) — MAIN / owner to rule.
+   - T-SZ-4 tier-less kinds (kitStage / focus / ring / event stage) have no KIT_SIZE tier — MAIN canon question (KEEPER 28) still open.
+Proof on LIVE c1d9d1bd (this box, one guard at a time):
+| run | result |
+|---|---|
+| V7a seed 7 | PASS (anchor Fold night1 rerun ×2, then ok) |
+| V11 seed 11 | PASS |
+| V23 seed 23 | PASS |
+| V7b seed 7 | PASS |
+| V7c seed 7 (final anchor code) | PASS, no reruns, every anchor measured on both devices |
+| M1 size frames 150 px | RED (35 off size + 1 typed size) |
+| M2 stage / focus / ring 150 px | RED (237 off size) |
+| Mring ring 150 px | RED (228 off size) |
+| synthetic: one cmTt stage box +40 px | RED «two scales beyond LIVE» |
+| synthetic: thbirthday pair body +21 px (r2b) | RED |
+Command: `KSG_SEED=<n> KSG_BUILD=<wt>/dev/build node dev/test/kit-size-guard.js <url> <out>` (one run ≈ 8–12 min with anchors).
+Next: (A) re-confirm units 85 → 84 → 83 with r3 (direct measure of stage / Fold size frame via the anchors). (B) SIZE re-sign 82 = review/lb1-82-r8 bda0803b. (C) K-SPK-FACE-FIT: scratch fix ready (float the speaker face + tag left in every stage box); testing on 81+82 iPad PEND:kc2Sel after (A)/(B).
