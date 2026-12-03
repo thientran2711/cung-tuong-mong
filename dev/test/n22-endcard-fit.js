@@ -1,4 +1,5 @@
 /* n22-endcard-fit (E2-N22-ENDCARD-3, F-RV12 FAIL 1–2 on review/e2-n22-rebirth, law 10 + law 11): the LIFE END CARD fits with NO scroll on
+   K-AUDIT1-XL: also FAILS a card whose frame runs past the screen bottom (law 10 «never taller than the screen»; MAIN-AUDIT-1 row 10).
    Fold 755x1000 + iPad 1180x820 for every direction × alive / dead × the rebirth lines (min · max · dở dang), and «Chuyển kiếp» keeps the kit size.
    Cases: the 5 grand-ending forks alive («Về sau») and dead after them («Hậu thế»), lãnh cung alive, a plain death, a leave closure (jleave), a ruling
    empress (j99succ), two home lives (kc2End: giữ phận / theo người). Variants: min = Vừa, an easy origin, no milestone; max = Khó, «rất khó» origin (cnv),
@@ -50,11 +51,11 @@ const rows=[];let bad=0;
     return{e:window.__e,srv:!!(typeof isSrv==='function'&&isSrv()),dir:S.endDir||'',pic:ev?Math.round(ev.getBoundingClientRect().height):0,artOff:!!m.artOff,sc,cue,btn:bt?Math.round(bt.getBoundingClientRect().height):-1,
      pd:L.includes('Phúc duyên'),dd:L.includes('Kiếp dở dang'),ms:L.includes('Mốc luân hồi'),rk:L.includes('Bảng vàng'),tp:L.includes('Truy phong'),
      loose:d.querySelectorAll('p.pdend,.krk-end.kpsec,.kend-tp.kpsec,.kfacts .kft').length?[...d.querySelectorAll('p.pdend,.krk-end.kpsec,.kend-tp.kpsec,.kfacts .kft')].map(x=>x.textContent.slice(0,40)).filter(t=>/Phúc duyên|Bảng vàng|Truy phong|dở dang|Mốc/.test(t)):[],
-     ov:document.documentElement.scrollWidth>innerWidth+1}});
+     ov:document.documentElement.scrollWidth>innerWidth+1,fb:Math.round(d.getBoundingClientRect().bottom),ih:innerHeight}});
    const er=errs.slice(e0);if(R.skip){rows.push([z.n,C.k,vk,'-','-','','-','-','-','no such ending on this build','-','SKIP','']);console.log(rows[rows.length-1].join(' | '));continue}
-   const ok=!R.none&&R.sc&&!R.e&&!R.sc.length&&!R.cue&&R.btn>0&&R.btn<=56&&(V.tron?R.pd:R.dd)&&(!V.ms||!V.tron||R.ms)&&(!V.tp||!C.dead||R.tp||R.srv)&&!R.loose.length&&!R.ov&&!er.length;
+   const ok=!R.none&&R.sc&&!R.e&&!R.sc.length&&!R.cue&&R.btn>0&&R.btn<=56&&(V.tron?R.pd:R.dd)&&(!V.ms||!V.tron||R.ms)&&(!V.tp||!C.dead||R.tp||R.srv)&&!R.loose.length&&!R.ov&&!er.length&&!(R.fb>R.ih+1)/* K-AUDIT1-XL (MAIN-AUDIT-1 row 10, law 10): the end card's frame lies inside the screen */;
    if(!ok)bad++;
-   rows.push([z.n,C.k,vk,R.dir,R.pic,R.artOff?'drop':'',(R.sc||[]).join(' ')||'-',R.cue,R.btn,[R.pd&&'pd',R.dd&&'dd',R.ms&&'ms',R.tp&&'tp',R.rk&&'rk'].filter(Boolean).join('+'),(R.loose||[]).length,ok?'PASS':'FAIL',(R.e||'')+(er.join(' | ')).slice(0,160)]);
+   rows.push([z.n,C.k,vk,R.dir,R.pic,R.artOff?'drop':'',(R.sc||[]).join(' ')||'-',R.cue,R.btn,[R.pd&&'pd',R.dd&&'dd',R.ms&&'ms',R.tp&&'tp',R.rk&&'rk'].filter(Boolean).join('+'),(R.loose||[]).length,ok?'PASS':'FAIL',(R.fb>R.ih+1?`frame bottom ${R.fb}/${R.ih} `:'')+(R.e||'')+(er.join(' | ')).slice(0,160)]);
    console.log(rows[rows.length-1].join(' | '));
    if(OUT&&(vk==='max'||!ok))await p.screenshot({path:path.join(OUT,`${z.n}-${C.k}-${vk}.png`)});
    await p.evaluate(()=>{try{Q.length=0;document.getElementById('modal').hidden=true}catch(e){}})}

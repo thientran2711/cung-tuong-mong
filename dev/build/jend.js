@@ -150,6 +150,7 @@ window.kitEndScreen={type:kitEndType,show:kesShow,mark:kesMark,life:kesLife};
 /* ---------- look (KIT §91) ---------- */
 const css=`
 .modal.kes{padding:0;background:#17110d;overflow:hidden;--kes-top:clamp(64px,calc(11*var(--kvh,1vh)),118px);--kes-bot:clamp(12px,calc(2.6*var(--kvh,1vh)),26px)}
+html.ktb-on:not(.ktb-off) .modal.kes{--kes-ktb:var(--ktb,0px)}/* K-AUDIT1-XL: #modal starts under the top bar (KIT §107, jktop): the ending frame's room is that area, not the full screen */
 .modal.kes-mourn{--kes-ring:#f6f3ec;--kes-ring2:#8d8a86;--kes-grad:radial-gradient(ellipse at 50% 30%,#4a4850 0%,#26252b 60%,#141317 100%)}
 .modal.kes-fest{--kes-ring:#e5b53a;--kes-ring2:#9e1b1f;--kes-grad:radial-gradient(ellipse at 50% 28%,#8f2a1d 0%,#5a1410 55%,#2a0806 100%)}
 .modal.kes>.kes-bg{position:absolute;inset:0;z-index:0;background:var(--kes-grad);overflow:hidden;pointer-events:none}
@@ -201,7 +202,7 @@ try{const st=document.createElement("style");st.id="kes-css";st.textContent=css;
 function kesMini(t){const T=KE.types[t],P=KE.ov[T.tone];return `<div class="kes-mini kes-${T.tone}"><div class="kes-mbg" style="background-image:url(${KE.ev(T.pic)})"></div><div class="kes-mf"><b>${t==="grand"?"Đại kết cục":"Kiếp này"}</b><small>${t}</small>
  <img class="kes-mfl" src="${P.fl}" alt="" onerror="this.remove()"><img class="kes-mdl" src="${P.l}" alt="" onerror="this.remove()"><img class="kes-mdr" src="${P.r}" alt="" onerror="this.remove()"></div></div>`}
 try{if(typeof KIT_SAMPLES!=="undefined")KIT_SAMPLES.push({id:"§91",title:"kitEndScreen · màn kết toàn màn hình (tang · mừng)",where:"mọi màn kết: Kiếp này (chết, rời cung, phế), Đại kết cục, Kết cục, Bảng Thiên mệnh, Kỳ ngộ (kết hiếm)",
- html:()=>`<div class="kes-minis">${kesMini("death")}${kesMini("grand")}</div><div class="kpnote">Loại: ${Object.keys(KE.types).map(k=>`${k} (${KE.types[k].tone==="fest"?"mừng":"tang"})`).join(" · ")} · <button type="button" class="kbtn" onclick="kesSample('death')">Mở Kiếp này</button> <button type="button" class="kbtn" onclick="kesSample('grand')">Mở Đại kết cục</button></div>`})}catch(e){}
+ html:()=>`<div class="kes-minis">${kesMini("death")}${kesMini("grand")}</div><div class="kpnote">Loại: ${Object.keys(KE.types).map(k=>`${k} (${KE.types[k].tone==="fest"?"mừng":"tang"})`).join(" · ")} · <button type="button" class="kbtn" onclick="kesSample('death')">Mở Kiếp này</button> <button type="button" class="kbtn" onclick="kesSample('grand')">Mở Đại kết cục</button><br>Khung kết cục (mọi cỡ) nằm trọn trong vùng dưới thanh trên cùng, chừa dải hoa trên và dải chân dưới (KIT §56.25, K-AUDIT1-XL).</div>`})}catch(e){}
 window.kesSample=function(t){try{const T=KE.types[t]?t:"death";const tone=KE.types[T].tone;Q.unshift({t:T==="grand"?"Đại kết cục":"Kiếp này",cls:`kes-t-${T}`,who:typeof pMe==="function"?pMe():null,
   h:`<h3>${T==="grand"?"Đại kết cục · Hiền tướng hậu cung":"Hồng nhan bạc mệnh"}</h3><p>${tone==="fest"?"Thiên hạ truyền tai: ngươi đã thành “Hiền tướng hậu cung”.":"Kiếp này khép lại."}</p>`,btn:"Đóng"});showModal()}catch(e){console.error(e)}};
 })();
