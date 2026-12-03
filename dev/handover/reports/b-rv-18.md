@@ -48,3 +48,16 @@ QC-4b line (02:15Z): QC PASS — card-pick-keep Fold+iPad PASS (LIVE FAIL 12), k
 e42a0c0a = d836acab (pre-reviewed above) + 9a79c5e9 (my nit: KIT_REQUESTS status names r6 + the CDN ACTS.json LAND step; text only) + merge of LIVE a2299a71 (F-LAW2-FAM2; touches jev3 / jface / jone / jrash / jsign / jveil + tests — none of KPPB's files; only built index.html / sw.js overlap, rebuilt).
 Check: source delta excl. built + KIT_REQUESTS — bc4a38e4..d836acab = a2299a71..e42a0c0a = md5 72715d02 ✔ · FF of LIVE a2299a71 ✔ · 0 removed ✔ · my assemble of e42a0c0a == committed index.html ✔. Gates of d836acab (REVIEW 1 above) carry.
 ### VERDICT: ★ RV PASS e42a0c0a. LAND waits the QC-4b line. LAND STEP (MAIN/LB-1): push the branch ACTS.json keys to CDN img/ACTS.json at land (else footer = placeholder). Union (B) ce849552 overlaps (K-ACT-ART-ALL hunks) — whichever lands second restacks; I re-check by meaning.
+
+## CARRY CHECK 2 (~02:40Z) — LB-1 restacks on LIVE a2299a71 (LB-1 message 02:22Z)
+Method: sorted +/- line md5 of the source delta (excl. built index.html / sw.js) vs the reviewed delta / earlier carried restack. All FF of a2299a71.
+| LB-1 sha | holds | compared with | md5 | removed | verdict |
+|---|---|---|---|---|---|
+| lb1-60 32d2c3f5 | = lb1-59 (test-only 4b + 5b + audit1-rows) | lb1-59 on bc4a38e4 | 51916c13 = | 0 | ★ LAND READY (test-only) |
+| lb1-61 31e06ebb | union (B) | ce849552 on bc4a38e4 (RV-17 PASS) | d0884769 = | 1 = kit-wear-row.js (retired on purpose, RV-17 REVIEW 18) | carries; perf pending (PK-8) |
+| lb1-62 5b689f79 | coop-seed3-drift-r2 409dcdea (RV-15: PASS for the STACK incl. N14 r5) | 409dcdea on its base 3046dde8 | db2df195 = | 0 | carries; perf pending |
+| lb1-63 4c2add92 + lb1-64 3dab5f2c | bisect halves of lb1-58 | lb1-58 on bc4a38e4 (excl. lib/pend-open.js, carried by both halves, blob 046374c6 = lb1-58's) | be12f57a = | 0 | carries ONLY AS THE PAIR — never land 63 alone (RV-16: K-PIC-LADDER without K-END-FIT r5 = iPad pmLad unfixed); 64 alone not reviewed either |
+| lb1-65 a36f4539 | lb1-62 + K-PDLG-PIC r3 | lb1-62 + lb1-57 deltas | 3bf37d1d = | 0 | carries; perf pending |
+| lb1-66 80ddf2bf | K-MG-GUIDE + K-END-REVEAL (no newlife-4b) | lb1-53 on 3ca8c801 minus tut-replay.js (4b) | cd9fab06 = | 0 | carries (RV-16 REVIEW 6 / 10); perf pending |
+| lb1-67 523bfe40 | lb1-65 + K-COACH-BAND | delta 65→67 vs 028fd4a8 commit (RV-15 REVIEW 8) | d3d73019 = | 0 | carries; perf pending |
+| lb1-68 b401f5bb | K-CARD-KEEP | 7b8b7836 on bc4a38e4 (RV-17 PASS + QC-4b PASS) | d47773a2 = | 0 | ★ LAND READY |
