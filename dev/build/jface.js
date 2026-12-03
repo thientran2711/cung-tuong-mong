@@ -143,9 +143,15 @@ function pzFx(p,k,ok){const z=p.pz;if(!z)return null;
  if(k==="self"){if(ok)z.until=Math.max(wk()+1,z.until-BAL.fcond.selfW);else z.until+=BAL.fcond.selfW;return null}
  z.dx=1;z.until=Math.max(wk()+1,z.until-BAL.fcond.pzW);
  if(k==="doc"){const by=z.by&&typeof byKey==="function"?byKey(z.by):null;if(by&&by!==p&&roll(BAL.odb.jface.rbOk+(p.doctor?BAL.odb.jface.docAdd:0))&&evA(p,by,BAL.eff.jface.evOk)>0)return by}return null}
-/* the NPC picks among her roads by what it can pay (law 2): the antidote in its own chest first (used up, law 6), its own Y thuật when skilled, the bạc thái y, the Sức road, else the brew; nothing payable = it rests (her «Nằm nghỉ») */
-function pzNpcRoad(p){const y=(p.arts&&p.arts.y)||0;let yc=99;try{yc=yCareT()}catch(e){}
- for(const k of ["item",y>=yc?"self":null,"doc","xin","self"])if(k&&pzCan(p,k))return k;return null}
+/* F-LAW2-CURE (law 2 ONE FLAT SET + law 1 one rule): her pzcard = NHẸ «Nằm nghỉ» · VỪA «Tự sắc» (self) · NẶNG ONE button over the roads doc (bạc) / item (her chest) / xin (Sức).
+   pzNang(p) = the NẶNG road that runs for p NOW — the SAME function picks her button's face (jev3 cure fold) and the NPC's road:
+   the antidote she OWNS in her chest first (F-LAW2-FAM2, F-RV17 advisory, law 6 real items + law 3: the item she owns is used — the surest road, poison gone at once, used up),
+   else the bạc thái y when payable and not heavier than BAL.ev3.purseCap of the purse while the Sức road stands (it also traces the poisoner), else the Sức road;
+   nothing payable = null (the button shows the bạc road locked). */
+function cureHeavy(p,bac,alt){const cap=BAL.ev3&&BAL.ev3.purseCap!=null?BAL.ev3.purseCap:1;return !!alt&&bac>0&&bac>cap*Math.max(0,(p&&p.bac)||0)}
+function pzNang(p){const can=k=>pzCan(p,k);if(can("item"))return "item";if(can("doc")&&!cureHeavy(p,FXF.docMed,can("xin")))return "doc";for(const k of ["xin","doc"])if(can(k))return k;return null}
+/* the NPC takes the heaviest tier it can pay (best for it), the road inside the tier by pzNang; nothing payable = it rests (her «Nằm nghỉ») */
+function pzNpcRoad(p){return pzNang(p)||(pzCan(p,"self")?"self":null)}
 function pzNpcCure(p){const k=pzNpcRoad(p);if(!k)return null;ap(p,{bac:PZRD[k].c.bac||0,suc:PZRD[k].c.suc||0});const ok=k==="self"?aRoll(pzSelfO(p),p):1;const by=pzFx(p,k,ok);
  try{if(by===S)log(`Thái y bắt mạch cho ${fxWho(p)}, nhận ra vị độc, lần ra người của ngươi: chứng cứ về ngươi ${balSg(BAL.eff.jface.evOk)}.`)}catch(e){}return k}
 /* ---- F-LAW1-GAPS-B (law 1 + law 6a): ONE notice rule for poison (p.pz) and a wound (p.scar), her AND every consort as the observer.

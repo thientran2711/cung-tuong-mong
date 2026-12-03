@@ -47,16 +47,16 @@ if(MUT)process.on('exit',()=>{try{fs.unlinkSync(path.join(R,PAGE))}catch(e){}});
   /* ---------- Q2b: accidents ---------- */
   {fresh();BAL.mort.acc.me=1200;pin();force(mm);BAL.mort.acc.me=0;const c=card("sgAcc");
    ok("accident (her): not the same month",!S.dead&&S.accW,S.fate);ok("accident (her): «Điềm gở» card comes (must)",c&&c.must===1,c&&c.t);
-   const o=c?c.opts:[];ok("accident card: ≤ 3 tiers + Để sau (bạc pair in VỪA)",o.length===4&&o[3].n==="Để sau",o.map(x=>x.n).join(" | "));
+   const o=c?c.opts:[];ok("accident card: ONE flat set NHẸ · VỪA + Để sau (the bạc pair = ONE VỪA button, F-LAW2-FAM2 law 2)",o.length===3&&o[2].n==="Để sau"&&/ · nhẹ$/.test(o[0].n)&&/ · vừa$/.test(o[1].n),o.map(x=>x.n).join(" | "));
    const B=BAL.mort.sign.road;ok("accident VỪA pair: same odds",B.bac.p===B.sl.p);ok("accident: odds rise with the tier",B.nhe.p<B.bac.p);
-   ok("accident card: odds words, tốn, no %",o.slice(0,3).every(x=>W.some(w=>x.j67.includes(w))&&/tốn:/.test(x.j67))&&!/%/.test(strip(c&&c.h)+o.map(x=>x.j67).join("")),o.map(x=>strip(x.j67)).join(" || "));
+   ok("accident card: odds words, tốn, no %",o.slice(0,2).every(x=>W.some(w=>x.j67.includes(w))&&/tốn:/.test(x.j67))&&!/%/.test(strip(c&&c.h)+o.map(x=>x.j67||"").join("")),o.map(x=>strip(x.j67||"")).join(" || "));
    ok("accident card: the sign names the place",/bậc đá|hồ Thái Dịch|điềm gở|yến|lầu|gánh chèo|Trời|ngựa/i.test(strip(c&&c.h)),strip(c&&c.h));
    quiet();pin();mm();ok("accident (her): no road → it comes the next month",S.dead&&/Ngươi/.test(S.mort.cause||""),S.mort&&S.mort.cause)}
   {fresh();BAL.mort.acc.me=1200;pin();force(mm);BAL.mort.acc.me=0;const c=card("sgAcc");roll=()=>true;try{c&&c.opts[0].go()}finally{roll=r0}quiet();pin();mm();
    ok("accident (her): heeded sign → no accident",!S.dead,S.fate);ok("accident: pending cleared",!S.accW)}
-  {fresh();BAL.mort.acc.me=1200;pin();force(mm);BAL.mort.acc.me=0;const c=card("sgAcc");const ap0=apply,got=[];apply=function(o){got.push(JSON.stringify(o));return ap0.apply(this,arguments)};roll=()=>false;try{c&&c.opts[2].go()}finally{roll=r0;apply=ap0}
+  {fresh();BAL.mort.acc.me=1200;pin();force(mm);BAL.mort.acc.me=0;const c=card("sgAcc");const ap0=apply,got=[];apply=function(o){got.push(JSON.stringify(o));return ap0.apply(this,arguments)};roll=()=>false;S.bac=0;/* F-LAW2-FAM2: short of bạc → the VỪA button runs the Sức road */const c2=mkP("sgAcc",{});try{c2&&c2.o[1].go()}finally{roll=r0;apply=ap0}
    ok("accident road failed: still a gain (law 3, fw applied)",got.includes(JSON.stringify(BAL.mort.sign.road.sl.fw)),got.join(" "));quiet();pin();mm();ok("accident road failed: it still comes (law 6)",S.dead,S.fate)}
-  {fresh();BAL.mort.acc.me=1200;pin();force(mm);BAL.mort.acc.me=0;quiet();S.bac=0;const c=mkP("sgAcc",{})?{opts:mkP("sgAcc",{}).o}:null;ok("accident: bạc road shows ✗ when short",c&&c.opts[1].need&&c.opts[1].need[0].ok===false);quiet()}
+  {fresh();BAL.mort.acc.me=1200;pin();force(mm);BAL.mort.acc.me=0;quiet();S.bac=0;const c=mkP("sgAcc",{})?{opts:mkP("sgAcc",{}).o}:null;ok("accident: short of bạc → the VỪA button shows its Sức road (law 2: the road she can pay)",c&&c.opts[1].sgr==="sl"&&!c.opts[1].need,c&&c.opts[1].n);quiet()}
   /* NPC + Emperor accidents (law 1) */
   {fresh();const v=liveRivals(false)[0];BAL.mort.acc.npc=1200;BAL.mort.sign.npcP=0;pin();mm();BAL.mort.acc.npc=0;const a=v.alive!==false&&!!v.accW;quiet();pin();mm();
    ok("accident (NPC): a month of sign, then it comes",a&&v.alive===false,`pending ${a} alive ${v.alive}`);
@@ -66,11 +66,11 @@ if(MUT)process.on('exit',()=>{try{fs.unlinkSync(path.join(R,PAGE))}catch(e){}});
    ok("accident (Emperor): a month of sign, then it comes",a&&!!(S.mort.empDue||S.mort.empWhy),`pending ${a} due ${S.mort.empDue||S.mort.empWhy} accW ${JSON.stringify(S.emp.accW)} empDead ${S.empDead} alive ${S.emp.alive}`);BAL.mort.sign.npcP=50;quiet()}
   /* ---------- Q3: «Sắp kiệt sức» ---------- */
   {fresh();S.kiet=null;S.suc=12;kietDue();const c=card("kiet");ok("kiệt sức: card at Sức ≤ warn",c&&c.must===1,c&&c.t);
-   const o=c?c.opts:[];ok("kiệt sức: ≤ 3 tiers (4 roads, bạc pair) + Để sau",o.length===5&&o[4].n==="Để sau",o.map(x=>x.n).join(" | "));
+   const o=c?c.opts:[];ok("kiệt sức: ONE flat set NHẸ · VỪA · NẶNG (4 roads, the bạc pair = ONE VỪA button) + Để sau",o.length===4&&o[3].n==="Để sau",o.map(x=>x.n).join(" | "));
    const B=BAL.kiet.road;ok("kiệt sức VỪA pair: same odds and gain",B.bac.p===B.sl.p&&B.bac.w.suc===B.sl.w.suc);ok("kiệt sức: gain rises NHẸ<VỪA<NẶNG",B.nhe.w.suc<B.bac.w.suc&&B.bac.w.suc<B.nang.w.suc);
    ok("kiệt sức: every road gains on failure (law 3)",["nhe","bac","sl","nang"].every(k=>B[k].fw&&B[k].fw.suc>0));
-   ok("kiệt sức: odds words, no %",o.slice(0,4).every(x=>W.some(w=>x.j67.includes(w)))&&!/%/.test(strip(c&&c.h)+o.map(x=>x.j67).join("")),o.map(x=>strip(x.j67)).join(" || "));
-   quiet();kietDue();ok("kiệt sức: once per fall",!card("kiet"));const s0=S.suc;roll=()=>true;try{c&&c.opts[3].go()}finally{roll=r0}ok("kiệt sức NẶNG road: Sức up",S.suc>s0,s0+"→"+S.suc);
+   ok("kiệt sức: odds words, no %",o.slice(0,3).every(x=>W.some(w=>x.j67.includes(w)))&&!/%/.test(strip(c&&c.h)+o.map(x=>x.j67||"").join("")),o.map(x=>strip(x.j67||"")).join(" || "));
+   quiet();kietDue();ok("kiệt sức: once per fall",!card("kiet"));const s0=S.suc;roll=()=>true;try{c&&c.opts[2].go()}finally{roll=r0}ok("kiệt sức NẶNG road: Sức up",S.suc>s0,s0+"→"+S.suc);
    S.suc=50;kietDue();S.suc=10;kietDue();ok("kiệt sức: again after climbing above reset",!!card("kiet"));quiet()}
   /* real paths: j14 lãnh cung cold (her + an NPC), j3 endTurn */
   {fresh();S.kiet=null;S.out=true;S.th=0;S.thDead=true;S.month=12;S.suc=3;const rr=roll;roll=p=>p===25||p===10||p===30?false:rr(p);try{coldMonth()}finally{roll=rr}

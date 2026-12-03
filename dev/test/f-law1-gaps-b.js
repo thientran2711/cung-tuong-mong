@@ -42,17 +42,17 @@ const {chromium}=require('playwright');const path=require('path');
    const pz4=(setup)=>{v.pz=null;pzGive(v,2,"thu",w);v.inv=(v.inv||[]).filter(e=>e.k!=="giaidoc");setup(v);const inv0=(v.inv||[]).filter(e=>e.k==="giaidoc").length,b0=v.bac,s0=v.suc,u0=v.pz.until;const k=pzNpcCure(v);
      return{road:k,bac:v.bac-b0,suc:v.suc-s0,giaidocUsed:inv0-(v.inv||[]).filter(e=>e.k==="giaidoc").length,cleared:!v.pz,tuanOff:v.pz?u0-v.pz.until:null}};
    const y0=o=>{o.arts=Object.assign({},o.arts||{},{y:0})};
-   out.pzRoads={item:pz4(p=>{y0(p);p.bac=500;p.suc=80;invAdd(p,{k:"giaidoc"})}),bac:pz4(p=>{y0(p);p.bac=500;p.suc=80}),suc:pz4(p=>{y0(p);p.bac=0;p.suc=80}),
+   out.pzRoads={item:pz4(p=>{y0(p);p.bac=500;p.suc=80;invAdd(p,{k:"giaidoc"})})/* F-LAW2-FAM2: the NẶNG pick (pzNang) uses the antidote she owns first, even when rich */,bac:pz4(p=>{y0(p);p.bac=500;p.suc=80}),suc:pz4(p=>{y0(p);p.bac=0;p.suc=80}),
     skilled:pz4(p=>{p.arts=Object.assign({},p.arts||{},{y:yCareT()});p.bac=500;p.suc=80}),brew:pz4(p=>{y0(p);p.bac=0;p.suc=BAL.fcond.xinSuc-1}),none:pz4(p=>{y0(p);p.bac=0;p.suc=BAL.fcond.selfSuc-1})};
    const P=out.pzRoads;if(P.item.road!=="item"||P.item.giaidocUsed!==1||!P.item.cleared)out.f.push('pz item road '+JSON.stringify(P.item));
    if(P.bac.road!=="doc"||P.bac.bac!==-FXF.docMed)out.f.push('pz bạc road '+JSON.stringify(P.bac));if(P.suc.road!=="xin"||P.suc.suc!==-BAL.fcond.xinSuc)out.f.push('pz Sức road '+JSON.stringify(P.suc));
-   if(P.skilled.road!=="self")out.f.push('pz skilled road '+JSON.stringify(P.skilled));if(P.brew.road!=="self"||P.brew.suc!==-BAL.fcond.selfSuc)out.f.push('pz brew '+JSON.stringify(P.brew));if(P.none.road!==null)out.f.push('pz none '+JSON.stringify(P.none));
+   if(P.skilled.road!=="doc")out.f.push('pz skilled road '+JSON.stringify(P.skilled));/* F-LAW2-CURE: the NPC takes the heaviest tier it can pay (pzNang), never brew-first (F-RV17 advisory 2) */if(P.brew.road!=="self"||P.brew.suc!==-BAL.fcond.selfSuc)out.f.push('pz brew '+JSON.stringify(P.brew));if(P.none.road!==null)out.f.push('pz none '+JSON.stringify(P.none));
    /* her card prices = the table; brew odds her = NPC (same Y thuật) and the NPC's real success rate */
    {S.pz=null;pzGive(S,2,"thu",w);const d=PEND.pzcard({});const O=(d&&d.o)||[];const g=re=>O.find(o=>re.test(o.n));out.herCard=O.map(o=>o.n);
     const self=g(/Tự sắc/);out.brewOdds={her:pzSelfO(S),npc:pzSelfO(v)};S.arts=Object.assign({},S.arts||{},{y:0});v.arts=Object.assign({},v.arts||{},{y:0});if(pzSelfO(S)!==pzSelfO(v))out.f.push('brew odds differ');
     let ok=0;for(let i=0;i<N;i++){v.pz=null;pzGive(v,2,"thu",w);v.bac=0;v.suc=BAL.fcond.xinSuc-1;const u0=v.pz.until;pzNpcCure(v);if(v.pz&&v.pz.until<u0)ok++}out.brewNpcRate=+(ok/N).toFixed(3);out.brewOddsTop=BAL.odb.jface.selfO;
     if(Math.abs(ok/N-pzSelfO(v)/100)>.06)out.f.push('npc brew rate '+ok/N+' vs odds '+pzSelfO(v));
-    if(!O.length||O.length<4)out.f.push('her pzcard missing '+JSON.stringify(out.herCard));S.pz=null;v.pz=null}
+    if(O.length!==3)out.f.push('her pzcard not one flat set of 3 '+JSON.stringify(out.herCard));/* F-LAW2-CURE: NHẸ · VỪA · NẶNG */S.pz=null;v.pz=null}
    /* gap 4b: wound roads */
    const sc4=(setup,cure)=>{v.scar=null;scar70(v,2,w,"phan");v.inv=(v.inv||[]).filter(e=>e.k!=="ngocdungcao");setup(v);const n0=(v.inv||[]).filter(e=>e.k==="ngocdungcao").length,b0=v.bac,s0=v.suc,th0=v.th||0,pg0=v.scar.pg;
      const k=cure?scarNpcCure(v):scarNpcTr(v);return{road:k,bac:v.bac-b0,suc:v.suc-s0,th:(v.th||0)-th0,ndcUsed:n0-(v.inv||[]).filter(e=>e.k==="ngocdungcao").length,cure:v.scar.cure,tr:v.scar.tr,pg:v.scar.pg-pg0}};
