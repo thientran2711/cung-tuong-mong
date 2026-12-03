@@ -188,3 +188,30 @@ Earlier family list (F-LAW2-CURE scan: j8 pillow two VỪA, jsign kiet, j13 illC
 
 ## Commits
 4fab0668 (code + test; site index.html/sw.js rebuilt by build_site.sh) on 69fefe0d.
+
+# F-LAW2-CHAIN — law 2 NO MULTI-STEP CHAINS (worker F-LAW2-FAM3-2 session_01UV1Szm6e4pPvrAKPhaYK7W, F c7 order 01:52Z)
+START_CTX (this session) ~4 % → ~43 % now = at the rollover line (START + 40 %): this unit is pushed + reported; NO further unit in this session — F opens a successor.
+PRIORITY #1 CHECK per item (CLAIMS + FOREMAN_*_STATUS + git grep): night flow (j8 night2 / night1 / vnight / empnight) = E2 (MAIN 216, E2-NIGHT-FLOW; D story-spine seats in it) · jpma person mini-game acts = FOREMAN E (#13, reports/person-minigame-acts.md) · jge grand endings = FOREMAN E (K-GE requests, E2-N22) · jkc pre-palace story = E2 (sign-off f-onecore-3) · jts gifts (tsmend/tsgift) = no live claim (D-PS-gift only checked play-stoppers 28/11) → done here · giftpick «Gửi quà mừng» = F's own F-GIFTPICK (28/11, CLAIMS still RUNNING, stale) · jamove giftto = ACT-MOVE-2 (MAIN 168 worker, E2-N17 touched it) · jpoison pgpick = main poison-gift (D-GIFTIN touched liking only). VL → BAL: ALREADY DONE by F-ONECORE-3 (BAL.tbl.VL + alias, f-onecore-3-r2 9dba7f22); F-ONECORE-4 confirmed (01:52Z) → nothing done here (no second key).
+KIT CHECK: no kit part touched.
+
+## Done (review/f-law2-chain 9167c81b on review/f-law2-fam3 4fab0668)
+«Biếu quà làm lành» (jts): before = door → PEND.tsgift (Lễ bạc / Tác phẩm tự tay làm / Đồ trong rương) → PEND.tsgiftpick (the piece) = THREE levels (both from «Làm lành với <người>» PEND.tsmend and from the D19 act card tsOptGifts).
+Now ONE tap: tsGiftPick(a, L) — the cheapest piece that is enough in the receiver's eyes and worth ≤ the bạc share, else the bạc share, else the cheapest enough piece (none → the bạc face, locked with its need). The face names the road: «Tốn: <món> −1 (bán được N bạc; nàng coi như N bạc), 2 khắc» or «Tốn: Bạc 12»; Được = what eases; the result log names the piece / the bạc (tsGiftPieceGo / tsGiftBacGo, unchanged). tsNpcGift uses the SAME tsGiftPick (law 1; its «piece sent back → try bạc» stays). PEND.tsgift / tsgiftpick stay as builders only for a card held in an old save and the existing pick-grid tests; nothing opens them now.
+
+## Tests (HEAD 9167c81b)
+- NEW dev/test/f-law2-chain.js PASS: 5 states (rich ± items, poor + items, broke, share + items): face road = tsGiftPick; the NPC giver in the same purse/chest really gives its own tsGiftPick (instrumented tsNpcGift); both roads real faces (piece, bạc, + locked); real taps: bạc −12 = face and log «Mất: 12 bạc»; piece → bạc 0, log names the piece; no 2nd card; mutant (old opener → tsgift) caught.
+- d19-gift PASS · gift-return-scan PASS · f-law2-fam3 / fam2 / cure PASS · npc-purpose-scan PASS (419) · one-core-bind PASS · f-odds-typed PASS.
+- Shots (looked at) Fold 755×1000 + iPad 1180×820 «Làm lành»: the gift card reads «Tốn Trâm bạc ngọc lan −1 (bán được 12 bạc · nàng ta coi như 12 bạc), 2 khắc» (poor + item) / «Tốn Bạc 12 · Được … bớt ghen 8 · bớt oán 5» (rich).
+- quickcheck (CTM_LIVE_REF=origin/main bc4a38e4, HEAD 9167c81b, --runs 5): QUICKCHECK PASS · open 2457 ms · old save ok · perf median new/live render 276/246, tab 495/482, buổi 3305/2504, tasks>200 39/40 · CORE GATES PASS (one-core-guard, rules-one-source, kit-conform, coop-one-world both seeds merged = host, hooks 18).
+
+## FOR F (not fixed here) — fold proposals per item
+1. FOR FOREMAN E2: j8.js:533 night2 «Thì thầm bên gối · nặng» (also prep / nfsum jnf.js:178 / ctnsum jctn.js:82) → night2 again with a person list. Fold: the whisper target = the person her goal names (the open mission's member / the rival she hates most / the kin she favours, the same chooser an NPC's pillow talk uses), face «Thì thầm cho <người>»; result names it. Night progressions j8.js:414/475, jvisit.js:63/83 (night1 / vnight / empnight → night2) = scene order of the core night, likely allowed — E2 to judge.
+2. FOR FOREMAN E: jpma.js:171 pmPick (one row per art) → PEND.pmStake (Bạc / item / Danh stake). Fold: the stake = the kind she can best afford by purse (bạc when it stays under BAL.ev3.purseCap, else the item of value V she least needs, else Danh), shown on the art face; NPC challenges use the same picker.
+3. FOR FOREMAN E: jge.js:88 branch → ge2 «Hồi kết nhánh»: the branch choice then its ending card — check whether ge2 is a 2nd choice (fold the ending pick into the branch tap by her stats) or a result card.
+4. FOR FOREMAN E2: jkc3a.js:129 → kcE «Thái hậu triệu», jkc3b.js:72 → kcE «Cha định hôn»; jnotefix.js:82 «Quỳ nghe tin dữ» → empSeq — story follow-ups (an event after a choice), likely allowed.
+5. FOR F (gift picker family, no live owner; F-GIFTPICK was F's): jts.js:372 Lễ tấn phong «Gửi quà mừng» → giftpick (also a look-alike of «Gửi lễ mừng» on the same 4-button card: merge into ONE «Gửi lễ mừng» whose road = the chest piece the host likes best that is worth ≥ the 15-bạc gift, else 15 bạc; NPC guests already give a real piece via rcvGiftIn) · jamove.js:53 «Dâng lễ vật» → giftto (pick the piece the Emperor / Thái hậu values most that she can spare) · jpoison.js:109 «Bỏ độc vào…» → pgpick (the food gift she owns for the target, poison she owns). All three sit on the shared kit gift picker (jgift / jgpick / jptime errands / jkring rings); one unit should fold the family with one shared «best piece for <receiver>» chooser (giftVal + econPrice), NPC same.
+6. Same card, law 2 (seen in the shots): «Làm lành với <người>» PEND.tsmend shows 4 untiered buttons (Tạ lỗi · Nhún nhường · Thỉnh an · Biếu quà làm lành) → one flat set of ≤3 needed (Tạ lỗi / Nhún nhường = one result kind «bớt oán» → merge, the ev3 way).
+7. Advisory carried from §F-LAW2-FAM3-2: the kit drops the typed numbers on vlget («Hoàng hậu với ta −», «Danh −−») — VL is now BAL.tbl.VL, so the drop is the text form, not the table; the kit's number reader should be checked for «-${n}» after a name (B kit keeper).
+
+## Commits
+9167c81b (code + test; site index.html / sw.js rebuilt) on 4fab0668.
