@@ -857,3 +857,63 @@ ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217)
 - Every takeover prompt you write MUST copy these three lines verbatim. Workers roll over too (owner 16/11 08:22Z s14, option 1): at START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), ceiling 60 %; a worker may finish if only push + report remain; it writes its handover in its report file and tells its coordinator, and the COORDINATOR opens the successor (never the worker).
 LINEAGE (owner 17/11, every foreman and main): your first STATUS/HANDOVER line states "depth <get_session lineage.depth>"; open workers as your children; ALWAYS roll over by opening your own child (create_session) at EVERY depth the system allows, up to the limit (8) — never stop early; ONLY when create_session is refused (limit reached or any error) write the handover — write the handover + a FOR MAIN line so the owner opens a ROOT from claude.ai. Every takeover prompt copies this line. (As a WORKER: you do not open your own child; write the handover in your report and tell Foreman B.)
 FOR MAIN: keeper 27 is at depth 8 (limit) and Foreman B c8 is depth 8 too → keeper 28 must be opened by the B standby / MAIN (a ROOT or a lower-depth seat).
+
+## KEEPER 28 (session_01N1tNP69339GDBMs69hBAjL, depth 1) — 03/12 ~16:40Z — KIT SIZE GUARD + first signature
+PRIORITY #1 CHECK: OD L2984-L2985 (the order) | ledger 0 | claims 8 | main: no size guard (kit-std-scan / end-fit-scan measure other things) | review/*: end-fit-scan.js + lib/pend-open.js only on review/lb1-train-3 (reused) | archive 1.
+KIT CHECK: reuses KIT_SIZE (jksize), KIT_FIG.kid, kitFigBody/kitFigTop (the kit's own body measure), kit-conform.js + kit-focus-fig.js (case drivers, UNCHANGED).
+
+### (1) review/kit-size-guard 7513bf73 (FF of LIVE 8424b65f, test-only, 0 build change)
+- dev/test/kit-size-guard.js + lib/ksg-measure.js / ksg-preload.js / ksg-static.js; quickcheck CORE hook dev/tools/quickcheck.d/97-kit-size-guard.sh (G4); baseline dev/test/kit-size-baseline.json; README line.
+- Fold 755x1000 + iPad 1180x820 side by side; drivers reused through `node -r lib/ksg-preload.js` (measure right before the driver's own frame check / before each focus shot). Runtime ≈ 4 min (Fold 141+22 s, iPad 215+17 s in parallel) < 600 s hook watchdog.
+- measured = drawn picture box × (feet − head top) of the file; expected = KIT_SIZE.fig[tier].h × KIT_FIG.kid(age), tier = KIT_SIZE.lay[data-lay].fig (size frames), L3 (person dialog). A frame kind with NO KIT_SIZE tier = FAIL «no KIT_SIZE tier». Same frame: body/kid spread > 2 px = FAIL. Static: any typed px/vh/%/em on a figure part outside KIT_SIZE = FAIL.
+- Gate: FAIL when a FAIL group / typed size / two-scale kind is NOT in the frozen LIVE baseline (keys normalised to 5 px steps), or 0 figures measured. KSG_STRICT=1 = every FAIL fails. Unmeasured pictures listed, never hidden.
+- MUTANT CHECK: KSG_MUTANT=1 (typed `.kszfig>.kszfs>img,.kfoc-fig{height:150px!important}` injected in the page + a typed CSS file in the static input) → **RED**: «KIT SIZE GUARD FAIL · 5 FAIL group(s) not in the LIVE baseline · 1 typed figure size(s) not in the LIVE baseline» rc 1. ✔
+- Coverage note: LIVE's own kit-conform has no player clear (main-life PEND «MISSING»); the LIVE table below was run with the train-3 test kit (kit-conform + lib/pend-open, kit ≠ sha as quickcheck does) on the LIVE build: main-life PEND shown 54/53, servant 25/25.
+
+### LIVE 8424b65f own table (pre-existing faults, ALL frozen in the baseline — nothing hidden)
+| frame kind | device | tier | frame size | expected | measured (min–max, n) | verdict | cases (first) |
+|---|---|---|---|---|---|---|---|
+| dlg.kpsc.kipdlg | 1180x820 | XL3 | XL | 393 | 117.9 (11) | FAIL shrunk (LIVE baseline) | PEND:taintpick, PEND:vlcraft, PEND:runner, PEND:tsgiftpick, PEND:vnight, PEND:selxD +5 |
+| dlg.kpsc.kpanel | 755x1000 | NL3 | NL | 206 | 61.8 (1) | FAIL shrunk (LIVE baseline) | PEND:pmLad |
+| focus (kitFocus) | 1180x820 | — |  | — | 412.4 (1) | FAIL no KIT_SIZE tier (LIVE baseline) | shot:focus-1180x820-0 |
+| focus (kitFocus) | 755x1000 | — |  | — | 541.4 (1) | FAIL no KIT_SIZE tier (LIVE baseline) | shot:focus-755x1000-0 |
+| kitStage (.kstage) | 1180x820 | — | XL | — | 507.2–515.9 (4) | FAIL no KIT_SIZE tier (LIVE baseline) | PEND:thbirthday, SRV:thbirthday |
+| kitStage (.kstage) | 755x1000 | — | NL | — | 646.7–663.2 (6) | FAIL no KIT_SIZE tier (LIVE baseline) | PEND:adStroll, PEND:cmTt, PEND:cmTd |
+| ring (kitRing) | 1180x820 | — |  | — | 191–398.6 (98) | FAIL no KIT_SIZE tier (LIVE baseline) | PEND:evpick, PEND:itarget, PEND:plantsv, SRV:evpick, SRV:itarget, SRV:plantsv |
+| ring (kitRing) | 755x1000 | — |  | — | 242.5–508 (98) | FAIL no KIT_SIZE tier (LIVE baseline) | PEND:evpick, PEND:itarget, PEND:plantsv, SRV:evpick, SRV:itarget, SRV:plantsv |
+| size frame (.kszf) | 1180x820 | XL3 | XL | 393 | 117.9 (1) | FAIL shrunk (LIVE baseline) | PEND:night1 |
+| size frame (.kszf) | 755x1000 | XL3 | XL | 393 | 117.9 (10) | FAIL shrunk (LIVE baseline) | PEND:j7c, PEND:night1, PEND:plantpick, PEND:tshelp, PEND:tsgiftpick, PEND:vnight +4 |
+Two scales in one frame (LIVE): kitStage speaker vs her — Fold adStroll 16.5 px (emperor 646.7 / consort 663.2), cmTt/cmTd 5.5 px; iPad thbirthday 8.7 / 5.5 px.
+Static typed figure sizes (LIVE, 6): j79.js:777 .kgfig min-height 240px · j79.js:1295 img.kidfig2 width 42vw · j79.js:1303 img.kidfig2 width 100vw · jpromo.js:135 .kprev-fig min-height 180px · jtoil.js:1118 .kdpk-fig min-height min(420px,…) · jtoil.js:1123 .kdpk-fig img max-height calc(min(…,460px)…).
+ROOT CAUSE of the LIVE XL «117.9» rows (seen: night1 Fold, emperor ~1/3 size in an XL frame, shot img/_review/kit-size-guard/live-fold-night1-XL.png): jksize kszFeetFit reads `parseFloat(getComputedStyle(dlg).maxHeight)` = "100%" → cap 100 px → shrink floor .3 (393×.3 = 117.9); kszFigFill3 then keeps cap 100 and never grows it. Fix belongs to the kit keeper line (one place, jksize).
+
+### (2) SIZE FAIL e84649575b2 (review/lb1-train-3 = 81+85+83 on LIVE 8424b65f)
+| frame kind | device | tier | frame size | expected | measured (min–max, n) | verdict | cases (first) |
+|---|---|---|---|---|---|---|---|
+| dlg.kpsc.kesdlg | 1180x820 | — | L | — | 384.5 (1) | FAIL no KIT_SIZE tier **NEW** | PEND:shop |
+| dlg.kpsc.kpanel | 1180x820 | XL3 | XL | 393 | 453.6 (1) | FAIL grown **NEW** | PEND:pmLad |
+| focus (kitFocus) | 1180x820 | — |  | — | 414.1 (1) | FAIL no KIT_SIZE tier (LIVE baseline) | shot:focus-1180x820-0 |
+| focus (kitFocus) | 755x1000 | — |  | — | 540.3 (1) | FAIL no KIT_SIZE tier (LIVE baseline) | shot:focus-755x1000-0 |
+| kitStage (.kstage) | 1180x820 | — | XL | — | 506.1–519.1 (8) | FAIL no KIT_SIZE tier (LIVE baseline) | PEND:adStroll, PEND:cmTt, PEND:cmTd, SRV:thbirthday |
+| kitStage (.kstage) | 755x1000 | — | NL | — | 657.7–659.1 (4) | FAIL no KIT_SIZE tier (LIVE baseline) | PEND:cmTt, PEND:cmTd |
+| ring (kitRing) | 1180x820 | — |  | — | 191.4–415.3 (98) | FAIL no KIT_SIZE tier (LIVE baseline) | PEND:evpick, PEND:itarget, PEND:plantsv, SRV:evpick, SRV:itarget, SRV:plantsv |
+| ring (kitRing) | 755x1000 | — |  | — | 240.4–508 (98) | FAIL no KIT_SIZE tier (LIVE baseline) | PEND:evpick, PEND:itarget, PEND:plantsv, SRV:evpick, SRV:itarget, SRV:plantsv |
+| size frame (.kszf) | 1180x820 | L3 | L | 351 | 470.4 (2) | FAIL grown **NEW** | PEND:night1, SRV:night1 |
+| size frame (.kszf) | 1180x820 | XL3 | XL | 393 | 442.1 (3) | FAIL grown **NEW** | PEND:vlcraft, PEND:vlnvp, PEND:vlout |
+| size frame (.kszf) | 755x1000 | L3 | L | 351 | 612.7 (2) | FAIL grown **NEW** | info, PEND:selxD |
+| size frame (.kszf) | 755x1000 | L3 | L | 351 | 629.5 (1) | FAIL grown **NEW** | SRV:night1 |
+| size frame (.kszf) | 755x1000 | XL3 | XL | 393 | 612.7 (1) | FAIL grown **NEW** | PEND:j7c |
+| size frame (.kszf) | 755x1000 | XL3 | XL | 393 | 601.2 (3) | FAIL grown **NEW** | PEND:vlcraft, PEND:vlnvp, PEND:tsmend |
+| size frame (.kszf) | 1180x820 | M3 | M | 284 | 284 (8) | PASS | PEND:giftpick, PEND:taintpick, PEND:runner, PEND:tsgiftpick, PEND:vnight, SRV:giftpick +2 |
+| size frame (.kszf) | 755x1000 | M3 | M | 284 | 284 (6) | PASS | PEND:plantpick, PEND:tsgiftpick, PEND:vnight, SRV:giftpick, SRV:plantpick, SRV:shop |
+- NEW vs LIVE: every L / XL size frame now GROWS the figure (KIT 56.17 fill works again) to the room the cap leaves: Fold L 601.2 / 612.7 / 629.5, XL 601.2 / 612.7; iPad L 470.4, XL 442.1 / 453.6 — vs KIT_SIZE L3 351 / XL3 393, and NOT even one size per tier per device (601 vs 613 vs 630 on Fold). M frames 284 = PASS. Looked at the shots: same Fold, tshelp (L, Tú nữ 601) and night1 (L, Hoàng thượng 629.5) next to shop (M, 284) — img/_review/kit-size-guard/t3-fold-L-vs-M.png: «cùng là một cái khung mà người thì cao, người thì thấp» still true.
+- Better than LIVE (no more 1/3-size figure) but by the owner's rule L2985 it cannot land: SIZE FAIL.
+- Aside (not size): kit-focus-fig Fold on train-3: «fig0: real tap on an action button hits DIV.kscn-veil» (LIVE ok) — one run; for QC/RV to re-check (veil = unit 84 area).
+
+### CANON QUESTION for MAIN (law 16 — I change no rule): two kit rules disagree with L2985 «equal the KIT_SIZE value for its tier»
+(a) KIT 56.17 / OD 21/11 ~03:54Z #47: L/XL frames GROW the figure to fill the frame room (device-dependent, not a KIT_SIZE number). Keep fill (then the fill size must be ONE number per tier per device and enter KIT_SIZE) or drop fill (figure = KIT_SIZE tier, frame follows)?
+(b) Stage families have NO KIT_SIZE tier: kitStage (KIT_STAGE.fig room share, Fold ~650 / iPad ~510), person focus (copies the room stage 1:1 per OD L2466), people ring (depth scale 191–508). Give them KIT_SIZE tiers (e.g. STAGE) or rule them outside the guard?
+Until MAIN rules, the guard reports them as FAIL rows, frozen for LIVE.
+
+### Next (queue)
+84 veil-keep, 80, 82 restacks: waiting for their shas from LB-1 (session_01N1tNP6VmxsKFvgvw4UcDCK). Command per unit: `KSG_BUILD=<wt>/dev/build node dev/test/kit-size-guard.js <url> <out>` with the guard from review/kit-size-guard (or quickcheck once hook 97 lands). Then keeper backlog r29.
