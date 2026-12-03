@@ -1395,3 +1395,4 @@ E2-NIGHT-SUBLINK session id = session_01DgYSWovp54iMfJa2zi3dbB (opus, Foreman E2
 E2-END-REVEAL (wire K-END-REVEAL to every ending via BAL.endc.dir; owner LOOK OK 03/12 ~03:05Z) | review/e2-end-reveal (base review/kit-end-reveal-rv16b 104cfe09 + LIVE) | (opening, opus, Foreman E2 ROOT child 3) | RUNNING | 03/12 04:05Z
 E2-END-REVEAL session id = session_01DgYSWnFEY4BkkPeNKoqxSt (opus, Foreman E2 ROOT child 3) | review/e2-end-reveal | RUNNING | 03/12 04:01Z
 F-RV19 review f-law2-gift | review/f-law2-gift-rv | session_01UV1Szgg3N5gtznm8PBYf4h | RUNNING | 03/12 04:25Z (FOREMAN F ROOT 11)
+FOREMAN F = session_01UV1SziCWx4fJkmaWkrL3wG (ROOT 11 child 1, depth 1; ROOT 11 stops) | RUNNING | 03/12 04:28Z
