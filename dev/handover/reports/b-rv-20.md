@@ -36,3 +36,13 @@ On the build: coop-court-gen 7/7 · worker tests chat / merge / seat / stale / t
 Perf: player bytes moved with LIVE → no perf carry; perf is the lander's line (QC) on a98f9b96. Land step unchanged: Worker auto-deploy (coop-worker.yml watch).
 ### VERDICT: ★ CARRY PASS lb1-cpn-a98 0fa8136dcd6.
 
+## CARRY CHECK 2–4 (~19:00Z) — restacks on LIVE a98f9b96 (player-byte move from c1d9d1bd); tool /home/user/wt/rv20out/carry.sh (FF · same file set · per-file sorted +/- delta md5 · removed · files shared with the LIVE move)
+| restack | from (reviewed) | FF | file set | delta md5 | removed | shared with LIVE move |
+|---|---|---|---|---|---|---|
+| lb1-105-a98 2f8b9145fc4 (unit 85) | lb1-105 dc42a23dfff (CC RV-19) | ✔ | same 15 | 0 differ | 0 | none |
+| lb1-100-a98 83fabe82197 (unit 84) | lb1-100 371c010c9a6 (CC6 RV-19) | ✔ | same 6 | 0 differ | 0 | none |
+| lb1-104-a98 d934c8d75a8 (unit 83) | lb1-104 8d806d7a750 (CC7 RV-19) | ✔ | same 29 | 0 differ | 0 | none |
+No source file shared → the unit's code meets the same LIVE code it was reviewed on, apart from the moved files it does not touch. Perf: no carry across the player-byte move (lander's line on a98f9b96).
+### VERDICT: ★ CARRY PASS lb1-105-a98 2f8b9145fc4 · ★ CARRY PASS lb1-100-a98 83fabe82197 · ★ CARRY PASS lb1-104-a98 d934c8d75a8.
+Pending: lb1-82r8-a98 99295cb2ff0 (same 98 files, 0 differ, removed kit-wear-row.js as before; SHARES j3.js + jpet.js with the LIVE move → unit scans on the build next) · cqp-a98 6af3f027c6d (clean, e2e A/B running) · guard r3 0e634f32 / r3-a98 fae320fe818 (same delta + rebuilt index/sw).
+
