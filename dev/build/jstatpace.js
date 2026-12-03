@@ -41,8 +41,12 @@ function spAdd(p,k,n,tgt){if(!p)return 0;if(!n||(n<0&&!SP_SIGN[k])){p[k]=(p[k]||
  if(k==="rel")p[k]=cl(p[k],-100,100);else if(k==="oan")p[k]=cl(p[k],0,100);else if(typeof statSet==="function")statSet(p,k,p[k]);return p[k]}
 /* what a rise of n would REALLY add now (no carry change) — every preview that prints a rise reads this, so the button and the result chip
    say the same number (law 4): her own stats (k = sung / danh / duc / th / hh), or a person's thiện cảm / oán toward her (who = that person) */
-function spSee(k,n,who){try{if(!n)return n;if(k==="hh")return hhSee(n);if(k==="th"&&typeof cmMul==="function"){n=cmMul("th",n);if(!n)return n}/* EV-FACE-RESCAN-2: apply's mood step (jcmood) first */if(typeof BAL!=="object"||!BAL.stp||!BAL.stp.on)return n;if(k==="rel"||k==="oan"){const x=who&&who!==S?who:null;
+function spSee(k,n,who,own,noFold){try{if(!n)return n;if(k==="hh")return hhSee(n);if((k==="oan"&&n>0||k==="rel"&&n<0)&&!noFold&&who&&who!==S&&typeof opSee==="function"&&opOn()){/* D-FACE-PACE (law 4): the live order — opUp / opDn (incident fold, daily cap), then spG */n=k==="oan"?opSee(who,S,n,"opz",BAL.oanPace,own?1:0):-opSee(who,S,-n,"opa",BAL.oanPace.ghet,0);if(!n)return 0}if(k==="th"&&typeof cmMul==="function"){n=cmMul("th",n);if(!n)return n}/* EV-FACE-RESCAN-2: apply's mood step (jcmood) first */if(typeof BAL!=="object"||!BAL.stp||!BAL.stp.on)return n;if(k==="rel"||k==="oan"){const x=who&&who!==S?who:null;
   return spG(k,x,x?(x[k]||0):0,n,spRk(S),k+":me",1)}return spG(k,S,S[k],n,spRk(S),k,1)}catch(e){return n}}
+/* D-FACE-PACE (law 3): a paced gain piece of a face. spPart: «<pre><lab> +N» with the REAL paced N, or "" when it lands 0 (a 0 piece is no gain);
+   spGainOr: the same, but when it lands 0 it names the cap (VANPHONG «đã tới mức, không thêm») — for a face whose only gain it is */
+function spPart(lab,k,n,who,pre){let v=n;try{v=spSee(k,n,who)}catch(e){}v=Math.round(+v||0);return v?`${pre||""}${lab} ${balSg(v)}`:""}
+function spGainOr(lab,k,n,who){return spPart(lab,k,n,who)||`${lab} đã tới mức, không thêm`}
 /* PVQUY-POST-2 (law 4; MAIN 189 ruling: a display job must not change results): the dry run of LIVE's apply({hh:n}) — apply paces the rise
    (spG, her own carry), then S.hh's setter (j24 hhSet) hands that paced number to affAdd(Empress, her), which runs its own chain (traits,
    titles, feelings, mood, pace). No live Empress bond (no accessor) → apply's pace alone is the change. Writes nothing. */
