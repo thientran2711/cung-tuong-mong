@@ -3218,7 +3218,7 @@
 "status": "PARTIAL",
 "group": "G2",
 "event": "NPC frames; plants contraband; veil buy/craft/ask/gift; workshop piece",
-"done": "npwPick([1,0],i=>i?(bac-VL.mat[1])/W.bacDiv:W.plain)"
+"done": "npwPick([\"buy\",\"craft\",\"ask\"],h=>h===\"buy\"", "note": "F-LAW2-FAM3: the material is her own pick vlMatPick (law 1); the NPC's purpose is the way (npwPick buy/craft/ask)"
 },
 {
 "f": "jveil.js",
@@ -3226,7 +3226,7 @@
 "status": "PARTIAL",
 "group": "G2",
 "event": "NPC frames; plants contraband; veil buy/craft/ask/gift; workshop piece",
-"done": "const g=npwPick(G,g=>g.o)"
+"done": "how=npwPick([\"buy\",\"craft\",\"ask\"],h=>", "note": "F-LAW2-FAM3: the giver is her own pick vlAskRoad (law 1); the NPC's purpose weighs the ask way by the best giver odds (npwPick)"
 },
 {
 "f": "jveil.js",

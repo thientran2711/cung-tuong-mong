@@ -2102,7 +2102,7 @@ Object.assign(BAL.ag.why,{
  khAcc:{base:10,k:1},               /* jkh: false birth-date accuser: s = base + danger × scheme weight × k */
  tyPlot:{base:10,k:1},              /* jty: plotter / robber-hirer: s = base + danger × scheme weight × k (both tyPlot and tyRob) */
  tFrame:{mal:.5,host:.5,env:10,gap:.5},/* jtruth / jwd92b: framer s = malice × mal + hostility × host; target = env + Sủng gap × gap + hostility × host */
- vlGet:{buy:40,craft:30,lv:5,ask:10,askO:.5,bacDiv:10,plain:5,aff:.5},/* jveil: her way to a veil: buy (+ spare bạc / bacDiv), craft (+ lv × level), ask (+ best giver odds × askO); finer kind vs plain; friend gift s = liking × aff */
+ vlGet:{buy:40,craft:30,lv:5,ask:10,askO:.5,bacDiv:10,aff:.5,kimLv:1},/* jveil: her way to a veil: buy (+ spare bạc / bacDiv), craft (+ lv × level), ask (+ best giver odds × askO); the veil / material = her own pick (vlNvpPick / vlOutPick / vlMatPick, F-LAW2-FAM3); vlMatPick takes the finest material (kim tuyến) only from Thêu bậc kimLv (F-RV18, law 4); friend gift s = liking × aff */
  tdsMake:{base:10,lv:4,poor:30,sell:15,gift:10},/* jtds: workshop piece: s = base + art level × lv + sell (bạc < poor) + gift (has a friend) */
  rgErr:{trMin:5,base:10,need:20,fresh:20,tr:.2},/* jreign: the leader asks an errand only when her trust ≥ trMin; errand = base + need (live occasion) + fresh (not done) + trust × tr */
  j9:{oan0:40,ghen0:110,q0:30,q:1,c0:20,c:.5,none:30},/* j9: two NPCs in one place: quarrel = q0 + excess over (oán sum oan0, ghen sum ghen0) × q; chat = c0 + liking sum × c; pass by = none */
