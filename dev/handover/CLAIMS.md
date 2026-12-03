@@ -1407,3 +1407,4 @@ RV-E2-84 session id = session_01DgYSWnXkiAm5k4At9bXrkX (opus) | RUNNING | 03/12 
 FOREMAN E2 ROOT child 4 = session_01DgYSWkrVnn5ySqaAXyTKyL (depth 4) | FOREMAN_E_STATUS | RUNNING | 03/12 06:34Z · RV-E2-84 = session_01DgYSWnXkiAm5k4At9bXrkX
 E2-END-REVEAL-2 (opus fixer, RV-E2-84 FAIL law 3 epilogue line) | review/e2-end-reveal-2 from review/e2-end-reveal-rv-e2 c005ef6a | (opening, Foreman E2 ROOT child 4) | RUNNING | 03/12 07:24Z · RV-E2-84 session_01DgYSWnXkiAm5k4At9bXrkX DONE FAIL (archived)
 E2-END-REVEAL-2 = session_01DgYSWmgKP4GdyDrgVbY6fm | review/e2-end-reveal-2 | RUNNING | 03/12 07:25Z
+F-ONECORE-6 RANKS/BANDS → BAL.tbl | review/f-onecore-6 | session_01UV1SzjD6TgzMZv5VruEhTB | RUNNING | 03/12 07:46Z
