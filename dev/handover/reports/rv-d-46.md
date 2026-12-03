@@ -73,3 +73,48 @@ Diff = 47 dev/build js + 2 test files; 0 CSS / kit / layout; class / style token
 VANPHONG row 42 (range on a card) = «Sủng +3 đến +8», forbids «0..10»; row 64: a 0 is «không đổi (gì)». rgSay keeps the row-42 form with the row-64 zero word: «thiện cảm không đổi đến +4». No %, no typed odds. Note for the wording owner: the report says «VANPHONG has no range rule» — row 42 is that rule; the 0-end case could be added there.
 
 Scratch: /home/user/wt/rv46-scr (ab.js, probe.js, pure.js, miss.py, miss-rt.js, npc-rt.js, logs). No shots in git; no CDN review folder used.
+
+---
+# RV-D-46 delta — review/d-face-pace-3-r2 cc4ae454 (1da3249b + 2 commits, D-FACE-PACE-4) — **PASS cc4ae454**
+PRIORITY #1 CHECK: OD none new | main a98f9b96 (ls-remote 20:5xZ; a98f9b96 is an ancestor of cc4ae454 → fast-forward OK) | review/* d-face-pace-3 (superseded), d-face-pace-3-r2 (this) | claims: D-FACE-PACE-4 (FOREMAN_D_STATUS 20:15Z).
+KIT CHECK: text + logic only — reuses spPiece / affTxt / aoLz (j17) / the jcard ACT.x wrapper; 0 CSS / kit / size hunks (class/style tokens on all changed lines vs LIVE identical, 34 = 34); 250 added lines, 0 comments inside template literals (scan lexer, my run).
+
+## The 3 FAIL items + nits — all fixed (own harnesses)
+| item | 1da3249b | cc4ae454 |
+|---|---|---|
+| 1 NPC pieces on her pace | 6 sites, e.g. face «Danh -3», NPC real -10 | 32 sites through spPieceOf(target) (target's own spG peek + STATBD range; no target → raw as LIVE). Own probe npc2.js: 6 rivals × {danh 11 amounts, duc 3, sung 3} × NPC stat 0..100 (10 levels), fresh + week 17: **2400 rows; fresh 0 mismatch, week 17: 148 mismatch — all on NPCs holding a «tiếng xấu» reputation title (jdh addGains, see observation 1), pre-existing and the same for HER on LIVE**. spPieceOf peek pure: 0 RNG calls, save identical across every NPC × key × amount. |
+| 2 result lines previewed | 20 / 72 wrong | j3:188 / j55:61 / j92:447 / jgift:262 print `affTxt(spGot("danh",()=>apply/ap(…)))` = the measured before/after change (j55 only for a===S). Probe 72 rows: **0 wrong**. |
+| 3 typed-sign family | 22 lines missed | my miss.py (old classifier) on cc4ae454: the remaining typed-sign hits are all non-faces — kit demo page (jkitpage), status / condition rows (j70:643, jface:180, jfcond:69/107, jrash:52), help / rule text (j85:180, jlux:147, jbalcore rewrites of skill descriptions, jty:43 «trở lên»), result lines left to the «measure after» unit (jdh2:85/101, jnroadhp:55, jvisit:88, jty:117, jstory:137, jtruth:122), NPC (j17:90 «con nàng Tài», jtwoway:118, jemoact:361). Spot-read all of PACE_ALLOW: sane, no live card face hidden there. Runtime (her Danh 30 / Đức 100 / Sủng 30): j85 «Phát bạc» / j7:60 / j83:199 now print the landed number (law-3 probe below). |
+| nit clamp typed twice | spPiece typed 0..100 | spLim reads BAL.tbl.STATBD (the one bounds table; the added keys equal the [0,100] default its readers used → no behaviour change, A/B confirms) |
+| nit bribeGhen under rel | BAL.eff.j7.rel.bribeGhen | BAL.eff.j7.ghen.bribeTell = 10 (value unchanged) |
+HER faces, own probe (279 spPiece sites now; plain-BAL amounts danh 16 / duc 9 / sung 15 / tai 1 / sac 1) × her stat 0..100 (17 levels) × 3 ranks × fresh + week 17: **4284 rows, 0 mismatch**.
+
+## New item: 14 load-time pieces made lazy — PASS
+- Runtime lazy.js (target set as J78.cardV): AOUT.frame / kframe / pond / xx / vp / giahoa / tyrob and ACT.frame / spyk / tocao / petsteal x re-read after changing her Danh / Tâm cơ and the target's Danh / Đức: 12 of 13 faces change with the state (AOUT.spyk has no stat number of hers left — correct to stay).
+- Nothing reads them in a way the getter breaks: aoLz arrays index-read (actLine, j70 AO, jaudit def wraps `old[i]` lazily); the jcard cdFace wrapper still sits on the 4 new `get x()` (descriptor has its setter → a later plain write still works); the only plain `X.x=` writer (jshelf) touches ACT.xx / ACT.vp, which stay plain strings. placeHarms 6 × 4 rows render, 0 page errors.
+- J78.cardV is set (and restored) only in j70 AO / j78 / jaudit placeHarms / jsgame; elsewhere it is null → spPieceOf prints the raw amount = LIVE (never a stale person).
+
+## (a) live byte-same — PASS
+My ab.js, LIVE a98f9b96 vs cc4ae454, same 5 seeds × 300 rounds, random option picks, all faces forced:
+| seed | rounds | week | logged calls | apply-family | cards | faces | log equal | round hashes | RNG A / B | errors |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 300 | 137 | 17495 | 10392 | 428 | 1248 | yes | 300/300 | 125881 / 125881 | 0/0 |
+| 2 | 300 | 140 | 13758 | 9345 | 463 | 1317 | yes | 300/300 | 106222 / 106222 | 0/0 |
+| 3 | 246 | 246 | 15543 | 11448 | 97 | 192 | yes | 246/246 | 155598 / 155598 | 0/0 |
+| 4 | 300 | 141 | 14046 | 9366 | 456 | 1325 | yes | 300/300 | 116913 / 116913 | 0/0 |
+| 5 | 56 | 29 | 3678 | 1969 | 73 | 205 | yes | 56/56 | 28701 / 28701 | 0/0 |
+PASS byte-same (identical rows to the 1da3249b run → the r2 changes moved nothing live either).
+
+## Tests ×3 on cc4ae454 — PASS
+face-pace PASS ×3 · face-pace-3 PASS ×3 · face-pace-4 PASS ×3 · relshow-rt PASS ×3 · one-core-guard PASS ×3 · one-core-bind PASS ×3 · tell-face PASS ×3 · deed-duc-face PASS ×3 · face-pace-scan FAIL 0 ×3.
+
+## (f) perf — PASS (small, measured)
+- quickcheck.js --runs 5 (my A/B running alongside, equal load on both, as in round 1): open 3080 ms, old LIVE save loads + plays a buổi, 0 errors. Medians new/live: render 253/186, tab 622/643, tasks>200 ms 77/77, worst 5564/5636. Like with like (buổi runs closing 0 cards): new [2921,1304,3376,3094] median 3008 vs live [2167,1330,4281,1940] median 2054 — inside the gate (live + 1500). No relative gate failed; only the absolute ceilings, which LIVE also exceeds on this box.
+- Quiet-box microbench bench.js (iPad 1180x820, no throttle, 3 interleaved pairs): every ACT.x + AOUT face + placeHarms 6 × 4: live 2.6 / 3.0 / 2.8 ms, r2 6.4 / 3.0 / 4.4 ms; render(): live 4.4 / 4.4 / 4.8 ms, r2 11.2 / 6.5 / 6.5 ms → the lazy getters cost ≈ +2 ms per render unthrottled (≈ +8 ms at quickcheck's 4× CPU), far inside the gate (render +100 ms). Recorded so the perf owner can track it.
+- 0 page errors: lazy.js, npc probes, A/B (Fold 755x1000), quickcheck (Fold open + old save, iPad perf).
+
+## Observations (not FAIL; for the owners)
+1. **Pre-existing law-3 gap in the whole pace preview family (spSee → j1 fmt, spPiece, spPieceOf): jdh addGains is not previewed.** apply / ap run `addGains(p,o,…)` = dhB gear gain shares + jdh3 dhRepG reputation titles (a «tiếng xấu» danhLoss title makes a Danh loss ×1.5; a gain title adds a stochastic share via Math.random). Proof: HER with an NPC's title copied (rp_tham), Danh 50: face «Danh -10», real -15; «-6» → -9; «-3» → -5 — **identical on LIVE (fmt)**. So every card face in the game is off for a title holder; not caused by this unit. Suggested unit for the pace owner: preview the deterministic part of addGains in spSee / spPieceOf (danhLoss, dhB) and print the stochastic title share as a range («+3 đến +4»).
+2. Cards that print AOUT outside the 4 J78.cardV scopes show the raw amount for an NPC piece (as LIVE) — honest when no target is known; a later unit could pass the target there.
+3. VANPHONG row 42 note from round 1 still stands (the 0-end range wording could be written into row 42).
+Scratch: /home/user/wt/rv46-scr (ab.js, ab2.out, probe2.js, npc2.js, npc3.js, npc4.js, lazy.js, bench.js, miss.py, qc2/). No shots in git; no CDN review folder used.
