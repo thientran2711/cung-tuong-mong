@@ -22,9 +22,19 @@ function rshOf(p){p=p||S;const r=p&&p.rash;if(!r)return null;const left=Math.max
  const lost=Math.round(RASH.d[r.sev]*(vg>=0?VL.cover[vg]:1));return{sev:r.sev,name:RASH_N[r.sev],lost,weeksLeft:left,veiled:vg>=0,chip:`Nổi mẩn (${RASH_N[r.sev]}) · còn ${left} tuần`}}
 window.rshOf=rshOf;
 function rashNote(p){const r=rshOf(p);return r?[`Mặt nổi mẩn (${r.name}) · ${r.veiled?"đang che":"chưa che"}, Sắc mất ${r.lost}`,r.veiled?"n":"no"]:["Mặt lành, chưa cần đeo","ok"]}
+/* F-LAW2-FAM2 (law 2 + law 1): ONE pick of the rash card's NẶNG road for her button (jev3 cure fold) and the NPC: the bạc thái y when payable and not heavier than
+   BAL.ev3.purseCap of the purse while the Sức road stands (cureHeavy, jface), else the Sức road (Thái y viện); the NPC takes the heaviest tier it can pay */
+function rashPay(p,c){return (!c.bac||(p.bac||0)>=-c.bac)&&(!c.suc||(p.suc||0)>=-c.suc)}
+function rashNang(p){const F=BAL.fcond,ty=rashPay(p,{bac:-RASH.medBac}),xin=rashPay(p,{suc:-F.xinSuc});return ty&&!(typeof cureHeavy==="function"&&cureHeavy(p,RASH.medBac,xin))?"ty":xin?"xin":ty?"ty":null}
+window.rashNang=rashNang;
+function rashNpcRoad(p){const r=p&&p.rash;if(!r)return null;const F=BAL.fcond;const k=rashNang(p);
+ if(k==="ty"){ap(p,{bac:-RASH.medBac});r.tr=F.rashTr;return k}if(k==="xin"){ap(p,{suc:-F.xinSuc});r.tr=F.xinTr;return k}
+ if(rashPay(p,{suc:-F.rashSuc})){ap(p,{suc:-F.rashSuc});if(aRoll(oddsCl(F.rashO+((p.arts&&p.arts.y)||0)*F.rashY),p))r.tr=F.rashTr;else r.until++;return "self"}return null}
+window.rashNpcRoad=rashNpcRoad;
 /* weekly healing, the same rule for everyone */
 function rashHeal(p){const r=p&&p.rash;if(!r)return;const me=p===S;let fast=false;
- if(r.tr>0){r.tr--;fast=true}else if(me?(S.arts&&S.arts.y>=yCareT()):((p.arts&&p.arts.y>=yCareT())||roll(RASH.npcMed)))fast=true;
+ if(!me&&!(r.tr>0)&&roll(RASH.npcMed))rashNpcRoad(p);/* F-LAW2-FAM2 law 1: the NPC takes HER roads at her prices (was a free roll), deciding at RASH.npcMed */
+ if(r.tr>0){r.tr--;fast=true}else if((p.arts&&p.arts.y>=yCareT()))fast=true;
  if(fast)r.until--;if(wk()>=r.until){p.rash=null;if(me)log("Mẩn đỏ trên mặt ngươi đã lặn hết.");else if(fxSeen(p))log(`${fxName(p)} đã khỏi nổi mẩn.`)}}
 (function(){const e0=endTurn;endTurn=function(){const w0=S&&!S.dead?wk():null;const r=e0.apply(this,arguments);try{if(S&&!S.dead&&w0!=null&&wk()!==w0){rashHeal(S);for(const v of KIT_FACEFX.everyone())if(v&&v!==S&&v.rash)rashHeal(v);
   if(S.rash&&!Q.some(m=>m.pid==="rashcard")&&(typeof evCooldown!=="function"||evCooldown("rashcard",RASH.cd))){const d=mkP("rashcard",{});if(d){Q.push({t:"Nổi mẩn",h:d.t,opts:d.o,who:pMe(),pid:d.pid,pp:d.pp});if($("modal").hidden)showModal()}}}}catch(x){console.error(x)}return r}})();
@@ -36,9 +46,9 @@ PEND.rashcard=pp=>{const r=S&&S.rash;if(!r)return null;const x=rshOf(S);const o=
   if(S.vl)o.push(ch70(`Tháo ${itm(S.vl.k).n} · nhẹ`,{wt:[G70("không còn vướng víu")],k:[R70(`Sắc mất trở lại ${RASH.d[r.sev]}`)],ok:()=>{vlOff(S);return "Ngươi tháo mạng che mặt."}}));
   else if(L.length){const b=L.slice().sort((a,c)=>vlG(c.e)-vlG(a.e))[0];const it=itm(b.e.k);o.push(ch70(`Đeo ${it.n} · nhẹ`,{wt:[G70(`Sắc mất còn ${Math.round(RASH.d[r.sev]*VL.cover[vlG(b.e)])}`)],ok:()=>{const j=S.inv.indexOf(b.e);return j>=0&&vlWear(S,j)?`Ngươi đeo ${it.n}.`:""}}))}
   else o.push({n:"Tìm mạng che mặt · nhẹ",fx:{},x:"chưa có mạng: tự tay kết, đặt mua hay xin ban",j67:"tốn: không tốn gì · thành: tự tay kết, đặt mua hay xin ban",go:()=>pushDil(mkP("vlget"),"Mạng che mặt")})}
- o.push(ch70("Tự sắc thuốc thảo mộc · vừa",{p:oddsCl(35+y*15),c:{suc:-3},wt:[G70("hai tuần tới mỗi tuần lặn nhanh thêm")],lt:[R70("uống sai vị, mẩn lâu thêm một tuần")],ok:()=>{r.tr=2;return "Ngươi tự sắc thuốc kim ngân, cúc hoa."},no:()=>{r.until++;return "Thuốc không hợp, mẩn lâu thêm."}}));
- o.push(ch70("Mời thái y kê thuốc · nặng",{c:{bac:-RASH.medBac},wt:[G70("hai tuần tới mỗi tuần lặn nhanh thêm")],ok:()=>{r.tr=2;return "Thái y kê thuốc bôi, thuốc uống."}}));
- o.push(ch70("Sang Thái y viện xin thuốc · nặng",{c:{suc:-F.xinSuc},wt:[G70("hai tuần tới mỗi tuần lặn nhanh thêm")],ok:()=>{r.tr=F.xinTr;return "Ngươi tự sang Thái y viện, xin được thang thuốc bôi."}}));
+ o.push(ch70("Tự sắc thuốc thảo mộc · vừa",{p:oddsCl(F.rashO+y*F.rashY),c:{suc:-F.rashSuc},wt:[G70(`${F.rashTr} tuần tới mỗi tuần lặn nhanh thêm`)],lt:[R70("uống sai vị, mẩn lâu thêm một tuần")],ok:()=>{r.tr=F.rashTr;return "Ngươi tự sắc thuốc kim ngân, cúc hoa."},no:()=>{r.until++;return "Thuốc không hợp, mẩn lâu thêm."}}));
+ o.push(ch70("Mời thái y kê thuốc · nặng",{c:{bac:-RASH.medBac},wt:[G70(`${F.rashTr} tuần tới mỗi tuần lặn nhanh thêm`)],ok:()=>{r.tr=F.rashTr;return "Thái y kê thuốc bôi, thuốc uống."}}));
+ o.push(ch70("Sang Thái y viện xin thuốc · nặng",{c:{suc:-F.xinSuc},wt:[G70(`${F.xinTr} tuần tới mỗi tuần lặn nhanh thêm`)],ok:()=>{r.tr=F.xinTr;return "Ngươi tự sang Thái y viện, xin được thang thuốc bôi."}}));
  const rows=[["Vì sao",r.how||"không rõ vì đâu","t"],["Mất",`Sắc −${x.lost}${x.veiled?" (đang che)":""}`,"r"],["Còn",`${x.weeksLeft} tuần nữa mới lặn`,"t"]];
  return{who:pMe(),t:`<p>Mặt ngươi nổi mẩn đỏ (${x.name}).</p>${typeof kitRows==="function"?kitRows(rows):""}`,o}};
 /* ---------- causes ---------- */

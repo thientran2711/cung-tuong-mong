@@ -63,7 +63,7 @@ function haSeatW(v,x){try{const nx=rkOf(v)+1;return rkOf(x)===nx&&SEATCAP[nx]!=n
 function haGuardW(x){try{const g=x===S?tsS().guard:x&&x.tsGuard;return g>wk()?haB().guard:1}catch(e){return 1}}
 function haPenW(v){return v&&v.pen&&v.pen.until>wk()?haB().pen:1}
 function haScoreT(v,x,need){return haScoreT0(v,x,need)*haSeatW(v,x)*haGuardW(x)}
-function haScoreT0(v,x,need){const B=haB().tw;if(need==="sung")return BAL.mind.pick.ag.base+(x.sung||0)*B.sung+agSpite(v,x);if(need==="kid")return BAL.mind.pick.ag.base+kidsOf(x).length*B.kid;
+function haScoreT0(v,x,need){const B=haB().tw;if(need==="sung"){/* F-LAW1-GAPS-A: a rival whose Sủng she read in the bed book (j21 kspRead) weighs by what she READ (it may be stale); one she read is AHEAD of her weighs BAL.ag.cx2.book.aim more */const K=typeof kspKnown==="function"?kspKnown(v,x):null;return BAL.mind.pick.ag.base+(K?K.s*(K.s>(v.sung||0)?1+BAL.ag.cx2.book.aim:1):(x.sung||0))*B.sung+agSpite(v,x)}if(need==="kid")return BAL.mind.pick.ag.base+kidsOf(x).length*B.kid;
  if(need==="safe")return BAL.mind.pick.ag.base+danger(x,v);return BAL.mind.pick.ag.base+agSpite(v,x)}
 /* perf (budget BAL.ag.perf): her scheme options are weighed once per day, need and what she did since (like jagent agSocT); the day draw asks
    for every buổi of her plan, the landing asks again */
