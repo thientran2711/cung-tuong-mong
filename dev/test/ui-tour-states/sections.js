@@ -36,7 +36,7 @@ module.exports.list=[
 ];
 module.exports.h={DISMISS,clean,view,waitModal,pickFirst,MODAL_ON};
 /* ---------- popups / dialogs in filled states ---------- */
-const H=module.exports.h;
+const H=module.exports.h;const PO=require('../lib/pend-open');const TUTN={hand:0,taps:0};module.exports.tutN=TUTN;/* tut: coach waits cleared by player taps / by hand (B-KIT-PK-7) */
 const NOMOV=()=>{document.querySelectorAll('.kmov').forEach(e=>{if(e.getClientRects().length){e.hidden=true;e.classList.remove('on')}});[...document.querySelectorAll('button')].filter(b=>b.getClientRects().length&&/^Đã hiểu$/.test(b.textContent.trim())&&!b.closest('#modal,.kmbox,#panel')).forEach(b=>b.click())};
 async function chain(c,group,title,n){const {f,shot}=c;for(let i=0;i<(n||1);i++){const wm=await H.waitModal(f,3500);if(!wm)break;await f.waitForTimeout(900);await f.evaluate(NOMOV);
   await shot(group,title+(i?` — bước ${i+1}`:''));const t=await H.pickFirst(f);if(!t)break;await f.waitForTimeout(1300);
@@ -84,7 +84,16 @@ module.exports.list.push(
   await f.waitForTimeout(3000);await H.clean(f);await f.evaluate(()=>{try{S.tutOld=0;S.tutTour=0}catch(e){}window.kitTour()});let last=-2,stuck=0;
   let miss=0;
   for(let i=0;i<45&&stuck<3&&miss<8;i++){await f.waitForTimeout(900);const st=await f.evaluate(()=>{const r=document.getElementById('ktut');return {on:!!(r&&!r.hidden&&r.querySelector('.ktut-card')),step:KTUT.step,live:KTUT.on,t:(r&&r.querySelector('.ktut-card')||{}).innerText||''}});
-   if(!st.live)break;if(!st.on){miss++;await H.clean(f);continue}miss=0;
+   /* B-KIT-PK-7: the coach card waits (KTUT.paused) while the game is busy — a day card on #modal (Q), a kit reveal (#kmrew .kmov), the life cover.
+      Before: H.clean hid #modal + emptied Q BY HAND; the day queue posted the card again, the tour stayed paused → «NO CARD REACHED» in ~½ the Fold runs.
+      Now a PLAYER clears it (dev/test/lib/pend-open.js: coop-clear taps, the life cover «Vào», the first-run priority list / one road / ✕ with a real tap);
+      H.clean only when the game is still busy and no player tap is left (counted: by hand); not busy = the coach turns its page: wait.
+      TUT_DEBUG=1 prints each wait with what makes jtut busy(). */
+   if(process.env.TUT_DEBUG&&!st.on)console.log('tut wait',i,JSON.stringify(await f.evaluate(()=>{const v=e=>!!e&&!e.hidden&&e.getClientRects().length>0&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden';const o=[];
+    for(const id of ['title','modal','ov','dawn','kload','coopfz','kpodov','kupd'])if(v(document.getElementById(id)))o.push('#'+id);for(const m of document.querySelectorAll('.modal,.kmov,.kbk,.kroul'))if(v(m))o.push((m.id||'')+'.'+String(m.className).split(' ').slice(0,3).join('.'));
+    return{busy:KTUT.busy(),paused:KTUT.paused,dead:!!S.dead,Q:Q.length,mg:!!S.mg,on:o.join(' ')}})));
+   if(!st.live)break;if(!st.on){miss++;const c=await PO.clearOpen(f,6000);let t=c.taps;for(let k=0;k<6;k++){const s2=await PO.tapPri(f);if(!s2)break;t++;await f.waitForTimeout(400)}
+    if(!t){if(await f.evaluate(()=>KTUT.busy()&&!document.querySelector('#modal.klifewait'))){TUTN.hand++;await H.clean(f)}/* #modal.klifewait = the card waits ≤ 3 s for its pictures (jload lDlgWait): a player waits too */}else TUTN.taps+=t;continue}miss=0;
    const sig=st.step+'|'+st.t;if(sig===last){stuck++;const bb=await f.evaluate(()=>{const c=[...document.querySelectorAll('#panel *')].filter(e=>e.getClientRects().length&&e.children.length>2&&/CẦN|Cần/.test(e.innerText)&&e.getBoundingClientRect().height>60&&e.getBoundingClientRect().height<400);const cd=document.querySelector('#ktut .ktut-card');const ct=cd?cd.getBoundingClientRect().top:innerHeight;const e=c.find(x=>{const r=x.getBoundingClientRect();return r.bottom>140&&r.top<ct-20});if(!e)return null;const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:Math.min(r.bottom-6,ct-22)}});
    if(bb)await c.p.mouse.click(bb.x,bb.y);continue}stuck=0;last=sig;
    await shot('E. Lời dặn tân thủ (thẻ hướng dẫn)',st.t.replace(/LỜI DẶN/,"").replace(/\s+/g," ").trim().slice(0,70));
