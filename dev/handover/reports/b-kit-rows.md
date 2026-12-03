@@ -997,3 +997,15 @@ Next: (A) re-confirm units 85 → 84 → 83 with r3 (direct measure of stage / F
 | 84 | 371c010c9a6 | **SIZE OK** (re-confirmed) | 14/14 · 13/17 · 119/118 | no NEW size fault (stage + Fold size frame measured directly via the anchors) |
 | 83 | 8d806d7a750 | **SIZE OK** (re-confirmed) | 12/14 · 17/16 · 118/115 | no NEW size fault (stage + Fold size frame measured directly via the anchors) |
 | 82 | bda0803bba5 | **SIZE FAIL** | 12/4 · 12/16 · 0/120 | L/XL growth only: iPad L 453.6–470.4 / XL 442.1–453.6, Fold XL 612.7 vs 351/393 (KIT 56.17 fill, = 81; waits MAIN). KEEPER 28 (a) kitStage 38 px = FIXED (stage rows in band); (c) Fold ring 0 = owner WHEEL CAP 7 → waived (listed) |
+
+### KEEPER 29 — ★ KIT READY K-SPK-FACE-FIT = review/kit-spk-face-fit b2b4168e (one commit on review/lb1-82-r8 bda0803b; built)
+PRIORITY #1 CHECK: KIT_REQUESTS «K-SPK-FACE-FIT» (B-UNION-3, review/lb1-82-r7) + KIT §102.7b + OD L2429 | main: none | review/*: lb1-82-r8 (speaker row = unit 82's) | claims: KEEPER 29.
+KIT CHECK: no new part. The §102.7b speaker faces row (kit pframe + kitNameRank, standard size) now FLOATS LEFT in every stage box (`.kstage .kpmain>.faces.kstg-spk` float left + `.kpmain` flow-root), so the story flows beside it. Before, it took a full row above the story. The talk bubble (.ksay) and the card-up state (.khup) already floated it; now it is one rule for every stage box. KIT.md §102.7b line extended in place («PLACE IN THE BOX»); KIT_REQUESTS → DONE. The face is not shrunk (OD L2429 «standard size»).
+Gate (end-fit-scan on a scratch merge 82 r8 + 81 lb1-103, iPad 1180x820, REPORT_ONLY):
+| build | info-column scrolls |
+|---|---|
+| before (no rule) | 4: **kc2Sel 164/126**, pmLad 457/431, SRV:ksp 194/177, SRV:night2 210/177 (the last 3 are LIVE / intermittent per UNION-3) |
+| with K-SPK-FACE-FIT, iPad | 2: night2 130/127, prep 130/127 (known intermittent) — **kc2Sel gone** |
+| with K-SPK-FACE-FIT, Fold 755x1000 | 0 |
+Direct read: kc2Sel .kpmain 110/110 Fold, 93/93 iPad, speaker row 147x73 float left. LOOKED: «Hoàng thượng» face + name at the left of the story box, the story runs beside it (Fold + iPad): img/_review/kit-spk-face-fit/kc2Sel-755x1000.png, kc2Sel-1180x820.png. Size: CSS place only, no figure size touched (the guard measures fig-* only; the row is a portrait).
+For UNION-3: cherry-pick b2b4168e (jkstage.js + KIT.md + KIT_REQUESTS.md; rebuild index.html / sw.js).
