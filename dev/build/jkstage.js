@@ -103,13 +103,19 @@ function kstgSpkFace(mb,m,two){const spF=mb&&mb.querySelector(":scope>.kstg-sp")
   if(w0&&(w0===S||w0.__kp===S||Array.isArray(w0.w)&&w0.w.indexOf("me")>=0))pr=S;
   /* r2b (B-KIT-D-4): a person known ONLY by title (Thái hậu / Hoàng thượng: kitWhoPerson gives the state object, kszRankName → [title, ""]) has no own name — the
      named branch drew nothing for them (thbirthday / adStroll / rg c1b: no face, no name); they take the nameless branch below (frame figure picture + its tag) */
-  if(pr&&pr!==S){try{if(typeof kszRankName==="function"&&!String(kszRankName(pr)[1]||"").trim())pr=null}catch(e){}}
+  const pr0=pr;if(pr&&pr!==S){try{if(typeof kszRankName==="function"&&!String(kszRankName(pr)[1]||"").trim())pr=null}catch(e){}}
   /* r2 (B-RV-11 REVIEW 1, law 11 / OD L2429): a dialogue whose .who is a NAMELESS face object ({src} only: PEND thbirthday, adStroll — kstgFigs sets who=null)
      has the FRAME figure as its speaker (.kszfig img + its .kt3 tag «Thái hậu» / «Hoàng thượng»): when that figure cannot stand, the faces row shows that picture + tag —
      the same speaker kstgFigs resolves (who → kitWhoPerson → else the frame figure); never HER */
   let fb=null;if(!pr){try{const k=mb.querySelector(".kszfig"),im=k&&k.querySelector("img"),src=im&&im.getAttribute("src")||"",tg=(spF&&spF.querySelector(".kt3"))||(k&&k.querySelector(".kt3"));
    const sq=x=>String(x||"").replace(/^.*img\//,"");let me="";try{me=typeof kitFigOf==="function"?kitFigOf(S):""}catch(e){}
-   if(src&&tg&&tg.textContent.trim()&&!(me&&sq(src)===sq(me)))fb={src,cap:tg.innerHTML};
+   /* r3 (B-UNION-3, KEEPER 28 SIZE FAIL (a) on lb1-102: «kitStage figures ~38 px» ch2 / ksp / night2 / giu / trungcuu …): the faces row is a FACE row (§102.7b) — the frame
+      FIGURE (a full-body fig-* picture) stood in the 34 px face frame as a 38 px body. The row shows the person's PORTRAIT: the .who face object's own picture when it is
+      one, else the portrait of the same person (j39 porOf: her / Hoàng thượng / Thái hậu / a person record); the full-body file only when no portrait exists */
+   const isF=x=>/(^|\/)(fig-|unknown-fig)/.test(String(x||"").split("?")[0]);let por="";try{por=w0&&w0.src&&!isF(w0.src)?w0.src:(pr0&&typeof porOf==="function"?porOf(pr0,"")||"":"")}catch(e){por=""}
+   /* no portrait from the person (a frame figure with no .who: PEND / SRV dongchi): the same file's portrait twin (img/fig-X → img/por-X; every painted fig-* has its por-* twin, 9341 of 9342 in assets.json, the one without is a tray prop) */
+   if(!por&&isF(src))por=String(src).replace(/(^|\/)fig-/,"$1por-");
+   if(src&&tg&&tg.textContent.trim()&&!(me&&sq(src)===sq(me)))fb={src:isF(src)&&por?por:src,cap:tg.innerHTML};
    /* no frame figure: the .who face object's own picture + its title (rw) through the kit name tag */
    if(!fb&&w0&&w0.src&&(w0.rw||w0.nm)&&!(me&&sq(w0.src)===sq(me)))fb={src:w0.src,cap:typeof kitNameRank==="function"?kitNameRank(w0.rw||"",w0.nm||"",w0.col):`<b>${w0.nm||w0.rw}</b>`}}catch(e){}}
   /* r2b (B-KIT-D-4): «the story already names that face» counts only a faces row the player SEES — a dialogue bubble hides the story's own faces row
