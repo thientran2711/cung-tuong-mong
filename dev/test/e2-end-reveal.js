@@ -9,10 +9,11 @@
        the painting covers the area under the top bar, the gold title + the line are whole and inside, a REAL tap on the kit button → the summary card «Một kiếp nhìn lại» is
        visible; shots (reveal final frame + summary card) when a shot dir is given.
    (C) OLD SAVES (LIVE build html given): a LIVE save on an open end card reloads with NO reveal and no error; a LIVE in-play save loads, ends → the reveal plays once.
-   usage: node dev/test/e2-end-reveal.js [--live LIVE.html] [--shots DIR] [--sizes 755x1000,1180x820] [--skip-a] [--skip-b]   exit 1 on FAIL */
+   usage: node dev/test/e2-end-reveal.js [--url NEW.html|http url] [--live LIVE.html|http url] [--shots DIR] [--sizes 755x1000,1180x820] [--skip-a] [--skip-b]   exit 1 on FAIL */
 const path=require('path'),fs=require('fs');const {chromium}=require('playwright');
 const AR=process.argv.slice(2);const opt=k=>{const i=AR.indexOf(k);return i>=0?AR[i+1]:''};
-const NEW=opt('--url')?'file://'+path.resolve(opt('--url')):'file://'+path.resolve(__dirname,'../../index.html');const LIVE=opt('--live')?'file://'+path.resolve(opt('--live')):'';const SHOT=opt('--shots');
+const U=x=>/^https?:/.test(x)?x:'file://'+path.resolve(x);/* E2-END-REVEAL-3: an http url is taken as is (served build: real network, the life-start cover really runs) */
+const NEW=opt('--url')?U(opt('--url')):'file://'+path.resolve(__dirname,'../../index.html');const LIVE=opt('--live')?U(opt('--live')):'';const SHOT=opt('--shots');
 const SIZES=(opt('--sizes')||'755x1000,1180x820').split(',').map(s=>s.split('x').map(Number));
 if(SHOT)fs.mkdirSync(SHOT,{recursive:true});
 let bad=0;const log=(ok,n,x)=>{if(!ok)bad++;console.log(ok?'PASS':'FAIL',n,ok||x===undefined?'':JSON.stringify(x).slice(0,400))};

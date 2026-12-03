@@ -39,7 +39,24 @@ function endRevArgs(h,t,fate,alive){const B=R()||{kick:{}},K=B.kick||{};
  const line=own[own.length-1]||leg||(live?"":cause||sents(t)[0])||L[0]||sents(t)[0]||strip(fate);/* a death names its own cause before any direction passage */
  return {dir:S.endDir||(live?"giu":"tu"),title,line}}
 window.endRevArgs=endRevArgs;
+/* E2-END-REVEAL-3 (LE-4 bundle 8: «giu real tap on the button hit:false»; law 11 = every end path): the life-start loading cover (jload KIT §35.3 #klife
+   «Sửa soạn nhập cung», z 2147483500 — above every scene .kmov 9100 and #modal) is there for the pictures of a life still to be PLAYED. When that life ENDS
+   while it is up (a death / an ending right after a life starts or loads), or a dead life's end card opens under it (a save on its end card loaded), the
+   cover steps aside through its OWN exit — KLIFE.go, the very flag its «Vào cung ngay» button sets (the pictures keep coming in the background, jload
+   lAfter; LIFE.again does not re-run after go) — so the death ink, the reveal and the end card are never under it and their button takes the tap.
+   The same moment closes the life-start day card «Ngày 1 — …» (j79 §94b #kdaytc, z 12000 over the scenes) through its own close, if it is still up.
+   Wiring only: no look, no layer, no kit code changed (law 9). A dead life is never re-covered: the check runs again after every render / showModal. */
+let fromS=null;/* the life a start() was called from (Luân hồi off a dead life's end card): its cover is for the NEW life, never stepped aside for the old death */
+const aside=()=>{try{const L=window.KLIFE;if(L&&L.on&&!L.go&&typeof S!=="undefined"&&S&&S.dead&&S!==fromS&&!(typeof CW!=="undefined"&&CW&&CW.ctx))L.go=true}catch(e){}};
+window.kitEndGateAside=aside;
 const o0=over;over=function(h,t,fate,alive){const was=typeof S==="undefined"||!S||S.dead;const r=o0.apply(this,arguments);
+ try{if(!was&&S&&S.dead){aside();/* the «Ngày 1 — …» day card of the life start (j79 KIT §94b #kdaytc, z 12000, taps on) never stays over its end: closed by its own close (= a tap on it) */
+  const dc=document.getElementById("kdaytc");if(dc&&typeof dc.onclick==="function")dc.onclick()}}catch(e){}
  try{if(!was&&S&&S.dead&&!(typeof CW!=="undefined"&&CW&&CW.ctx)&&typeof window.kitEndReveal==="function"){window.kitEndReveal(endRevArgs(h,t,fate,alive))}}catch(e){console.error("endrev",e)}
  return r};window.over=over;
+/* after jload's own render / showModal wiring (setTimeout 0, registered earlier in the bundle → this one wraps outside it): a gate that a render of a
+   DEAD life starts (a loaded save on its end card) is stepped aside at once, in the same task, before it paints */
+setTimeout(()=>{try{if(typeof window.start==="function"){const s0=window.start;start=window.start=function(){fromS=typeof S!=="undefined"?S:null;return s0.apply(this,arguments)}}
+ ["render","showModal"].forEach(k=>{const f=window[k];if(typeof f!=="function")return;const g=function(){const r=f.apply(this,arguments);aside();return r};
+ window[k]=g;if(k==="render")render=g;else showModal=g})}catch(e){console.error("endrev gate",e)}},0);
 })();
