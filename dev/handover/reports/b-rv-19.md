@@ -78,3 +78,19 @@ FF of c1d9d1bd ✔ · removed 0 ✔ · same source files as unit 85 (ada49018 ov
 On the new base (built dc42a23d): kit-end-reveal Fold 755x1000 + iPad 1180x820 «all pass», page errors 0; LOOKED: iPad final frame «Hương tiêu ngọc vẫn» + «Một kiếp nhìn lại» ✔; Fold card after the reveal — card opens, ✕ + text fine; the tiny figure in a tall XL frame = the known LIVE XL-figure fault (kszFeetFit, frozen in the guard baseline), not unit 85.
 KEEPER 28 «SIZE OK dc42a23dfff» on record.
 ### VERDICT: ★ CARRY PASS lb1-105 dc42a23dfff.
+
+## REVIEW 5 — coop-pace-noadd review/coop-pace-noadd 6d278d71 (B-COOP-N14-4 JOB 2 + my REVIEW 3 ticket; 3 commits stacked on coop-court-gen 9c0e92a7 / LIVE 8424b65f)
+PRIORITY #1 CHECK: N14-4 RV READY 16:36Z | reports/b-coop-n14.md SEAT 4 JOB 2 (f5a042d7) | my REVIEW 3 ticket | claims B-RV-19.
+KIT CHECK: n/a (co-op merge / relay logic + tests, 0 UI bytes) → no SIZE OK needed.
+Change: (1) the jealousy / dislike / oán PACE stamps + carries (gLw pLw gUc pUc gcc pcc; maps agw agc occ, entries take the map's rule via NOADDM) are STATES: both seats moved → host's value, never a + (b − base); only the guest moved → hers lands; amounts still add. Same list in jcoophl relay (NOADD numbers relay live). (2) «gen» added to NOADD (relayed live) + a second rule: the guest who already sees the successor (b.gen = a.gen ≠ base.gen) has her acts on HIM merged from a fresh base {gen} — her new rows land, the host's numbers win a clash, the dead man's rows (deleted by the live relay) never return. Answers my REVIEW 3 ticket ✔.
+Worker diff (auto-deploys on land): NOADD list + NOADDM + 2 lines in m3 — read ✔.
+| test (my box) | old merge (9c0e92a7) | branch 6d278d71 |
+|---|---|---|
+| merge.test.mjs (+ pace case, + successor-seen case) | AssertionError «gLw» = RED ✔ | merge ok |
+| worker tests chat / seat / stale / thin / vault / ws | — | all OK |
+| coop-court-gen | 7/7 | 7/7 |
+| coop-one-world seeds 1–5 | — | 5/5 PASS |
+| coop-e2e (2 browsers, live Worker = old merge; tests the jcoophl relay change) | — | 143 ok / 0 FAIL |
+Laws: 4 (no typed number; same list both roads) ✔ · 6 (one world: no day / carry neither seat saw; her real act on the new man lands) ✔ · 11 (whole pace family incl. maps; relay + merge) ✔.
+Edge (FYI, not blocking): a guest offline / rejoining the same week never received the relayed gen → first rule (host whole) → her acts on the successor that week are dropped; rare.
+### VERDICT: ★ RV PASS 6d278d71 (logic-only). Stacked on 9c0e92a7 (LIVE 8424b65f) → LB-1 restacks on lb1-ccg (LIVE c1d9d1bd) → I carry-check. Land step: Worker auto-deploy (watch coop-worker.yml).
