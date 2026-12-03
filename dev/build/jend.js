@@ -144,7 +144,7 @@ if(typeof r97Take==="function"){const r0=r97Take;r97Take=function(){const before
 if(typeof kszLivePick3_0==="function"&&typeof kszLiveLay3==="function"){const p0=kszLivePick3_0;kszLivePick3_0=function(dlg){try{const M=document.getElementById("modal");
   if(M&&M.classList.contains("kes")&&dlg&&dlg.__ksz3&&dlg.__ksz3.who){dlg.__kszFill=0;/* news-empty-line2 (MAIN 203 29/11, law 10 «the frame follows the content»: the «Thiên mệnh» board with 0 people stood as the tall XL frame, nearly empty): XL is forced only to keep a PERSON's figure from standing small in a sea of paper; a person-less ending frame (the board, a matter card) takes the kit's own smallest size that holds its content, on the same ceremonial screen */
    if(typeof kszNarrow3==="function"&&kszNarrow3(dlg))return p0.apply(this,arguments);/* a narrow screen keeps the kit's stacked ladder */
-   kszLiveLay3(dlg,"XL");dlg.__kszFill=1;kitFrameApplyLive3(dlg);return"XL"}}catch(e){console.error("kes",e)}
+   kszLiveLay3(dlg,"XL");dlg.__kszFill=1;kitFrameApplyLive3(dlg);/* K-END-FIT (law 10 over the forced XL): a text that still scrolls takes the kit's own Fold text step (stacked NL > NM > NS) */const P=typeof kszTextStep3==="function"?kszTextStep3(dlg,"XL"):"XL";if(P!=="XL"){dlg.__kszFill=1;kitFrameApplyLive3(dlg)}return P}}catch(e){console.error("kes",e)}
   return p0.apply(this,arguments)}}
 window.kitEndScreen={type:kitEndType,show:kesShow,mark:kesMark,life:kesLife};
 /* ---------- look (KIT §91) ---------- */
