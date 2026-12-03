@@ -197,7 +197,7 @@ function scrvBlocked(){if(!KIT_SCRV.on)return true;if(typeof S==="undefined"||!S
  if(document.getElementById("klife")||document.querySelector("#kload:not(.out)"))return true;return false}
 /* which line: what changed between two keys */
 function scrvDest(a,b){const f=(s,c)=>{const m=(s||"").match(new RegExp("\\|"+c+"([^|]*)"));return m?m[1]:""};
- if((a||"").split("|")[0]!==(b||"").split("|")[0])return "book";if(f(a,"p")!==f(b,"p")){const p=f(b,"p");return p==="home"?"home":p}
+ if((a||"").split("|")[0]!==(b||"").split("|")[0])return "book";/* VEIL-KEEP-TOP (Foreman E2 ticket 93-press-keep, law 11 whole veil family): a place that changes UNDER a top layer that stays the same (the same event dialog |q, board |v, stage / scene / overlay |o — e.g. j42 srvPendPlace moves a cung nữ home → Nội vụ phủ in render() while her «Tuyển chọn» card is open) is not a scene change she sees: no place veil over the open layer (it swallowed her tap for BAL.kscrv.place ms); pictures under it fade in place (late guard) */const top=s=>f(s,"q")+"/"+f(s,"v")+"/"+(s||"").split("|").filter(x=>x[0]==="o").join(",");if(top(a)!=="//"&&top(a)===top(b))return "scene";if(f(a,"p")!==f(b,"p")){const p=f(b,"p");return p==="home"?"home":p}
  if((f(b,"g")&&f(a,"g")!==f(b,"g"))||(f(b,"v")&&f(a,"v")!==f(b,"v")))return "board";if(f(b,"q")&&f(a,"q")!==f(b,"q"))return "event";return "scene"}
 let SCRV_KEY="";function scrvKeyNow(){SCRV_KEY=scrvKey()}
 function scrvCheck(){if(SCRV_HOLD)return;const k=scrvKey();if(k===SCRV_KEY)return;const old=SCRV_KEY;SCRV_KEY=k;if(SCRV_LATE&&SCRV_LATE.key!==k)scrvLateStop();/* the late guard belongs to the view it was raised in */if(scrvBlocked()||!old)return;const dest=scrvDest(old,k);
