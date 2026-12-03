@@ -9,7 +9,7 @@
    Sổ luân hồi: localStorage "ctm-rare97" ghi các kết hiếm đã gặp qua các kiếp, hiện "x/y kết hiếm đã gặp". Chỉ để nhớ: không mang lợi thế gì sang kiếp sau.
    Móc cho mô-đun khác (j96 tuyến tình): RARE97.add(id,{t:tuyến,tag:kết}) đăng ký thêm một kết hiếm vào sổ; RARE97.meet(id,tag) ghi đã gặp.
    Danh mục đầy đủ (tuyến, điều kiện, xác suất, kết quả): dev/RARE_ENDINGS.md. */
-const R97CFG={p:.9};            /* núm chung nhân vào xác suất của từng kết hiếm (đo bằng bot: dev/PROGRESS_story_rare.md) */
+Object.assign(BAL.tbl,{R97CFG:{p:.9}});const R97CFG=BAL.tbl.R97CFG;            /* núm chung nhân vào xác suất của từng kết hiếm (đo bằng bot: dev/PROGRESS_story_rare.md) */
 const R97={};                  /* arc id → định nghĩa kết hiếm */
 const R97X={};                 /* kết hiếm của mô-đun khác (j96…): id → {t,tag} */
 /* phần thưởng Ngự tứ: cùng khóa với kho trang phục j92 (review/wardrobe); ở đây đăng ký nếu chưa có, j92 về sau ghi đè tên/ô mặc */

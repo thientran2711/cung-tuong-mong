@@ -13,12 +13,12 @@
    Vượt phẩm: a veil of a phẩm above hers makes the outfit Vượt phẩm (j92 rule: hidden until someone remarks; hặc confiscates it).
    Old saves: p.scar.veil = 1 without an item → she is given the matching Thường veil of her own phẩm (worn, phẩm known).
    Knobs: VL below. Balance notes in dev/ITEMS_EARNED.md. ================= */
-const VL={base:[6,10,15,22,35,50,75,110,160],gMul:[1,1.5,2.2,3.2],cover:[2/3,.6,.53,.47,.4],
+Object.assign(BAL.tbl,{VL:{base:[6,10,15,22,35,50,75,110,160],gMul:[1,1.5,2.2,3.2],cover:[2/3,.6,.53,.47,.4],
  mat:[0,6,45],               /* craft material cost: vải sa · dây bạc, trai · kim tuyến, ngọc */
  outX:.8,outRisk:12,outDanh:3, /* mua lén: price factor, % the errand leaks, Danh lost */
  askHH:15,askTH:10,askFail:2, /* xin ban: odds = base + favour/2; favour lost on refusal */
  craftSuc:10,                /* Sức spent on a crafting session (2 khắc) */
- npcBuy:45,npcCraft:30,npcAsk:15,giftP:12,empP:35}; /* NPC monthly chances; a friend sends one; a bestowal adds one */
+ npcBuy:45,npcCraft:30,npcAsk:15,giftP:12,empP:35}});const VL=BAL.tbl.VL; /* NPC monthly chances; a friend sends one; a bestowal adds one */
 const VL_NAME=["Mạng sa","Mạng chuỗi bạc lưu ly","Mạng dây lụa hồng kết trai","Mạng bạc chạm hoa","Mạng vàng nhạt kết mã não","Mạng kim hoa ngọc bích","Mạng kim vân trân châu","Mạng kim ty mẫu đơn","Mạng phượng điểm thúy"];
 const VL_COVER=["che được ít","che khá kín","che kín","che rất kín","che kín, lại là ân điển"];
 function vlKey(P,g){return g>=4?"mcnt":`mc${cl(P|0,0,8)}${cl(g|0,0,3)}`}
@@ -94,8 +94,9 @@ const VL_OWN={nvp:1,ngoai:1,tay:1,cu:1,mua:1};
 function vlGain(p,k,src){src=src||{};p.inv=p.inv||[];const f=src.from||"mua";const e=VL_OWN[f]?{k,src:f}:{k,from:f};if(src.giver)e.giver=src.giver;try{e.d=wdWhen()}catch(x){}if(k==="mcnt")e.own=wdKey(p);
  invAdd(p,e);if(src.known)vlReveal(p,k,src.known===1?"":src.known);return e}
 /* craft: material m 0..2 sets the band; q = mini-game raw 0..10 + art grade + material (+ Công) picks phẩm and grade */
-const VL_CRAFT=[[[0,0],[0,1],[0,2],[0,3]],[[1,0],[2,0],[3,1],[4,1]],[[4,1],[5,2],[6,2],[7,3]]];
+Object.assign(BAL.tbl,{VL_CRAFT:[[[0,0],[0,1],[0,2],[0,3]],[[1,0],[2,0],[3,1],[4,1]],[[4,1],[5,2],[6,2],[7,3]]]});const VL_CRAFT=BAL.tbl.VL_CRAFT;
 const VL_MATN=["vải sa, chỉ thêu","dây bạc, trai, lưu ly","kim tuyến, ngọc, trân châu"];
+const VL_MATS=["vải sa","dây bạc kết trai","kim tuyến đính ngọc"];/* the one-line name on a face (the kit splits a face line at its commas) */
 function vlArt(){try{return ARTS.some(a=>a.k==="theu")?"theu":"hoa"}catch(e){return "hoa"}}
 function vlLv(p){const a=vlArt();try{return typeof wkLv==="function"?wkLv(p,a):((p.arts||{})[a]||0)}catch(e){return 0}}
 function vlQ(p,m,raw){let c=0;try{if(typeof wkCongPh==="function")c=wkCongPh(p)}catch(e){}return raw+vlLv(p)+m+c}
@@ -130,32 +131,51 @@ function vlWhen(c){return whyTime(c)}
 /* one option line in the kit modal: price + gain/loss + odds shown in full (these are acts, not hidden event choices) */
 function vlOpt(o){const fx=String(fmt(o.fx||{})).replace(/<[^>]+>/g,"");let L=o.x||"";if(fx)L=/tốn: /.test(L)?L.replace(/tốn: /,"tốn: "+fx+", "):(L?L.replace(new RegExp("^((?:[^·]*?(?:"+KIT_ODDS_ALT+")) · )?"),"$1tốn: "+fx+" · "):"tốn: "+fx);o.j67=L||"tốn: không tốn gì";return o}
 /* F-LAW2-FAM2 (law 2 ONE FLAT SET): «Mạng che mặt» = NHẸ «Xin ban» (Hoàng hậu / Thái hậu: the giver with the better odds) · VỪA «Tự tay kết» (Sức + khắc) ·
-   NẶNG «Mua» (Nội vụ phủ, phẩm known / mua lén, cheaper, may leak): vlBuyRoad = Nội vụ phủ when she can pay its cheapest veil, else mua lén when an agent
-   and its cheapest veil are payable, else Nội vụ phủ (locked face). One button per tier through the jev3 fold; every way stays a variant. */
-function vlBuyRoad(p){const nv=Math.min(...vlNvpList(p).map(k=>itm(k).pr)),ou=Math.min(...vlOutList(p).map(vlOutPrice));if((p.bac||0)>=nv)return "nvp";if(vlAgent(p)&&(p.bac||0)>=ou)return "out";return "nvp"}
+   NẶNG «Mua» (Nội vụ phủ, phẩm known / mua lén, cheaper, may leak): vlBuyRoad below (her = NPC). One button per tier through the jev3 fold; every way stays a variant.
+   F-LAW2-FAM3 (law 2 «a door opens at most ONE level» + NO MULTI-STEP CHAINS + law 3): the tap no longer opens a 2nd card (material / veil list). The game picks
+   the material and the veil by her purse and skill with the SAME functions the NPC uses (vlNpcMonth, law 1); the face shows the real bạc (Tốn) and the very veil /
+   material she gets (Được), the result names it. vlcraft / vlnvp / vlout stay as the builders of that one road (their go, jptime's errand on vlout), never a 2nd card. */
+function vlLight(p,pr){return !(typeof cureHeavy==="function"?cureHeavy(p,pr,true):pr>(BAL.ev3&&BAL.ev3.purseCap!=null?BAL.ev3.purseCap:1)*Math.max(0,p.bac||0))}
+/* material: the finest one her purse pays lightly (purseCap, the cureHeavy rule) and her skill can use (kim tuyến from Thêu bậc BAL.ag.why.vlGet.kimLv); else vải sa (no bạc) */
+function vlMatPick(p){const b=p.bac||0;for(let m=2;m>=1;m--){const c=VL.mat[m];if(b>=c&&vlLight(p,c)&&(m<2||vlLv(p)>=BAL.ag.why.vlGet.kimLv))return m}return 0}
+/* Nội vụ phủ: the finest grade of her own phẩm she pays lightly; else the cheapest she can pay (plain sa when her own phẩm is out of reach); else the cheapest (locked) */
+function vlNvpPick(p){const L=vlNvpList(p).slice().sort((a,b)=>itm(b).pr-itm(a).pr),b=p.bac||0;const ok=L.filter(k=>b>=itm(k).pr);
+ return ok.find(k=>vlLight(p,itm(k).pr))||ok[ok.length-1]||L[L.length-1]}
+/* mua lén: the market has no phẩm marks, the errand brings one of the veils her purse pays lightly (it differs from week to week: the real outcomes of the road,
+   a finer phẩm than hers among them = vượt phẩm); none light → the cheapest she can pay; none → the cheapest (locked) */
+function vlOutPick(p){const L=vlOutList(p).slice().sort((a,b)=>vlOutPrice(a)-vlOutPrice(b)),b=p.bac||0;const ok=L.filter(k=>b>=vlOutPrice(k)),lt=ok.filter(k=>vlLight(p,vlOutPrice(k)));
+ if(lt.length){let h=0;try{h=wdHash(wdKey(p)+":"+((S&&S.turn)|0))}catch(e){}return lt[h%lt.length]}return ok[0]||L[0]}
+/* the road: mua lén when an agent stands and the market stretches her purse further (a finer grade than Nội vụ phủ gives her lightly), or Nội vụ phủ is out of reach */
+function vlBuyRoad(p){const b=p.bac||0,kn=vlNvpPick(p),payN=b>=itm(kn).pr;if(vlAgent(p)){const ko=vlOutPick(p);if(b>=vlOutPrice(ko)&&(!payN||vlG({k:ko})>vlG({k:kn})))return "out"}return "nvp"}
 function vlAskRoad(p){const G=vlGivers(p).sort((a,b)=>b.o-a.o)[0];return G?G.k:null}
-window.vlBuyRoad=vlBuyRoad;window.vlAskRoad=vlAskRoad;
+window.vlBuyRoad=vlBuyRoad;window.vlAskRoad=vlAskRoad;window.vlMatPick=vlMatPick;window.vlNvpPick=vlNvpPick;window.vlOutPick=vlOutPick;
+/* the ONE road of a builder card (vlcraft by material, vlnvp / vlout by veil) under its vlget tier name; its face leads «thành» with what she gets */
+function vlRoad(pid,f,n,vlr,lead){let d=null;try{d=PEND[pid]({})}catch(e){}const o=d&&Array.isArray(d.o)?d.o.find(f):null;if(!o)return null;
+ const j=String(o.j67||"");return Object.assign({},o,{n,vlr,j67:o.lock?j:/thành: /.test(j)?j.replace(/thành: /,`thành: ${lead}, `):j+` · thành: ${lead}`})}
 PEND.vlget=pp=>{if(!S||S.dead)return null;const sc=S.scar?scarOf(S):null;const O=[];const ag=vlAgent(S);
- O.push(vlOpt({n:"Tự tay kết mạng · vừa",vlr:"craft",fx:{},x:`tốn: ${BAL.btn.veilCraft.k} khắc, Sức -${VL.craftSuc} · thành: trò thêu, chơi càng khéo mạng càng quý`,go:()=>{if(!can(BAL.btn.veilCraft.k)||S.suc<VL.craftSuc+5){log("Không đủ khắc hay Sức để tự tay kết mạng.");return}pushDil(mkP("vlcraft"),"Tự tay kết mạng")}}));
- O.push(vlOpt({n:"Đặt ở Nội vụ phủ · nặng",vlr:"nvp",fx:{},x:`tốn: ${BAL.btn.veil.k} khắc · thành: mạng đúng phẩm của ngươi, giá theo phẩm`,go:()=>{if(!can(BAL.btn.veil.k))return;pushDil(mkP("vlnvp"),"Nội vụ phủ")}}));
- O.push(vlOpt({n:"Sai người mua lén ngoài cung · nặng",vlr:"out",fx:{},x:ag?`tốn: ${BAL.btn.veil.k} khắc · thành: rẻ hơn, nhiều kiểu · kèm: chưa rõ phẩm, lộ ra thì Danh -${VL.outDanh}`:"chưa có ma ma, thái giám hay cung nữ tin cẩn để sai",go:()=>{if(!ag||!can(BAL.btn.veil.k))return;pushDil(mkP("vlout"),"Mua lén ngoài cung")}}));
- for(const G of vlGivers(S))O.push(vlOpt({n:`Xin ${G.n} ban mạng · nhẹ`,vlr:G.k,vlo:G.o,fx:{},x:`${word(G.o)} · tốn: ${BAL.btn.veil.k} khắc · thành: ${G.n} ban mạng Tinh phẩm đúng phẩm · hỏng: ${G.n} với ngươi -${VL.askFail}`,go:()=>{if(!can(BAL.btn.veil.k))return;const fz=G.o;/* the odds on this card (j9 fzRun) */spend(BAL.btn.veil.k);log(fzRun(fz,null,()=>vlAsk(S,G.k)));render()}}));
+ {const m=vlMatPick(S);const c=vlRoad("vlcraft",o=>o.vlm===m,"Tự tay kết mạng · vừa","craft",`kết bằng ${VL_MATS[m]}`);
+  if(c){const g0=c.go;c.go=()=>{if(!can(BAL.btn.veilCraft.k)||S.suc<VL.craftSuc+5){if(VL.mat[m])apply({bac:VL.mat[m]});log("Không đủ khắc hay Sức để tự tay kết mạng.");return}g0()};O.push(c)}}
+ {const k=vlNvpPick(S);const c=vlRoad("vlnvp",o=>o.vlk===k,"Đặt ở Nội vụ phủ · nặng","nvp",`${itm(k).n} · ${WD_GRADE[vlG({k})]}`);if(c){const g0=c.go;c.go=()=>{if(!can(BAL.btn.veil.k)){apply({bac:itm(k).pr});return}g0()};O.push(c)}}
+ {const k=vlOutPick(S);const c=ag?vlRoad("vlout",o=>o.vlk===k,"Sai người mua lén ngoài cung · nặng","out",`${itm(k).n} · ${WD_GRADE[vlG({k})]}`):null;
+  if(c){const g0=c.go;c.go=()=>{if(!c.lock&&!can(BAL.btn.veil.k)){apply({bac:vlOutPrice(k)});return}g0()};O.push(c)}
+  else O.push(vlOpt({n:"Sai người mua lén ngoài cung · nặng",vlr:"out",fx:{},off:true,x:"chưa có ma ma, thái giám hay cung nữ tin cẩn để sai"}))}
+ for(const G of vlGivers(S))O.push(vlOpt({n:`Xin ${G.n} ban mạng · nhẹ`,vlr:G.k,vlo:G.o,fx:{},x:`${word(G.o)} · tốn: ${BAL.btn.veil.k} khắc · thành: ${G.n} ban ${itm(vlKey(Math.min(8,wdPOf(S)),1)).n} (Tinh phẩm) đúng phẩm · hỏng: ${G.n} với ngươi -${VL.askFail}`,go:()=>{if(!can(BAL.btn.veil.k))return;const fz=G.o;/* the odds on this card (j9 fzRun) */spend(BAL.btn.veil.k);log(fzRun(fz,null,()=>vlAsk(S,G.k)));render()}}));
  O.push({n:"Thôi",fx:{},j67:"tốn: không tốn gì"});
  return{who:pMe(),t:`<p>${sc?`Mặt ngươi bị thương (${sc.name}): Sắc đang mất ${sc.sacLost}. `:""}${S.rash&&typeof rshOf==="function"?`Mặt ngươi nổi mẩn (${rshOf(S).name}): Sắc đang mất ${rshOf(S).lost}. `:""}Mạng che mặt phải tự làm, mua hoặc được ban.</p><p class="past">${vlGivers(S).map(G=>`Xin ${G.n} ban: ${word(G.o)}, hỏng thì ${G.n} quý ngươi -${VL.askFail}.`).join(" ")}${ag?` Mua lén qua ${ag.name}: lộ ra thì Danh -${VL.outDanh}.`:""} Mạng phẩm cao hơn phẩm của ngươi là vượt phẩm (chưa ai biết cho tới khi có người nhận xét).</p>`,o:O}};
-PEND.vlcraft=pp=>{const lv=vlLv(S),a=ARTS.find(x=>x.k===vlArt());const O=[0,1,2].map(m=>vlOpt({n:`Kết bằng ${VL_MATN[m]}`,fx:VL.mat[m]?{bac:-VL.mat[m]}:{},x:`tốn: ${BAL.btn.veilCraft.k} khắc, Sức -${VL.craftSuc} · thành: ${vlGradeOdds(S,m)}`,go:()=>vlCraftRun(m)}));
+PEND.vlcraft=pp=>{const lv=vlLv(S),a=ARTS.find(x=>x.k===vlArt());const O=[0,1,2].map(m=>vlOpt({n:`Kết bằng ${VL_MATN[m]}`,vlm:m,fx:VL.mat[m]?{bac:-VL.mat[m]}:{},x:`tốn: ${BAL.btn.veilCraft.k} khắc, Sức -${VL.craftSuc} · thành: ${vlGradeOdds(S,m)}`,go:()=>vlCraftRun(m)}));
  O.push({n:"Thôi",fx:{},j67:"tốn: không tốn gì"});
  return{who:pMe(),t:`<p>Tự tay kết mạng che mặt bằng trò thêu. Phẩm của mạng là phần chơi, cộng ${a?a.n:"Thêu thùa"} bậc ${lv}, cộng vật liệu: thường thêm 0, tốt thêm 1, quý thêm 2.</p><p class="past">Dưới ${BAL.cut.veil[0]} ra mạng Thường, từ ${BAL.cut.veil[0]} Tinh phẩm, từ ${BAL.cut.veil[1]} Trân phẩm, từ ${BAL.cut.veil[2]} Tuyệt phẩm. Vật liệu quý ra kiểu mạng phẩm cao. Chơi được 5 phần: vải sa ra ${WD_GRADE[vlG({k:vlCraftOut(S,0,5)})]}, dây bạc ra ${WD_GRADE[vlG({k:vlCraftOut(S,1,5)})]}, kim tuyến ra ${WD_GRADE[vlG({k:vlCraftOut(S,2,5)})]}.</p>`,o:O}};
 function vlCraftRun(m){if(!can(BAL.btn.veilCraft.k)||S.suc<VL.craftSuc){if(VL.mat[m])apply({bac:VL.mat[m]});return}
  /* KIT §13.9: 2 khắc + Sức are taken on «Sẵn sàng» / «Kết nhanh» (kgDefer); the ✕ before it = free back (the material comes back with jaudit's pending cost) */
  const pay={khac:BAL.btn.veilCraft.k,suc:-VL.craftSuc},canDefer=typeof kgDefer==="function"&&typeof playArt==="function";if(!canDefer){spend(BAL.btn.veilCraft.k);apply({suc:-VL.craftSuc})}
  const fin=(raw,sk)=>{if(sk&&!window.__bot){/* mg-skip-all: a quick craft makes no work (the works rule, BAL.skip); the paid material comes back */if(VL.mat[m])S.bac+=VL.mat[m];log("Kết nhanh: không ra mạng, vật liệu trả lại.");try{render()}catch(x){}return}raw=cl(Math.round(raw||0),0,10);if(VL.mat[m])S.bac+=VL.mat[m];/* chooseM already paid; vlCraft pays it once */const k=vlCraft(S,m,raw);const it=itm(k);
-  const g=vlG({k});log(`<span class="g">Ngươi tự tay kết ${it.n} (${WD_GRADE[g]})</span>: phần chơi ${raw}${sk?" (để trời định)":""} + bậc ${vlLv(S)}${m?` + vật liệu +${m}`:""}. Cất vào rương.`);
-  Q.push({t:"Tự tay kết mạng",who:pMe(),h:`<p style="text-align:center">${typeof kitItem==="function"?kitItem({src:vlSrc(k),name:it.n,grade:g,size:"lg"}):""}</p><p>Ngươi kết xong <b>${it.n}</b> · ${WD_GRADE[g]}.</p><p class="past">Phẩm của mạng: chưa rõ. ${S.scar?"":"Cất vào rương."}</p>`,...(S.scar?{opts:[{n:`Đeo ${it.n}`,fx:{},x:"thành: đeo ngay, che vết trên mặt (không tốn khắc)",go:()=>{const j=S.inv.findIndex(e=>e&&e.k===k&&!e.h);const n=j>=0?vlWear(S,j):"";if(n)log(`Ngươi đeo ${n}.`);try{render()}catch(x){}}},{n:"Cất vào rương",fx:{},x:"thành: để dành, đeo lúc khác"}]}:{btn:"Đã hiểu"})});try{showModal();render()}catch(x){}};
+  const g=vlG({k});log(`<span class="g">Ngươi tự tay kết ${it.n} (${WD_GRADE[g]})</span> bằng ${VL_MATN[m]}${VL.mat[m]?`, Bạc -${VL.mat[m]}`:""}: phần chơi ${raw}${sk?" (để trời định)":""} + bậc ${vlLv(S)}${m?` + vật liệu +${m}`:""}. Cất vào rương.`);
+  Q.push({t:"Tự tay kết mạng",who:pMe(),h:`<p style="text-align:center">${typeof kitItem==="function"?kitItem({src:vlSrc(k),name:it.n,grade:g,size:"lg"}):""}</p><p>Ngươi kết xong <b>${it.n}</b> · ${WD_GRADE[g]}, bằng ${VL_MATN[m]}${VL.mat[m]?` (Bạc -${VL.mat[m]})`:""}.</p><p class="past">Phẩm của mạng: chưa rõ. ${S.scar?"":"Cất vào rương."}</p>`,...(S.scar?{opts:[{n:`Đeo ${it.n}`,fx:{},x:"thành: đeo ngay, che vết trên mặt (không tốn khắc)",go:()=>{const j=S.inv.findIndex(e=>e&&e.k===k&&!e.h);const n=j>=0?vlWear(S,j):"";if(n)log(`Ngươi đeo ${n}.`);try{render()}catch(x){}}},{n:"Cất vào rương",fx:{},x:"thành: để dành, đeo lúc khác"}]}:{btn:"Đã hiểu"})});try{showModal();render()}catch(x){}};
  if(typeof playArt==="function"){try{const go=()=>playArt({art:vlArt(),title:"Kết mạng che mặt",quick:{n:"Kết nhanh",sure:1,win:"không ra mạng, vật liệu trả lại"},onDone:(raw,o)=>fin(raw,o&&o.skipped)});if(canDefer)kgDefer(pay,go);else go();return}catch(x){console.error(x)}}if(canDefer)kgPayNow(pay);fin(5,true)}
-PEND.vlnvp=pp=>{const L=vlNvpList(S);const O=L.map(k=>vlOpt({n:`${itm(k).n} · ${WD_GRADE[vlG({k})]}`,fx:{bac:-itm(k).pr},x:`tốn: ${BAL.btn.veil.k} khắc · thành: đồ phẩm ${wdPName(+k[2])}, ${VL_COVER[vlG({k})]}`,go:()=>{spend(BAL.btn.veil.k);S.bac+=itm(k).pr;log(vlBuyNvp(S,k))}}));
+PEND.vlnvp=pp=>{const L=vlNvpList(S);const O=L.map(k=>vlOpt({n:`${itm(k).n} · ${WD_GRADE[vlG({k})]}`,vlk:k,fx:{bac:-itm(k).pr},x:`tốn: ${BAL.btn.veil.k} khắc · thành: đồ phẩm ${wdPName(+k[2])}, ${VL_COVER[vlG({k})]}`,go:()=>{spend(BAL.btn.veil.k);S.bac+=itm(k).pr;log(vlBuyNvp(S,k))}}));
  O.push({n:"Thôi",fx:{},j67:"tốn: không tốn gì"});return{who:pEunCourt("ped"),t:"<p>Thái giám Nội vụ phủ dâng sổ mẫu: “Mạng che theo phẩm của "+kSay({srv:"m"},S,"{goi}")+", xin người chọn.”</p>",o:O}};
 PEND.vlout=pp=>{const ag=vlAgent(S);if(!ag)return null;const L=vlOutList(S);const lk=vlLeak(S,ag);
- const O=L.map(k=>vlOpt({n:`${itm(k).n} · ${WD_GRADE[vlG({k})]}`,fx:{bac:-vlOutPrice(k)},x:`${word(100-lk)} · tốn: ${BAL.btn.veil.k} khắc · thành: ${VL_COVER[vlG({k})]} · kèm: chưa rõ phẩm; lộ ra thì Danh -${VL.outDanh}`,go:()=>{spend(BAL.btn.veil.k);S.bac+=vlOutPrice(k);log(vlBuyOut(S,k))}}));
+ const O=L.map(k=>vlOpt({n:`${itm(k).n} · ${WD_GRADE[vlG({k})]}`,vlk:k,fx:{bac:-vlOutPrice(k)},x:`${word(100-lk)} · tốn: ${BAL.btn.veil.k} khắc · thành: ${VL_COVER[vlG({k})]} · kèm: chưa rõ phẩm; lộ ra thì Danh -${VL.outDanh}`,go:()=>{spend(BAL.btn.veil.k);S.bac+=vlOutPrice(k);log(vlBuyOut(S,k))}}));
  O.push({n:"Thôi",fx:{},j67:"tốn: không tốn gì"});return{who:pMe(),t:`<p>${ag.name} thưa: “Chợ ngoài cửa Thần Vũ có đủ kiểu mạng, rẻ hơn Nội vụ phủ, chỉ là không biết đồ phẩm nào.”</p>`,o:O}};
 function vlWearUI(ix){const n=vlWear(S,ix);if(!n)return;window.__vlPick=null;log(`Ngươi đeo ${n}.`);render()}
 function vlOffUI(){const n=vlOff(S);if(n)log(`Ngươi tháo ${n}, cất vào rương.`);render()}
@@ -203,11 +223,12 @@ function vlNpcMonth(v){if(!v||v===S||!v.alive||v.out||!vlNeed(v)){if(v&&v!==S)vl
  let i=vlNpcBestIx(v);if(i<0){const P=Math.min(8,wdPOf(v));const k0=vlKey(P,0);
   /* npc-purpose G2: she needs one (scar / rash) and takes the way that fits her: buy when she has the bạc, make it when she knows the craft,
      ask the Thái hậu / Hoàng hậu who favours her most; the finer kind only when her purse runs to it */
-  const W=BAL.ag.why.vlGet,bac=v.bac||0,G=vlGivers(v),pr0=itm(k0).pr,pr1=itm(vlKey(P,1)).pr;
+  const W=BAL.ag.why.vlGet,bac=v.bac||0,G=vlGivers(v),pr0=itm(k0).pr;
   const how=npwPick(["buy","craft","ask"],h=>h==="buy"?(bac>=pr0+10?W.buy+(bac-pr0)/W.bacDiv:0):h==="craft"?(vlLv(v)>=1?W.craft+vlLv(v)*W.lv:0):(G.length?W.ask+Math.max(...G.map(g=>g.o))*W.askO:0));
-  if(how==="buy"){const k=bac>=pr1+30&&npwPick([1,0],i=>i?(bac-pr1)/W.bacDiv:W.plain)===1?vlKey(P,1):k0;vlBuyNvp(v,k)}
-  else if(how==="craft"){const m=bac>=VL.mat[1]+20&&npwPick([1,0],i=>i?(bac-VL.mat[1])/W.bacDiv:W.plain)===1?1:0;vlCraft(v,m,R(11))}
-  else if(how==="ask"){const g=npwPick(G,g=>g.o);if(g)vlAsk(v,g.k)}
+  /* F-LAW2-FAM3 (law 1): the road, the veil and the material are picked by HER functions (vlBuyRoad / vlNvpPick / vlOutPick / vlMatPick / vlAskRoad) */
+  if(how==="buy"){if(vlBuyRoad(v)==="out")vlBuyOut(v,vlOutPick(v));else vlBuyNvp(v,vlNvpPick(v))}
+  else if(how==="craft")vlCraft(v,vlMatPick(v),R(11));
+  else if(how==="ask"){const g=vlAskRoad(v);if(g)vlAsk(v,g)}
   i=vlNpcBestIx(v)}
  if(i>=0){vlWear(v,i);try{if(typeof knows!=="function"||knows(v))log(`${rkName(v)} ${v.name} đeo mạng che mặt.`)}catch(e){}}}
 /* friends send one to whoever is scarred and unveiled (her too: the gift arrives as the usual gift card) */

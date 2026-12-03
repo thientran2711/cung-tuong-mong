@@ -5,7 +5,7 @@
    Old saves: a work without `wk.r` keeps the old tier picture and name. NPC works get a recipe they can make (same rule as her).
    Pictures: img/item-tp-<kind>-<rid>-b<1..4>.webp (+ item512/); a kind whose pictures are not drawn yet (not in WKR_ART) falls back
    to the old tier picture img/item-tp-<kind>-b<n>.webp. ================= */
-const WKR_LV=[0,0,0,1,1,1,2,2,3,3];
+Object.assign(BAL.tbl,{WKR_LV:[0,0,0,1,1,1,2,2,3,3]});const WKR_LV=BAL.tbl.WKR_LV;
 /* cooking steps: [ingredient, heat 0 nhỏ / 1 vừa / 2 lớn] (j91 k91Cook); `like` = the j1 LIKES entry this recipe answers ("hợp ý") */
 const WKR={
  mon:[["Cháo trắng hành phi",[["Nước giếng",2],["Gạo tám",1],["Hành tím",0],["Hành ngò",0]]],

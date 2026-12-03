@@ -24,7 +24,7 @@ function mgpGenNghe(){const out=[],NK=10,tri=[];for(let a=0;a<NK;a++)for(let b=a
 const MGP_ALMS={1:[["Tiểu cung nữ","mới vào cung"],["Tiểu thái giám","làm việc nặng"],["Tiểu cung nhân","còn nhỏ"],["Bé giữ đèn","mới vào cung"],["Bé quét lá","còn nhỏ"],["Tiểu đồng hầu trà","mới tới"],["Bé hầu mực","mới vào cung"],["Tiểu cung nữ giặt áo","tuổi còn nhỏ"]],
  2:[["Cung nhân ốm","vừa khỏi bệnh"],["Cung nhân góa","tuổi cao"],["Lão cung nhân","già yếu, lưng còng"],["Cung nữ giặt áo","tay nứt nẻ"],["Hai mẹ con nghèo","xin ăn ở cổng"],["Thợ vá áo","mắt mờ"],["Người gánh củi","mỏi vai"],["Ma ma quét sân","gió lạnh buốt"],["Cung nữ khâu vá","tay run"],["Phu kiệu lưng đau","làm việc nặng"],["Bà hàng nước","nghèo khó"],["Cung nữ canh đèn","thức đêm"],["Người nhặt lá","gầy yếu"],["Cung nhân thêu","mắt kém"]],
  3:[["Lão ma ma","đói lả"],["Lão thái giám","ốm yếu"],["Cụ bà xin ăn","đói rét"],["Cung nhân bệnh nặng","sốt chưa lui"],["Lão phu kiệu","đói lả"],["Bà góa nghèo","ba ngày chưa ăn"]]};
-const MGP_ALMS_SHAPE=[{pool:5,need:[2,1,2]},{pool:8,need:[3,2,1,2]},{pool:7,need:[2,3,2]}];/* = TD_ALMS (jtd.js) */
+Object.assign(BAL.tbl,{MGP_ALMS_SHAPE:[{pool:5,need:[2,1,2]},{pool:8,need:[3,2,1,2]},{pool:7,need:[2,3,2]}]});const MGP_ALMS_SHAPE=BAL.tbl.MGP_ALMS_SHAPE;/* = TD_ALMS (jtd.js) */
 function mgpGenTdHanh(){const out=[];
  for(let i=0;i<mgpcN("td_hanh");i++){const id=`td_hanh-${i}`,R=mgpRng(id),taken=new Set(),rounds=MGP_ALMS_SHAPE.map(sh=>({pool:sh.pool,list:mgpcShuf(R,sh.need).map(nd=>{let p,g=0;do{p=mgpcPick(R,MGP_ALMS[nd]);g++}while(taken.has(p[0])&&g<30);taken.add(p[0]);return[p[0],p[1],nd]})}));
   out.push({id,rounds})}return out}

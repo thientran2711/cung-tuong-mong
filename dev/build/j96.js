@@ -11,7 +11,7 @@
    Cờ: window.TM96_ON (mặc định bật) · trọng số TM96_W theo xuất thân · localStorage "ctm-tm96" = "1" (luôn có) / "0" (không bao giờ).
    Lựa chọn trong chương chỉ hiện chi phí (OWNER_DECISIONS 11/14); thẻ kết quả vẫn ghi đủ số. */
 window.TM96_ON=window.TM96_ON!==false;
-const TM96_W={tt:.55,dtq:.55,muoi:.55,thd:.65,ch:.5,td:.6,nc:.55};
+Object.assign(BAL.tbl,{TM96_W:{tt:.55,dtq:.55,muoi:.55,thd:.65,ch:.5,td:.6,nc:.55}});const TM96_W=BAL.tbl.TM96_W;
 const TM96V={
  tt:{role:"Hàn lâm học sĩ",pre:"Hàn lâm",up:"Ngự sử đại phu",fr:"official",fid:["official:o3","official:o6","official:o2"],haunts:["thu","vuon"],
   bg:"bạn học cùng tư thục trong phủ Tể tướng, môn sinh cha ngươi quý nhất",how:"đỗ đầu kỳ thi Hội, vào Hàn lâm viện, ngày ngày dâng sách vào Cần Chính điện",

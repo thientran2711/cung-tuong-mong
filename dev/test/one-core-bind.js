@@ -25,7 +25,12 @@ const SITE=new Set(['eff','road','arc']);
 const NAMEY=/^[A-Za-z_$][\w$]*$/;
 const TYPEW=new Set(['function','object','string','number','boolean','undefined','symbol','bigint']);
 const isFn=n=>n&&/Function/.test(n.type);
+/* F-ONECORE-3: a module rule table moved into BAL.tbl keeps its old name as a module-level alias (const H54=BAL.tbl.H54): a read or a print of
+   H54.fee IS BAL.tbl.H54.fee (the alias names are taken from the top level of every module, so a local of the same name elsewhere is a
+   different object only when it is declared inside a function: those are left out by the ALIAS_LOCAL scan below) */
+let ALIAS=Object.create(null);
 function balPath(n){const p=[];let c=n;while(c.type==='MemberExpression'){let k;if(!c.computed)k=c.property.name;else if(c.property.type==='Literal')k=String(c.property.value);else return null;p.unshift(k);c=c.object}
+ if(c.type==='Identifier'&&ALIAS[c.name]&&p.length)return['tbl',ALIAS[c.name],...p];
  return c.type==='Identifier'&&c.name==='BAL'&&p.length?p:null}
 /* the key a read names: BAL.eff.j8.go_2[1] → eff.j8.go_2 (an index of a [a,b] amount is the same key) */
 const keyOf=p=>{const q=p.slice();while(q.length>1&&/^\d+$/.test(q[q.length-1]))q.pop();return q.join('.')};
@@ -37,6 +42,10 @@ function eqLit(t){if(!t)return[];if(t.type==='LogicalExpression')return eqLit(t.
 function index(B){
  const ORDER=fs.readFileSync(path.join(B,'assemble.py'),'utf8').match(/for f in \[([^\]]+)\]/)[1].match(/'([^']+)'/g).map(s=>s.slice(1,-1)).filter(f=>/^j/.test(f));
  const mods=ORDER.map(f=>{const src=fs.readFileSync(path.join(B,f),'utf8');const comments=[];return{f,src,comments,ast:acorn.parse(src,{ecmaVersion:'latest',locations:true,onComment:comments})}});
+ ALIAS=Object.create(null);for(const m of mods)for(const st of m.ast.body)if(st.type==='VariableDeclaration')for(const d of st.declarations){const q=d.init&&balPath(d.init);
+  if(d.id.type==='Identifier'&&q&&q.length===2&&q[0]==='tbl'&&q[1]===d.id.name)ALIAS[d.id.name]=d.id.name}
+ /* a name declared again inside a function of any module (a local VL / KT …) is not the table: drop it */
+ for(const m of mods)walk(m.ast,(x,st)=>{if(x.type==='VariableDeclarator'&&x.id.type==='Identifier'&&ALIAS[x.id.name]&&st.some(y=>isFn(y))&&!(x.init&&balPath(x.init)))delete ALIAS[x.id.name]});
  const FN=Object.create(null);/* name → [{m,node}] */const LINK=Object.create(null);/* key → [{m,node}] (A("k") defs, if(…==="k") branches, case "k") */
  const reads=[];/* {m,n,key} */const prints=[];const NOBJ={};/* option name → [{m,node}] */
  const addL=(k,m,node,kind)=>{(LINK[k]=LINK[k]||[]).push({m,node,kind})};
@@ -100,10 +109,17 @@ function bind(B){const idx=index(B);const {mods,FN,LINK,NOBJ,reads,prints}=idx;
  /* the key is read in node, or in a function node calls (depth 2) */
  function readDeep(m,node,key,depth,seen){if(readIn(m,node,key))return true;if(!depth)return false;
   for(const nm of callsC(node)){if(PRINT.has(nm))continue;for(const d of FN[nm]||[]){if(seen.has(d.node))continue;seen.add(d.node);if(readDeep(d.m,d.node,key,depth-1,seen))return true}}return false}
+ /* the moved module tables' values (static: the literal each module writes into BAL.tbl; null = not evaluable statically, existence then unchecked) */
+ const TBLV=Object.create(null);for(const m of mods)walk(m.ast,x=>{if(x.type==='CallExpression'&&x.callee.type==='MemberExpression'&&x.callee.object.name==='Object'&&x.callee.property.name==='assign'&&x.arguments.length===2&&x.arguments[1].type==='ObjectExpression'){const q=x.arguments[0].type==='MemberExpression'&&balPath(x.arguments[0]);if(!q||q.join('.')!=='tbl')return;
+  for(const pp of x.arguments[1].properties){if(pp.type!=='Property'||pp.computed)continue;const nm=pp.key.name||pp.key.value;try{TBLV[nm]=Function('BAL','return ('+m.src.slice(pp.value.start,pp.value.end)+')')(new Proxy({},{get:()=>new Proxy({},{get:()=>0})}))}catch(e){TBLV[nm]=null}}}});
  const bad=[];const out=[];
  for(const P of prints){const {m,stack:st,key}=P;
   /* example numbers that no rule reads by design: the kit sample page (BAL.kitpage) and the Hạnh lesson's first-time example picture (BAL.td.exNeed) */
   if(P.p[0]==='kitpage'||key==='td.exNeed'){out.push(Object.assign(P,{ok:true,how:'example number (no rule by design)'}));continue}
+  /* F-ONECORE-3: a print of a moved module table (BAL.tbl.NAME.x, written NAME.x) must name a key that EXISTS in that table (its literal is
+     evaluated from the module's Object.assign(BAL.tbl,{NAME:…})) and the table must be read by a rule (tbl.NAME or deeper) */
+  if(P.p[0]==='tbl'){const v=TBLV[P.p[1]];let ex=v!==undefined;if(ex&&v!==null)for(const k of P.p.slice(2)){if(v===null)break;const c=ex===true?v:ex;if(c==null||typeof c!=='object'||!(k in c)){ex=false;break}ex=c[k]}
+   const ok=ex!==false&&anyReadOf(key,2);out.push(Object.assign(P,{ok,how:ok?'module table (BAL.tbl): key exists, table read by a rule':ex===false?'module table (BAL.tbl): NO SUCH KEY':'module table (BAL.tbl): table read by no rule'}));if(!ok)bad.push(P);continue}
   if(!SITE.has(P.p[0])){const ok=anyReadOf(key,1);out.push(Object.assign(P,{ok,how:ok?'concept: read by a rule':'concept: read by no rule'}));if(!ok)bad.push(P);continue}
   /* walk up to the option boundary */
   let scope=null;

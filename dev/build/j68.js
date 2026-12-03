@@ -6,7 +6,7 @@
    Anti-repetition: per-life cooldown per template and per variant; cross-life history in the shared no-repeat memory jnorep (localStorage 'ctm-nr', BAL.nr.lives lives; was 'ctm-e68h') lowers the weight of what was seen.
    Hook for other storyline modules: e68Busy() is true if j68 fired a big beat this month; j68 honours storyBusy() if defined. */
 const E68=[],E68I={},Q68=[],Q68I={};
-const E68CFG={cd:54}; /* npc-purpose: the weekly p / visit-swap rolls are gone: BAL.ag.why.e68.gap; a j68 visit only when no stock visitor has a reason */
+Object.assign(BAL.tbl,{E68CFG:{cd:54}});const E68CFG=BAL.tbl.E68CFG; /* npc-purpose: the weekly p / visit-swap rolls are gone: BAL.ag.why.e68.gap; a j68 visit only when no stock visitor has a reason */
 const G6=t=>`<span class="g">${t}</span>`,R6=t=>`<span class="r">${t}</span>`;
 function e68(){if(!S)return null;const e=S.e68=S.e68||{};e.cd=e.cd||{};e.vu=e.vu||{};e.fu=e.fu||[];e.q=e.q||[];e.qcd=e.qcd||{};e.ch=e.ch||{};e.n=e.n||0;e.qn=e.qn||0;e.cong=e.cong||0;e.qdone=e.qdone||0;e.qfail=e.qfail||0;e.npcq=e.npcq||[];
  if(!e.lid)e.lid=nrLife();return e}
@@ -134,7 +134,7 @@ function evBusyMonth(){return e68Busy()}
    - Mandatory ones (endings, news digest, pregnancy/birth, Thánh chỉ, festivals, story beats, tests, anything the player opened, anything tagged {must:1}) are never held.
    - Cooldowns: the same template not within E68S.tpl tuần; the same exact event (same actor + same text) not within E68S.key tuần (servant mishaps ~ once a season);
      the same actor is not featured in two optional events in a row. */
-const E68S={day:2,tpl:5,key:10,stale:0,hold:4};/* NOTICE-ORDER (owner 29/11 ~19:18Z «báo lộn xộn», law 11): stale 6 → 0 tuần: a held OPTIONAL card (a visit, a servant's ask, a summons) lives only through the day it came in; it is never shown on a later day as a stale card of yesterday (the bots saw «Thái hậu triệu» / «Kẻ hầu xin» held from one morning to the next day's tối). Its line still goes to the log (evDropInfo) */
+Object.assign(BAL.tbl,{E68S:{day:2,tpl:5,key:10,stale:0,hold:4}});const E68S=BAL.tbl.E68S;/* NOTICE-ORDER (owner 29/11 ~19:18Z «báo lộn xộn», law 11): stale 6 → 0 tuần: a held OPTIONAL card (a visit, a servant's ask, a summons) lives only through the day it came in; it is never shown on a later day as a stale card of yesterday (the bots saw «Thái hậu triệu» / «Kẻ hầu xin» held from one morning to the next day's tối). Its line still goes to the log (evDropInfo) */
 const OPTPID=new Set(["vase","coldletter","embezzle","tuyen","thbenh","loveletter","h54met","h54sad","h54tut","h54show","cnvScold","cnvBribe","cnvFrame","cnvBlack","cnvFest","cnvWed"]);
 const OPTT=/^(Có người đến|Kẻ hầu xin|Hoàng thượng đến|Thái hậu triệu|Một ánh mắt|Việc của kẻ hầu|Việc khó xử|Hàng chợ đen|Thánh thượng ban thưởng|Thái hậu ban thưởng)$/;
 function evOptional(m){if(!m||m.must||m.nl||/end|pcm|nlcard/.test(m.cls||""))return false;if(m.opt)return true;

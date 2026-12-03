@@ -7,7 +7,7 @@
    3. Walking into a place with a stray → event card (cost only): Báo thị vệ · Báo Cung Chính ti · Làm như không thấy · Giấu giúp · Núp nghe lén.
    4. The same rules for NPC consorts (menDecide → menReport / menHide), and she can be the one caught (talking alone with a man there).
    ============================================================================================================================= */
-const MEN={banS:12,banF:36,grudge:22,path:25};
+Object.assign(BAL.tbl,{MEN:{banS:12,banF:36,grudge:22,path:25}});const MEN=BAL.tbl.MEN;
 /* men's natures live in the pool nết (jnet netOf; old words → BAL.net.old: phong lưu / đa tình → Ham vui, tham vọng → Tham vọng); hasT reads the nết,
    so these lists name the nết (npc-purpose G1 #8, LUẬT SỬA CẢ NHÓM: with the old words every rove / fancy / bribe test on a man was dead) */
 const MEN_NET=t=>(typeof BAL!=="undefined"&&BAL.net&&BAL.net.old&&BAL.net.old[t])||t;
@@ -44,7 +44,7 @@ function menH(x){let h=7;for(const c of String(x))h=(h*31+c.charCodeAt(0))%10000
 function menHcPal(v){const k=palaceOf(v);return k==="home"?null:k}
 function menGi(m){return Math.max(0,menGuards().indexOf(m))}
 /* the guards' roster keeps its 3 shifts (old balance): buổi -> shift index [sáng, trưa, chiều, tối] = [0,0,1,2] (trưa rides the morning shift); 2 shifts of 3 on duty, the post turns with the week */
-const MEN_SHIFT=[0,0,1,2];
+Object.assign(BAL.tbl,{MEN_SHIFT:[0,0,1,2]});const MEN_SHIFT=BAL.tbl.MEN_SHIFT;
 function menDuty(m,w,b){if(m.rw!=="thị vệ")return null;const i=menGi(m);if((w*3+MEN_SHIFT[b]+i)%3===0)return null;return["thu","dtd","ksp"][(w+i)%3]}
 /* craftsmen's work orders (Nội vụ phủ): every other tuần, in the morning or afternoon, at the palaces in turn (highest rank first) */
 function menOrder(m,w){if(m.rw!=="nhạc sư"&&m.rw!=="họa sư")return null;const i=+m.id.slice(1)||0;if((w+i)%2)return null;

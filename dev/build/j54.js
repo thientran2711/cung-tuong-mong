@@ -4,7 +4,7 @@
    hMet id of the young man she loves, hB betrothal {kind,s,b}, hW married {kind:"nha"|"tinh"|"hoa",s:{...},y,joy,b}, hV/hL last speak/letter turn, hBan last talks turn.
    on a mother: hon = backing from her daughters' in-law houses (adds to seat contests and faction strength, same for everyone), hpc = last princess event turn. */
 const H54A=[["cam","Cầm"],["ky","Kỳ"],["thi","Thi"],["hoa","Họa"],["vu","Vũ"]];const H54N={cam:"Cầm",ky:"Kỳ",thi:"Thi",hoa:"Họa",vu:"Vũ"};
-const H54={fee:6,cd:3,tut:2.6,nat:.45,good:48,poor:26,dow:[40,30,20],back:[14,9,5],love:5,clanRel:8,envy:-4,hoa:{danh:10,th:8,sung:6,bac:60,suc:-15},joy:[25,40],sad:40,ask:8};
+Object.assign(BAL.tbl,{H54:{fee:6,cd:3,tut:2.6,nat:.45,good:48,poor:26,dow:[40,30,20],back:[14,9,5],love:5,clanRel:8,envy:-4,hoa:{danh:10,th:8,sung:6,bac:60,suc:-15},joy:[25,40],sad:40,ask:8}});const H54=BAL.tbl.H54;
 const H54T=["Công chúa","Trưởng công chúa","Cố Luân công chúa"];
 const H54OFF={"Tể tướng":["Tể tướng","Tham tri chính sự","Thị lang Trung thư"],"Đại tướng quân":["Đại tướng quân","Phó tướng","Đô úy"],"Lễ bộ":["Thượng thư bộ Lễ","Thị lang bộ Lễ","Lang trung bộ Lễ"],"Hộ bộ":["Thượng thư bộ Hộ","Thị lang bộ Hộ","Lang trung bộ Hộ"],"Hàn lâm":["Hàn lâm Học sĩ","Hàn lâm Thị giảng","Hàn lâm Biên tu"]};
 function h54Mom(k){const e=allKids().find(([x])=>x===k);return e?(e[1]||S):null}
@@ -171,7 +171,7 @@ function h54PGood(b){return Math.round(100*Math.max(0,Math.min(31,31-Math.max(0,
 function h54PPoor(b){return Math.round(100*Math.max(0,Math.min(31,Math.ceil(H54.poor-b)))/31)}
 function h54BestArt(k,f){return h54Arts(f).sort((a,b)=>h54Base(k,b)-h54Base(k,a))[0]}
 function h54Perf(){return h54Daus().filter(([k,p])=>h54Home(k)&&k.age>=6&&k.hp>=35&&h54Live(p))}
-const H54G={good:{fond:2,danh:1},top:{fond:4,sung:3,danh:1},poor:{fond:-2,danh:-1},skip:{fond:-1}};
+Object.assign(BAL.tbl,{H54G:{good:{fond:2,danh:1},top:{fond:4,sung:3,danh:1},poor:{fond:-2,danh:-1},skip:{fond:-1}}});const H54G=BAL.tbl.H54G;
 function h54GainTxt(){return `được khen: Hoàng thượng thương con +${H54G.good.fond}, Danh +${H54G.good.danh}; đứng đầu thêm thương con +${H54G.top.fond}, ${sgStat(H54G.top.sung)}, Danh +${H54G.top.danh}`}
 function h54Run(f,title,mine){const P=h54Perf();const byMom=new Map();P.forEach(([k,p])=>{if(!byMom.has(p))byMom.set(p,[]);byMom.get(p).push(k)});const res=[];
  for(const [p,ks] of byMom){let k,a,skip=false;

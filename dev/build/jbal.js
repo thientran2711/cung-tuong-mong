@@ -231,6 +231,10 @@ Object.assign(BAL,{
    already exist in their own module got the new keys there instead (a jbal key would be overwritten when the module re-assigns its table):
    BAL.eit.cool / kcSac (jeitem), BAL.lux.plainP / plainDuc (jlux), BAL.nightEnd.after.bearDanh / replySuc (jne), BAL.sp.k (jpromsv). */
 Object.assign(BAL,{
+ /* F-ONECORE-3 (law 4 ONE CORE, MAIN 222): the module rule tables live HERE, in BAL.tbl.<their old name>. Each module still writes its
+    own table where it always stood (Object.assign(BAL.tbl,{NAME:{…}}) = a rulebook body, same load order, numbers unchanged) and keeps
+    the old name as an alias (const NAME=BAL.tbl.NAME, one object). one-core-guard G6 fails any ALL-CAPS numeric rule table typed outside BAL. */
+ tbl:{},
  actK:2,          /* khắc a scheme act on a person takes (j8 doAct / j6 act cards; jsgame Tự ra tay and place acts, jslap Giáng tay read it) */
  servK:2,         /* khắc a servant act takes (j10 Mua chuộc / Dọa; jsgame Mặc cả reads it) */
  m95:{accPer:15/* caught-in-act accusation: + accPer × the pieces of the matching charge (was typed pr*15 on the total) */,dtdSung:50,       /* Sủng below which the Emperor is not shown / met in Dưỡng tâm điện (j2's door uses the same 50) */
@@ -338,7 +342,9 @@ Object.assign(BAL,{confess:{base:70,sungDiv:4,thDiv:5},
  /* the road with a man (j22 manCards, her and an NPC consort alike): Sắc / Tâm cơ divisors of «Liếc mắt» / «Trao khăn tay»; a tryst within seenW tuần may leave proof with a hostile woman whose tai mắt dig it up (npcWhy trystKnow, her and an NPC alike) */manRd:{sacD:5,tcD:5,seenW:3},
  btn:{courtHoi:{k:2},kidTeach:{k:2},kidCare:{k:2},kidGuard:{k:2,mo:2,blk:50},cnv:{k:1},h54Thu:{k:1},wkShow:{k:2},h54Day:{k:2,suc:5},kidHeal:{k:2,suc:10},htAsk:{k:1},loSneak:{k:1},
   /* d-followups-1 (law 4, one core): the khắc of every act whose card used to TYPE it («2 khắc»); card text, can() and spend() all read these */
-  svHoi:{k:2},svSearch:{k:2},svPlant:{k:2},svLook:{k:1},svMua:{k:2},svDoa:{k:2},fac:{k:2},kidAct:{k:2},accAsk:{k:1},h54Noi:{k:2},h54Ban:{k:2},empAct:{k:2},itemUse:{k:2},inspect:{k:2},kidTut:{k:1},kidFav:{k:2},q72:{k:1},wkGive:{k:2},wkSell:{k:1},econSell:{k:1},dbsv:{k:1},virLes:{k:2},pkBan:{k:2},wear:{k:1},loAct:{k:1},men:{ask:1,bao:1,ccti:2,giau:1,nghe:1},petShop:{k:1},rcpRead:{k:1},rcpTy:{k:1},rcpSpy:{k:2},tsb:{k:1,th:2},veilCraft:{k:2},veil:{k:1},wdTrade:{k:1},groom:{k:1},accSneak:{k:1},accLead:{k:1}},/* Thú tội tư thông (a chance, the Emperor's mercy): base + Sủng/sungDiv + Thái hậu/thDiv; hỏng: bị ban chết */
+  svHoi:{k:2},svSearch:{k:2},svPlant:{k:2},svLook:{k:1},svMua:{k:2},svDoa:{k:2},fac:{k:2},kidAct:{k:2},accAsk:{k:1},h54Noi:{k:2},h54Ban:{k:2},empAct:{k:2},itemUse:{k:2},inspect:{k:2},kidTut:{k:1},kidFav:{k:2},q72:{k:1},wkGive:{k:2},wkSell:{k:1},econSell:{k:1},dbsv:{k:1},virLes:{k:2},pkBan:{k:2},wear:{k:1},loAct:{k:1},men:{ask:1,bao:1,ccti:2,giau:1,nghe:1},petShop:{k:1},rcpRead:{k:1},rcpTy:{k:1},rcpSpy:{k:2},tsb:{k:1,th:2},veilCraft:{k:2},veil:{k:1},wdTrade:{k:1},groom:{k:1},accSneak:{k:1},accLead:{k:1},
+  /* F-ONECORE-3 (law 4 + 11): the khắc these acts TYPED in code (can(N) / spend(N)); gate, spend and any card text read the same key */
+  scout:{k:1}/* j21 «Sai tai mắt dò nơi ở» */,invite:{k:1}/* j21 «Mời đến cung ta» */,tdAct:{k:2}/* j55 court acts (Nhờ cha dâng sớ, Biếu quà, Dò la, Tung chứng cứ) */,k61Greet:{k:1}/* j61 «Chào hỏi / Hành lễ», «Hỏi tên» */,plot70:{k:2}/* j70 «Bày mưu» (start her own plot) */,thyHoi:{k:2}/* jthaiy «Hỏi chuyện» a physician */},/* Thú tội tư thông (a chance, the Emperor's mercy): base + Sủng/sungDiv + Thái hậu/thDiv; hỏng: bị ban chết */
  odds:{side:[8,18,35,60]/* F-ODDS-LADDER (law 4): the SIDE-chance scale (OD:L221, VANPHONG «Khả năng của một điều kèm theo»): Rất thấp <8 · Thấp <18 · Vừa <35 · Cao <60 · Rất cao; ≤0 Không có (chanceLvl / chanceLo / chanceW, j1; seasonConcW). Not the act ladder below */,cut:[18,31,44,57,70,83]/* 7 EQUAL bands (owner 23/11 ~21:15Z): Mong manh 5–17 · Hiểm 18–30 · Khó lường 31–43 · Tùy duyên 44–56 · Có cơ 57–69 · Vững 70–82 · Rất vững 83–95 (was 31/46/56/66/81/91) */,lo:5,hi:95,weak:{suc:30,pen:15}/* odA (j9): the doer's Sức below suc → every act's odds −pen; the poison card "Vì sao" prints this same key */,simN:200,softFail:{spend:["suc"]}}});
 function oddsLv(o){let i=0;for(const c of BAL.odds.cut)if(o>=c)i++;return i}
 /* ONE CORE number formatters for player texts (review/one-core-dup r2, OD:L1267 "text prints the constant"): balSg(n) = the signed amount as the
@@ -539,3 +545,10 @@ if(typeof IT!=="undefined")for(const k in BAL.itFx)if(IT[k])Object.assign(IT[k],
 Object.assign(BAL,{tier:Object.assign(BAL.tier||{},{prep:{bac:[0,5,15],q:[1,2,3],suc:5,sucMin:30,jb:{min:2,base:1,per:3}}})});
 /* the +«được ưa» the jewellery a consort really wears adds to her night (law 6c: wearBonus reads her own chest; the shelf set Sắc is not jewellery) */
 function prepJb(p){try{const wb=wearBonus(p),js=(wb.sac||0)-(wb.shSac||0),J=BAL.tier.prep.jb;return js>0?Math.max(J.min,J.base+Math.round(js/J.per)):0}catch(e){return 0}}
+/* F-ONECORE-4 (law 4): j20's bestow bạc table, written here because j20 loads before the rulebook (assemble index 36 < jbal 58). j20 reads it only at
+   play time (bestow wrapper, awCard); jecon turns its night entry into a getter of BAL.nightBac. Same literal as j20 had. */
+Object.assign(BAL.tbl,{BBAC:{night:0,contest:20,son:30,dau:15,promo:20,accuse:10,story:10,birthday:15,sinhthan:20,nurse:15}});const BBAC=BAL.tbl.BBAC;
+/* F-ONECORE-4 (law 4, one table): the bounds of her stats as the log texts see them (j65 trueText «đã đầy / chạm đáy», jlogsync lsFix / lsReplay). Was two
+   tables: jlogsync {th,hh,mat:[0,10],bac:[0,1e9]} and j65 {th,hh} whose fallback [0,100] took Tai mắt as full only at 100 and Bạc as full at 100.
+   The real rules: th / hh clamp -100..100 (j1 apply), Tai mắt = her real list capped at BAL.ag.know.tm.cap (jagknow tmSync), Bạc ≥ 0 with no top. */
+Object.assign(BAL.tbl,{STATBD:{th:[-100,100],hh:[-100,100],get mat(){return [0,BAL.ag.know.tm.cap]},bac:[0,1e9]}});const STATBD=BAL.tbl.STATBD;

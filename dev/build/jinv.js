@@ -284,8 +284,8 @@ try{if(IT.ngocboi){IT.ngocboi.sl="waist";IT.ngocboi.w=BAL.itFx.wear.ngocboi;IT.n
    Túi thơm tuithom_r1..r7 (r0 = tuithom). rk = the rank that receives it, so it is never "vượt phẩm" for the one who is given it. Not in any shop or
    Mệnh truyện pool: they come only through jpromo (BAL.promo.waist / wrist / scent). A sachet can be tainted like tuithom (TAINT lists it). ---------- */
 const RANKED_W=[["Ngọc bội trơn",40,1],["Ngọc bội vân như ý",55,1],["Ngọc bội lá sen",70,1],["Ngọc bội hồ điệp",90,2],["Ngọc bội song ngư",110,2],["Ngọc bội phượng bài",140,2],["Ngọc hoàn kết tua",180,3],["Bộ ngọc bội phượng đại lễ",240,3]];
-const RANKED_B={1:["Vòng ngọc khảm vàng",60,2,1],2:["Vòng phỉ thúy",75,3,1],3:["Vòng vàng xoắn xâu ngọc",90,3,2],4:["Đôi vòng ngọc khóa phượng vàng",105,4,2]};
-const RANKED_S=[null,["Túi thơm hình quả đào",10,1],["Túi thơm hồ lô",14,1],["Túi thơm uyên ương",20,2],["Túi thơm mẫu đơn",28,2],["Túi thơm sen",40,2],["Túi thơm phượng song nang",55,3],["Cầu hương kim ty",75,3]];
+Object.assign(BAL.tbl,{RANKED_B:{1:["Vòng ngọc khảm vàng",60,2,1],2:["Vòng phỉ thúy",75,3,1],3:["Vòng vàng xoắn xâu ngọc",90,3,2],4:["Đôi vòng ngọc khóa phượng vàng",105,4,2]}});const RANKED_B=BAL.tbl.RANKED_B;
+Object.assign(BAL.tbl,{RANKED_S:[null,["Túi thơm hình quả đào",10,1],["Túi thơm hồ lô",14,1],["Túi thơm uyên ương",20,2],["Túi thơm mẫu đơn",28,2],["Túi thơm sen",40,2],["Túi thơm phượng song nang",55,3],["Cầu hương kim ty",75,3]]});const RANKED_S=BAL.tbl.RANKED_S;
 try{RANKED_W.forEach(([n,pr,d],r)=>{IT["ngocboi_r"+r]={n,kd:"Trang sức",d:`Đeo eo: Danh +${d}`,pr,rk:r,sl:"waist",w:{danh:d},tg:["rv"]}});
  for(const r in RANKED_B){const [n,pr,s,d]=RANKED_B[r];IT["vongngoc_r"+r]={n,kd:"Trang sức",d:`Đeo tay: Sắc +${s}, Danh +${d}`,pr,rk:+r,sl:"wrist",w:{sac:s,danh:d},tg:["th","hh","rv"]}}
  RANKED_S.forEach((x,r)=>{if(!x)return;const [n,pr,s]=x;IT["tuithom_r"+r]={n,kd:"Hương liệu",d:`Đeo bên mình: Sắc +${s}, thơm dịu`,pr,rk:r,sl:"scent",w:{sac:s},tg:["rv","hh"]};
@@ -307,10 +307,10 @@ try{for(const sl in BAL.wearSlots)for(const k in BAL.wearSlots[sl]){const B=BAL.
    Level (internal): 0 nothing worn · 1 ≤ allowance · 2 ≤ 1.5 × allowance · 3 above.
    Monthly (j8 itemMonth, player and every NPC alike): Xa hoa → others' Ghen +1 (×trait); Quá xa xỉ → Ghen +3 (×trait), Thái hậu/Hoàng hậu
    may frown (chance falls with Đức): Thái hậu -3 for her / Danh -2 for an NPC, gossip 1 in 4: Danh -1. Giản dị from Tần up: 1 in 4 Đức +1. ---------- */
-const LUX_W=[0,1,2,3,5],LUX_N=[["Giản dị","n"],["Vừa phẩm","g"],["Xa hoa","n"],["Quá xa xỉ: dễ bị ghen","r"]],LUX_TR={"Kiêu ngạo":1.5,"Tham vọng":1.5,"Xảo quyệt":1.2,"Kín đáo":1,"Ân cần":.5,"Khiêm nhường":.5};
+Object.assign(BAL.tbl,{LUX_W:[0,1,2,3,5]});const LUX_W=BAL.tbl.LUX_W,LUX_N=[["Giản dị","n"],["Vừa phẩm","g"],["Xa hoa","n"],["Quá xa xỉ: dễ bị ghen","r"]],LUX_TR={"Kiêu ngạo":1.5,"Tham vọng":1.5,"Xảo quyệt":1.2,"Kín đáo":1,"Ân cần":.5,"Khiêm nhường":.5};
 function luxWorn(p){const L=(p.inv||[]).filter(e=>e.w&&!e.h&&IT[e.k]&&itm(e.k).sl).map(e=>e.k);if(p.dress&&p.dress.until>S.turn&&IT[p.dress.k])L.push(p.dress.k);return L}
 function luxGrade(k){const a=typeof itemArt==="function"?itemArt(k):null;return a?a.grade|0:0}
-const LUX_V=[8,16,28,44,64];
+Object.assign(BAL.tbl,{LUX_V:[8,16,28,44,64]});const LUX_V=BAL.tbl.LUX_V;
 function luxVal(k){const it=IT[k];if(!it)return 0;return LUX_V[luxGrade(k)]+Math.round((it.pr||0)/10)}
 function luxAllow(p){const A=BAL.lux.allow;return A.base+A.perRank*Math.max(0,Math.min(7,rkOf(p)|0))+((p.sung|0)>=A.sungAt?A.sungAdd:0)}
 function luxOf(p){const L=luxWorn(p);const sc=L.reduce((s,k)=>s+luxVal(k),0);const bud=luxAllow(p);

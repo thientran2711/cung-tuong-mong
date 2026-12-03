@@ -1,9 +1,9 @@
 /* ================= j55 TRIỀU ĐÌNH: năm nhà quyền thần đứng sau hậu cung; Quốc sự (biên cương, kho lúa) chi phối tâm trạng Hoàng thượng;
    sớ tấu về hậu cung; can chính (nhờ cha dâng sớ, biếu quà quyền thần, dò la, tung chứng cứ tham ô). Một luật cho mọi phi tần, kể cả ngươi. ================= */
-const TD={so:32,soGap:2,ccBase:6,ccStep:7,npc:.6};
+Object.assign(BAL.tbl,{TD:{so:32,soGap:2,ccBase:6,ccStep:7,npc:.6}});const TD=BAL.tbl.TD;
 const TDOFF={"Tể tướng":"Tể tướng","Đại tướng quân":"Đại tướng quân","Lễ bộ":"Lễ bộ thượng thư","Hộ bộ":"Hộ bộ thượng thư","Hàn lâm":"Hàn lâm học sĩ"};
 
-const TDAMB={"Tham vọng":1.6,"Xảo quyệt":1.4,"Kiêu ngạo":1.1,"Kín đáo":.8,"Khiêm nhường":.4,"Ân cần":.3};
+Object.assign(BAL.tbl,{TDAMB:{"Tham vọng":1.6,"Xảo quyệt":1.4,"Kiêu ngạo":1.1,"Kín đáo":.8,"Khiêm nhường":.4,"Ân cần":.3}});const TDAMB=BAL.tbl.TDAMB;
 function tdOn(){return !!(S&&!S.dead&&!(typeof isSrv==="function"&&isSrv()))}
 function tdSur(n){const w=String(n||"").split(" ");return w.length>2?w.slice(0,w.length-2).join(" "):w[0]}
 function trS(){if(!S)return null;if(S.trieu&&S.trieu.H)return S.trieu;
@@ -174,7 +174,7 @@ function tdMonth(){if(!tdOn())return"";const T=trS();let ev="";
 window.__tdV=window.__tdV||"hc";
 function tdActBtn(at,n,line,why){return pbtn(at,n,line,why)}
 /* why she cannot do a court act now ("" = she can): one reason for every card of the Triều đình view */
-function tdBusy(){return S.out?"đang ở lãnh cung":S.confined?"đang bị cấm túc":!can(2)?(whyTime(2)||"Sức dưới "+(BAL.time.sucMin)+", cần nghỉ"):""}
+function tdBusy(){return S.out?"đang ở lãnh cung":S.confined?"đang bị cấm túc":!can(BAL.btn.tdAct.k)?(whyTime(BAL.btn.tdAct.k)||"Sức dưới "+(BAL.time.sucMin)+", cần nghỉ"):""}
 function tdHTML(){const T=trS();const myC=tdHouse(S),myH=tdHead(myC);const busy=tdBusy();
  let h=`<div class="ph"><span>Quốc sự</span><span>Tâm trạng Hoàng thượng: <b>${MOODS[S.emp.mood][0]}</b></span></div>`;
  h+=`<div class="tdq">${sbar("Biên cương",T.bien,"tdbc")}${sbar("Kho lúa",T.kho,"tdkl")}</div><p class="past tdp">Biên cương, kho lúa càng thấp ngài càng phiền; dưới 30 ngài ít vào hậu cung. Giặc cướp, lũ hạn làm tụt; thắng trận, được mùa làm tăng. Thắng bại của Đại tướng quân, Hộ bộ đổi thế lực nhà họ.</p>`;
@@ -209,14 +209,14 @@ if(typeof h54Court==="function")h54Court=function(){};
  if(window.__tdV==="td"&&S&&!S.dead){try{return seg+tdHTML()}catch(e){console.error(e)}}return seg+f0.apply(this,arguments)}})();
 /* Biếu quà nhà ngoại: ONE function for the act (checks, odds read before the spend, the gift, her log line); tdAct keeps the result card.
    coop-thin F3: a co-op guest's tap becomes an intent here (her card comes with the host's answer) */
-function tdGiftGo(tc){const T=trS(),h=T.H[tc]||(typeof MINC!=="undefined"&&tc===MINC&&typeof minNs==="function"?minNs():null)/* main: the minister house */;if(!h||S.bac<BAL.bacFee.tdGift||h.dadOf==="me")return"";const fz=giftO(S,h);spend(2);const r=fzRun(fz,null,()=>tdGift(S,h));if(r)log(r);return{ttl:`Biếu quà ${h.name}`}}
-function tdAct(a,d){if(!S||S.dead||Q.length||!can(2)||S.out||S.confined)return;const T=trS();const b=rsnap();let r="",ttl="";
- if(a==="ask"){if(!tdHouse(S)||S.turn-(S.askT==null?-99:S.askT)<3)return;const fz=askO(S);spend(2);ttl="Nhờ cha dâng sớ";r=fzRun(fz,null,()=>tdAsk(S))}
+function tdGiftGo(tc){const T=trS(),h=T.H[tc]||(typeof MINC!=="undefined"&&tc===MINC&&typeof minNs==="function"?minNs():null)/* main: the minister house */;if(!h||S.bac<BAL.bacFee.tdGift||h.dadOf==="me")return"";const fz=giftO(S,h);spend(BAL.btn.tdAct.k);const r=fzRun(fz,null,()=>tdGift(S,h));if(r)log(r);return{ttl:`Biếu quà ${h.name}`}}
+function tdAct(a,d){if(!S||S.dead||Q.length||!can(BAL.btn.tdAct.k)||S.out||S.confined)return;const T=trS();const b=rsnap();let r="",ttl="";
+ if(a==="ask"){if(!tdHouse(S)||S.turn-(S.askT==null?-99:S.askT)<3)return;const fz=askO(S);spend(BAL.btn.tdAct.k);ttl="Nhờ cha dâng sớ";r=fzRun(fz,null,()=>tdAsk(S))}
  else if(a==="gift"){const g=tdGiftGo(d.tc);if(!g)return;ttl=g.ttl}
  else if(a==="probe"||a==="leak"){const L=a==="probe"?liveRivals(true).filter(v=>tdHouse(v)&&!sameHouse(S,v)):consorts().filter(v=>v!==S&&deG(S,v)>=1);if(!L.length)return;
   Q.push({act:1,t:a==="probe"?"Dò la nhà ngoại ai?":"Tung chứng cứ tham ô của ai?",h:`<p>${a==="probe"?"Sai người ngoài cung dò sổ sách nhà cha nàng. Tin dò được là tin thật.":"Lót tay một ngự sử dâng chứng cứ cha nàng tham ô lên Hoàng thượng."}</p>`,
    opts:L.slice(0,8).map(v=>({kgt:v,n:`${v.name} (nhà ${tdHouse(v)})`,fx:{},x:a==="probe"?`${word(probeO(S))} · tốn: Bạc -${BAL.bacFee.tdProbe} · thành: biết thật cha nàng có tham ô không · hỏng: mất bạc · kèm: nàng biết chuyện (${chanceW(BAL.odb.j55.probeSeen)}): thiện cảm ${affSg(v,S,BAL.eff.j55.tdProbe)}, ${typeof pvOanAny==="function"?pvOanAny(12.8):"oán ta +13"} · kèm: ${ccLine(S)}`:`${word(leakO(S,v))} · tốn: Bạc -${BAL.bacFee.tdLeak} · thành: nhà ${tdHouse(v)} thế lực ${balSg(BAL.eff.j55.tdLeak)}, nàng nhà mẹ đẻ ${balSg(BAL.eff.j55.dadCut)}, Danh ${balSg(BAL.eff.j55.danhDadCut)} · hỏng: ${evSg(-BAL.ag.ev.one,1)} · kèm: tra ra ngươi: ${tdLeakSay(v,"nàng oán")}, đầu nhà nàng quý ngươi +${spSee("oan",BAL.tdCourt.leakHead)} · kèm: ${ccLine(S)}`,
-    go:()=>{const fz=a==="probe"?probeO(S):leakO(S,v);/* read before the spend (j9 fzRun) */spend(2);const b2=rsnap();const r2=fzRun(fz,null,()=>a==="probe"?tdProbe(S,v):tdLeak(S,v));if(r2)log(r2);const ok=!!window.__tdOk;setTimeout(()=>{try{resultShow(a==="probe"?`Dò la nhà ngoại ${v.name}`:`Tung chứng cứ: cha ${v.name}`,b2,ok)}catch(e){}},0)}})).concat([{n:"Thôi",fx:{}}])});showModal();return}
+    go:()=>{const fz=a==="probe"?probeO(S):leakO(S,v);/* read before the spend (j9 fzRun) */spend(BAL.btn.tdAct.k);const b2=rsnap();const r2=fzRun(fz,null,()=>a==="probe"?tdProbe(S,v):tdLeak(S,v));if(r2)log(r2);const ok=!!window.__tdOk;setTimeout(()=>{try{resultShow(a==="probe"?`Dò la nhà ngoại ${v.name}`:`Tung chứng cứ: cha ${v.name}`,b2,ok)}catch(e){}},0)}})).concat([{n:"Thôi",fx:{}}])});showModal();return}
  if(r)log(r);resultShow(ttl,b,!!window.__tdOk);render()}
 document.addEventListener("click",e=>{const v=e.target.closest("[data-tdv]");if(v){e.stopPropagation();window.__tdV=v.dataset.tdv;try{render()}catch(x){}return}
  const b=e.target.closest("[data-td]");if(!b||b.disabled)return;e.stopPropagation();try{tdAct(b.dataset.td,b.dataset)}catch(x){console.error(x)}},true);
