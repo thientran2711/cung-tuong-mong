@@ -1402,3 +1402,5 @@ f-onecore-5 review | review/f-onecore-5-r2 | session_01UV1SzjCM4PVzBQMz8a7tAy (F
 RV-E2-83 session_01DgYSWoDC32jcTbkNjVF9TC DONE PASS review/e2-night-sublink-rv-e2 b9a7598f (archived) | 03/12 06:10Z
 | 03/12 06:24Z | d-spy-empty | D-SPY-EMPTY session_01964izFMPvkb6uLVwqppmS1 | FOREMAN D c5 | j78/jwhy spy family text (law 3/6a) |
 RV-E2-84 (reviewer review/e2-end-reveal 9687d62a, E2-END-REVEAL) | reports/e2-end-reveal-rv-e2.md | (opening, opus, Foreman E2 ROOT child 3) | RUNNING | 03/12 06:33Z
+RV-E2-84 session id = session_01DgYSWnXkiAm5k4At9bXrkX (opus) | RUNNING | 03/12 06:32Z · E2-END-REVEAL session_01DgYSWnFEY4BkkPeNKoqxSt DONE RV READY 9687d62a (archived)
+- (03/12 06:35Z) CLAIM E2: FOREMAN E2 = session_01DgYSWkrVnn5ySqaAXyTKyL (ROOT child 4, depth 4) | RUNNING. child 3 session_01DgYSWnuadnwTx7cVs3Lkd7 handed over / stops.
