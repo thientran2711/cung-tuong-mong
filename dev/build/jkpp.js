@@ -8,7 +8,7 @@
            the same existing buttons itself (j21 seeBtn / scoutBtn «Sai tai mắt dò nơi ở» / visitBtn, jgift courtMeet). The kit only owns the LOOK: title «Tìm gặp» /
            «Ghé cung», one short small line (place · odds word · khắc, or the lock reason), the source button's data-* attributes + disabled state are kept.
    Every other pcard (Việc nhờ, Kỳ tuyển tú, Giao tình, dialogs) keeps LIVE §6.4 unchanged. Built INSIDE the card after kitPcFix/kitPcKeyFit (no observer). */
-const KPP={ws:46,wsMin:30,wsLeftMin:26 /* KK84 K-PP-FIT: smallest wear slot under the portrait */,lPad:4,lMin:140,lStep:4,pMin:128,pStep:4 /* N12 K-PP-IPAD: the portrait column gives back its empty width (portrait box + lPad, never under lMin, lStep px a step), then the portrait steps (pStep) down to pMin = the kit's iPad portrait range §6.4, before a tab scrolls */,fSteps:[1,.96,.92,.89,.86],cur:"info",tabs:[["info","Thông tin"],["hab","Thói quen"],["rel","Giao tình"]],on:["court","rv","men","staff","kid","kvo","kin","hon"]};
+const KPP={artPx:44 /* K-ACT-ART-KPPB: the footer act picture square, ONE size on every device (law 10) */,ws:46,wsMin:30,wsLeftMin:26 /* KK84 K-PP-FIT: smallest wear slot under the portrait */,lPad:4,lMin:140,lStep:4,pMin:128,pStep:4 /* N12 K-PP-IPAD: the portrait column gives back its empty width (portrait box + lPad, never under lMin, lStep px a step), then the portrait steps (pStep) down to pMin = the kit's iPad portrait range §6.4, before a tab scrolls */,fSteps:[1,.96,.92,.89,.86],cur:"info",tabs:[["info","Thông tin"],["hab","Thói quen"],["rel","Giao tình"]],on:["court","rv","men","staff","kid","kvo","kin","hon"]};
 /* who is this card about: pcard stamps the face key (pv/pEmp/pTH/pMaid f.w) as data-kppw; men / staff / kids fall back to the name */
 function kppWho(pc){try{if(pc.dataset.amw&&typeof window.amWhoOf==="function"){const W=window.amWhoOf(pc.dataset.amw);if(W)return W}/* ACT-MOVE stamps staff / kids / lãnh cung cards */
  const w=(pc.dataset.kppw||"").split(":"),k=w[0];
@@ -30,8 +30,18 @@ function kppSrc(W){const v=W.v,kind=W.kind;let r=null;
  }catch(e){console.error("kppSrc",e)}}
  return r}
 /* one kit button from a source: title + ONE short small line (place · odds word · N khắc, or the lock reason) */
+/* K-ACT-ART-KPPB (owner OD 01/12 ~22:00Z «Bất kỳ một cái nút hành động nào đều phải có cái hình minh họa chứ», law 11 whole family = every person card
+   footer, every kind): each footer button carries its act picture in ONE fixed square slot (.kaart, KPP.artPx) on its LEFT, two-up kept.
+   Picture = the act the button really does, read through the ONE act table (ACTS.json via kitActKey): «Sai tai mắt dò nơi ở» when the source is the scout
+   (data-scout), else the footer word itself («Tìm gặp» / «Ghé cung»); no picture → the §59 square placeholder (kitPhPick, listed in CTM_MISSING_PICS). */
+const KPP_ART_SRC={scout:"Sai tai mắt dò nơi ở"};
+function kppArt(title,ds){let nm=title;try{for(const k in KPP_ART_SRC)if(ds&&ds[k]!=null){nm=KPP_ART_SRC[k];break}}catch(e){}
+ let key="";try{key=typeof kitActKey==="function"?kitActKey(nm):""}catch(e){}
+ let src=key?`img/act-${key}.webp`:"",ph="";
+ if(!src){const s=KPP.artPx;try{const tone=typeof kitPhTone==="function"?kitPhTone(nm):"light";src=typeof kitPhPick==="function"?kitPhPick(s,s,tone):"";ph=tone;if(typeof kitPhNote==="function")kitPhNote("opt",nm,tone,nm)}catch(e){}}
+ return src?`<span class="kaart"${ph?` data-kph="${ph}"`:""}><img src="${src}" alt="" loading="lazy" onerror="this.remove()"></span>`:`<span class="kaart"></span>`}
 function kppBtn(src,title,alt){const cls=`kbtn${alt?" alt":""} kppb`;
- if(!src)return"";if(typeof src==="object"){return src.why?`<button type="button" class="${cls}" disabled>${title}<small><span class="kwhy">${src.why}</span></small></button>`:""}
+ if(!src)return"";if(typeof src==="object"){return src.why?`<button type="button" class="${cls}" disabled>${kppArt(title,null)}<span class="kabody">${title}<small><span class="kwhy">${src.why}</span></small></span></button>`:""}
  const t=document.createElement("div");t.innerHTML=src;const b=t.querySelector("button");if(!b)return"";
  const at=[...b.attributes].filter(a=>/^data-/.test(a.name)).map(a=>`${a.name}="${String(a.value).replace(/"/g,"&quot;")}"`).join(" ");
  const why=b.disabled?((b.querySelector(".kwhy")||{}).textContent||"").trim():"";
@@ -42,8 +52,8 @@ function kppBtn(src,title,alt){const cls=`kbtn${alt?" alt":""} kppb`;
  /* K-PP-ODDS (KIT-STD X06, law 7): the odds word is the kit odds chip (oddsChip), never a bare ladder word */
  const oh=odw?(typeof oddsChip==="function"?oddsChip(odw):odw):"";
  const sm=why?`<span class="kwhy">${why}</span>`:[pl,oh,kh?kh+" khắc":""].filter(Boolean).join(" · ");
- return `<button type="button" class="${cls}" ${at}${b.disabled?" disabled":""}>${title}${sm?`<small>${sm}</small>`:""}</button>`}
-function kitPPBtns(pc){try{const R=pc.querySelector(":scope>.pcr");if(!R)return;let box=R.querySelector(":scope>.kppbtns");const W=kppWho(pc);
+ return `<button type="button" class="${cls}" ${at}${b.disabled?" disabled":""}>${kppArt(title,b.dataset)}<span class="kabody">${title}${sm?`<small>${sm}</small>`:""}</span></button>`}
+function kitPPBtns(pc){try{const R=pc.querySelector(":scope>.pcr");if(!R)return;let box=kppFootBox(pc);const W=kppWho(pc);
  const h=W?(()=>{const r=kppSrc(W);return kppBtn(r[0],"Tìm gặp",false)+kppBtn(r[1],"Ghé cung",true)})():"";
  if(!h){if(box)box.remove();return}if(!box){box=document.createElement("div");box.className="kppbtns";R.appendChild(box)}
  if(box.dataset.h!==h){box.innerHTML=h;box.dataset.h=h}}catch(e){console.error("kitPPBtns",e)}}
@@ -78,7 +88,7 @@ function kitPPFitTab(pc){try{const v=pc.querySelector(`:scope>.pcr>.kppv[data-v=
     (the empty room under the frame) when it fits there whole, then the steps run again. Nothing cut, nothing copied (the real node moves). */
  const L=pc.querySelector(":scope>.pcl"),info=pc.querySelector(':scope>.pcr>.kppv[data-v="info"]');const lw=L&&L.querySelector(":scope>.kwear.kpplw");
  if(lw&&info){lw.classList.remove("kpplw");delete lw.dataset.kppz;info.appendChild(lw);kitPPWear(pc)}
- kppColBack(pc);if(kppSteps(v)||!L)return;
+ kppColBack(pc);kppFootLay(pc);if(kppSteps(v)||!L)return;
  /* N12 K-PP-IPAD (RV-213, iPad 1180x820: «Thông tin» / «Thói quen» of a consort still scrolled 17–65 px at the font floor; law 10 frame → layout, law 11 every tab of
     every person card, Fold + iPad). Before a tab scrolls, in this order (each step re-runs the font steps; the first that fits wins):
     (1) the portrait column gives its EMPTY width to the text: it kept the kit width (kitPcWide --kpcl) while the short card shrank the portrait (kitPcFitPortrait --kpcw);
@@ -87,7 +97,25 @@ function kitPPFitTab(pc){try{const v=pc.querySelector(`:scope>.pcr>.kppv[data-v=
     (3) the portrait steps down from its fitted width to KPP.pMin (the kit's iPad portrait range §6.4 «iPad 590-page ≈ 120–140 px»; never under it), the column follows it,
         and (2) is tried again at each step with the room this frees under the frame.
     Still too long at the end → that tab scrolls on its own (never cut). kppColBack puts both widths back first, so every tab / card starts from the kit sizes. */
- if(kppColFit(pc,L,v))return;if(kppWearLeft(pc,L,v,info))return;kppFigFit(pc,L,v,info)}catch(e){}}
+ if(kppColFit(pc,L,v))return;if(kppWearLeft(pc,L,v,info))return;if(kppFigFit(pc,L,v,info))return;kppFootFit(pc,v)}catch(e){}}
+/* (4) K-PP-FOOT (keeper 20, KPPB iPad «Thông tin» 24 px at the floor: the footer act sub-line «dò nơi ở · Tùy duyên · 1 khắc» wrapped to 3 lines beside the KPP.artPx picture): the footer
+   buttons go compact — tighter padding / gap, the sub-line at the kit's small step — the picture square keeps its ONE size (law 10); the font steps run again. Every person card, every tab, Fold + iPad (law 11). */
+/* (0) K-PP-FOOT-LAY (keeper 21, B-RV-14 REVIEW 2 KPPB r4 FAIL 1, law 10 FRAME → LAYOUT → BUTTON SIZE: iPad «Tìm gặp» 160 px − the KPP.artPx picture left the odds chip (meter +
+   «Tùy duyên», one unbreakable unit) wider than its body → «Tùy duyê|» cut): the footer LAYOUT is picked by its content, never the content cut — one row while every footer act
+   button holds its content; else two per row; else one per row. The picture square and the button tier keep their ONE size. Every person card, every tab, Fold + iPad (law 11). */
+function kppFootOver(box){return [...box.children].some(b=>b.offsetParent&&(b.scrollWidth>b.clientWidth+1||[...b.querySelectorAll(":scope>.kabody,:scope>.kabody *")].some(k=>k.scrollWidth>k.clientWidth+1)))}
+/* r5 K-PP-FOOT-WIDE (keeper 22, law 10 frame → layout; stacking inside the right column cost ≥ 50 px and scrolled the tab 3–23 px on iPad): when ONE row of footer act
+   buttons cannot hold its content inside the right column, the footer row spans the WHOLE card width (grid row 2 under both columns, .kppfw on the card, .kppfwb on the box) —
+   each button gets the width of half the card, the picture square and the button tier keep their ONE size, the odds chip stays one unit (owner 23/11). Still too tight at full
+   width → two / one per row (K-PP-FOOT-LAY). The portrait column loses the footer height (kppWearLeft / kppFigFit read the real room). Every person card, every tab, Fold + iPad. */
+function kppFootBox(pc){return pc.querySelector(":scope>.pcr>.kppbtns,:scope>.kppbtns.kppfwb")}
+function kppFootHome(pc,box,wide){const R=pc.querySelector(":scope>.pcr");pc.classList.toggle("kppfw",!!wide);box.classList.toggle("kppfwb",!!wide);
+ if(wide){if(box.parentNode!==pc)pc.appendChild(box)}else if(R&&box.parentNode!==R)R.appendChild(box)}
+function kppFootLay(pc){try{const box=kppFootBox(pc);if(!box)return;box.classList.remove("kppf2","kppf1");kppFootHome(pc,box,false);if(!kppFootOver(box))return;
+ kppFootHome(pc,box,true);if(!kppFootOver(box))return;
+ if(box.children.length>2){box.classList.add("kppf2");if(!kppFootOver(box))return;box.classList.remove("kppf2")}box.classList.add("kppf1");pc.classList.add("kppfc")/* stacked = the compact footer step (4) at once: the rows take the least height */}catch(e){}}
+window.kppFootLay=kppFootLay;
+function kppFootFit(pc,v){try{if(!kppFootBox(pc))return false;pc.classList.add("kppfc");return kppSteps(v)}catch(e){return false}}
 /* the wear row under the portrait (KK84 K-PP-FIT): the biggest slot size KPP.ws … KPP.wsLeftMin whose rows fit the room under the frame; true = the tab fits */
 function kppWearLeft(pc,L,v,info){if(v.dataset.v!=="info"||!info)return false;const kw=info.querySelector(":scope>.kwear");if(!kw)return false;
  const lr=L.getBoundingClientRect(),used=[...L.children].filter(c=>c.offsetParent&&!c.matches(".kwear")).reduce((m,c)=>Math.max(m,c.getBoundingClientRect().bottom),lr.top);
@@ -96,7 +124,7 @@ function kppWearLeft(pc,L,v,info){if(v.dataset.v!=="info"||!info)return false;co
  if(n&&z){kw.classList.add("kpplw");kw.style.setProperty("--kppws",z+"px");kw.dataset.kppz=z;L.appendChild(kw)}return kppSteps(v)}
 window.kitPPFitTab=kitPPFitTab;
 /* the column width the card was given (kitPcWide sets --kpcl on every render; a width we narrowed is put back first so each tab starts from the kit width) */
-function kppColBack(pc){try{const fw=pc.dataset.kppwn;if(fw){if(pc.style.getPropertyValue("--kpcw").trim()===fw+"px"&&pc.dataset.kppw0)pc.style.setProperty("--kpcw",pc.dataset.kppw0);delete pc.dataset.kppwn;delete pc.dataset.kppw0}
+function kppColBack(pc){try{pc.classList.remove("kppfc");const fw=pc.dataset.kppwn;if(fw){if(pc.style.getPropertyValue("--kpcw").trim()===fw+"px"&&pc.dataset.kppw0)pc.style.setProperty("--kpcw",pc.dataset.kppw0);delete pc.dataset.kppwn;delete pc.dataset.kppw0}
  const n=pc.dataset.kppln;if(!n)return;const cur=pc.style.getPropertyValue("--kpcl").trim();if(cur===n+"px"){const o=pc.dataset.kppl0;if(o)pc.style.setProperty("--kpcl",o);else pc.style.removeProperty("--kpcl")}delete pc.dataset.kppln;delete pc.dataset.kppl0}catch(e){}}
 function kppColFit(pc,L,v){try{const fig=L.querySelector(":scope>.pcp");const fw=fig?fig.getBoundingClientRect().width:0;if(!fw)return false;
  const o=pc.style.getPropertyValue("--kpcl").trim(),w0=L.getBoundingClientRect().width,lo=Math.max(KPP.lMin,Math.ceil(fw+KPP.lPad));if(w0-KPP.lStep<lo)return false;
@@ -132,7 +160,7 @@ function kitPP(pc,force){try{if(!pc||!pc.classList||!pc.classList.contains("kpwi
  /* wear row in «Thông tin» = the kit SLOT size (kitItem size "slot") so the row stays one line */
  {const kw=V.info.querySelector(":scope>.kwear:not([data-kpps])");if(kw&&typeof kitWearSlots==="function"&&typeof kitPersonByName==="function"){const p=kitPersonByName((L.querySelector(".pcname")||{}).textContent||"");const h=p?kitWearSlots(p,{size:"slot"}):"";if(h){const tmp=document.createElement("div");tmp.innerHTML=h;const nw=tmp.firstElementChild;if(nw){nw.dataset.kpps="1";kw.replaceWith(nw)}}}}
  /* the two buttons are the right column footer: one row, kept once (late wrappers may sweep children around) */
- {const bs=[...pc.querySelectorAll(".kppbtns")];bs.slice(1).forEach(b=>b.remove());if(bs[0]&&bs[0].parentNode!==R)R.appendChild(bs[0])}
+ {const bs=[...pc.querySelectorAll(".kppbtns")];bs.slice(1).forEach(b=>b.remove());if(bs[0]&&bs[0].parentNode!==R&&!(bs[0].parentNode===pc&&bs[0].classList.contains("kppfwb")))R.appendChild(bs[0])}
  const sc=L.querySelector(":scope>.kplscr");[...(sc?sc.children:[])].forEach(c=>V.info.appendChild(c));/* anything else under the portrait: Thông tin, never lost */
  [...L.children].forEach(c=>{if(!c.matches(".pcname,.pcrk,.pcp,.kplscr,.kpnm,.pgh,.kppbtns"))V.info.appendChild(c)});
  /* KK84 K-PP-HAB (OWNER 29/11 ~17:45Z «Chô này thói quen để làm 1 tab kế bên thông tin luôn, cho gọn gàng»): the «Thói quen» block (jk95 kitHabitsHTML .khab, her own
@@ -153,8 +181,17 @@ window.kitPP=kitPP;
  const st=document.createElement("style");st.id="kit-pp";st.textContent=`
 ${P}>.pcl>.kplscr{display:none!important}
 ${P}>.pcr>.kppbtns{display:flex;gap:8px;margin:4px 0 0;padding-top:5px;border-top:1px solid var(--line,#d8c3a0)}
-${P}>.pcr>.kppbtns>.kbtn{flex:1 1 0;min-width:0;margin:0;min-height:42px;padding:4px 8px;white-space:normal;text-align:center;line-height:1.2}
-${P}>.pcr>.kppbtns>.kbtn>small{display:block;font-size:.74em;font-weight:400;opacity:.9;margin-top:1px;line-height:1.25}
+${P}>.pcr>.kppbtns>.kbtn{flex:1 1 0;min-width:0;margin:0;min-height:42px;padding:4px 8px 4px 5px;white-space:normal;text-align:center;line-height:1.2;display:flex;flex-direction:row;align-items:center;gap:7px}
+${P}>.pcr>.kppbtns>.kbtn>.kabody{flex:1 1 auto;min-width:0;display:block}
+${P}>.pcr>.kppbtns>.kbtn>.kabody,${P}>.pcr>.kppbtns>.kbtn>.kabody *{white-space:normal!important;overflow-wrap:break-word}/* K-ACT-ART-KPPB (act-art-scan iPad OVF 4: «Tìm gặp» 158 px button, the sub-line 119 px in a 94 px body beside the KPP.artPx picture): the sub-line wraps between its units, never runs out of the button */
+${P}>.pcr>.kppbtns>.kbtn>.kabody>small{display:block;font-size:.74em;font-weight:400;opacity:.9;margin-top:1px;line-height:1.25}
+${P}>.pcr>.kppbtns>.kbtn>.kaart{position:relative!important;flex:0 0 ${KPP.artPx}px!important;width:${KPP.artPx}px!important;height:${KPP.artPx}px!important;margin:0!important;border-radius:5px!important;overflow:hidden!important;box-shadow:0 0 0 2px var(--kcc0,#b08a4a)!important;background:#efe4cc!important}
+${P}>.pcr>.kppbtns>.kbtn>.kaart>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;border-radius:0;margin:0}
+${P}>.pcr>.kppbtns>.kbtn:disabled>.kaart{filter:grayscale(.7);opacity:.8}
+${P}.kppfc>.pcr>.kppbtns{gap:6px;margin-top:2px;padding-top:3px}
+${P}>.pcr>.kppbtns.kppf2,${P}>.pcr>.kppbtns.kppf1{flex-wrap:wrap}${P}>.pcr>.kppbtns.kppf2>.kbtn{flex:1 1 calc(50% - 8px)}${P}>.pcr>.kppbtns.kppf1>.kbtn{flex:1 1 100%}/* K-PP-FOOT-LAY: two / one per row */
+${P}.kppfc>.pcr>.kppbtns>.kbtn{min-height:0;padding:2px 6px 2px 3px;gap:5px;line-height:1.12}
+${P}.kppfc>.pcr>.kppbtns>.kbtn>.kabody>small{font-size:.68em;line-height:1.12;margin-top:0}
 ${P}>.pcr{overflow:hidden!important;display:flex!important;flex-direction:column;padding-bottom:4px}
 ${P}>.pcr>*{flex-shrink:0}
 ${P}>.pcr>.kppt{display:flex;gap:4px;margin:0 0 6px;flex-wrap:nowrap}
@@ -173,7 +210,9 @@ ${P}>.pcr>.kppv .kwear>.kitem .kitb{width:var(--kppws,46px)!important;height:var
 ${P}>.pcl>.kwear.kpplw{float:none;width:auto;align-self:stretch;margin:4px 0 0;display:flex!important;flex-wrap:wrap;gap:4px;justify-content:center;align-items:flex-start}
 ${P}>.pcl>.kwear.kpplw>.kitem{flex:0 0 var(--kppws,46px)!important;width:var(--kppws,46px)!important;max-width:var(--kppws,46px)!important;min-width:0!important}
 ${P}>.pcl>.kwear.kpplw>.kitem .kitb{width:var(--kppws,46px)!important;height:var(--kppws,46px)!important}
-`;document.head.appendChild(st);
+${P}.kppfw{grid-template-rows:minmax(0,1fr) auto!important}
+${P}.kppfw>.kppbtns.kppfwb{grid-column:1/-1;grid-row:2;align-self:end}
+`;st.textContent=st.textContent.replace(/\/\*[\s\S]*?\*\//g,"").replace(/([^{}]+)\{/g,(m,q)=>{if(q.indexOf(">.pcr>.kppbtns")<0)return m;const sel=q.split(",");return sel.concat(sel.filter(x=>x.includes(">.pcr>.kppbtns")).map(x=>x.replace(">.pcr>.kppbtns",">.kppbtns.kppfwb"))).join(",")+"{"});/* K-PP-FOOT-WIDE: every footer rule also holds in the full-width home */document.head.appendChild(st);
  try{document.querySelectorAll(".pc[data-k2]").forEach(kitPP)}catch(e){}
 })();
 /* sample page §6.4b (#kit): a LIVE consort card (rvCard) in a Fold-size box, built by the same kitPcFix → kitPP chain; no live life → a note */
