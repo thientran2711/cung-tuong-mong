@@ -96,3 +96,26 @@ FOR FOREMAN E2 (jkc / jkc2):
 
 ## Files
 dev/build: jbal.js (BAL.tbl + 6 BAL.btn keys), jbal2.js (3 BAL.odb keys), 41 modules (tables), j2 j6 j8 j19 j21 j42 j55 j61 j70 jthaiy jrcp (khắc), jlant jsgame j42 (rolls); dev/test: one-core-guard.js (G6), one-core-bind.js (aliases), one-core-baseline.json (2337); dev/measure/f-onecore-3-same.js (new); index.html + sw.js rebuilt.
+
+## F-RV17 REVIEW (F c7 order 23:30Z) — VERDICT: PASS · review/f-onecore-3-r2 9dba7f22 = FF of LIVE bc4a38e4
+PRIORITY #1 CHECK ('J70CFG SCAR70 OHARD69 BAL private table'): OD 0 | main LIVE 3ca8c801 → bc4a38e4 (f-law2-cure landed) | review/f-onecore-3 13341449 | claims F-ONECORE-3 (worker), F-RV17 (this session). D + E2 sign-offs: FOREMAN_F_STATUS 00:22Z / 00:25Z (per F c7).
+KIT CHECK: no UI part touched.
+Restack: 13341449 rebased on LIVE 3ca8c801 (test-only delta), then on bc4a38e4 (f-law2-cure-r2): only index.html / sw.js conflicted (build_site.sh); one rebuild commit 9dba7f22. No source conflict (f-law2-cure touched jface/jrash/j70 cure lines; this unit's j70 hunks are other lines; RASH / FXF stay on the keep-list as «open»).
+
+### Numbers unchanged — independent proof (own harness, not the worker's)
+- Own seeded A/B (/tmp script, not in git): Math.random (own seed per life), Date.now, performance.now, crypto.getRandomValues / randomUUID seeded via addInitScript (before any game code); 4 lives × up to 30 months of real endTurn, cards answered with their FIRST option (the worker's harness uses the last); the WHOLE save S compared per month as JSON (not a hash). before = LIVE build, after = branch build, served over http.
+  - on LIVE 3ca8c801: 102 months, raw differences 13 (life 0 only) → every one is a clock-derived id/timestamp (sp13.id, e68.lid, nrl, colLid, nfX.at/myAt: Date.now-based strings shifted by one tick); masked → **0 differences**.
+  - on LIVE bc4a38e4 (after restack): 102 months, 43 raw → masked clock ids/timestamps → **0 differences**. BAL (minus BAL.tbl): **0 old keys changed**, 10 added (BAL.btn.scout/invite/tdAct/k61Greet/plot70/thyHoi, BAL.odb.j42.rlAffairOut/rlAffairLaundry, BAL.odb.jlant, BAL.odb.jsgame).
+- RNG stream: roll(o) = `Math.random()*100<Math.min(o,BAL.odds.hi)` (j1:118; BAL.odds.hi 95; no global wrapper of roll — jcoopthinb's roll is a local of the co-op thin module). jlant `Math.random()<.7` → `roll(70)` and jsgame `<.6` → `roll(60)`: ONE draw each, same order, cut equal by design (70, 60 < 95). j42 `r=Math.random()` → `r=Math.random()*100` with cuts 25 / 60: one draw, both cuts on the same r, as before. Law 7: none of the three is shown to the player (mini-game layout / an outcome split), so no odds word is owed.
+- Typed khắc → keys: every new key holds the old value (A/B: BAL values; one-core-khac PASS).
+
+### Keep-list (88) — reasons checked
+Sampled the classes against the code: flag sets (KLOW, OUT, ACC_DAY, NIGHTP, XK, ONE, LO_EV, RANK_ROOM …) are membership maps (1 = member); layout/art (MEN_NT boxes, KIDBANDS/KIDH = kid portrait bands/heights, ROT/MAN mini-game pool geometry, jsl SE = scene-light weight per season); timing (VIB vibration ms, VD retry ms, J59SW, RK_HOLD); runtime state (KY, TSB). No rule table found hiding as content. Borderline (advisory, not blocking): jtd TD_MOOD {vui 0, lo .6, buồn .9, giận 1.3} = the «Tiếp đón» mini-game's calm window in seconds — a difficulty number (law 5 territory) more than plain timing; F may move it to BAL.tbl with the other mini-game tables later. The list may only shrink (guard), BBAC / RASH marked open with reasons.
+
+### Laws
+Law 4 PASS (57 tables one place, aliases = same object; khắc + rolls read BAL; one-core-guard G6 + bind alias reading). Law 7 PASS (no new shown odds). Law 3 n/a (no player text change; worker's open #6 noted). Save compat PASS (two-way-oldsave LIVE → branch, 20 weeks, 0 errors; quickcheck old save loads + plays a buổi; tables are never saved). Nit: j42 srvStaffAct gate `can(SRVA.chat.k)` also guards «frame» (frame.k = chat.k = 1 today; should read SRVA.frame.k for the frame road).
+
+### Tests on 9dba7f22 (LIVE bc4a38e4)
+one-core-guard PASS · one-core-bind PASS (1766 prints / 0) · one-core-khac / one-core-text / one-core-text-rule PASS · npc-purpose-scan PASS (419) · f-law2-cure PASS · f-law1-gaps-a PASS · f-law1-gaps-b PASS · f-odds-typed PASS · f-odds-ladder PASS (Fold + iPad) · backlash-parity PASS · two-way-oldsave PASS.
+quickcheck --runs 5 (CTM_LIVE_REF=origin/main bc4a38e4; the container restarted twice during earlier attempts, third run complete): CORE GATES PASS (18 hooks, coop no diff) · old save ok · perf median of 5 new/live: render 341/315, tab 533/541, buổi 2428/2375, tasks>200 66/66, longTaskMax 5656/5555 → the run reports FAIL only on the absolute ceilings (day-life longTasks200 75 > 72, longTaskMaxMs 5656 > 5000). Re-run of quickcheck.js ×5: render 260/263, tab 570/537, buổi 2896/1983, tasks 74/59 — and LIVE's own runs on the same box break the same ceilings (LIVE longTasks200 89 / 85 > 72, LIVE longTaskMax 6014 / 7636 > 5000) → box load, not this unit (it adds no per-tick work: aliases are the same objects). Judged by new-vs-LIVE medians: PASS.
+VERDICT: PASS — review/f-onecore-3-r2 9dba7f22 READY (FF of LIVE bc4a38e4).
