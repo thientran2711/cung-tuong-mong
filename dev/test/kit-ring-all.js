@@ -1,6 +1,7 @@
 /* K-RING-ALL (law 6c REAL OBJECTS, KK59): every item ring shows EVERY item (the old kitRingItem cut at 24 is gone). Fold + iPad.
    A: kitRingItem.open with N = 10 / 24 / 40 / 120 items → tiles on the ring = N; spin to the last one → it is the bright front item; open time.
-   B: the Tư trang sample ring (kit page §104 wiring, the bag) with 40 real bag items → 40 tiles.
+   B: the kit page §104 sample ring (data-kriring) with 40 real bag items → WHEEL CAP (owner OD L2835/L2840 29/11 ~20:12Z/~20:13Z, KK89b row 9): the sample lists
+      min(40, kitWheelMax()) = Fold 7 / iPad 12 pieces and every listed piece is a tile (no build without the cap: all 40). Tư trang itself is the grid (KK89), not a ring.
    usage: node dev/test/kit-ring-all.js <file-or-url> [shotdir] */
 const {chromium}=require('playwright');const path=require('path');const [,,G,OUT]=process.argv;const URL=/^(https?|file):/.test(G)?G:'file://'+path.resolve(G);
 const FRESH=()=>{if(typeof kitRoulette==='function'){kitRoulette=function(o){try{o&&o.done&&o.done()}catch(e){}}}try{localStorage.clear()}catch(e){}SLOT=3;document.getElementById('title').hidden=true;try{REC.tour='done';REC.asked=1;saveRec()}catch(e){}
@@ -17,6 +18,6 @@ const FRESH=()=>{if(typeof kitRoulette==='function'){kitRoulette=function(o){try
   /* B: the bag (Tư trang sample) with 40 real items */
   const bag=await p.evaluate(async()=>{const K=Object.keys(IT).filter(k=>IT[k]&&IT[k].n);S.inv=S.inv||[];while(S.inv.filter(e=>e&&!e.h&&IT[e.k]).length<40)S.inv.push({k:K[S.inv.length%K.length]});
     try{kitRingItem.cur&&kitRingItem.cur.close()}catch(e){}await new Promise(r=>setTimeout(r,600));let pg=document.getElementById('kitpage');if(!pg){pg=document.createElement('div');pg.id='kitpage';document.body.appendChild(pg)}const btn=document.createElement('button');btn.setAttribute('data-kriring','1');(pg||document.body).appendChild(btn);if(pg)pg.hidden=false;btn.click();await new Promise(r=>setTimeout(r,1200));
-    const n=S.inv.filter(e=>e&&!e.h&&IT[e.k]).length;const R=kitRingItem.cur&&kitRingItem.cur.o&&/§104/.test(kitRingItem.cur.o.sub||'')?kitRingItem.cur:null;const out={sample:!!R,bag:n,items:R?R.items.length:0,tiles:document.querySelectorAll('.kri-t').length};try{R&&R.close()}catch(e){}btn.remove();return out});
-  if(!bag.sample||bag.items!==bag.bag)fail++;console.log(`${W}x${H}`,JSON.stringify(row),'bag',JSON.stringify(bag),'errs',errs.length);if(errs.length)fail++;await ctx.close()}
+    const n=S.inv.filter(e=>e&&!e.h&&IT[e.k]).length;const R=kitRingItem.cur&&kitRingItem.cur.o&&/§104/.test(kitRingItem.cur.o.sub||'')?kitRingItem.cur:null;const cap=typeof kitWheelMax==='function'?kitWheelMax():0;const out={sample:!!R,bag:n,cap,want:cap?Math.min(n,cap):n,items:R?R.items.length:0,tiles:document.querySelectorAll('.kri-t').length};try{R&&R.close()}catch(e){}btn.remove();return out});
+  if(!bag.sample||bag.items!==bag.want||bag.tiles!==bag.want)fail++;console.log(`${W}x${H}`,JSON.stringify(row),'bag',JSON.stringify(bag),'errs',errs.length);if(errs.length)fail++;await ctx.close()}
  console.log(fail?'FAIL '+fail:'PASS');await b.close();process.exit(fail?1:0)})();

@@ -110,7 +110,7 @@ function kitDlgTwinsDone(m,picked){const T=m&&m.__tw;if(!T||!T.length)return;m._
    a confirm / buy / give / option card under the finger — and spent a second action. When a NEW dialog comes to the front (kitDlgFold, the ONE outer
    showModal entry) a real (trusted) tap inside #modal is not taken when it is the 2nd tap of a double tap: the tap before it, at the same spot (BAL.kdlg.tapNear px) and within BAL.kdlg.tapArm ms, opened this dialog. A single fast tap on a just-opened dialog is taken. Scripted clicks
    (robots, tests, co-op relays) are never held. Test: dev/test/double-tap-scan.js. */
-let kDlgFront=null,kDlgAt=0;
+let kDlgFront=null,kDlgAt=0;try{if(typeof lifeStore==="function")lifeStore("kDlgFront the last armed card (holds people of that life)",()=>{kDlgFront=null;kDlgAt=0})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function kitDlgArm(){try{const m=Q[0];if(m&&m!==kDlgFront){kDlgFront=m;kDlgAt=performance.now()}}catch(e){}}
 let kTapLast=null;/* what a tap can spend (khắc / Bạc / Sức / items): read when each tap lands */
 const KTAP_HELD=["inv","items","tt","tutrang","cloth","gifts","pets"];/* every list of things she holds (a buy / give / pet adds or takes one) */

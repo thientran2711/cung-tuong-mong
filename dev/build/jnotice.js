@@ -270,7 +270,7 @@ function ntSer(){return NT.list.slice(0,cap()).map(x=>{const o={id:x.id,line:x.l
 function ntDeser(L){const old=new Map(NT.list.map(x=>[x.id,x]));NT.list=L.filter(o=>o&&o.id!=null&&o.line).slice(0,cap()).map(o=>{const p=old.get(String(o.id));
  return {id:String(o.id),line:String(o.line),text:String(o.text||o.line),items:Array.isArray(o.items)?o.items.map(String):null,pic:o.pic||"",kind:o.kind||"",sticky:!!o.sticky,seen:!!o.seen,
   go:o.g?((p&&typeof p.go==="function"?p.go:null)||ntGo(o.id)):null,goLabel:o.goLabel||"",t:+o.t||0}});NT.pend=null;const c=$("kntchip");if(c)chipHide(c)}
-try{if(typeof lifeStore==="function")lifeStore("NT.list notices (Tin báo) of that life",()=>{NT.list=[];NT.pend=null;KB.m.clear()})}catch(e){}
+try{if(typeof lifeStore==="function")lifeStore("NT.list notices (Tin báo) of that life",()=>{NT.list=[];NT.pend=null;NT.shown=[];NT.log=[];/* + shown / log (B-KIT-PK-2 job 7a) */KB.m.clear()})}catch(e){}
 try{const s0=ser;ser=function(){const d=s0.apply(this,arguments);try{if(d&&typeof d==="object")d.nt=ntSer()}catch(e){console.error("nt ser",e)}return d}}catch(e){}
 try{const d0=deser;deser=function(d){const n0=NT.list.length;const r=d0.apply(this,arguments);try{if(!n0&&d&&Array.isArray(d.nt)&&d.nt.length)ntDeser(d.nt)}catch(e){console.error("nt deser",e)}return r}}catch(e){}/* only into an EMPTY list (a slot load / a fresh page: kmReset emptied it): an in-session rebuild (co-op relens, week merge: ser() → deser() of the same page) keeps the live list and its chip */
 /* rv4 (BIG rv save-unseen-lists, LAW 11 Tin báo family): a notice that arrives AFTER the act's own save (kitKnow batches with setTimeout 0, any
