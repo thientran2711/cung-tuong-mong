@@ -497,3 +497,37 @@ OPEN (in order):
 3. lb1-61 RULED LAND READY by Foreman B c8 (set 2). LIVE PERF TICKET (Foreman logged): the new-life build start() is the >5000 ms long task on LIVE too — self = layout reads k3Shell / kitHdMe / kitHudSlotWidth / kitHandRoom getBoundingClientRect, (anon) getClientRects, k3RW clientWidth, showModal focus (profiles /home/user/wt/pk8perf/*/prof-*.cpuprofile, analyzer prof.py); the lb1-67 line shows the same family heavier vs LIVE (SEAT 8 K-PDLG-BTNROOM perf table).
 4. Ticket 2 PEND:pmLad text scroll Fold+iPad = keeper 27 (not this seat).
 TOOLS (this container only): /home/user/wt/lva = LIVE a2299a71 built + untracked dev/tools/qc-pk8.js (quickcheck.js + leftover card ids + longtask/phase + CPU profile per run; analyzers /home/user/wt/pk8perf/sum.py, prof.py); /home/user/wt/br8 = kit-pdlg-btnroom; /home/user/wt/b67 = lb1-67; /home/user/wt/band8 = kit-coach-band; /home/user/wt/u61 + c62 = lb1-61 / lb1-62; /home/user/wt/ho8 = handover. Gates in git: dev/test/ui-tour-states/pdlg-band-scan.js, pdlg-btn-scan.js.
+
+## SEAT 9 — B-KIT-PK-9 = session_01N1tNP5KDh7gMNNGewgJQTK; depth 1; START_CTX ~4 % of 1M (roll at 44 %, ceiling 60 %)
+PRIORITY #1 CHECK: OD 0 | ledger 0 | KIT_KEEP only in jk4.js on review/lb1-89 1abd9269 + review/kit-card-keep (unit 80; not on LIVE) | K-TB-FIT r1 = review/kit-topbar-fit 9b479bb8 (keeper 27), RV-15 REVIEW 9 FAIL (reports/b-rv-15.md) | no other branch / claim on either. Reused both.
+KIT CHECK: reuses KIT §56.19b kitKeep (jk4), §42.2 box #kntbox (jnotice boxPaint / scan / hits, chip §42.2 (b) keep list kitToastKeepRects), KIT_SIZE.edge; dev/kit/KIT_CHECKLIST.md.
+
+### (1) Unit 80 K-CARD-KEEP → BAL: review/kit-card-keep-bal ed85809f (= lb1-89 1abd9269 + fix d490a25b + merges of LIVE 8424b65f → c1d9d1bd → a98f9b96)
+Fault: one-core-guard G6b FAIL (law 4): `const KIT_KEEP={ms:3000,again:[0,120,360,700],sel:[…]}` in jk4.js = a content table with rule numbers outside BAL.
+Fix (jk4.js): `Object.assign(BAL.tbl,{KIT_KEEP:{…same values…}});const KIT_KEEP=BAL.tbl.KIT_KEEP;` (the F-ONECORE-3 pattern; jbal loads before jk4; one object, same behaviour; selectors ride in the same entry). KIT §56.19b line in place.
+| gate | lb1-89 1abd9269 | branch |
+|---|---|---|
+| one-core-guard | FAIL 1 (G6b jk4.js:KIT_KEEP) | PASS (inlineNow 2328 = LIVE frozen 2328) |
+| quickcheck (on c1d9d1bd merge) core gates | — | G1 PASS; only G4 80-dialog-fixed red once (Fold XL left figure h 393 vs 134) → re-run alone ×2 branch PASS / LIVE PASS (load flake) |
+| quickcheck perf vs LIVE (×3, --cpu 4) | — | render 287/206 · tab 624/510 · buổi 3023/1793 · tasks>200 62/59 · day 74 > 72 · longMax 5467 > 5000 → RED, but the delta here is a pure alias (no code path change); the weight is the unit-80 line itself (lb1-80/89 content; cf. SEAT 8 start() layout-read family). QC to judge vs base lb1-89. |
+Note: the first try on lb1-89 alone failed G1 «frozen list grew 2328→2331» = lb1-89's baseline was older than LIVE's; the LIVE merge fixes it.
+
+### (2) K-TB-FIT r2 (+ ticket T6, whole top-bar family): review/kit-topbar-fit-r2 b4887e63 (= 9b479bb8 + LIVE a98f9b96 + r2 + r2b)
+Root of REVIEW 9: with the r1 gap (KIT_SIZE.edge) the Fold cover bar had NO free spot, because the «me» button (portrait + name + chips, no frame of its own) counted as one solid box 63..399 × 11..83 → scan null → the fallback put the box ON the «TRẦN NỮ» seal by design.
+Fix (jnotice.js, box only; the passing chip keeps its own reading):
+- the box reads what is DRAWN: every word, every picture (img/svg/canvas: seal, portrait, icons) and every box with its OWN frame (border / fill / background picture: chips, ☰, framed rows) whole; a holder with no frame and no words of its own (the «me» button) counts by what it holds → its empty corner is free room (cover: box sits right of the date line, under the seal, 12+ px from all);
+- no free spot in the bar at all → the box hangs just UNDER the bar at its right, kit gap below it, over nothing kept (chip §42.2 (b) keep list + .maptools), re-scanned every paint; seal = last resort only;
+- the bar observer also re-checks on class / style / hidden (found on Fold: the k3 bar re-flows the weather word to the next row after render once the web font lands — «trời quang», «mai nở trong tuyết» — the box stayed on the word).
+Test dev/test/topbar-box-gap.js r2: the gap is read to every word AND every picture / drawn box of header.hud; Fold cover 412x1058 added to the default sizes. KIT §42.2 box line in place.
+| topbar-box-gap (88 cases × font held / landed) | LIVE 8424b65f | r1 9b479bb8 | r2b b4887e63 (×2) |
+|---|---|---|---|
+| Fold 755x1000 | min 4 px, under 88 / 88 (svg = seal) | 0 / 1 («hoa đào bay dưới trăng» landed) | 0 / 0, min 12 · 12 px |
+| iPad 1180x820 | min 3 px, under 11 / 1 | 0 / 0 | 0 / 0, min 12 · 12.2 px |
+| Fold cover 412x1058 | min 6.7 px, under 88 / 87 | 88 / 88 (box ON the seal) | 0 / 0, min 13 · 12.5 px |
+Fold-only loop ×3 after the observer fix: 0 under in 528 cases (before: 1–6 per run).
+LOOK (header shots @2, sticky notice, looked 3×): cover — box right of «Tháng ba · …», under the seal, seal whole, «sương sớm» row clear; Fold — box in the free room right of «Quẻ …» under «sương sớm», 12+ px from all; iPad — box left of «Buổi sáng …», clear of «Quẻ», «Về phòng», seal. Forced no-room case (a test filler over the whole bar): box hangs under the bar at the right, clear of the place plaque.
+quickcheck (b4887e63 vs LIVE a98f9b96): open / old save / perf PASS (render 310/291 · tab 592/556 · buổi 2908/2718 · tasks>200 44/50); core gates: G1 PASS; one G4 red per run, each a different known-flaky gate that passes when re-run alone: run c (c1d9 merge) 50-coop-one-world seed 3 S.court.tq (branch alone ×5 PASS; SEAT 8: LIVE fault 3/10), run b 92b-look-family first-panel life cover (branch ×2 PASS, LIVE ×2 PASS), run d 93-press-keep iPad «Tuyển chọn» veil row (re-run below).
+Side note RV-15 (cover «Kiếp thứ nhất» chip off the right edge): not seen in my cover shots (5 lives); the cover's «80/100» Sức chip and «Bình thản» under the mood bar sit tight at 412 — pre-existing (LIVE same), not this unit.
+93-press-keep re-run (branch b4887e63 vs LIVE a98f9b96, alternating ×3, plus 1 single): branch 3/3 PASS (+ the single 1 FAIL = 1/4 red) · LIVE 1/3 FAIL (same summary «PRESS-KEEP FAIL · 1») → flaky on LIVE too, twinned; not this unit (box code does not touch dialogs / veil rows).
+RV READY → B-RV-20 session_01N1tNP6rRBk7SdPF1h31Hwq: (1) review/kit-card-keep-bal ed85809f (on LIVE a98f9b96); (2) review/kit-topbar-fit-r2 b4887e63 (on LIVE a98f9b96). Re-run: `node dev/one-core-guard` → `node dev/test/one-core-guard.js`; `node dev/test/topbar-box-gap.js file://<tree>/index.html` (default = Fold + iPad + cover); LIVE / 9b479bb8 must stay red.
+OPEN: perf red of unit 80 line (alias-only delta here) → QC vs base lb1-89; if LIVE moves again both branches restack by merge + rebuild (built-only conflicts so far).
