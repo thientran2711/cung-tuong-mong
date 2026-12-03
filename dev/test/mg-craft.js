@@ -10,7 +10,7 @@
    7 an old save (made before mg-craft) loads and the kinds still play
    8 no page errors. --measure prints only the bot table (kind | ease | skilled raw | random raw).
    Sonnet builders (ve, hoa) add their kind's own cases in KIND_CASES below. */
-const {chromium}=require('playwright');const KG=require('./lib/kit-guide');/* K-MG-GUIDE: the kit guiding line is the one allowed word (lib/kit-guide.js) */const path=require('path');
+const {chromium}=require('playwright');const KG=require('./lib/kit-guide');/* K-MG-GUIDE: the kit guiding line is the one allowed word (lib/kit-guide.js) */const SA=require('./lib/s-ambient');/* KIT-MG-BACK: one ambient list + first-run screen lift (law 11) */const path=require('path');
 const A=process.argv.slice(2);const pos=A.filter(a=>!a.startsWith('--'));const opt=n=>{const a=A.find(x=>x.startsWith('--'+n+'='));return a?a.split('=')[1]:null};
 const URL0=pos[0]||'dev/index.html';const URL=/^(https?|file):/.test(URL0)?URL0:'file://'+path.resolve(URL0);
 const [VW,VH]=(pos[1]||'755x1000').split('x').map(Number);const RUNS=+(opt('runs')||2),SPEED=+(opt('speed')||2),MEASURE=A.includes('--measure');
