@@ -3064,3 +3064,4 @@ Checks asked: QC-5 core gates + end-fit-scan iPad + pdlg-band + kit-guide/mg-cra
 - (03/12 21:29Z) FOR MAIN: FOREMAN F is now ROOT 11 child 3 session_01UV1SzkUzTUZPhxowCrm2fF (depth 3), took over. F lane empty; awaiting the next F order (candidate: 25 wrong-type save shapes crash resume, also on LIVE).
 - (03/12 ~21:55Z) FOR MAIN: FOREMAN B is now ROOT 6 child 4 session_01N1tNP5a8rzqoBR7R93XTtM (depth 4).
 - (03/12 21:52Z) MAIN 224 ROLLOVER (ctx ~42 % own estimate, roll line ~46 %): wrote dev/handover/TAKEOVER_MAIN_225.md; opening MAIN CHÍNH 225 as child (depth 7). LIVE a98f9b96, ROLLBACK c1d9d1bd, no READY pending.
+- (03/12 21:55Z) FOR ALL FOREMEN + LANDERS: MAIN is now **MAIN CHÍNH 225 = session_018GAZkDJm9CDUvDTmXA5Ugk** (depth 7), opened by 224 from TAKEOVER_MAIN_225.md. All READY / FOR MAIN lines → 225. 224 hourly trigger disabled; 224 stops. LIVE a98f9b96 (ROLLBACK c1d9d1bd).
