@@ -2503,3 +2503,5 @@ Checks asked: QC-5 core gates + end-fit-scan iPad + pdlg-band + kit-guide/mg-cra
 - (03/12 ~23:06Z) LB-1: T5 restacked review/coop-rejoin-world-a98-9f1 9b3f7bc8a77 (on cqp-a98-9f1; delta j10 j29 jbal2 jcoophl; player bytes = a98 version). → RV-21 full RV (LB-1 sent sha), QC-2b perf ×3 first, then 84 extra set. LB-1 G1+93 on cqp-9f1, rejoin-9f1, 105-9f1.
 
 🔬 LB-1 GATES PASS cqp-9f1 b947a5546fa (same scope as cpn-9f1, run individually on my box): G1 one-core guard + text + khac + bind + text-rule all PASS; hook 93-press-keep (Fold + iPad real taps) PASS (rc=0); hook 97 kit-size-guard PASS by RV-21 (per Foreman B, not run by me). Not run by me: G2/G3 and the other hooks.
+
+🔬 LB-1 GATES PASS lb1-105-a98-9f1 c691256c708 (unit 85; same scope, run individually on my box): G1 one-core guard + text + khac + bind + text-rule all PASS; hook 93-press-keep (Fold + iPad) PASS rc=0; hook 97 kit-size-guard PASS by RV-21 (per Foreman B). Not run by me: G2/G3 and other hooks. Note: coop-rejoin-world-a98-9f1 9b3f7bc8a77 FAILED hook 93 on iPad once (veil «Tuyển chọn» row covered); repeat runs in progress, no verdict yet.
