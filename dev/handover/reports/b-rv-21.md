@@ -33,3 +33,18 @@ Method: new FF of 9f16ddc4 · same file set as the a98 unit over a98 · per-file
 | 105 | 2f8b9145fc4 → c691256c708 | 15 = 15 | equal except CTM_BI stamp | identical | PASS 307 figs | — |
 ### VERDICTS: ★ RV CARRY PASS lb1-cpn-a98-9f1 8da3277f424 · ★ RV CARRY PASS cqp-a98-9f1 b947a5546fa · ★ RV CARRY PASS lb1-105-a98-9f1 c691256c708 (perf = lander's line).
 
+## REVIEW 2 (~00:30Z 04/12) — T5 co-op «same world» fix review/coop-rejoin-world-a98 669d07f0 (B-COOP-N14-5 seat 5; stacked on cqp-a98 6af3f027; base LIVE a98f9b96 = 9f16ddc4 player bytes)
+PRIORITY #1 CHECK: Foreman B order (queue 2) | T5 from b-rv-20.md REVIEW 2 | b-coop-n14.md SEAT 5 | main 9f16ddc4 | claims B-COOP-N14-5 (author on call session_01N1tNP4Kp7pkNbrfmwmUxDf).
+KIT CHECK: no UI part touched (j10 / j29 / jcoophl / jbal2 logic only).
+READ (delta over cqp-a98, 4 source files): (1) jcoophl host render books one check (soon "step" only when no timer is pending → a busy screen cannot starve it, never pushed back) ✔; (2) host BEAT setInterval BAL.coopTm.hlBeatMs 2500 → soon("beat") while the room is live; check sends only what changed — the beat moves only WHEN the host's writes reach her, never WHAT the world is (standing rule «co-op world never depends on wall clock / asset arrival» ✔); (3) j29 servMeta + j10 clanOf: lazy origin / look / clan from wdHash(sid|id|name) instead of pick() → both seats draw the same words for one person, any time (law 6b) ✔; saved values kept (old saves) ✔; fallback pick only without wdHash (j92, always in build). Family scan (law 11): other `x.f=x.f||pick(` = j53 kid.dil, jcmaid maid.tal — her own people, not world ✔. BAL key in BAL (law 4) ✔. No test changed to pass (tests never self-heal) ✔.
+Runs (deployed Worker, alternating t5 / LIVE, plain coop-e2e, run alone):
+| build | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| t5 669d07f0 | 143 ok / 0 FAIL | 143 / 0 | 143 / 0 |
+| LIVE a98f9b96 | 141 / 2 FAIL «after week 3» + «after rejoin: the same world» (R#1.opg.901/902 host ahead) | 143 / 0 | stall at week 2 (queued-paint family, a98 has no cqp) + «after week 2: same world» (emp.met / eaX / wxDay) |
+Gates on t5: one-core-guard PASS (fails 0) · coop-one-world PASS · queued-paint 9/9 · coop-emo-seat 25/25.
+With the author's 6 runs: t5 1 «same world» FAIL in 9 (R#3.spc.rel:me −0.233/−0.323, author run) vs LIVE same-world FAIL in 5 of 8 (author 3/5 + mine 2/3).
+Laws: 4 ✔ · 6 (one world, real people) ✔ better than LIVE · 11 ✔ whole family (every host write, every lazy world pick).
+T9 (author / co-op seat, follow-up, not blocking): spc.rel:me number drift 1 of 6 author r3 runs (and 1/6 r2) — viewer-relative number, family not traced; plus (b) S.fidUsed maid face reserve at rejoin (1/6 r2), (c) coop-clear bot vs kstg chapter-end card (harness).
+### VERDICT: ★ RV PASS 669d07f0 (T5 coop-rejoin-world on cqp-a98). Carries to the -9f1 restack when range-diff equal + same player-byte delta (send me the sha).
+
