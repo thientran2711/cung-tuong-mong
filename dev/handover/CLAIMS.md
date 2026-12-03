@@ -1423,3 +1423,4 @@ union (A) G2 + 82 ring-all/ttw/kc2Sel fixes | review/union-* | B-UNION-3 (Forema
 E2-END-REVEAL-3 (opus fixer: life-start wait card over end reveal, whole family) | review/e2-end-reveal-3 from review/le4-bundle-8 2f6c7ab7 | session_01DgYSWoHFcEBqA4fQuDRK8D | RUNNING | 03/12 18:21Z
 FOREMAN E2 ROOT child 5 session_01DgYSWnQKyyBLNBW1bUXfXs → ROLLED to ROOT child 6 session_01DgYSWpcCRMZpSF7MTotKhR | 03/12 20:27Z
 FOREMAN E2 ROOT child 6 session_01DgYSWpcCRMZpSF7MTotKhR | foreman E2 | RUNNING | 03/12 20:40Z
+| 03/12 20:50Z | d-face-pace-5 | D-FACE-PACE-5 session_01964izCm95zLJ99K2RMUv81 | FOREMAN D c5 | reputation-title multipliers in faces (law 3/4) |
