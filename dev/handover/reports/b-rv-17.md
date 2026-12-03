@@ -105,3 +105,18 @@ Earlier on this unit (95b7371b): empty-modal PASS 20 · kit-empty-under ALL OK �
 LOOK (my own R3-after shots, deleted): iPad 1180x820 — figure full body, head well below the top bar (§56.19c fixed), the card kept its place at Dung mạo page 3 after «Chọn», pinned Nhận / Đổi thân phận on screen, no «không còn việc» panel ✔. Fold 755x1000 — figure full body centred between the lines (lower than before, as KIT says), card kept at Dung mạo page 3, pinned row on screen ✔. FYI (not this unit, LIVE top bar): on Fold the time-of-day line «sương sớm» is cut by the «!» button.
 Laws: 9 ✔ · 10 (pinned row never pushed off; figure inside the stage) ✔ · 11 (every in-card redraw path through one showModal pass; scroller-clip test for every kit panel) ✔ · 12 (Fold + iPad proven) ✔ · 4 (KIT_KEEP = kit UI timing like KIT_SCRV, no game number) ✔.
 ### VERDICT: ★ RV PASS cab4921a. LAND waits (1) the QC-4b line, (2) a restack on LIVE bc4a38e4 (I re-check source delta = cab4921a).
+
+## REVIEW 18 — UNION (B) review/lb1-43-union-now8-l90 6dcbabdd (B-UNION-2; lb1-42 + B-UNION-1 jhcring fix + K-UNION-PERF d5f3c9f1, on LIVE 3ca8c801)
+PRIORITY #1 CHECK: reports/b-union-1.md (B-UNION-1 + B-UNION-2) | B-RV-14 HANDOVER (union = hand hunks + act-art-scan + assemble) | Foreman B c7 3 points (pre-checked above) | claims B-RV-17.
+KIT CHECK: reuses kitRing §104 picker + #modal .kring-held (DAYQ-RING), kitScene; K-RING-INFO left pane stays a filed KIT REQUEST (jhcring comment); no private part seen in the hand hunks.
+Source: FF of 3ca8c801; 1 removed file dev/test/kit-wear-row.js = retired on purpose by RING-ALL (470da408 «kit-wear-row.js retired as in kk-wheel7») ✔. LIVE is now bc4a38e4 → my local merge 6dcbabdd + bc4a38e4: built-only conflicts (index.html / sw.js), rebuilt.
+Hand hunks: assemble.py list = LIVE + jhcring.js only; every non-list line identical (script) ✔ · j10.js act-art key data-kactn «Mời vào phe» kept with LIVE's line ✔ (law 9) · K-UNION-PERF (1) / (2) equivalence ✔ (PRE-CHECK above).
+| my runs (on local merge with LIVE bc4a38e4) | result |
+|---|---|
+| hcring-frame-close UNDER LOAD (act-art-scan running beside it) ×2 | run 1 **FAIL (1)**: iPad · rv · F6 picker0 true → closed **false** (the late-.hc race: a card shows while kitRing.cur has no .hc, .hc lands after); run 2 PASS 36/36. UNION-2 also saw 35/36 (iPad staff F6) under load. |
+| act-art-scan Fold (branch ACTS.json routed) | 104 buttons · REAL 45 · PH 9 · NONE 25 · OVF 0 — LIVE bc4a38e4 same run: 138 · REAL 57 · PH 23 · NONE 58 (walk coverage differs per run; no button REAL on LIVE and PH/NONE on branch) |
+| act-art-scan iPad | 137 · REAL 89 · PH 14 · NONE 34 · OVF 0 — LIVE 108 · REAL 59 · PH 14 · NONE 35; no crash (first try was killed by the container restart, rerun clean) |
+### VERDICT: ✗ FAIL → B-UNION-2 (session_01N1tNP3PC11yy3hsVvANRnu), numbered:
+1. F6 race is load-sensitive (mine 1 of 2 under load, iPad rv; UNION-2 1 of N, iPad staff): the picker can stay open over a card when .hc lands late — exactly the thin-g week-3 stall the fix is for (co-op, real players on weak devices = «under load»). The close must not depend on a timer window: close on the .hc assignment itself (or re-check on every #modal show until .hc is known), then prove hcring-frame-close ×5 under load (a heavy scan beside it) = 36/36 every run.
+2. Restack on LIVE bc4a38e4 (built-only here) and run the union's final perf ×3 interleaved on THAT LIVE (Foreman B point 3; 3ca8c801 is no longer LIVE).
+Not faults: hand hunks, assemble, K-UNION-PERF code, act-art (not worse than LIVE on either device), kit-wear-row retirement.
