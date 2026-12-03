@@ -87,3 +87,10 @@ Not faults: the root cause (boot lands on the Luân hồi card → 0 measured) i
 ## REVIEW 1 land line — KPPB r6 e42a0c0a (★ RV PASS above)
 QC-4b line (04:36Z): QC PASS — QUICKCHECK + core gates (18 hooks); act-art-scan branch manifest Fold REAL 125 / OVF 0, iPad REAL 121 / OVF 0; kit-person-panel iPad 2 of 5 runs one random card scrolling «kppv» vs LIVE 1 of 4 (= my REVIEW 1 observation, shared by LIVE → not this unit); perf 5+5 both orders PASS.
 ### ★ LAND READY (content of e42a0c0a). LIVE is now 32d2c3f5 (lb1-60, test-only, no file overlap) → LB-1 restacks for FF; I carry-check. Union (B) overlap rule stands. LAND STEP: push branch ACTS.json keys to CDN img/ACTS.json.
+
+## CARRY CHECK 4 (~04:50Z) — review/lb1-71 ea386e41 = union (B) lb1-61 31e06ebb + KPPB r6 e42a0c0a on LIVE a2299a71 (both FF of a2299a71)
+Sorted-line md5 cannot hold (KPPB edits lines union's K-ACT-ART-ALL added) → 3-way per file over base a2299a71:
+- one side only changed → lb1-71 blob = that side's blob: every file ✔ (union-only tests / reports / jhcring; KPPB-only jkpp.js, kit-person-panel.js); j10 / jpet / jpetcare / act-art-scan.js identical on both sides ✔.
+- both changed: j79.js, jk4.js, KIT.md, jkpp.js, kit-person-panel.js — every line added by union AND by KPPB present in lb1-71 (0 missing) ✔; KIT_REQUESTS.md — 1 union line absent = the old r1 status line «BUILT (review/kit-act-art-kppb 1b071758 …)», replaced IN PLACE by r6's status (law 14) ✔; ACTS.json = LIVE + exactly 7 keys (Rời phe, Bán đứng, Xin vào phe, Chăm thú nuôi, Cho thú theo hầu, Tìm gặp → den-gap, Ghé cung → den-tham), every key of both sides as in lb1-71 ✔.
+- removed: dev/test/kit-wear-row.js only (union's, retired on purpose) ✔ · built index.html == assemble ✔ · FF of LIVE 32d2c3f5 ✔.
+→ RV PASS of union (B) and KPPB r6 both carry to lb1-71. Perf of the combination: QC-4b. LAND STEP stays: CDN img/ACTS.json push.
