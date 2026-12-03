@@ -56,6 +56,13 @@ function ptTick(){if(ptBusyTick||!S||S.dead)return;try{ptOrdTick()}catch(e){ptEr
   /* unread reports of hers are capped (reviewer note): the newest BAL.ptime.repMax stay, older ones count as read and leave after a day */
   const U=S.away.filter(a=>a.back&&a.by==="me"&&!a.read);const cap=BAL.ptime.repMax;if(U.length>cap){const old=U.sort((x,y)=>x.due-y.due).slice(0,U.length-cap);for(const a of old)a.read=1;S.away=S.away.filter(a=>!old.includes(a)||now2-a.due<day)}}catch(e){}
  try{ptLedger()}catch(e){ptErr("ledger",e)}ptIcon()}
+/* B-COOP-N14-4 (co-op hang ~1/10 + QC-2b leftover «Việc chủ sai»; laws 6 / 11): ptTick runs AFTER a step (the spend / nextBuoi wrappers below, the
+   Tin báo road): an order that comes due there (jsummon smShow «Việc chủ sai» / an answer card) or a task that lands pushes a card into Q AFTER the step
+   painted — nobody painted it: solo only jdayq's outer nextBuoi paints it (dqUi), so in a co-op room (dqUi off) the card sat hidden while the week end
+   waited for an empty Q (guest «endHold Q1», #modal hidden) = both seats stuck. Now the tick that queued a card paints it (showModal: its own gates —
+   jdayq activity hold, jnf night choice, jdlgs scene — still decide when). Scan: dev/test/queued-paint.js (only jptime spend / nextBuoi queue after a step). */
+{const t0=ptTick;ptTick=function(){const n0=typeof Q!=="undefined"&&Array.isArray(Q)?Q.length:0;const r=t0.apply(this,arguments);
+ try{const M=document.getElementById("modal");if(S&&!S.dead&&Array.isArray(Q)&&Q.length>n0&&M&&M.hidden&&typeof showModal==="function")showModal()}catch(e){ptErr("paint",e)}return r}}
 /* ONE SENTENCE PER NEWS ITEM (E90, owner bug «Tịch Nguyệt nghe ngóng trở về · thành. Tịch Nguyệt nghe ngóng trở về: …»): the ONE composer of a report
    (jptime panel + notice, jerr errPanel). Returns {h: head sentence or "", L: body sentences, k: result sentence or ""}.
    - the head (rep.t, «<who> <verb> trở về») is dropped when the first body line already starts with the same person (it says who did what);
