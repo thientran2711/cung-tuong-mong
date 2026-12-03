@@ -12,17 +12,17 @@
    Finale: Sơ tuyển → Phúc tuyển (real minigame via playArt) → Điện tuyển → entry rank (Đáp ứng/Thường tại/Quý nhân) and the
    carry-over (OUTSIDE_PLAN §9), or "trả thẻ bài" and the marriage endings. Rare endings via j97 (RARE97). Kiếp dở dang via jkiep.
    Co-op hooks (§13): kcHook(kind,payload) stubs, single-player uses them with family senders. Old saves: no S.kc, nothing changes. */
-const KC={ok:["tt","dtq","muoi","thd","ch","td"],ty:3,tm:2,
+Object.assign(BAL.tbl,{KC:{ok:["tt","dtq","muoi","thd","ch","td"],ty:3,tm:2,
  /* balance knobs (bot-measured, dev/PROGRESS_outside.md) */
  cut:[50,80,100],      /* Điện tuyển score: below [0] = trả thẻ bài, [1] Thường tại, [2] Quý nhân, else Đáp ứng (the keep chance cap is BAL.kcSelMax) */
- so:{sac:30,suc:25,ld:70,gt:15},ev:38,apM:2,sch:22,ill:3,dowry:.6};
+ so:{sac:30,suc:25,ld:70,gt:15},ev:38,apM:2,sch:22,ill:3,dowry:.6}});const KC=BAL.tbl.KC;
 const KCDAD={tt:["Tể tướng","phủ Tể tướng"],dtq:["Đại tướng quân","phủ Tướng quân"],muoi:["Đại thương muối","Diêm thương phủ"],thd:["Thầy đồ","nhà thầy đồ"],ch:["Quốc cữu","phủ Quốc cữu"],td:["Thị lang bộ Lễ","phủ Thị lang"]};
 /* KC LORE (coordinator 16/11, review/kc-lore): muoi has no clan (a salt merchant is no minister's kin: the Hộ bộ official only squeezes the house, KCOB muoi 2); same as clanOf() in the palace */
 const KCCLAN={tt:"Tể tướng",dtq:"Đại tướng quân",thd:"Hàn lâm",td:"Lễ bộ"};
 /* KC LORE: new games run lore v2 (the td house falls only when she leaves for the palace; one father, one brother, one dress). Old saves (S.kc.v 1) keep their old rules. At the identity card S.kc does not exist yet: that is always a new game. */
 function kcLore(){return !S||!S.kc||(S.kc.v||1)>=2}
 /* home names come from the one name core (jname.js nmNew) */
-const KCGTU={tt:80,dtq:65,muoi:90,thd:25,ch:75,td:55};
+Object.assign(BAL.tbl,{KCGTU:{tt:80,dtq:65,muoi:90,thd:25,ch:75,td:55}});const KCGTU=BAL.tbl.KCGTU;
 /* places: key -> [name, scene code, in the house?, line] (scenes are placeholders until the gpt-2-6 set, OUTSIDE_PLAN §14) */
 const KCPL={
  kc_khue:["Khuê phòng","kcKhue",1,"Phòng riêng trên lầu: rèm the, án thêu, cửa sổ nhìn xuống hoa viên."],

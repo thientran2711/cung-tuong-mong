@@ -6,7 +6,7 @@
      Thẻ kết kiếp và Sổ luân hồi ghi "Kiếp dở dang: …". Chết vì bị hại ngoài ý muốn cũng tính (không phân biệt được).
    - Trước khi bỏ ngang (nút Kiếp mới trên sổ đang sống, việc của hệ thống): bấm hai lần. Trong game không hỏi lại sau khi chọn (sếp 24/11 ~08:40Z).
    - Cung nữ (cnv): mốc giữa chặng là thành tựu thật: lên Chưởng sự cô cô, được sủng hạnh, lên Phi lần đầu; mỗi mốc +Phúc duyên và ghi Sổ luân hồi. */
-const KIEP={mo:12,rk:2,pen:30,ms:{cs:10,sh:15,phi:10}};
+Object.assign(BAL.tbl,{KIEP:{mo:12,rk:2,pen:30,ms:{cs:10,sh:15,phi:10}}});const KIEP=BAL.tbl.KIEP;
 const KP_RULE="Kiếp chỉ tính là trọn khi sống đủ một năm trong cung hoặc được thăng tới Quý nhân (cung nữ: lên Chưởng sự hay được sủng hạnh). Chết hay bỏ ngang trước đó là kiếp dở dang: mất Phúc duyên của kiếp ấy, trừ thêm "+KIEP.pen+", kiếp sau không được đổi thân phận.";
 function kpSrv(){return typeof isSrv==="function"&&isSrv()}
 function kpNow(){if(!S)return true;if(S.kpTron)return true;const r0=S.kpR0!=null?S.kpR0:0;const mr=Math.max(S.rank||0,S.maxRank||0);

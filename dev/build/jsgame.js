@@ -73,7 +73,7 @@ function sgGraph(){/* layered: 0 = Ngươi, columns 1–3 two courtiers each, 4 
  const roles=sgShuf(SG_ROLE);const N=[{c:0,j:0,n:"Ngươi"}];let r=0;for(let c=1;c<=3;c++)for(let j=0;j<2;j++)N.push({c,j,n:roles[r++]});N.push({c:4,j:0,n:"Cung nàng"});
  const col=c=>N.map((x,i)=>[x,i]).filter(([x])=>x.c===c).map(([,i])=>i);const E=[];const has=(a,b)=>E.some(x=>x.a===a&&x.b===b);
  const add=(a,b,t)=>{if(!has(a,b))E.push({a,b,t})};const tr=()=>1+Math.floor(Math.random()*3);
- for(let c=0;c<4;c++){const A=col(c),B=col(c+1);for(const a of A)for(const b of B)if(Math.random()<.6)add(a,b,tr());
+ for(let c=0;c<4;c++){const A=col(c),B=col(c+1);for(const a of A)for(const b of B)if(roll(BAL.odb.jsgame.edge))add(a,b,tr());
   for(const a of A)if(!E.some(x=>x.a===a&&B.includes(x.b)))add(a,B[Math.floor(Math.random()*B.length)],tr());
   for(const b of B)if(!E.some(x=>x.b===b&&A.includes(x.a)))add(A[Math.floor(Math.random()*A.length)],b,tr())}
  for(let s=0;s<2;s++){const c=Math.floor(Math.random()*3);const A=col(c),B=col(c+2);add(A[Math.floor(Math.random()*A.length)],B[Math.floor(Math.random()*B.length)],1)}
@@ -245,7 +245,7 @@ function sgJob(p){if(!p||typeof S==="undefined"||!S)return null;if(!p.j)p.j="act
   else{J.pay=sgPopPay(p.pi,BAL.actK);J.run=m=>{SG.mod=m&&m.step?m:null;let r="";try{r=runAct(S,v,k)||""}finally{SG.mod=null}if(r)log(`${a.n}: ${r}`);render()}}
   return J}
  if(p.j==="over"){const G=SG.K.over,b=40+eyes(S)*6;
-  return{gk:"over",G,t:G.t,v:{},name:"",art:"Nghe lén",ask:G.ask(),cost:"không tốn bạc",p0:()=>od(b),line:w=>`Nghe lén câu chuyện · ${w} · biết 1 điều thật về nàng · chứng cứ ${balSg(BAL.eff.j78.evTop)} · tốn: không tốn bạc`,pay:sgPopPay(p.pi,1),
+  return{gk:"over",G,t:G.t,v:{},name:"",art:"Nghe lén",ask:G.ask(),cost:"không tốn bạc",p0:()=>od(b),line:w=>`Nghe lén câu chuyện · ${w} · biết 1 điều thật về nàng · chứng cứ ${balSg(BAL.eff.j78.evTop)} nếu nàng từng làm điều sai · tốn: không tốn bạc`,pay:sgPopPay(p.pi,1),
    run:m=>sgOver(m)}}
  if(p.j==="serv"){const s=servById(p.sid),G=SG.K.serv;if(!s)return null;const o=ownerOf(s),c=sgServCost(s);if(!o||o===S)return null;
   return{gk:"serv",G,t:G.t,v:{maid:s},name:s.name,art:"Mua chuộc",ask:`Mua chuộc ${s.name}, người hầu của ${NM(o)}: tự mặc cả, hay giao cho người làm?`,cost:`${c} bạc`,p0:()=>sgServOdds(s),

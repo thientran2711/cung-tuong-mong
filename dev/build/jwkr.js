@@ -5,9 +5,9 @@
    Old saves: a work without `wk.r` keeps the old tier picture and name. NPC works get a recipe they can make (same rule as her).
    Pictures: img/item-tp-<kind>-<rid>-b<1..4>.webp (+ item512/); a kind whose pictures are not drawn yet (not in WKR_ART) falls back
    to the old tier picture img/item-tp-<kind>-b<n>.webp. ================= */
-const WKR_LV=[0,0,0,1,1,1,2,2,3,3];
+Object.assign(BAL.tbl,{WKR_LV:[0,0,0,1,1,1,2,2,3,3]});const WKR_LV=BAL.tbl.WKR_LV;
 /* cooking steps: [ingredient, heat 0 nhỏ / 1 vừa / 2 lớn] (j91 k91Cook); `like` = the j1 LIKES entry this recipe answers ("hợp ý") */
-const WKR={
+Object.assign(BAL.tbl,{WKR:{
  mon:[["Cháo trắng hành phi",[["Nước giếng",2],["Gạo tám",1],["Hành tím",0],["Hành ngò",0]]],
   ["Canh rau dền tôm khô",[["Nước giếng",2],["Tôm khô",1],["Rau dền",1],["Gừng",0]]],
   ["Bánh bột hấp lá chuối",[["Nước giếng",2],["Bột gạo",1],["Đường phèn",1],["Lá chuối",0]]],
@@ -37,7 +37,7 @@ const WKR={
  mua:[["Điệu «Đạp ca»"],["Điệu «Thải liên»"],["Điệu «Lục yêu»"],["Điệu «Bạch trữ»"],["Điệu «Lăng ba»"],["Điệu «Hồ toàn»"],["Điệu «Kiếm khí»"],["Điệu «Bách hoa»"],
   ["Điệu «Phi thiên»"],["Điệu «Nghê thường»"]],
  ao:[["Áo múa «Sóng lam»"],["Áo múa «Cánh sen»"],["Áo múa «Mai tuyết»"],["Áo múa «Bướm hoa»"],["Áo múa «Tay nước»"],["Áo múa «Lưu tiên»"],["Áo múa «Thải vân»"],
-  ["Áo múa «Ngũ sắc»"],["Áo múa «Phượng đỏ»"],["Áo múa «Nghê thường»"]]};
+  ["Áo múa «Ngũ sắc»"],["Áo múa «Phượng đỏ»"],["Áo múa «Nghê thường»"]]}});const WKR=BAL.tbl.WKR;
 /* normalised: WKR[kind][i] = {id:"r01", n, lv, st, like} */
 for(const k in WKR)WKR[k]=WKR[k].map((x,i)=>({id:"r"+String(i+1).padStart(2,"0"),n:x[0],lv:WKR_LV[i],st:x[1]||null,like:x[2]||null}));
 /* kinds whose 40 pictures are on the CDN */

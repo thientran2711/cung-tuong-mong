@@ -78,8 +78,8 @@ KIT_FACEFX.person=function(ref){try{if(ref==null||typeof S==="undefined"||!S)ret
 .kfx>img.kslap.s1,.kfxf>img.kslap.s1{opacity:.42}.kfx>img.kslap.s2,.kfxf>img.kslap.s2{opacity:.68;filter:saturate(1.3) brightness(.93)}.kfx>img.kslap.s3,.kfxf>img.kslap.s3{opacity:.88;filter:saturate(1.55) brightness(.8)}.kfx>img.kswell,.kfxf>img.kswell{opacity:.85;filter:none}`;document.head.appendChild(st)})();
 
 /* ---------- shared helpers ---------- */
-const FXF={ill:[0,2,4,6],weakSuc:25,kidHp:[35,20],doc:[0,4,7],docWk:[0,3,4],slowWk:9,docMed:40,docNpcHeal:35,
- tat:3,tatWk:2,tatDuc:-2,tatRel:-20,penQuy:BAL.rl.jface.penQuy,penWk:[0,1,2],phatDuc:-1,phatRel:-15,cd:3};
+Object.assign(BAL.tbl,{FXF:{ill:[0,2,4,6],weakSuc:25,kidHp:[35,20],doc:[0,4,7],docWk:[0,3,4],slowWk:9,docMed:40,docNpcHeal:35,
+ tat:3,tatWk:2,tatDuc:-2,tatRel:-20,penQuy:BAL.rl.jface.penQuy,penWk:[0,1,2],phatDuc:-1,phatRel:-15,cd:3}});const FXF=BAL.tbl.FXF;
 function fxSeen(p){return KIT_FACEFX.seen(p)}                        /* the one "seen" rule: herself, or she knows / has seen the person (group rule) */
 function fxLive(p){return KIT_FACEFX.live(p)}
 function fxKey(by){try{return by&&["consort","player"].includes(KIT_FACEFX.kind(by))?key(by):null}catch(e){return null}}
@@ -145,10 +145,11 @@ function pzFx(p,k,ok){const z=p.pz;if(!z)return null;
  if(k==="doc"){const by=z.by&&typeof byKey==="function"?byKey(z.by):null;if(by&&by!==p&&roll(BAL.odb.jface.rbOk+(p.doctor?BAL.odb.jface.docAdd:0))&&evA(p,by,BAL.eff.jface.evOk)>0)return by}return null}
 /* F-LAW2-CURE (law 2 ONE FLAT SET + law 1 one rule): her pzcard = NHẸ «Nằm nghỉ» · VỪA «Tự sắc» (self) · NẶNG ONE button over the roads doc (bạc) / item (her chest) / xin (Sức).
    pzNang(p) = the NẶNG road that runs for p NOW — the SAME function picks her button's face (jev3 cure fold) and the NPC's road:
-   the bạc thái y when payable and not heavier than BAL.ev3.purseCap of the purse while another road stands (it also traces the poisoner, and keeps the antidote as a guard),
-   else the antidote in the chest (used up, law 6), else the Sức road; nothing payable = null (the button shows the bạc road locked). */
+   the antidote she OWNS in her chest first (F-LAW2-FAM2, F-RV17 advisory, law 6 real items + law 3: the item she owns is used — the surest road, poison gone at once, used up),
+   else the bạc thái y when payable and not heavier than BAL.ev3.purseCap of the purse while the Sức road stands (it also traces the poisoner), else the Sức road;
+   nothing payable = null (the button shows the bạc road locked). */
 function cureHeavy(p,bac,alt){const cap=BAL.ev3&&BAL.ev3.purseCap!=null?BAL.ev3.purseCap:1;return !!alt&&bac>0&&bac>cap*Math.max(0,(p&&p.bac)||0)}
-function pzNang(p){const can=k=>pzCan(p,k);if(can("doc")&&!cureHeavy(p,FXF.docMed,can("item")||can("xin")))return "doc";for(const k of ["item","xin","doc"])if(can(k))return k;return null}
+function pzNang(p){const can=k=>pzCan(p,k);if(can("item"))return "item";if(can("doc")&&!cureHeavy(p,FXF.docMed,can("xin")))return "doc";for(const k of ["xin","doc"])if(can(k))return k;return null}
 /* the NPC takes the heaviest tier it can pay (best for it), the road inside the tier by pzNang; nothing payable = it rests (her «Nằm nghỉ») */
 function pzNpcRoad(p){return pzNang(p)||(pzCan(p,"self")?"self":null)}
 function pzNpcCure(p){const k=pzNpcRoad(p);if(!k)return null;ap(p,{bac:PZRD[k].c.bac||0,suc:PZRD[k].c.suc||0});const ok=k==="self"?aRoll(pzSelfO(p),p):1;const by=pzFx(p,k,ok);
@@ -175,7 +176,7 @@ PEND.pzcard=pp=>{const z=S&&S.pz;if(!z||z.until<=wk())return null;const o=[];con
  o.push(ch70("Sang Thái y viện xin thuốc giải · nặng",{c:{suc:PZRD.xin.c.suc},wt:[G70("rõ là độc gì, mau tan")],ok:()=>{pzFx(S,"xin",1);return "Ngươi tự sang Thái y viện, thái y bắt mạch, kê thang giải độc."}}));/* KK87b law 2: the matching Sức road of the bạc road */
  o.push((o=>{/* ITEM-USE (a) (owner OD 30/11 ~19:00Z, law 11): the antidote is a PRICE (Tốn), named, never a red Kèm risk */o.x=(o.x?o.x+" · ":"")+`tốn: 1 ${itm("giaidoc").n}`;return o})(ch70("Uống thuốc giải trong rương · nặng",{need:[{t:kitWhyItem("thuốc giải"),ok:pzHasItem(S),w:kitWhenItem()}],wt:[G70("độc tan ngay")],ok:()=>{pzFx(S,"item",1);return "Ngươi uống thuốc giải, môi hồng trở lại."}})));
  o.push(ch70("Tự sắc thuốc giải độc · vừa",{p:pzSelfO(S),c:{suc:PZRD.self.c.suc},wt:[G70("độc tan sớm hơn")],lt:[R70("uống sai vị, lâu khỏi hơn")],ok:()=>{pzFx(S,"self",1);return "Ngươi tự sắc cam thảo, lục đậu giải độc."},no:()=>{pzFx(S,"self",0);return "Thuốc không hợp, độc lâu tan hơn."}}));
- o.push(ch70("Nằm nghỉ chờ khỏi · nhẹ",{wt:[G70(`giữ lại ${FXF.docMed} lượng bạc và sức lực`)],k:[R70(`còn ${fxLeft(z.until)} tuần`)],ok:()=>"Ngươi nằm nghỉ, uống nước cháo loãng."}));
+ o.push(ch70("Nằm nghỉ chờ khỏi · nhẹ",{wt:[G70(`độc tự tan sau chừng ${fxLeft(z.until)} tuần`)]/* F-LAW2-FAM3 (law 3/4, F-RV18): the real result — the poison wears off by itself; it read «Được: Bạc +» from «giữ lại 40 lượng bạc» (a kept price is no gain) */,ok:()=>`Ngươi nằm nghỉ, uống nước cháo loãng; độc tự tan sau chừng ${fxLeft(z.until)} tuần.`}));
  o.reverse();/* KK87 law 2: nhẹ first */return{who:pMe(),t:`<p>Môi ngươi tím tái, da xám đi.</p>`+(typeof kitRows==="function"?kitRows([["Vì sao",z.dx?(z.how||"trúng độc"):"chưa rõ vì đâu: mời thái y bắt mạch mới biết","t"],["Mất",`Sắc −${FXF.doc[z.sev]}`,"r"],["Còn",`chừng ${fxLeft(z.until)} tuần`,"t"]]):""),o}};
 
 /* ---------- 3. BỊ TÁT: a faint soft handprint on the cheek for a few tuần (img/fx-slap.png on the scar-fit cheek box) ---------- */

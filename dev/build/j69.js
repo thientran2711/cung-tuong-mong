@@ -14,8 +14,8 @@
 /* ONE CORE: the weights live in BAL.orig.ow (hòa thân nc = the whole hòa thân slot; its country branches split it, BAL.orig.br) */
 const OW69=BAL.orig.ow;
 /* measured difficulty tier: 2 = very hard (+20 Phúc duyên), 1 = hard (+10) */
-const OHARD69={cnv:2,tt:1,td:1};
-const OBON69=[0,10,20];
+Object.assign(BAL.tbl,{OHARD69:{cnv:2,tt:1,td:1}});const OHARD69=BAL.tbl.OHARD69;
+Object.assign(BAL.tbl,{OBON69:[0,10,20]});const OBON69=BAL.tbl.OBON69;
 /* ow = how the pre-rolled life was marked: 1 = rolled before bd existed (old table, no bd), 2 = rolled while bd was a separate card (frozen
    BAL.orig.ow2 table, bd after nc): both keep the origin they were shown. 3 = now: one card per origin (BAL.orig.ow), then the country branch
    of that origin from its own derived stream (BAL.orig.br, j1 originBrPick) -> may return a branch key ("bd"). */

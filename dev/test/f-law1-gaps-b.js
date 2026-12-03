@@ -42,7 +42,7 @@ const {chromium}=require('playwright');const path=require('path');
    const pz4=(setup)=>{v.pz=null;pzGive(v,2,"thu",w);v.inv=(v.inv||[]).filter(e=>e.k!=="giaidoc");setup(v);const inv0=(v.inv||[]).filter(e=>e.k==="giaidoc").length,b0=v.bac,s0=v.suc,u0=v.pz.until;const k=pzNpcCure(v);
      return{road:k,bac:v.bac-b0,suc:v.suc-s0,giaidocUsed:inv0-(v.inv||[]).filter(e=>e.k==="giaidoc").length,cleared:!v.pz,tuanOff:v.pz?u0-v.pz.until:null}};
    const y0=o=>{o.arts=Object.assign({},o.arts||{},{y:0})};
-   out.pzRoads={item:pz4(p=>{y0(p);p.bac=0;p.suc=80;invAdd(p,{k:"giaidoc"})})/* F-LAW2-CURE: the NẶNG pick (pzNang) takes the bạc thái y first when payable, the chest antidote when not */,bac:pz4(p=>{y0(p);p.bac=500;p.suc=80}),suc:pz4(p=>{y0(p);p.bac=0;p.suc=80}),
+   out.pzRoads={item:pz4(p=>{y0(p);p.bac=500;p.suc=80;invAdd(p,{k:"giaidoc"})})/* F-LAW2-FAM2: the NẶNG pick (pzNang) uses the antidote she owns first, even when rich */,bac:pz4(p=>{y0(p);p.bac=500;p.suc=80}),suc:pz4(p=>{y0(p);p.bac=0;p.suc=80}),
     skilled:pz4(p=>{p.arts=Object.assign({},p.arts||{},{y:yCareT()});p.bac=500;p.suc=80}),brew:pz4(p=>{y0(p);p.bac=0;p.suc=BAL.fcond.xinSuc-1}),none:pz4(p=>{y0(p);p.bac=0;p.suc=BAL.fcond.selfSuc-1})};
    const P=out.pzRoads;if(P.item.road!=="item"||P.item.giaidocUsed!==1||!P.item.cleared)out.f.push('pz item road '+JSON.stringify(P.item));
    if(P.bac.road!=="doc"||P.bac.bac!==-FXF.docMed)out.f.push('pz bạc road '+JSON.stringify(P.bac));if(P.suc.road!=="xin"||P.suc.suc!==-BAL.fcond.xinSuc)out.f.push('pz Sức road '+JSON.stringify(P.suc));

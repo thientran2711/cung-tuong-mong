@@ -17,6 +17,8 @@ function pMsg(){const t=S&&S.court&&S.court.tq;return{src:t?courtSrc("tq",t):"im
 function pDoc(){return{rk:"off",rw:"Thái y",w:["d"],src:fsrc(S&&S.court&&S.court.ty&&S.court.ty.fc,"img/face-physician.webp"),hue:0,ini:"Y",col:"#8fc38a"}}
 function mdH(p,cls){return `<span class="md ${cls||""}${kitRkCls(p)}" style="--c:${p.col}">${p.src?`<img src="${p.src}" alt="" data-i="${p.ini}" onerror="kitImgErr(this,{text:1})">`:p.ini}</span>`}
 function newMaid(name,loyal,age){return{name,loyal,age:age||16+R(7),fc:""}}
+/* her close maid of a new life (start) — also the repair of a save that lost it (j8 normAll, F-ORIGIN-NULL) */
+function maidStart(){return newMaid(nmNew("maid"),50+R(31))}
 
 /* modal queue */
 function pushModal(m){Q.push(m);return m}/* save-unseen-lists r4: hands the card back (a registered generator returns it) */

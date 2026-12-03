@@ -24,12 +24,7 @@ function figFor(p,kind){if(!FIGS.length||!p)return"";const role=figRole(p),who=p
 /* ================= PERSONALITY: one engine for every character ================= */
 /* each trait = weights over the act menu + reaction rules; a person's behaviour = product of both traits' weights */
 /* pool nết (consorts, servants, men, NPCs, the player) are merged in from THE trait table BAL.net by jnet.js; only the Emperor's own keys live here */
-const PERS={
- /* the Emperor's traits drive his visits, punishments and rewards; men too */
- nongnay:{tend:"phạt nặng, sủng thất thường",w:{punish:2,reward:.8},slight:1.5,forgive:.6},nhantu:{tend:"hay khoan thứ, trọng đức",w:{punish:.5,reward:1.4,pardon:2},slight:.7,forgive:1.6},
- datinh:{tend:"thị tẩm nhiều, rải khắp",w:{visit:1.6},slight:1,forgive:1},lanhlung:{tend:"sủng lên chậm, phai chậm",w:{visit:.7},slight:1,forgive:1},chamchinh:{tend:"ít thị tẩm, trọng người bàn việc",w:{visit:.7,reward:1.1},slight:1,forgive:1},
- danghi:{tend:"Đa nghi, lời vu cáo khó gỡ",w:{punish:1.3},slight:1.2,forgive:.8},mesac:{tend:"trọng sắc",w:{visit:1.2},slight:1,forgive:1},trongtai:{tend:"trọng tài nghệ",w:{reward:1.2},slight:1,forgive:1},hieuthao:{tend:"nghe lời Thái hậu",w:{},slight:1,forgive:1}
-};
+/* PERS lives in BAL.tbl.PERS, written in jbal.js: j28.js loads before the rulebook and reads it only at play time (F-ONECORE-5) */
 const TH_TRAITS=["Ân cần","Kín đáo","Kiêu ngạo","Vì gia tộc"];
 /* base answer for the two own sets only; every other person is answered by the ONE pool (jnet.js netOf wraps this) */
 function traitsOf(p){if(!p||p===S)return[];if(p.kind==="emp"||p===S.emp)return S.emp.traits||[];if(p.kind==="th"||p==="th")return[S.thTrait||(S.thTrait="Ân cần")];return[]}

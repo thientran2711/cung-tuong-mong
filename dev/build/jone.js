@@ -65,11 +65,11 @@ const M={
  s_gh:{mode:"tier",t:[["nhẹ",/^Trò chuyện$/],["vừa",/^Biếu quà nhỏ$/]]},
  /* deck doors (DOOR.D k) */
  "hs-nghi":{mode:"tier",t:[["nhẹ",/^Nghỉ ngơi một lát$/],["vừa",/^Nghỉ ngơi dưỡng sức$/]]},
- /* ILLNESS-CURE (MAIN 182): while she is ill the door is ONE matter, the cure (law 2): nhẹ rest / own medicine · vừa thuốc from Thái y viện · nặng thái y (bạc) or
-    ngự y (cầu xin, no bạc); the pulse-reading roads (no cure) stay off the tiers then — they hid the cure (the favour pick took «Mời thái y bắt mạch», read as sure) */
- /* RV-195 (law 2 «options leading to the same kind of result are merged into one tier», MAIN 189 12:33Z «nặng 1 khắc < vừa 3»): well, the two pulse roads are
-    jthaiy's «two roads of equal weight» (the same reading; Bạc + 1 khắc vs 3 khắc + Sức) → ONE tier, both rows side by side, each its own Tốn (as the nặng cure pair) */
- "hs-thaiy":{mode:"tier",get both(){let ill=false;try{ill=!!(S&&typeof illOf==="function"&&illOf(S))}catch(e){}return ill?["nặng"]:["vừa"]},get t(){let ill=false;try{ill=!!(S&&typeof illOf==="function"&&illOf(S))}catch(e){}
+ /* ILLNESS-CURE (MAIN 182) + F-LAW2-FAM2/FAM3 (START_CORE law 2, canon 30/11): while she is ill the door is ONE matter, the cure: nhẹ rest / own medicine ·
+    vừa thuốc from Thái y viện · nặng ONE button over thái y (bạc) / ngự y (cầu xin, Sủng) — the tier pick runs the way she can pay that stands best for her;
+    the pulse-reading roads (no cure) stay off the tiers then. Well: the two pulse roads (Bạc + 1 khắc / 3 khắc + Sức) = ONE vừa button, the same pick.
+    one:1 = a tier shows the ONE road that runs, with its own Tốn / odds (law 3). */
+ "hs-thaiy":{mode:"tier",one:1/* F-LAW2-FAM2 law 3: a cure tier shows the ONE road that runs now (its own Tốn / odds), never the «Bạc 0 đến 40 · Sủng 0 đến 4» range */,get t(){let ill=false;try{ill=!!(S&&typeof illOf==="function"&&illOf(S))}catch(e){}
   return ill?[["nhẹ",/^(Tĩnh dưỡng|Tự bốc thuốc)$/],["vừa",/^Sang Thái y viện xin thuốc$/],["nặng",/^(Truyền thái y|Cầu xin ngự y)$/]]
    :[["nhẹ",/^(Tĩnh dưỡng|Tự bốc thuốc)$/],["vừa",/^(Sang Thái y viện xin bắt mạch|Xin bắt mạch|Mời thái y bắt mạch)$/],["nặng",/^Truyền thái y$/]]}},
  "hs-soksp":{mode:"tier",t:[["nhẹ",/^Xem sổ thị tẩm$/],["vừa",/^Hỏi sở thích Hoàng thượng$/],["nặng",/^(Xem sổ nguyệt sự|Xem lén sổ nguyệt sự)$/]]},/* E-N2-NIGHT: ONE flat set (law 2); the two nguyệt-sự ways = the nặng tier's variants (OD L2897) */
@@ -209,18 +209,15 @@ function costRead(b,c){const g=String(b||"").split(/[;,]/)[0].trim();if(!c)retur
 function memberHint(m,n,x){const a=m.a||{n:m.n,x:m.x,c:m.c,o:m.o};const dh=typeof doorHint==="function"?doorHint(a,x):null,rn=n,rx=x,c=a.c;/* every row through the gate (E-GAIN3c-RV 6) */
  return dh?lv=>{let b="";try{b=kitHint({n:rn,x:rx},null,lv).hint}catch(e){}if(b&&!/^(chẳng được gì|không được mất gì)/.test(b)&&!costRead(b,c))return b;try{return dh(lv)}catch(e){return b}}:undefined}
 function tierRows(r,L,wh){const rows=[];for(const t of TI){const T=L.filter(m=>tierOf(r,m)===t);if(!T.length)continue;
-  /* law 2 (owner 27/11 ~00:46Z «a bạc road always has another road of matching tier»): a tier listed in the row's `both` shows EVERY way of that tier side by side
-     (each its own Tốn / odds; greyed with the reason when she cannot take it) — never one picked by what she can pay (ILLNESS-CURE: nặng = Truyền thái y + Cầu xin ngự y) */
-  const bo=(M[r.k]||{}).both;if(bo&&bo.includes(t)&&T.length>1&&!(M[r.k]||{}).harm){for(const m of T){const n=`${txt(m.n)} · ${t}`,x=String(m.x||"");rows.push({t,m,T:[m],n,x,c:m.a?m.a.c:m.c,hint:x?memberHint(m,n,x):undefined,off:m.off?{why:m.why||"chưa làm được"}:null,tonIt:m.a&&m.a.tonIt||undefined})}continue}
   const m=pick(r,T,seedOf(r,wh,t));
   const free=T.filter(x=>!x.off);const harm=(M[r.k]||{}).harm;
   let x="",n=`${r.n} · ${t}`;if(m){const ln=String(m.x||"");/* the member's own kit line (optLine HTML: odds · tốn · được · hỏng), unchanged */
    /* K-TIER-RANGE (kit keeper r2; OD L2896–L2897 «the face before the tap shows the tier's Tốn/Được/Mất range»; MAIN 211 03:17Z (1)): a tier that runs ONE of
       several kept ways shows the RANGE over its open ways (kit reader kitLineRange: Tốn per stat lowest–highest, Được / Mất / Kèm union, odds floor word +
       «khả năng từ X đến Y»), its ways named in the note; one open way = that way's own line and name, as before */
-   const RL=typeof kitLineRange==="function"&&free.length>1?free.map(y=>String(y.x||"")).filter(Boolean):[];
+   const RL=typeof kitLineRange==="function"&&free.length>1&&!(M[r.k]||{}).one?free.map(y=>String(y.x||"")).filter(Boolean):[];
    if(RL.length>1)x=kitLineRange(RL,{note:`${harm?"ra một trong":"một trong"}: ${free.map(y=>txt(y.n)).join(", ")}`});
-   else if(harm&&free.length>1)x=`${ln} · ra một trong: ${free.map(y=>txt(y.n)).join(", ")}`;else{x=ln;n=`${txt(m.n)} · ${t}`}}
+   else if(harm&&free.length>1&&!(M[r.k]||{}).one)x=`${ln} · ra một trong: ${free.map(y=>txt(y.n)).join(", ")}`;else{x=ln;n=`${txt(m.n)} · ${t}`}}
   const why0=(T[0]&&T[0].why)||"chưa làm được";
   /* KK79 (RV-196 FAIL-1 on K-HINT-KNOW, laws 3 + 4 + 11): a tier with NO free member read «Tốn: không · Được: Bạc +» — its line was only the lock
      words «chưa làm được: Thiếu bạc (cần 20)», and the kit hint read «(cần 20)» as a gain. A locked tier shows its first member's OWN kit line (its

@@ -8,7 +8,7 @@ const WTIER=["Thường","Khá","Tinh xảo","Tuyệt phẩm"],WAVG=5/* tier thr
 /* gift value per tier; a bought gift's value is IT.gv or pr/12+2 (Đệm gấm 4, Vòng ngọc 6, Nghiên mực 8, Tranh cổ / Đàn cổ 10) */
 /* WVAL = gift value by grade: BAL.craftGift (jecon fills this mirror); the sale price is BAL.craftSell (jecon wkSellVal; one-core: j83's own 6/10/16/24 was a second, unused table) */
 const WVAL=[],WCAP=8,WSHOW=[1,2,3,5];
-const WK={
+Object.assign(BAL.tbl,{WK:{
  tranh:{a:"hoa",n:"Vẽ tranh thủy mặc",w:"Bức tranh",need:6,mat:[0,6,25],mn:["giấy thường","giấy Tuyên, màu khoáng","lụa trắng, màu ngọc"],sub:["Mai","Lan","Trúc","Cúc","Sơn thủy","Song hạc","Sen hồ"]},
  theu:{a:"hoa",n:"Thêu khăn",w:"Khăn thêu",need:2,mat:[0,4,15],mn:["vải thường","lụa, chỉ màu","lụa Hàng Châu, chỉ kim tuyến"],sub:["uyên ương","hoa mẫu đơn","cánh én","hoa sen"]},
  bhoa:{a:"hoa",n:"Cắm hoa",w:"Bình hoa",need:2,mat:[0,4,15],mn:["bình gốm thường","bình sứ men xanh","bình ngọc"],per:1},
@@ -19,7 +19,7 @@ const WK={
  mua:{a:"vu",n:"Biên điệu múa",w:"Điệu múa",need:4,mat:[0,4,15],mn:["tập chay","thuê nhạc công","nhạc công, lụa múa mới"],sub:["Nghê thường","Lục yêu","Bạch trữ","Lăng ba"],only:["emp","th"]},
  ao:{a:"vu",n:"May áo múa",w:"Áo múa tự may",need:6,mat:[0,8,30],mn:["vải thường","lụa mỏng","gấm, kim tuyến"],sub:["Nghê thường","Lưu tiên","Thải vân"]},
  mon:{a:"y",n:"Nấu món",w:"Món",need:2,mat:[0,6,20],mn:["đồ bếp sẵn","sâm, táo đỏ","yến sào, sâm trăm năm"],per:1},
- huong:{a:"y",n:"Làm túi hương",w:"Túi hương",need:2,mat:[0,4,15],mn:["hương thường","trầm, quế","trầm kỳ nam, long diên"],sub:["hoa lài","trầm quế","hoa quế","lan"]}};
+ huong:{a:"y",n:"Làm túi hương",w:"Túi hương",need:2,mat:[0,4,15],mn:["hương thường","trầm, quế","trầm kỳ nam, long diên"],sub:["hoa lài","trầm quế","hoa quế","lan"]}}});const WK=BAL.tbl.WK;
 /* j85 owns the arts "theu" (Thêu thùa, may vá) and "nau" (Nấu nướng); when they exist, embroidery / sewing / dishes belong to them */
 function wkHasArt(k){return ARTS.some(x=>x.k===k)}
 Object.defineProperty(WK.theu,"a",{get:()=>wkHasArt("theu")?"theu":"hoa"});Object.defineProperty(WK.ao,"a",{get:()=>wkHasArt("theu")?"theu":"vu"});Object.defineProperty(WK.mon,"a",{get:()=>wkHasArt("nau")?"nau":"y"});
@@ -75,7 +75,7 @@ function wkBestArt(r){const a=(r&&r.arts)||{};let b=null,l=0;for(const k in a)if
 /* emperor's fatigue: handmade gifts to him in the last 3 weeks, and the same kind among them */
 function wkEmpLog(){S.wkE=(S.wkE||[]).filter(x=>wk()-x.w<3);return S.wkE}
 function wkEmpRecent(by){return wkEmpLog().filter(x=>x.by===by)}
-const WFAT=[1,.6,.35];
+Object.assign(BAL.tbl,{WFAT:[1,.6,.35]});const WFAT=BAL.tbl.WFAT;
 /* full evaluation of giving work w from giver a to target r: returns {ok,why,fx,rel,v,notes} */
 function wkEval(a,w,r){const ev=wkEval0(a,w,r);if(!ev.ok)return ev;const m=w.m||0,add=BAL.wk.val[m]+(ev.notes.includes("chân tình")?BAL.wk.tinh[m]:0);if(!add)return ev;
  ev.notes.push(m===2?"vật liệu quý, dụng tâm":"vật liệu tốt");const v=Math.min(WCAP+BAL.wk.val[m],ev.v+add),d=v-ev.v;if(!d)return ev;ev.v=v;const f=ev.fx;

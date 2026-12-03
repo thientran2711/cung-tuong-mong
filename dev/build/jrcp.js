@@ -205,7 +205,7 @@ function rcpBk(k){const it=IT[k];return it&&it.bk?it.bk:null}
 function rcpShopBooks(){const L=[];for(const kind in RCP_ST){const K=rcpKnown()[kind];RCP_ST[kind].forEach((s,i)=>{if(i&&!K.includes(s[0]))L.push(rcpBookK(kind,s[0],0))})}return shuf(L).slice(0,BAL.rcp.shopN)}
 (function(){const r0=restock;restock=function(){const x=r0.apply(this,arguments);try{S.shop=(S.shop||[]).concat(rcpShopBooks())}catch(e){}return x}})();
 function rcpRead(ix){const e=S.inv[ix],b=e&&rcpBk(e.k);if(!b||S.dead||Q.length||!can(BAL.btn.rcpRead.k))return;if(rcpKnows(S,b.kind,b.sid)){log(`Ta đã học ${rcpStN(b.kind,b.sid)} rồi.`);return}
- spend(1);log(rcpGrant(b.kind,b.sid,`đọc ${itm(e.k).n}`));save();render()}
+ spend(BAL.btn.rcpRead.k);log(rcpGrant(b.kind,b.sid,`đọc ${itm(e.k).n}`));save();render()}
 function rcpBookRows(k){const b=rcpBk(k),a=itemArt(k),gr=KIT_GRADE[a?a.grade|0:0];const s=rcpSt(b.kind,b.sid),kn=rcpKnows(S,b.kind,b.sid);
  const R=s[2].map(r=>wkrOf(b.kind,r)).filter(Boolean).map(r=>`${r.n} (${r.lv?`${ARTS.find(x=>x.k===WK[b.kind].a).n} bậc ${r.lv}`:"mọi bậc"})`);
  return kitRows([["Phẩm",`<span class="ef n" style="color:${gr.c};font-weight:700">${gr.n}</span>`],["Được",[`đọc: học ${rcpStN(b.kind,b.sid)}`].concat(R),"g"],["Ghi chú",[kn?"ta đã học lối này":"ta chưa học lối này","đem tặng được, bán được"],"n"]])}
@@ -267,7 +267,7 @@ function rcpMaster(k){if(!S||S.dead||Q.length||S.mg||(S.arts[k]||0)<5||!can(BAL.
   const open=()=>{const pick=wkPend||{kind:WDEF[k],mat:0};wkPend=null;const an=ARTS.find(x=>x.k===k).n;const m=S.mg={k,l:5,mode:"prac",wk:pick,pa:1,hw:"rcp"};
   try{playArt({art:k,title:`Học ${an} với thầy`,quick:{n:"Học nhanh",sure:1,win:"không ra thành phẩm"},mgEnd:1,onDone:(raw,o)=>wkLessonEnd(k,m,raw,o)})}catch(x){S.mg=null}};
   /* KIT §13.9: Sức, the fee, the favour owed and 2 khắc are taken on «Sẵn sàng» (kgDefer); the ✕ before it = free back */
-  const pc={suc:-BAL.artLes.tch,bac:-fee,tch:k,khac:2};if(typeof kgDefer==="function")kgDefer(pc,open);else{apply({suc:pc.suc,bac:pc.bac});tchPaid(k);spend(pc.khac);open()}})})}
+  const pc={suc:-BAL.artLes.tch,bac:-fee,tch:k,khac:BAL.artLes.k};if(typeof kgDefer==="function")kgDefer(pc,open);else{apply({suc:pc.suc,bac:pc.bac});tchPaid(k);spend(pc.khac);open()}})})}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-rcpmt],[data-rcpls],[data-rcpq]");if(!b||b.disabled)return;ev.stopPropagation();
  if(b.dataset.rcpmt)rcpMaster(b.dataset.rcpmt);else if(b.dataset.rcpls)rcpListOpen(b.dataset.rcpls);else rcpAskQ(b.dataset.rcpq)},true);
 /* Tài nghệ cards: the teacher button with its real cost, the new-sub-style teacher at bậc 5, the learnt sub-styles */

@@ -231,6 +231,10 @@ Object.assign(BAL,{
    already exist in their own module got the new keys there instead (a jbal key would be overwritten when the module re-assigns its table):
    BAL.eit.cool / kcSac (jeitem), BAL.lux.plainP / plainDuc (jlux), BAL.nightEnd.after.bearDanh / replySuc (jne), BAL.sp.k (jpromsv). */
 Object.assign(BAL,{
+ /* F-ONECORE-3 (law 4 ONE CORE, MAIN 222): the module rule tables live HERE, in BAL.tbl.<their old name>. Each module still writes its
+    own table where it always stood (Object.assign(BAL.tbl,{NAME:{…}}) = a rulebook body, same load order, numbers unchanged) and keeps
+    the old name as an alias (const NAME=BAL.tbl.NAME, one object). one-core-guard G6 fails any ALL-CAPS numeric rule table typed outside BAL. */
+ tbl:{},
  actK:2,          /* khắc a scheme act on a person takes (j8 doAct / j6 act cards; jsgame Tự ra tay and place acts, jslap Giáng tay read it) */
  servK:2,         /* khắc a servant act takes (j10 Mua chuộc / Dọa; jsgame Mặc cả reads it) */
  m95:{accPer:15/* caught-in-act accusation: + accPer × the pieces of the matching charge (was typed pr*15 on the total) */,dtdSung:50,       /* Sủng below which the Emperor is not shown / met in Dưỡng tâm điện (j2's door uses the same 50) */
@@ -338,7 +342,9 @@ Object.assign(BAL,{confess:{base:70,sungDiv:4,thDiv:5},
  /* the road with a man (j22 manCards, her and an NPC consort alike): Sắc / Tâm cơ divisors of «Liếc mắt» / «Trao khăn tay»; a tryst within seenW tuần may leave proof with a hostile woman whose tai mắt dig it up (npcWhy trystKnow, her and an NPC alike) */manRd:{sacD:5,tcD:5,seenW:3},
  btn:{courtHoi:{k:2},kidTeach:{k:2},kidCare:{k:2},kidGuard:{k:2,mo:2,blk:50},cnv:{k:1},h54Thu:{k:1},wkShow:{k:2},h54Day:{k:2,suc:5},kidHeal:{k:2,suc:10},htAsk:{k:1},loSneak:{k:1},
   /* d-followups-1 (law 4, one core): the khắc of every act whose card used to TYPE it («2 khắc»); card text, can() and spend() all read these */
-  svHoi:{k:2},svSearch:{k:2},svPlant:{k:2},svLook:{k:1},svMua:{k:2},svDoa:{k:2},fac:{k:2},kidAct:{k:2},accAsk:{k:1},h54Noi:{k:2},h54Ban:{k:2},empAct:{k:2},itemUse:{k:2},inspect:{k:2},kidTut:{k:1},kidFav:{k:2},q72:{k:1},wkGive:{k:2},wkSell:{k:1},econSell:{k:1},dbsv:{k:1},virLes:{k:2},pkBan:{k:2},wear:{k:1},loAct:{k:1},men:{ask:1,bao:1,ccti:2,giau:1,nghe:1},petShop:{k:1},rcpRead:{k:1},rcpTy:{k:1},rcpSpy:{k:2},tsb:{k:1,th:2},veilCraft:{k:2},veil:{k:1},wdTrade:{k:1},groom:{k:1},accSneak:{k:1},accLead:{k:1}},/* Thú tội tư thông (a chance, the Emperor's mercy): base + Sủng/sungDiv + Thái hậu/thDiv; hỏng: bị ban chết */
+  svHoi:{k:2},svSearch:{k:2},svPlant:{k:2},svLook:{k:1},svMua:{k:2},svDoa:{k:2},fac:{k:2},kidAct:{k:2},accAsk:{k:1},h54Noi:{k:2},h54Ban:{k:2},empAct:{k:2},itemUse:{k:2},inspect:{k:2},kidTut:{k:1},kidFav:{k:2},q72:{k:1},wkGive:{k:2},wkSell:{k:1},econSell:{k:1},dbsv:{k:1},virLes:{k:2},pkBan:{k:2},wear:{k:1},loAct:{k:1},men:{ask:1,bao:1,ccti:2,giau:1,nghe:1},petShop:{k:1},rcpRead:{k:1},rcpTy:{k:1},rcpSpy:{k:2},tsb:{k:1,th:2},veilCraft:{k:2},veil:{k:1},wdTrade:{k:1},groom:{k:1},accSneak:{k:1},accLead:{k:1},
+  /* F-ONECORE-3 (law 4 + 11): the khắc these acts TYPED in code (can(N) / spend(N)); gate, spend and any card text read the same key */
+  scout:{k:1}/* j21 «Sai tai mắt dò nơi ở» */,invite:{k:1}/* j21 «Mời đến cung ta» */,tdAct:{k:2}/* j55 court acts (Nhờ cha dâng sớ, Biếu quà, Dò la, Tung chứng cứ) */,k61Greet:{k:1}/* j61 «Chào hỏi / Hành lễ», «Hỏi tên» */,plot70:{k:2}/* j70 «Bày mưu» (start her own plot) */,thyHoi:{k:2}/* jthaiy «Hỏi chuyện» a physician */},/* Thú tội tư thông (a chance, the Emperor's mercy): base + Sủng/sungDiv + Thái hậu/thDiv; hỏng: bị ban chết */
  odds:{side:[8,18,35,60]/* F-ODDS-LADDER (law 4): the SIDE-chance scale (OD:L221, VANPHONG «Khả năng của một điều kèm theo»): Rất thấp <8 · Thấp <18 · Vừa <35 · Cao <60 · Rất cao; ≤0 Không có (chanceLvl / chanceLo / chanceW, j1; seasonConcW). Not the act ladder below */,cut:[18,31,44,57,70,83]/* 7 EQUAL bands (owner 23/11 ~21:15Z): Mong manh 5–17 · Hiểm 18–30 · Khó lường 31–43 · Tùy duyên 44–56 · Có cơ 57–69 · Vững 70–82 · Rất vững 83–95 (was 31/46/56/66/81/91) */,lo:5,hi:95,weak:{suc:30,pen:15}/* odA (j9): the doer's Sức below suc → every act's odds −pen; the poison card "Vì sao" prints this same key */,simN:200,softFail:{spend:["suc"]}}});
 function oddsLv(o){let i=0;for(const c of BAL.odds.cut)if(o>=c)i++;return i}
 /* ONE CORE number formatters for player texts (review/one-core-dup r2, OD:L1267 "text prints the constant"): balSg(n) = the signed amount as the
@@ -458,7 +464,7 @@ Object.assign(BAL,{
  srvx:{tinOut:10,keepTin:60,secNeed:2,friendAf:30,colN:10,tinUp:35}, /* cung nữ road (j42): Chủ tin below tinOut = sent to Tân Giả khố; from keepTin the chủ keeps her past
                            the age; secNeed = secrets of the chủ she must know to betray; friendAf = quý from which a colleague counts as a friend  tinUp = the Chủ tin she needs to rise a rung (j42 srvMonth; jts Xét phẩm box prints it)  colN = rows in her Đồng liêu list (j42 srvColleagues: her palace first, then friends, ill-wishers, the rest). */
  virx:{hanhCap:80,camSung:40},               /* j85: Hạnh bậc 3 monthly Đức +1 stops at hanhCap; Cầm bậc 5 cheers the Emperor when Sủng is at least camSung */
- tsx:{empSung:30,denSung:20},                /* jts: at a birth the Emperor bestows when Sủng is at least empSung; he sees the lake lantern from denSung */
+ tsx:{empSung:30,denSung:20,leBac:15,leAff:6},                /* jts: at a birth the Emperor bestows when Sủng is at least empSung; he sees the lake lantern from denSung; Lễ tấn phong «Gửi lễ mừng»: leBac bạc (or a chest piece worth as much to the host), leAff thiện cảm on the bạc road (F-LAW2-GIFT) */
  sucNeed:{self:25,wk:15,rcp:10,kid:5,yKid:15}, /* Sức an act needs (the lock, its «Sức dưới N» word and the act's own check read the same key): self = «Tự học»
                            (j23 / j85 / jtabs / j83 deck card); wk = «Tự học, làm tác phẩm» (j83 / jtabs Tác phẩm tab); rcp = master / teacher lessons (jrcp);
                            kid = teaching a child chữ / lễ nghi / nghệ (j53 / j54); yKid = Y thuật care of a sick child (jact) */
@@ -539,3 +545,58 @@ if(typeof IT!=="undefined")for(const k in BAL.itFx)if(IT[k])Object.assign(IT[k],
 Object.assign(BAL,{tier:Object.assign(BAL.tier||{},{prep:{bac:[0,5,15],q:[1,2,3],suc:5,sucMin:30,jb:{min:2,base:1,per:3}}})});
 /* the +«được ưa» the jewellery a consort really wears adds to her night (law 6c: wearBonus reads her own chest; the shelf set Sắc is not jewellery) */
 function prepJb(p){try{const wb=wearBonus(p),js=(wb.sac||0)-(wb.shSac||0),J=BAL.tier.prep.jb;return js>0?Math.max(J.min,J.base+Math.round(js/J.per)):0}catch(e){return 0}}
+/* F-ONECORE-4 (law 4): j20's bestow bạc table, written here because j20 loads before the rulebook (assemble index 36 < jbal 58). j20 reads it only at
+   play time (bestow wrapper, awCard); jecon turns its night entry into a getter of BAL.nightBac. Same literal as j20 had. */
+Object.assign(BAL.tbl,{BBAC:{night:0,contest:20,son:30,dau:15,promo:20,accuse:10,story:10,birthday:15,sinhthan:20,nurse:15}});const BBAC=BAL.tbl.BBAC;
+/* F-ONECORE-4 (law 4, one table): the bounds of her stats as the log texts see them (j65 trueText «đã đầy / chạm đáy», jlogsync lsFix / lsReplay). Was two
+   tables: jlogsync {th,hh,mat:[0,10],bac:[0,1e9]} and j65 {th,hh} whose fallback [0,100] took Tai mắt as full only at 100 and Bạc as full at 100.
+   The real rules: th / hh clamp -100..100 (j1 apply), Tai mắt = her real list capped at BAL.ag.know.tm.cap (jagknow tmSync), Bạc ≥ 0 with no top. */
+Object.assign(BAL.tbl,{STATBD:{th:[-100,100],hh:[-100,100],get mat(){return [0,BAL.ag.know.tm.cap]},bac:[0,1e9]}});const STATBD=BAL.tbl.STATBD;
+/* F-LAW2-GIFT r2 (Foreman F ruling 03/12, law 2 + law 4): «Bỏ độc» = ONE flat set Nhẹ · Vừa · Nặng per target over the poisons the giver HOLDS.
+   k: poison → tier (0 nhẹ, 1 vừa, 2 nặng); inside a tier the game draws one held poison of that tier. npcOan: an NPC poisoner's tier by its oán toward
+   the target (below [0] → nhẹ, from [0] → vừa, from [1] → nặng), then the nearest tier it holds (lower first). Read by jpoison pgTierOf / pgNpcPick. */
+BAL.tbl=Object.assign(BAL.tbl||{},{PGTIER:{k:{meduoc:0,phanhuy:0,docngam:1,xahuong:1,hacdinh:2},npcOan:[40,70]}});
+/* F-ONECORE-5 (law 4): j1.js TRAITS, written here because j1.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{TRAITS:[["Xảo quyệt",80],["Kiêu ngạo",55],["Ân cần",15],["Kín đáo",45],["Tham vọng",65],["Khiêm nhường",25]]});const TRAITS=BAL.tbl.TRAITS;
+/* F-ONECORE-5 (law 4): j13.js ILL, written here because j13.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{ILL:{phonghan:{n:"Phong hàn",sea:["Thu","Đông"],die:0,cont:1},sotret:{n:"Sốt rét",sea:["Hạ"],die:.5},kietly:{n:"Kiết lỵ",sea:["Hạ"],die:.6,cont:1},
+ lao:{n:"Lao phổi",slow:1,die:1,sac:-1},daumua:{n:"Đậu mùa",cont:1,die:1,scar:-8},tambenh:{n:"Tâm bệnh",die:0,sung:-2},hausan:{n:"Hậu sản",die:.5},
+ docman:{n:"Trúng độc mãn tính",die:.8},matngu:{n:"Chứng mất ngủ",die:0},longthe:{n:"Long thể bất an",die:.6}}});const ILL=BAL.tbl.ILL;
+/* F-ONECORE-5 (law 4): j13.js LOTS, written here because j13.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{LOTS:[[0,"Phượng hoàng đậu ngọn ngô đồng,\nMây lành năm sắc phủ hoàng cung.","Mọi việc hanh thông, cơ hội lớn."],[0,"Trăng tròn soi giữa hồ thu,\nThuyền xuôi gió thuận, mây mù tan hết.","Điều mong sẽ thành."],[0,"Cành mai nở giữa tuyết sương,\nMột mình đứng vững, trăm hương cúi đầu.","Vững lòng thì thắng."],[0,"Rồng về biển cả, hổ về non,\nĐúng thời đúng chỗ, việc nào cũng tròn.","Thời vận đang đến."],[0,"Mưa xuân thấm đất, lúa đâm bông,\nGieo gì gặt nấy, chẳng uổng công.","Công sức được đền đáp."],[0,"Ngọc trong đá vỡ lộ ánh quang,\nNgười tài gặp chủ, rạng muôn phương.","Tài năng được thấy."],
+ [1,"Gió đông đưa cánh én về,\nTin vui đâu đó gần kề cửa son.","Có tin mừng nhỏ."],[1,"Sen nở hồ trong, hương ngát xa,\nLòng ngay thì chẳng sợ ai gièm pha.","Giữ đức, được lợi."],[1,"Đường xa có bạn cùng đi,\nKhó khăn chia sẻ, ngại gì gian nan.","Nên kết giao."],[1,"Nước chảy đá mòn, chí chẳng sờn,\nTừng bước vững vàng, quả ngọt hơn.","Kiên nhẫn sẽ thành."],[1,"Đèn khuya soi quyển sách hiền,\nChữ vàng nét ngọc, tiếng truyền bốn phương.","Học hành có tiến bộ."],[1,"Trúc xanh qua bão vẫn còn,\nCong mình theo gió, chẳng mòn gốc sâu.","Mềm mỏng thì yên."],
+ [2,"Mây che nửa mảnh trăng rằm,\nViệc chưa rõ ngọn, chớ lầm vội tin.","Chưa tốt chưa xấu, nên chờ."],[2,"Thuyền đi giữa khúc sông dài,\nChẳng nhanh chẳng chậm, chớ nài sóng to.","Bình thường."],[2,"Hoa nở có lúc, tàn có khi,\nThuận theo trời đất, lo gì mai sau.","Thuận theo tự nhiên."],[2,"Ngựa hay chưa gặp người hay,\nHãy còn chờ đợi một ngày mai sau.","Thời chưa đến."],[2,"Chén trà nguội giữa đêm thanh,\nLòng người khó đoán, chớ đành nói ra.","Giữ lời."],[2,"Cửa đóng then cài, khách chửa sang,\nYên ổn trong nhà, chớ ra đàng xa.","Ở yên là hơn."],
+ [3,"Gió tây thổi lạnh ngõ cung,\nLời ngon tiếng ngọt, độc trong chén vàng.","Coi chừng người gần."],[3,"Lá vàng rụng xuống thềm rêu,\nViệc mong chưa tới, sầu nhiều hơn vui.","Việc khó thành."],[3,"Mưa dầm nước ngập lối đi,\nBước chân chậm lại, chớ thì tranh đua.","Nên lùi một bước."],[3,"Chim lạc bầy giữa trời đông,\nMột mình khó chống bão giông bốn bề.","Thiếu người giúp."],[3,"Gương mờ khó thấy mặt mình,\nLòng còn mê muội, chớ đành ra tay.","Đừng hành động vội."],[3,"Hương tàn khói tắt giữa đêm,\nNgười đi chẳng lại, nỗi niềm ai hay.","Có điều buồn."],
+ [4,"Rắn độc nằm trong bụi hoa,\nBước chân chẳng cẩn, máu sa thềm hồng.","Đại hung, coi chừng mưu hại."],[4,"Thuyền con gặp sóng giữa dòng,\nBuồm rách lái gãy, mênh mông bốn bề.","Nguy hiểm, nên giữ mình."],[4,"Trăng khuyết, đèn tắt, cửa cài,\nTiếng cú kêu sương, ai hay lòng người.","Có kẻ hãm hại trong tối."],[4,"Cây cao gió lớn dễ nghiêng,\nDanh cao hiểm lắm, ưu phiền theo sau.","Danh vọng gặp họa."],[4,"Hổ dữ rình bên suối khuya,\nĐi đêm một bước, chia lìa trăm năm.","Chớ mạo hiểm."],[4,"Mây đen kéo kín trời tây,\nMưa giông sấm sét, đổ ngay trên đầu.","Tai họa bất ngờ."]]});const LOTS=BAL.tbl.LOTS;
+/* F-ONECORE-5 (law 4): j22.js MROLES, written here because j22.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{MROLES:[["Thị vệ","thị vệ",["vuon","thu"],24,8],["Thái y","thái y",["tyv"],29,6],["Vương gia","vương gia",["vuon","tn"],27,6],["Nhạc sư","nhạc sư",["vuon"],31,10],["Sứ thần","sứ thần",["thu","vuon"],34,8],["Họa sư","họa sư",["vuon","tn"],30,10]]});const MROLES=BAL.tbl.MROLES;
+/* F-ONECORE-5 (law 4): j24.js SCAUSE, written here because j24.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{SCAUSE:{tham:[["ăn cắp trâm bạc",1]],nhat:[["ngủ quên lúc canh cửa",1],["làm vỡ chén ngọc",1]],chuyen:[["nhiều chuyện, lộ tin trong cung",1],["báo tin hay từ cung khác",0]],lanh:[["phát hiện mùi lạ trong điểm tâm",0],["báo tin hay từ cung khác",0]],trung:[["che chắn cho chủ khi bị xô",0],["làm việc chăm chỉ",0]]}});const SCAUSE=BAL.tbl.SCAUSE;
+/* F-ONECORE-5 (law 4): j28.js PERS, written here because j28.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{PERS:{
+ /* the Emperor's traits drive his visits, punishments and rewards; men too */
+ nongnay:{tend:"phạt nặng, sủng thất thường",w:{punish:2,reward:.8},slight:1.5,forgive:.6},nhantu:{tend:"hay khoan thứ, trọng đức",w:{punish:.5,reward:1.4,pardon:2},slight:.7,forgive:1.6},
+ datinh:{tend:"thị tẩm nhiều, rải khắp",w:{visit:1.6},slight:1,forgive:1},lanhlung:{tend:"sủng lên chậm, phai chậm",w:{visit:.7},slight:1,forgive:1},chamchinh:{tend:"ít thị tẩm, trọng người bàn việc",w:{visit:.7,reward:1.1},slight:1,forgive:1},
+ danghi:{tend:"Đa nghi, lời vu cáo khó gỡ",w:{punish:1.3},slight:1.2,forgive:.8},mesac:{tend:"trọng sắc",w:{visit:1.2},slight:1,forgive:1},trongtai:{tend:"trọng tài nghệ",w:{reward:1.2},slight:1,forgive:1},hieuthao:{tend:"nghe lời Thái hậu",w:{},slight:1,forgive:1}
+}});const PERS=BAL.tbl.PERS;
+/* F-ONECORE-6 (law 4): j1.js ORIGINS, written here because j1.js loads before the rulebook. Every read is at play time except the boot title's save repair
+   (j6 loadSlot: a save whose rank is NaN takes its origin's rank) — there slotOrigR leaves the rank open and slotRkN writes the word once the script has run. Same literal. */
+Object.assign(BAL.tbl,{ORIGINS:[
+ {k:"tt",n:"Con gái Tể tướng",r:2,t:"Nhà quyền thế. Hoàng hậu coi ngươi là mối lo."},
+ {k:"dtq",n:"Con gái Đại tướng quân",r:1,t:"Cha giữ binh quyền biên ải. Thân thể khỏe mạnh."},
+ {k:"muoi",n:"Con gái nhà buôn muối",r:0,t:"Giàu mà xuất thân thấp. Có bạc để mua lòng người."},
+ {k:"cn",n:"Cung nữ được sủng hạnh",r:1,ally:1,t:"Từng hầu trà ở Càn Thanh cung. Quen biết khắp đám cung nhân."},
+ {k:"nc",on:"Công chúa hòa thân",land:"Cao Ly",n:"Công chúa nước Cao Ly hòa thân",r:3,t:"Người nước phiên. Thái hậu không ưa."},
+ {k:"td",n:"Con gái tội thần",r:0,ally:1,t:"Cả nhà bị xử trảm. Ngươi vào cung để báo thù."},
+ {k:"ch",n:"Cháu gái Thái hậu",r:2,t:"Có Thái hậu chống lưng."},
+ {k:"thd",n:"Con gái thầy đồ nghèo",r:0,t:"Thơ văn hơn người, ngoài ra không có gì."}
+]});const ORIGINS=BAL.tbl.ORIGINS;
+/* F-ONECORE-6 (law 4): j1.js RANKS, written here because j1.js loads before the rulebook. Every read in j1..j40 is at play time; the one read while the script
+   loads (j6 showTitle, the first title draw at index 26) goes through slotRkN, and j74 redraws the slots with the kit rows at load. Same literal. */
+Object.assign(BAL.tbl,{RANKS:[
+ {n:"Đáp ứng",s:0,d:0},{n:"Thường tại",s:15,d:10},{n:"Quý nhân",s:25,d:20},{n:"Tần",s:38,d:30},
+ {n:"Phi",s:52,d:42},{n:"Quý phi",s:66,d:55},{n:"Hoàng quý phi",s:78,d:68},{n:"Hoàng hậu",s:85,d:78}]});const RANKS=BAL.tbl.RANKS;
+/* F-ONECORE-6 (law 4): j24.js BANDS, written here because j24.js loads before the rulebook; j24 / j28 / j40 read it only at play time. Same literal.
+   Then the split-merge B1 additions that j30 made while it loaded (j30 index 46; no other module touches BANDS before this line), same order. */
+Object.assign(BAL.tbl,{BANDS:[[0,"không",[]],[30,"nhỏ",["rumor","spy","trip"]],[60,"nặng",["frame","plant","block","bribe","accuse","vp","ksab","takeaway","steal","road"]],[80,"sát hại",["poison","kpoison","pond","pushp","musk","catswap","kframe"]]]});const BANDS=BAL.tbl.BANDS;
+BANDS[2][2].push("lygian","xinhh");BANDS[3][2].push("slowpoison");

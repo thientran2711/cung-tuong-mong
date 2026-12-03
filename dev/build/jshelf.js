@@ -216,7 +216,7 @@ function shelfTaste(p){const T=BAL.shelf.taste;if(!p)return 0;let v=0;try{for(co
  try{if(typeof trongOf==="function")for(const n of trongOf(p)||[])v+=T.trong[n]||0}catch(e){}
  try{const h=ctxHash(ctxSeed()+"|shelfTaste|"+(p==="th"?"th":ctxKey(p)));v+=[-1,-.5,0,.5,1][h%5]*T.spread}catch(e){}return cl(v,-1,1)}
 window.shelfTaste=shelfTaste;
-const SHELF_TASTE_W=[[-.5,"ghét xa hoa"],[-.15,"chuộng giản dị"],[.15,"không để ý"],[.5,"ưa sang trọng"],[9,"mê xa hoa"]];
+Object.assign(BAL.tbl,{SHELF_TASTE_W:[[-.5,"ghét xa hoa"],[-.15,"chuộng giản dị"],[.15,"không để ý"],[.5,"ưa sang trọng"],[9,"mê xa hoa"]]});const SHELF_TASTE_W=BAL.tbl.SHELF_TASTE_W;
 function shelfTasteWord(p){const v=shelfTaste(p);return SHELF_TASTE_W.find(x=>v<x[0])[1]}
 /* the room as ONE viewer sees it: the same sum against her own line (allowance × (1 + taste × k)); the inquiry uses the rule (shelfLux) */
 function shelfLvFor(obs,t){const x=shelfLux(t),B=BAL.shelf;if(!obs||obs===t)return x.lv;const f=Math.max(B.taste.fMin,1+shelfTaste(obs)*B.taste.k);

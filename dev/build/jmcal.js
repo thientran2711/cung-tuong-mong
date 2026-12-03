@@ -11,7 +11,7 @@
    the festival can hold (from its j71 pool FV7: C = contests SC7, W = wagers …), the prize, and how many tuần are left.
    kitDeskCal: the painted desk calendar (img/kit/desk-cal.webp; plain img/kit/desk-cal-plain.webp in lãnh cung / as a servant) in a
    free corner of HER room's stage (S.place "home"; in lãnh cung her place "lc"); one tap opens the calendar in the kit modal. ===== */
-const MCAL={
+Object.assign(BAL.tbl,{MCAL:{
  days:{newyear:[1,2,3],nguyentieu:[15],thanhminh:[5],doanngo:[5],thattich:[7],vulan:[15],trungthu:[15],vantho:[25],trungcuu:[9],thanhtho:[15],dongchi:[15],lapbat:[8],giaothua:[30]},
  short:{newyear:"Nguyên đán",nguyentieu:"Nguyên tiêu",thanhminh:"Thanh minh",doanngo:"Đoan ngọ",phoenix:"Hội Phượng",thattich:"Thất tịch",vulan:"Vu Lan",trungthu:"Trung thu",vantho:"Vạn thọ",trungcuu:"Trùng cửu",thanhtho:"Thánh thọ",dongchi:"Đông chí",lapbat:"Lạp bát",giaothua:"Giao thừa"},
  line:{newyear:"Lục cung vào chúc Tết Hoàng thượng và Thái hậu, mở yến xuân.",
@@ -28,7 +28,7 @@ const MCAL={
   dongchi:"Hoàng thượng ra đàn Nam Giao tế trời; đêm dài nhất năm.",
   lapbat:"Mồng tám tháng chạp, nấu cháo lạp bát cúng dường, sửa soạn đón Tết.",
   giaothua:"Đêm cuối năm, cung đình đốt pháo, Hoàng thượng ban yến đón giao thừa."},
- other:{W:"đặt cược",B:"mở yến mời",P:"dâng lễ",R:"lễ cúng",G:"chơi cùng phi tần"}};
+ other:{W:"đặt cược",B:"mở yến mời",P:"dâng lễ",R:"lễ cúng",G:"chơi cùng phi tần"}}});const MCAL=BAL.tbl.MCAL;
 const mcTuanOf=d=>Math.min(2,Math.floor((d-1)/10));
 const mcEsc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function mcNow(){try{if(S&&S.month)return{m:+S.month,y:+S.year||1,t:+S.tuan||0}}catch(e){}return{m:1,y:1,t:0}}
