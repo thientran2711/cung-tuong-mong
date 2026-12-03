@@ -612,11 +612,16 @@ const SCRD={ty:{c:{get bac(){return -BAL.fcond.tyBac},get suc(){return BAL.eff.j
 function scarPay(p,k){const c=SCRD[k].c;return (!c.bac||(p.bac||0)>=-c.bac)&&(!c.suc||(p.suc||0)>=-c.suc)}
 function scarLotusO(p){return oddsCl(BAL.odb.j70.lotusO+(p.th||0)/2)}
 function scarNdcIx(p){return ((p&&p.inv)||[]).findIndex(e=>e.k==="ngocdungcao"&&!e.h)}
-function scarNpcTr(p){const s=p.scar;if(!s)return null;const k=scarPay(p,"ty")?"ty":scarPay(p,"xin")?"xin":null;if(!k)return null;ap(p,{bac:SCRD[k].c.bac||0,suc:SCRD[k].c.suc||0});s.tr=BAL.fcond.trW;return k}
-function scarNpcCure(p){const s=p.scar;if(!s||s.cure)return null;
- if(scarNdcIx(p)>=0){useItem(p,scarNdcIx(p));return "ndc"}
- if(scarPay(p,"buy")){ap(p,{bac:SCRD.buy.c.bac});s.cure=1;return "buy"}
- if(!S.thDead){if(aRoll(scarLotusO(p),p)){s.cure=1;return "lotus"}ap(p,{th:BAL.eff.j70.thLotus});return "lotusNo"}return null}
+/* F-LAW2-CURE (law 2 ONE FLAT SET + law 1 one rule): her «Chữa vết thương» = NHẸ (tự lành / the veil) · VỪA ONE button over ty (bạc) / xin (Sức) · NẶNG ONE button
+   over ndc (Ngọc dung cao in the chest) / buy (bạc) / lotus (Thái hậu). scarTrRoad / scarCureRoad = the road that runs NOW, the SAME function for her button's face
+   (jev3 cure fold) and the NPC: a bạc road heavier than BAL.ev3.purseCap of the purse yields to a payable road without bạc (cureHeavy, jface). */
+function scarTrRoad(p){const ty=scarPay(p,"ty"),xin=scarPay(p,"xin");return ty&&!cureHeavy(p,-SCRD.ty.c.bac,xin)?"ty":xin?"xin":ty?"ty":null}
+function scarCureRoad(p){if(scarNdcIx(p)>=0)return "ndc";const lo=!S.thDead,buy=scarPay(p,"buy");return buy&&!cureHeavy(p,-SCRD.buy.c.bac,lo)?"buy":lo?"lotus":buy?"buy":null}
+function scarNpcTr(p){const s=p.scar;if(!s)return null;const k=scarTrRoad(p);if(!k)return null;ap(p,{bac:SCRD[k].c.bac||0,suc:SCRD[k].c.suc||0});s.tr=BAL.fcond.trW;return k}
+function scarNpcCure(p){const s=p.scar;if(!s||s.cure)return null;const k=scarCureRoad(p);
+ if(k==="ndc"){useItem(p,scarNdcIx(p));return "ndc"}
+ if(k==="buy"){ap(p,{bac:SCRD.buy.c.bac});s.cure=1;return "buy"}
+ if(k==="lotus"){if(aRoll(scarLotusO(p),p)){s.cure=1;return "lotus"}ap(p,{th:BAL.eff.j70.thLotus});return "lotusNo"}return null}
 window.scarNpcCure=scarNpcCure;window.scarNpcTr=scarNpcTr;
 /* recovery, the same weekly rule for everyone */
 function heal70(p){const s=p.scar;if(!s)return;let st=1;const me=p===S;/* F-LAW1-ROLLS (law 1, one rule): a thái y tâm phúc (her S.doctor, an NPC's cx2:doctor) and Y thuật ≥ yCareT add a step for EVERYONE; the NPC's old free weekly +1 roll is now HER «Sang Thái y viện xin thuốc» road (same Sức, s.tr = BAL.fcond.trW) */if(!me&&!(s.tr>0)&&npcWhy("j70Face",{p},()=>roll(BAL.odb.j70.rlJ70Face)))scarNpcTr(p);if(p.doctor)st++;if(p.arts&&p.arts.y>=yCareT())st++;if(s.tr>0){st++;s.tr--}s.pg+=st;
@@ -628,6 +633,8 @@ function heal70(p){const s=p.scar;if(!s)return;let st=1;const me=p===S;/* F-LAW1
 PEND.j70scar=pp=>{const s=S&&S.scar;if(!s)return null;const sc=scarOf(S);const o=[];
  o.push(ch70("Mời thái y chữa trị · vừa",{c:{bac:-BAL.fcond.tyBac,suc:BAL.eff.j70.sucC}/* = SCRD.ty (the NPC road reads the same keys); written out so the printed Sức key is the one this option reads (G1) */,wt:[G70(`${BAL.fcond.trW} tuần tới mỗi tuần lành thêm một bước`)],k:[R70(`thuốc đắng, Sức ${balSg(BAL.eff.j70.sucC)}`)],ok:()=>{s.tr=BAL.fcond.trW/* F-LAW1-ROLLS law 4: the one key the NPC road reads too */;return "Thái y kê đơn, mỗi ngày bôi thuốc."}}));
  o.push(ch70("Sang Thái y viện xin thuốc · vừa",{c:{suc:-BAL.fcond.xinSuc+BAL.eff.j70.sucC}/* = SCRD.xin */,wt:[G70(`${BAL.fcond.trW} tuần tới mỗi tuần lành thêm một bước`)],ok:()=>{s.tr=BAL.fcond.trW;return "Ngươi tự sang Thái y viện, xin được thuốc bôi vết thương."}}));/* KK87 law 2: the matching Sức road of the bạc road */
+ /* F-LAW2-CURE (law 1: the NPC already uses the Ngọc dung cao in its chest, scarNpcCure «ndc»; law 6: the real item, used up): her chest road of the NẶNG button */
+ if(!s.cure&&s.sev>=2&&scarNdcIx(S)>=0)o.push((o=>{o.x=(o.x?o.x+" · ":"")+`tốn: 1 ${itm("ngocdungcao").n}`;return o})(ch70("Thoa Ngọc dung cao trong rương · nặng",{wt:[G70(`lành không để sẹo, sớm ${BAL.eff.j70.ndcW} tuần`)],ok:()=>{const i=scarNdcIx(S);return i>=0?useItem(S,i):""}})));
  if(!s.cure&&s.sev>=2)o.push(ch70("Mua Ngọc dung cao · nặng",{c:{bac:SCRD.buy.c.bac},wt:[G70("lành không để sẹo")],k:[R70("giá rất đắt")],ok:()=>{s.cure=1;return "Ngươi có được hộp Ngọc dung cao, vết thương sẽ lành không sẹo."}}));
  if(!s.cure&&s.sev>=2&&!S.thDead)o.push(ch70("Xin Thái hậu ban Tuyết liên · nặng",{p:scarLotusO(S),wt:[G70("lành không để sẹo")],lt:[R70(`Thái hậu với ngươi ${balSg(BAL.eff.j70.thLotus)}`)],ok:()=>{s.cure=1;return "Thái hậu thương tình, ban cho một đóa Tuyết liên."},no:()=>{apply({th:BAL.eff.j70.thLotus});return "Thái hậu bảo Tuyết liên để dành cho việc lớn."}}));
  o.push(ch70(s.veil?"Bỏ mạng che mặt · nhẹ":"Che mạng khi ra ngoài · nhẹ",{wt:[G70(s.veil?"không còn vướng víu":`người ta ít thấy vết thương, phần Sắc mất còn ${Math.round(s.d*2/3)}`)],k:[R70(s.veil?`Sắc mất trở lại ${s.d}`:"Hoàng thượng thấy lạ, ít hứng thú hơn lúc không che")],ok:()=>{s.veil=s.veil?0:1;return s.veil?"Ngươi đeo mạng che mặt.":"Ngươi bỏ mạng che mặt."}}));
