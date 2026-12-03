@@ -284,8 +284,8 @@ try{if(IT.ngocboi){IT.ngocboi.sl="waist";IT.ngocboi.w=BAL.itFx.wear.ngocboi;IT.n
    Túi thơm tuithom_r1..r7 (r0 = tuithom). rk = the rank that receives it, so it is never "vượt phẩm" for the one who is given it. Not in any shop or
    Mệnh truyện pool: they come only through jpromo (BAL.promo.waist / wrist / scent). A sachet can be tainted like tuithom (TAINT lists it). ---------- */
 const RANKED_W=[["Ngọc bội trơn",40,1],["Ngọc bội vân như ý",55,1],["Ngọc bội lá sen",70,1],["Ngọc bội hồ điệp",90,2],["Ngọc bội song ngư",110,2],["Ngọc bội phượng bài",140,2],["Ngọc hoàn kết tua",180,3],["Bộ ngọc bội phượng đại lễ",240,3]];
-const RANKED_B={1:["Vòng ngọc khảm vàng",60,2,1],2:["Vòng phỉ thúy",75,3,1],3:["Vòng vàng xoắn xâu ngọc",90,3,2],4:["Đôi vòng ngọc khóa phượng vàng",105,4,2]};
-const RANKED_S=[null,["Túi thơm hình quả đào",10,1],["Túi thơm hồ lô",14,1],["Túi thơm uyên ương",20,2],["Túi thơm mẫu đơn",28,2],["Túi thơm sen",40,2],["Túi thơm phượng song nang",55,3],["Cầu hương kim ty",75,3]];
+Object.assign(BAL.tbl,{RANKED_B:{1:["Vòng ngọc khảm vàng",60,2,1],2:["Vòng phỉ thúy",75,3,1],3:["Vòng vàng xoắn xâu ngọc",90,3,2],4:["Đôi vòng ngọc khóa phượng vàng",105,4,2]}});const RANKED_B=BAL.tbl.RANKED_B;
+Object.assign(BAL.tbl,{RANKED_S:[null,["Túi thơm hình quả đào",10,1],["Túi thơm hồ lô",14,1],["Túi thơm uyên ương",20,2],["Túi thơm mẫu đơn",28,2],["Túi thơm sen",40,2],["Túi thơm phượng song nang",55,3],["Cầu hương kim ty",75,3]]});const RANKED_S=BAL.tbl.RANKED_S;
 try{RANKED_W.forEach(([n,pr,d],r)=>{IT["ngocboi_r"+r]={n,kd:"Trang sức",d:`Đeo eo: Danh +${d}`,pr,rk:r,sl:"waist",w:{danh:d},tg:["rv"]}});
  for(const r in RANKED_B){const [n,pr,s,d]=RANKED_B[r];IT["vongngoc_r"+r]={n,kd:"Trang sức",d:`Đeo tay: Sắc +${s}, Danh +${d}`,pr,rk:+r,sl:"wrist",w:{sac:s,danh:d},tg:["th","hh","rv"]}}
  RANKED_S.forEach((x,r)=>{if(!x)return;const [n,pr,s]=x;IT["tuithom_r"+r]={n,kd:"Hương liệu",d:`Đeo bên mình: Sắc +${s}, thơm dịu`,pr,rk:r,sl:"scent",w:{sac:s},tg:["rv","hh"]};

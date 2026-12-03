@@ -35,7 +35,7 @@ const OPP70={
 /* ---------- methods x routes (stage templates). k = the existing act that executes it ---------- */
 /* route: n name · tl [tell of step 1, tell of step 2] (what her people see, third person, no subject) · pl place key where it can be seen
    vis tell visibility · need prep weeks · bac price · acc accomplice ('tsv' a servant of the target) · gd her guard · st how she can cut it */
-const M70={
+Object.assign(BAL.tbl,{M70:{
  poison:{k:"poison",band:3,n:"Hạ độc vào điểm tâm",opp:["fest","ill","night"],R:[
   {id:"tyv",n:"Mua thạch tín ở Thái y viện",tl:["vào Thái y viện hỏi mua thạch tín, nói là để trừ chuột","lén cất một gói bột trắng dưới đáy hộp phấn"],pl:"tyv",vis:"hi",need:"s",bac:"s",gd:"Cho người nếm thử mọi món ăn",st:"Nhờ thái y tâm phúc đánh tráo gói thạch tín"},
   {id:"bep",n:"Mua chuộc người ở Ngự thiện phòng",tl:["có người Ngự thiện phòng lén nhận bạc lúc canh ba","hỏi kỹ giờ nấu điểm tâm cho các cung"],pl:null,vis:"lo",need:"m",bac:"m",gd:"Chỉ dùng bếp nhỏ trong cung mình",st:"Bỏ bạc mua lại tên đầu bếp, bắt hắn khai"},
@@ -98,7 +98,7 @@ const M70={
   {id:"tin",n:"Tung tin con nàng đần độn",tl:["hỏi han thầy dạy về bài vở của hoàng tự","đồn nhỏ rằng hoàng tự học mãi không thuộc"],pl:null,vis:"mid",need:"m",bac:"s",gd:"Cho con trả bài trước mặt mọi người",st:"Mời thầy dạy nói rõ trước Hoàng thượng"}]},
  joint:{k:"joint",band:2,n:"Phe cánh liên thủ vu cáo",opp:["lonely","night"],R:[
   {id:"hop",n:"Họp phe ban đêm",tl:["người trong phe họp kín ở cung chủ phe ban đêm","người các cung trong phe qua lại dày đặc"],pl:null,vis:"mid",need:"l",bac:"0",gd:"Tìm người làm chứng cho mình",st:"Chia rẽ phe ấy bằng quà"},
-  {id:"chu",n:"Cùng nhau gom tội",tl:["người trong phe lần lượt hỏi chuyện kẻ hầu của nạn nhân","một ma ma trong phe ghi chép giờ giấc nạn nhân"],pl:null,vis:"mid",need:"l",bac:"0",gd:"Giữ mình, không để sơ hở",st:"Gặp riêng kẻ yếu nhất trong phe"}]}};
+  {id:"chu",n:"Cùng nhau gom tội",tl:["người trong phe lần lượt hỏi chuyện kẻ hầu của nạn nhân","một ma ma trong phe ghi chép giờ giấc nạn nhân"],pl:null,vis:"mid",need:"l",bac:"0",gd:"Giữ mình, không để sơ hở",st:"Gặp riêng kẻ yếu nhất trong phe"}]}}});const M70=BAL.tbl.M70;
 const MOT70={band:"oán hận đã lâu",nhuc:"vừa bị làm nhục",ghen:"ghen vì ân sủng của nạn nhân tăng nhanh",ngoi:"lo hoàng tử của nạn nhân tranh ngôi",fac:"phe cánh ra lệnh"};
 /* her own plots: which act buttons open the chain */
 const OWN70={poison:["poison","poison2"],musk:["musk"],catswap:["catswap"],kpoison:["kpoison"],pond:["pond"],kframe:["kframe"],frame:["frame"],ksab:["ksab"],rumor:["rumor"],block:["block"]};
@@ -386,11 +386,11 @@ window.j70Tick=function(){tick70();if(Q.length&&$("modal").hidden)showModal();re
    Each has a real effect, a real price (bạc per month, the servant's lòng, the servant is busy and cannot be sent on her errands) and a real risk
    (a servant already bribed by someone else gives no protection and tells that mistress). The old automatic "loyal maid guards you" bonus is now
    an explicit standing order (canh by her head maid) she can see and change. Data for the kit: defenceOrders(), threatsAgainstMe(), resolveNotices(). */
-const ORD70={
+Object.assign(BAL.tbl,{ORD70:{
  canh:{n:"Canh chừng cung",d:"bắt kẻ lẻn vào cài đồ, đẩy ngã, tung tin; thấy dấu vết mưu sớm hơn",bac:0,lo:0,acts:["plant","frame","pushp","trip","rumor","bribe","kframe","pond","ksab","catswap","block"]},
  thudoc:{n:"Thử độc đồ ăn",d:"nếm trước mọi món; dễ phát hiện độc, xạ hương; có khi chính kẻ thử ngã thay ngươi",bac:10,lo:-2,acts:["poison","kpoison","musk"]},
  theodoi:{n:"Theo dõi một người",d:"bám theo một phi tần: thấy mưu của nàng sớm hơn nhiều, mỗi tháng có thể lấy thêm chứng cứ",bac:10,lo:0,tgt:1},
- giuchung:{n:"Giữ sổ sách, làm chứng",d:"ghi chép giờ giấc, giữ đồ đạc: vu oan, cài đồ, tung tin, tố giác nhắm vào ngươi khó thành hơn",bac:5,lo:0,acts:["frame","plant","kframe","rumor","accuse","vp"]}};
+ giuchung:{n:"Giữ sổ sách, làm chứng",d:"ghi chép giờ giấc, giữ đồ đạc: vu oan, cài đồ, tung tin, tố giác nhắm vào ngươi khó thành hơn",bac:5,lo:0,acts:["frame","plant","kframe","rumor","accuse","vp"]}}});const ORD70=BAL.tbl.ORD70;
 function ords70(){const z=j70();if(!z)return[];if(!z.ord)z.ord=[];
  for(let i=z.ord.length-1;i>=0;i--)if(!sv70(z.ord[i].sid))z.ord.splice(i,1);return z.ord}
 function sv70(sid,p){if(p&&p!==S)return(p.staff||[]).find(s=>s.sid===sid)||null;if(sid==="maid")return S.maid||null;return(S.staff||[]).find(s=>s.sid===sid)||null}

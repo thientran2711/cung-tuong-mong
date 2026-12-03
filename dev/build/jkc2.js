@@ -167,10 +167,10 @@ function kc2Init(d){const sur=tdSur(S.name);const fam=[];const gm=()=>nmNew("m",
 (function(){const f0=kcFix;kcFix=function(){const r=f0.apply(this,arguments);try{if(S&&S.kc&&S.kc.kd){S.kc.le=cl(S.kc.le||0,0,5);S.kc.kim=cl(S.kc.kim||0,0,5)}}catch(e){}return r}})();
 
 /* ---------- who is where (one ledger per buổi, the jkc rule) ---------- */
-const KC2HAB={dan:{cha:[["dn_ruong",4],["dn_nha",2],["dn_dinh",1]],me:[["dn_nha",5],["dn_ben",1],["dn_cho",1]],huynh:[["dn_ruong",3],["dn_cho",2],["",2]],
+Object.assign(BAL.tbl,{KC2HAB:{dan:{cha:[["dn_ruong",4],["dn_nha",2],["dn_dinh",1]],me:[["dn_nha",5],["dn_ben",1],["dn_cho",1]],huynh:[["dn_ruong",3],["dn_cho",2],["",2]],
   xd:[["dn_ben",3],["dn_cho",1],["dn_chua",1],["",1]],ly:[["dn_dinh",5],["",2]],ba:[["dn_ba",6],["dn_chua",1]]},
  nc:{cha:[["dien",5],["vien",1],["",2]],me:[["vien",3],["tam",1],["mieu",1]],huynh:[["dien",2],["ho",2],["",2]],huynh2:[["ho",2],["cho",1],["",2]],thuc:[["dien",3],["",3]],
-  muoi:[["vien",3],["mieu",1],["cho",1]],sx:[["dich",5],["dien",2]]}};
+  muoi:[["vien",3],["mieu",1],["cho",1]],sx:[["dich",5],["dien",2]]}}});const KC2HAB=BAL.tbl.KC2HAB;
 (function(){const w0=kcWhere;kcWhere=function(){if(!S||!S.kc||!S.kc.kd)return w0.apply(this,arguments);const b=S.buoi||0;const d=S.kc.kd;S.kc.at={};
  for(const m of S.kc.fam){if(!m.alive||m.hide&&!S.kc.sx)continue;let L=(KC2HAB[d][m.r]||[["",1]]).map(([k,w])=>[k?(d==="dan"?k:kc2P(k)):"",w]);
   if(b===3&&!["ly","ba","sx"].includes(m.r))L=L.filter(x=>!x[0]||KCPL[x[0]][2]).concat([["",1]]);
