@@ -1414,3 +1414,8 @@ F-ORIGIN-NULL resume crash unknown-origin save | review/f-origin-null | session_
 | 03/12 10:24Z | d-face-pace | D-FACE-PACE-2 session_01964izC8TE1GRE9i2kZWa1S | FOREMAN D c5 | preview-vs-pace + zero-gain faces (law 3/4) |
 RV-E2-85 session_01DgYSWpE5tneRHzP6fJqH33 DONE PASS review/e2-end-reveal-2-rv-e2 3c800190 (archived) | 11:28Z
 FOREMAN E2 ROOT child 5 = session_01DgYSWnQKyyBLNBW1bUXfXs (depth 5) | FOREMAN_E_STATUS | RUNNING | 03/12 14:35Z · child 4 session_01DgYSWkrVnn5ySqaAXyTKyL STOPPED
+kit-size-guard (quickcheck core gate) + SIZE OK signing of every B UI unit | review/kit-size-guard | B-KEEPER-28 (Foreman B ROOT 6, opening) | RUNNING | 03/12 15:15Z
+KIT_KEEP→BAL (80) + K-TB-FIT r2 | review/kit-card-keep-bal, review/kit-tb-fit | B-KIT-PK-9 (Foreman B ROOT 6, opening) | RUNNING | 03/12 15:15Z
+B reviews queue (b-rv-18/15 handovers) | — | B-RV-19 (Foreman B ROOT 6, opening) | RUNNING | 03/12 15:15Z
+co-op hang ~1/10 + jmort:73 drift | review/coop-hang-probe | B-COOP-N14-4 (Foreman B ROOT 6, opening) | RUNNING | 03/12 15:15Z
+union (A) G2 + 82 ring-all/ttw/kc2Sel fixes | review/union-* | B-UNION-3 (Foreman B ROOT 6, opening) | RUNNING | 03/12 15:15Z
