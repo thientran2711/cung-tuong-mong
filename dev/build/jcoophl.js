@@ -182,8 +182,13 @@ if(typeof f88Take==="function"){const t0=f88Take;f88Take=function(who,k){try{if(
 function gSnap(){const M=new Map();try{for(const p of worldPeople())if(p&&!mine(p))M.set(p,p.fid==null?null:p.fid)}catch(e){}return M}
 function gBack(M,n0){let n=0;try{const U=typeof figUsed==="function"?figUsed():null;const add=new Set();for(const [p,f] of M){const now=p.fid==null?null:p.fid;if(now!==f){if(now)add.add(now);if(f==null)delete p.fid;else p.fid=f;n++}}
   if(U&&add.size&&U.length>n0){const keep=U.slice(0,n0),tail=U.slice(n0).filter(x=>!add.has(x));U.length=0;keep.concat(tail).forEach(x=>U.push(x))}}catch(e){}if(n)HL.stat.gBack=(HL.stat.gBack||0)+n;return n}
+/* B-COOP-N14-5 T5 (coop-e2e LIVE a98f9b96 3 of 5 runs «after week N: the same world», R#n.emoH: the host's live list two causes ahead of the
+   guest's = the room base): a HOST act on a world person (a visitor card «Tiếp đón nồng hậu» / «Tiếp rồi đem chuyện đi kể…» → relAdd/affAdd →
+   emoSet) wrote the world but set off no check — only faces, nets, houses, asks and the week end did — so the friend read the old feelings until
+   some other trigger (laws 6 one world, 11 whole family: every host world write). Every host render (each step ends in one) now books ONE check
+   (the 250 ms timer of soon(); a pending one is never pushed back, so a busy screen cannot starve it); check sends only what changed. */
 if(typeof render==="function"){const r0=render;render=function(){const g=live()&&!host();let M=null,n0=0;if(g)try{M=gSnap();n0=typeof figUsed==="function"?figUsed().length:0}catch(e){M=null}
-  const r=r0.apply(this,arguments);try{if(live()&&host()){if(fidScan())soon("pick");whenReady()}else if(g&&M)gBack(M,n0)}catch(e){}return r};window.render=render}
+  const r=r0.apply(this,arguments);try{if(live()&&host()){if(fidScan())soon("pick");else if(!tmr)soon("step");whenReady()}else if(g&&M)gBack(M,n0)}catch(e){}return r};window.render=render}
 
 /* ---------- the guest never stores a world person's face ---------- */
 function mine(who){try{if(!S||who===S||who===S.maid)return true;if((S.staff||[]).includes(who))return true;
@@ -295,6 +300,11 @@ function nmText(x){try{if(typeof nmRewrite!=="function"||!x[2])return;const b=ty
 /* after her next merged week: her P came back from her own end (which may have left with the old texts) */
 function nmAgain(){if(!live()||host())return;const w=COOP.state.week||0;HL.nm=HL.nm.filter(x=>w-x.w<=2);const q=quiet;quiet=true;CW.inFC=(CW.inFC||0)+1;try{for(const x of HL.nm)nmText([x.o,x.n,x.r])}finally{quiet=q;CW.inFC--}}
 HL.apply=apply;
+/* B-COOP-N14-5 T5 r2 (fx1: the host's buổi end right after the merged week — bend → NPC lives: ky.got, dlog, emoH… — wrote the world with
+   no render after it while a card was up, so no check ran inside the 8 s the seats are compared): a slow BEAT on the host books one check
+   every BAL.coopTm.hlBeatMs while the room is live (check sends only what changed; ~10 ms). Any host world write reaches her within one beat,
+   whatever wrote it (law 11: no trigger list to keep complete). */
+setInterval(()=>{try{if(CW.on&&live()&&host()&&!tmr)soon("beat")}catch(e){}},BAL.coopTm.hlBeatMs);
 COOP.on("act",m=>{if(!m||m.k!==K||!CW.on||m.from===CW.seat)return;try{if(m.rsv){rsvTake(m.rsv);if(!m.ask)return}if(m.ask){if(host()&&CW.base)baseFrom(CW.base,"ask");return}apply(m)}catch(e){console.error("hl apply",e)}});
 /* the guest (re)opened the room (reload / rejoin / first join): she was rebuilt from the room's C; she asks for the host's writes since.
    A FIRST join has no world of hers at "start" (she waits for the host's world, then picks her person: "state" -> newLife): the host's
