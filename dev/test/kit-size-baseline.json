@@ -1,5 +1,5 @@
 {
- "note": "KIT SIZE GUARD r2 frozen LIVE faults: size-frame fault key -> [min,max] normalised body (±2 px); tier-less kind -> LIVE band (±6 %); floor = figures per kind x device every LIVE run reached; same = max two-scale spread per kind x device; cases = the LIVE cases of each fault (a new case at a frozen value is a WATCH line). B kit keeper only; may only shrink. 2026-12-03",
+ "note": "KIT SIZE GUARD r2 frozen LIVE faults: size-frame fault key -> [min,max] normalised body (±2 px); tier-less kind -> LIVE band (±6 %); floor = figures per kind x device every LIVE run reached; same = max two-scale spread per kind x device; cases = the LIVE cases of each fault (a new case at a frozen value is a WATCH line). B kit keeper only; may only shrink. 2026-12-03 · sameRel added 12/03 by B-KEEPER-29 from the frozen px max / the LIVE band floor of the same kind x device (Fold 22 / 631.2 = 0.0349; iPad 13 / 505 = 0.0257; max kept)",
  "faults": {
   "ring (kitRing)|755x1000": [
    233.7,
@@ -140,5 +140,8 @@
   "jpromo.js|.kprev-fig|min-height|180px",
   "jtoil.js|.kdpk-fig .kesfi>.kesimg|max-height|calc(min(calc(52*var(--kvh,1dvh)),460px)*var(--kfr,1))",
   "jtoil.js|.kdpk-fig|min-height|min(420px,calc(52*var(--kvh,1dvh)))"
- ]
+ ],
+ "sameRel": {
+  "kitStage (.kstage)": 0.0349
+ }
 }

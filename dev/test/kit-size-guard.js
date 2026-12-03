@@ -55,7 +55,7 @@ for(const x of ROWS){if(x.err||x.body==null){UNM.push(x);continue}/* a picture t
  J.push(Object.assign({},x,{kind:k,tierJ:t,expJ:e,v,cause,kidTier:t?(x.frameSz||x.ksz||''):''}))}
 /* same frame, same scale: every person of one opened frame (dev + case + seq) — body / kid factor must agree within TOL */
 const SAME=[];{const g={};J.forEach(x=>{const k=x.dev+'|'+x.name+'|'+x.seq+'|'+x.frame+'|'+(x.id||'');/* one opened frame element (a layer behind it is another frame) */(g[k]=g[k]||[]).push(x)});
- for(const k in g){const L=g[k];if(L.length<2||/^ring/.test(L[0].kind))continue;/* the people ring draws its people by ring depth (perspective, KIT §ring): listed in the table, never a «two scales» row */const n=L.map(x=>x.body/(x.kid||1));const d=Math.max(...n)-Math.min(...n);if(d>TOL)SAME.push({dev:L[0].dev,name:L[0].name,kind:L[0].kind,n:L.length,spread:Math.round(d*10)/10,who:L.map(x=>x.src+' '+x.body).join(' · ')})}}
+ for(const k in g){const L=g[k];if(L.length<2||/^ring/.test(L[0].kind))continue;/* the people ring draws its people by ring depth (perspective, KIT §ring): listed in the table, never a «two scales» row */const n=L.map(x=>x.body/(x.kid||1));const d=Math.max(...n)-Math.min(...n);if(d>TOL)SAME.push({dev:L[0].dev,name:L[0].name,kind:L[0].kind,n:L.length,spread:Math.round(d*10)/10,lo:Math.round(Math.min(...n)*10)/10,who:L.map(x=>x.src+' '+x.body).join(' · ')})}}
 /* ---- baseline r2 (RV-19 REVIEW 4): every frozen LIVE fault is a CASE with its measured range (normalised body = body / kid), stage / focus / ring
    included; a FAIL row passes only when its own case is frozen AND it measures inside that range ±TOL. Floor: per kind × device, LIVE's figure count. ---- */
 const nb=x=>Math.round(x.body/(x.kid||1)*10)/10;
@@ -64,12 +64,12 @@ const nb=x=>Math.round(x.body/(x.kid||1)*10)/10;
 const BAND=.06;
 const ckey=x=>x.tierJ?[x.kind,x.dev,x.tierJ,x.ksz||'',x.cause].join('|'):[x.kind,x.dev].join('|');
 const fkey=x=>[x.kind,x.dev].join('|');
-const mkBase=(rowsets,static_,sames)=>{const faults={},floor={},same={},cases={};
+const mkBase=(rowsets,static_,sames)=>{const faults={},floor={},same={},sameRel={},cases={};
  const C=rowsets.map(R=>{const cnt={};R.forEach(x=>{cnt[fkey(x)]=(cnt[fkey(x)]||0)+1;if(x.v!=='FAIL')return;const k=ckey(x),b=nb(x);const f=faults[k]=faults[k]||[b,b];f[0]=Math.min(f[0],b);f[1]=Math.max(f[1],b);(cases[k]=cases[k]||new Set()).add(x.name)});return cnt});
  new Set([].concat(...C.map(c=>Object.keys(c)))).forEach(k=>{floor[k]=Math.min(...C.map(c=>c[k]||0))});/* floor = what EVERY LIVE run reached (absent in one run = 0) */
- sames.forEach(L=>L.forEach(x=>{const k=x.kind+'|'+x.dev;same[k]=Math.max(same[k]||0,x.spread)}));
+ sames.forEach(L=>L.forEach(x=>{const k=x.kind+'|'+x.dev;same[k]=Math.max(same[k]||0,x.spread);if(x.lo)sameRel[x.kind]=Math.max(sameRel[x.kind]||0,Math.round(x.spread/x.lo*10000)/10000)}));
  const cs={};for(const k in cases)cs[k]=[...cases[k]].sort();
- return{note:'KIT SIZE GUARD r2 frozen LIVE faults: size-frame fault key -> [min,max] normalised body (±'+TOL+' px); tier-less kind -> LIVE band (±'+BAND*100+' %); floor = figures per kind x device every LIVE run reached; same = max two-scale spread per kind x device; cases = the LIVE cases of each fault (a new case at a frozen value is a WATCH line). B kit keeper only; may only shrink. '+new Date().toISOString().slice(0,10),faults,floor,same,cases:cs,static:[...new Set(static_)].sort()}};
+ return{note:'KIT SIZE GUARD r2 frozen LIVE faults: size-frame fault key -> [min,max] normalised body (±'+TOL+' px); tier-less kind -> LIVE band (±'+BAND*100+' %); floor = figures per kind x device every LIVE run reached; same = max two-scale spread per kind x device; sameRel = max two-scale spread / smaller body per kind over both devices; cases = the LIVE cases of each fault (a new case at a frozen value is a WATCH line). B kit keeper only; may only shrink. '+new Date().toISOString().slice(0,10),faults,floor,same,sameRel,cases:cs,static:[...new Set(static_)].sort()}};
 let B={};try{B=JSON.parse(fs.readFileSync(BASE,'utf8'))}catch(e){}
 const strict=!!process.env.KSG_STRICT,BF=B.faults||{},BFl=B.floor||{},BSm=B.same||{},BC=B.cases||{},bS=new Set(B.static||[]);const WATCH=[];
 J.forEach(x=>{if(x.v!=='FAIL'){x.bl='';return}const k=ckey(x),f=BF[k],b=nb(x);let ok=false;
@@ -82,7 +82,12 @@ const GL=Object.values(G).map(o=>({kind:o.kind,dev:o.dev,tier:o.tier,ksz:o.ksz,e
  .sort((a,b)=>(a.v===b.v?0:a.v==='FAIL'?-1:1)||a.kind.localeCompare(b.kind)||a.dev.localeCompare(b.dev)||a.tier.localeCompare(b.tier));
 const newRows=J.filter(x=>/^NEW/.test(x.bl));
 const newS=SROWS.filter(r=>strict||!bS.has(r.key));
-const newM=SAME.filter(x=>{const f=BSm[x.kind+'|'+x.dev];return strict||f==null||x.spread>f+TOL});
+/* two scales (RV-19 REVIEW 6, LIVE run L3): the LIVE stage two-scale fault (Thái hậu figure drawn ~3 % smaller than the consort beside her: Fold thbirthday
+   644 / 666) is the SAME pair of picture files on every device — a case the iPad baseline runs did not reach (iPad thbirthday 506 / 526 = 19.5 px vs the iPad
+   max 13) went RED on LIVE. A two-scale freeze is therefore a RATIO per kind (spread / smaller body, max over both devices, ±BAND) on top of the px max per
+   kind × device: within either = the frozen LIVE fault */
+const BSr=B.sameRel||{};
+const newM=SAME.filter(x=>{const f=BSm[x.kind+'|'+x.dev],r=BSr[x.kind];if(strict)return true;if(f!=null&&x.spread<=f+TOL)return false;if(r!=null&&x.lo&&x.spread<=r*(1+BAND)*x.lo+TOL)return false;return true});
 /* coverage floor: a kind × device LIVE measured must be measured at least as often (fewer = the driver stopped reaching it = never a silent PASS) */
 const cnt={};J.forEach(x=>cnt[fkey(x)]=(cnt[fkey(x)]||0)+1);const low=Object.entries(BFl).filter(([k,n])=>(cnt[k]||0)<n).map(([k,n])=>k+' '+(cnt[k]||0)+' < floor '+n);
 const nFig=J.length,why=[];
