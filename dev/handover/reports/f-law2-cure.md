@@ -215,3 +215,40 @@ Now ONE tap: tsGiftPick(a, L) — the cheapest piece that is enough in the recei
 
 ## Commits
 9167c81b (code + test; site index.html / sw.js rebuilt) on 4fab0668.
+
+## F-RV18 — §F-LAW2-FAM3 + §F-LAW2-FAM3-2 + §F-RV18 chain (F c7 / ROOT 11 orders) — VERDICT: PASS · READY review/f-law2-chain-rv 36b8f4df = FF of LIVE a2299a71 (carries fam3 + one reviewer fix)
+PRIORITY #1 CHECK ('mạng che mặt one level' + 'biếu quà làm lành chain'): OD law 2 canon (one level, NO MULTI-STEP CHAINS, 30/11 ~08:05Z) | main LIVE a2299a71 jveil vlget / jts tsmend + tsOptGifts | review/f-law2-fam3 4fab0668, review/f-law2-chain 9167c81b | claims F-LAW2-FAM3 session_01UV1Szm6e4pPvrAKPhaYK7W (per F order), F-RV18 = this session.
+KIT CHECK: reuses vlOpt modal rows, tsOpt act rows, jev3 ev3Fold, kit odds/Tốn/Được rows; no kit part added or changed; B's K-PIC-LADDER layout untouched (no jksize / jk4 / KIT line in the delta).
+Stack: a2299a71 (LIVE) → 69fefe0d → 4fab0668 (fam3) → 9f64b065 (F-RV18 fix, below) → 36b8f4df (= 9167c81b cherry-picked; only index.html / sw.js conflicted → build_site.sh; jts.js + test identical to 9167c81b). review/f-law2-fam3-rv 9f64b065 = fam3 + the fix alone.
+
+### Reviewer fix 9f64b065 (law 4)
+jveil vlMatPick typed a NEW rule number: kim tuyến only «(m<2||vlLv(p)>=1)» (Thêu bậc 1) — no such gate existed before (vlcraft let any level pick any material). Moved to BAL.ag.why.vlGet.kimLv:1 (jbal2), read by vlMatPick; behaviour unchanged (f-law2-fam3 PASS before and after).
+Worker advisory «kit drops numbers typed from jveil's VL table, not in BAL»: NOT blocking — VL (base / gMul / cover / mat / craftSuc / askFail / outDanh) is pre-existing on LIVE, this delta adds no VL number; it is the jveil law-4 debt for its own unit (move VL into BAL).
+
+### §F-LAW2-FAM3 part 1+2 (69fefe0d): PASS
+- jone: dead `both` branch + the ILLNESS-CURE / RV-195 / FAM2 comments replaced by ONE comment stating the current rule (law 14) — my F-RV18 advisory 1 closed. f-law2-fam2 / illness door unchanged (tests PASS).
+- poison NHẸ «Nằm nghỉ chờ khỏi»: Được = «độc tự tan sau chừng N tuần» (was «giữ lại 40 lượng bạc» → read as «Được: Bạc +»); result names it. Family: wound NHẸ «Để tự lành» same fix («vết thương tự lành sau N tuần»). Looked Fold + iPad: «Được: độc tự tan sau chừng bốn tuần», «vết thương tự lành sau tám tuần» — law 3/4 OK, my advisory 2 closed.
+
+### §F-LAW2-FAM3-2 part 3 (4fab0668) «Mạng che mặt» one level: PASS
+- Law 2 (one level, no chain): VỪA «Tự tay kết mạng» starts the thêu game with vlMatPick's material (no material card); NẶNG «Đặt ở Nội vụ phủ» buys vlNvpPick's veil, «Sai người mua lén» sends the jptime errand for vlOutPick's veil (no veil list card). f-law2-fam3 taps: pend 0 / second card none; mutant (NẶNG pushes the old list) caught.
+- Law 3: faces show the real Bạc + the very veil / material: shot Fold «Tự tay kết mạng · vừa — Tốn Bạc 6 · 2 khắc · Sức 10 · Được kết bằng dây bạc kết trai …», «Đặt ở Nội vụ phủ · nặng — Tốn Bạc 48 · 1 khắc»; poor: «kết bằng vải sa» (no bạc). Tap: bạc moved = face (−48 / −45 / −18), result names the veil and the material («Ngươi tự tay kết Mạng kim vân trân châu (Trân phẩm) bằng kim tuyến, ngọc, trân châu, Bạc −45»). NHẸ «Xin … ban» now names the veil (Tinh phẩm of her phẩm).
+- Every material / veil still a real outcome (how): the picks follow her purse (BAL.ev3.purseCap «light» rule = cureHeavy), skill (kimLv) and phẩm; mua lén rotates over the light-priced market veils by wdHash(person + turn) (a different real veil week to week). f-law2-fam3 reach: materials 0/1/2; Nội vụ phủ 13 keys (plain sa + every grade of P0/2/3/5/8); mua lén 6 keys; every vlNvpList / vlOutList key of P3/P8 reached. The builder cards stay as the road builders (vlRoad) + for a card held in an old save.
+- Law 1: vlNpcMonth: buy → vlBuyRoad / vlNvpPick / vlOutPick, craft → vlMatPick, ask → vlAskRoad = her functions; f-law2-fam3 her = NPC picks in every state (instrumented: craft 125 / nvp 150 NPC runs). The NPC's PURPOSE (which way: buy / craft / ask, npwPick with BAL.ag.why.vlGet weights) is kept.
+- npc-purpose rows re-pointed (honest?): YES — the two rows pointed at npwPick snippets that no longer exist (material pick, giver pick) because those choices became her picks (law 1); both now point at the surviving purpose pick (npwPick buy/craft/ask) with a note saying so. npc-purpose-scan PASS 419 (row count unchanged, status unchanged PARTIAL).
+- Law 4: PASS after 9f64b065 (one-core-bind PASS; prices from itm / vlOutPrice / VL.mat as before). Law 6: the veil / material is really bought / made / used (items ±1, bạc moved). Law 7: odds words only. Law 9: no kit change.
+
+### §F-RV18 chain (9167c81b → 36b8f4df) «Biếu quà làm lành» one tap: PASS
+- Law 2: door → tsgift (Lễ bạc / Tác phẩm / Đồ trong rương) → tsgiftpick (the piece) = 3 levels → ONE tap (tsGiftOne) on both entries (tsmend card + D19 act card tsOptGifts). f-law2-chain: no 2nd card after the tap; mutant (old opener) caught.
+- Law 3: the face names the road: piece «Tốn: Trâm bạc ngọc lan −1 (bán được 12 bạc; nàng coi như 12 bạc), 2 khắc · Được: … bớt ghen 8, bớt oán 5 · Kèm: biếu … thay cho 12 bạc lễ»; bạc «Tốn Bạc 12 · Được Hoàng hậu … bớt ghen 8, bớt oán 4» (shot Fold + iPad). Tap: item −1 / Bạc −12 = face; result names the piece or the bạc. Locked (no bạc, no piece) shows the reason.
+- Law 1: tsNpcGift calls the same tsGiftPick (her = NPC in the same state); a kept / refused piece still falls back to the bạc road as before.
+- Both roads real faces over states (piece, bạc, bạc locked). PEND.tsgift / tsgiftpick kept only for a card held in an old save.
+
+### Tests (36b8f4df; fam3 tests also on 9f64b065)
+f-law2-chain PASS · f-law2-fam3 PASS · f-law2-fam2 PASS · f-law2-cure PASS · f-law1-gaps-a PASS · f-law1-gaps-b PASS · npc-purpose-scan PASS 419 · one-core-bind PASS · f-odds-typed PASS · f-odds-ladder PASS (9f64b065) · two-way-oldsave LIVE a2299a71 → 36b8f4df PASS (week 8 → 28, 0 errors) · own build: index.html = build_site.sh output (only CTM_BI differs).
+quickcheck: CORE GATES PASS on 9f64b065 (one-core-guard, rules-one-source, kit-conform, coop-one-world, 18 hooks; 1929 s on this box) — the wrapper then hit my timeout in the perf step; quickcheck.js --runs 5 on 36b8f4df vs LIVE a2299a71: open 3441 ms, old save ok, medians new/live render 456/444, tab 691/659, buổi 3214/3693, tasks>200ms 116/118, longTaskMaxMs 6400/6533 → FAIL only on the ceilings, which LIVE breaks the same in the SAME run (loaded box) = no regression. FOR the lander: re-run quickcheck ×5 on a quiet box before the push.
+Screens looked at (Fold 755×1000 + iPad 1180×820): Mạng che mặt rich + poor, Trúng độc, Vết thương, Làm lành (gift row at the end).
+
+### Advisories (not blocking)
+1. Gift pick prefers a cheap enough PIECE over bạc even when rich (rich+items → Trâm bạc ngọc lan −1, Bạc 0) — the same «owned item first» rule F set for the antidote; F may want bạc first when the purse is light-cap rich. Design pick, not a law fault.
+2. PRE-EXISTING (LIVE, not this delta): the «Làm lành» card holds 4 untiered buttons (Tạ lỗi · Nhún nhường · Thỉnh an · Biếu quà làm lành) — law 2 ONE FLAT SET (≤3, one per tier) → for F's next family list.
+3. jveil VL table typed numbers (worker advisory) → its own law-4 unit (move VL into BAL).
