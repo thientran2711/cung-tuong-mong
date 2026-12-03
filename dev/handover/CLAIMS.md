@@ -1393,3 +1393,4 @@ F-ONECORE-5 (content tables batch 2 → BAL.tbl) | review/f-onecore-5 | session_
 E2-NIGHT-SUBLINK (CA-E1 last piece + F-LAW2-CHAIN item 1: night2 Nặng «Thì thầm bên gối» = one tap on the default rival + K-CARD-SUBLINK «Đổi người ›» link → picker; base review/kit-flip-move-r11 d972805e, lands only with/after card r11 LIVE) | review/e2-night-sublink | (opening, opus, Foreman E2 ROOT child 3) | RUNNING | 03/12 03:20Z
 E2-NIGHT-SUBLINK session id = session_01DgYSWovp54iMfJa2zi3dbB (opus, Foreman E2 ROOT child 3) | review/e2-night-sublink | RUNNING | 03/12 03:07Z
 E2-END-REVEAL (wire K-END-REVEAL to every ending via BAL.endc.dir; owner LOOK OK 03/12 ~03:05Z) | review/e2-end-reveal (base review/kit-end-reveal-rv16b 104cfe09 + LIVE) | (opening, opus, Foreman E2 ROOT child 3) | RUNNING | 03/12 04:05Z
+E2-END-REVEAL session id = session_01DgYSWnFEY4BkkPeNKoqxSt (opus, Foreman E2 ROOT child 3) | review/e2-end-reveal | RUNNING | 03/12 04:01Z
