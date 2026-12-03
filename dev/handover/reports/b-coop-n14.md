@@ -387,3 +387,25 @@ PRIORITY #1 CHECK: seat continues existing work — SEAT 4 → SEAT 5 handover a
   step 0 taps only a HELD card's «Tiếp ▸»; a plain result card over a dialog with its catcher is not tapped) — unproven; if it recurs, dump at the
   hang: #kxcatch hidden/z/__close/__card, #rtoast classes + opacity, body kdlg-on, then a real mouse click on an option.
 - Seat 5 now IDLE, on call for B-RV-20 fixes on coop-queued-paint-c1d.
+
+### SEAT 5 — TICKET T5 «after rejoin: the same world» (03/12 ~22:30Z)
+PRIORITY #1 CHECK: T5 from b-rv-20.md REVIEW 2 | main a98f9b96 | review/* cqp-a98 (READY), coop-emo-seat (landed, emo group host-only), lb1-ccg (S.court gen, other family) | claims this seat.
+- LIVE a98f9b96, deployed Worker, 5 runs (3 plain + 2 COOP_EMOTRACE): 143/0, 142/1, 142/1, 142/1, 143/0 — the FAIL rows are «after week 2/3: the same
+  world», always the HOST ahead: R#n.emoH two causes from a host visitor-card act («Tiếp đón nồng hậu» / «Tiếp rồi đem chuyện đi kể…»), base = merged C.
+  → LIVE FAULT (one-world family). The «after rejoin» row itself: 0/5 on LIVE.
+- Root cause (hlog in wdiff.txt): jcoophl relays host world writes only on a trigger list (faces, net, house, ask, week); a host act / NPC tick
+  with no trigger stayed on the host until the next merge.
+- Fix branch **review/coop-rejoin-world-a98** (stacked on cqp-a98 6af3f027; shares the BAL.coopTm line):
+  r2 3afb6e99 = host render books one check (soon "step", never pushes a pending timer back) + host check BEAT BAL.coopTm.hlBeatMs 2500
+  (check sends only what changed, ~10 ms); r3 **669d07f0** = lazy servant origin/look (j29 servMeta) + lazy clan (j10 clanOf) from a fixed
+  hash of the person (wdHash), not pick() — r2 runs showed the GUEST ahead after rejoin (R#1.staff.#s22.org/.imp, a card now painted on the guest
+  read the servant first). Scan: the other `x.f=x.f||pick(` lazies (j53 ktInit kid, jcmaid maid) are her own people, not world.
+- e2e (deployed Worker; logs /home/user/wt/t5/*, container-local):
+  | tree | runs | «same world» FAIL rows | other |
+  | LIVE a98f9b96 | 5 | 3 (host ahead, emoH) | — |
+  | r1 (render only, on a98) | 5 | 1 (host ahead) | 1 host hang = queued-paint (a98 has no cqp), 1 «buổi 0:3» |
+  | r2 3afb6e99 | 6 | 3 «after rejoin» (guest ahead: staff org/imp ×1, S.fidUsed maid faces ×1, spc.rel:me ×1) | — |
+  | **r3 669d07f0** | 6 | **1** (R#3.spc.rel:me number −0.233/−0.323) | 1 guest stall on the «Chương 2 khép lại» stage card (kstg, ✕ only; bot does not close it = harness), 1 CORS image console error (infra) |
+- coop-emo-seat 25/25 (r1). queued-paint.js 9/9 (r3).
+- OPEN / follow-ups: (a) spc.rel:me number drift (1/6 r3, 1/6 r2) — a viewer-relative number; family not traced yet; (b) S.fidUsed maid face
+  reserve lost at rejoin (1/6 r2, existing rsvSend path); (c) coop-clear bot vs the kstg chapter-end stage card (seen r3 guest + seat-5 fix1 host).
