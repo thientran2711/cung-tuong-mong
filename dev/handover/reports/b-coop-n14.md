@@ -376,3 +376,14 @@ PRIORITY #1 CHECK: seat continues existing work — SEAT 4 → SEAT 5 handover a
 - Variant B (#kxcatch over card options): WIP probe **review/coop-kxcatch-b** (dev/test/kxcatch-dead.js, seeded fuzz of result card / hold / tap /
   dialog open-close, invariant «catcher shown ⇒ its card seen + close set; never over open dialog options»). Found only the kmUp fade-in transient
   (catcher over a card at opacity 0 for < 700 ms, normal). No stuck catcher reproduced; dialog coverage still thin (onDlg 1). OPEN.
+- **Variant B = NOT REPRODUCED** (time-box 45 min, Foreman B 18:11Z). Probe review/coop-kxcatch-b d6918093 `node dev/test/kxcatch-dead.js [runs] [steps]`
+  (KXDBG=1 = per-step trace): boots a life, closes scenes (.kscn tap) + hides #kmrew, then a seeded mix of resultShow (real RKEY change) / held card
+  (RF.held + kres-hold/front) / pointerup on #kxcatch / Q.push+showModal({t,h,opts}) / Q.shift+showModal / waits 0 ms · 1 frame · 120 · 450 ms;
+  check after 2 frames, a candidate re-checked after 700 ms (kmUp fade-in starts at opacity 0). Runs 30×30, 40×40, 20×30: PASS, 0 stuck.
+  Dialog coverage stays thin (a held card defers the next card by design: RF.wantModal) — honest limit of the probe.
+  Code read (jk4 KIT 32.10): every path that hides the catcher also nulls __close together (kitCatchOff, the card-gone MutationObserver, shut's 400 ms
+  timer), and both kitCatchOn callers pass a close → no path leaves a SHOWN catcher with __close null. Worst real case = ONE swallowed tap
+  (shut closes the card), not a dead screen. So P4's «#kxcatch on top of the options, bot never pressed» is most likely the bot (lib/coop-clear
+  step 0 taps only a HELD card's «Tiếp ▸»; a plain result card over a dialog with its catcher is not tapped) — unproven; if it recurs, dump at the
+  hang: #kxcatch hidden/z/__close/__card, #rtoast classes + opacity, body kdlg-on, then a real mouse click on an option.
+- Seat 5 now IDLE, on call for B-RV-20 fixes on coop-queued-paint-c1d.
