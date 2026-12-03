@@ -619,6 +619,7 @@ function kitDpFit(){try{const o=kitDpOn();if(!o||!o.d.classList.contains("kdper"
  if(!narrow){const cap=Math.min(innerHeight-32,720),lo=Math.min(innerHeight-32,KIT_DP_MINH);const h0=d.style.height;d.style.height="auto";
   const nat=kitDpNat(d,mb,col);const h=Math.round(Math.max(lo,Math.min(cap,nat)));d.style.height=h+"px";
   if(h0!==h+"px"){d.__kdpN=(d.__kdpN||0)+1;if(d.__kdpN<4)requestAnimationFrame(kitDpFit)}}
+ kitDpPicLadder(d,mb);
  if(wait){L.forEach(x=>{if(!x.b)x.f.style.visibility="hidden"});return}/* review r1: a figure not yet measured (kitFigBody, CORS read of a CDN picture) is hidden, never shown at its raw picture size */ /* (stage-fig-size) the dialog takes its content height even while a figure is still loading */
  /* KIT 48 (owner 11/15): the name + rank (kitNameRank chip) sit ABOVE the people, at the top of the column; KIT 32.7b (owner 11/15): every
     person FILLS the column from just under the chips down to the column bottom — the painted top (hair, crown, hat) under the chips, the feet
@@ -688,6 +689,14 @@ window.kitDpApply=kitDpApply;window.kitDpFit=kitDpFit;
    - EVERY event with a person gets the landscape banner: its own event picture, else the picture of its kind — "j24:<title>" (Có người đến,
      Thái hậu triệu, Hoàng thượng đến, Kẻ hầu xin, Một ánh mắt, Việc của kẻ hầu) or the week-book meaning table (KBK_EVRE, j87) read from
      the title + text; a dialog about herself alone (who = Ta) gets a banner only when that table finds a real meaning. */
+/* K-PIC-LADDER (KIT §56.6c) in the person-dialog fit pass (kdper: the Nội vụ phủ shop, every person event with a banner): the head picture (.kdlgart.kdpban)
+   takes the kit ladder (kitPicLadder: strip → floor) while the dialog body still scrolls, and goes OUT when even the floor leaves the BODY scrolling (the long shop
+   list); an option list alone scrolling keeps the floor (56.6). Re-measured from the full banner on every pass (idempotent, no flicker: one synchronous pass). */
+function kitDpPicLadder(d,mb){try{const ban=mb.querySelector(":scope > .kdlgart.kdpban"),bx=ban&&ban.querySelector(":scope > .ksart");if(!ban||!bx)return;
+ ban.style.removeProperty("display");["flex","min-height","max-height","height"].forEach(k=>bx.style.removeProperty(k));delete d.dataset.picc;delete d.dataset.evfit;delete ban.dataset.pstep;
+ const o=mb.querySelector(":scope > .opts"),body=()=>mb.scrollHeight>mb.clientHeight+2,list=()=>!!o&&o.scrollHeight>o.clientHeight+2;if(!body()&&!list())return;
+ const floor=(typeof KIT_SIZE==="object"&&KIT_SIZE.v3&&KIT_SIZE.v3.evMin&&KIT_SIZE.v3.evMin.fig)||56;
+ kitPicLadder(d,ban,()=>body()||list(),kitPicSteps(bx,floor),{box:bx,imp:1,out:body()})}catch(e){console.error("kitDpPicLadder",e)}}
 var KIT_DP_MINH=300;
 /* KIT 32.2 cap + crop (review/stage-fig-size): figure column ≤ pct of the dialog and ≤ max px; crop: knee line (share of the painted
    height that must fit the column width), minH (people shorter than this share of the screen height are drawn bigger and cut at the
