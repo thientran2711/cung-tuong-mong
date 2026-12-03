@@ -133,7 +133,7 @@ function agLzHas(id){const Q=AGD.lz;return !!(Q&&Q.ids[id]&&Q.key===wk()+"-"+agD
 function agLzGo(){const Q=AGD.lz;if(!Q||!Q.L.length)return;if(window.__agAll){while(AGD.lz&&AGD.lz.L.length)agLzRun();return}agLater("lz",agLzRun,{slice:1})}
 function agLzRun(){const Q=AGD.lz;if(!Q)return;if(Q.w!==S||!agDOn()){AGD.lz=null;return}const D=agDz();if(Q.key!==wk()+"-"+agDayB()||D.d!==wk()){AGD.lz=null;return}
  const t0=performance.now(),B=BAL.ag.perf.slice;const done=[];
- while(Q.L.length){if(done.length&&performance.now()-t0>=B)break;const [p,id,kind,b,intent,rp]=Q.L.shift();delete Q.ids[id];try{
+ while(Q.L.length){if(done.length&&!window.__agAll&&performance.now()-t0>=B)break;/* __agAll (tests, one sync run): ONE batch, so where the repaint + agTickX fall never depends on the CPU (B-SEED3-TQ-DRIFT) */const [p,id,kind,b,intent,rp]=Q.L.shift();delete Q.ids[id];try{
   /* scope "far": a far staff member picks again only with a cause (touch / need / new / done / urge), at most redecideCap per buổi; else her duty row */
   if(rp&&agRdcFar(p)){const prev=D.P[id]&&D.P[id][b-1];const c=agRdcCause(p,id,prev,"",rp===2?{[id]:1}:{});if(!c||agRdcN>=BAL.ag.day.redecideCap){agRdcKeep(p,id,b,c,kind);done.push(id);continue}agRdcN++;agRdcMark("far:"+c)}
   if(intent||!D.I||!D.I[id])agIntent(p,id);agDrawPerson(p,id,b,kind,b);done.push(id)}catch(e){agdErr("lz",e)}}
