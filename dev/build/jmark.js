@@ -227,7 +227,7 @@ try{new MutationObserver(ms=>{if(ms.every(m=>m.target.closest&&m.target.closest(
  100%{transform:translateY(-11px) scale(.98,1.03)}}
 `;document.head.appendChild(st)})();
 /* ---------- markers are items: promotion gives the new rank's marker; the rank chest shows it ---------- */
-let kmmLast=null;
+let kmmLast=null;try{if(typeof lifeStore==="function")lifeStore("kmmLast the last marked result",()=>{kmmLast=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function kmmCheck(){try{if(!S||S.dead)return;const r=kmmRankNow();if(r==null)return;const had=Array.isArray(S.meMarks)?S.meMarks.slice():null;kmmOwned();
  if(had&&!had.includes(r)){kmmLast=r;if(S.meMark!=null&&S.meMark<r)S.meMark=null}}catch(e){}}
 (function(){if(typeof render!=="function")return;const r0=render;render=function(){kmmCheck();return r0.apply(this,arguments)}})();

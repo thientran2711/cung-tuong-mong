@@ -132,7 +132,24 @@ function kg82Close(silent){KG82.inHand=null;KG82.skin={id:"",name:"",pal:"son"};
  const d=kg82El();if(!d)return;const ov=$("ov");d.remove();[...ov.children].forEach(c=>{if(c.dataset.kg82h!=null){c.hidden=c.dataset.kg82h==="1";delete c.dataset.kg82h}});
  if(typeof mgDone==="undefined"||mgDone)ov.hidden=true}
 const kg82Box=()=>document.getElementById("kg82box");
-function kg82ShowRes(html){kgPay();KG82.backPre=null;{const st=KG82.run&&KG82.run.stop;KG82.run=null;KG82.peek=()=>null;KG82.phase="result";if(st)try{st()}catch(e){console.error(e)}}/* kg82-phase (F ROOT #2, ★ play-stopper): THE ONE end state of every board — any result / next-round screen = phase «result» + the live run stopped, set HERE so no caller can forget (jexam «Môn kế tiếp», jmgcal «Hồi kế tiếp», jroute «Đã hiểu» left «play») */{const y=KG82.why;KG82.why=null;if(y){const r=kg82Rows([["Vì sao",y,"n"]]),i=html.indexOf('<div class="kg82act">');html=i<0?html+r:html.slice(0,i)+r+html.slice(i)}}/* KIT §13.7.2: the engine says WHY this mark (KG82.why), one kit row «Vì sao» above the button */{const n=KG82.idNote;KG82.idNote=null;if(n&&typeof mgIdRow==="function")html=mgIdRow(n)+html}/* cal-p2c: the identity row on top of the result (kit rows, jmgid) */{const d=kg82El();if(d){d.classList.remove("kg-run");d.classList.add("kg-idle")}}const bx=kg82Box(),res=$("kg82box-res");if(res){bx.innerHTML="";bx.hidden=true;res.innerHTML=html;res.hidden=false}else bx.innerHTML=html}
+function kg82ShowRes(html){kgPay();KG82.backPre=null;{const st=KG82.run&&KG82.run.stop;KG82.run=null;KG82.peek=()=>null;KG82.phase="result";if(st)try{st()}catch(e){console.error(e)}}/* kg82-phase (F ROOT #2, ★ play-stopper): THE ONE end state of every board — any result / next-round screen = phase «result» + the live run stopped, set HERE so no caller can forget (jexam «Môn kế tiếp», jmgcal «Hồi kế tiếp», jroute «Đã hiểu» left «play») */{const y=KG82.why;KG82.why=null;if(y){const r=kg82Rows([["Vì sao",y,"n"]]),i=html.indexOf('<div class="kg82act">');html=i<0?html+r:html.slice(0,i)+r+html.slice(i)}}/* KIT §13.7.2: the engine says WHY this mark (KG82.why), one kit row «Vì sao» above the button */{const n=KG82.idNote;KG82.idNote=null;if(n&&typeof mgIdRow==="function")html=mgIdRow(n)+html}/* cal-p2c: the identity row on top of the result (kit rows, jmgid) */{const d=kg82El();if(d){d.classList.remove("kg-run");d.classList.add("kg-idle")}}const bx=kg82Box(),res=$("kg82box-res");if(res){bx.innerHTML="";bx.hidden=true;res.innerHTML=html;res.hidden=false}else bx.innerHTML=html;kg82ResFit()}
+/* KIT §84.0b ONE FRAME LAYOUT for the mini-game RESULT (owner OD 01/12 ~22:00Z (5) + law 10; Foreman B unit 2, keeper 17 shape B):
+   on the wide screen (kv2) a result showed the playing frame (screen width) with the subject plate (.kgfig) at 30 % and a short info list over an empty band.
+   While a result is on screen (#kg82:has(.kgres:not([hidden])), CSS only, so every engine that hides the result undoes it): the plate column = kitFigColW(body)
+   (the ONE kit ratio, §84.0), its figure body never under KIT_SIZE.fig.M.h (the result kit size); the frame takes the smallest kit frame S/M/L/XL (KIT_SIZE.frame
+   widths) whose info fits without scrolling (law 10: frame → layout → size). Playing / intro screens and the Fold (plate hidden) are unchanged. */
+function kg82ResFit(){try{if(typeof KIT_SIZE!=="object"||typeof kitFigColW!=="function"||kitSzMode()!=="kv2")return;const mg=document.getElementById("kg82"),res=$("kg82box-res");if(!mg||!res||res.hidden)return;
+ const go=()=>{try{if(!mg.isConnected||res.hidden)return;const fig=mg.querySelector(".kgbody.kgfig-on>.kgfig"),im=fig&&fig.querySelector("img.kesimg"),Mh=KIT_SIZE.fig.M.h;
+  if(fig&&im){const b=typeof kitFigBody==="function"?kitFigBody(im.getAttribute("src"),()=>requestAnimationFrame(go)):null;if(!b)return;
+   const body=()=>im.getBoundingClientRect().height*Math.max(.05,b.b-kitFigTop(b));let bd=body();
+   if(bd>0&&bd<Mh-.5){const h=fig.getBoundingClientRect().height;mg.style.setProperty("--kgfh",Math.ceil(h*Mh/bd)+"px");bd=body()}
+   mg.style.setProperty("--kgfw",kitFigColW(Math.max(bd,Mh))+"px")}
+  const F=KIT_SIZE.frame,inf=mg.querySelector(".kginfo");let pick="XL";
+  for(const k of ["S","M","L","XL"]){mg.style.setProperty("--kgrw",F[k].w.kv2+"px");const iw=inf?inf.clientWidth:999;
+   if(iw>=KIT_SIZE.infoMin&&mg.scrollHeight<=mg.clientHeight+1&&(!inf||inf.scrollHeight<=inf.clientHeight+1)){pick=k;break}}
+  mg.style.setProperty("--kgrw",F[pick].w.kv2+"px");mg.dataset.kgres=pick}catch(e){console.error("kg82ResFit",e)}};
+ requestAnimationFrame(()=>requestAnimationFrame(go))}catch(e){console.error("kg82ResFit",e)}}
+window.kg82ResFit=kg82ResFit;
 
 /* ---------- canvas helper ---------- */
 /* N10 K-BOARD-FIT (B-KIT-IPAD, MAIN 211 order 30/11 ~02:52Z, laws 10 + 11 + 12): the board used a fixed height cap min(W × ratio, hMax, 0.56 × screen) — ≈459 px on iPad
@@ -165,7 +182,8 @@ function kg82Canvas(box,hRatio,hMax,hMin){const W=Math.max(240,Math.floor(box.cl
 #ov:has(> #kg82){padding-top:var(--kg82top,12px)!important}
 #ov:has(> #kg82)>#kg82{max-height:calc(100dvh - var(--kg82top,12px) - ${KG82_FIT.gap}px)!important}
 :where(.kv2) #ov>#kg82.mg.kg82{max-width:calc(100% - ${2*KG82_FIT.gap}px)!important}
-:where(.kv2) #kg82 .kgbody.kgpic-on{grid-template-columns:minmax(150px,min(36%,${KG82_FIT.picMax}px)) minmax(0,1fr)!important}`;document.head.appendChild(st)})();
+:where(.kv2) #kg82 .kgbody.kgpic-on{grid-template-columns:minmax(150px,min(36%,${KG82_FIT.picMax}px)) minmax(0,1fr)!important}
+/* KIT §84.0b: the result frame (kg82ResFit) */:where(.kv2) #ov>#kg82.mg.kg82:has(.kgres:not([hidden])){width:var(--kgrw,560px)!important}:where(.kv2) #kg82:has(.kgres:not([hidden])) .kgbody.kgfig-on{grid-template-columns:var(--kgfw,120px) minmax(0,1fr)!important}:where(.kv2) #kg82:has(.kgres:not([hidden])) .kgbody.kgfig-on>.kgfig{min-height:var(--kgfh,240px)}:where(.kv2) #kg82:has(.kgres:not([hidden])) .kgbody.kgfig-on>.kginfo{align-self:center}/* keeper 17: a short result sits centred beside the M figure, no blank band at the top */`;document.head.appendChild(st)})();
 const KG82_SILK={};
 function kg82Silk(g,W,H,a,b){const key=[W,H,a,b].join("|");let c=KG82_SILK[key];
  if(!c){c=document.createElement("canvas");const r=Math.min(3,window.devicePixelRatio||1);c.width=W*r;c.height=H*r;const x=c.getContext("2d");x.setTransform(r,0,0,r,0,0);kg82Silk0(x,W,H,a,b);KG82_SILK[key]=c}

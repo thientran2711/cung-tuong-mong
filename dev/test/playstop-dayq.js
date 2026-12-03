@@ -99,7 +99,7 @@ const VP=[[755,1000,2],[1180,820,2]].filter(v=>!process.env.VP||process.env.VP.s
      next:n.textContent+(n.disabled?'(dis)':''),nextOn:on(n),bk:(typeof wk==='function'?wk():S.turn)+'.'+S.buoi}});
   /* SETUP: walk to the place with the most rivals (no retinue card: S.ent set for today), tap through what the arrival brings */
   const walk=async()=>{const r=await p.evaluate(()=>{window.__walkFree=1;const W=S.where||{};let best=null,bn=0;for(const k of places().map(x=>x.k)){const n=liveRivals(true).filter(v=>W[v.id]===k).length;if(n>bn){bn=n;best=k}}
-     if(!best)return 'none';KIT_RING.min=99/* the case opens the ring itself */;try{S.ent={d:j95sDay(),ids:[],at:best}}catch(e){}goTo(best);return best+':'+bn});
+     if(!best)return 'none';BAL.kring.minRing=99/* the case opens the ring itself (RING-ALL: the arrival count is BAL.kring.minRing) */;try{S.ent={d:j95sDay(),ids:[],at:best}}catch(e){}goTo(best);return best+':'+bn});
    let quiet=0;for(let i=0;i<80&&quiet<8;i++){const t=await topOf();if(!t.Q.length){quiet++;await sleep(500)}else{quiet=0;if(!(await tapAny()))await sleep(500)}}
    /* SETUP only: arrival cards the test tapper cannot answer (two-tap hand cards «Kỳ ngộ») are cleared in the page — the case starts from an empty queue */
    if((await topOf()).Q.length){await p.evaluate(()=>{Q.length=0;const M=document.getElementById('modal');M.hidden=true;M.classList.remove('kring-held');try{render()}catch(e){}});await sleep(1500)}return r};
