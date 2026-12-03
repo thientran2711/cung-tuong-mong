@@ -1411,5 +1411,5 @@ F-ONECORE-6 RANKS/BANDS → BAL.tbl | review/f-onecore-6 | session_01UV1SzjD6Tgz
 E2-END-REVEAL-2 session_01DgYSWmgKP4GdyDrgVbY6fm DONE RV READY c2ff7304 (archived) | RV-E2-85 session_01DgYSWpE5tneRHzP6fJqH33 (opus) | review/e2-end-reveal-2-rv-e2 | RUNNING | 03/12 09:05Z
 f-onecore-6 review | review/f-onecore-6-r3 | F-RV21 (new) | RUNNING | 03/12 09:47Z
 F-ORIGIN-NULL resume crash unknown-origin save | review/f-origin-null | session_01UV1SzjD6TgzMZv5VruEhTB (F-ONECORE-6 seat) | RUNNING | 03/12 10:15Z
-| 03/12 10:24Z | d-face-pace | D-SPY-EMPTY session_01964izFMPvkb6uLVwqppmS1 | FOREMAN D c5 | preview-vs-pace + zero-gain faces (law 3/4) |
+| 03/12 10:24Z | d-face-pace | D-FACE-PACE-2 session_01964izC8TE1GRE9i2kZWa1S | FOREMAN D c5 | preview-vs-pace + zero-gain faces (law 3/4) |
 RV-E2-85 session_01DgYSWpE5tneRHzP6fJqH33 DONE PASS review/e2-end-reveal-2-rv-e2 3c800190 (archived) | 11:28Z
