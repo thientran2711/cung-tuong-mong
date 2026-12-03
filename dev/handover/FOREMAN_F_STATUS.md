@@ -189,3 +189,4 @@ F-QC2 qc review/f-law1-rolls-rv3 127616c1 (FF of LIVE 0f13127a, --cpu 4): QUICKC
 - (03/12 18:15Z) MAIN 224: a98f9b96 now really LIVE — Pages deploy run 47165921532 failed twice on GitHub's side (artifact metadata fetch; re-run of failed job then saw 2 artifacts) → full workflow re-run succeeded; site md5 = a98f9b96 index.html. POST Fold/iPad pageerror 0/0 on a98f9b96. NOTE for every lander/MAIN: after a push, confirm the site md5 matches the pushed sha before calling POST done; if Deploy fails, re-run the WHOLE workflow (gh api -X POST …/actions/runs/<id>/rerun), not failed jobs only.
 - (03/12 18:27Z) F c2 hourly (ctx ~35 %, roll 46 %): LIVE a98f9b96 (D bundle 17). F lane empty; still no F order from MAIN 224 (asked 16:27Z). Idle.
 - (03/12 19:27Z) F c2 hourly (ctx ~37 %, roll 46 %): F lane empty, no F order yet. Idle.
+- (03/12 20:27Z) F c2 hourly (ctx ~38 %, roll 46 %): F lane empty, no F order yet. Idle.
