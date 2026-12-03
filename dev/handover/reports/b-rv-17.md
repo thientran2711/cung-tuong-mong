@@ -132,3 +132,12 @@ FAIL (2) fixed: KIT §97 (a) rewritten IN PLACE («a place change SEEN by her ke
 FAIL (1) fixed: K2 reaches the real «Tuyển chọn» card on Fold 3/3 through lib/pend-open (held = FAIL, no private retry) ✔.
 ### VERDICT: ★ RV PASS 3cd592f0 (= author sha, FF of LIVE bc4a38e4). Land waits its QC line (QC-4b).
 (REVIEW 17 carry ~01:20Z: K-CARD-KEEP restack review/kit-card-keep 7b8b7836 on LIVE bc4a38e4 — source md5 1efb2492 = cab4921a's, FF, 0 removed → RV PASS carries; land waits only the QC-4b line.)
+
+## REVIEW 18 r2 — UNION (B) review/lb1-43-union-now8-l90 ce849552 (B-UNION-2; FAIL fixes + restack on LIVE bc4a38e4)
+PRIORITY #1 CHECK: REVIEW 18 FAIL (1) F6 late-.hc race under load, (2) restack + perf on bc4a38e4 | B-UNION-2 message 00:54Z | claims B-RV-17.
+Source: FF of LIVE bc4a38e4; delta vs bc4a38e4 = 93 files +1613/−265 = the 6dcbabdd union delta (93 files +1607/−265) + the jhcring fix only. jhcring fix read: hcMark(R,key) at the 3 open sites sets R.hc + WeakMap HCM and runs the frame check AT the mark (a card already up closes the late ring at once); hcIs / hcKey read by hcGuard, #modal observer, hcAfter and the 400 ms tick (the tick no longer self-clears while a marked ring is up) → no timer window ✔ (glue only, no number, no kit part).
+| hcring-frame-close UNDER LOAD (act-art-scan Fold→iPad beside it, loadavg 3.7–5.4) | result |
+|---|---|
+| run 1 / 2 / 3 | PASS / PASS / PASS (36/36 each), armed=false Fold + iPad every run |
+(6dcbabdd under the same kind of load: 1 FAIL in 2.)
+### VERDICT: ★ RV PASS ce849552. Land waits: (a) B-UNION-2's final perf ×3 interleaved on LIVE bc4a38e4 (alone) — LIVE-shared ceilings rule; (b) keeper OK on the jhcring change (requested via Foreman B); (c) union (A) is NOT part of this (not ready). LB-1 lands only on those two lines.
