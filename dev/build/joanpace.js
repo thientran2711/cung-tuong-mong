@@ -27,22 +27,27 @@ function opUp(x,y,n){return opStep(x,y,n,"opz",BAL.oanPace)}
 function opDn(x,y,n){try{if(opOn()&&n>0&&x&&typeof x==="object"){const k=opKey(y);if(k!=null){x.agw=x.agw&&typeof x.agw==="object"?x.agw:{};x.agw[k]=opNow()[0]}}}catch(e){}return opStep(x,y,n,"opa",BAL.oanPace.ghet)}/* + stamps the day of the last fall (x.agw) for the ghét fade below */
 /* D-ROW37 (law 4: a card prints what really lands): the PREVIEW of a liking fall n (> 0) of x toward y — the same incident fold + daily cap as opDn
    (read only, no store write), then stat-pace (spSee). Returns the positive fall that lands now. */
-function opDnSee(x,y,n){try{let a=n;if(opOn()&&x&&typeof x==="object"){const k=opKey(y);if(k!=null){const [w,b]=opNow();const z=x.opa&&typeof x.opa==="object"?x.opa:{};
- const e=Array.isArray(z[k])&&z[k][0]>=w?z[k]:[w,0,b,0];const f=e[2]===b?e[3]:0;a=Math.min(Math.max(0,n-f),Math.max(0,BAL.oanPace.ghet.day-e[1]))}}
- if(!(a>0))return 0;return Math.abs(+(typeof spSee==="function"?spSee("rel",-a,x):-a))}catch(e){return n}}
+function opDnSee(x,y,n){try{return Math.abs(+spSee("rel",-n,x))}catch(e){return n}}/* D-FACE-PACE: spSee now runs the ghét step (opSee "opa") itself */
 /* EV-FACE-B-FIX-2 (law 4: a card prints what really lands): the PREVIEW of an oán rise n (> 0, after the holder's nết) of x toward y — the same
    incident fold (own = 1: an own cause, opOwn, no fold) + daily cap BAL.oanPace.day as opUp / opStep, read only (no store write). */
-function opUpSee(x,y,n,own){try{if(!opOn()||!(n>0)||!x||typeof x!=="object")return n;const k=opKey(y);if(k==null)return n;const P=BAL.oanPace;const [w,b]=opNow();
- const z=x.opz&&typeof x.opz==="object"?x.opz:{};const e=Array.isArray(z[k])&&z[k][0]>=w?z[k]:[w,0,b,0];const f=e[2]===b?e[3]:0;const s=P.band?opBand(n,P.band):n;
- return Math.min(Math.max(0,own?s:s-f),Math.max(0,P.day-e[1]))}catch(e){return n}}
+function opUpSee(x,y,n,own){try{if(!opOn()||!(n>0)||!x||typeof x!=="object")return n;return opSee(x,y,n,"opz",BAL.oanPace,own?1:0)}catch(e){return n}}/* D-FACE-PACE: the same opCalc step as opUp */
 /* OWN CAUSE (MAIN 179 ruling on TAI-MAT-KNOW × oan-pace): the bound is per CAUSE. A road that is its own cause (a spy found, a refused bribe
    told — jagknow spyLearn) runs inside opOwn: it is NOT folded into another cause of the same incident (buổi); only the daily cap holds it. */
 let OP_OWN=0;function opOwn(f){OP_OWN++;try{return f()}finally{OP_OWN--}}
+/* D-FACE-PACE (law 4, one core): THE step of the bounded rise / fall — opStep (live) and opSee / opSeeSeq (previews) all call it.
+   e = [day, landed today, buổi, folded this buổi]; s = the banded cause; own = an own cause (no incident fold) */
+function opCalc(e,s,own,P){const add=Math.max(0,own?s:s-e[3]);return Math.min(add,Math.max(0,P.day-e[1]))}
+/* the read-only entry as opStep would find it (stale day → fresh; another buổi → no fold) */
+function opEntry(x,y,st){const k=opKey(y);if(k==null)return null;const [w,b]=opNow();const z=x[st]&&typeof x[st]==="object"?x[st]:{};const e=Array.isArray(z[k])&&z[k][0]>=w?z[k].slice():[w,0,b,0];if(e[2]!==b){e[2]=b;e[3]=0}return e}
+/* preview of one or several causes in a row (each one oanAdd / affAdd fall), as opStep would land them now; returns the total that lands */
+function opSeeSeq(x,y,L,st,P,own){try{if(!opOn()||!x||typeof x!=="object")return L.reduce((a,n)=>a+(n>0?n:0),0);const e=opEntry(x,y,st);if(!e)return L.reduce((a,n)=>a+(n>0?n:0),0);let t=0;
+ for(const n of L){if(!(n>0))continue;const s=P.band?opBand(n,P.band):n;const add=opCalc(e,s,own,P);if(!own)e[3]=Math.round((e[3]+add)*100)/100;e[1]=Math.round((e[1]+add)*100)/100;t+=add}return t}catch(err){return L.reduce((a,n)=>a+(n>0?n:0),0)}}
+function opSee(x,y,n,st,P,own){return n>0?opSeeSeq(x,y,[n],st,P,own):n}
 function opStep(x,y,n,st,P){if(!opOn()||!(n>0)||!x||typeof x!=="object")return n;try{const k=opKey(y);if(k==null)return n;
  const [w,b]=opNow();const z=x[st]=x[st]&&typeof x[st]==="object"?x[st]:{};
  for(const q in z)if(!Array.isArray(z[q])||z[q][0]<w)delete z[q];
  const e=z[k]||[w,0,b,0];if(e[2]!==b){e[2]=b;e[3]=0}
- const s=P.band?opBand(n,P.band):n;let add=Math.max(0,OP_OWN?s:s-e[3]);add=Math.min(add,Math.max(0,P.day-e[1]));
+ const s=P.band?opBand(n,P.band):n;const add=opCalc(e,s,OP_OWN,P);
  if(!OP_OWN)e[3]=Math.round((e[3]+add)*100)/100;/* an own cause never raises the incident fold (e[3]): a later ordinary cause of the same buổi is not folded under it (RV-163K/L) */e[1]=Math.round((e[1]+add)*100)/100;z[k]=e;return add}catch(err){return n}}
 /* (f) the grudge heat of a toward t (danger without the trait shift) */
 function opHeat(a,t){const H=BAL.net.heat;return Math.max(oan(a,t),t===S?(+a.ghen||0)*H.ghenK:0,Math.max(0,-aff(a,t))*H.affK)}

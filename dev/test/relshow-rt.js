@@ -11,7 +11,7 @@ const GAME=process.argv[2]||path.join(__dirname,'..','index.html');
  await p.route(u=>!/^file:/.test(String(u)),r=>r.abort());await p.route(/\.(webp|png|jpg|mp3|ogg|mp4|webm)$/,r=>r.abort());
  await p.goto('file://'+path.resolve(GAME),{waitUntil:'domcontentloaded'});await p.waitForTimeout(600);await p.evaluate(()=>localStorage.clear());
  await p.reload({waitUntil:'domcontentloaded'});await p.waitForTimeout(600);await p.evaluate(()=>document.querySelector('#slots button[data-new="1"]').click());await p.waitForTimeout(1200);
- const r=await p.evaluate(()=>{const out={rows:[],miss:[],txt:[],ghen:[]};const num=s=>{const m=String(s).match(/([+-]\d+)(?: đến ([+-]\d+))?\s*$/);return m?[+m[1],m[2]?+m[2]:+m[1]]:null};
+ const r=await p.evaluate(()=>{const out={rows:[],miss:[],txt:[],ghen:[]};const num=s=>{if(/không đổi\s*$/.test(String(s)))return[0,0];/* D-FACE-PACE: a paced 0 preview reads «không đổi» */const m=String(s).match(/([+-]\d+)(?: đến ([+-]\d+))?\s*$/);return m?[+m[1],m[2]?+m[2]:+m[1]]:null};
   const L=liveRivals(true);
   for(const v of L){for(const n of [3,8,12,25]){
     // oán: snapshot, apply, restore
