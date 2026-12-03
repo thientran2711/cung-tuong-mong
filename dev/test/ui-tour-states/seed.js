@@ -1,7 +1,10 @@
 /* in-page seed of a FILLED life (runs inside the game page via page.evaluate). Uses only the game's own functions/state (no code change). */
-module.exports.rich=function(opt){opt=opt||{};
+/* B-KIT-PK-7 (law 11, every seed.rich user): a seeded life can DIE inside the seed (its random days: S.dead) — every view after it shows the death and the
+   tour coach never shows (jtut busy() = S.dead → pdlg-pic-scan «NO CARD REACHED» on iPad). A dead seed is seeded again (≤ 4 tries, as a player starts a
+   new life); the result says how often (reseeded) and still dead = dead:true for the caller to fail on. */
+module.exports.rich=function(opt){const one=function(opt){opt=opt||{};
  SLOT=3;document.getElementById('title').hidden=true;
- for(let i=0;i<80;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(!(typeof isSrv==='function'&&isSrv())&&(!opt.org||S.origin.k===opt.org))break}
+ for(let i=0;i<80;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(typeof S==='undefined'||!S||!S.origin)throw new Error('seed.rich: start() deferred the life (S not built; j52 nlBegin waits for the figures — open the frame with lib.gameFrame)');if(!(typeof isSrv==='function'&&isSrv())&&(!opt.org||S.origin.k===opt.org))break}
  Q.length=0;for(let i=0;i<3;i++){try{nextBuoi()}catch(e){}Q.length=0}
  kn();for(const v of rivals){S.met[v.id]=1;try{k61Meet(v,"gặp",3)}catch(e){}}
  S.rank=opt.rank!=null?opt.rank:5;S.maxRank=Math.max(S.maxRank||0,S.rank);if(opt.queen){for(const x of rivals)if(x!==S)x.queen=false;S.queen=true}S.age=Math.max(S.age||18,opt.age||30);S.bac=(S.bac||0)+3000;S.danh=Math.max(S.danh||0,70);
@@ -35,4 +38,5 @@ module.exports.rich=function(opt){opt=opt||{};
  for(let i=0;i<2;i++){try{monthTick()}catch(e){console.log('mt',e.message)}Q.length=0}
  try{h54PoolUp()}catch(e){}try{const s=h54Pool()[0];if(s)s.kn=1}catch(e){}try{const q=(S.qPool||[])[0];if(q)q.kn=1}catch(e){}
  Q.length=0;const m=document.getElementById('modal');if(m)m.hidden=true;document.querySelectorAll('.kroul,#kroul,#kroulw,#klife').forEach(e=>e.id==='klife'?(e.hidden=true,e.classList.remove('on')):e.remove());render();
- return {q72:q72().a.length,pets:(S.pets||[]).length,men:Object.keys(S.menMet||{}).length,org:S.origin.k,rank:S.rank,kids:S.kids.length,facs:(S.facs||[]).map(f=>f.name+':'+f.m.length)}};
+ return {q72:q72().a.length,pets:(S.pets||[]).length,men:Object.keys(S.menMet||{}).length,org:S.origin.k,rank:S.rank,kids:S.kids.length,facs:(S.facs||[]).map(f=>f.name+':'+f.m.length)}}
+ for(let k=0;;k++){const r=one(opt);if(!(S&&S.dead)||k>=3){r.reseeded=k;r.dead=!!(S&&S.dead);return r}}};
