@@ -82,7 +82,7 @@ function aaMulRange(t,f){if(!t||t===S||typeof persF!=="function")return[1,1];con
  const free=Object.keys(G).filter(g=>!T.some(x=>K.includes(x)&&gOf(x)===g));const all=Object.keys(PERS).map(fv);
  for(let k=0;k<unk.length;k++){const g=unk.every(x=>gOf(x))?free[k]:null;const vs=g?G[g].map(fv):all;lo*=Math.min(...vs);hi*=Math.max(...vs)}return[lo,hi]}
 function aaNum(base,t,f){const sg=base<0?-1:1;if(base<=0||!f)return{a:base,b:base};const [lo,hi]=aaMulRange(t,f);return{a:Math.round(base*lo),b:Math.round(base*hi)}}
-function aaSay(lab,r){const s=n=>(n>0?"+":"")+n;return r.a===r.b?`${lab} ${s(r.a)}`:`${lab} ${s(r.a)} đến ${s(r.b)}`}
+function aaSay(lab,r){const s=n=>(n>0?"+":"")+n;if(!r.a&&!r.b)return `${lab} không đổi`;/* D-FACE-PACE law 3: a paced 0 reads «không đổi» (as affTxt), never «+0» */return r.a===r.b?`${lab} ${s(r.a)}`:`${lab} ${s(r.a)} đến ${s(r.b)}`}
 /* affAdd(t,S,n): how much she likes you; oanAdd(t,S,n): her grudge */
 /* ONE set of relation words (owner 09:55Z, VANPHONG §1): the value her → you is "thiện cảm" (chip "Nàng → ta: thiện cảm"),
    yours → her "Ta → nàng: thiện cảm"; the grudge stays "oán". Cards: "thiện cảm +10", "oán ta +8". */
@@ -90,28 +90,30 @@ const KIT_REL={aff:"thiện cảm",affThem:"Nàng → ta: thiện cảm",affMe:"
 /* review/net-ghen (law 11 family): lab = the words before the number at the call site («nàng oán ngươi», «thiện cảm») — the number is ALWAYS this preview */
 /* lc34-3b-r1 (law 4 + law 11): every pv* preview prints the PACED number (jstatpace spSee: what the rise really adds now, after the nết factor),
    so a card that reads pvQuy / pvOan says the same number as the result chip — ONE place for the pace view instead of a spSee wrap per call site */
-function aaSee(k,r,t){try{const w=t&&t!==S?t:null;if(r.a)r.a=spSee(k,r.a,w);if(r.b)r.b=spSee(k,r.b,w)}catch(e){}return r}
+function aaSee(k,r,t,own){try{const w=t&&t!==S?t:null;if(r.a)r.a=spSee(k,r.a,w,own);if(r.b)r.b=spSee(k,r.b,w,own)}catch(e){}return r}
 function pvQuy(t,n,lab){if(!t&&n>0)return pvQuyAny(n,lab);return `${lab||KIT_REL.aff} ${affSg(t,S,n)}`}/* AFF-PREVIEW: the same affAdd chain as the act (trust, titles, feelings, mood, pace), range kept while her nết is not all known */
-function pvOan(t,n,lab,own){if(n<0)return lab?`${lab} ${balSg(Math.round(n))}`:`bớt oán ta ${Math.round(-n)}`/* RV-181: a FALL of oán is not paced (SP_SIGN has no oan; oanAdd applies it whole) → print it whole, not through spSee (which paces a rise: band oan [4,8,12] cut a fall > 8) */;if(!t)return pvOanAny(n,lab);const [ml,mh]=aaMulRange(t,"slight");const cap=v=>own&&typeof opUpSee==="function"?opUpSee(t,S,v,1):v;const r=aaSee("oan",{a:cap(n*ml),b:cap(n*mh)},t);r.a=Math.round(r.a);r.b=Math.max(r.a,Math.round(r.b));return aaSay(lab||KIT_REL.oan,r)}
+function pvOan(t,n,lab,own){if(n<0)return lab?`${lab} ${balSg(Math.round(n))}`:`bớt oán ta ${Math.round(-n)}`/* RV-181: a FALL of oán is not paced (SP_SIGN has no oan; oanAdd applies it whole) → print it whole, not through spSee (which paces a rise: band oan [4,8,12] cut a fall > 8) */;if(!t)return pvOanAny(n,lab);const [ml,mh]=aaMulRange(t,"slight");const r=aaSee("oan",{a:n*ml,b:n*mh},t,own)/* D-FACE-PACE: spSee runs opUp (fold + day cap, own or not) */;r.a=Math.round(r.a);r.b=Math.max(r.a,Math.round(r.b));return aaSay(lab||KIT_REL.oan,r)}
 /* EV-FACE-B-FIX-2 (RV-D-25 r2 FAIL 2, law 3 / 4: the face = what the tap gives): oanAdd paces the UNROUNDED rise n × nết (j28 persF) through spG with
    the holder's carry (x.spc «oan:me»); the preview rounded n × nết first, so with a carry the face was ±1 off the real oán (tell-face R4 / R6 flake,
    probe 21 of 140). Now the same unrounded rise is peeked (spSee), rounded once at the end, as the tap does. Every pvOan caller (whole family). own = the road runs as its OWN cause (joanpace opOwn: jagknow spyLearn) → the daily cap
    BAL.oanPace.day is peeked too (opUpSee), as opStep cuts it (a nết ×2.1 rise of 8 = 16.8 lands 16 on a fresh day). */
 /* relAdd's own oán (j9: a fall → oán ×BAL.relOan.hurt, a rise → bớt ×mend) — law 4: the BAL keys, never typed .6 / .3 */
 /* NB-b: oán over several cases (tiers / win-or-caught): L = [[chunk, chunk…] per case] — each chunk is one oanAdd (× nết slight, rounded), no target → every nết */
-function pvOanSet(t,L,lab){const [a,b]=t&&t!==S?aaMulRange(t,"slight"):aaAnyRange("slight");const s=(c,f)=>c.reduce((z,n)=>z+(n>0?Math.round(n*f):0),0);const lo=Math.max(1,Math.min(...L.map(c=>s(c,a)))),hi=Math.max(lo,...L.map(c=>s(c,b)));const r=aaSee("oan",{a:lo,b:hi},t);r.b=Math.max(r.a,r.b);return aaSay(lab||KIT_REL.oan,r)}
-/* Tát (jface): thiện cảm both ways B.rel[sev], her oán = relAdd ×hurt + B.oan[sev]; tier 1..3 is chosen in the slap game → the range over the tiers */
-function tatRelTxt(t){const B=BAL.slap,k=BAL.relOan.hurt,S3=[1,2,3];const R=S3.map(s=>B.rel[s]);return `${aaSay(KIT_REL.aff,{a:Math.max(...R),b:Math.min(...R)})}, ${pvOanSet(t,S3.map(s=>[-B.rel[s]*k,B.oan[s]||0]),"nàng oán ngươi")}`}
+function pvOanSet(t,L,lab){const [a,b]=t&&t!==S?aaMulRange(t,"slight"):aaAnyRange("slight");const w=t&&t!==S?t:null;/* D-FACE-PACE-2 (RV-D-45 1): each chunk is one oanAdd, × nết UNROUNDED (j28 persF), then the live chain chunk by chunk (spSeeRel: fold + day cap, then spG with the carry and the value moving on) */
+ const s=(c,f)=>spSeeRel("oan",c.filter(n=>n>0).map(n=>n*f),w);const V=L.map(c=>s(c,a)).concat(L.map(c=>s(c,b)));const r={a:Math.round(Math.min(...V)),b:Math.round(Math.max(...V))};return aaSay(lab||KIT_REL.oan,r)}
+/* Tát (jface): relAdd(her, t, B.rel[sev]) + oanAdd(t, her, B.oan[sev]); tier 1..3 is chosen in the slap game → the range over the tiers.
+   D-FACE-PACE-2 (RV-D-45 2): t's thiện cảm fall is the real affAdd chain (affPreview: ghét fold + day cap + stat-pace), not the raw BAL.slap.rel */
+function tatRelTxt(t){const B=BAL.slap,k=BAL.relOan.hurt,S3=[1,2,3];const R=S3.map(s=>t&&t!==S&&typeof affPreview==="function"?affPreview(t,S,B.rel[s]):B.rel[s]);return `${aaSay(KIT_REL.aff,{a:Math.max(...R),b:Math.min(...R)})}, ${pvOanSet(t,S3.map(s=>[-B.rel[s]*k,B.oan[s]||0]),"nàng oán ngươi")}`}
 function pvRel(t,n){const k=BAL.relOan;return n<0?`${pvQuy(t,n)}, ${pvOan(t,-n*k.hurt)}`:`${pvQuy(t,n)}, ${pvOan(t,-n*k.mend)}`}
 
 /* caught by the target's people (j8 caught): evA 2 + relAdd(−10) */
 (function(){if(typeof kaCaughtTxt!=="function")return;const k0=kaCaughtTxt;kaCaughtTxt=function(v,k){const r=k0.apply(this,arguments);try{return r?`${r}, ${pvRel(v,-10)}`:r}catch(e){return r}}})();
 /* consort acts: outcome texts written from the code (j8 ACT.f) with the scaled numbers for the card's target */
 (function(){const T=()=>typeof J78==="object"&&J78.cardV||null;const def=(k,fn)=>{try{const old=AOUT[k];Object.defineProperty(AOUT,k,{configurable:true,enumerable:true,get(){const t=T();return t?fn(t):old},set(v){}})}catch(e){}};
- def("spy",t=>[`chứng cứ ${balSg(BAL.eff.jtruth.evN)} nếu tìm ra, Tâm cơ ${balSg(spSee("tamco",BAL.eff.j8.spyTam))}`/* D-SPY-EMPTY */,`bị lộ: ${pvRel(t,BAL.eff.j8.f)}`/* D-BIND-FIX law 4: the miss = relAdd(a,t,BAL.eff.j8.f) in jwhy spyActF (was a typed -8) */]);
+ def("spy",t=>[`chứng cứ ${balSg(BAL.eff.jtruth.evN)} nếu tìm ra${spPart("Tâm cơ","tamco",BAL.eff.j8.spyTam,null,", ")}`/* D-SPY-EMPTY */,`bị lộ: ${pvRel(t,BAL.eff.j8.f)}`/* D-BIND-FIX law 4: the miss = relAdd(a,t,BAL.eff.j8.f) in jwhy spyActF (was a typed -8) */]);
  def("ally",t=>[`${pvRel(t,BAL.eff.j8.f_2)}, nàng bớt ghen ${BAL.rcv.prop.ghen}`,`bị lạnh nhạt: ${pvRel(t,-5)}`]);
  def("rumor",t=>[`Danh nàng ${balSg(BAL.eff.j8.rumorDanh)}`,`không ai tin: nàng nắm ${balAb(BAL.eff.j8.evF)} chứng cứ, ${pvRel(t,BAL.eff.j8.f_4)}`]);
- def("frame",t=>[`nàng mất Danh và Sủng -${BAL.eff.j8.framedSung}, Danh ${balSg(BAL.eff.j8.frameDanh)}, Tâm cơ ${balSg(spSee("tamco",BAL.eff.j8.frameTam))}`,`bị lộ: Danh ${balSg(BAL.eff.j8.frameFailDanh)}, ${sgStat(BAL.eff.j8.frameFailSung)}, ${pvRel(t,BAL.eff.j8.f_5)}, nàng nắm ${balAb(BAL.eff.j8.evF_2)} chứng cứ, bị cấm túc 2 tháng`]);})();
+ def("frame",t=>[`nàng mất Danh và Sủng -${BAL.eff.j8.framedSung}, Danh ${balSg(BAL.eff.j8.frameDanh)}${spPart("Tâm cơ","tamco",BAL.eff.j8.frameTam,null,", ")}`,`bị lộ: Danh ${balSg(BAL.eff.j8.frameFailDanh)}, ${sgStat(BAL.eff.j8.frameFailSung)}, ${pvRel(t,BAL.eff.j8.f_5)}, nàng nắm ${balAb(BAL.eff.j8.evF_2)} chứng cứ, bị cấm túc 2 tháng`]);})();
 /* Tranh sủng / Chặn ngự giá (stealWin: relAdd −15, ghen +25) */
 (function(){if(typeof stealX!=="function")return;const s0=stealX;stealX=function(v,road){const h=s0.apply(this,arguments);try{return h.replace(/kèm: (.+?) ghen \+25, thù -15/,(m,n)=>`kèm: ${n} ghen +25, ${n} ${pvRel(v,-15)}`)}catch(e){return h}}})();
 /* talk options on a consort's card: "thiện cảm ±N" / "oán ±N" are affAdd/oanAdd on her → scaled, in the new labels */
