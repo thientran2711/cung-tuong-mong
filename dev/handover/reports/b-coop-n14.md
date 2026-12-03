@@ -316,8 +316,43 @@ Deeper (NOT done, needs a ruling — co-op canonical change): ghen is a per-view
 v.pg (+ pUc/pLw/pcc) are single world scalars, so both seats still write them (the gate can still show «both moved» between merges). Full fix = add them
 to the per-viewer rows (jcoopthin ROWS, jcoophl VIEW, jcoopworld canon, NET_OWN, e2e __wFlat) — FOR FOREMAN B.
 
-### JOB 1 — co-op hang ~1/10: IN PROGRESS
-Probe = b12956e5's _e2e-hang.js hook re-applied on LIVE's coop-e2e.js (local wrangler :8799, COOP_B_BANHOA=1 COOP_B_ORIGIN=tt). So far LIVE 8 runs: 0 hangs
-(other LIVE-own rows seen: emoH/dlog/ky.got same-world 1, «#next heal» 1, fidUsed maid faces 1). Static read so far: jkpick P.away / dropAway never block a
-player's tap (pointerdown capture, no preventDefault); the bot's first() waits while body.kscn-on + a .kscn layer exist, and TAP0 0b returns 'x' with no tap
-while kitRing.cur.o.modal stays set without plaques → both are bot-side holds; need a HANGDUMP to tell game vs harness.
+### JOB 2 add-on — RV-19 ticket «guest act on the successor same week dropped» → review/coop-pace-noadd **6d278d71**
+"gen" joins NOADD (merge.js + jcoophl relay: the guest sees the successor's generation live); guest gen = host gen ≠ base → the man is merged from a fresh base
+{gen}: her act on HIM lands, the old man's rows never return, the host's numbers win a clash. merge.test (new case) ok, coop-court-gen 7/7.
+JOB 2 coop-e2e A/B (local workers: LIVE tree :8799, pace tree :8798; COOP_B_BANHOA=1 COOP_B_ORIGIN=tt):
+| build | clean 143/143 | other rows (all LIVE-own families) |
+|---|---|---|
+| LIVE 8424b65f, 19 runs (L1–L20 less L12 harness-exit) | 12 | emoH/dlog/ky.got same-world 2 (feelgroup b690c2a8 not on LIVE), «#next enabled» 1, «#next heal» 1, fidUsed maid faces 1, tl2 same-world 1, week-1 hang (variant A) 1 |
+| pace 0e38121d/6d278d71, 7 finished (P1–P7) | 4 | «#next enabled» ×2 in one run (= LIVE L10 row), week-1 hang variant B 1 (P4, below), P3 rc 2 = died early while its worker hot-reloaded my 6d278d71 edit (not counted) |
+No new row family on pace; the opg/gLw/gUc «both moved» row did not show in 26 runs on either build (rare: seat 3 saw it 1/10).
+
+### JOB 1 — co-op hang: TWO variants
+**Variant A = GAME FAULT, FIXED → review/coop-queued-paint b02d31f8** (on LIVE 8424b65f; own unit; co-op Worker unchanged)
+Repro LIVE L15: GUEST (iPad, cung nữ road) week 1 end held «endHold Q1», Q = [jsummon «Việc chủ sai»], #modal HIDDEN — no card on screen.
+Root: jptime's nextBuoi / spend wrappers run ptTick AFTER the step painted; ptTick → ptOrdTick → jsummon smShow pushes the answer card into Q and NOBODY
+paints it. Solo, jdayq's outer nextBuoi wrapper paints it (dqUi), but dqUi is OFF in a co-op room (and for bots: QC-2b's solo leftover «Việc chủ sai»
+card on lb1-ccg r1 is the same fault) → the week end waits for an empty Q for ever = both seats stuck. Deterministic single-page repro (no room needed).
+FIX: ptTick paints a card it queued while #modal is hidden (showModal; its gates — jdayq activity hold, jnf night choice, jdlgs scene — still decide when).
+Family scan (law 11, inside the test): every step wrapper (nextBuoi / spend / endTurn) whose after-step body queues a card → j92 endTurn pushDil (paints
+itself), jptime spend + nextBuoi (ptTick = the painted door) → 0 unpainted.
+| dev/test/queued-paint.js (new; real cung nữ life, real errand + ptErrFrame, co-op switch on) | LIVE 8424b65f | fix b02d31f8 |
+|---|---|---|
+| errand card the after-step tick queued is ON SCREEN | **FAIL** (Q [Việc chủ sai], #modal hidden) | ok |
+| a card already on screen stays top | **FAIL** (hidden) | ok |
+| control (nothing due → nothing opens), family scan, page errors | ok | ok |
+| total | **FAIL 4/6** | **PASS 6/6** |
+coop-e2e on b02d31f8: running at handover (Q1… under /home/user/wt/hang, container-local).
+**Variant B = OPEN (seat 3's original shape)** — P4 (pace tree, before b02d31f8; the shape seat 3 saw on LIVE): the GUEST's card «Thường tại … quở mắng»
+(jnf Q cnvScold) IS on screen with 3 option cards, body «kscn-on kbh-modal kdlg-on», guest «endHold Q1»; the bot never pressed it; HANGPROBE: the element
+ON TOP at the options is **#kxcatch** (jk4 KIT 32.10, the tap catcher of the result card #rtoast). Suspect: a catcher left over a dialog — if its __close is
+null while it is shown, shut() returns early and it never hides = it eats EVERY tap (a real play-stopper). Unproven. Next: at the hang, dump #kxcatch
+(hidden, z, __close, __card id / visibility), #rtoast classes, kdlg-on; then a real mouse click on an option.
+Also seen: L12 = harness only (all 143 rows done, the process did not exit; the probe's clear() freed both seats).
+
+### SEAT 4 → SEAT 5 HANDOVER (03/12 ~16:40Z; ctx ≈ 37 % of 1M, roll line 43 %)
+Branches (all pushed): review/coop-court-gen 9c0e92a7 (RV-19 PASS; carry PASS lb1-ccg ef2c7576; QC-2b perf pending) → review/coop-pace-noadd 6d278d71
+(stacked; RV READY sent to RV-19) · review/coop-queued-paint b02d31f8 (own unit, on LIVE; RV READY after its e2e).
+OPEN for seat 5: (1) the e2e of b02d31f8 (/home/user/wt/hang/Q*/log.txt if the container lives; else re-run: `cd coop/worker && npx wrangler dev --local
+--port 8799`, then `COOP_B_BANHOA=1 COOP_B_ORIGIN=tt node dev/test/coop-e2e.js <out> http://127.0.0.1:8799` ×5 vs LIVE) → RV READY coop-queued-paint;
+(2) variant B #kxcatch (above); (3) deeper JOB 2 per-viewer pace rows (needs a Foreman ruling, see JOB 2).
+
