@@ -55,3 +55,23 @@ GHOST («Lời mời cùng chơi» etc. in Q, #modal hidden) = NOT a softlock: R
 OPEN (not mine to claim): word-clear-wit 31/35 vs OD L2677 (first-bad 2f1eb1b7, jcover.js covWitTon) = rule conflict with MAIN 221 / Foreman D; tutorial tour flake «tour card missing id dudo step 6» ~1/32 Fold, unisolated; ob-oan own-loop migration blocked (Playwright auto-scroll puts «Vào cung ngay» under the sticky head of the Thân phận card; real player OK: «Nhận thân phận» real click starts the life on Fold + iPad, Vào cung ngay→plate→✓→scroll→Nhận thân phận 5/5 Fold; UX remark: after ✓ the card jumps to the top).
 NOT DONE: ob-oan, ob-oan-enc, ht-seeks, look-dedupe, chest-tap (own loops); temper-perception de-flake; 50 coop (wrangler, skip per Foreman).
 NEXT WORKER (queued by Foreman B c7, MAIN RULING (b), NOT STARTED): branch review/test-stale-harness — refresh stage-fig-size, dlg-fig-scan, fig-fill, kit-conform, panel-size, popup-fullbody PEND part, event-dp-scan so they reach real cards on LIVE (lib/pend-open; check it exists on main), each proven RED on a mutant and GREEN on LIVE, no self-heal; RV → RV-15 (session_01N1tNP5oUJ7ubwXR8Uwikic); report to Foreman B (session_01N1tNP2L8uvGXQ9qNqjQPxz, c7). Method that works: LIVE index.html at each commit = `git show <sha>:index.html` run with the CURRENT test; run ≤4 browsers in parallel (OOM kills at 8–12). Push: normal push only (force-push is denied in this session; make a fresh branch name instead).
+
+## SEAT 5 (B-NEWLIFE-5, 03/03/2026, START ~0 %, depth 8) — review/test-stale-harness
+PRIORITY #1 CHECK: OD (MAIN RULING (b) 02/12) | main: lib/pend-open.js did NOT exist (brief said it did) → written new | review/* none | claims B-NEWLIFE line.
+Branch review/test-stale-harness on LIVE bc4a38e4 (dev/build diff empty; only dev/test: lib/pend-open.js, 7 tests, dev/test/mutants/stale-harness/*, stale-harness-gate.sh).
+ROOT CAUSE (all 7): boot `nlNew();start()` lands on the Luân hồi card (#klife) with no world → every card hidden, 0 measured, exit 0. Plus plain fixture cards without must are dropped; LIVE person cards are now kstage (§102) / v3 (.kszfig) / kdper, old `.kpsubj.kes` only.
+FIX: lib/pend-open.js (boot via bootLife, openFn/pendOpen, shown/held/n-a classification, Cov line «COVERAGE … shown N / held M / n/a K», held or 0 shown = exit 1); each test re-aimed at the three LIVE paths + verdicts rewritten to current KIT (law 10 table KIT_SIZE.frame replaces «one frame size»; OD 25/11 tips person-less; kit rows .kr/.krel/.krd).
+BEFORE/AFTER cards reached on LIVE (Fold+iPad gate, @2):
+| test | old on LIVE | new Fold / iPad | mutant (RED) |
+|---|---|---|---|
+| stage-fig-size | 0 | 57 / 59 shown, rc0 | squash, facecut |
+| dlg-fig-scan | 0 of 58 | 57-58 / 59, rc0 | hide, empty |
+| fig-fill | 0 of 5 | 52 / 54, rc0 | chipdown, feetcut |
+| kit-conform | 1 CONFORMS / 344 MISSING | 116 / 114, rc0 | nopanel |
+| panel-size | 1 case | 74 / 77, rc0 | width |
+| popup-fullbody | 9 OK / 41 FAIL (stale rule) | 32 / 32 PEND (+B/C), rc0 | clip |
+| event-dp-scan | 25 reached, 0 columns measured | 47 / 48, rc0 | plaintc |
+Gate: `bash dev/test/stale-harness-gate.sh index.html` = 14/14 rc0 held 0 (11.5 min, 2 lanes).
+NOT FAULTS but OPEN for the keeper (not decided by me): (1) KIT §84 size S presentation «one» shows a rank-framed portrait (.k3mpor) for person cards, vs OD:L448 «small portrait NOT allowed» — tests accept S-portrait; (2) kdper figure feet sit 36-51 px above the column floor (shop/evpick, Fold) — measured, not asserted; (3) iPad choice cards without person (kstage XL) are 1164 wide vs table 860 — exempt as kstage.
+Tolerance note: __sq aspect tolerance max(2 %, 1.5 px/size) (tiny 56 px figures rounded to integer px).
+NEXT (not started): dudo-step-6 flake, de-flakes. Context ~55 % est.; tell Foreman B.
