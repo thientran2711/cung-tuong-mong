@@ -39,3 +39,7 @@ Laws: 9 (pictures through kitActKey / §59 placeholder; act areas become the kit
 Nit (keeper, not a gate): KIT_REQUESTS K-ACT-ART-KPPB «Status: BUILT (review/kit-act-art-kppb 1b071758 …)» names the r1 sha — set it to the landing sha at land.
 OVERLAP: union (B) ce849552 (LAND READY) carries the same K-ACT-ART-ALL hunks → if union lands first, KPPB needs a restack on it (I re-check by meaning: only the KPPB part may remain).
 STATE: RV gates all PASS. Verdict «★ RV PASS d836acab» is issued when keeper 27 sends RV READY for THIS sha (and QC-4b's line comes).
+
+## REVIEW 17 land line — K-CARD-KEEP review/kit-card-keep 7b8b7836 (RV-17 ★ RV PASS cab4921a, carried to 7b8b7836 on bc4a38e4)
+QC-4b line (02:15Z): QC PASS — card-pick-keep Fold+iPad PASS (LIVE FAIL 12), kpanel-reach / khost-reach / empty-modal 20 / kit-std-scan PASS; 94-q-softlock red = flaky on LIVE too (standalone branch 2/2, LIVE 1 FAIL); perf 5+5 alternating: run A longTaskMax 5129 > 5000 while LIVE 5258 in the SAME run (LIVE-shared ceiling rule), run B PASS. Head 7b8b7836 unchanged.
+### ★ LAND READY 7b8b7836 (FF of LIVE bc4a38e4).
