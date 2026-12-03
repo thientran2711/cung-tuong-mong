@@ -65,7 +65,7 @@ const FL0=B0.floor||{},drvOf=n=>/^shot:/.test(n)?'kit-focus-fig':/^ANCHOR:/.test
 const WAIVE=[];
 const shortOf=vp=>{const c={},an={};ROWS.forEach(x=>{if(x.dev!==vp||x.err||x.body==null)return;const k=kindOf(x)+'|'+vp;c[k]=(c[k]||0)+1;if(/^ANCHOR:/.test(x.name))an[x.name.slice(7)]=1});
  const out=[];for(const [k,n] of Object.entries(FL0)){if(!k.endsWith('|'+vp)||(c[k]||0)>=n)continue;
-  if(/^ring/.test(k)&&ANC[vp]&&ANC[vp].wheel!=null){if(!WAIVE.includes(k))WAIVE.push(k+' (wheel cap '+ANC[vp].wheel+', ring cards open as a list)');continue}
+  if(/^ring/.test(k)&&ANC[vp]&&ANC[vp].wheel!=null){if(!WAIVE.some(w=>w.startsWith(k+' ')))WAIVE.push(k+' (wheel cap '+ANC[vp].wheel+', ring cards open as a list)');continue}
   out.push({k,n,got:c[k]||0,drv:/^focus/.test(k)?'kit-focus-fig':/^kitStage|^size frame/.test(k)?'ksg-anchor':'kit-conform'})}
  const A=ANC[vp]&&ANC[vp].anchors||{};for(const id in A){if(!A[id].shown)out.push({anchor:id,why:'not shown in '+A[id].lives+' lives ('+String(A[id].last||'').slice(0,60)+')',drv:'ksg-anchor',err:1});else if(!an[id])out.push({anchor:id,why:'shown, 0 figures measured',drv:'ksg-anchor'})}
  if(DRIVERS.some(d=>/ksg-anchor/.test(d.f))&&!process.env.KSG_ROWS&&(!ANC[vp]||ANC[vp].err))out.push({anchor:'*',why:'anchor driver gave no result',drv:'ksg-anchor',err:1});
