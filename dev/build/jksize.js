@@ -39,6 +39,8 @@ const KIT_SIZE={
  pane:{w:{kv1:200,kv2:300},maxR:.4,gap:10},
  /* KIT 56.13 (reviewer, ROOT-55): the painted figure (robe, hem, sleeve) keeps at least this many px from the left edge of its frame / the screen: whole but never touching */
  edge:12,
+ /* KIT 32.2e K-COACH-BAND (MAIN-AUDIT-1 (C)): px between the name tag's bottom and the painted top (crown / hair) of the figure under it in the person dialog (kitPersonDlgFit) */
+ tagCrown:8,
  /* KIT §105 kitNightStrip (K-NIGHT-STRIP, owner 29/11 19:25Z): the tuần's nights as one row of equal square boxes in the night result.
     box = side px (≥ 40 so the day label + mark read on Fold), gap px, cols = boxes per row (one row of 10 fits Fold 755 + iPad 1180); narrowCols = a narrow host's {cols} (2×5 like §58) */
  nstrip:{box:40,gap:4,cols:10,narrowCols:5}};
