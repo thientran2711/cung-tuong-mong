@@ -16,5 +16,7 @@ const wrapP=(p,vp)=>{const ev=p.evaluate.bind(p);let busy=false;const shot0=p.sc
  return p};
 const L=pw.chromium.launch.bind(pw.chromium);
 pw.chromium.launch=async function(){const b=await L.apply(null,arguments);const nc=b.newContext.bind(b);
- b.newContext=async function(o){const c=await nc.apply(null,arguments);const vp=o&&o.viewport?o.viewport.width+'x'+o.viewport.height:'?';const np=c.newPage.bind(c);if(process.env.KSG_MUT_CSS)await c.addInitScript(css=>{const f=()=>{if(!document.head)return setTimeout(f,20);const st=document.createElement('style');st.id='ksg-mutant';st.textContent=css;document.head.appendChild(st)};f()},process.env.KSG_MUT_CSS);/* KSG_MUTANT: a typed figure size, the guard must go RED */
+ b.newContext=async function(o){const c=await nc.apply(null,arguments);const vp=o&&o.viewport?o.viewport.width+'x'+o.viewport.height:'?';const np=c.newPage.bind(c);/* ONE life on every build (unit vs LIVE): Math.random seeded (KSG_SEED, default 7) so the same cards / people / frames open; a unit that changes what opens shows as a new row, never a coin toss */
+  await c.addInitScript(sd=>{let a=sd>>>0;Math.random=function(){a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},+(process.env.KSG_SEED||7));
+  if(process.env.KSG_MUT_CSS)await c.addInitScript(css=>{const f=()=>{if(!document.head)return setTimeout(f,20);const st=document.createElement('style');st.id='ksg-mutant';st.textContent=css;document.head.appendChild(st)};f()},process.env.KSG_MUT_CSS);/* KSG_MUTANT: a typed figure size, the guard must go RED */
   c.newPage=async function(){return wrapP(await np.apply(null,arguments),vp)};return c};return b};

@@ -45,15 +45,15 @@ const run1=(vp,D)=>new Promise(res=>{const tag=path.basename(D.f,'.js')+'-'+vp;c
 /* one device per process, devices side by side (a size measure does not race: every read waits for its own frame to settle) */
 (async()=>{if(!process.env.KSG_ROWS)await Promise.all(VPS.map(async vp=>{for(const D of DRIVERS)await run1(vp,D)}));
 /* ---- judge ---- */
-const kindOf=x=>{const f=x.frame||'';if(/\bkstage\b/.test(f))return'kitStage (.kstage)';if(/\bkszlive\b/.test(f))return'size frame live (.kszlive)';if(/\bksz3\b/.test(f))return'size frame v3 (.ksz3)';if(/\bkszf\b/.test(f))return'size frame (.kszf)';
- if(/\bkpdlg\b/.test(f))return'person dialog (.kpdlg)';if(/kfoc/.test(f))return'focus (kitFocus)';if(/kring/.test(f))return'ring (kitRing)';return(f.split('.').slice(0,3).join('.')||x.id||'?')};
+const kindOf=x=>{const f=x.frame||'';if(/\bkstage\b/.test(f))return'kitStage (.kstage)';if(/\b(kszlive|ksz3|kszf)\b/.test(f))return'size frame (.kszf)';
+ if(/\bkpdlg\b/.test(f))return'person dialog (.kpdlg)';if(/\bkesdlg\b/.test(f))return'event stage (.kesdlg)';if(/kfoc/.test(f))return'focus (kitFocus)';if(/kring/.test(f))return'ring (kitRing)';return(f.split('.').slice(0,3).join('.')||x.id||'?')};
 const tierOf=x=>{if(/\bkstage\b|kfoc/.test(x.frame||''))return'';return x.tier||''};
 const J=[],UNM=[];
 for(const x of ROWS){if(x.err||x.body==null){UNM.push(x);continue}/* a picture that never loaded (20 s) / a measure error: listed, never judged, never hidden */const k=kindOf(x),t=tierOf(x);const e=t&&x.exp!=null?x.exp:null;let v,cause;
  if(!t){v='FAIL';cause='no KIT_SIZE tier'}else{const d=x.body-e;if(Math.abs(d)<=TOL){v='PASS';cause=''}else{v='FAIL';cause=d<0?'shrunk':'grown'}}
  J.push(Object.assign({},x,{kind:k,tierJ:t,expJ:e,v,cause,kidTier:t?(x.frameSz||x.ksz||''):''}))}
 /* same frame, same scale: every person of one opened frame (dev + case + seq) — body / kid factor must agree within TOL */
-const SAME=[];{const g={};J.forEach(x=>{const k=x.dev+'|'+x.name+'|'+x.seq;(g[k]=g[k]||[]).push(x)});
+const SAME=[];{const g={};J.forEach(x=>{const k=x.dev+'|'+x.name+'|'+x.seq+'|'+x.frame+'|'+(x.id||'');/* one opened frame element (a layer behind it is another frame) */(g[k]=g[k]||[]).push(x)});
  for(const k in g){const L=g[k];if(L.length<2||/^ring/.test(L[0].kind))continue;/* the people ring draws its people by ring depth (perspective, KIT §ring): listed in the table, never a «two scales» row */const n=L.map(x=>x.body/(x.kid||1));const d=Math.max(...n)-Math.min(...n);if(d>TOL)SAME.push({dev:L[0].dev,name:L[0].name,kind:L[0].kind,n:L.length,spread:Math.round(d*10)/10,who:L.map(x=>x.src+' '+x.body).join(' · ')})}}
 /* groups */
 const bk=x=>x.v==='FAIL'&&x.tierJ?'@'+Math.round(x.body/(x.kid||1)/5)*5:'';/* a FAIL group is keyed by its normalised body in 5 px steps: the same fault stays the same key, a NEW typed size makes a new key */

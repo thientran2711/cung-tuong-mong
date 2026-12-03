@@ -24,7 +24,7 @@ const MEASURE=async a=>{const vis=e=>{if(!e)return false;const r=e.getBoundingCl
   const top=v?(typeof kitFigTop==='function'?kitFigTop(v):v.t):null;const body=v?r.height*(v.b-top):null;
   const cont=[];let n=im.parentElement;for(let i=0;i<4&&n&&n!==dlg;i++){cont.push((n.className&&typeof n.className==='string'?n.className.trim().split(/\s+/).slice(0,2).join('.'):n.tagName.toLowerCase()));n=n.parentElement}
   const clip=(()=>{let c=im.parentElement;while(c&&c!==dlg){const cs=getComputedStyle(c);if(cs.overflow!=='visible'||cs.overflowY!=='visible'){const q=c.getBoundingClientRect();if(q.bottom<r.bottom-2||q.top>r.top+2)return 1}c=c.parentElement}return 0})();
-  rows.push({name:a.name,seq:a.seq,frame:dlg?String(dlg.className||dlg.id).trim().split(/\s+/).filter(c=>/^(dlg|kpanel|ksz3|kszf|kszlive|kstage|kpdlg|kring|kfocus|kpid|kevent)/.test(c)||1).slice(0,4).join('.'):'',
+  rows.push({name:a.name,seq:a.seq,frame:dlg?String(dlg.className||dlg.id).trim().split(/\s+/).filter(c=>/^(dlg|kpanel|ksz3|kszf|kszlive|kstage|kpdlg|kring|kfocus|kpid|kevent)/.test(c)||1).slice(0,10).join('.'):'',
    id:dlg&&dlg.id||'',ksz,lay,pres,tier,exp:T?Math.round(T.h*kid*10)/10:null,body:body==null?null:Math.round(body*10)/10,boxH:Math.round(r.height),age,kid:Math.round(kid*1000)/1000,
    src:s.split('/').pop().split('?')[0],cont:cont.join('<'),clip,top:Math.round(r.top),left:Math.round(r.left),
    inl:(im.getAttribute('style')||'').slice(0,80),slotInl:(im.parentElement&&im.parentElement.getAttribute('style')||'').slice(0,80)})}
