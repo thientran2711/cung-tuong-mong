@@ -934,3 +934,30 @@ Coverage (figures per kind × device, LIVE floor): event stage (.kesdlg)|755x100
 | size frame (.kszf) | 755x1000 | NL3 | NL | 206 | 61.8 (1) | FAIL shrunk (LIVE baseline) | PEND:vlout |
 | size frame (.kszf) | 755x1000 | XL3 | XL | 393 | 117.9 (7) | FAIL shrunk (LIVE baseline) | PEND:tsmend, PEND:tsgiftpick, PEND:vnight, PEND:selxD, SRV:night1, SRV:plantpick +1 |
 
+
+### KEEPER 28 — guard r2 + per-unit SIZE on LIVE c1d9d1bd (03/12 ~17:05Z)
+**GUARD READY r2 6a7b9bab** on NEW branch `review/kit-size-guard-r2` (FF of LIVE c1d9d1bd). The auto-mode classifier refused the force-push, so `review/kit-size-guard` still holds r1 (7513bf73/8b57a2fb): use r2.
+RV-19 REVIEW 4 points:
+1. Flaky RED: the measure keeps only figures whose head (or middle) the player sees (elementFromPoint inside the same frame). Card checks never read a focus room (mode 'frame'). Focus = its own driver's shots only.
+2. Tier-less kinds frozen WITH a value: kitStage / focus / ring / event stage = LIVE band per kind × device ±6 % (the noise over 9 LIVE runs ≤ 5 %). Size-frame faults = kind|device|tier|frame size|cause with value ±2 px. Two-scale = max LIVE spread per kind × device ±2.
+3. Coverage floor per kind × device (what every LIVE run reached). The guard carries unit 81's kit-conform.js + lib/pend-open.js as IDENTICAL blobs (clean merge with 81), so LIVE cards really open: main-life PEND 52–54 shown. Focus driver fixed AT THE GUARD (preload, driver unchanged): it read the room-stage token before layout (top 901 px, off screen) and printed «ok» having tested nothing. Now reduced motion + wait until the stage figure stands on screen. Seeded Math.random (KSG_SEED 7).
+4. 5 px buckets removed. A new case at a frozen value is a WATCH line (the same kit fault), listed, not failed. A case-set ceiling would be flaky: coverage per run varies (ring 47–103, size frame 0–8).
+Proof on LIVE c1d9d1bd: baseline = 9 seeded runs. Fresh runs v5 / v6 / v7 PASS. v4 found a 22 px stage two-scale spread (Thái hậu 644 / consort 666, also seen on 8424b65f), now frozen. Mutants: M1 (.kszfs img 150 px) RED · M2 (focus / stage / ring img 150 px) RED (focus 535→144, ring →64–138) · ring-only RED.
+
+| unit | sha | verdict | rows |
+|---|---|---|---|
+| 85 MG-GUIDE + END-REVEAL inert (lb1-105) | dc42a23dfff | **SIZE OK** (×2 runs) | no new size fault |
+| 84 K-VEIL-KEEP r3 (lb1-100) | 371c010c9a6 | **SIZE OK** | no new size fault |
+| 80 K-CARD-KEEP r2 (lb1-101) | b861436b240 | **SIZE OK** (size only; the one-core G6b fault is PK-9's) | no new size fault |
+| 83 coop + PDLG-PIC r3 + COACH-BAND (lb1-104) | 8d806d7a750 | **SIZE OK** | no new size fault |
+| 81 END-FIT r5 + PIC-LADDER + JOB 7 (lb1-103) | b416b3ab0ab | **SIZE FAIL** | L/XL figures GROW: Fold L 629.5 / XL 612.7, iPad L 453.6–470.4 / XL 442.1–453.6 vs KIT_SIZE L3 351 / XL3 393 (night1, vnight, selxD, j7c, tsmend, pmLad). 81 = the carrier of the growth. |
+| 82 union B + KPPB r6 (lb1-102) | 888c9b94cc6 | **SIZE FAIL** | (a) kitStage figures shrink to ~38 px on both devices (ch2, ksp, night2, giu, trungcuu… vs LIVE 505–669): NEW, large. (b) Same L/XL growth as 81 (601–630 Fold / 442–470 iPad). (c) Coverage: ring on Fold 0 < floor 51 (the ring cards no longer open as a ring). |
+| train-4 81+85+83 (lb1-train-4) | 9a027a069e7 | **SIZE FAIL** | = 81's L/XL growth (Fold L 629.5 / XL 612.7, iPad 442–454) |
+
+Note on 81/82 growth: this is KIT 56.17 «L/XL figure fills the frame» working again (LIVE breaks it with the '100%' cap bug → 117.9). By L2985 it is a fault (not the KIT_SIZE tier, not one size per tier). The canon question to MAIN stands: keep fill (then ONE fill number per tier per device goes into KIT_SIZE) or drop it.
+Full tables: /home/user/wt/k28/out/z-*/kit-size-guard.md (scratch; rerun: `KSG_BUILD=<wt>/dev/build node dev/test/kit-size-guard.js <url> <out>` from review/kit-size-guard-r2).
+
+### KEEPER 28 HANDOVER (context ~42 % of 1M, START_CTX ~4 % → roll at 44 %)
+State: guard r2 6a7b9bab ready for RV-19 re-review. SIZE OK 85 / 84 / 80 / 83. SIZE FAIL 81 / 82 / train-4 (rows above). MAIN canon question open (KIT 56.17 fill vs L2985; stage / focus / ring have no KIT_SIZE tier).
+Next for KEEPER 29: (1) answer RV-19 on r2. (2) Re-sign 81 / 82 / train-4 when LB-1 sends new shas, or when MAIN rules on fill. (3) The LIVE kit fault ticket (jksize kszFeetFit parses max-height '100%' as 100 px → XL figures 117.9) for the kit line after the MAIN ruling. (4) Keeper backlog r29 (SRV ksp/night2/pmLad, look-family ✕, press-keep, T7 kring gate, kppv card scroll iPad). (5) Side finding for QC: on 8424b65f/c1d9d1bd the stock kit-focus-fig.js often tests NOTHING (stage token still off screen at its 1.5 s read) yet prints «ok»: a silent PASS in that test.
+Tools: /home/user/wt/k28/g.sh <out> <port> <builddir> [ENV=..]; servers 8731 = LIVE (ksg worktree), 8761–8767 = lb1-100..105, train-4.
