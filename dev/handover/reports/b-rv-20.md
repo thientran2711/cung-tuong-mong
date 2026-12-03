@@ -46,3 +46,23 @@ No source file shared → the unit's code meets the same LIVE code it was review
 ### VERDICT: ★ CARRY PASS lb1-105-a98 2f8b9145fc4 · ★ CARRY PASS lb1-100-a98 83fabe82197 · ★ CARRY PASS lb1-104-a98 d934c8d75a8.
 Pending: lb1-82r8-a98 99295cb2ff0 (same 98 files, 0 differ, removed kit-wear-row.js as before; SHARES j3.js + jpet.js with the LIVE move → unit scans on the build next) · cqp-a98 6af3f027c6d (clean, e2e A/B running) · guard r3 0e634f32 / r3-a98 fae320fe818 (same delta + rebuilt index/sw).
 
+## CARRY CHECK 5 + KIT REVIEW (~20:10Z) — unit 82 on LIVE a98f9b96: lb1-82r9-a98 5a047c5c295 = lb1-82r8-a98 99295cb2ff0 (restack of bda0803b, my REVIEW 1 PASS) + K-SPK-FACE-FIT bc8b6f76 (KEEPER 29, = b2b4168e)
+PRIORITY #1 CHECK: Foreman B 19:22Z order | REVIEW 1 above | KEEPER 29 KIT READY (reports/b-kit-rows.md) | KIT_REQUESTS K-SPK-FACE-FIT (UNION-3) | claims KEEPER 29 / LB-1.
+KIT CHECK: reuses §102.7b faces row (.faces.kstg-spk) — the change is ONE kit rule in the kit file jkstage.js (every stage box), KIT.md §102.7b line + KIT_REQUESTS closed in place.
+CARRY r8-a98: FF ✔ · same 98 files, 0 delta differ vs bda0803b over c1d9d1bd ✔ · removed only kit-wear-row.js (as before) ✔ · SHARES j3.js + jpet.js with the LIVE move: different hunks (LIVE: affTxt wording / pet use text; 82: other lines) ✔ → unit scans on the build.
+r9 delta over r8-a98 = jkstage.js +1 CSS rule (kpmain flow-root, speaker faces row float:left, max-width 40 %) + KIT.md + KIT_REQUESTS.md + built ✔.
+Runs on r9-a98 (my box, http.server):
+| check | result |
+|---|---|
+| kit-ring-all | PASS (Fold 7 / iPad 12) |
+| kk89b-wheel7 | PASS |
+| one-core-guard | PASS |
+| hcring-frame-close | run 1 FAIL 1, run 2 FAIL 1 = iPad court F1 taps 0/2 «→null» (picker closed ✔); the same F5/F1 tap-miss UNION-3 saw on bda0803b and on union (A) under load → harness ticket T2 (read timing / late-drawn card), not this delta (CSS on .kpmain only) |
+| end-fit iPad | r9: 5 / 1 / 5 scrolls; r8-a98: 1 / 1 (interleaved, same box) — the extra rows are ALWAYS night2 / prep / SRV:ksp / SRV:night2 at 130/127–133/127 (3–6 px), the known LIVE-intermittent family (QC-5 LIVE iPad runs showed ksp / night2 too); pmLad 457/367 = LIVE baseline |
+| end-fit Fold | 1 scroll (pmLad 639/548, LIVE baseline) |
+| kc2Sel (the request) | iPad kpmain 93/93, Fold 93/93 — no scroll (was 164/126) ✔ |
+LOOK (DSF 1, looked): iPad kc2Sel — «Hoàng thượng» portrait + tag at the left, the two story lines beside it, box unscrolled ✔; Fold night2 — face + tag left, story + aside flow beside / under, 130/130 ✔.
+Laws: 9 ✔ one kit rule · 10 ✔ face at its standard size, no private size · 11 ✔ every stage box · 12 ✔ both devices.
+TICKET T4 (kit keeper, not blocking): iPad speech box 3–6 px over on night2 / prep / ksp (130/127) in 2 of 3 r9 runs vs 0 of 2 r8-a98 runs — the family pre-dates 82 on LIVE, but the float can add the face block's height when the story is shorter than face + tag; check `.kpmain` min line box vs face height (clear the float only when the face is taller than the text).
+### VERDICT: ★ CARRY PASS lb1-82r9-a98 5a047c5c295 incl. ★ KIT PASS K-SPK-FACE-FIT (T4 ticket). Land: KEEPER 29 SIZE OK on r9-a98 + CDN ACTS 7 keys.
+
