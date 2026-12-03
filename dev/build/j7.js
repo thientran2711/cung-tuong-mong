@@ -40,7 +40,7 @@ ev("ghost",()=>SEASON[S.month-1]==="Thu"||SEASON[S.month-1]==="Đông",()=>{cons
 /* alliances */
 ev("pact",()=>qOn()&&liveRivals(false).length,()=>{const X=rvWhy("meAlly");return X?{v:X.who.id,y:X.why}:null},p=>{const v=RV(p.v),q=rivals[0];if(!v)return null;return{who:pv(v),
  t:`${v.name}${rvY(p,", vốn ")}, hẹn ngươi ở đình Thiên Thu: “Hoàng hậu ${q.name} đè đầu cả hậu cung đã lâu.<br>Hai ta chung một thuyền, được chăng?”`,o:[
- {n:"Kết minh",fx:{hh:-5},x:`${v.name} thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.rel.pact,v))} · nàng kể chuyện sai trái của Hoàng hậu, nếu có: chứng cứ ${balSg(BAL.eff.j7.evGo)}`,go:()=>{spAdd(v,"rel",BAL.eff.j7.rel.pact);/*evok: capped; preview says "nếu có"*/evA(S,q,BAL.eff.j7.evGo)}},
+ {n:"Kết minh",fx:{hh:-5},x:`${v.name} thiện cảm ${spSeeSay(affTxt,"rel",BAL.eff.j7.rel.pact,v)} · nàng kể chuyện sai trái của Hoàng hậu, nếu có: chứng cứ ${balSg(BAL.eff.j7.evGo)}`,go:()=>{spAdd(v,"rel",BAL.eff.j7.rel.pact);/*evok: capped; preview says "nếu có"*/evA(S,q,BAL.eff.j7.evGo)}},
  {n:"Mật báo Hoàng hậu",fx:{hh:12},x:`${v.name} thù ${affSg(v,S,-BAL.ghetHit.tell)/* PVQUY-POST-3: the dry run of the same affAdd (ghét step + chain) */}`,go:()=>{affAdd(v,S,-BAL.ghetHit.tell);ghenUp(v,10,"bị ngươi mật báo với Hoàng hậu",S)}},
  {n:"Từ chối khéo",fx:{duc:1}}]}});
 /* 2f2 (owner OD 17/11 ~16:50Z): the volunteer is a REAL servant of another palace who wants something from her (tmVol: her tmOdds for that person
@@ -76,8 +76,8 @@ ev("flood",()=>SEASON[S.month-1]==="Hạ",null,()=>({
  {n:"Cắt bổng lộc cung nhân để dâng",fx:{danh:3,maid:-15}}]}));
 ev("newgirl",()=>liveRivals(true).length<9&&roomFor("consort"),null,()=>({
  t:"Con gái Thượng thư Lễ bộ được tuyển vào cung, nghe nói dung mạo khuynh thành.<br>Hôm nay nàng đến các cung bái kiến.",o:[
- {n:"Tặng trâm, kết thân",fx:{bac:-BAL.cv.newgirl},x:`tân nhân thiện cảm ${balSg(spSee("rel",BAL.cv.ngAff.warm))}`,go:function(){const n=newGirl(BAL.cv.ngAff.warm);if(!n){apply({bac:-((this&&this.fx&&this.fx.bac)||0)});log("Hậu cung đã đủ người, tân nhân được đưa về nhà.");return}log(`${n.name} vào cung, phong ${RANKS[n.rank].n}; nàng mến ngươi.`)}},
- {n:"Tiếp đãi lạnh nhạt",fx:{},x:`thành: giữ lại ${BAL.cv.newgirl} lượng bạc · mất: tân nhân thiện cảm ${balSg(spSee("rel",BAL.cv.ngAff.cold))}`,go:()=>{const n=newGirl(BAL.cv.ngAff.cold);if(!n){log("Hậu cung đã đủ người, tân nhân được đưa về nhà.");return}log(`${n.name} vào cung, phong ${RANKS[n.rank].n}.`)}},
+ {n:"Tặng trâm, kết thân",fx:{bac:-BAL.cv.newgirl},x:`tân nhân thiện cảm ${spSeeSay(balSg,"rel",BAL.cv.ngAff.warm)}`,go:function(){const n=newGirl(BAL.cv.ngAff.warm);if(!n){apply({bac:-((this&&this.fx&&this.fx.bac)||0)});log("Hậu cung đã đủ người, tân nhân được đưa về nhà.");return}log(`${n.name} vào cung, phong ${RANKS[n.rank].n}; nàng mến ngươi.`)}},
+ {n:"Tiếp đãi lạnh nhạt",fx:{},x:`thành: giữ lại ${BAL.cv.newgirl} lượng bạc · mất: tân nhân thiện cảm ${spSeeSay(balSg,"rel",BAL.cv.ngAff.cold)}`,go:()=>{const n=newGirl(BAL.cv.ngAff.cold);if(!n){log("Hậu cung đã đủ người, tân nhân được đưa về nhà.");return}log(`${n.name} vào cung, phong ${RANKS[n.rank].n}.`)}},
  {n:"Dằn mặt ngay buổi đầu",fx:{duc:-4,tamco:1},x:"tân nhân sợ, thù -25",go:()=>{const n=newGirl(-25);if(!n){log("Hậu cung đã đủ người, tân nhân được đưa về nhà.");return}ghenUp(n,15,"bị ngươi dằn mặt ngày đầu vào cung",S);log(`${n.name} vào cung, khóc suốt đêm sau buổi bái kiến.`)}}]}));
 /* children */
 ev("princefever",()=>S.kids.some(k=>k.alive&&k.age<10)&&(mon(1)||mon(8)),()=>({k:S.kids.filter(k=>k.alive&&k.age<10).sort((x,y)=>(x.hp||0)-(y.hp||0)||(x.age||0)-(y.age||0))[0].name,o:od(BAL.odb.j7.odO_6+artO(S,"y"))}),p=>{const k=KID(p.k);if(!k)return null;return{
@@ -106,7 +106,7 @@ ev("comet",()=>S.year>=2,()=>{const X=rvWhy("omen");if(!X||!X.tgt)return null;co
  if(p.me)return{t:"Sao chổi quét ngang trời tây. Khâm Thiên giám tâu: âm khí xung từ cung của ngươi."+rvOmen(p),o:[
   {n:"Trai giới cầu đảo",fx:{suc:-15,duc:4,danh:2}},{n:"Mua chuộc Khâm Thiên giám",fx:{bac:-80},x:"lời tâu đổi hướng"},{n:"Cắn răng chịu tiếng",fx:{danh:-8,sung:-5}}]};
  return{who:pv(v),t:`Sao chổi hiện. Khâm Thiên giám tâu: ${v.name} mệnh khắc với long thể.<br>Nàng quỳ ngoài Dưỡng Hòa điện cả đêm.${rvOmen(p)}`,o:[
-  {n:"Đứng ra nói đỡ",fx:{duc:3,danh:-2},x:`${v.name} thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.comet.rel,v))}`,go:()=>{spAdd(v,"rel",BAL.eff.j7.comet.rel)}},
+  {n:"Đứng ra nói đỡ",fx:{duc:3,danh:-2},x:`${v.name} thiện cảm ${spSeeSay(affTxt,"rel",BAL.eff.j7.comet.rel,v)}`,go:()=>{spAdd(v,"rel",BAL.eff.j7.comet.rel)}},
   {n:"Đổ thêm dầu vào lửa",fx:{duc:-5},x:`${sgOf(v,BAL.eff.j7.comet.sung,`${v.name} Sủng`)/* SUNG-MARK: one printer (law 1 pace) */}, thù ${affSg(v,S,BAL.eff.j7.comet.thu)/* PVQUY-POST-3: the dry run of the same affAdd (ghét step + chain) */}`,go:()=>{spAdd(v,"sung",BAL.eff.j7.comet.sung);affAdd(v,S,BAL.eff.j7.comet.thu)}},
   {n:"Im lặng",fx:{}}]}});
 ev("phoenix",()=>S.rank>=3&&S.rank<7,null,()=>({
@@ -143,7 +143,7 @@ ev("thbirthday",()=>!S.thDead&&mon(10),()=>({o:od(BAL.odb.j7.odO_11+S.tai/3+artO
 /* punishments */
 ev("caning",()=>qOn()&&liveRivals(false).length,()=>{const X=rvWhy("hhCane");return X&&X.tgt?{v:X.tgt.id,y:X.why}:null},p=>{const v=RV(p.v);if(!v)return null;return{who:pv(v),
  t:`Trước Càn Ninh cung, ${v.name} bị lột trâm, đánh hai mươi trượng vì tội bất kính. Hoàng hậu bắt các phi tần đứng xem.${p.y?`<br>Ai cũng biết Hoàng hậu ${p.y}.`:""}`,o:[
- {n:"Quỳ xin tha cho nàng",fx:{hh:-6,duc:3},x:`${v.name} thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.cane.rel,v))}`,go:()=>{spAdd(v,"rel",BAL.eff.j7.cane.rel)}},
+ {n:"Quỳ xin tha cho nàng",fx:{hh:-6,duc:3},x:`${v.name} thiện cảm ${spSeeSay(affTxt,"rel",BAL.eff.j7.cane.rel,v)}`,go:()=>{spAdd(v,"rel",BAL.eff.j7.cane.rel)}},
  {n:"Đứng xem, mặt không đổi sắc",fx:{tamco:2,duc:-2}},
  {n:"Thêm một lời buộc tội",fx:{hh:5,duc:-4},x:`${sgOf(v,BAL.eff.j7.cane.sung,`${v.name} Sủng`)/* SUNG-MARK: one printer (law 1 pace) */}, thù ${affSg(v,S,BAL.eff.j7.cane.thu)/* PVQUY-POST-3: the dry run of the same affAdd */}`,go:()=>{spAdd(v,"sung",BAL.eff.j7.cane.sung);affAdd(v,S,BAL.eff.j7.cane.thu)}}]}});
 ev("condemnedmaid",()=>true,()=>({o:od(BAL.odb.j7.odO_12+S.duc/2+(has("nhantu")?20:0))}),p=>({
@@ -154,7 +154,7 @@ ev("condemnedmaid",()=>true,()=>({o:od(BAL.odb.j7.odO_12+S.duc/2+(has("nhantu")?
 ev("coldvisit",()=>rivals.some(v=>v.alive&&v.out),()=>{const X=rvWhy("coldAsk");return X?{f:X.who.id,y:X.why,o:od(BAL.odb.j7.odO_13+S.sung/3+(has("nhantu")?15:0))}:null},p=>{const f=RV(p.f);if(!f)return null;return{who:pv(f),
  t:`Gió lùa qua song cửa lãnh cung. ${f.name} gầy rộc, níu tay áo ngươi: “Ta biết những chuyện họ muốn chôn.”`,o:[
  {n:"Mang chăn ấm, thuốc men",fx:{bac:-20,duc:4},x:`chứng cứ ${balSg(BAL.eff.j7.evGo_2)} về một phi tần từng làm điều sai`,go:()=>{const x=evGuilty(S,liveRivals(true));if(x&&evA(S,x,BAL.eff.j7.evGo_2))log(`${f.name} kể chuyện xấu của ${x.name}: chứng cứ ${balSg(BAL.eff.j7.evGo_2)}.`);else log(`${f.name} cảm tạ, kể chuyện cũ trong cung; không có gì làm chứng cứ.`)}},
- (o=>roomFor("consort")||typeof kitOff!=="function"?o:kitOff(o,"hậu cung đã đủ người"))({n:"Xin Hoàng thượng ân xá",fx:{},x:`${word(p.o)} · thành: nàng về cung, thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.rel.pardon,f))} · hỏng: ${spPiece("Sủng","sung",BAL.eff.j7.sungGo_9)}`,go:()=>{if(!roomFor("consort")){log("Hậu cung đã đủ người, nàng chưa được về cung.");return}if(!coldStayOk(f)){log(`${f.name} mới vào lãnh cung, còn ${coldDaysLeft(f)} ngày nữa mới được xét tha.`);return}if(roll(p.o)){coldFree(f);spAdd(f,"rel",BAL.eff.j7.rel.pardon);log(`${f.name} được ân xá, về cung làm ${RANKS[f.rank].n}.`)}else apply({sung:BAL.eff.j7.sungGo_9})}}),
+ (o=>roomFor("consort")||typeof kitOff!=="function"?o:kitOff(o,"hậu cung đã đủ người"))({n:"Xin Hoàng thượng ân xá",fx:{},x:`${word(p.o)} · thành: nàng về cung, thiện cảm ${spSeeSay(affTxt,"rel",BAL.eff.j7.rel.pardon,f)} · hỏng: ${spPiece("Sủng","sung",BAL.eff.j7.sungGo_9)}`,go:()=>{if(!roomFor("consort")){log("Hậu cung đã đủ người, nàng chưa được về cung.");return}if(!coldStayOk(f)){log(`${f.name} mới vào lãnh cung, còn ${coldDaysLeft(f)} ngày nữa mới được xét tha.`);return}if(roll(p.o)){coldFree(f);spAdd(f,"rel",BAL.eff.j7.rel.pardon);log(`${f.name} được ân xá, về cung làm ${RANKS[f.rank].n}.`)}else apply({sung:BAL.eff.j7.sungGo_9})}}),
  {n:"Quay lưng bỏ đi",fx:{duc:-2}}]}});
 /* dangers */
 ev("taster",()=>S.rank>=2&&liveRivals(false).length,()=>{const X=rvWhy("meHarm");return X?{v:X.who.id,y:X.why,o:oSpy()}:null},p=>{const v=RV(p.v);if(!v)return null;return{
@@ -169,27 +169,27 @@ ev("letterhome",()=>S.turn>=3,()=>({o:od(BAL.odb.j7.odO_14+S.sung/3)}),p=>({
  {n:"Viết thư hỏi han",fx:{suc:-5,duc:1}}]}));
 ev("fire",()=>liveRivals(false).length,()=>{const X=rvWhy("arson");return X&&X.tgt?{v:X.tgt.id,a:X.who.id,y:X.why,o:od(BAL.odb.j7.odO_15+S.suc/4)}:null},p=>{const v=RV(p.v);if(!v)return null;return{who:pv(v),
  t:`Nửa đêm, Đông lục cung bốc cháy. Lửa liếm mái cung ${v.name}; tiếng trẻ khóc lẫn tiếng chiêng.`,o:[
- {n:"Lao vào cứu người",fx:{suc:-25},x:`${word(p.o)} · thành: ${v.name} thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.fireRel,v))}, ${spPiece("Danh","danh",BAL.eff.j7.danhGo_6)}, ${sgStat(BAL.eff.j7.fireSung)} · hỏng: Sức ${balSg(BAL.eff.j7.sucGo_2)}`,go:()=>{if(roll(p.o)){spAdd(v,"rel",BAL.eff.j7.fireRel);apply({danh:BAL.eff.j7.danhGo_6,sung:BAL.eff.j7.fireSung})}else apply({suc:BAL.eff.j7.sucGo_2})}},
+ {n:"Lao vào cứu người",fx:{suc:-25},x:`${word(p.o)} · thành: ${v.name} thiện cảm ${spSeeSay(affTxt,"rel",BAL.eff.j7.fireRel,v)}, ${spPiece("Danh","danh",BAL.eff.j7.danhGo_6)}, ${sgStat(BAL.eff.j7.fireSung)} · hỏng: Sức ${balSg(BAL.eff.j7.sucGo_2)}`,go:()=>{if(roll(p.o)){spAdd(v,"rel",BAL.eff.j7.fireRel);apply({danh:BAL.eff.j7.danhGo_6,sung:BAL.eff.j7.fireSung})}else apply({suc:BAL.eff.j7.sucGo_2})}},
  {n:"Chỉ huy cung nhân dập lửa",fx:{danh:3,maid:5}},
  {n:"Ngầm tra kẻ phóng hỏa",fx:{},x:`${word(oSpy())} · thành: biết ai phóng hỏa, nếu là người trong cung: chứng cứ ${balSg(BAL.eff.j7.evN)}`,go:()=>{if(roll(oSpy())){const x=p.a!=null?RV(p.a):null;const n=x?evA(S,x,BAL.eff.j7.evN):0;log(n?`Dấu dầu hỏa dẫn về người của ${x.name}${rvY(p,": nàng ")}: chứng cứ +${n}.`:"Dấu dầu hỏa dẫn ra ngoài cung: chỉ là tai nạn, không ai trong hậu cung đứng sau.")}}}]}});
 /* rivals against each other: the player witnesses */
 ev("rvframe",()=>liveRivals(false).length>=2,()=>rvPair("rvHarm"),p=>{const a=RV(p.a),b=RV(p.b);if(!a||!b)return null;return{who:pv(a),
  t:`Ngươi nghe lén sau hòn non bộ: ${a.name}${rvY(p,", vốn ")}, bàn với thái giám giấu đồ ngự dụng vào cung ${b.name} để vu tội trộm.`,o:[
- {n:`Báo cho ${b.name}`,fx:{duc:2},x:`${b.name} thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.rel.frameTell,b))} · ${a.name} thù ${affSg(a,S,-BAL.ghetHit.side)/* PVQUY-POST-3: the dry run of the same affAdd (ghét step + chain) */}`,go:()=>{spAdd(b,"rel",BAL.eff.j7.rel.frameTell);affAdd(a,S,-BAL.ghetHit.side)}},
- {n:`Giúp ${a.name} một tay`,fx:{duc:-5},x:`${a.name} thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.rel.frameHelp,a))} · ${b.name} thất thế: ${chanceW(BAL.rk.helpFall)}`,go:()=>{spAdd(a,"rel",BAL.eff.j7.rel.frameHelp);S.schemes++;if(roll(BAL.rk.helpFall))fall(b,"bị vu trộm đồ ngự dụng")}},
+ {n:`Báo cho ${b.name}`,fx:{duc:2},x:`${b.name} thiện cảm ${spSeeSay(affTxt,"rel",BAL.eff.j7.rel.frameTell,b)} · ${a.name} thù ${affSg(a,S,-BAL.ghetHit.side)/* PVQUY-POST-3: the dry run of the same affAdd (ghét step + chain) */}`,go:()=>{spAdd(b,"rel",BAL.eff.j7.rel.frameTell);affAdd(a,S,-BAL.ghetHit.side)}},
+ {n:`Giúp ${a.name} một tay`,fx:{duc:-5},x:`${a.name} thiện cảm ${spSeeSay(affTxt,"rel",BAL.eff.j7.rel.frameHelp,a)} · ${b.name} thất thế: ${chanceW(BAL.rk.helpFall)}`,go:()=>{spAdd(a,"rel",BAL.eff.j7.rel.frameHelp);S.schemes++;if(roll(BAL.rk.helpFall))fall(b,"bị vu trộm đồ ngự dụng")}},
  {n:"Ghi nhớ làm chứng cứ",fx:{tamco:1},x:`chứng cứ ${a.name} ${balSg(BAL.eff.j7.evGo_8)}`,go:()=>{evStory(a,BAL.eff.j7.evGo_8,`bàn mưu giấu đồ ngự dụng vào cung ${b.name} để vu tội trộm`)}}]}});
 ev("rvquarrel",()=>liveRivals(false).length>=2,()=>rvPair("rvFeud"),p=>{const a=RV(p.a),b=RV(p.b);if(!a||!b)return null;return{who:pv(a),
  t:`Trong Ngự hoa viên, ${a.name} và ${b.name} tranh nhau một chậu mẫu đơn Hoàng thượng ban, lời qua tiếng lại${rvY(p,` (${a.name} `)}${p.y?")":""}.`,o:[
- {n:"Đứng ra can ngăn",fx:{duc:2,danh:1},x:`${a.name} thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.rel.quarrelStop,a))}, ${b.name} thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.rel.quarrelStop,b))}`/* PVQUY-POST-2 (ruling D): one row per person, the paced rise spAdd really gives */,go:()=>{spAdd(a,"rel",BAL.eff.j7.rel.quarrelStop);spAdd(b,"rel",BAL.eff.j7.rel.quarrelStop)}},
- {n:`Đứng về phía ${a.name}`,fx:{},x:`${a.name} thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.rel.quarrelSide,a))} · ${b.name} thù ${affSg(b,S,-BAL.ghetHit.side)/* PVQUY-POST-3: the dry run of the same affAdd (ghét step + chain) */}`,go:()=>{spAdd(a,"rel",BAL.eff.j7.rel.quarrelSide);affAdd(b,S,-BAL.ghetHit.side)}},
+ {n:"Đứng ra can ngăn",fx:{duc:2,danh:1},x:`${a.name} thiện cảm ${spSeeSay(affTxt,"rel",BAL.eff.j7.rel.quarrelStop,a)}, ${b.name} thiện cảm ${spSeeSay(affTxt,"rel",BAL.eff.j7.rel.quarrelStop,b)}`/* PVQUY-POST-2 (ruling D): one row per person, the paced rise spAdd really gives */,go:()=>{spAdd(a,"rel",BAL.eff.j7.rel.quarrelStop);spAdd(b,"rel",BAL.eff.j7.rel.quarrelStop)}},
+ {n:`Đứng về phía ${a.name}`,fx:{},x:`${a.name} thiện cảm ${spSeeSay(affTxt,"rel",BAL.eff.j7.rel.quarrelSide,a)} · ${b.name} thù ${affSg(b,S,-BAL.ghetHit.side)/* PVQUY-POST-3: the dry run of the same affAdd (ghét step + chain) */}`,go:()=>{spAdd(a,"rel",BAL.eff.j7.rel.quarrelSide);affAdd(b,S,-BAL.ghetHit.side)}},
  {n:"Mách Hoàng hậu",fx:{hh:qOn()?BAL.cv.quarrel.hh:0,duc:-BAL.cv.quarrel.duc},x:`thành: ${a.name} và ${b.name} bị răn, ân sủng mỗi người sút ${BAL.cv.quarrel.sung} phần`,go:()=>{a.sung=cl(a.sung-BAL.cv.quarrel.sung,0,100);b.sung=cl(b.sung-BAL.cv.quarrel.sung,0,100)}}]}});
 ev("rvmusk",()=>liveRivals(false).length>=2,()=>{const t=rvPair("rvHarm");if(!t)return null;t.o=od(BAL.odb.j7.odO_16+RV(t.a).ev*10+S.danh/5);return t},p=>{const a=RV(p.a),b=RV(p.b);if(!a||!b)return null;return{who:pv(b),
  t:`${S.maid.name} thì thầm: ${a.name}${rvY(p,", vốn ")}, trộn xạ hương vào túi thơm tặng ${b.name}, mong nàng không bao giờ có con.`,o:[
- {n:`Cảnh báo ${b.name}`,fx:{duc:3},x:`${b.name} thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.rel.muskWarn,b))} · ${a.name} thù ${affSg(a,S,-BAL.ghetHit.warn)/* PVQUY-POST-3: the dry run of the same affAdd (ghét step + chain) */}`,go:()=>{spAdd(b,"rel",BAL.eff.j7.rel.muskWarn);affAdd(a,S,-BAL.ghetHit.warn)}},
+ {n:`Cảnh báo ${b.name}`,fx:{duc:3},x:`${b.name} thiện cảm ${spSeeSay(affTxt,"rel",BAL.eff.j7.rel.muskWarn,b)} · ${a.name} thù ${affSg(a,S,-BAL.ghetHit.warn)/* PVQUY-POST-3: the dry run of the same affAdd (ghét step + chain) */}`,go:()=>{spAdd(b,"rel",BAL.eff.j7.rel.muskWarn);affAdd(a,S,-BAL.ghetHit.warn)}},
  {n:"Tố lên Hoàng thượng",fx:{},x:`${word(p.o)} · thành: ${a.name} thất thế · hỏng: ${spPiece("Danh","danh",BAL.eff.j7.danhGo_7)}`,go:()=>{if(roll(p.o))fall(a,"bị tố trộn xạ hương hại phi tần",null,"nang");else apply({danh:BAL.eff.j7.danhGo_7})}},
  {n:"Làm ngơ",fx:{tamco:1,duc:-3}}]}});
 ev("rvbribe",()=>liveRivals(false).length>=2,()=>rvPair("rvHarm"),p=>{const a=RV(p.a),b=RV(p.b);if(!a||!b)return null;return{who:pEunCourt("ksp"),
  t:`${a.name}${rvY(p,", vốn ")}, đút lót Kính sự phòng giấu thẻ bài của ${b.name}. Tổng quản thái giám đánh tiếng: ngươi muốn chen một chân không?`,o:[
  {n:"Góp bạc, giấu cả thẻ nàng",fx:{bac:-30},x:"tuần này và tuần sau dễ được thị tẩm",go:()=>{S.tablet=2;b.sung=cl(b.sung-5,0,100)}},
- {n:`Mách ${b.name}`,fx:{},x:`${b.name} thiện cảm ${affTxt(spSee("rel",BAL.eff.j7.rel.bribeTell,b))} · ${a.name} ghen +${BAL.eff.j7.ghen.bribeTell}`,go:()=>{spAdd(b,"rel",BAL.eff.j7.rel.bribeTell);ghenUp(a,BAL.eff.j7.ghen.bribeTell,`bị ngươi mách với ${b.name}`,S)}},
+ {n:`Mách ${b.name}`,fx:{},x:`${b.name} thiện cảm ${spSeeSay(affTxt,"rel",BAL.eff.j7.rel.bribeTell,b)} · ${a.name} ghen +${BAL.eff.j7.ghen.bribeTell}`,go:()=>{spAdd(b,"rel",BAL.eff.j7.rel.bribeTell);ghenUp(a,BAL.eff.j7.ghen.bribeTell,`bị ngươi mách với ${b.name}`,S)}},
  {n:"Không dính vào",fx:{}}]}});

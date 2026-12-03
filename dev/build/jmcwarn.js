@@ -55,7 +55,7 @@ PEND.mcWarn=pp=>{const m=typeof srvM==="function"?srvM():null,v=RV(pp.v);if(!m||
  const cut=()=>{S.srv.spyFor=null};
  return{t:`<p>Trong hành lang, mấy cung nữ thì thào: có người đang gom chứng tội mua chuộc người hầu của ${v.name}.</p><p class="past">Đã có người nắm ${H.n}/${H.need} chứng. ${end}.</p>`,who:pv(v),o:[
   {n:"Cứ làm tai mắt",fx:{},x:`mỗi tháng Bạc +${P.spyPay} · mất: ${mcwTakeX(v,m)}`/* the danger in the Mất row (was «kèm:», folded behind «!») */,go:()=>{}},
-  {n:"Lặng lẽ thôi làm tai mắt · nhẹ",fx:{},x:`tốn: thôi Bạc +${P.spyPay} mỗi tháng · được: tội ${v.name} có lộ, ngươi không bị đuổi · mất: ${v.name} ghi hận ngươi, thiện cảm ${balSg(spSee("rel",-BAL.coopBribe.grudge))}`,
+  {n:"Lặng lẽ thôi làm tai mắt · nhẹ",fx:{},x:`tốn: thôi Bạc +${P.spyPay} mỗi tháng · được: tội ${v.name} có lộ, ngươi không bị đuổi · mất: ${v.name} ghi hận ngươi, thiện cảm ${spSeeSay(balSg,"rel",-BAL.coopBribe.grudge)}`,
    go:()=>{cut();cnvBribeAff(v,S,-1);log(`Ngươi lặng lẽ thôi làm tai mắt cho ${v.name}.`)}},
   {n:"Trả lại bạc, xin thôi · vừa",fx:{bac:-pay},x:`tốn: Bạc ${balSg(-pay)} · được: thôi làm tai mắt, tội ${v.name} có lộ ngươi không bị đuổi, ${v.name} không ghi hận`,
    go:()=>{cut();if(v.id!=null)ap(v,{bac:pay});log(`Ngươi trả lại ${pay} lượng bạc cho người của ${v.name}, xin thôi làm tai mắt.`)}},

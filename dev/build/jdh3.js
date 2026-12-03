@@ -23,7 +23,7 @@ const NUMV=["không","một","hai","ba","bốn","năm","sáu","bảy","tám","ch
 const nW=n=>n<=10?NUMV[n]:String(n);
 const PH={2:"một nửa",3:"một phần ba",4:"một phần tư",5:"một phần năm",6:"một phần sáu",8:"một phần tám",10:"một phần mười",12:"một phần mười hai"};
 const ph=d=>PH[d]||`một phần ${d}`;
-const fr=(n,d)=>{if(!(n>0)||!d)return 0;const x=n/d;return Math.floor(x)+(Math.random()<x%1?1:0)};
+const fr=(n,d,m)=>{if(!(n>0)||!d)return 0;const x=n/d;return Math.floor(x)+(m==null?(Math.random()<x%1?1:0):(m>0&&x%1>0?1:0))};/* D-FACE-PACE-5: m = a preview's rounding end (jdh fr), undefined = the live roll */
 
 /* =================== PART A — DANH TIẾNG =================== */
 /* id → [name, tone, why (how it was earned), lost when] — player words per VANPHONG (no numbers; thresholds live in BAL.dh.rp.T) */
@@ -172,9 +172,10 @@ const ADD=new Set(["phuc","thi","suc","nghe","don"]);
 window.dhRepB=function(p,t){try{return ADD.has(t)?sumK(p,t):0}catch(e){return 0}};
 const GK={sung:"sung",danh:"danh",bac:"bac",th:"tren",hh:"tren",maid:"trung",hau:"hau"};
 /* the extra of ONE gain v of stat k for person p (stochastic rounding like jdh fr): Σ ± v/|d|; a Danh loss: Σ v/d heavier */
-window.dhRepG=function(p,k,v){try{if(!isP(p)||!v)return 0;let x=0;
- if(v>0){const t=GK[k];if(!t)return 0;let f=0;for(const d of sharesK(p,t))f+=1/d;if(!f)return 0;const a=v*Math.abs(f);x=(f>0?1:-1)*(Math.floor(a)+(Math.random()<a%1?1:0));if(x<0)x=Math.max(x,-v)}
- else if(k==="danh"){let f=0;for(const d of sharesK(p,"danhLoss"))f+=1/d;if(!f)return 0;x=-fr(-v,1/f)}return x}catch(e){return 0}};
+/* D-FACE-PACE-5 (law 4): m = a preview's rounding end (0 = the low end of the result, 1 = the high end; no random draw), undefined = the live roll */
+window.dhRepG=function(p,k,v,m){try{if(!isP(p)||!v)return 0;let x=0;
+ if(v>0){const t=GK[k];if(!t)return 0;let f=0;for(const d of sharesK(p,t))f+=1/d;if(!f)return 0;const a=v*Math.abs(f);x=(f>0?1:-1)*(Math.floor(a)+(m==null?(Math.random()<a%1?1:0):((f>0?m>0:!(m>0))&&a%1>0?1:0)));if(x<0)x=Math.max(x,-v)}
+ else if(k==="danh"){let f=0;for(const d of sharesK(p,"danhLoss"))f+=1/d;if(!f)return 0;x=-fr(-v,1/f,m==null?undefined:(m>0?0:1))}return x}catch(e){return 0}};
 /* muu (the eyes on the TARGET) and kin (the DOER's cover): the ONE caught chance (j8 caughtOdds; caught / jagharm / jpoison / j63 / j83 read it) */
 (function(){if(typeof caughtOdds!=="function")return;const c0=caughtOdds;caughtOdds=function(a,t,ps){const r=c0.apply(this,arguments);try{const d=sumK(t,"muu")-sumK(a,"kin");if(d)return oddsCl(r+d)}catch(e){}return r}})();
 /* ---- the deed hooks (two-way: a and t are her or any NPC) ---- */

@@ -63,9 +63,11 @@ function odds(k,pp,t){const F=[[S,t]].concat(fieldP(pp));const r=rng7(pp.sd+TIER
 /* the texts (law 3: what she pays / gets / risks, real numbers) */
 /* her own rises are paced (jstatpace spG): the face prints what the rise REALLY adds now (spSee, law 3/4: the button and the result say the
    same number); NPC rises and her losses print as they are */
-const seeV=(q,v)=>v>0&&typeof spSee==="function"?spSee(q,v):v;
+/* D-FACE-PACE-5: apply runs her title / gear share first (jstatpace spTi; inside spSee for Danh / thiện cảm); ends that round by chance → «a đến b» */
+const seeV=(q,v)=>{const ti=typeof spTi==="function"?spTi:(p,k,n)=>n;return v>0&&typeof spSee==="function"?spSee(q,q==="sung"?ti(S,q,v):v):ti(S,q,v)};
 /* a rise that shows 0 now (paced) is not printed: the face never promises «+0» (law 3) */
-const fxT=(o,me)=>Object.entries(o).filter(([q])=>q!=="kh").map(([q,v])=>[q,me?seeV(q,v):v]).filter(([,v])=>v).map(([q,v])=>statTxt(q,v)).join(", ");
+const fxT=(o,me)=>Object.entries(o).filter(([q])=>q!=="kh").map(([q,v])=>{if(!me)return [q,v];if(typeof spHas==="function"&&spHas(S,q)){const [a,b]=spRg(()=>seeV(q,v));if(a!==b)return [q,a,b]}return [q,seeV(q,v)]})
+ .filter(([,v,w])=>v||w).map(([q,v,w])=>w!=null?`${NAMES[q]||q} ${rgSay(v,w)}`:statTxt(q,v)).join(", ");
 /* the real change of her stats across f() (result lines name what truly moved) */
 function realD(keys,f){const b={};keys.forEach(q=>b[q]=S[q]||0);f();return keys.map(q=>[q,(S[q]||0)-b[q]]).filter(([,v])=>v)}
 const dTxt=L=>L.map(([q,v])=>statTxt(q,v)).join(", ");

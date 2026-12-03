@@ -131,17 +131,28 @@ function dhApplyFx(p){if(!p||p.coop)return;const f=wornFx(p),want={};if(f&&FLAT.
 /* Sắc while worn = the ONE wearBonus (effSac reads it), like jewellery */
 (function(){if(typeof wearBonus!=="function")return;const w0=wearBonus;wearBonus=function(p){const b=w0.apply(this,arguments);try{const f=p&&wornFx(p);if(f&&f[0]==="sac")b.sac=(b.sac||0)+f[1]}catch(e){}return b}})();
 /* ---------- bonus hooks: each at the ONE place that computes that gain ---------- */
-const fr=(n,d)=>{if(!(n>0)||!d)return 0;const x=n/d;return Math.floor(x)+(Math.random()<x%1?1:0)};
+/* D-FACE-PACE-5 (laws 3 + 4): m = the rounding end for a preview (0 = the low end, 1 = the high end, no random draw); m undefined = the live roll (unchanged) */
+const fr=(n,d,m)=>{if(!(n>0)||!d)return 0;const x=n/d;return Math.floor(x)+(m==null?(Math.random()<x%1?1:0):(m>0&&x%1>0?1:0))};
 /* her Sủng / Danh / bạc / Thái hậu + Hoàng hậu / cung nữ gains: apply (j1, every change of her stats). Sủng is raised here BEFORE j1 runs it through sg
    (review/title-sys-r1: not inside sg, because sg also prints the previews (fmt, wkGainTxt) and a roll there made the shown number jump and differ from the real one) */
 const GAINK=[["danh","gDanh"],["bac","gBac"],["th","gTren"],["hh","gTren"],["maid","gTrung"]];
-function addGains(p,o,keys){if(!o||typeof o!=="object")return o;let c=null;for(const [k,t] of keys){const v=o[k];if(!v)continue;let x=0;if(v>0){const d=dhB(p,t);if(d)x=fr(v,d)}
-  try{if(typeof window.dhRepG==="function")x+=window.dhRepG(p,k,v)}catch(e){}/* the held reputation titles (jdh3): a share more / less of this gain, or of a Danh loss */if(x){c=c||Object.assign({},o);c[k]=v+x}}return c||o}
+function addGains(p,o,keys,m){if(!o||typeof o!=="object")return o;let c=null;for(const [k,t] of keys){const v=o[k];if(!v)continue;let x=0;if(v>0){const d=dhB(p,t);if(d)x=fr(v,d,m)}
+  try{if(typeof window.dhRepG==="function")x+=window.dhRepG(p,k,v,m)}catch(e){}/* the held reputation titles (jdh3): a share more / less of this gain, or of a Danh loss */if(x){c=c||Object.assign({},o);c[k]=v+x}}return c||o}
 (function(){if(typeof apply!=="function")return;const a0=apply;apply=function(o){try{if(S&&!S.dead)o=addGains(S,o,[["sung","gSung"]].concat(GAINK))}catch(e){}return a0.call(this,o)}})();
+/* D-FACE-PACE-5 (laws 1 + 3 + 4): THE preview of addGains for ONE stat k of p (her or an NPC) — the same addGains at one rounding end m
+   (0 low / 1 high), no random draw. dhTiR(p,k,v) = [low, high] of what reaches apply / ap after the gear + reputation title shares
+   (a «tiếng xấu» danhLoss: Danh −10 → −15). Every face printer (jstatpace spTi) reads this, never its own copy. */
+const TIK=Object.fromEntries([["sung","gSung"]].concat(GAINK));
+function dhTi(p,k,v,m){try{if(!v||!p||!TIK[k]||(p===S&&S.dead))return v;const o=addGains(p,{[k]:v},[[k,TIK[k]]],m?1:0);return o&&o[k]!=null?o[k]:v}catch(e){return v}}
+window.dhTi=dhTi;window.dhTiR=function(p,k,v){const a=dhTi(p,k,v,0),b=dhTi(p,k,v,1);return [Math.min(a,b),Math.max(a,b)]};
 /* NPC gains: ap (j8, every change of an NPC's stats; her branch goes through apply above) */
 (function(){if(typeof ap!=="function")return;const a0=ap;ap=function(p,o){try{if(p&&p!==S)o=addGains(p,o,[["sung","gSung"]].concat(GAINK))}catch(e){}return a0.call(this,p,o)}})();
 /* liking from consorts: affAdd (j9, every thiện cảm change); x (her or a consort) likes y (the wearer) more */
-(function(){if(typeof affAdd!=="function")return;const a0=affAdd;affAdd=function(x,y,n){try{if(n>0&&x&&y&&x!==y&&(x===S||(typeof rivals==="object"&&rivals.includes(x)))){const d=dhB(y,"gHau");if(d)n=n+fr(n,d);if(typeof window.dhRepG==="function")n=n+window.dhRepG(y,"hau",n)}}catch(e){}return a0.call(this,x,y,n)}})();
+/* D-FACE-PACE-5: hauX = the ONE rule (the wrapper below and the preview dhHauTi read it); a dry preview (AFF_DRY) never rolls: it takes the
+   rounding end jstatpace SP_TM asks for (low by default) */
+function hauX(x,y,n,m){if(n>0&&x&&y&&x!==y&&(x===S||(typeof rivals==="object"&&rivals.includes(x)))){const d=dhB(y,"gHau");if(d)n=n+fr(n,d,m);if(typeof window.dhRepG==="function")n=n+window.dhRepG(y,"hau",n,m)}return n}
+window.dhHauTi=function(x,y,n,m){try{return hauX(x,y,n,m?1:0)}catch(e){return n}};
+(function(){if(typeof affAdd!=="function")return;const a0=affAdd;affAdd=function(x,y,n){try{n=hauX(x,y,n,typeof AFF_DRY!=="undefined"&&AFF_DRY?(typeof SP_TM!=="undefined"&&SP_TM?1:0):undefined)}catch(e){}return a0.call(this,x,y,n)}})();
 /* LUCK (Phúc khí): lotB (j13, the one odds modifier of every rolled act, hers and NPCs'); never conception; the Quẻ tag stays the quẻ only */
 let NOLUCK=0;(window.THIN_REG=window.THIN_REG||[]).push(["NOLUCK",()=>NOLUCK,v=>{NOLUCK=v}]);/* per-player state for the co-op host (jcoopthin TH.reg) */
 (function(){if(typeof lotB!=="function")return;const l0=lotB;lotB=function(p,dom){const r=l0.apply(this,arguments);try{if(!NOLUCK&&dom!=="Con cái")return r+dhB(p,"phuc")}catch(e){}return r};

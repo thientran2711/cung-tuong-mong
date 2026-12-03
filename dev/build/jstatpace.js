@@ -41,14 +41,30 @@ function spAdd(p,k,n,tgt){if(!p)return 0;if(!n||(n<0&&!SP_SIGN[k])){p[k]=(p[k]||
  if(k==="rel")p[k]=cl(p[k],-100,100);else if(k==="oan")p[k]=cl(p[k],0,100);else if(typeof statSet==="function")statSet(p,k,p[k]);return p[k]}
 /* what a rise of n would REALLY add now (no carry change) — every preview that prints a rise reads this, so the button and the result chip
    say the same number (law 4): her own stats (k = sung / danh / duc / th / hh), or a person's thiện cảm / oán toward her (who = that person) */
-function spSee(k,n,who,own,noFold){try{if(!n)return n;if(k==="hh")return hhSee(n);if(k==="rel"||k==="oan")return spSeeRel(k,[n],who,own,noFold);if(k==="th"&&typeof cmMul==="function"){n=cmMul("th",n);if(!n)return n}/* EV-FACE-RESCAN-2: apply's mood step (jcmood) first */if(typeof BAL!=="object"||!BAL.stp||!BAL.stp.on)return n;
+/* D-FACE-PACE-5 (laws 1 + 3 + 4 + 11): THE title / gear share in every face. apply / ap run jdh addGains FIRST (gear gSung / gDanh / gBac /
+   gTren / gTrung + the held reputation titles: a share more / less of a gain, a «tiếng xấu» danhLoss makes a Danh loss heavier), then the
+   pace. spTi(p,k,n) = that same addGains (jdh dhTi) at the rounding end SP_TM (0 low, 1 high; null = low), no random draw. A share that
+   rounds by chance is a RANGE: a printer runs its whole number twice (spRg: SP_TM 0 then 1) and prints «a đến b» (j9 rgSay) when the two
+   ends differ; spHas(p,k) says whether p holds any share for k at all (no share → one pass, the text exactly as before). */
+var SP_TM=null;
+function spTi(p,k,n){if(!n||!p||typeof dhTi!=="function")return n;return dhTi(p,k,n,SP_TM?1:0)}
+function spAt(m,f){const o=SP_TM;SP_TM=m;try{return f()}finally{SP_TM=o}}
+function spRg(f){const a=spAt(0,f),b=spAt(1,f);return a<=b?[a,b]:[b,a]}
+function spHas(p,k){try{if(!p||typeof p!=="object"||typeof dhTiR!=="function")return false;const a=dhTiR(p,k,1000),b=dhTiR(p,k,-1000);return a[0]!==1000||a[1]!==1000||b[0]!==-1000||b[1]!==-1000}catch(e){return false}}
+/* the share of p's liking for y: affAdd(x, y = the wearer) — x a consort or her (jdh hauX) */
+function spHauHas(x,y){try{return typeof dhHauTi==="function"&&!!x&&!!y&&dhHauTi(x,y,1000,0)!==1000}catch(e){return false}}
+/* a number printed with the share range: pr = the printer of one number (balSg / affTxt); f() = the whole number at the current SP_TM */
+function spSay(f,on,pr){if(!on)return pr(f());const [a,b]=spRg(f);return a===b?pr(a):rgSay(a,b)}
+/* spSee printed by pr (balSg / affTxt): a range when the share rounds by chance — rel: who's liking for her (her gHau gear / «hau» titles), danh / th / hh: hers */
+function spSeeSay(pr,k,n,who,own,noFold){const on=k==="rel"?!!who&&typeof who==="object"&&who!==S&&spHauHas(who,S):(k==="danh"||k==="th"||k==="hh")&&spHas(S,k);return spSay(()=>spSee(k,n,who,own,noFold),on,pr)}
+function spSee(k,n,who,own,noFold){try{if(!n)return n;if(k==="danh"||k==="th"||k==="hh")n=spTi(S,k,n);if(!n)return n;if(k==="hh")return hhSee(n);if(k==="rel"||k==="oan")return spSeeRel(k,[n],who,own,noFold);if(k==="th"&&typeof cmMul==="function"){n=cmMul("th",n);if(!n)return n}/* EV-FACE-RESCAN-2: apply's mood step (jcmood) first */if(typeof BAL!=="object"||!BAL.stp||!BAL.stp.on)return n;
   return spG(k,S,S[k],n,spRk(S),k,1)}catch(e){return n}}
 /* D-FACE-PACE-2 (laws 1 + 3 + 4): THE relation peek. What oanAdd (k "oan") / affAdd (k "rel") of who toward her lands now, the live chain in the
    live order on read-only copies: opUp / opDn (incident fold + day cap) → a man / servant (relMS): msOanAdd / msAffAdd, no stat-pace, as live →
    else spG with the holder's carry, then the clamp. L = the causes in a row (each one oanAdd / affAdd call, already × nết): the day book, the carry
    and the value move from one cause to the next as they would. Returns the total that lands (a fall: negative). */
 function spSeeRel(k,L,who,own,noFold){const x=who&&who!==S&&typeof who==="object"?who:null,O=k==="oan",sg=O?1:-1,P=BAL.oanPace||{};
- let M=L.map(n=>+n||0);if(x&&!noFold&&typeof opSeeEach==="function"&&typeof opOn==="function"&&opOn())M=opSeeEach(x,S,M.map(n=>n*sg),O?"opz":"opa",O?P:P.ghet,O&&own?1:0).map(n=>n*sg);
+ let M=L.map(n=>+n||0);if(x&&!O&&typeof dhHauTi==="function")M=M.map(n=>n>0?dhHauTi(x,S,n,SP_TM?1:0):n)/* D-FACE-PACE-5: her gHau gear + «hau» titles (jdh hauX) */;if(x&&!noFold&&typeof opSeeEach==="function"&&typeof opOn==="function"&&opOn())M=opSeeEach(x,S,M.map(n=>n*sg),O?"opz":"opa",O?P:P.ghet,O&&own?1:0).map(n=>n*sg);
  const on=typeof BAL==="object"&&BAL.stp&&BAL.stp.on;let t=0;
  if(!x){for(const n of M)if(n)t+=on?spG(k,null,0,n,spRk(S),k+":me",1):n;return t}
  const ms=typeof relMS==="function"&&relMS(x),ck=k+":me",h={spc:Object.assign({},x.spc||{})},R=BAL.linkRange[O?"ro":"rl"];
@@ -58,21 +74,26 @@ function spSeeRel(k,L,who,own,noFold){const x=who&&who!==S&&typeof who==="object
  return t}
 /* D-FACE-PACE (law 3): a paced gain piece of a face. spPart: «<pre><lab> +N» with the REAL paced N, or "" when it lands 0 (a 0 piece is no gain);
    spGainOr: the same, but when it lands 0 it names the cap (VANPHONG «đã tới mức, không thêm») — for a face whose only gain it is */
-function spPart(lab,k,n,who,pre){let v=n;try{v=spSee(k,n,who)}catch(e){}v=Math.round(+v||0);return v?`${pre||""}${lab} ${balSg(v)}`:""}
+function spPart(lab,k,n,who,pre){const f=()=>{let v=n;try{v=spSee(k,n,who)}catch(e){}return Math.round(+v||0)};
+ const on=k==="rel"?!!who&&who!==S&&spHauHas(who,S):spHas(S,k),[a,b]=on?spRg(f):[f(),0];if(on&&a!==b)return `${pre||""}${lab} ${rgSay(a,b)}`;return a?`${pre||""}${lab} ${balSg(a)}`:""}
 function spGainOr(lab,k,n,who,pre){return spPart(lab,k,n,who,pre)||`${lab} đã tới mức, không thêm`}
 /* D-FACE-PACE-3 (laws 3 + 4 + 11): HER stat piece typed inside a face string («Danh ${…}») — the number apply() really lands, as j1 fmt prints an fx:
    Sủng through sgStat (sgReal: the Sủng pace, and what landed after the tap), a paced rise through spSee, a fall of an unsigned stat whole; 0 → «không đổi» */
 /* the range of a stat = the ONE bounds table BAL.tbl.STATBD (jbal; j65 trueText and jlogsync read it too) */
 function spLim(k){return typeof STATBD==="object"&&STATBD&&STATBD[k]||null}
 function spPiece(lab,k,n){let v=+n||0;const c=S&&+S[k]||0,L=spLim(k),cap=w=>L?Math.max(L[0]-c,Math.min(L[1]-c,w)):w/* apply clamps her stat to its range, BAL.tbl.STATBD (EV-POP-CLAMP): Sủng 8 − 10 lands −8 */;
- if(k==="sung"){let w=v;try{w=sgReal(v)}catch(e){}w=Math.round(cap(+w||0));if(!w)return `${lab} không đổi`;const t=statTxt("sung",w,lab);return w!==v?t.replace(/ (?=[+\-−]?\d+$)/,SG_NB):t}
- try{if(SP_K[k]&&(v>0||SP_SIGN[k]))v=spSee(k,v)}catch(e){}return `${lab} ${affTxt(Math.round(cap(+v||0)))}`}
+ /* D-FACE-PACE-5: the number at the current share end (spTi inside sgSee / spSee; a Danh fall: spTi here), printed as a range when the ends differ */
+ const f=k==="sung"?()=>{let w=v;try{w=sgReal(v)}catch(e){}return Math.round(cap(+w||0))}:()=>{let u=v;try{if(SP_K[k]&&(v>0||SP_SIGN[k]))u=spSee(k,v);else u=spTi(S,k,v)}catch(e){}return Math.round(cap(+u||0))};
+ const [a,b]=spHas(S,k)?spRg(f):[f(),null];if(b!=null&&a!==b)return `${lab}${k==="sung"?SG_NB:" "}${rgSay(a,b)}`;
+ if(k==="sung"){const w=a;if(!w)return `${lab} không đổi`;const t=statTxt("sung",w,lab);return w!==v?t.replace(/ (?=[+\-−]?\d+$)/,SG_NB):t}
+ return `${lab} ${affTxt(a)}`}
 /* D-FACE-PACE-3-R2 (laws 1 + 3): a stat piece of ANOTHER person p in a face — p's own rule, never her pace. ap(p,…) on someone else runs p's own
    spG (peeked here, no carry written); the stat stays in its range (spLim) as every NPC write lands (ap, fall() cl(…,0,100), Math.max(0,…)):
    Danh 3 − 10 lands −3. p === her → spPiece; p unknown (no card target) → the raw amount, as before */
-function spPieceOf(p,lab,k,n){if(p&&typeof S==="object"&&p===S)return spPiece(lab,k,n);let v=+n||0;if(!p||typeof p!=="object")return `${lab} ${balSg(v)}`;
- try{if(SP_K[k]&&typeof spG==="function")v=spG(k,p,p[k],v,spRk(p),k,1)}catch(e){}const L=spLim(k);if(L){const c=+p[k]||0;v=Math.max(L[0]-c,Math.min(L[1]-c,v))}
- return `${lab} ${affTxt(Math.round(+v||0))}`}
+/* D-FACE-PACE-5: raw = the tap writes p[k] itself (Math.max(0,…)), not through ap → no title / gear share (jdh addGains sits on ap only) */
+function spPieceOf(p,lab,k,n,raw){if(p&&typeof S==="object"&&p===S&&!raw)return spPiece(lab,k,n);const v0=+n||0;if(!p||typeof p!=="object")return `${lab} ${balSg(v0)}`;
+ const f=()=>{let v=raw?v0:spTi(p,k,v0);try{if(SP_K[k]&&typeof spG==="function")v=spG(k,p,p[k],v,spRk(p),k,1)}catch(e){}const L=spLim(k);if(L){const c=+p[k]||0;v=Math.max(L[0]-c,Math.min(L[1]-c,v))}return Math.round(+v||0)};
+ const [a,b]=!raw&&spHas(p,k)?spRg(f):[f(),null];return `${lab} ${b!=null&&a!==b?rgSay(a,b):affTxt(a)}`}
 /* D-FACE-PACE-3-R2 (law 3 after the tap): a RESULT line names what really landed — her stat k read before and after fn (the tap's apply) */
 function spGot(k,fn){const b=typeof S==="object"&&S?+S[k]||0:0;fn();return Math.round((typeof S==="object"&&S?+S[k]||0:0)-b)}
 /* PVQUY-POST-2 (law 4; MAIN 189 ruling: a display job must not change results): the dry run of LIVE's apply({hh:n}) — apply paces the rise

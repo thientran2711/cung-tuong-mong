@@ -10,7 +10,8 @@ function sgLandRec(p,raw,b){try{const got=Math.round((+p.sung||0)-b);SG_LAND.pus
 /* sgSee(v,p): the Sủng change v makes for p (p = S her, an NPC, or null = as written) */
 function sgSee(v,p){if(!v||!p)return v;
  for(let i=SG_LAND.length-1;i>=0;i--){const L=SG_LAND[i];if(L.p===p&&L.raw===v)return L.got}/* after the tap: what landed */
- try{if(p===S){const w=typeof sgNow==="function"?sgNow(v):v;return w>0&&typeof spSee==="function"?spSee("sung",w):w}
+ /* D-FACE-PACE-5: apply / ap run the title / gear share (jdh addGains) BEFORE sg and the pace → jstatpace spTi first (at the SP_TM end) */
+ try{if(typeof spTi==="function")v=spTi(p,"sung",v);if(p===S){const w=typeof sgNow==="function"?sgNow(v):v;return w>0&&typeof spSee==="function"?spSee("sung",w):w}
   if(v>0&&typeof spG==="function")return spG("sung",p,+p.sung||0,v,spRk(p),"sung",1)/* the pace ap runs on her (peek: no carry write) */}catch(e){}
  return v}
 (function(){if(typeof apply!=="function")return;const a0=apply;apply=function(o){const v=o&&typeof o==="object"?o.sung:0;if(!v||!S)return a0.apply(this,arguments);

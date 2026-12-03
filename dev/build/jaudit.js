@@ -90,7 +90,7 @@ const KIT_REL={aff:"thiện cảm",affThem:"Nàng → ta: thiện cảm",affMe:"
 /* review/net-ghen (law 11 family): lab = the words before the number at the call site («nàng oán ngươi», «thiện cảm») — the number is ALWAYS this preview */
 /* lc34-3b-r1 (law 4 + law 11): every pv* preview prints the PACED number (jstatpace spSee: what the rise really adds now, after the nết factor),
    so a card that reads pvQuy / pvOan says the same number as the result chip — ONE place for the pace view instead of a spSee wrap per call site */
-function aaSee(k,r,t,own){try{const w=t&&t!==S?t:null;if(r.a)r.a=spSee(k,r.a,w,own);if(r.b)r.b=spSee(k,r.b,w,own)}catch(e){}return r}
+function aaSee(k,r,t,own){try{const w=t&&t!==S?t:null;if(r.a)r.a=spAt(0,()=>spSee(k,r.a,w,own));if(r.b)r.b=spAt(1,()=>spSee(k,r.b,w,own))/* D-FACE-PACE-5: the low end at the low title share, the high end at the high one */}catch(e){}return r}
 function pvQuy(t,n,lab){if(!t&&n>0)return pvQuyAny(n,lab);return `${lab||KIT_REL.aff} ${affSg(t,S,n)}`}/* AFF-PREVIEW: the same affAdd chain as the act (trust, titles, feelings, mood, pace), range kept while her nết is not all known */
 function pvOan(t,n,lab,own){if(n<0)return lab?`${lab} ${balSg(Math.round(n))}`:`bớt oán ta ${Math.round(-n)}`/* RV-181: a FALL of oán is not paced (SP_SIGN has no oan; oanAdd applies it whole) → print it whole, not through spSee (which paces a rise: band oan [4,8,12] cut a fall > 8) */;if(!t)return pvOanAny(n,lab);const [ml,mh]=aaMulRange(t,"slight");const r=aaSee("oan",{a:n*ml,b:n*mh},t,own)/* D-FACE-PACE: spSee runs opUp (fold + day cap, own or not) */;r.a=Math.round(r.a);r.b=Math.max(r.a,Math.round(r.b));return aaSay(lab||KIT_REL.oan,r)}
 /* EV-FACE-B-FIX-2 (RV-D-25 r2 FAIL 2, law 3 / 4: the face = what the tap gives): oanAdd paces the UNROUNDED rise n × nết (j28 persF) through spG with
@@ -289,7 +289,7 @@ odT=function(a,base){return odA(a,base+(a.tamco||0)/4)};
 function aaAnyRange(f){let lo=1,hi=1;for(const g in BAL.net.F){const vs=BAL.net.F[g].map(x=>PERS[x]&&PERS[x][f]!=null?PERS[x][f]:1);lo*=Math.min(...vs);hi*=Math.max(...vs)}return[lo,hi]}
 function pvOanAny(n,lab){const L=lab||"oán ta";try{const [a,b]=aaAnyRange("slight");const lo=Math.max(1,Math.round(n*a)),hi=Math.max(lo,Math.round(n*b));return `${L} ${rgSay(spSee("oan",lo),spSee("oan",hi))}`}catch(e){return `${L} ${affTxt(spSee("oan",Math.round(n)))}`}}
 /* review/net-ghen: the thiện cảm twin of pvOanAny — a rise toward her from a person not chosen yet (a static outcome line): the honest range over every nết trust */
-function pvQuyAny(n,lab){const L=lab||KIT_REL.aff;if(!(n>0))return `${L} ${balSg(Math.round(n))}`;try{const [a,b]=aaAnyRange("trust");const lo=Math.round(n*a),hi=Math.max(lo,Math.round(n*b));return `${L} ${rgSay(spSee("rel",lo),spSee("rel",hi))}`}catch(e){return `${L} ${affTxt(spSee("rel",Math.round(n)))}`}}
+function pvQuyAny(n,lab){const L=lab||KIT_REL.aff;if(!(n>0))return `${L} ${balSg(Math.round(n))}`;try{const [a,b]=aaAnyRange("trust");const lo=Math.round(n*a),hi=Math.max(lo,Math.round(n*b));return `${L} ${rgSay(spSee("rel",lo),spSee("rel",hi))}`}catch(e){return `${L} ${spSeeSay(affTxt,"rel",Math.round(n))}`}}
 
 /* 20. "bị phạt" on cards = what punish() (j8) does, by weight (BAL.punW, review/home-way): nhẹ (sev 0) khất bổng / cảnh cáo; vừa (sev 1)
    cấm túc BAL.punW.mid.m; nặng (sev 2) cấm túc BAL.punW.heavy.m or one rank lost (chance BAL.punW.heavy.demo) */

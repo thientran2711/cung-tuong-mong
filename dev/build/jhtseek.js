@@ -42,7 +42,7 @@ function htsSeas(){try{return HTS_SEAS[({"Xuân":"xuan","Hạ":"ha","Thu":"thu",
 function htsSgP(v){try{const w=sgReal(v);if(!w)return "";if(w<0&&-w>Math.round(+S.sung||0)){const f=-Math.round(+S.sung||0);return f?statTxt("sung",f).replace(/ (?=[+\-−]?\d+$)/,SG_NB):""}/* a fall never takes more than she has (S.sung ≥ 0) */return sgStat(v)}catch(e){return statTxt("sung",v)}}
 /* E2-HT-SEEKS-3 (law 11): her Ân tình as it REALLY lands (S.an is clamped at 100 in ap1); 0 → not printed */
 function htsAnP(n){const w=Math.max(0,Math.min(n,100-Math.round(+S.an||0)));return w?`Ân tình +${w}`:""}
-function htsDnP(v){let w=v;try{if(typeof spSee==="function")w=spSee("danh",v)}catch(e){}return w?`Danh ${balSg(w)}`:""}
+function htsDnP(v){try{if(typeof spHas==="function"&&spHas(S,"danh")){const [a,b]=spRg(()=>spSee("danh",v));if(a!==b)return `Danh ${rgSay(a,b)}`}}catch(e){}/* D-FACE-PACE-5: her Danh title / gear share as a range */let w=v;try{if(typeof spSee==="function")w=spSee("danh",v)}catch(e){}return w?`Danh ${balSg(w)}`:""}
 function htsJ(L){return L.filter(Boolean).join(", ")}
 function htsGot(n,lbl){return n?`${lbl} ${balSg(n)}`:""}
 function htsLines(k,at,home){const g=kSay("emp",S,"{goi}"),x=kSay(S,"emp","{xung}");const A=HTS_ART[k];
