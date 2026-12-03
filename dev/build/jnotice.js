@@ -137,7 +137,7 @@ function scan(Rg,w,h,R,m,mode,up){if(w>Rg.right-Rg.left-2*m||h>Rg.bottom-Rg.top)
  const Y=[];for(let y=Rg.top;y+h<=Rg.bottom;y+=2)Y.push(y);if(up)Y.reverse();
  for(const y of Y)for(const x of X)if(!hits(R,x,y,w,h,m))return{x,y};return null}
 /* ---------- the BOX ---------- */
-function boxPaint(){try{const hud=hudEl();let b=$("kntbox");const L=NT.list,U=unread();const live=typeof S!=="undefined"&&S&&!S.dead;
+let boxDirty=1,boxSig="";function boxPaint(){try{const hud=hudEl();let b=$("kntbox");const L=NT.list,U=unread();const live=typeof S!=="undefined"&&S&&!S.dead;
  if(!hud||!L.length||!live){if(b)b.remove();return null}
  if(getComputedStyle(hud).position==="static")hud.style.position="relative";
  if(!b){b=document.createElement("button");b.type="button";b.id="kntbox";b.className="krailb kglyph kntb";b.innerHTML=`<i class="khap" aria-hidden="true">!</i>`}
@@ -145,17 +145,23 @@ function boxPaint(){try{const hud=hudEl();let b=$("kntbox");const L=NT.list,U=un
  const lab=U.length?`Tin báo: ${U.length} tin mới`:"Tin báo";b.setAttribute("aria-label",lab);b.title=lab;
  if(b.parentNode!==hud){hud.appendChild(b);b.__ok=0}
  /* keep the spot while it is still free (no jumping on every render); else the first free spot from the top-right corner of the bar */
- const H=hud.getBoundingClientRect(),R=hudRects(hud,b,1),cur=b.getBoundingClientRect();
+ const H=hud.getBoundingClientRect(),cur=b.getBoundingClientRect();
+ /* r3 (QC-2b T7: the bar observer + this scan cost 3x LIVE): the spot is searched again only when the bar may have moved under the box — its
+    signature changed (the bar's size and the LAYOUT boxes — offset*, of its shown named parts / buttons / seal / word rows; pictures count by the holder that bounds them (#me-p), so the portrait's own zoom per render does not count; read with no style lookups) or font / resize
+    marked it dirty; a render that rebuilt the bar to the same layout keeps the free spot without the full style read of every element */
+ let sg=Math.round(H.width)+"x"+Math.round(H.height)+"|"+Math.round(cur.left)+","+Math.round(cur.top)+"|"+hud.childElementCount;
+ for(const e of hud.querySelectorAll("[id],button,.kseal,.k3wx,.k3tt")){if(e===b||b.contains(e)||!e.offsetParent)continue;sg+="|"+e.offsetLeft+","+e.offsetTop+","+e.offsetWidth+","+e.offsetHeight}
+ if(b.__ok&&!boxDirty&&sg===boxSig)return b;boxDirty=0;boxSig=sg;const R=hudRects(hud,b,1);
  /* re-checked on every paint: the spot must still be free of every word / picture / button of the bar (a render can change the bar's text) */
  /* K-TB-FIT: the box keeps the kit gap (KIT_SIZE.edge, «whole but never touching») from every word / picture / button of the bar — at 3 px its frame read as
     cutting the word beside it (Fold «sương sớm», RV-17) */const gp=(typeof KIT_SIZE==="object"&&KIT_SIZE.edge)||12;
- if(!b.__ok||hits(R,cur.left,cur.top,cur.width,cur.height,gp-1)){const c=cal(b);const p=scan({left:H.left+4,right:H.right-4,top:H.top+3,bottom:H.bottom-3},c.w,c.h,R,gp,"right");
+ if(b.__ok!==1||hits(R,cur.left,cur.top,cur.width,cur.height,gp-1)){const c=cal(b);const p=scan({left:H.left+4,right:H.right-4,top:H.top+3,bottom:H.bottom-3},c.w,c.h,R,gp,"right");
   /* K-TB-FIT r2: no free spot IN the bar (Fold, the longest weather word «hoa đào bay dưới trăng» once the web font lands) → the box hangs just UNDER the
      bar at its right, the kit gap below the bar and over nothing kept (people, cards, the Dư đồ tools — the same keep list as the chip §42.2 (b)); re-scanned
-     on every paint (__ok 0) so it goes back into the bar as soon as a spot there is free. Only when that fails too it sits at the seal (last resort). */
+     whenever the bar changes (r3 signature) so it goes back into the bar as soon as a spot there is free. Only when that fails too it sits at the seal (last resort). */
   let q=null;if(!p){try{const keep=typeof kitToastKeepRects==="function"?kitToastKeepRects(b):[];const mt=[...document.querySelectorAll(".maptools")].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
    q=scan({left:H.left+4,right:H.right-4,top:H.bottom+gp,bottom:H.bottom+gp+c.h},c.w,c.h,keep.concat(mt),gp,"right")}catch(e){q=null}}
-  if(p){setAt(b,c,p.x,p.y);b.__ok=1}else if(q){setAt(b,c,q.x,q.y);b.__ok=0}else{const sl=hud.querySelector(".kseal-hud,#emp,.kseal")||null;const r=sl&&sl.getClientRects().length?sl.getBoundingClientRect():null;
+  if(p){setAt(b,c,p.x,p.y);b.__ok=1}else if(q){setAt(b,c,q.x,q.y);b.__ok=2/* under the bar: kept while the bar's signature is unchanged (no free spot in it yet), searched again on any bar change */}else{const sl=hud.querySelector(".kseal-hud,#emp,.kseal")||null;const r=sl&&sl.getClientRects().length?sl.getBoundingClientRect():null;
    setAt(b,c,r?r.left+(r.width-c.w)/2:H.right-c.w-6,r?r.bottom-c.h:H.top+4);b.__ok=0}}
  return b}catch(e){console.error("kntbox",e);return null}}
 /* ---------- the CHIP ---------- */
@@ -248,13 +254,14 @@ try{const r1=render;render=function(){const r=r1.apply(this,arguments);try{paint
 /* K-TB-FIT (Foreman B ticket 6, RV-17: Fold «sương sớm» cut by the «!»; law 11 = every top-bar word vs the box): the bar's words are also written AFTER
    render's repaint (kitWxChip weather word, the k3 bar layout, clocks) — the box re-checks its spot whenever ANY word / picture of the bar changes
    (one observer on the bar, coalesced to one frame; the box's own moves are ignored), so it never stays over a word that grew under it */
-/* r2: a LAYOUT change of the bar (class / style / hidden — the k3 bar re-flows a word to the next row after render, Fold «trời quang», «mai nở trong tuyết» once the
+/* r2/r3: a LAYOUT change of the bar (class / hidden; r3: the bar's own size via one ResizeObserver instead of every style write — the k3 bar re-flows a word to the next row after render, Fold «trời quang», «mai nở trong tuyết» once the
    web font lands) also re-checks the box; the box's own moves are still ignored */
-let boxMo=null,boxMoEl=null,boxMoF=0;function boxWatch(){try{const h=document.querySelector("header.hud");if(!h||h===boxMoEl)return;if(boxMo)boxMo.disconnect();boxMoEl=h;
+let boxMo=null,boxMoEl=null,boxMoF=0,boxRo=null;function boxWatch(){try{const h=document.querySelector("header.hud");if(!h||h===boxMoEl)return;if(boxMo)boxMo.disconnect();boxMoEl=h;
  boxMo=new MutationObserver(L=>{const b=$("kntbox");if(!L.some(m=>!(b&&(m.target===b||b.contains(m.target)))&&!(m.type==="childList"&&[...m.addedNodes,...m.removedNodes].every(n=>n===b))))return;
-  if(boxMoF)return;boxMoF=requestAnimationFrame(()=>{boxMoF=0;try{boxPaint()}catch(e){}})});boxMo.observe(h,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:["class","style","hidden"]})}catch(e){}}
-try{document.fonts&&document.fonts.addEventListener("loadingdone",()=>{try{boxPaint()}catch(e){}})}catch(e){}/* K-TB-FIT: a web font that lands late (display=swap) widens the bar's words without a DOM change */
-let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const b=$("kntbox");if(b)b.__ok=0;boxPaint();const c=$("kntchip");if(c)chipPlace(c)},80)});
+  if(boxMoF)return;boxMoF=requestAnimationFrame(()=>{boxMoF=0;try{boxPaint()}catch(e){}})});boxMo.observe(h,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden"]});
+ try{if(boxRo)boxRo.disconnect();boxRo=new ResizeObserver(()=>{boxDirty=1;if(boxMoF)return;boxMoF=requestAnimationFrame(()=>{boxMoF=0;try{boxPaint()}catch(e){}})});boxRo.observe(h)}catch(e){}}catch(e){}}
+try{document.fonts&&document.fonts.addEventListener("loadingdone",()=>{try{boxDirty=1;boxPaint()}catch(e){}})}catch(e){}/* K-TB-FIT: a web font that lands late (display=swap) widens the bar's words without a DOM change */
+let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const b=$("kntbox");if(b)b.__ok=0;boxDirty=1;boxPaint();const c=$("kntchip");if(c)chipPlace(c)},80)});
 const st=document.createElement("style");st.id="kit-notice";st.textContent=`
 #kntbox.kntb{position:absolute;z-index:8;width:32px;height:32px;min-width:0;min-height:0;padding:0;display:flex;align-items:center;justify-content:center}
 #kntbox.kntb .khap{margin:0;width:20px;height:20px;line-height:20px;font-size:.86rem;vertical-align:0;animation:none}
