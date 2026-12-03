@@ -29,3 +29,10 @@ TICKETS (not blocking 82):
 No CDN shots uploaded (scratch only, deleted).
 ### VERDICT: ★ RV PASS bda0803b (unit 82 r8). FF of LIVE c1d9d1bd. Land needs KEEPER 29 SIZE OK + CDN img/ACTS.json 7 keys (go-live note).
 
+## CARRY CHECK 1 (~18:25Z) — lb1-cpn-a98 0fa8136dcd6 (= lb1-cpn 7c0dd6fbfc7 [CARRY PASS RV-19 CC5] restacked by LB-1 on LIVE a98f9b96, player-byte move)
+PRIORITY #1 CHECK: Foreman B 18:17Z order | RV-19 CARRY CHECK 5 (b-rv-19.md) | claims LB-1.
+FF of a98f9b96 ✔ · same 5 source files (merge.js, merge.test.mjs, jcoophl.js, jcoopthinc.js, coop-court-gen.js) + built; per-file sorted +/- delta md5 identical to 7c0dd6fb over c1d9d1bd (be07165972 / bf3da15ac0 / a5f5bfb244 / 7dcda98fc1 / 3e81243719) ✔ · removed 0 ✔ · no source file shared with the LIVE move c1d9d1bd→a98f9b96 (only index.html / sw.js) ✔ · build_site.sh = committed except the build line ✔.
+On the build: coop-court-gen 7/7 · worker tests chat / merge / seat / stale / thin / vault 48 / ws all OK · coop-one-world seeds 1–3 PASS.
+Perf: player bytes moved with LIVE → no perf carry; perf is the lander's line (QC) on a98f9b96. Land step unchanged: Worker auto-deploy (coop-worker.yml watch).
+### VERDICT: ★ CARRY PASS lb1-cpn-a98 0fa8136dcd6.
+
