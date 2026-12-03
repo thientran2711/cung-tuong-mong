@@ -1,7 +1,7 @@
 # F-ONECORE-6 — RANKS + BANDS + ORIGINS into BAL.tbl (law 4, finishes batch 2)
 
 Worker session_01UV1SzjD6TgzMZv5VruEhTB for FOREMAN F (session_01UV1SziCWx4fJkmaWkrL3wG). depth 2. START_CTX ~4 %, now ~12 % (1M window).
-Branch **review/f-onecore-6-r2 @ 8f8961ce** on review/f-onecore-5-r2 e0d71e09 (F-RV20 PASS, FF of LIVE edf4bf77). (review/f-onecore-6 2647c4a7 = my first push on a self-made restack, superseded: force-push was refused, so the restack went to -r2.)
+Branch **review/f-onecore-6-r3 @ 558c30e2** (= F-RV21 rv21 f9d6ace8: slotOrigR fix 33582908 — an unknown origin key repairs to 0 as LIVE, only TDZ leaves it open — + my test-only 558c30e2: the no-origin NaN case, errors compared with BASE). Earlier: review/f-onecore-6-r2 @ 8f8961ce on review/f-onecore-5-r2 e0d71e09 (F-RV20 PASS, FF of LIVE edf4bf77). (review/f-onecore-6 2647c4a7 = my first push on a self-made restack, superseded: force-push was refused, so the restack went to -r2.)
 PRIORITY #1 CHECK: OD law 4 (OD:L1267) | main LIVE edf4bf77 (BAL.tbl + G6/G6b) | review/f-onecore-5-r2 e0d71e09 (F-RV20 PASS; r3 pending for coop court.tq) | claims F-ONECORE-6 = me; F-RV20 reviews f-onecore-5.
 
 ## Base
