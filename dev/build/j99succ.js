@@ -12,10 +12,10 @@ const SUCC_ART={"succ-card":"img/ev-tien-de-bang-ha.webp",
  a1:"img/ev-tan-phong.webp",a2:"img/ev-trieu-chinh.webp",a3:"img/ev-am-muu.webp",
  b1:"img/ev-trieu-chinh-2.webp",b2:"img/ev-canh-phong.webp",b3:"img/ev-trieu-chinh.webp",
  c1:"img/ev-dai-xa.webp",c2:"img/ev-thang-tran.webp",c3:"img/ev-fest-nguyentieu-b.webp"};
-const SUCC_END={
+Object.assign(BAL.tbl,{SUCC_END:{
  a_ok:{h:"Hoàng thái hậu",pd:40},a_dm:{h:"Mẫu hậu Hoàng thái hậu",pd:30},a_bad:{h:"Thái hậu bị giam lỏng",pd:20},a_rare:{h:"Thái hoàng thái hậu",pd:80,rare:1},
  b_ok:{h:"Nhiếp chính Thái hậu",pd:55},b_keep:{h:"Thái hậu chấp chính",pd:45},b_bad:{h:"Bị ép trả rèm",pd:20},b_rare:{h:"Nhị thánh lâm triều",pd:90,rare:1},
- c_ok:{h:"Nữ đế",pd:100},c_abd:{h:"Nữ đế thoái vị",pd:70},c_bad:{h:"Nữ đế bị phế",pd:10},c_rare:{h:"Thiên cổ nhất đế",pd:150,rare:1},c_fail:{h:"Mưu nghịch bất thành",pd:5}};
+ c_ok:{h:"Nữ đế",pd:100},c_abd:{h:"Nữ đế thoái vị",pd:70},c_bad:{h:"Nữ đế bị phế",pd:10},c_rare:{h:"Thiên cổ nhất đế",pd:150,rare:1},c_fail:{h:"Mưu nghịch bất thành",pd:5}}});const SUCC_END=BAL.tbl.SUCC_END;
 try{if(typeof PD_END==="object")for(const k in SUCC_END){const e=SUCC_END[k];if(PD_END[e.h]==null)PD_END[e.h]=e.pd}}catch(e){}
 const SUCC_ERA=["Thiên Thụ","Thánh Lịch","Trường An","Cửu Thị","Như Ý","Vĩnh Xương","Kim Thiên","Phượng Nghi"];
 /* ---------- the court behind her ---------- */

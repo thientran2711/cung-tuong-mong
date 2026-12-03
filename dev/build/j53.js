@@ -4,12 +4,12 @@ Object.assign(BAL.tbl,{KT:{v:[.15,.3,.5,.75],d:[.1,.18,.27,.38],wm:[.25,.8],wf:[
 const TUT=["Học chung","Thầy đồ","Hàn lâm biên tu","Đại học sĩ"];
 const TUTD=["lớp chung của Thượng thư phòng","thầy đồ","một Hàn lâm biên tu","Đại học sĩ, bậc danh sư trong triều,"];
 /* nết học: ẩn, mỗi nết có mặt lợi và mặt hại; lộ ra khi thầy tâu, khi khảo hạch hay khi mẹ tự dạy */
-const DIL={"Chuyên cần":{v:1.3,d:1.15,w:.8,m:1,n:0,up:"học chữ, học lễ đều nhanh",dn:"ít ra sân tập, Võ chậm"},
+Object.assign(BAL.tbl,{DIL:{"Chuyên cần":{v:1.3,d:1.15,w:.8,m:1,n:0,up:"học chữ, học lễ đều nhanh",dn:"ít ra sân tập, Võ chậm"},
  "Sáng dạ":{v:1.25,d:.75,w:1,m:1,n:0,up:"học chữ rất nhanh",dn:"hay khinh người, Đức chậm"},
  "Ham chơi":{v:.7,d:.8,w:1.25,m:.8,n:0,up:"lanh lợi, giỏi cưỡi ngựa, Hoàng thượng thấy đáng yêu",dn:"lười sách vở, Văn và Đức chậm"},
  "Hiền hậu":{v:1,d:1.3,w:.7,m:1.1,n:-5,up:"lễ độ, Đức nhanh",dn:"nhút nhát, Võ chậm, thi bắn cung run tay"},
  "Hiếu động":{v:.8,d:1,w:1.3,m:.9,n:3,up:"khỏe, Võ nhanh",dn:"ngồi không yên, Văn chậm"},
- "Bướng bỉnh":{v:1,d:.9,w:1,m:.5,n:5,up:"gan dạ, đi thi không sợ",dn:"không nghe mẹ dạy (mẹ dạy chỉ được nửa)"}};
+ "Bướng bỉnh":{v:1,d:.9,w:1,m:.5,n:5,up:"gan dạ, đi thi không sợ",dn:"không nghe mẹ dạy (mẹ dạy chỉ được nửa)"}}});const DIL=BAL.tbl.DIL;
 const DILK=Object.keys(DIL);
 const KTKID=["ksab","kpoison","pond","kframe"];
 /* ---- TƯ CHẤT (owner 11/15): trẻ sinh ra chỉ có tư chất (bẩm sinh, từ cha mẹ + may rủi, ẩn, không đổi); Văn · Võ · Đức bắt đầu gần 0 và lớn
@@ -117,10 +117,10 @@ function ktMonth(){let ev="";if(!S||S.dead)return ev;
   if(fee>0)ap(p,{bac:-fee});
   if(p===S&&line){if(fee)line=line.replace(/ = ([+-]?\d+) bạc/,(m,n)=>` · học phí các con -${fee} = ${(+n-fee)>=0?"+":""}${+n-fee} bạc`);if(quit.length)line+=` Không đủ bạc trả học phí: ${quit.join(", ")} thôi dạy.`}}catch(e){}return line}})();
 /* ---- khảo hạch: Hoàng thượng thử tài các con (mọi hoàng tự cùng thi, kết quả thật) ---- */
-const KTE={tet:{n:"Câu đối Tết",m:[12],p:70,f:{tv:.75,td:.25},a:6,dom:"Văn",t:"Cuối năm, Hoàng thượng cho các hoàng tự đề câu đối dán cửa cung đón Tết, ngài tự tay chấm."},
+Object.assign(BAL.tbl,{KTE:{tet:{n:"Câu đối Tết",m:[12],p:70,f:{tv:.75,td:.25},a:6,dom:"Văn",t:"Cuối năm, Hoàng thượng cho các hoàng tự đề câu đối dán cửa cung đón Tết, ngài tự tay chấm."},
  khao:{n:"Khảo bài ở Thượng thư phòng",m:[4,5],p:35,f:{tv:.6,td:.4},a:6,dom:"Văn",t:"Hoàng thượng bất ngờ ngự đến Thượng thư phòng, gọi từng hoàng tự lên đọc bài, giảng sách."},
  tthu:{n:"Yến Trung thu",m:[8],p:50,f:{td:.6,tv:.4},a:6,dom:"Đức",t:"Yến Trung thu, các hoàng tự hành lễ dâng bánh, đọc thơ chúc thọ trước Hoàng thượng và Thái hậu."},
- san:{n:"Thu săn",m:[10],p:70,f:{tw:1},a:8,dom:"Võ",t:"Thu săn ở bãi săn hoàng gia: Hoàng thượng cho các hoàng tử (và công chúa có học võ) thi cưỡi ngựa bắn cung."}};
+ san:{n:"Thu săn",m:[10],p:70,f:{tw:1},a:8,dom:"Võ",t:"Thu săn ở bãi săn hoàng gia: Hoàng thượng cho các hoàng tử (và công chúa có học võ) thi cưỡi ngựa bắn cung."}}});const KTE=BAL.tbl.KTE;
 function ktExp(a){const E=BAL.tc.exp;return Math.min(E[2],E[0]+E[1]*(a-6))}/* mức thường của con ở tuổi ấy */
 function ktDom(k,E){ktSync(k);return Object.entries(E.f).reduce((s,[f,w])=>s+k[f]*w,0)}
 function ktEl(k,E){return k.alive&&k.age>=E.a&&(E.f.tw?(k.sex==="m"||k.vt):true)}
