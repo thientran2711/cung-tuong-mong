@@ -579,3 +579,12 @@ Object.assign(BAL.tbl,{PERS:{
  datinh:{tend:"thị tẩm nhiều, rải khắp",w:{visit:1.6},slight:1,forgive:1},lanhlung:{tend:"sủng lên chậm, phai chậm",w:{visit:.7},slight:1,forgive:1},chamchinh:{tend:"ít thị tẩm, trọng người bàn việc",w:{visit:.7,reward:1.1},slight:1,forgive:1},
  danghi:{tend:"Đa nghi, lời vu cáo khó gỡ",w:{punish:1.3},slight:1.2,forgive:.8},mesac:{tend:"trọng sắc",w:{visit:1.2},slight:1,forgive:1},trongtai:{tend:"trọng tài nghệ",w:{reward:1.2},slight:1,forgive:1},hieuthao:{tend:"nghe lời Thái hậu",w:{},slight:1,forgive:1}
 }});const PERS=BAL.tbl.PERS;
+/* F-ONECORE-6 (law 4): j1.js RANKS, written here because j1.js loads before the rulebook. Every read in j1..j40 is at play time; the one read while the script
+   loads (j6 showTitle, the first title draw at index 26) goes through slotRkN, and j74 redraws the slots with the kit rows at load. Same literal. */
+Object.assign(BAL.tbl,{RANKS:[
+ {n:"Đáp ứng",s:0,d:0},{n:"Thường tại",s:15,d:10},{n:"Quý nhân",s:25,d:20},{n:"Tần",s:38,d:30},
+ {n:"Phi",s:52,d:42},{n:"Quý phi",s:66,d:55},{n:"Hoàng quý phi",s:78,d:68},{n:"Hoàng hậu",s:85,d:78}]});const RANKS=BAL.tbl.RANKS;
+/* F-ONECORE-6 (law 4): j24.js BANDS, written here because j24.js loads before the rulebook; j24 / j28 / j40 read it only at play time. Same literal.
+   Then the split-merge B1 additions that j30 made while it loaded (j30 index 46; no other module touches BANDS before this line), same order. */
+Object.assign(BAL.tbl,{BANDS:[[0,"không",[]],[30,"nhỏ",["rumor","spy","trip"]],[60,"nặng",["frame","plant","block","bribe","accuse","vp","ksab","takeaway","steal","road"]],[80,"sát hại",["poison","kpoison","pond","pushp","musk","catswap","kframe"]]]});const BANDS=BAL.tbl.BANDS;
+BANDS[2][2].push("lygian","xinhh");BANDS[3][2].push("slowpoison");
