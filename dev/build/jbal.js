@@ -556,17 +556,6 @@ Object.assign(BAL.tbl,{STATBD:{th:[-100,100],hh:[-100,100],get mat(){return [0,B
    k: poison → tier (0 nhẹ, 1 vừa, 2 nặng); inside a tier the game draws one held poison of that tier. npcOan: an NPC poisoner's tier by its oán toward
    the target (below [0] → nhẹ, from [0] → vừa, from [1] → nặng), then the nearest tier it holds (lower first). Read by jpoison pgTierOf / pgNpcPick. */
 BAL.tbl=Object.assign(BAL.tbl||{},{PGTIER:{k:{meduoc:0,phanhuy:0,docngam:1,xahuong:1,hacdinh:2},npcOan:[40,70]}});
-/* F-ONECORE-5 (law 4): j1.js ORIGINS, written here because j1.js loads before the rulebook; read only at play time. Same literal. */
-Object.assign(BAL.tbl,{ORIGINS:[
- {k:"tt",n:"Con gái Tể tướng",r:2,t:"Nhà quyền thế. Hoàng hậu coi ngươi là mối lo."},
- {k:"dtq",n:"Con gái Đại tướng quân",r:1,t:"Cha giữ binh quyền biên ải. Thân thể khỏe mạnh."},
- {k:"muoi",n:"Con gái nhà buôn muối",r:0,t:"Giàu mà xuất thân thấp. Có bạc để mua lòng người."},
- {k:"cn",n:"Cung nữ được sủng hạnh",r:1,ally:1,t:"Từng hầu trà ở Càn Thanh cung. Quen biết khắp đám cung nhân."},
- {k:"nc",on:"Công chúa hòa thân",land:"Cao Ly",n:"Công chúa nước Cao Ly hòa thân",r:3,t:"Người nước phiên. Thái hậu không ưa."},
- {k:"td",n:"Con gái tội thần",r:0,ally:1,t:"Cả nhà bị xử trảm. Ngươi vào cung để báo thù."},
- {k:"ch",n:"Cháu gái Thái hậu",r:2,t:"Có Thái hậu chống lưng."},
- {k:"thd",n:"Con gái thầy đồ nghèo",r:0,t:"Thơ văn hơn người, ngoài ra không có gì."}
-]});const ORIGINS=BAL.tbl.ORIGINS;
 /* F-ONECORE-5 (law 4): j1.js TRAITS, written here because j1.js loads before the rulebook; read only at play time. Same literal. */
 Object.assign(BAL.tbl,{TRAITS:[["Xảo quyệt",80],["Kiêu ngạo",55],["Ân cần",15],["Kín đáo",45],["Tham vọng",65],["Khiêm nhường",25]]});const TRAITS=BAL.tbl.TRAITS;
 /* F-ONECORE-5 (law 4): j13.js ILL, written here because j13.js loads before the rulebook; read only at play time. Same literal. */
