@@ -34,6 +34,8 @@ for f in sorted(glob.glob(os.path.join(D, 'j*.js'))):
                 tail = ln[m.start():m.end() + 70]
                 ok = bool(COND.search(tail)) or bool(COND.search(ln[max(0, m.start() - 60):m.start()]))
                 verdict = 'COND' if ok else 'UNCOND'
+                # RV-D-44: a code comment written INSIDE the template is printed to the player (j17/jaudit/jecon/jagknow «nếu tìm ra/* … */»)
+                if re.search(r'nếu[^`]{0,80}?/\*', tail + ln[m.end() + 70:m.end() + 200].split('`')[0]): verdict = 'LEAK'
             else:
                 pre = ln[max(0, m.start() - 420):m.start()]
                 gated = bool(re.search(r'(\bn\?|\bn>0|n&&|\(n\?|if\(n\)|\?`[^`]*$|&&chSearch\(|if\(x&&chSearch|evA\([^;]*\)\?`|\bok\?|\bnb\b|if\(v&&evA|evSg\(n|&&n\)|evA\([^;]*\)&&|d>0|n[fEP]>0|\+\$\{d\})', pre+ln[m.start():m.end()+5]))
@@ -41,7 +43,7 @@ for f in sorted(glob.glob(os.path.join(D, 'j*.js'))):
             txt = ln[max(0, m.start() - 40):m.end() + 60]
             if any(k in txt for k in OTHER): verdict = 'OTHER'
             rows.append((os.path.basename(f), i, kind, verdict, re.sub(r'\s+', ' ', ln[m.start():m.end() + 60])[:110]))
-fails = [r for r in rows if r[3] in ('UNCOND', 'UNGATED')]
+fails = [r for r in rows if r[3] in ('UNCOND', 'UNGATED', 'LEAK')]
 print('| file:line | kind | verdict | text |'); print('|---|---|---|---|')
 for r in rows: print(f'| {r[0]}:{r[1]} | {r[2]} | {r[3]} | {r[4].replace("|", "/")} |')
 print(f'\nrows {len(rows)} · FAIL {len(fails)}')
