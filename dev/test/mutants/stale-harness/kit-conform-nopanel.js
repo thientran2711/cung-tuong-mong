@@ -1,0 +1,2 @@
+/* MUTANT (review/test-stale-harness): every opened #modal card loses its kit panel class (a custom, hand-made frame) — evaluated in the page by PO_MUTANT=<this file>; kit-conform MUST go RED (CUSTOM). Never shipped in the game. */
+(()=>{const s0=showModal;showModal=function(){const r=s0.apply(this,arguments);const d=document.querySelector('#modal .dlg');if(d)d.classList.remove('kpanel');return r};window.showModal=showModal})();

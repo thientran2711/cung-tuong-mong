@@ -1,0 +1,2 @@
+/* MUTANT (review/test-stale-harness): every S-class framed card is drawn 50 px narrower than its KIT_SIZE.frame table width (a per-card private width) — evaluated in the page by PO_MUTANT=<this file>; panel-size MUST go RED («FRAME WIDTH != KIT_SIZE.frame table»). Never shipped in the game. */
+(()=>{const s0=showModal;showModal=function(){const r=s0.apply(this,arguments);const d=document.querySelector('#modal .dlg[data-ksz="S"]');if(d)d.style.setProperty('width',(d.getBoundingClientRect().width-50)+'px','important');return r};window.showModal=showModal})();

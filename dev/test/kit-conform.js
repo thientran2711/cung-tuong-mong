@@ -11,7 +11,7 @@
    Verdict per case: CONFORMS · MIXED (template frame, but hand-made blocks inside: .kpraw with non-kit classes, inline grid/flex/absolute
    layouts, a second picture) · CUSTOM (not a kit panel at all). Exit 1 when any case is MIXED / CUSTOM, or a float sits over the tabs.
    usage: node dev/test/kit-conform.js <url> <out.json> [WxH,...] [maxPend]   (default 755x1000; maxPend 0 = all) */
-const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const fs=require('fs');const [,,URL,OUT,SIZES,MAXP]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
+const {chromium}=require('./lib/dlgs-off').pw('off');/* checks cards / screens: side-line dialogue scenes off (lib/dlgs-off.js) */const PO=require('./lib/pend-open');const COV=new PO.Cov('kit-conform');const fs=require('fs');const [,,URL,OUT,SIZES,MAXP]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
 /* kit block classes allowed inside .kpmain (KIT §9 / §51 / §46 / §49 / §52 / §58 / §70 / §72) */
 const KIT_BLOCK=/^(kfacts|kfact|kb|kpkb|kpsec|kpst|kpnote|ktiers|kchips|kchip|kpfaces|faces|kpl|kmlist|krel3|krelt|kreltab|kitrows|kidet|kchecks|kchk|kpidn|kpidt|kstgrid|kpick|kmc|kmc-[a-z]+|kinv[a-z]*|kshg|kshop|kgift[a-z]*|kip[a-z]*|kev[a-z]*|kintel|kevid|kthreat|kwhy|kodm|ktile[s]?|kexam[a-z]*|kpromo[a-z]*|kflip[a-z]*|ksub|kpkf|kbullets|kpicks|kslot[a-z]*|ksl[a-z]*|kpets?|kpet[a-z]*)$/;
 const VPS=(SIZES||'755x1000').split(',');
@@ -20,15 +20,11 @@ const VPS=(SIZES||'755x1000').split(',');
   const ctx=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:W<1100,serviceWorkers:'block',reducedMotion:'reduce'});
   const p=await ctx.newPage();p.setDefaultTimeout(60000);p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
   await p.goto(URL,{waitUntil:'domcontentloaded'});await p.addStyleTag({content:'#kroul,#kroulw,.kroul,.kcf{display:none!important}'});
-  await p.waitForFunction(()=>typeof start==='function'&&typeof showModal==='function'&&window.__ctmBuilt===1,null,{timeout:180000});/* real condition: the game script ran to its end (was a 2.5 s timer) */
-  /* SIDE-LINE DIALOGUE SCENES (jdlgs.js) play BEFORE a card and wait for the player's taps; this gate checks the CARD frames, so it turns the scenes off (BAL.dlgs.on, the one switch). The scenes themselves are kit (kitScene / kitDialogue, KIT §93/§95) and are played tap by tap on both devices by dev/test/dlgs-play.js. */
-  /* (turned off by the one switch lib/dlgs-off.js pw('off') at the top: every context of this run) */
-  await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();try{localStorage.clear()}catch(e){}SLOT=3;document.getElementById('title').hidden=true;for(let i=0;i<60;i++){try{nlNew()}catch(e){}start();if(!isSrv())break}});
-  /* start() hands S over asynchronously (measured 1.2-2 s; the 'S undefined' crash of emotion-acts): wait for S itself, then re-roll a servant life (was 15 x 400 ms timers) */
-  for(let i=0;i<15;i++){await p.waitForFunction(()=>typeof S!=='undefined'&&!!S&&!!S.name,null,{timeout:30000});const srv=await p.evaluate(()=>{const s=isSrv();if(s)try{nlNew()}catch(e){}start();return s});if(!srv)break}
+  const bt=await PO.boot(p,{timeout:240000});if(!bt||!bt.ok){console.log(sz,'BOOT FAIL',JSON.stringify(bt));process.exit(1)}/* lib/pend-open: sync life (no Luân hồi card in the way); the old nlNew()+start() loop left #klife on top of every card = 344 MISSING, 1 CONFORMS */
+  if(process.env.PO_MUTANT)await p.evaluate(fs.readFileSync(process.env.PO_MUTANT,'utf8'));/* PO_MUTANT=<js>: a deliberate fault (mutant check) */
   await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true;try{S.inv.push({k:"tramngoc",from:"me"})}catch(e){}tab='act';render()});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));/* render is synchronous; 2 frames instead of 1.2 s */
   const res={};
-  const check=async(name)=>{if(process.env.KC_V)console.log('..',name,await p.evaluate(()=>{const w=window.__kcwhy;window.__kcwhy='';return w||''}));await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));/* dialogs are written synchronously (reducedMotion); 2 frames instead of 450 ms */const r=await p.evaluate(KB=>{const KIT_BLOCK=new RegExp(KB);const kf=document.getElementById('kidfl');const M=kf||document.getElementById('modal');if(!M||(!kf&&M.hidden))return null;const d=M.querySelector('.dlg');if(!d)return{v:'CUSTOM',why:['no .dlg']};
+  const check=async(name,known)=>{const q0=await p.evaluate(()=>(typeof Q!=='undefined'?Q.length:0)+(document.getElementById('kidfl')?1:0));if(q0)await PO.shown(p,known?600:2500);/* lib/pend-open: wait for the card itself (real condition), never a fixed timer */if(process.env.KC_V)console.log('..',name,await p.evaluate(()=>{const w=window.__kcwhy;window.__kcwhy='';return w||''}));await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));/* dialogs are written synchronously (reducedMotion); 2 frames instead of 450 ms */const r=await p.evaluate(KB=>{const KIT_BLOCK=new RegExp(KB);const kf=document.getElementById('kidfl');const M=kf||document.getElementById('modal');if(!M||(!kf&&M.hidden))return null;const d=M.querySelector('.dlg');if(!d)return{v:'CUSTOM',why:['no .dlg']};
     const why=[];if(!d.classList.contains('kpanel'))return{v:/pcm/.test(M.className+d.className)?'EXEMPT':'CUSTOM',why:['not .kpanel'],cls:d.className};
     if(!d.querySelector(':scope > .kph'))why.push('no kit header .kph');
     const mb=d.querySelector('#mb')||d.querySelector(':scope > .body');if(!mb)return{v:'CUSTOM',why:['no #mb']};
@@ -59,7 +55,7 @@ const VPS=(SIZES||'755x1000').split(',');
      [...d.querySelectorAll('.opts > button.ka, .kpscopts > button.ka')].forEach(bt=>{const t=((bt.querySelector('.kan')||bt).textContent||'');const who=P.find(v=>t.includes(v.name));if(!who)return;
       const art=bt.querySelector(':scope > .kaart');if(art&&tpl!=='T3'&&!art.querySelector('.pcp,.md,.pframe,.pfwrap,[class*="kpor"],.kopface,img[src*="/por-"],img[src*="/fig"],img[src*="face"],img[src*="unknown"]'))why.push('generic picture on a person option: '+t.trim().slice(0,40))})}catch(e){}
     return{v:why.length?(d.classList.contains('kpanel')?'MIXED':'CUSTOM'):'CONFORMS',tpl,why:[...new Set(why)].slice(0,6),seal:(d.querySelector('.kpseal')||{}).textContent||'',title:((d.querySelector('.kptitle')||{}).textContent||'').slice(0,50)}},KIT_BLOCK.source);
-   res[name]=r||{v:'MISSING'};
+   res[name]=r||{v:'MISSING'};if(!known)COV.add({st:r?'shown':q0?'held':'dropped'},name);
    await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true;try{kitItemCardClose&&kitItemCardClose()}catch(e){}})};
   const run=async(name,fn,arg)=>{try{await p.evaluate(fn,arg)}catch(e){errs.push(name+': '+String(e.message).slice(0,120))}await check(name)};
   /* the panel family (panel-size cases) */
@@ -94,15 +90,8 @@ const VPS=(SIZES||'755x1000').split(',');
   await run('coop-lobby',()=>{Q.length=0;document.getElementById('modal').hidden=true;showTitle();setTimeout(()=>{const b=document.querySelector('#modal .kco,#modal [data-coop],#modal [data-tgo=coop]');if(b)b.click()},300)});
   await p.evaluate(()=>{try{document.getElementById('title').hidden=true}catch(e){}Q.length=0;document.getElementById('modal').hidden=true;render()});
   /* every PEND event dialog */
-  const ids=await p.evaluate(()=>Object.keys(PEND));let n=0;
-  for(const id of ids){if(+MAXP&&n>=+MAXP)break;
-   const ok=await p.evaluate(id=>{const v=liveRivals(true)[0];const iix=S.inv.findIndex(e=>e&&e.k==="tramngoc");for(const pp of [{v:v&&v.id,ix:iix},{ix:iix},{v:v&&v.id},{}]){let d=null;try{d=PEND[id](Object.assign({},pp))}catch(e){d=null}if(!d||!(d.o||d.t))continue;try{Q.length=0;pushDil(mkP(id,pp),id);showModal();if(Q.length)return true}catch(e){}}return false},id);
-   if(ok){n++;await check('PEND:'+id)}}
-  /* servant road: a servant life, its PEND dialogs */
-  const srvOk=await p.evaluate(()=>{for(let i=0;i<120;i++){try{store.set(NL_KEY,null)}catch(e){}start();if(typeof isSrv==='function'&&isSrv())return true}return false});
-  if(srvOk){await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true;render()});let m=0;
-   for(const id of ids){if(m>=+(process.env.KC_SRV||25))break;const ok=await p.evaluate(id=>{for(const pp of [{},{v:(liveRivals(true)[0]||{}).id}]){let d=null;try{d=PEND[id](Object.assign({},pp))}catch(e){d=null}if(!d||!(d.o||d.t))continue;try{Q.length=0;pushDil(mkP(id,pp),id);showModal();if(Q.length)return true}catch(e){}}return false},id);
-    if(ok){m++;await check('SRV:'+id)}}}
+  const ids=await PO.pendIds(p);let n=0;
+  for(const id of ids){if(+MAXP&&n>=+MAXP)break;const r=await PO.pendOpen(p,id,{ms:6000});COV.add(r,'PEND:'+id+'@'+sz);if(r.st==='shown'){n++;await check('PEND:'+id,1)}await PO.reset(p)}
   /* MULTI-PAGE EVENTS (owner 16/11 07:37Z, OD:L963): ONE event = ONE frame size for all its pages / steps; a person pop-up outside #modal (tutorial coach, tip) is the
      kitPersonDlg template (full-body figure left, picture right top, buttons bottom). Fails when the 4 intro pages (or the spotlight steps) differ in size. */
   const tourFails=[];
@@ -127,9 +116,14 @@ const VPS=(SIZES||'755x1000').split(',');
   tourFails.forEach(x=>floats.push(x));
   let retired=[];try{const h=await (await p.request.get(URL)).text();retired=['EL.id="kctm"','el.id="kgoalst"'].filter(x=>h.includes(x))}catch(e){errs.push('retired check: '+String(e.message).slice(0,80))}
   retired.forEach(x=>floats.push('retired float in code: '+x));
+  /* servant road: a servant life, its PEND dialogs */
+  let srvOk=false;for(let t=0;t<80&&!srvOk;t++){const sb=await PO.boot(p,{srv:true,timeout:240000});srvOk=!!(sb&&sb.ok)&&await p.evaluate(()=>typeof isSrv==='function'&&isSrv())}/* re-roll lives through the sync boot until a servant life comes up *//* a servant life through the same sync boot (the old 120 x start() loop hit the Luân hồi card) */
+  if(!srvOk)console.log(sz,'no servant life in 80 sync boots (SRV cards not reached)');if(srvOk){let m=0;
+   for(const id of ids){if(m>=+(process.env.KC_SRV||25))break;const r=await PO.pendOpen(p,id,{ms:6000});COV.add(r,'SRV:'+id+'@'+sz);if(r.st==='shown'){m++;await check('SRV:'+id,1)}await PO.reset(p)}}
+  /* (the servant road runs LAST: a second boot in the same page leaves the tutorial tour without its card) */
   const cnt={};Object.values(res).forEach(r=>cnt[r.v]=(cnt[r.v]||0)+1);
   R[sz]={count:cnt,floats,res,errs};if((cnt.MIXED||0)+(cnt.CUSTOM||0)+floats.length)bad++;
   console.log(sz,JSON.stringify(cnt),'floats:',floats.join(',')||'none');
   Object.entries(res).filter(([k,r])=>/MIXED|CUSTOM/.test(r.v)).forEach(([k,r])=>console.log('  ',r.v,k,r.tpl||'',r.why.join(' | ')));
   await ctx.close()}catch(e){console.log(sz,'CRASH',String(e.message).slice(0,80));R[sz]={crash:String(e.message).slice(0,200)};bad++}}
- fs.writeFileSync(OUT,JSON.stringify(R,null,1));await b.close();process.exit(bad?1:0)})().catch(e=>{console.error(e);process.exit(1)});
+ fs.writeFileSync(OUT,JSON.stringify(R,null,1));await b.close();const cx=COV.exit();process.exit(bad||cx?1:0)})().catch(e=>{console.error(e);process.exit(1)});
