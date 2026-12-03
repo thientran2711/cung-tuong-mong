@@ -56,5 +56,7 @@ Measured: person tip (Tống ma ma) 560x504; no-person tip 560x368 (short) / 560
 - kit-std-scan (REPORT_ONLY, Fold + iPad): only X08 ×1 (court-tab «Trong cung: Một vị Tần tâu xin Hàm An cu…» ellipsis = MAIN-AUDIT-1 family D, on LIVE too; baseline 28).
 - Pre-existing, not this unit: LIVE coop-one-world flake; the court-row ellipsis.
 
-## Handover
-None needed: finished in this seat (ctx ~45 % < START_CTX + 40 % = 45 % line, ceiling 60 %). Worktrees /home/user/wt/{xl,xlb,xlive,ho} are container-local; delete after push.
+## Handover (12/03 ~06:45Z, ctx 42.6 % of 1M, roll line ≈ 45 %)
+Order from Foreman B c8 06:39Z: restack onto **lb1-81 af2eab3e** (LIVE 052e8a4f) → n22 Fold + iPad → quickcheck ×3 vs 052e8a4f → QC READY to QC-5 (session_01N1tNP3TGZnAL3N3KFQWvQy) + RV READY to Foreman B c8 for B-RV-19 (RV-18 rolled).
+How (if this seat stops before it is done): in a sparse worktree of review/kit-audit1-xl: `git reset --hard af2eab3e; git cherry-pick -n e6a3130b; git checkout af2eab3e -- index.html sw.js` (sources apply clean: jend.js, jksize.js, KIT.md, dev/test/n22-endcard-fit.js), then `python3 dev/build/assemble.py && bash dev/site/build_site.sh`, commit, `git push -f`. Gates: `DEV=Fold node dev/test/n22-endcard-fit.js` + `DEV=iPad …` (48/48 each, quiet box: under load a stale scroll cue gives false Fold FAILs), `node dev/test/xl-one-size.js "" 755x1000@1,1180x820@1`, then `CTM_LIVE_REF=052e8a4f bash dev/tools/quickcheck.sh HEAD --cpu 4` ×3 one after another (restore index.html/sw.js after each). A G4 50-coop-one-world red = known LIVE flake (alone ×5: branch 1/5, LIVE 2/5).
+Worktrees /home/user/wt/xl + /home/user/wt/ho are container-local.
