@@ -18,7 +18,7 @@ if(typeof over!=="function")return;
 const strip=s=>String(s==null?"":s).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
 const R=()=>{try{return BAL.endc.rev}catch(e){return null}};
 /* sentences of a passage (a sentence ends with . ! ? … before a space and a capital / an opening quote) */
-const sents=s=>strip(s).split(/(?<=[.!?…])\s+(?=[\p{Lu}“"«])/u).map(x=>x.trim()).filter(Boolean);
+const sents=s=>strip(s).replace(/([.!?…])\s+(?=[\p{Lu}“"«])/gu,"$1\n").split("\n").map(x=>x.trim()).filter(Boolean);/* no regex lookbehind: Safari < 16.4 (webkit-syntax gate) */
 function endRevArgs(h,t,fate,alive){const B=R()||{kick:{}},K=B.kick||{};
  const live=typeof overAlive==="function"?overAlive(fate,alive):alive!==false;const H=strip(h);
  const kick=/^Đại kết cục/.test(H)?K.ge:live?K.live:K.dead;
