@@ -31,6 +31,8 @@ js+='\n'+cdn('jsrvguard.js',open(d+'build/jsrvguard.js',encoding='utf-8').read()
 # jnolock (review/hardlock-choice r3): the ONE no-dead-card rule (laws 2/3/14; replaces jdeadcard); the OUTERMOST showModal / chooseM wrappers, so every inner one sees the same roads
 js+='\n'+cdn('jnolock.js',open(d+'build/jnolock.js',encoding='utf-8').read())
 # jreg (review/story-frame): every registry pass also covers the entries later modules added (regEach); sweep at the script end + after load timers
+# jfacerng (B-SEED3-TQ-DRIFT): the OUTERMOST face pickers (figPick / drawF / faceFor / f88Draw / f88Carry / f88FreeMaid / giveFace / figThPick) draw from a face stream, never the world's — after every module that wraps them (j52, j88, j96, jselxday, jcoophl…)
+js+='\n'+cdn('jfacerng.js',open(d+'build/jfacerng.js',encoding='utf-8').read())
 js+='\ntry{regSweep();setTimeout(regSweep,0)}catch(e){console.error(e)}\n'
 open(d+'build/all.js','w',encoding='utf-8').write(js)
 subprocess.run(['node','--check',d+'build/all.js'],check=True)
