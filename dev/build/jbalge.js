@@ -252,5 +252,5 @@ BAL.endc={
  /* «Về sau» of an ending that has no jleave passage: years lived on [min,max] by direction, × (sucA + Sức/sucD) like BAL.leave; age never above BAL.leave.maxAge */
  yrs:{giu:[8,36],quyen:[10,40],roi:[10,40],theo:[10,40],ht:[8,30],tu:[4,24]},
  /* the ENDING REVEAL (jendrevw → kit kitEndReveal, owner OD 02/12 ~13:35Z): the kicker of the gold title «<kick> · <ending name>» — the words the end card already uses */
- rev:{kick:{ge:"Đại kết cục",live:"Kết cục",dead:"Mệnh tận"}}
+ rev:{kick:{ge:"Đại kết cục",live:"Kết cục",dead:"Mệnh tận"},minW:4/* E2-END-REVEAL-2: the fewest words an ending's own sentence needs to be its epilogue line (shorter = a bare cause/fate word, e.g. «Bệnh nặng.») */}
 };

@@ -26,8 +26,8 @@ const CODE=[];
 for(const f of fs.readdirSync(BD).filter(x=>/^j.*\.js$/.test(x))){const s=fs.readFileSync(path.join(BD,f),'utf8');const re=/(?<![\w.])(over|kcEndDo|kc2End)\(/g;let m;
  while((m=re.exec(s))){const a=callArgs(s,m.index+m[0].length);if(!a.length||!/^["\w]/.test(a[0])||/^(h|e\.h|d\.exit)\b/.test(a[0]))continue;
   const hs=[...a[0].matchAll(/"([^"]+)"/g)].map(x=>x[1]);const f2=a[2]||'';const fl=/^"([^"]*)"$/.exec(f2)||/^`([^`]*)`$/.exec(f2);
-  for(const h of hs)CODE.push({src:f,fn:m[1],h,fate:fl?fl[1].replace(/\$\{[^}]*\}/g,'X'):h,alive:a[3]==='true'?true:a[3]==='false'?false:undefined})}
- if(f==='jkc.js'){const km=s.slice(s.indexOf('function kcMarry('),s.indexOf('function kcElopeLive'));for(const x of km.matchAll(/h="([^"]+)"/g))CODE.push({src:f,fn:'kcMarry',h:x[1],fate:x[1]});
+  for(const h of hs)CODE.push({src:f,fn:m[1],h,tx:a[1]||'',fate:fl?fl[1].replace(/\$\{[^}]*\}/g,'X'):h,alive:a[3]==='true'?true:a[3]==='false'?false:undefined})}
+ if(f==='jkc.js'){const km=s.slice(s.indexOf('function kcMarry('),s.indexOf('function kcElopeLive'));for(const x of km.matchAll(/h="([^"]+)";t=(`[^`]*`)/g))CODE.push({src:f,fn:'kcMarry',h:x[1],tx:x[2],fate:x[1]});
   const ke=s.slice(s.indexOf('function kcEnd(id)'),s.indexOf('function kcEndDo('));for(const x of ke.matchAll(/(\w+):\["([^"]+)",/g))CODE.push({src:f,fn:'kcEnd',id:x[1],h:x[2]})}}
 /* every over() call site in the code, dynamic ones too (the before/after list of law 11) */
 const SITES=[];for(const f of fs.readdirSync(BD).filter(x=>/^j.*\.js$/.test(x))){const L=fs.readFileSync(path.join(BD,f),'utf8').split('\n');
@@ -35,7 +35,11 @@ const SITES=[];for(const f of fs.readdirSync(BD).filter(x=>/^j.*\.js$/.test(x)))
 const SPEC=[['Tuổi xuân tàn trong lãnh cung','Tuổi xuân qua đi trong lãnh cung',true],['Thái phi theo con ra phủ','Thái phi theo con ra phủ',true],
  ['Cùng người du ngoạn thiên hạ','Theo Hoàng thượng du ngoạn thiên hạ',true],['Một đời nơi lãnh cung','Sống trọn đời nơi lãnh cung',true],
  ['Xin dời ra biệt cung','Dời ra biệt cung sau quốc tang',true],['Theo Hoàng thượng · Song phi tiêu dao','Cùng Thái thượng hoàng du ngoạn: Song phi tiêu dao',true]];
-const DEATHS=[['Hồng nhan bạc mệnh','bệnh nặng','Bệnh nặng'],['Hồng nhan bạc mệnh','bị đầu độc','Trúng độc'],['Ban chết','Bị ban chết.','Ban chết'],['Tư thông bị phát giác','x','Tư thông bị phát giác'],['Hồng nhan bạc mệnh','khó sinh','Khó sinh']];
+/* plain deaths, each through its REAL caller with the real text (E2-END-REVEAL-2: no t="x" anywhere): die() · jpq pqDoom (Ban chết, its real txt from jpq) ·
+   j30 «Tư thông bị phát giác» (its literal text, read from the code) · j8 deathSentence («Bị ban chết vì tư thông», jroute's real argument) · jkc kcElope (Bỏ trốn, drowned) */
+const SRCT=(f,re)=>{const m=re.exec(fs.readFileSync(path.join(BD,f),'utf8'));return m?m[1]:''};
+const DEATHS=[['die','Bệnh nặng'],['die','Trúng độc'],['die','Khó sinh'],['pq','Ban chết',SRCT('jpq.js',/return pqDoom\(a,who,(`[^`]*`)\)/)],
+ ['over','Tư thông bị phát giác',SRCT('j30.js',/over\("Tư thông bị phát giác",("[^"]*")/),'Ban chết: tư thông bại lộ'],['ds','Bị ban chết vì tư thông'],['kc','Bỏ trốn']];
 async function boot(b,w,h,url,o={}){const ctx=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:o.dpr||1,serviceWorkers:'block'});const p=await ctx.newPage();p.setDefaultTimeout(0);
  const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
  await p.goto(url,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function'&&typeof ser==='function',null,{timeout:0});await p.waitForTimeout(2500);return {ctx,p,errs}}
@@ -46,7 +50,12 @@ const LIFE=async(quietOn)=>{quiet=true;document.getElementById('title').hidden=t
  console.log(`over()/die()/kc*/succEnd call sites in dev/build: ${SITES.length} (every one ends in over() → jendrevw; list: --sites)`);if(AR.includes('--sites'))SITES.forEach(s=>console.log('SITE',s));
  /* ================= (A) coverage ================= */
  if(!AR.includes('--skip-a')){const {ctx,p,errs}=await boot(b,755,1000,NEW);await p.evaluate(LIFE,true);await p.evaluate(()=>{window.__base=JSON.stringify(ser())});
-  const res=await p.evaluate(({CODE,SPEC,DEATHS})=>{const out=[];window.__rv=[];const k0=window.kitEndReveal;window.kitEndReveal=o=>{window.__rv.push(o);return false};
+  const res=await p.evaluate(({CODE,SPEC,DEATHS})=>{const out=[];
+   const NPC=(()=>{try{const v=liveRivals(true)[0];if(v&&v.name)return v.name}catch(e){}try{return empName()}catch(e){return S.name}})();
+   const STUB=new Proxy(function(){},{get:(o,k)=>k===Symbol.toPrimitive?()=>NPC:k==='toString'||k==='valueOf'?()=>NPC:k==='length'?1:STUB,apply:()=>NPC});
+   const SCOPE=new Proxy({},{has:(o,k)=>typeof k==='string'&&!(k in window),get:(o,k)=>k===Symbol.unscopables?undefined:STUB});
+   const realT=x=>{x=String(x||'').trim();if(!x)return '';try{const v=new Function('__sc','with(__sc){return ('+x+')}')(SCOPE);if(typeof v==='string')return v}catch(e){}
+    return x.replace(/^[`"]|[`"]$/g,'').replace(/\$\{[^{}]*(\{[^{}]*\}[^{}]*)*\}/g,NPC)};window.__realT=realT;window.__rv=[];const k0=window.kitEndReveal;window.kitEndReveal=o=>{window.__rv.push(o);return false};
    const reset=()=>{try{deser(JSON.parse(window.__base))}catch(e){}S.dead=false;['ecEp','lvEp','endDir','kesT','fate','kend'].forEach(k=>delete S[k]);S.ge=null;S.r97=[];Q.length=0;try{KIT_END.next=''}catch(e){}window.__rv=[]};
    const K=(BAL.endc.rev||{kick:{}}).kick,KV=Object.values(K);/* BEFORE build: no table → every ending FAILS (non-vacuous) */
    const run=(fam,id,go,o={})=>{reset();let e='';try{go()}catch(x){e=String(x).slice(0,120)}const rv=window.__rv.slice();const a=rv[0]||{};const bad=[];
@@ -58,27 +67,27 @@ const LIFE=async(quietOn)=>{quiet=true;document.getElementById('title').hidden=t
     const cm=Q.find(x=>x&&x.kend);const cardDead=!!(cm&&/Mệnh tận/.test(String(cm.h).replace(/<[^>]+>/g,'')));
     if(o.dead!=null&&o.dead!==cardDead)bad.push(`expected ${o.dead?'death':'alive'}, card says ${cardDead?'death':'alive'}`);
     if(cardDead&&kick!==K.dead)bad.push('death without «Mệnh tận»');if(!cardDead&&kick===K.dead)bad.push('alive ending says «Mệnh tận»');if(o.ge&&kick!==K.ge)bad.push('grand exit without «Đại kết cục»');
-    const L=String(a.line||'');if(!L.trim())bad.push('empty line');if(/[%<>{}]|undefined|null|NaN/.test(L+T))bad.push('bad chars: '+(L+T).slice(0,80));
+    const L=String(a.line||'');if(!L.trim())bad.push('empty line');if(L.split(/\s+/).filter(w=>/\p{L}{2,}/u.test(w)).length<2||(L.match(/\p{L}/gu)||[]).length<6)bad.push('line too thin: '+L);if(/[%<>{}]|undefined|null|NaN/.test(L+T))bad.push('bad chars: '+(L+T).slice(0,80));
     /* a second over() on the dead life: nothing more */
     window.__rv=[];try{over('Hồng nhan bạc mệnh','x','x')}catch(x){}if(window.__rv.length)bad.push('second over() on a dead life revealed again');
-    out.push({fam,id,dir:a.dir,title:T,line:L,bad})};
+    out.push({fam,id,dir:a.dir,title:T,line:L,bad,plain:!!(o.stay||fam==='death')})};
    for(const bb in GE_CAT)GE_CAT[bb].e.forEach((e,i)=>{const ti=e[6];const exit=(BAL.ge.exitSum||[]).includes(e[5])||(BAL.ge.exitFork||[]).includes(e[3]);
     run('grand',`${bb}_${i+1}${exit?' exit':' stay'}`,()=>{S.ge={b:bb,st:['o','o','o','o'],res:{ok:1,i,sh:'t',ti,life:1}};
-     if(exit){kitEndNext('grand');if(typeof lpvGe==='function')lpvGe(e,null);over(`Đại kết cục · ${ti}`,'x',`Đại kết cục: ${ti}`,true)}else die('Bệnh nặng')},{dead:!exit,ge:exit})});
+     if(exit){kitEndNext('grand');if(typeof lpvGe==='function')lpvGe(e,null);const de=GE_DATA[bb]&&GE_DATA[bb].e[i];over(`Đại kết cục · ${ti}`,geF(de?de.t:''),`Đại kết cục: ${ti}`,true)}else die('Bệnh nặng')},{dead:!exit,ge:exit,stay:!exit})});
    const R=RARE97.defs;for(const a in R){const d=R[a];if(!/^[a-z]/.test(a)||!d.tag)continue;
-    run('rare',`${a}${d.exit?' exit':' stay'}`,()=>{S.r97=[{a,tag:d.tag,ti:d.ti,t:S.turn}];if(d.exit){kitEndNext('rare');over(d.exit[2],'x',d.exit[4],true)}else die('Bệnh nặng')},{dead:!d.exit})}
+    run('rare',`${a}${d.exit?' exit':' stay'}`,()=>{S.r97=[{a,tag:d.tag,ti:d.ti,t:S.turn}];if(d.exit){kitEndNext('rare');over(d.exit[2],fill67(d.exit[3],{act:{},a}),d.exit[4],true)}else die('Bệnh nặng')},{dead:!d.exit,stay:!d.exit})}
    const kcLife=(o,two,gate)=>{S.origin=Object.assign({},ORIGINS.find(x=>x.k===o)||S.origin);S.kcPick='nha';S.kc=null;window.__bot=1;
     try{if(two)kc2Init(two);else kcInit()}catch(e){S.kc=S.kc||{kd:two||'',vil:'làng Hạ Trang',fam:[],suit:[],log:[],at:{}}}finally{delete window.__bot}
     S.kc.inPal=0;if(gate){S.kc.lv=1;S.kc.trv=1}else{S.kc.lv=0;S.kc.trv=0}Q.length=0;S.dead=false;window.__rv=[]};
    const seen=new Set();
    for(const c of CODE){const key=`${c.fn}|${c.h}|${c.fate}`;if(seen.has(key))continue;seen.add(key);
-    const go=c.fn==='over'?()=>over(c.h,'x',c.fate,c.alive):c.fn==='kc2End'?()=>{kcLife('cnv','dan');kc2End(c.h,'x')}:c.fn==='kcEnd'?()=>{kcLife('tt',0);kcEnd(c.id)}:()=>{kcLife('tt',0);kcEndDo(c.h,'x',c.fate)};
+    const go=c.fn==='over'?()=>over(c.h,realT(c.tx),c.fate,c.alive):c.fn==='kc2End'?()=>{kcLife('cnv','dan');kc2End(c.h,realT(c.tx))}:c.fn==='kcEnd'?()=>{kcLife('tt',0);kcEnd(c.id)}:()=>{kcLife('tt',0);kcEndDo(c.h,realT(c.tx),c.fate)};
     if(c.fn==='over'&&c.h==='Hồng nhan bạc mệnh')continue;
     run(c.fn==='over'?'closure':'home',`${c.h} (${c.fn}${c.id?' '+c.id:''} · ${c.src})`,go,{})}
    if(typeof SUCC_END==='object')for(const k in SUCC_END){const h=SUCC_END[k].h;
     run('closure',`${h} (succEnd ${k})`,()=>{S.succ={p:k[0],ch:2,y0:S.year,dm:k==='a_dm'?1:0};succEnd(k)},{})}
-   for(const [h,f,al] of SPEC)run('closure',`${h} (spec)`,()=>over(h,'x',f,al),{});
-   for(const [h,t,f] of DEATHS)run('death',f,()=>h==='Hồng nhan bạc mệnh'?die(f):over(h,t,f),{dead:true});
+   for(const [h,f,al] of SPEC){const c=CODE.find(x=>x.h===h&&x.tx);run('closure',`${h} (spec)`,()=>over(h,c?realT(c.tx):f,f,al),{})}
+   for(const [k,f,tx,fa] of DEATHS)run('death',f,()=>k==='die'?die(f):k==='pq'?pqDoom(S,'emp',realT(tx)):k==='over'?over(f,realT(tx),fa):k==='ds'?(S.mercy=1,deathSentence(S,f)):(kcLife('tt',0),kcElope(false,false)),{dead:true});
    window.kitEndReveal=k0;
    /* the first picture of every direction: a real image that loads */
    const pics={};for(const d in BAL.endc.dir){const P=kitEndRevealPics(d);pics[d]={first:P[0]||'',c:BAL.endc.dir[d].next,cOn:(()=>{try{return KIT_CDNHAVE?KIT_CDNHAVE.has(BAL.endc.dir[d].next):null}catch(e){return null}})()}}
@@ -88,6 +97,13 @@ const LIFE=async(quietOn)=>{quiet=true;document.getElementById('title').hidden=t
   const fams={};const dist={};for(const r of res.out){const f=fams[r.fam]||(fams[r.fam]={n:0,ok:0,miss:[]});f.n++;if(!r.bad.length)f.ok++;else f.miss.push(`${r.id}: ${r.bad.join('; ')}`);dist[r.dir]=(dist[r.dir]||0)+1}
   console.log('\n(A) COVERAGE — every ending reaches the reveal once\n| family | endings | reveal ok |\n|---|---|---|');for(const f in fams)console.log(`| ${f} | ${fams[f].n} | ${fams[f].ok} |`);
   console.log('directions:',JSON.stringify(dist));
+  /* E2-END-REVEAL-2 (RV-E2-84 FAIL 1, law 3): no epilogue line shared by ≥3 endings with different titles; allow-list = plain deaths only (die() / a stay that dies later) */
+  const by={};for(const r of res.out){(by[r.line]=by[r.line]||[]).push(r)}const sh=Object.entries(by).filter(([l,v])=>new Set(v.map(r=>r.title)).size>=3);
+  const shBad=sh.filter(([l,v])=>v.some(r=>!r.plain));
+  console.log(`\n| shared epilogue lines (≥3 endings, different titles) | lines | rows |\n|---|---|---|\n| all | ${sh.length} | ${sh.reduce((n,[l,v])=>n+v.length,0)} |\n| outside the plain-death allow-list | ${shBad.length} | ${shBad.reduce((n,[l,v])=>n+v.filter(r=>!r.plain).length,0)} |`);
+  console.log(`distinct lines: ${Object.keys(by).length} / ${res.out.length}`);
+  for(const [l,v] of shBad.slice(0,12))log(false,`(A) line shared by ${v.length} endings (${new Set(v.map(r=>r.title)).size} titles)`,{line:l,ids:v.slice(0,6).map(r=>r.id)});
+  log(shBad.length===0,'(A) every epilogue line belongs to its ending (none shared by ≥3 titles outside plain deaths)');
   for(const f in fams)for(const m of fams[f].miss.slice(0,15))log(false,`(A) ${f} ${m}`);
   if(AR.includes('--rows'))for(const r of res.out)console.log(`ROW | ${r.fam} | ${r.id} | ${r.dir} | ${r.title} | ${r.line}`);
   console.log('\n| dir | first picture | loads (px wide) | C END-DIR-ART on CDN |\n|---|---|---|---|');
@@ -99,7 +115,11 @@ const LIFE=async(quietOn)=>{quiet=true;document.getElementById('title').hidden=t
   ['roi',()=>over('Xuất cung','Ngươi rời cung theo lệ.','Xuất cung',true)],
   ['theo',()=>over('Được ban hôn','Hoàng thượng ban hôn cho ngươi.','Được ban hôn',true)],
   ['ht',()=>over('Cùng người du ngoạn thiên hạ','Hoàng thượng nhường ngôi.','Theo Hoàng thượng du ngoạn thiên hạ',true)],
-  ['tu',()=>die('Bệnh nặng')]];
+  ['tu',()=>die('Bệnh nặng')],
+  /* E2-END-REVEAL-2: the LONGEST own line of all endings (the grand exit whose payoff sentence is longest, picked in the page) must still fit above the button */
+  ['long',()=>{let best=null;for(const b in GE_CAT)GE_CAT[b].e.forEach((e,i)=>{const exit=(BAL.ge.exitSum||[]).includes(e[5])||(BAL.ge.exitFork||[]).includes(e[3]);const d=GE_DATA[b]&&GE_DATA[b].e[i];
+    if(!exit||!d)return;const t=geF(d.t),S0=String(t).replace(/<[^>]+>/g,'').replace(/([.!?…][”"»]?)\s+(?=[\p{Lu}“"«])/gu,'$1\n').split('\n'),z=S0[S0.length-1]||'';if(!best||z.length>best.n)best={b,i,ti:e[6],t,n:z.length}});
+   S.ge={b:best.b,st:['o','o','o','o'],res:{ok:1,i:best.i,sh:'t',ti:best.ti,life:1}};kitEndNext('grand');over(`Đại kết cục · ${best.ti}`,best.t,`Đại kết cục: ${best.ti}`,true)}]];
  if(!AR.includes('--skip-b'))for(const [w,h] of SIZES){const tag=`${w}x${h}`;const {ctx,p,errs}=await boot(b,w,h,NEW,{dpr:SHOT?2:1});
   for(const [d,fn] of CASES){const T=`(B) ${tag} ${d}`;let inkTaps=0;await p.evaluate(LIFE,false);await p.evaluate(()=>{window.__base2=window.__base2||JSON.stringify(ser())});
    await p.evaluate(()=>{deser(JSON.parse(window.__base2));S.dead=false;Q.length=0;['ecEp','lvEp','endDir','kesT','fate','kend'].forEach(k=>delete S[k]);S.ge=null;S.r97=[]});
