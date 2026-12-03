@@ -917,3 +917,20 @@ Until MAIN rules, the guard reports them as FAIL rows, frozen for LIVE.
 
 ### Next (queue)
 84 veil-keep, 80, 82 restacks: waiting for their shas from LB-1 (session_01N1tNP6VmxsKFvgvw4UcDCK). Command per unit: `KSG_BUILD=<wt>/dev/build node dev/test/kit-size-guard.js <url> <out>` with the guard from review/kit-size-guard (or quickcheck once hook 97 lands). Then keeper backlog r29.
+
+### KEEPER 28 — «SIZE OK dc42a23dfff» (unit 85 = lb1-105 MG-GUIDE + END-REVEAL inert, FF of LIVE c1d9d1bd) — guard r2 review/kit-size-guard-r2 6a7b9bab
+No NEW size fault vs the frozen LIVE c1d9d1bd baseline (Fold 755x1000 + iPad 1180x820; coverage at/above the LIVE floor). Unit 85 does NOT fix LIVE's own faults (listed below, still owed: XL 117.9 kszFeetFit '100%' bug, stage/focus/ring no KIT_SIZE tier). WATCH: 1180x820 PEND:tsmend XL3 117.9 (= the frozen LIVE kit fault in a case the baseline runs missed).
+Coverage (figures per kind × device, LIVE floor): event stage (.kesdlg)|755x1000 0/0 · focus (kitFocus)|1180x820 1/1 · focus (kitFocus)|755x1000 1/1 · kitStage (.kstage)|1180x820 2/0 · kitStage (.kstage)|755x1000 4/0 · ring (kitRing)|1180x820 98/47 · ring (kitRing)|755x1000 98/51 · size frame (.kszf)|1180x820 7/4 · size frame (.kszf)|755x1000 8/0
+
+| frame kind | device | tier | frame size | expected | measured (min–max, n) | verdict | cases (first) |
+|---|---|---|---|---|---|---|---|
+| focus (kitFocus) | 1180x820 | — |  | — | 417.6 (1) | FAIL no KIT_SIZE tier (LIVE baseline) | shot:focus-1180x820-0 |
+| focus (kitFocus) | 755x1000 | — |  | — | 531.3 (1) | FAIL no KIT_SIZE tier (LIVE baseline) | shot:focus-755x1000-0 |
+| kitStage (.kstage) | 1180x820 | — | XL | — | 511.5–523.5 (2) | FAIL no KIT_SIZE tier (LIVE baseline) | PEND:cmTt |
+| kitStage (.kstage) | 755x1000 | — | NL | — | 641.2–655 (4) | FAIL no KIT_SIZE tier (LIVE baseline) | PEND:thbirthday, SRV:thbirthday |
+| ring (kitRing) | 1180x820 | — |  | — | 190.6–394.2 (98) | FAIL no KIT_SIZE tier (LIVE baseline) | PEND:evpick, PEND:itarget, PEND:plantsv, SRV:evpick, SRV:itarget, SRV:plantsv |
+| ring (kitRing) | 755x1000 | — |  | — | 240.9–512.5 (98) | FAIL no KIT_SIZE tier (LIVE baseline) | PEND:evpick, PEND:itarget, PEND:plantsv, SRV:evpick, SRV:itarget, SRV:plantsv |
+| size frame (.kszf) | 1180x820 | XL3 | XL | 393 | 117.9 (7) | FAIL shrunk (LIVE baseline) | PEND:j7c, PEND:tsmend, PEND:tsgiftpick, PEND:pmLad, SRV:night1, SRV:giftpick +1 |
+| size frame (.kszf) | 755x1000 | NL3 | NL | 206 | 61.8 (1) | FAIL shrunk (LIVE baseline) | PEND:vlout |
+| size frame (.kszf) | 755x1000 | XL3 | XL | 393 | 117.9 (7) | FAIL shrunk (LIVE baseline) | PEND:tsmend, PEND:tsgiftpick, PEND:vnight, PEND:selxD, SRV:night1, SRV:plantpick +1 |
+
