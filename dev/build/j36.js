@@ -5,7 +5,7 @@ let VOX={};/* key -> [files]; from audio/VOICES.json when present, else audio/vo
  if(L){for(const x of L){const f=x.file||x.src;const k=x.key||x.id||x.name;if(f&&k)(VOX[k]=VOX[k]||[]).push(f)}}else for(const k in j){const v=j[k];if(Array.isArray(v))VOX[k]=v.map(x=>typeof x==="string"?x:x.file||x.src).filter(Boolean);else if(v&&(v.files||v.variants))VOX[k]=(v.files||v.variants)}}).catch(()=>{})}catch(e){}})();
 const VOALIAS={"f-softlaugh":"f-laugh-soft","old-hmph":"old-f-hmph","m-chuckle":"m-laugh","m-grunt":"m-angry","child-giggle":"child-laugh","gossip":"crowd-gossip"};
 function voFiles(k){k=VOX[k]?k:(VOALIAS[k]||k);const L=VOX[k];if(L&&L.length)return L.map(f=>/^audio\//.test(f)?f:"audio/"+f);return [1,2].map(n=>`audio/vo-${k}-${n}.mp3`)}
-const VO={cur:null,last:{}};
+const VO={cur:null,last:{}};try{if(typeof lifeStore==="function")lifeStore("VO voice memory (last card / line keys of that life)",()=>{VO.last={};VO.lastCard=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function voice(k,force){try{if(!auOk()&&!force)return;if(!force&&Date.now()-(VO.last[k]||0)<6000)return;VO.last[k]=Date.now();const vol=OPT.vo==null?.7:OPT.vo;if(!vol)return;
  if(VO.cur){try{VO.cur.pause()}catch(e){}}const a=typeof auSrc==="function"?auSrc(new Audio(),pick(voFiles(k))):new Audio(pick(voFiles(k)));a.volume=vol;VO.cur=a;a.addEventListener("error",()=>{if(VO.cur===a)VO.cur=null});
  AU.duck=.6;if(AU.cur)AU.cur.volume=musVol();a.addEventListener("ended",()=>{AU.duck=1;if(AU.cur)AU.cur.volume=musVol();if(VO.cur===a)VO.cur=null});const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}

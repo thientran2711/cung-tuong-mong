@@ -24,7 +24,7 @@
    - co-op host (no record): placeWhere's table is replaced by the plan's place (S.where), the deeds land at once as in AG1.
    Off: BAL.ag.day.on = 0 (the per-buổi AG1 choice and the old schedule dice come back). Counters: AGD.stat, window.__agDayMs.
    ===================================================================================================================== */
-const AGD={stat:{draw:0,slots:0,deeds:0,replan:0,keep:0,touch:0,land:0,miss:0,world:0},ms:[],errs:[],oc:{},bo:null};
+const AGD={stat:{draw:0,slots:0,deeds:0,replan:0,keep:0,touch:0,land:0,miss:0,world:0},ms:[],errs:[],oc:{},bo:null};try{if(typeof lifeStore==="function")lifeStore("AGD day-plan cache (keys = ids of that life)",()=>{AGD.oc={};AGD.bo=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 const AGREG={consort:{},hh:{},maid:{},srv:{},emp:{},th:{}};const AGNEEDREG={};
 function agdErr(w,e){try{AGD.errs.push(w+": "+(e&&e.message||e));if(AGD.errs.length>40)AGD.errs.shift();console.error("jagday",w,e)}catch(x){}}
 function agReg(grp,key,fn){(AGREG[grp]=AGREG[grp]||{})[key]=fn}
@@ -42,7 +42,7 @@ function agDaySlot(id,b){const D=agDz();if(D.d!==wk())return null;const L=D.P[id
  const e0=agEmpAt,t0=agThAt,a0=agAt;
  agEmpAt=function(kh){if(AG.cB!=null){const s=agDaySlot("emp",AG.cB);if(s)return s.pl}return e0.apply(this,arguments)};
  agThAt=function(kh){if(AG.cB!=null){const s=agDaySlot("th",AG.cB);if(s)return s.pl}return t0.apply(this,arguments)};
- agAt=function(p,kh){if(AG.cB!=null&&p&&p!==S){const id=ledgerId(p);const s=id&&agDaySlot(id,AG.cB);if(s)return s.pl}return a0.apply(this,arguments)};
+ agAt=function(p,kh){if(AG.cB!=null&&p&&p!==S&&!p.coop/* the co-op friend: jagent agAt (her real place) */){const id=ledgerId(p);const s=id&&agDaySlot(id,AG.cB);if(s)return s.pl}return a0.apply(this,arguments)};
 })();
 /* the options of a person's group: the registered providers (+ the consort's jagent options) */
 function agOptsG(p,N,need){const g=agGrp(p);let O=[];

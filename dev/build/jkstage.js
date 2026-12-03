@@ -91,7 +91,40 @@ function kstgFig(mb,cls,src,tagHTML){const grey=!!src&&typeof KIT_GREYSRC!=="und
    kitFigLate), the picture fades in when decoded (never half-painted: its content stays off until decoded); when it loads the stage re-lays with its painted box (KST_OB);
    a picture jcdn gave up on = kstg-nofig (as before) */
 function kstgLate(dl,im){try{if(!im||(im.complete&&im.naturalWidth)||im.__kstL===im.getAttribute("src"))return;im.__kstL=im.getAttribute("src");
- if(typeof kitFigLate==="function")kitFigLate(im,()=>{try{if(dl&&dl.isConnected)kstgPlace(dl)}catch(e){}},()=>{try{im.parentNode.classList.add("kstg-nofig")}catch(e){}})}catch(e){}}
+ if(typeof kitFigLate==="function")kitFigLate(im,()=>{try{if(dl&&dl.isConnected)kstgPlace(dl)}catch(e){}},()=>{try{im.parentNode.classList.add("kstg-nofig");const mb=im.parentNode.parentNode,M=typeof Q!=="undefined"&&Q&&Q[0]||null;if(mb&&dl&&dl.isConnected&&im.parentNode.classList.contains("kstg-sp")){kstgSpkFace(mb,M,typeof kstgTalkWants==="function"&&kstgTalkWants(dl));if(typeof kstgReplate==="function")kstgReplate(dl)/* K-FLIP-MOVE §101.10b (keeper 14): the late face in the bubble pushes a turned card clear */}}catch(e){}})}catch(e){}}
+/* K-SPK-FACE-2 (B-KIT-D-2 job 10, OD L2429 «whoever comes to find her is ALWAYS shown with face + name», LUẬT SỬA CẢ NHÓM: every stage frame with a speaker):
+   «a dialogue's two figures carry their own tags» holds only while the SPEAKER's figure really stands. KK36 drops a grey stand-in (§59.1 silhouette: a maid / eunuch with
+   no own art) and a picture jcdn gave up on is hidden (.kstg-nofig) — then the talk had no speaker face and no name at all (kit-face-r3 C4 Fold PEND:cmTt / cmTd,
+   household maid «Cầm Nhi»). The speaker then gets the SAME §102.7b faces row as on an event stage; re-checked when a figure picture fails late (kstgLate) */
+function kstgSpkFace(mb,m,two){const spF=mb&&mb.querySelector(":scope>.kstg-sp"),stands=!!(two&&spF&&!spF.classList.contains("kstg-nofig"));
+ try{const pm=mb.querySelector(".kpmain"),w0=m&&m.who&&typeof m.who==="object"?m.who:null;let pr=w0&&typeof kitWhoPerson==="function"?kitWhoPerson(w0):w0;if(pr&&pr.src&&!pr.kind&&!pr.name)pr=null;
+  /* r3 (B-UNION-3, QC-5 end-fit PEND:ttw): HER own face object (j3 pMe: w ["me"], e.g. PEND ttw who:pMe()) is HER — never a speaker; it fell to the nameless branch
+     below and showed her own frame figure + her rank tag («Tú nữ») as «the one who speaks» */
+  if(w0&&(w0===S||w0.__kp===S||Array.isArray(w0.w)&&w0.w.indexOf("me")>=0))pr=S;
+  /* r2b (B-KIT-D-4): a person known ONLY by title (Thái hậu / Hoàng thượng: kitWhoPerson gives the state object, kszRankName → [title, ""]) has no own name — the
+     named branch drew nothing for them (thbirthday / adStroll / rg c1b: no face, no name); they take the nameless branch below (frame figure picture + its tag) */
+  const pr0=pr;if(pr&&pr!==S){try{if(typeof kszRankName==="function"&&!String(kszRankName(pr)[1]||"").trim())pr=null}catch(e){}}
+  /* r2 (B-RV-11 REVIEW 1, law 11 / OD L2429): a dialogue whose .who is a NAMELESS face object ({src} only: PEND thbirthday, adStroll — kstgFigs sets who=null)
+     has the FRAME figure as its speaker (.kszfig img + its .kt3 tag «Thái hậu» / «Hoàng thượng»): when that figure cannot stand, the faces row shows that picture + tag —
+     the same speaker kstgFigs resolves (who → kitWhoPerson → else the frame figure); never HER */
+  let fb=null;if(!pr){try{const k=mb.querySelector(".kszfig"),im=k&&k.querySelector("img"),src=im&&im.getAttribute("src")||"",tg=(spF&&spF.querySelector(".kt3"))||(k&&k.querySelector(".kt3"));
+   const sq=x=>String(x||"").replace(/^.*img\//,"");let me="";try{me=typeof kitFigOf==="function"?kitFigOf(S):""}catch(e){}
+   /* r3 (B-UNION-3, KEEPER 28 SIZE FAIL (a) on lb1-102: «kitStage figures ~38 px» ch2 / ksp / night2 / giu / trungcuu …): the faces row is a FACE row (§102.7b) — the frame
+      FIGURE (a full-body fig-* picture) stood in the 34 px face frame as a 38 px body. The row shows the person's PORTRAIT: the .who face object's own picture when it is
+      one, else the portrait of the same person (j39 porOf: her / Hoàng thượng / Thái hậu / a person record); the full-body file only when no portrait exists */
+   const isF=x=>/(^|\/)(fig-|unknown-fig)/.test(String(x||"").split("?")[0]);let por="";try{por=w0&&w0.src&&!isF(w0.src)?w0.src:(pr0&&typeof porOf==="function"?porOf(pr0,"")||"":"")}catch(e){por=""}
+   /* no portrait from the person (a frame figure with no .who: PEND / SRV dongchi): the same file's portrait twin (img/fig-X → img/por-X; every painted fig-* has its por-* twin, 9341 of 9342 in assets.json, the one without is a tray prop) */
+   if(!por&&isF(src))por=String(src).replace(/(^|\/)fig-/,"$1por-");
+   if(src&&tg&&tg.textContent.trim()&&!(me&&sq(src)===sq(me)))fb={src:isF(src)&&por?por:src,cap:tg.innerHTML};
+   /* no frame figure: the .who face object's own picture + its title (rw) through the kit name tag */
+   if(!fb&&w0&&w0.src&&(w0.rw||w0.nm)&&!(me&&sq(w0.src)===sq(me)))fb={src:w0.src,cap:typeof kitNameRank==="function"?kitNameRank(w0.rw||"",w0.nm||"",w0.col):`<b>${w0.nm||w0.rw}</b>`}}catch(e){}}
+  /* r2b (B-KIT-D-4): «the story already names that face» counts only a faces row the player SEES — a dialogue bubble hides the story's own faces row
+     (.kpmain.ksay>.faces display:none), so a «Thái hậu» there named nobody (PEND thbirthday / adStroll, rg c1b: no face, no name) */
+  const caps=()=>pm?[...pm.querySelectorAll(":scope>.faces:not(.kstg-spk)")].filter(f=>!two&&!pm.classList.contains("ksay")&&!f.hidden/* K-UNION-PERF: was getComputedStyle(f).display per faces row on every stage paint (forced style recalc); the one rule that hides a whole faces row is .kpmain.ksay>.faces (jkstage CSS), already tested by the ksay class beside it */).flatMap(f=>[...f.querySelectorAll(":scope>figure figcaption")]).concat([...(mb.closest(".dlg")||mb).querySelectorAll(".kpsubj>figcaption")].filter(c=>c.getClientRects().length)/* keeper 18 nit (= r8 K-FLIP-CENTRE): an asker STANDING on the card stage with his name (.kpsubj figure + figcaption.kpsn) is already face + name — no second face in the story */):[];
+  const old=pm&&pm.querySelector(":scope>.faces.kstg-spk");if(stands||!pm||pr===S||(!pr&&!fb)||(!w0&&!fb)){if(old)old.remove()}else if(!old&&!pr){const T=x=>String(x||"").replace(/<[^>]+>/g,"").replace(/\s+/g,"");const tt=T(fb.cap);
+   if(!(tt&&caps().some(c=>T(c.innerHTML).includes(tt)))){const d=document.createElement("div");d.className="faces kstg-spk";d.innerHTML=`<figure>${pframe({src:fb.src,rw:""})}<figcaption>${fb.cap}</figcaption></figure>`;pm.prepend(d)}}else if(!old){const [r,nm]=typeof kszRankName==="function"?kszRankName(pr):["",pr.name||""];const fo=w0.src?w0:(typeof pFor==="function"?pFor(pr):w0);
+   const T=x=>String(x||"").replace(/<[^>]+>/g,"").replace(/\s+/g,"");const have=caps().some(c=>nm&&T(c.innerHTML).includes(T(nm)));
+   if(!have&&nm){const d=document.createElement("div");d.className="faces kstg-spk";d.innerHTML=`<figure>${pframe(Object.assign({},fo,{rw:""}))}<figcaption>${typeof kitNameRank==="function"?kitNameRank(r,nm,fo.col):`<b>${nm}</b>`}</figcaption></figure>`;pm.prepend(d)}}}catch(e){console.error("kstg spk face",e)}}
 function kstgFigs(dl,mb){try{const m=typeof Q!=="undefined"&&Q&&Q[0]||null;let who=m&&m.who&&typeof m.who==="object"?m.who:null;
  /* KK36 (vlnvp: the speaker slot showed HER): a FACE object (pEunCourt / pMaid style {src,nm}) is resolved to the real person it names (kitWhoPerson, jksize) — his own figure + tag */
  let own="";if(who&&who.src&&!who.kind){const r=typeof kitWhoPerson==="function"?kitWhoPerson(who):who;if(r&&r!==who&&!(r.src&&!r.kind)){who=r;try{const d=document.createElement("div");d.innerHTML=kszFigHtml(r);const k=d.querySelector(".kt3");own=k?k.innerHTML:""}catch(e){}}else who=null}
@@ -112,10 +145,7 @@ function kstgFigs(dl,mb){try{const m=typeof Q!=="undefined"&&Q&&Q[0]||null;let w
     OD 26/11 ~22:07Z «no figure on an event stage»): the person who speaks on an event stage (Q item .who: a consort, a household maid / eunuch …) stands in the
     INFO BOX as the kit face + rank/name tag of the faces row (the .faces part every story uses, j3) — before: no face and no name at all (figures are removed above).
     Not in a dialogue (two figures carry their own tags), not when the story already names that face, not for HER. */
- try{const pm=mb.querySelector(".kpmain"),w0=m&&m.who&&typeof m.who==="object"?m.who:null;let pr=w0&&typeof kitWhoPerson==="function"?kitWhoPerson(w0):w0;if(pr&&pr.src&&!pr.kind&&!pr.name)pr=null;
-  const old=pm&&pm.querySelector(":scope>.faces.kstg-spk");if(two||!pm||!w0||pr===S||!pr){if(old)old.remove()}else if(!old){const [r,nm]=typeof kszRankName==="function"?kszRankName(pr):["",pr.name||""];const fo=w0.src?w0:(typeof pFor==="function"?pFor(pr):w0);
-   const T=x=>String(x||"").replace(/<[^>]+>/g,"").replace(/\s+/g,"");const have=[...pm.querySelectorAll(":scope>.faces>figure figcaption")].some(c=>nm&&T(c.innerHTML).includes(T(nm)));
-   if(!have&&nm){const d=document.createElement("div");d.className="faces kstg-spk";d.innerHTML=`<figure>${pframe(Object.assign({},fo,{rw:""}))}<figcaption>${typeof kitNameRank==="function"?kitNameRank(r,nm,fo.col):`<b>${nm}</b>`}</figcaption></figure>`;pm.prepend(d)}}}catch(e){console.error("kstg spk face",e)}
+ kstgSpkFace(mb,m,two);
  }catch(e){console.error("kstgFigs",e)}}
 /* §102.3 kind "pick" (KIT §101.9 kitKind): the frame's choices are THẺ GỖ TREO on the stage, never a hand */
 function kstgPickWants(){try{return typeof kitKind==="function"&&typeof Q!=="undefined"&&kitKind(Q[0])==="pick"}catch(e){return false}}
@@ -245,6 +275,7 @@ ${P} .opts.khand{visibility:hidden!important;pointer-events:none!important}
 ${P}>.khplate,${P}>.khconf{display:none!important}
 ${P} .kpmain.ksay{overflow-y:auto!important;padding:10px 16px 12px!important;border-radius:16px!important;background:#fffaf0f0!important;border:1px solid #b8901f88!important;box-shadow:0 3px 12px rgba(0,0,0,.22)!important;cursor:pointer;overflow:visible!important}
 ${P} .kpmain.ksay>.faces{display:none!important}
+${P} .kpmain.ksay>.faces.kstg-spk{display:flex!important;float:left;margin:0 10px 2px 0!important}/* K-SPK-FACE-2: a talk whose speaker figure cannot stand (grey stand-in / failed picture) keeps the §102.7b speaker face + rank/name in the bubble */
 ${P} .kpmain.ksay .kfacts>.kfact{display:none!important;border:0!important;margin:0!important;padding:0!important}
 ${P} .kpmain.ksay .kfacts>.kfact.kson{display:block!important;font-size:1.02rem;line-height:1.45}
 ${P} .kpmain.ksay::before{content:"";position:absolute;left:var(--ktail,30px);top:-11px;width:18px;height:18px;background:inherit;border-left:1px solid #b8901f88;border-top:1px solid #b8901f88;transform:rotate(45deg);border-radius:3px 0 0 0}

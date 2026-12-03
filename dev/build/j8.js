@@ -10,7 +10,17 @@ function rkOf(p){return p===S?S.rank:(p.queen?7:p.rank)}
    (BAL.news.mock kinds) only go DOWN or level: a lower rank never openly mocks a higher one — her, the NPCs, the co-op friend alike (law 1).
    Anyone without a consort rank (Thái hậu, Hoàng thượng, servants, strings) is not limited here. */
 function mockOK(a,t){try{if(!a||!t||a===t)return true;const r=x=>x===S?S.rank:(x&&typeof x==="object"&&(x.queen||typeof x.rank==="number")?(x.queen?7:x.rank):null);const ra=r(a),rt=r(t);if(ra==null||rt==null)return true;return ra>=rt}catch(e){return true}}
-function rkName(p){const r=rkOf(p);const n=r>=7?"Hoàng hậu":RANKS[r].n;return typeof kitHieuJoin==="function"?kitHieuJoin(n,p):n}
+/* RANKLESS (B-COOP-THING-8, REVIEW 3 family, laws 6b + 11): a person with no consort rank (servant, maid, court official, Thái y…) is named by her
+   real post word (kitTitle: the ONE non-consort tag rule, KIT 48.2) — never RANKS[undefined] (that threw inside every person card's «Đã biết»). */
+/* RANK-READ (B-COOP-THING-8 r5, Foreman B law 11 after B-RV-11 REVIEW 9): the ONE rank-row lookup and the ONE plain rank word.
+   rkRow(r) = RANKS[r] for a real index, else null (never RANKS[undefined] / RANKS[NaN]); rkWordP(p) = «Hoàng hậu» / the rank word / for a person
+   with no consort rank her post word (kitTitle, KIT 48.2) — every reader that names a person's rank or reads a rank row goes through these. */
+function rkRow(r){return typeof r==="number"&&r>=0&&RANKS[Math.min(7,r|0)]?RANKS[Math.min(7,r|0)]:null}
+function rkHas(p){if(!p)return false;const r=rkOf(p);return r>=7||!!rkRow(r)}/* a consort rank (her, a rival, the Empress) */
+function rkWordN(r){return r>=7?"Hoàng hậu":(rkRow(r)||{n:""}).n}
+let rkNameIn=0;
+function rkWordP(p){if(!p)return"";const r=rkOf(p);if(r>=7||rkRow(r))return rkWordN(r);if(rkNameIn)return"";rkNameIn=1;try{return typeof kitTitle==="function"?kitTitle(p)||"":""}catch(e){return""}finally{rkNameIn=0}}
+function rkName(p){const r=rkOf(p);if(!(r>=7||rkRow(r)))return rkWordP(p);const n=rkWordN(r);return typeof kitHieuJoin==="function"?kitHieuJoin(n,p):n}
 function maidMk(p){const mn=nmNew("maid");/* a new maid's NAME only (name generation, not an NPC act) */return p===S?newMaid(mn,45):{name:mn,loyal:50}}
 function consorts(){const L=[S].concat(liveRivals(true));for(const p of L){if(!p.maid)p.maid=maidMk(p);if(!p.staff)p.staff=[]}return L}
 function others(p){return consorts().filter(x=>x!==p)}
@@ -22,7 +32,7 @@ function queenP(){return S.rank>=7?S:(qOn()?rivals[0]:null)}
 function malOf(p){return p===S?Math.max(0,70-S.duc):p.malice}
 function wk(){return S.turn*3+S.tuan}
 function ap(p,o){if(p===S)return apply(o);for(const k in o){const v=o[k];if(!v)continue;if(k==="maid"){p.maid.loyal=cl(p.maid.loyal+v,0,100);continue}const w=typeof spG==="function"&&SP_K[k]?spG(k,p,p[k],v,spRk(p)):v;/* stat-pace (jstatpace) */p[k]=(p[k]||0)+w}
- for(const k of ["sung","danh","suc","sac","tai","tamco","duc","ghen","an"])if(p[k]!=null)p[k]=cl(p[k],0,100);if(p.suc!=null)p.suc=Math.min(p.suc,sucCap(p));p.th=cl(p.th||0,-100,100);p.hh=cl(p.hh||0,-100,100);p.bac=Math.max(0,p.bac||0)}
+ for(const k of BAL.personRange.core){const al=k==="th"||k==="hh"||k==="bac";if(p[k]!=null||al)p[k]=prCl(k,al?p[k]||0:p[k])}if(p.suc!=null)p.suc=Math.min(p.suc,sucCap(p))/* ONE CORE: BAL.personRange (jbalpr.js) */}
 function dieIf(p,why){if(p!==S&&p.alive&&p.suc<=0){p.alive=false;dieMk(p,why||"other");if(p.queen)p.queen=false;return `<span class="r">${p.name} ${why}.</span> `}return""}
 /* a rival's full stat block: the same fields the player's formulas read */
 /* the BAL.start.o row of a new NPC consort's origin (jagent agOrg); none (co-op guest, no agent, servant) → null = the old common start */
@@ -610,7 +620,7 @@ function birthP(p,fake){const me=p===S;
 function promoGap(r){const G=BAL.promo.gap;return G[Math.max(0,Math.min(G.length-1,r|0))]}
 /* promo-stack-lr4: the kỳ sắc phong rule is live (jpromob + jexam on) → the monthly gap no longer gates a promotion */
 function pbKyOn(){try{return typeof pbKyRow==="function"&&!!BAL.promoR&&typeof exOn==="function"&&!!exOn()}catch(e){return false}}
-function promoReqP(p){if(rkOf(p)>=7)return[];const r=rkOf(p),nx=RANKS[r+1],L=[];const me=p===S,qq=queenP();
+function promoReqP(p){if(rkOf(p)>=7||!rkRow(rkOf(p)))return[];/* RANK-READ: no rank = no promotion road (never RANKS[undefined+1]) */const r=rkOf(p),nx=RANKS[r+1],L=[];const me=p===S,qq=queenP();
  if(p.out)return[[false,"Đang ở lãnh cung"]];L.push([p.sung>=nx.s,`Sủng ${p.sung} (cần ${nx.s})`],[p.danh>=nx.d,`Danh ${p.danh} (cần ${nx.d})`]);
  /* promo-stack-lr4 (OD 24/11 ~09:20Z «Kỳ sắc phong theo dịp lễ», canon overwrite; MAIN 167): the kỳ row (pbKyRow below) REPLACES the old monthly
     «Cách lần sắc phong trước N tháng» row; that row stays only as the rollback path when the kỳ rule is off (no BAL.promoR / exam system off) */

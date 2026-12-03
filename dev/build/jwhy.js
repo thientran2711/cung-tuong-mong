@@ -56,7 +56,7 @@ function spyActF(a,t){ap(a,{bac:-actBac("spy",a,t)})/* one core: the jecon §5 p
    opens a kit dialog with every consort she can send the maid to, each with its own odds word and "Vì sao…?" from the same
    formula. j78's knowledge (2 true facts, chứng cứ +1) and failure (maid caught: lòng -5, target oán +5) are kept. */
 function spyKnown(v){try{return typeof k61Named==="function"?k61Named(v):knows(v)}catch(e){return true}}
-function spyWho(v){const r=v.queen?"Hoàng hậu":RANKS[v.rank].n;return spyKnown(v)?`${r} ${v.name}`:`một vị ${r} ta chưa quen`/* tinbao-words: no «(chưa quen)» paren (it stacked with the caller's own «(…)») */}
+function spyWho(v){const r=rkWordP(v);return spyKnown(v)?`${r} ${v.name}`:`một vị ${r} ta chưa quen`/* tinbao-words: no «(chưa quen)» paren (it stacked with the caller's own «(…)») */}
 function spyList(){return liveRivals(true).filter(v=>!sameHouse(S,v))}
 function spyBk(){try{return typeof bkey==="function"?bkey():0}catch(e){return 0}}
 function spyTarget(){S.mspy=S.mspy||{};const L=spyList();if(!L.length)return null;let t=L.find(v=>v.id===S.mspy.id);

@@ -19,7 +19,7 @@
    Test: dev/test/b-chain-ca3.js (taps before/after, Fold 755x1000 + iPad 1180x820). ===================================================== */
 Object.assign(BAL,{sangNay:{on:true,peekChars:90,tilesMax:12}});/* peekChars: the folded news row shows this many letters of its first sentence; tilesMax: item tiles shown (the rest «và N món khác») */
 (function(){
-const SN={rows:[],rew:[],stat:{built:0,news:0,rew:0,fill:0,rows:0,turns:0},last:null};window.SN=SN;
+const SN={rows:[],rew:[],stat:{built:0,news:0,rew:0,fill:0,rows:0,turns:0},last:null};window.SN=SN;try{if(typeof lifeStore==="function")lifeStore("SN «Sáng nay» rows / rewards / last (people of that life)",()=>{SN.rows=[];SN.rew=[];SN.last=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset */
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const plain=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
 function snOn(){try{return !!(BAL.sangNay&&BAL.sangNay.on)&&!window.__bot&&!(typeof quiet!=="undefined"&&quiet)&&!(window.COOPW&&COOPW.on)&&!!S&&!S.dead

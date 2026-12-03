@@ -9,19 +9,19 @@
    3 other callers, rules screen (before «Sẵn sàng»): ✕ → straight to the caller's own result with 0/10 (or its lose result), no confirm; Chải chuốt (nothing spent before the end) goes straight back
    4 other callers, during play: ✕ → the caller's own 0/10 result screen; ✕ on that result = its «Đã hiểu» (onDone runs once)
    5 no page errors. Prints the scan table (caller | screen | ✕ goes to | cost/stake effect). */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('playwright');const SA=require('./lib/s-ambient');/* KIT-MG-BACK: one ambient list + first-run screen lift (law 11) */const path=require('path');
 const URL0=process.argv[2]||'dev/index.html';const URL=/^(https?|file):/.test(URL0)?URL0:'file://'+path.resolve(URL0);
 const [VW,VH]=(process.argv[3]||'755x1000').split('x').map(Number);const SHOT=process.argv[4]||'';
 const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:VW,height:VH},deviceScaleFactor:SHOT?2:1});await require('./lib/veil').guard(p);const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
+ await p.goto(URL,{waitUntil:'domcontentloaded'});await SA.install(p);await SA.liftCovers(p);await p.waitForTimeout(2500);
  await p.evaluate(()=>{localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;Q.length=0;
   const m=document.getElementById('modal');if(m)m.hidden=true;S.suc=100;S.bac=999;S.ap=9;try{render()}catch(e){}
   const sleep=t=>new Promise(r=>setTimeout(r,t));
   window.__kcfN=0;{const kc=window.kitConfirm;if(typeof kc==='function')window.kitConfirm=function(){window.__kcfN++;return kc.apply(this,arguments)}}
   window.__x=()=>{document.querySelectorAll('body>*>.kmst').forEach(e=>e.parentElement.remove());document.querySelectorAll('#klife,#kmrew').forEach(e=>e.remove());/* the start-of-game scene / reward layer of the test's fresh game (jload, j93), not the game frame *//* a prize reveal / motion moment (its own full-screen layer, tap to skip) is not the game frame */const d=document.getElementById('kg82');if(!d)return{n:0};const L=[...d.querySelectorAll('.kit-x')].filter(x=>x.offsetParent);const x=d.querySelector('.kit-x[data-kitx=kgback]');
    if(!x||!x.offsetParent)return{n:L.length,vis:false};const r=x.getBoundingClientRect();const top=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
-   return{n:L.length,vis:true,inView:r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,onTop:!!top&&(top===x||x.contains(top)),label:x.getAttribute('aria-label'),head:!!x.closest('.kph'),w:Math.round(r.width)}};
+   return{n:L.length,vis:true,inView:r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,onTop:!!top&&(top===x||x.contains(top)),over:top&&!(top===x||x.contains(top))?((top.id?'#'+top.id+' ':'')+String(top.className||top.tagName).slice(0,60)+' <'+((top.closest('[id]')||{}).id||'')+'>'):'',label:x.getAttribute('aria-label'),head:!!x.closest('.kph'),w:Math.round(r.width)}};
   /* a ceremony / prize layer that the caller shows over its result (hội thi «Vinh danh» → «Tiếp», prize reveal → «Nhận»): pass it like a player */
   window.__fx=async()=>{for(let i=0;i<4;i++){const bt=[...document.querySelectorAll('body button')].find(x=>x.offsetParent&&!x.closest('#kg82,#modal')&&/^(Tiếp|Nhận)$/.test(x.textContent.trim()));if(!bt)return;bt.click();await sleep(700)}};
   window.__cf=()=>{const m=document.getElementById('modal');return !!(m&&!m.hidden&&m.querySelector('[data-kcf-yes]'))};
@@ -32,8 +32,11 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
    return{open:!!d,phase:KG82.phase,rules:!!(box&&box.querySelector('.kgr-go')),res:!!(rs&&!rs.hidden&&rs.innerHTML.length>0)||!!document.getElementById('sgdo')||!!document.getElementById('toildone'),
     resTxt:rs&&!rs.hidden?rs.textContent.slice(0,140):'',title:(d&&d.querySelector('.kph')||{}).textContent||'',done:(window.__done||[]).slice(),run:!!KG82.run,tut:!!KG82.tut}};
   /* one caller through all of its screens: rules (✕ + «Chơi tiếp»), rules ✕ → give up, then again: Hướng dẫn ✕ visible, Sẵn sàng → play ✕ → give up → result ✕ */
+  /* the frame is veiled until its pictures decode (j82 kg82Veil, cap BAL.mgVeilMs = 1500 ms; file:// tests load no CDN picture → the full cap,
+     longer under CPU load): judge the ✕ once the frame shows, never on a still-veiled frame (B-KIT-D-5: LIVE «over #ov» FAIL 1 rows = veiled frame) */
+  window.__unveil=async()=>{const t0=performance.now();for(;;){const d=document.getElementById('kg82');if(!d||getComputedStyle(d).visibility!=='hidden')return;if(performance.now()-t0>(BAL.mgVeilMs||1500)+2000)return;await sleep(50)}};
   window.__cb=async(src,o)=>{o=o||{};const r={};const W=o.wait||900;
-   __clean();(0,eval)(src);await sleep(W);r.x_rules=__x();r.s0=__state();
+   __clean();(0,eval)(src);await sleep(W);await __unveil();r.x_rules=__x();r.s0=__state();
    /* «Chơi tiếp» */
    document.querySelector('#kg82 .kit-x[data-kitx=kgback]').click();await sleep(250);r.cf_rules=__cf();
    if(r.cf_rules){__no();await sleep(250);r.keep=__state().rules&&!__cf();
@@ -65,7 +68,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  const cal=await p.evaluate(async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));const o={};const has=k=>new RegExp("(^| )"+k+":").test(mgCalCode());
   try{__clean();o.dan0=has("dan");
    mgCalOpen();await sleep(500);o.list_x=__x();o.noThoi=!document.getElementById('mgcal-x');
-   document.querySelector('#kg82 [data-mgcal-k="dan"]').click();await sleep(800);o.rules_x=__x();
+   document.querySelector('#kg82 [data-mgcal-k="dan"]').click();await sleep(800);await __unveil();o.rules_x=__x();
    document.querySelector('#kg82 .kit-x[data-kitx=kgback]').click();await sleep(400);o.rules_back=/Tài nghệ các môn/.test(__state().title)&&!__cf();
    document.querySelector('#kg82 [data-mgcal-k="dan"]').click();await sleep(800);document.getElementById('kgrtut').click();await sleep(1200);o.tut_x=__x();
    /* E95 (owner OD 26/11 ~01:25Z): ✕ during «Hướng dẫn» = «Về luật chơi» (the same rules screen, nothing ended); a second ✕ on the rules screen → the kind list */
@@ -83,18 +86,18 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  console.log(JSON.stringify(cal));
  /* 6 free back before «Sẵn sàng» (rv-mg-back fixes 1+2): ✕ = closed, no confirm, S + khắc exactly as before the act began; 7 jsgame result ✕ asks first */
  const pre=await p.evaluate(async()=>{const sleep=t=>new Promise(r=>setTimeout(r,t));const R={};
-  const AMB=['pcx','log','logs','logSeq','stat','emp','where','roster','tb','knw','visit','emoSeen'];/* ambient (the living world ticks on timers): chatter memory, log lines, dialog counter, the Emperor's walk, who is where */
+  const AMB=window.__SAMB;/* ambient fields: ONE list, dev/test/lib/s-ambient.js (chatter memory, log lines, the Emperor's walk, who is where, jmoodknow stamp, jnhv hall memo) */
   const SJ=()=>{const o=Object.assign({},S);AMB.forEach(k=>delete o[k]);return JSON.stringify([o,used])};/* S.pcx = ambient chatter memory; log lines aside */
   const pick=async(i)=>{await sleep(150);const m=Q[0];if(!m||!m.opts)return false;const ix=typeof i==='function'?m.opts.findIndex(i):i;if(ix<0)return false;chooseM(ix);await sleep(200);return true};
   /* the recipe picker (jwkr, KIT 28.13e) in front of the material dialog: tap the first open tile */
   const tile=async()=>{await sleep(200);const t=[...document.querySelectorAll('#modal [data-kwrgo]')].find(x=>!x.disabled);if(t){t.click();await sleep(250)}return !!t};
   const back=async()=>{const x=document.querySelector('#kg82 .kit-x[data-kitx=kgback]');if(!x)return 'noX';x.click();await sleep(300);return __cf()?'confirm':document.getElementById('kg82')?'open':'closed'};
   /* every S → living-person reference (law 6b): the same objects after the back, in the same places */
-  const REFS=()=>{const RV=new Set(rivals),out=[],seen=new Set();const walk=(o,d,pth)=>{if(!o||typeof o!=='object'||seen.has(o)||d>6)return;seen.add(o);if(RV.has(o)){out.push([pth,o]);return}for(const k in o)walk(o[k],d+1,pth+'.'+k)};for(const k in S)walk(S[k],1,k);return out};
+  const REFS=()=>{const RV=new Set(rivals),out=[],seen=new Set();const walk=(o,d,pth)=>{if(!o||typeof o!=='object'||seen.has(o)||d>6)return;seen.add(o);if(RV.has(o)){out.push([pth,o]);return}for(const k in o)walk(o[k],d+1,pth+'.'+k)};for(const k in S)if(!window.__SAMB.includes(k))walk(S[k],1,k);return out};/* ambient fields (lib/s-ambient: who is where, visitors) hold people that come and go on timers: not her references */
   const sp0=spend;let SPN=0;spend=function(){SPN++;return sp0.apply(this,arguments)};/* spend() moves the world (errands, NPC runners): it must not run before «Sẵn sàng» */
   const one=async(label,open,prep)=>{const r={};try{__clean();S.ap=9;S.suc=100;S.bac=999;used=0;Q.length=0;if(prep){prep();try{render()}catch(e){}await sleep(900)}await sleep(100);const s0=SJ(),f0=REFS();SPN=0;await open();await sleep(900);
     r.frame=!!document.getElementById('kg82')&&!!(kg82Box()&&kg82Box().querySelector('.kgr-go'));r.paid=SJ()!==s0;r.remembered=!!KG82.payOnGo;r.x=await back();if(r.x==='confirm')__no();await sleep(200);
-    r.spends=SPN;const f1=REFS();r.refs=f0.length+'/'+f1.length;r.refSame=f0.every(([p,o])=>f1.some(([q,x])=>q===p&&x===o));/* every reference held before is still the same living object (a visitor arriving meanwhile may add one) */
+    r.spends=SPN;const f1=REFS();r.refs=f0.length+'/'+f1.length;r.refSame=f0.every(([p,o])=>f1.some(([q,x])=>q===p&&x===o));if(!r.refSame)r.refLost=f0.filter(([p,o])=>!f1.some(([q,x])=>q===p&&x===o)).map(([p,o])=>p+':'+(o&&o.name)).slice(0,4);/* every reference held before is still the same living object (a visitor arriving meanwhile may add one) */
     r.same=SJ()===s0;if(!r.same){const [a,u0]=JSON.parse(s0);r.diff=Object.keys(S).filter(k=>!AMB.includes(k)&&JSON.stringify(S[k])!==JSON.stringify(a[k])).slice(0,6);r.used=[u0,used]}
     r.mg=S.mg;r.pend=!!window.__aaPend;r.ok=r.frame&&r.x==='closed'&&r.same&&!S.mg&&!r.pend/* nothing left pending: the next act is not blocked */&&r.spends===0&&r.refSame}catch(e){r.err=String(e.message||e)}R[label]=r};
   await one('jtd Tu đức (self)',async()=>{TDS.busy=false;S.mg=null;tdPlay("cong","self")});
@@ -140,7 +143,7 @@ const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+
  console.log('');
  const bad=f=>rows.filter(([l,r])=>!f(l,r)).map(([l,r])=>l+' '+JSON.stringify(r).slice(0,260));
  const XV=x=>x&&x.vis&&x.inView&&x.onTop&&x.n===1&&x.head&&x.label==='Quay lại';
- let B=bad((l,r)=>XV(r.x_rules)&&(!r.x_tut||XV(r.x_tut))&&XV(r.x_play)&&(XV(r.x_res2)||XV(r.x_res)));ok(!B.length,'1 one kit ✕ «Quay lại» in the header on rules / Hướng dẫn / play / result (every caller)',B);
+ let B=bad((l,r)=>XV(r.x_rules)&&(!r.x_tut||XV(r.x_tut))&&XV(r.x_play)&&(XV(r.x_res2)||XV(r.x_res)));/* KIT-MG-BACK: the FAIL text names the screen(s) whose ✕ fails (the 260-char cut hid it) */B=B.map(s=>{const l=s.split(' {')[0],row=rows.find(x=>x[0]===l);if(!row)return s;const r=row[1];const ks=['x_rules','x_play'].concat(r.x_tut?['x_tut']:[]).concat(XV(r.x_res2)||XV(r.x_res)?[]:['x_res','x_res2']);return l+' · '+ks.filter(k=>!XV(r[k])).map(k=>k+' '+(r[k]===undefined?'MISSING':JSON.stringify(r[k]))).join(' · ')+(r.err?' · err '+r.err:'')});ok(!B.length,'1 one kit ✕ «Quay lại» in the header on rules / Hướng dẫn / play / result (every caller)',B);
  B=bad((l,r)=>/Chải chuốt|Tu đức/.test(l)?(!r.cf_rules&&!r.after_rules.open):(!r.cf_rules&&r.after_rules.open&&r.after_rules.res));ok(!B.length,'3 rules ✕ → NO confirm → the caller\'s own give-up result at once (Chải chuốt, Tu đức: straight back, nothing spent)',B);
  B=bad((l,r)=>!r.cf_play&&r.after_play&&r.after_play.open&&r.after_play.res&&!r.after_play.run);ok(!B.length,'4 play ✕ → no confirm → the caller\'s own result screen, board stopped',B);
  B=bad((l,r)=>{const a=r.after_res2;return a&&(/khảo hạch/.test(l)?(a.open&&/Môn 2/.test(a.title)):!a.open&&(/(Tu đức|Nghiệm thân|mưu kế|Chải chuốt)/.test(l)||a.done.length===1))});ok(!B.length,'4 ✕ on the give-up result = its «Đã hiểu» (frame closes, onDone once; khảo hạch: the next subject)',B);

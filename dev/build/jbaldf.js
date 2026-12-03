@@ -9,17 +9,13 @@ Object.assign(BAL,{df:{
  on:1,                 /* 0 = the stage tap opens the old person pop-up (rollback / tests) */
  npc:1,                /* 0 = NPC-initiated cards keep the centre card (row 15 off) */
  inPerson:["tat","phatquy","nuoc","tea","ink"],/* Hậu cung acts that need her THERE, offered in the focus view too (ONE act, same lock: doAct) */
- /* ACT-MOVE (owner OD 27/11 ~00:32Z + ~00:42Z, MAIN 168): the Hậu cung card offers no acts; every consort act key of the old card is bound to WHERE it happens.
-    person = only on HER pop-up where she really is (together, real schedule); palace = at her palace (palaceOf), owner home OR out (the chest «Rương của …»);
-    either = remote «sai người» ways that stay inside the target's door (MAIN Q2): offered on her pop-up AND at her palace. jamove.js reads these three lists. */
- person:["ally","trip","tat","phatquy","nuoc","tea","ink","pushp","batnat","takeaway","pond","kframe","ksab","rumor","frame","lygian","accuse","tocao","expose","vp","xx","uyhiep","banphe","tieuhuy","spyk"],
- palace:["gift","petcare","plant","rash","bribe","bribel","laydo","laydol","giahoa","thaopet","petsteal","thathu","phonghoa","poison","slowpoison","musk","huydung","spy","kpoison","catswap","pgift"],
- either:["block","blockf","xinhh","trinhhh","trinhth","tyrob"],/* tyrob «Giật y phục» (dress-fix, law 1): a remote «sai người» way — the hired man / her maid lies in wait on the target's road: on her pop-up AND at her palace */
- personE:["judge","conf","reward","pardon","cutpay"],
+ /* REACH (owner OD 29/11 ~20:15Z «có những hành động nào mình có thể làm được từ xa và … bắt buộc phải làm ở gần»; MAIN 206 approved
+    dev/handover/reports/hc-ring-reach.md; CANON OVERWRITE of the ACT-MOVE lists person / palace / either / personE of 27/11): the ONE reach table is BAL.reach
+    (below); BAL.df.person / palace / either / personE are read-only views of it (jamove + old tests read them). */
  /* NO-BTN part 2 (MAIN 206, laws 1 + 6b, reuse only): the stage people of ANOTHER consort who had no act get HER mistress's existing Hậu cung acts that
     are about them — her thân tín maid: the acts whose target IS that maid (j8 bribe / jecon bribel: «the maid of the target chooses», jrcv); her child:
     every ACT with kid:1 (narrowed to the tapped child, the j51 kidsOf way). Her own consort-card buttons (j15 rvGroups), j61 name lock, doAct; WHERE as above (palace keys only at her palace). jdfkin.js. */
- kinMaid:["bribe","bribel"],/* Quyền Hoàng hậu (data-e, rank ≥ 7): face to face, like person */
+ kinMaid:["bribe","bribel"],
  art:0,                /* 1 when Foreman C's hand / prop sprites are on the CDN (ART REQUEST df-hand / df-props / df-npc-hand) */
  /* engine knobs (all lerp pairs are [at ease 0, at ease 5]; ease = mgTier(kind,{occ:"df"}).ease clamped 0..5). ms = play time.
     geo = where on the figure box each target sits (share of the figure height from its top; x share of the height from the centre line). */
@@ -37,3 +33,20 @@ Object.assign(BAL,{df:{
  idle:{every:[20000,40000],first:8000}/* mood bubble on the place stage: one person, at most once per this many ms (random in range); first = earliest after arriving */}});
 /* the new occasion + kinds in the ONE tier table (jmgt): her rank raises the stake (0 at Đáp ứng … 2.1 at the top: ease 2 → about 0.3, spread over the whole climb) */
 try{BAL.mgTier.occ.df=BAL.mgTier.occ.df||[0,.3];for(const k of ["df_swipe","df_tug","df_bow","df_drag","df_ear","df_words","df_stare"])if(BAL.mgTier.kAdj[k]==null)BAL.mgTier.kAdj[k]=0}catch(e){}
+/* ================= BAL.reach — the ONE reach tag of every person act (owner OD 29/11 ~20:15Z; table dev/handover/reports/hc-ring-reach.md; law 1: NPCs read it too)
+   gan  = face to face: live only where the person really is (else «Tìm gặp»)        cung = at the person's palace (her chest / food / room; else «Ghé cung»)
+   xa   = from anywhere, at once (report, petition, rumour, a gift sent, the Hoàng hậu's edict)   qua = through a sent servant who really goes (dò la, mua chuộc …)
+   Keys = ACT keys (doAct / data-a) + the Quyền Hoàng hậu keys (empAct / data-e: judge conf reward pardon cutpay). ===================================== */
+BAL.reach={
+ gan:["ally","trip","tat","phatquy","nuoc","tea","ink","pushp","batnat","pond","thathu","uyhiep","tieuhuy","spyk","tyrob"],
+ cung:["plant","giahoa","rash","musk","poison","slowpoison","kpoison","huydung","phonghoa","petcare","thaopet","petsteal"],
+ xa:["accuse","tocao","expose","vp","xx","trinhhh","trinhth","xinhh","frame","kframe","rumor","lygian","banphe","takeaway","gift","judge","conf","reward","pardon","cutpay"],
+ qua:["spy","bribe","bribel","laydo","laydol","tyrobl","catswap","ksab","pgift","block","blockf"],
+ e:["judge","conf","reward","pardon","cutpay"]/* which keys are Quyền Hoàng hậu (data-e) — an id kind, not a reach */};
+window.reachOf=function(k){const R=BAL.reach;for(const t of ["gan","cung","xa","qua"])if(R[t].includes(k))return t;return "gan"};
+(function(){const R=()=>BAL.reach,A=L=>L.filter(k=>!R().e.includes(k));
+ Object.defineProperties(BAL.df,{
+  person:{get:()=>A([...R().gan,...R().xa,...R().qua]),enumerable:true},/* face to face she may do every GẦN act + every XA / QUA act */
+  palace:{get:()=>A([...R().cung,...R().xa,...R().qua]),enumerable:true},/* at her palace: CUNG + XA + QUA */
+  either:{get:()=>A([...R().xa,...R().qua]),enumerable:true},/* the acts offered in BOTH places (= everything not bound to one) */
+  personE:{get:()=>R().e.slice(),enumerable:true}})})();

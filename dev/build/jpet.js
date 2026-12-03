@@ -1,3 +1,5 @@
+/* ACT-ART (OD 01/12 ~22:00Z): the act name each pet button gives its picture (data-kactn, j79 kpActCtx → ACTS.json); kept out of the button template (text-hygiene) */
+const PET_KACTN={care:"Chăm thú nuôi",follow:"Cho thú theo hầu",feed:"Chăm thú nuôi",bath:"Tắm cho thú nuôi",play:"Chơi với thú nuôi"};
 /* ================= jpet: THÚ NUÔI có PHẨM BẬC + XA XỈ (sếp 15/11 07:35Z, review/pets) =================
    22 con, 5 phẩm như đồ (KIT_GRADE): Thường · Tinh phẩm · Trân phẩm · Tuyệt phẩm · Ngự tứ (= thần thú). Mỗi con: Xa xỉ N (cộng vào luxOf như đồ
    đang mang: con theo hầu tính đủ, con ở tẩm cung tính nửa; mức cho phép ẩn — người chơi biết qua hậu quả), +1 một Tư chất khi theo
@@ -130,7 +132,7 @@ function petGive(p,t,from,src){if(petHasFree(p))return petAdd(p,t,from,src);cons
 function petCardQ(pid){return Q.some(m=>m.pid===pid)}
 const PET_SRCN={emp:"Hoàng thượng ban",th:"Thái hậu ban",hh:"Hoàng hậu ban",man:"",hunt:"Thu săn, Hoàng thượng ban",trib:"Cống phẩm, Hoàng thượng ban",buy:"Nhờ thái giám mua"};
 /* co-op (review/coop-pets): NPC pets are part of the shared world, rolled once on the host; the guest runs only her own (else the merge adds the NPC decay / costs twice) */
-function petNpcs(){try{if(window.COOPW&&COOPW.on&&COOPW.seat!=="a")return []}catch(e){}return liveRivals(true)}
+function petNpcs(){try{if(window.coopGuest&&coopGuest())return []}catch(e){}return liveRivals(true)}
 function petLack(p,k){return tsbPets(p).some(P=>P.t===k)?0:1}
 function petThW(p,k){const B=BAL.ag.why.g2pet;if(k==="hac")return B.hac;const K=netAt("th","than2",B.kyTh,B.kyRk);return (p.th||0)>=K&&rkOf(p)>=B.kyRk?(p.th||0)-K+B.ky:0}
 function petMonth(){if(!S||S.dead)return;const on=tsbOn()&&!(typeof isSrv==="function"&&isSrv())&&!S.out,me=[S].concat(petNpcs());
@@ -239,8 +241,8 @@ function petSideHTML(){const sv=typeof isSrv==="function"&&isSrv();if(!S||!(tsbO
 function petPanelHTML(){if(!S||S.dead)return"";/* maid-8tabs (owner 21/11 ~03:15Z): the cung nữ sees the same Tư trang sub-tabs; no pets yet = the kit empty card, never a missing tab */if(typeof isSrv==="function"&&isSrv())return kitEmpty("Thú cưng","Phận cung nữ chưa được nuôi thú cưng; được phong phi tần mới nuôi được.");if(!tsbOn())return"";const L=tsbPets(S),free=petMax(S)-L.length;
  const shop=pbtn(`data-petshop="1"`,"Nhờ thái giám tìm thú nuôi",free>0?`tốn: ${BAL.btn.petShop.k} khắc, Bạc · thành: một con thú nhỏ về tẩm cung (còn ${free} ô)`:"",free>0?(typeof whyTime==="function"?whyTime(BAL.btn.petShop.k):""):"hết ô nuôi");
  const cards=L.map((P,i)=>{const T=petT(P),cw=petCareW(P),cur=tsbPetOn(S),B=[];
-  B.push(pbtn(`data-pet="care" data-i="${i}"`,`Chăm ${T.n.replace(/^./,c=>c.toLowerCase())}`,`thành: cho ăn, tắm chải, chơi (mỗi việc ${BAL.pet.khac} khắc) · No, Sạch, Vui, Tình cảm tăng`,""));
-  if(S.petOn!==i)B.push(pbtn(`data-pet="follow" data-i="${i}"`,"Cho theo hầu",`thành: ${PET_SN[T.st]} +${BAL.rl.jpet.followN+(T.sacX||0)} · Xa xỉ của nó tính đủ${cur?` · Mất: ${petT(cur).n} về tẩm cung, ${PET_SN[petT(cur).st]} -${BAL.rl.jpet.followN+(petT(cur).sacX||0)}`:""}`,""));
+  B.push(pbtn(`data-pet="care" data-kactn="${PET_KACTN.care}" data-i="${i}"`,`Chăm ${T.n.replace(/^./,c=>c.toLowerCase())}`,`thành: cho ăn, tắm chải, chơi (mỗi việc ${BAL.pet.khac} khắc) · No, Sạch, Vui, Tình cảm tăng`,""));
+  if(S.petOn!==i)B.push(pbtn(`data-pet="follow" data-kactn="${PET_KACTN.follow}" data-i="${i}"`,"Cho theo hầu",`thành: ${PET_SN[T.st]} +${BAL.rl.jpet.followN+(T.sacX||0)} · Xa xỉ của nó tính đủ${cur?` · Mất: ${petT(cur).n} về tẩm cung, ${PET_SN[petT(cur).st]} -${BAL.rl.jpet.followN+(petT(cur).sacX||0)}`:""}`,""));
   const fromHi=/emp|hunt|trib/.test(P.src||"")||P.from==="Hoàng thượng ban",fromTh=P.src==="th";
   B.push(pbtn(`data-pet="free" data-i="${i}"`,"Gửi về Ngự thú viên",`thành: bớt Xa xỉ ${S.petOn===i?petLux(P.t):Math.round(petLux(P.t)/2)}${T.up?` · thôi tốn Bạc ${T.up} mỗi tháng`:""} · Mất: ${T.n}${fromHi?` · Hoàng thượng phật ý, ${sgStat(-BAL.pet.freeHiSung)}`:fromTh?" · Thái hậu quý ngươi -8":P.src==="hh"?" · Hoàng hậu quý ngươi -3":""}`,""));
   return kitSkillCard({kind:"pet",k:String(i),name:T.n,kicker:`${PET_TIER[T.tr]} · ${petStageTxt(P)} · ${petAgeTxt(P)} · ${S.petOn===i?"theo hầu":"ở tẩm cung"}`,max:0,img:petPSrc(P),

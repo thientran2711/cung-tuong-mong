@@ -107,7 +107,7 @@ function rcpLearn(r,fc,how){if(!r||!fc)return"";const K=rcpK(rcpPK(r));if(K.incl
 function rcpUnknown(r){const K=rcpK(rcpPK(r));return rcpFacets().filter(f=>!K.includes(f))}
 function rcpPeople(){const L=["emp"];if(!S.thDead)L.push("th");for(const v of liveRivals(true)){let met=true;try{if(typeof k61Named==="function")met=k61Named(v)}catch(e){}if(met)L.push(v)}return L}
 /* ---------- giving: taste, repeats, allergy ---------- */
-const RCP={real:0,last:null,ctx:null};
+const RCP={real:0,last:null,ctx:null};try{if(typeof lifeStore==="function")lifeStore("RCP last recipe gift event + ctx (hold people of that life)",()=>{RCP.real=0;RCP.last=null;RCP.ctx=null})}catch(e){}
 function rcpRK(r){return r==="emp"||r==="th"||r==="maid"?r:r&&r.id!=null?"v"+r.id:""}
 function rcpLog(a){const W=BAL.rcp.fatW;a.rcpG=(a.rcpG||[]).filter(x=>wk()-x.w<W);return a.rcpG}
 function rcpRep(a,r,id){if(!a||!id)return 0;const rk=rcpRK(r);return rcpLog(a).filter(x=>x.r===rk&&x.id===id).length}
@@ -264,8 +264,8 @@ function rcpTchAsk(k,then){const a=ARTS.find(x=>x.k===k),fee=rcpFeeNq(),O=[];con
 function rcpNewSt(k){return wkKindsOf(k).filter(x=>RCP_ST[x]).some(x=>RCP_ST[x].some(s=>!rcpKnows(S,x,s[0])))}
 function rcpMaster(k){if(!S||S.dead||Q.length||S.mg||(S.arts[k]||0)<5||!can(BAL.artLes.k)||S.suc<BAL.sucNeed.rcp)return;
  rcpTchAsk(k,()=>{wkAsk(k,"teacher",()=>{if(!can(BAL.artLes.k)||S.suc<BAL.sucNeed.rcp)return;const fee=tchFee(k);if(S.bac<fee)return;
-  const open=()=>{const pick=wkPend||{kind:WDEF[k],mat:0};wkPend=null;const an=ARTS.find(x=>x.k===k).n;S.mg={k,l:5,mode:"prac",wk:pick,pa:1};
-  try{playArt({art:k,title:`Học ${an} với thầy`,quick:{n:"Học nhanh",sure:1,win:"không ra thành phẩm"},onDone:(raw,o)=>{S.mg=null;if(o&&o.skipped)log("Học nhanh: không ra thành phẩm.");else wkFinishLesson(k,pick,cl(Math.round(raw),0,10),"học với thầy");render()}})}catch(x){S.mg=null}};
+  const open=()=>{const pick=wkPend||{kind:WDEF[k],mat:0};wkPend=null;const an=ARTS.find(x=>x.k===k).n;const m=S.mg={k,l:5,mode:"prac",wk:pick,pa:1,hw:"rcp"};
+  try{playArt({art:k,title:`Học ${an} với thầy`,quick:{n:"Học nhanh",sure:1,win:"không ra thành phẩm"},mgEnd:1,onDone:(raw,o)=>wkLessonEnd(k,m,raw,o)})}catch(x){S.mg=null}};
   /* KIT §13.9: Sức, the fee, the favour owed and 2 khắc are taken on «Sẵn sàng» (kgDefer); the ✕ before it = free back */
   const pc={suc:-BAL.artLes.tch,bac:-fee,tch:k,khac:BAL.artLes.k};if(typeof kgDefer==="function")kgDefer(pc,open);else{apply({suc:pc.suc,bac:pc.bac});tchPaid(k);spend(pc.khac);open()}})})}
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-rcpmt],[data-rcpls],[data-rcpq]");if(!b||b.disabled)return;ev.stopPropagation();

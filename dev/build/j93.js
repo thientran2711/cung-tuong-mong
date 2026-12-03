@@ -160,7 +160,10 @@ function kmStage(cls,html,o){o=o||{};const red=kmReduced();const ov=document.cre
  const close=()=>{if(phase===2)return;phase=2;T.forEach(clearTimeout);ov.classList.add("km-out");setTimeout(()=>ov.remove(),240);try{o.onEnd&&o.onEnd()}catch(e){console.error(e)}};
  /* KIT 81 SCENE-END BUTTON (owner OD:L1261): a scene never closes by itself. When its animation has played (or was skipped by a tap) the hint is replaced by ONE kit
     button (.kbtn.kmend) whose words fit the event (kitSceneEndLabel); only that button closes the scene. manual scenes carry their own button (Nhận, Chọn…). */
- const finish=()=>{if(phase>0)return;phase=1;T.forEach(clearTimeout);T.length=0;ov.classList.add("km-skip");try{o.onFinal&&o.onFinal()}catch(e){console.error(e)}
+ /* robot-coop-fix-5 (KIT §81 family, km-red-end): a tap skips the animation beats; reduced motion (kmReduced: OS setting / effects off) has no
+    animation to skip, so its auto-finish keeps the scene's own later() beats (kitNightEnd's «Tiếp tục» beat: before, it was cleared at 0 ms
+    and the night card stayed with no way out, over the next steal game: the co-op week never ended) */
+ const finish=()=>{if(phase>0)return;phase=1;if(!red){T.forEach(clearTimeout);T.length=0}ov.classList.add("km-skip");try{o.onFinal&&o.onFinal()}catch(e){console.error(e)}
   if(!o.manual){const b=kitSceneEnd(ov,kitSceneEndLabel(cls,o));if(b)b.setAttribute("data-km-close","")}};
  ov.addEventListener("click",e=>{e.stopPropagation();if(e.target.closest("[data-km-close]")){close();return}if(o.manual)return;if(phase===0)finish()});
  if(red)setTimeout(finish,0);else if(!o.manual)later(o.dur||1600,finish);
@@ -171,7 +174,7 @@ function kmStage(cls,html,o){o=o||{};const red=kmReduced();const ov=document.cre
 function kmSpark(root,x,y,n,cols,spread){if(kmReduced()||typeof kitFxBurst!=="function")return;const at={x,y};const sc=Math.max(.7,Math.min(1.3,(spread||140)/140));
  try{kitFxBurst("spark",at,Math.max(6,Math.round(n*.6)),{scale:sc});if(n>=26&&cols&&/f0d070|e0a526/i.test(cols.join(",")))kitFxBurst("petal-peach",at,Math.round(n/3),{motion:"burst",scale:sc})}catch(e){}}
 function kmFace(p,size){try{return typeof kitFaceH==="function"?kitFaceH(p,size||"big"):mdH(pv(p),size||"big")}catch(e){return""}}
-function kmRankName(r){return r>=7?"Hoàng hậu":RANKS[Math.max(0,r)].n}
+function kmRankName(r){return rkWordN(Math.max(0,r))}
 
 /* ================= 1 LẬT THẺ (thị tẩm) ================= */
 const kmNight=()=>{try{return typeof window.ldNightName==="function"?window.ldNightName():""}catch(e){return""}};/* review/night-tray: the ledger's played night by name (jledger), "" = tonight */

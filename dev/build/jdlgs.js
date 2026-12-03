@@ -9,7 +9,7 @@
    PLAY: a family adapter puts it on its card (m.dlg); the showModal wrapper below plays it ONCE before the card, then the card (the choice) shows.
      Co-op: the card is in this seat's own Q → the scene shows on the seat whose quest it is; nothing is sent (host computes the world only).
    Numbers (law 4): BAL.dlgs (jbal2.js). Off: BAL.dlgs.on=false. */
-const DLGS={idx:null,playing:false,n:0,log:[]};
+const DLGS={idx:null,playing:false,n:0,log:[]};try{if(typeof lifeStore==="function")lifeStore("DLGS log of the scenes played (names of that life)",()=>{DLGS.log.length=0;DLGS.n=0})}catch(e){}
 function dlgsData(){if(!DLGS.idx){DLGS.idx={};try{(typeof DLGS_DATA!=="undefined"&&Array.isArray(DLGS_DATA)?DLGS_DATA:[]).forEach(r=>{if(r&&r.id&&r.dlg)DLGS.idx[r.id]=r.dlg})}catch(e){}}return DLGS.idx}
 function dlgsGet(id){return dlgsData()[id]||null}
 function dlgsOn(){try{return !!(BAL.dlgs&&BAL.dlgs.on)&&typeof kitDialogue!=="undefined"&&typeof kitScene!=="undefined"}catch(e){return false}}
@@ -40,7 +40,7 @@ async function dlgsPlay(d,cb){let done=false,Sc=null,wd=0,to=0;const B=BAL.dlgs,
  /* F4 WATCHDOG: DLGS.playing is never left on — the scene layer gone from the page (another scene / a re-render removed it) = end now;
     the last line read but the fade-out never called back within BAL.dlgs.wd.close ms = drop the layer, end (the card shows) */
  wd=setInterval(()=>{if(done)return clearInterval(wd);if(Sc&&Sc.L&&!Sc.L.isConnected){try{DLGS.cur&&DLGS.cur.stop()}catch(e){}drop();fin()}},W.tick);
- try{const U=typeof IMG_U==="function"?IMG_U:(x=>x);Sc=kitScene.open({bg:U(d.bg),intro:B.intro});try{Sc.L.setAttribute("data-vp-skip","")}catch(e){}const g=Sc.L.g,ip=document.documentElement.classList.contains("kv2"),K=ip?B.ipad:B.fold,fh=Math.round(g.H*K.fh);
+ try{const U=typeof IMG_U==="function"?IMG_U:(x=>x);Sc=kitScene.open({bg:U(d.bg),intro:B.intro,onGone:()=>{if(done)return;try{DLGS.cur&&DLGS.cur.stop()}catch(e){}drop();fin()}/* KSCN-OWNER: at once (the F4 watchdog stays as the backstop) */});try{Sc.L.setAttribute("data-vp-skip","")}catch(e){}const g=Sc.L.g,ip=document.documentElement.classList.contains("kv2"),K=ip?B.ipad:B.fold,fh=Math.round(g.H*K.fh);
   await Sc.fig(d.figs[0],{cx:g.w*K.lx,top:g.H-fh,fh,z:2});await Sc.fig(d.figs[1],{cx:g.w*K.rx,top:g.H-fh,fh,z:3});if(done)return;
   Sc.show();const bh=Math.round(g.H*K.boxH),bw=Math.round(g.w*K.boxW);
   DLGS.cur=kitDialogue.play(Sc,{lines:d.lines,box:()=>({x:Math.round((g.w-bw)/2),y:g.H-bh,w:bw}),onDone:()=>{DLGS.cur=null;to=setTimeout(()=>{drop();fin()},W.close);if(kitScene.cur===Sc)Sc.close(fin);else{drop();fin()}}});

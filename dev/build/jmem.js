@@ -170,7 +170,7 @@ function hookAdd(k,by,on,o){if(off()||!HK_KIND[k])return null;o=o||{};const b=mk
 function hookMirror(){const R=[];try{for(const v of (typeof rivals!=="undefined"?rivals:[])){if(!v||!v.alive)continue;
   if((v.ev||0)>0)R.push({id:"ev:"+v.id,k:"proof",by:"me",on:String(v.id),t:`${v.ev} chứng cứ về ${v.name}`,str:v.ev>=2?"strong":"weak",mir:"ev",n:v.ev});
   const e=(v.evm||{}).me||0;if(e>0)R.push({id:"evm:"+v.id,k:"threat",by:String(v.id),on:"me",t:`${v.name} giữ ${e} chứng cứ về ngươi`,str:e>=2?"strong":"weak",mir:"evm",n:e})}}catch(e){}
- try{if(typeof q72==="function"){const q=q72();for(const k in q.d){const n=q.d[k];if(!n)continue;const who=k.replace(/^rv:/,"");const nm=(q.dn&&q.dn[k])||mName(who);
+ try{if(typeof q72==="function"){const q=q72();for(const k in q.d){const n=q.d[k];if(!n)continue;const who=k.replace(/^rv:/,"");const nm=typeof q72KeyName==="function"?q72KeyName(k):((q.dn&&q.dn[k])||mName(who));
    R.push(n>0?{id:"q72:"+k,k:"favour",by:"me",on:who,t:`${nm} nợ ngươi ${n>1?n+" ân":"một ân"}`,str:"weak",mir:"q72",n}:{id:"q72:"+k,k:"debt",by:who,on:"me",t:`ngươi nợ ${nm} ${-n>1?(-n)+" ân":"một ân"}`,str:"weak",mir:"q72",n})}
   for(const x of q.a||[]){let X=null;try{X=q72X(x)}catch(e){}if(!X)continue;const who=x.rk==="rv"?String(x.ri):q72Key(X.A);
    R.push({id:"q72a:"+x.u,k:"promise",by:who,on:"me",t:`ngươi đã nhận lời ${X.A.n}: ${plainT(q72Title(X))}`,str:"weak",mir:"q72a",due:x.dl})}}}catch(e){}
@@ -184,7 +184,7 @@ function hookResolve(id,res,o){if(off()||!id)return false;o=o||{};res=res||"laps
  /* mirrored: act on the owning system */
  if(/^ev:/.test(id)){const v=mp(id.slice(3));if(!v)return false;try{evA(S,v,-(v.ev||0))}catch(e){return false}return true}
  if(/^evm:/.test(id)){const v=mp(id.slice(4));if(!v)return false;try{evA(v,S,-((v.evm||{}).me||0))}catch(e){return false}return true}
- if(/^q72:/.test(id)){const k=id.slice(4);try{const q=q72();const n=q.d[k]||0;if(!n)return false;const A=k.startsWith("rv:")?q72A("rv",k.slice(3)):q72A(k,null);if(A)q72DebtAdd(A,n>0?-1:1);else{q.d[k]=n>0?n-1:n+1;if(!q.d[k])delete q.d[k]}}catch(e){return false}return true}
+ if(/^q72:/.test(id)){const k=id.slice(4);try{const q=q72();const n=q.d[k]||0;if(!n)return false;const A=typeof q72KeyA==="function"?q72KeyA(k):k.startsWith("rv:")?q72A("rv",k.slice(3)):q72A(k,null);if(A)q72DebtAdd(A,n>0?-1:1);else{q.d[k]=n>0?n-1:n+1;if(!q.d[k])delete q.d[k]}}catch(e){return false}return true}
  if(/^q72a:/.test(id))return false;/* a quest promise ends through its quest (q72End) */
  const H=hkS();const i=H.L.findIndex(h=>h.id===id);if(i<0)return false;const h=H.L.splice(i,1)[0];h.res=res;h.rw=nowW();H.done.unshift(h);if(H.done.length>20)H.done.length=20;
  /* a kept / broken promise is remembered by the one it was made to */
@@ -244,7 +244,7 @@ function causeWhy(b,t,s){b=mk(b);t=mk(t);s=s>0?1:-1;try{
 function causeAdd(by,to,a,o){if(off())return null;o=o||{};const b=mk(by),t=mk(to);if(!b||!t||b===t||!isP(b)||!isP(t))return null;
  const s=o.s>0?1:-1;const y=o.y||causeWhy(b,t,s);
  const home=hObj(t)||hObj(b);const Z=home?czOf(home):czMine();const H=hkS();H.cn=(H.cn||0)+1;
- let tag="";try{tag=(window.COOPW&&COOPW.seat)||""}catch(e){}const id="c"+tag+(S.turn||0)+"."+H.cn;
+ let tag="";try{tag=(window.COOPW&&(COOPW.ctx||COOPW.seat))||""}catch(e){}const id="c"+tag+(S.turn||0)+"."+H.cn;
  const r={w:nowW(),dt:dtNow(),q:H.cn,by:b,to:t,a:String(a||""),s,y};if(o.n)r.n=plainT(o.n).slice(0,40);if(o.d&&MEM_DEEDS[o.d])r.d=o.d;if(o.x)r.x=plainT(o.x).slice(0,60);if(o.r)r.r=o.r;
  Z[id]=r;czPrune(Z);return id}
 function causeQuery(f){f=f||{};if(off())return[];const by=f.by!=null?mk(f.by):null,to=f.to!=null?mk(f.to):null,who=f.who!=null?mk(f.who):null;const R=[];

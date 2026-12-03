@@ -54,7 +54,7 @@ function refillPool(){const P=npool(),H=BAL.house;let ev="";for(const r of ["mai
    if(why)ev+=nvpSend(s,why);else keep.push(s)}
   P[r]=keep;while(P[r].length<H.poolMin+R(H.poolAdd)&&roomFor(r)){const s=mkServ(r);s.keptT=S.turn;P[r].push(s)}}
  return ev}
-let NP_REF=0;/* set when this month's refill ran inside servMonth; the endTurn wrapper then does not run it twice */
+let NP_REF=0;try{if(typeof lifeStore==="function")lifeStore("NP_REF this month's servant refill flag",()=>{NP_REF=0})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load *//* set when this month's refill ran inside servMonth; the endTurn wrapper then does not run it twice */
 (function(){const m0=servMonth;servMonth=function(){let ev=m0.apply(this,arguments)||"";try{if(S&&!S.dead&&!(window.COOPW&&COOPW.on&&COOPW.seat==="b")){ev+=refillPool();NP_REF=1}}catch(e){console.error("refillPool",e)}return ev}})();
 function takeFromPool(role){const P=npool();if(!P[role].length)return null;const s=P[role].splice(R(P[role].length),1)[0];if(s){delete s.kept;delete s.went;delete s.keptT;delete s.from}return s}
 /* NPC households fill from the same pool (one rule); she waits if it runs dry */

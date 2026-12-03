@@ -45,20 +45,20 @@ async function srvspNews(Sc,c,g){const rows=[];try{rows.push(kitNewsRankRow(S,{r
  c.staff.forEach(s=>{try{rows.push(kitNewsRankRow(s,{rank:"Cung nữ",how:srvspVp(SRVSP_HOW[srvspKind(s)],false)}))}catch(e){}});
  const body=document.createElement("div");body.innerHTML=kitNewsRankList(rows);const hint=document.createElement("div");hint.className="kdv-next";hint.textContent="Chạm để tiếp ▸";
  const box=Sc.box("Tin sắc phong",[body,hint],{x:Math.round(g.w*.04),y:8,w:Math.round(g.w*.92)});
- await new Promise(res=>{const go=()=>{Sc.L.removeEventListener("click",go);document.removeEventListener("keydown",kd);res()},kd=e=>{if(e.key==="Enter"||e.key===" ")go()};Sc.L.addEventListener("click",go);document.addEventListener("keydown",kd)});
+ await new Promise(res=>{const go=()=>{Sc.L.removeEventListener("click",go);document.removeEventListener("keydown",kd);res()},kd=e=>{if(e.key==="Enter"||e.key===" ")go()};(SRVSP.gw=SRVSP.gw||[]).push(go);if(!Sc.L.isConnected)return go();Sc.L.addEventListener("click",go);document.addEventListener("keydown",kd)});
  try{box.remove()}catch(e){}}
 /* kit edict chip held until the scene ends (kmDiff fires it inside srvRise) */
 (function(){if(typeof kitEdict!=="function")return;const e0=kitEdict;kitEdict=function(o){if(SRVSP.hold&&o&&o.from===-1&&!SRVSP.held){SRVSP.held=o;return null}return e0.apply(this,arguments)};window.kitEdict=kitEdict;SRVSP.edict=e0})();
 function srvspRelease(){SRVSP.hold=0;const h=SRVSP.held;SRVSP.held=null;if(h)try{SRVSP.edict(h)}catch(e){console.error(e)}}
 function srvspModal(hide){const M=document.getElementById("modal");if(M)M.style.visibility=hide?"hidden":""}
 async function srvspPlay(c){if(SRVSP.on)return;SRVSP.on=1;srvspModal(true);let Sc=null,facts=[];
- try{Sc=kitScene.open({bg:srvspArt(),intro:0});try{Sc.L.setAttribute("data-vp-skip","")}catch(e){}const g=Sc.L.g,fh=Math.round(g.H*BAL.srvsp.fh),fs=Math.round(g.H*BAL.srvsp.fhS);const n=c.staff.length+(c.m&&c.m.alive?1:0);
+ SRVSP.gw=[];try{Sc=kitScene.open({bg:srvspArt(),intro:0,onGone:()=>{const A=SRVSP.gw||[];SRVSP.gw=[];A.forEach(f=>{try{f()}catch(e){}})}/* KSCN-OWNER: another scene took the layer → every wait of this scene ends, the card shows */});try{Sc.L.setAttribute("data-vp-skip","")}catch(e){}const g=Sc.L.g,fh=Math.round(g.H*BAL.srvsp.fh),fs=Math.round(g.H*BAL.srvsp.fhS);const n=c.staff.length+(c.m&&c.m.alive?1:0);
   /* fig 0 = the eunuch (centre-right, big), 1 = her (front-left, maid clothes), then each real maid, then the mistress */
   await Sc.fig(c.eun,{cx:g.w*.6,top:g.H-fh,fh,z:3});await Sc.fig(c.me||S,{cx:g.w*.3,top:g.H-fs,fh:fs,z:4});
   const xs=n<=2?[.1,.9,.78]:[.1,.9,.78,.46];for(let i=0;i<c.staff.length;i++)await Sc.fig({kind:"maid",ref:c.staff[i]},{cx:g.w*xs[i],top:g.H-fs,fh:fs,z:2});
   if(c.m&&c.m.alive)await Sc.fig(c.m,{cx:g.w*xs[c.staff.length],top:g.H-fs,fh:fs,z:2});Sc.show();
   const box=()=>({x:Math.round(g.w*.04),y:Math.max(8,g.H-176),w:Math.round(g.w*.92)});
-  await new Promise(res=>{try{kitDialogue.play(Sc,{lines:srvspLines(c),box,onDone:()=>res()})}catch(e){console.error(e);res()}});
+  await new Promise(res=>{(SRVSP.gw=SRVSP.gw||[]).push(res);if(!Sc.L.isConnected)return res();try{kitDialogue.play(Sc,{lines:srvspLines(c),box,onDone:()=>res()})}catch(e){console.error(e);res()}});
   await srvspNews(Sc,c,g);
   facts=c.staff.map(s=>({s,k:srvspKind(s)})).filter(x=>SRVSP_FACT[x.k]).map(x=>({key:"srvsp-"+x.s.sid,text:SRVSP_FACT[x.k](x.s.name),pri:1}));
  }catch(e){console.error("srvsp scene",e)}
