@@ -1,0 +1,2 @@
+/* MUTANT (review/test-stale-harness): every dialog figure sunk 25 % of its height below the column floor (feet cut by the frame) — evaluated in the page by PO_MUTANT=<this file>; fig-fill MUST go RED. Never shipped in the game. */
+(()=>{const s=document.createElement("style");s.textContent="#modal .kszfs img,#modal img.kesimg{transform:translateY(25%) !important}";document.head.appendChild(s)})();

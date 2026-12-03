@@ -1,0 +1,2 @@
+/* MUTANT (review/test-stale-harness): kitFigOf gives no picture for a Hoàng thượng / Thái hậu / consort (a person kind ends with NOTHING) — evaluated in the page by PO_MUTANT=<this file>; dlg-fig-scan MUST go RED. Never shipped in the game. */
+(()=>{const f0=kitFigOf;kitFigOf=function(w){if(w&&(w.kind==='emp'||w.kind==='th'||w===S.emp))return '';return f0.apply(this,arguments)};window.kitFigOf=kitFigOf})();

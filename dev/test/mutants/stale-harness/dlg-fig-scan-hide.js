@@ -1,0 +1,2 @@
+/* MUTANT (review/test-stale-harness): every dialog / stage figure picture hidden (the empty-frame bug) — evaluated in the page by PO_MUTANT=<this file>; dlg-fig-scan MUST go RED. Never shipped in the game. */
+(()=>{const s=document.createElement("style");s.textContent="#mb .kesf img,#mb .kszfs img,#modal .kstg-fig img,#stage img.j59sz,#stage img.figimg{display:none !important}";document.head.appendChild(s)})();

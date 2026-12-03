@@ -1,0 +1,2 @@
+/* MUTANT (review/test-stale-harness): every dialog figure pushed 40 % of its height up out of its column (the head is cut by the frame) — evaluated in the page by PO_MUTANT=<this file>; stage-fig-size MUST go RED («face cut»). Never shipped in the game. */
+(()=>{const s=document.createElement("style");s.textContent="#modal .kszfs img,#modal img.kesimg{transform:translateY(-40%) !important}";document.head.appendChild(s)})();

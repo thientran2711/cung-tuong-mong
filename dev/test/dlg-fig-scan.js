@@ -3,16 +3,15 @@
    Per person: kitFigOf(p) src (what kitStageFig draws), whether the image really loads (Image onload), the rendered kitStageFig html,
    and a live dialog (kitEventStage) probe: after load, the figure column must hold >= 1 visible .kesf with a loaded image.
    usage: node dev/test/dlg-fig-scan.js <url> [json-out]     exit 1 when any person ends with an empty frame */
-const {chromium}=require('playwright');const fs=require('fs');
+const {chromium}=require('./lib/dlgs-off').pw('off');/* cards / screens: side-line dialogue scenes off */const PO=require('./lib/pend-open');const fs=require('fs');
 const [,,URL,OUT]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
 (async()=>{const px=process.env.HTTPS_PROXY;const b=await chromium.launch(px?{proxy:{server:px,bypass:'127.0.0.1,localhost'}}:{});
  const ctx=await b.newContext({viewport:{width:1180,height:820},serviceWorkers:'block',reducedMotion:'reduce',ignoreHTTPSErrors:true});
  const p=await ctx.newPage();p.setDefaultTimeout(240000);const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
- await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&typeof showModal==='function');await sleep(2500);
- await p.addStyleTag({content:'#kroul{display:none!important}'});
- await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();try{localStorage.clear()}catch(e){}SLOT=3;document.getElementById('title').hidden=true;
-  window.__nlInner=1;for(let i=0;i<400;i++){start();if(!isSrv())break}window.__nlInner=0;quiet=false;Q.length=0;const md=document.getElementById('modal');if(md)md.hidden=true;S.th=Math.max(S.th||0,40);render()});
- await sleep(1500);
+ await p.goto(URL,{waitUntil:'domcontentloaded'});
+ const bt=await PO.boot(p,{timeout:240000});if(!bt||!bt.ok){console.log('BOOT FAIL '+JSON.stringify(bt));process.exit(1)}/* lib/pend-open: sync life, no Luân hồi card in the way */
+ await p.evaluate(w=>{quiet=false;S.th=Math.max(S.th||0,40);render();if(w)window.__DFSW=w},+process.env.DFS_WAIT||0);/* DFS_WAIT=n: poll n x 250 ms per card instead of 48 (mutant runs) */
+ if(process.env.PO_MUTANT)await p.evaluate(fs.readFileSync(process.env.PO_MUTANT,'utf8'));/* PO_MUTANT=<js>: a deliberate fault (mutant check) */
  const list=await p.evaluate(()=>{const L=[];const add=(grp,label,who)=>{if(who)L.push({grp,label,who})};
   const rv=(rivals||[]);
   add('player','S (her)',S);add('emperor','Hoàng thượng',S.emp);S.thO=S.thO||{};add('thai-hau','Thái hậu',S.thO);
@@ -37,22 +36,23 @@ const [,,URL,OUT]=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
    const ok=src?await new Promise(r=>{const im=new Image();im.onload=()=>r(1);im.onerror=()=>r(0);im.src=src;setTimeout(()=>r(0),20000)}):0;
    return{src:src.split('/').pop(),sil:/unknown-fig/.test(src),html:!!html,load:ok,err}},it.i).catch(e=>({err:e.message}));
   const state=!r.html||!r.src?'EMPTY':!r.load?'BROKEN':r.sil?'silhouette':'figure';res.push(Object.assign({},it,r,{state}))}
- /* live dialog probe: each person as the subject of a kit event dialog, figure column must show a loaded picture */
- for(const it of list){const r=await p.evaluate(async i=>{const W=t=>new Promise(r=>setTimeout(r,t));const x=window.__SC[i];Q.length=0;const md=document.getElementById('modal');md.hidden=true;
-   try{Q.push({t:'Có người đến',stage:[x.who],h:'<p>Đến thăm.</p>',opts:[{n:'Tiếp',fx:{},x:'',go:()=>{}}],must:1});showModal()}catch(e){return{dlg:'ERR '+e.message.slice(0,80)}}
-   const M=document.getElementById('modal');for(let t=0;t<48;t++){await W(250);if(M.hidden)return{dlg:'hidden'};const g=[...M.querySelectorAll('#mb .kesf img')];if(g.length&&g.every(im=>im.complete&&im.naturalWidth>0))break}
-   if(M.hidden)return{dlg:'hidden'};
-   const F=[...M.querySelectorAll('#mb .kesf')];const vis=F.filter(f=>!f.classList.contains('kesno')&&f.getBoundingClientRect().height>20);
-   const good=vis.filter(f=>{const im=f.querySelector('img');return im&&im.complete&&im.naturalWidth>0});
-   const col=!!M.querySelector('#mb .kpsubj.kes');const pf=!!M.querySelector('#mb .kpsubj:not(.kes)');
-   let out;if(good.length)out={dlg:'ok'};else if(col&&F.length){/* still loading after 12 s: slow CDN, or a missing file (HEAD 404) */const im=F[0].querySelector('img');const u=im&&im.getAttribute('src');let st=0;try{st=(await fetch(u,{method:'HEAD',mode:'no-cors'})).status}catch(e){st=-1}
-    out={dlg:vis.length&&st!==404?'ok(slow CDN, requested '+u.split('/').pop()+')':'EMPTY-FRAME(unloaded) '+(u||'NOSRC').split('/').pop()+' head='+st}}
-   else out={dlg:col?'EMPTY-FRAME(no kesf)':pf?'portrait-frame':'no-column'};
-   Q.length=0;M.hidden=true;return out},it.i).catch(e=>({dlg:'ERR '+e.message.slice(0,80)}));
-  Object.assign(res[it.i],r)}
+ /* live dialog probe: each person as the subject of a kit event dialog; LIVE draws a person three ways — figure column (.kesf img, kdper), v3 column (.kszfs img) or ON THE STAGE (§102 kitStage: her figure is the stage's own j59sz / figimg) —
+    the card is OK when a VISIBLE, LOADED picture of THAT person (kitFigOf basename) is on screen by one of the three; lib/pend-open: the card must really show (held = in Q, #modal never shows it → counted, COVERAGE FAIL) */
+ const COV=new PO.Cov('dlg-fig-scan');
+ for(const it of list.slice(0,+process.env.MAXN||list.length)){await p.evaluate(()=>{Q.length=0;document.getElementById('modal').hidden=true});
+  const o=await PO.openFn(p,i=>{const x=window.__SC[i];Q.push({t:'Có người đến',stage:[x.who],h:'<p>Đến thăm.</p>',opts:[{n:'Tiếp',fx:{suc:-3},x:'thân +3',go:()=>{}}],must:1})},it.i,{ms:12000});COV.add(o,it.label);
+  let r;if(o.st!=='shown')r={dlg:o.st==='held'?'HELD(in Q, #modal never showed it)':o.st==='dropped'?'dropped':'ERR '+(o.why||'')};
+  else r=await p.evaluate(async i=>{const W=t=>new Promise(r=>setTimeout(r,t));const x=window.__SC[i];const M=document.getElementById('modal');let want='';try{want=(kitFigOf(x.who)||'').split('/').pop()}catch(e){}
+   const find=()=>{const L=[...document.querySelectorAll('#mb .kesf img,#mb .kszfs img,#modal .kstg-fig img,#stage img.j59sz,#stage img.figimg')].filter(im=>im.getClientRects().length&&im.getBoundingClientRect().height>20);
+    const where=im=>im.closest('#mb .kesf')?'kdper':im.closest('.kszfs')?'v3':im.closest('.kstg-fig')?'kstage':'stage';
+    const mine=L.filter(im=>want&&(im.getAttribute('src')||'').split('/').pop()===want);return{L,mine,where}};
+   for(let t=0;t<(window.__DFSW||48);t++){const f=find();if(f.mine.length&&f.mine.every(im=>im.complete&&im.naturalWidth>0))return{dlg:'ok',via:f.where(f.mine[0])};if(M.hidden)return{dlg:'hidden'};await W(250)}
+   const f=find();if(f.mine.length)return{dlg:'ok(slow CDN)',via:f.where(f.mine[0])};
+   const col=!!M.querySelector('#mb .kpsubj.kes,#mb .k3body > .kszfig');return{dlg:col?'EMPTY-FRAME(figure column without her picture) want '+want:'no-figure (none of column / v3 / stage shows her) want '+want}},it.i).catch(e=>({dlg:'ERR '+e.message.slice(0,80)}));
+  Object.assign(res[it.i],r);await PO.reset(p)}
  const tab={};res.forEach(r=>{const k=r.grp+' | '+r.state+' | '+r.dlg;tab[k]=(tab[k]||0)+1});
  console.log('per person:');res.forEach(r=>console.log([r.grp,r.label,r.state,r.dlg,r.src].join(' | ')));
  console.log('\nsummary (group | figure state | dialog result : count)');Object.entries(tab).sort().forEach(([k,v])=>console.log(v+'  '+k));
- const bad=res.filter(r=>r.state==='EMPTY'||r.state==='BROKEN'||/EMPTY-FRAME|ERR|no-column|hidden/.test(r.dlg||''));
+ const bad=res.filter(r=>r.state==='EMPTY'||r.state==='BROKEN'||/EMPTY-FRAME|ERR|no-figure|HELD|hidden/.test(r.dlg||''));
  console.log('\nBAD:',bad.length,'of',res.length,'page errors:',errs.length,errs.slice(0,3));
- if(OUT)fs.writeFileSync(OUT,JSON.stringify(res,null,1));await b.close();process.exit(bad.length?1:0)})();
+ if(OUT)fs.writeFileSync(OUT,JSON.stringify(res,null,1));await b.close();const cx=COV.exit();process.exit(bad.length||cx?1:0)})();
