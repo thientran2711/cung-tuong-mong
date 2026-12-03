@@ -238,3 +238,25 @@ ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217)
 LINEAGE (owner 17/11, every foreman and main): your first STATUS/HANDOVER line states "depth <get_session lineage.depth>"; open workers as your children; ALWAYS roll over by opening your own child (create_session) at EVERY depth the system allows, up to the limit (8) — never stop early; ONLY when create_session is refused (limit reached or any error) write the handover — write the handover + a FOR MAIN line so the owner opens a ROOT from claude.ai. Every takeover prompt copies this line. (As a WORKER: you do not open your own child; write the handover in your report and tell Foreman B.)
 SLEEP = STANDBY PASTE BLOCK (owner 18/11 ~07:45Z): when the owner says she is going to sleep, your SAME reply gives her, unasked, this paste block: "You are FOREMAN B ROOT STANDBY (depth 0) of Cung Tường Mộng. Read dev/handover/TAKEOVER_FOREMAN_STANDBY.md on branch claude/cung-tuong-mong-handover-hj0h8w with <X> = B and follow ONLY the STANDBY FIRST part until your line sends TAKE OVER NOW." Register the standby id in FOREMAN_B_STATUS. Every takeover prompt copies this line.
 FOR MAIN: Foreman B c8 is at depth 8 (cannot open seats) → B-UNION-3 is to be opened by MAIN / B standby from this handover.
+
+## B-UNION-3 (session_01N1tNP6gm1qizrZwRzhv7mo, depth 1, START_CTX ~6 %)
+PRIORITY #1 CHECK: B-UNION-2 handover (this file) + QC-5 owner table FOREMAN_B_STATUS 13:25Z/13:40Z + OD L2835/L2840 (WHEEL CAP) + OD L2429 (K-SPK-FACE) | main: LIVE 8424b65f has no kitWheelMax | review/*: lb1-92 70832dae (unit 82 on edf4bf77), KK89b report kk89b.md (row 9 kit sample ≤ cap) | claims: B-UNION-3.
+### Unit 82 restack + fixes → review/lb1-82-r7 **d03e9a6c** (NOT READY: SIZE OK + QC owed)
+- c18ffa46 = lb1-92 merged on LIVE 8424b65f (built-only conflicts index.html / sw.js, rebuilt).
+- FAULT kit-ring-all (bag 7 Fold / 12 iPad of 40) = NOT a game fault: unit 82 carries KK89b WHEEL CAP (owner OD 29/11 ~20:12Z / ~20:13Z, BAL.kring.maxWheel {kv1 7, kv2 12}); the kit §104 sample slices to kitWheelMax() on purpose (KK89b row 9, reviewed). dev/test/kit-ring-all.js part B + KIT.md §104 RING line still said «bag 40 → 40» (never canon-overwritten). ee42d77c: test B wants min(bag, kitWheelMax()) and tiles == listed (no cap function = LIVE → 40); KIT.md line overwritten in place. Game code unchanged. Runs: branch PASS (Fold 7/7, iPad 12/12, A rows 10/24/40/120 all tiles), LIVE 8424b65f PASS (40/40).
+- FAULT PEND:ttw 220/200 (iPad, end-fit) = REAL unit-82 bug: K-SPK-FACE-2 r2b (jkstage kstgSpkFace) showed HER as the speaker. ttw's who = pMe() (HER face object, w ["me"]); kitWhoPerson returns the bare face → nameless branch → her own frame figure + her rank tag («Tú nữ» / «Công chúa Phù Tang») as «the one who speaks» (law: never HER), +73 px row → scroll. d03e9a6c: HER face object (w0===S, __kp===S, w includes "me") = S → no row. Family = 83 `who:pMe()` call sites (jkc 12, jkc2 9, j92 8, jge 5, …): one check covers all.
+- end-fit-scan iPad 1180x820 (REPORT_ONLY, one run each):
+| build | scrolls | rows |
+|---|---|---|
+| train-3 e8464957 (81+85+83) alone | 3 | night2 130/127, prep 130/127, pmLad 457/431 (known LIVE/intermittent) |
+| train-3 + 82 r7 before fix | 2 (+1 run: 3) | **ttw 220/200**, **kc2Sel 164/126** (+ pmLad) |
+| train-3 + 82 r7 + d03e9a6c | 2 | **kc2Sel 164/126**, pmLad 457/431 — ttw gone (kpmain 142, no speaker row) |
+- STILL OPEN PEND:kc2Sel 164/126: the speaker row is legit (Hoàng thượng, OD L2429 face + name) but the kit face card is 73 px and the event-stage speech box is only 128 px (hand 406 px). Widening the box 760→1148 gives 145/126 (not enough); compact foot-faces CSS no change. Look change = kit keeper → KIT REQUEST «K-SPK-FACE-FIT» filed in dev/kit/KIT_REQUESTS.md (review/lb1-82-r7). Gate not met until the keeper's rule lands.
+- Other 82 gates on d03e9a6c: hcring-frame-close PASS, kit-ring-all PASS.
+- GO-LIVE note for 82 unchanged: CDN img/ACTS.json 7 keys via dev/site/cdn_sync.py.
+### Union (A) cca16734 G2 inv 16/15 — A/B swap 0, local Workers (A :8787, pure W8 3dfba227 :8788), one room test at a time
+| build | runs | PASS | fails |
+|---|---|---|---|
+| (A) cca16734 swap 0 | 5 | 4 | run 5: G6 (pick not tapped, = W8's own shape) + **G3 host fiN 1→2** (new shape, OPEN) |
+| W8 3dfba227 swap 0 | 5 | 3 | G6 ×2 (W8 own) |
+G2 did not recur: (A) 1 of 13 runs so far (B-UNION-2 run 7 only), W8 0 of 10. 5 more (A) swap-0 runs (6–10) are running; still OPEN (no dump of the one G2 case).
