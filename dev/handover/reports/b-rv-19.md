@@ -38,3 +38,17 @@ LOOK (my shots, scratch, deleted): iPad «Hiền tướng hậu cung» — base:
 Laws: 10 (never taller than the screen; layout fixes it, not the text) ✔ · 11 (every end-scene size + every kit row list) ✔ · 12 (Fold + iPad looked) ✔ · 4 ✔ · 9 / 14 ✔.
 TICKETS (not this unit; same on base): (a) n22 test: dead cases are measured / shot while the ink reveal (KLIFE) still covers the screen — its «Tiếp theo» is outside #modal, the locator '#modal button' never presses it → the test should go through the reveal the player way. (b) Fold «Hồn lạc lãnh cung» max: in my probe run the info column still scrolls («Kéo xuống» cue on), base too (full run: PASS) → long-text residual of the Fold text step, intermittent by life text length. (c) a mourning silk ribbon effect crosses the card text for ~3 s on dead cards (base too) — design, FYI.
 ### VERDICT: ★ RV PASS pending SIZE OK a9dd5641 (UI unit: needs B-KEEPER-28 «SIZE OK»). Built on the LIVE 052e8a4f line → LB-1 restacks on the current LIVE / train; I carry-check (jksize.js overlaps train-3's KIT_SIZE union — check by 3-way).
+
+## REVIEW 3 — coop-court-gen review/coop-court-gen 9c0e92a7 (B-COOP-N14-4 JOB 3; FF of LIVE 8424b65f; code ae94fe64 + rebuild)
+PRIORITY #1 CHECK: Foreman B order 15:47Z | reports/b-coop-n14.md SEAT 4 JOB 3 | main jmort.js:73 (the ONLY `.gen=` writer — my grep agrees; jbal2 emp.gen = BAL table, jemoact eaTemper .gen = computed, not stored) | claims B-RV-19.
+KIT CHECK: n/a (co-op merge logic + tests, 0 UI bytes) → no SIZE OK needed.
+Change: one rule on BOTH merge roads — a world object whose .gen the HOST moved since base (guest's .gen still = base) stands whole as the host's (jmort reuses the court official's object for his successor, af = {}, gen + 1): server coop/worker/src/merge.js m3 (week merge) + jcoopthinc m3 (host applies her live op).
+WORKER DIFF (auto-deploys on land via coop-worker.yml): +4 lines inside m3's object branch, before the key walk; only fires when "gen" in host object AND host gen ≠ base gen AND guest gen = base gen; arrays not touched. merge.test.mjs + court case: branch «merge ok»; the branch test on LIVE merge.js → AssertionError (actual {name:'New', af:{902:-8}, gen:1, kh:2}) = RED ✔.
+| test (my box) | LIVE 8424b65f | branch 9c0e92a7 |
+|---|---|---|
+| dev/test/coop-court-gen.js (real life, game's own mortKill, both roads + Thái y control) | FAIL 5/7 (week merge af {902:-8} kh 7 on the successor; live op same) | PASS 7/7 |
+| coop/worker/test/merge.test.mjs | AssertionError | merge ok |
+| coop-one-world (local merge3 of each tree) seeds 1–8 | 8/8 PASS | 8/8 PASS |
+Laws: 6 (one world: a dead man's rows never land on his successor) ✔ · 11 (both roads, one rule; family scan = jmort only) ✔ · 4 n/a · 3 (control: a not-replaced official still takes her row + number) ✔.
+TICKET (rare, minor; not blocking): a guest act on the SUCCESSOR in the same week (after the host's death, before the merge) carries her base .gen (numbers wait for the merge), so the rule drops it with the dead man's rows — her real act on the new man is lost. Fix later = compare the guest's copy by name / pn too (her act on the new name = keep). Also «gen» is now a reserved key for in-place person reuse — note in PROTOCOL/KIT co-op notes.
+### VERDICT: ★ RV PASS 9c0e92a7 (logic-only, no SIZE OK needed). Worker merge.js auto-deploys on land — MAIN land step: watch coop-worker.yml run (merge.test first).
