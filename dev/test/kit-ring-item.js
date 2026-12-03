@@ -124,7 +124,7 @@ const [,,BASE,OUT,SC,WH]=process.argv;fs.mkdirSync(OUT,{recursive:true});
   out.open=await meas();await ov('hd-ring');await shot('hd-ring');const c=await front();await tapXY(c[0],c[1]);await w(1800);out.focus=await meas();await ov('hd-focus');out.acts=await p.evaluate(()=>[...document.querySelectorAll('.kri-pane [data-kria]')].map(b=>b.textContent.trim()));await shot('hd-focus');
   await tapAct('^Không dán');await w(1200);out.done=await p.evaluate(()=>!!window.__hdDone);out.closed=await p.evaluate(()=>!kitRingItem.cur);mark('end')}
  if(SC==='face'){
-  await w(400);mark('start');await p.evaluate(()=>{try{render();showModal()}catch(e){}});await w(2500);out.picker=await vis('.kpick[data-pick="face"]');await shot('face-old');
+  await w(400);mark('start');await p.evaluate(()=>{try{render();showModal()}catch(e){}});await w(2500);out.picker=await vis('.kpick[data-pick="face"]');out.n=await p.evaluate(()=>typeof fpItems==='function'?fpItems().length:null);out.fits=await p.evaluate(n=>typeof kitWheelFits==='function'?kitWheelFits(n):true,out.n);/* KK89b WHEEL ≤ 7 */await shot('face-old');
   const pid0=await p.evaluate(()=>S.pid);const c0=await p.evaluate(()=>{const b=[...document.querySelectorAll('.kpick[data-pick="face"] [data-pk]')].filter(b=>!b.hidden)[1];if(!b)return null;b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});
   if(c0){await w(400);await tapXY(c0[0],c0[1])}await w(2000);out.open=await meas();await ov('face-focus');await shot('face-focus');
   if(out.open&&out.open.open){await tapAct('^Chọn');await w(1500);out.res=await res();await ov('face-result');out.changed=await p.evaluate(p0=>S.pid!==p0,pid0);await shot('face-res');

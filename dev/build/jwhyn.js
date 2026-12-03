@@ -54,7 +54,7 @@ function whyWrapRun(o,mk){const W=f=>f?function(){let X=null;try{X=mk()}catch(e)
 (function(){if(typeof trThDeed!=="function")return;const d0=trThDeed;trThDeed=function(a){const o=d0.apply(this,arguments);try{return whyWrapRun(o,()=>{const B=BAL.trong,A=thArch(),F=whyTrongF("th",DEED.thGift);const n=trThDeedN(a.n);
   if(n>=1)F.push({k:"rep",t:"mới làm gần đây: Thái hậu đỡ cảm động",s:-1});if(S.th>A.cap+B.thGiftCap)F.push({k:"cap",t:"Thái hậu đã quý ngươi lắm: khó thêm",s:-1});return{F,gain:(o.w&&o.w.th)||0,k:"th",who:"th"}})}catch(e){return o}}})();
 /* ---------- nights: Sủng after thị tẩm = her preparation (q) + the talk (b) + his mood + chance − overreach (j8 night1/night2/nightFx) ---------- */
-let WHY_NIGHT=null;
+let WHY_NIGHT=null;try{if(typeof lifeStore==="function")lifeStore("WHY_NIGHT her last night reasons",()=>{WHY_NIGHT=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 (function(){if(typeof PEND!=="object"||!PEND.night1)return;const n1=PEND.night1;PEND.night1=function(p){try{WHY_NIGHT={q:p&&p.q||0,mood:BAL.night.mood[S.emp.mood]||0,vp:0}}catch(e){}return n1.apply(this,arguments)}})();
 (function(){if(typeof nightFx!=="function")return;const f0=nightFx;nightFx=function(s){const b=S?S.sung||0:0,q0=S?S.logSeq||0:0;const r=f0.apply(this,arguments);try{const W=WHY_NIGHT;WHY_NIGHT=null;const d=(S.sung||0)-b;if(W&&d){const F=[];
   if(W.q>BAL.pillow.q)F.push({k:"prep",t:"trang sức ngươi đeo hợp mắt ngài"});/* E2-NIGHT-FLOW: no dress-up step any more — q above the bath rung = the jewellery she wears (j8 nightPP) */

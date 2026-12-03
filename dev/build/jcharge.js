@@ -12,7 +12,7 @@
    4. ACCUSING = one charge whose pieces are full (chReady); the punishment follows that charge (BAL.charge.C[c].pun, one punishment, D1),
       only that charge's pieces are spent, and her notice lists the charge and each piece (punEvTxt). Same rule for every consort (law 1).
    ============================================================================================================================ */
-let CHS=null,CHLAST=null,CHX=null,CHLASTC=null,CHSKIP=null;
+let CHS=null,CHLAST=null,CHX=null,CHLASTC=null,CHSKIP=null;try{if(typeof lifeStore==="function")lifeStore("CHLAST / CHX / CHLASTC / CHSKIP charge search memory (people of that life)",()=>{CHS=null;CHLAST=null;CHX=null;CHLASTC=null;CHSKIP=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function chB(){return BAL.charge}
 function chC(c){return BAL.charge.C[c]||null}
 function chOfDeed(k){return BAL.charge.deed[k]||"uh"}
@@ -27,7 +27,7 @@ function chNameW(t,c){return `${chName(c)} (${chTierN(t,c)})`}
 /* band (0..6, the 7 equal odds bands) → the middle odds of that band */
 function chBandO(b){const K=BAL.odds.cut,lo=BAL.odds.lo,hi=BAL.odds.hi;b=Math.max(0,Math.min(K.length,b|0));const a=b===0?lo:K[b-1],z=b===K.length?hi:K[b]-1;return Math.round((a+z)/2)}
 /* the target's real deeds per charge (memo per day and ledger size) */
-const CHM=new Map();
+const CHM=new Map();try{if(typeof lifeStore==="function")lifeStore("CHM charge map per person",()=>CHM.clear())}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load */
 function chDeedMap(t){if(!t)return{};let L=[];try{L=deedsOf(t)}catch(e){}const sig=wk()+":"+L.length+":"+(t.dw||0);const m=CHM.get(t);if(m&&m.sig===sig)return m.map;
  const map={};const ord=[];for(let i=L.length-1;i>=0;i--){const d=L[i];if(!d)continue;const c=chOfDeed(d.k);if(!map[c]){map[c]={w:0,list:[]};ord.push(c)}map[c].w+=(d.w||1);map[c].list.push(d)}
  map._ord=ord;CHM.set(t,{sig,map});if(CHM.size>80)CHM.delete(CHM.keys().next().value);return map}
@@ -85,7 +85,7 @@ function chWitKind(t,c,id){const K=(chC(c)||{}).wk||[];if(!K.length)return"";con
 function chWitNames(t,c,L){return L.map(id=>{const k=chWitKind(t,c,id);return `${chWitNm(id)}${k?` (${k})`:""}`})}
 /* REAL-PROOF-2 (owner 27/11 ~00:13Z «sợ … tách nhiều tầng chi tiết quá lại rối»): a card shows only the COUNT «Nhân chứng c/d»; the names live in the Sổ ghi find line and her notice */
 function chWitTxt(h,t,c){const wn=chWitNeed(t,c);if(!wn)return"";return `Nhân chứng ${chWit(h,t,c)}/${wn}`}
-let CHWS=null;/* the witnesses the last presented charge spent (her notice names them) */
+let CHWS=null;try{if(typeof lifeStore==="function")lifeStore("CHWS witnesses of the last charge",()=>{CHWS=null})}catch(e){}/* B-KIT-PK-2 job 7a (newlife-leak): per-life, emptied by kmReset on every new life / load *//* the witnesses the last presented charge spent (her notice names them) */
 /* the charge a new piece (or a search) goes to: the one she is already building (closest to full), else her newest unproven deed */
 function chFor(h,t){const m=chSync(h,t),W=chWitS(h,t);const O=chOrd(t);let best=null,gap=1e9;for(const c of O){const n=m[c]||0,w=chWitL(W,c).length;if((n>0||w>0)&&chRoom(h,t,c,m,W)){const g=Math.max(0,chNeed(t,c)-n)+Math.max(0,chWitNeed(t,c)-w);if(g<gap){gap=g;best=c}}}
  if(best)return best;for(const c of O)if(chRoom(h,t,c,m,W))return c;return null}

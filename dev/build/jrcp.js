@@ -107,7 +107,7 @@ function rcpLearn(r,fc,how){if(!r||!fc)return"";const K=rcpK(rcpPK(r));if(K.incl
 function rcpUnknown(r){const K=rcpK(rcpPK(r));return rcpFacets().filter(f=>!K.includes(f))}
 function rcpPeople(){const L=["emp"];if(!S.thDead)L.push("th");for(const v of liveRivals(true)){let met=true;try{if(typeof k61Named==="function")met=k61Named(v)}catch(e){}if(met)L.push(v)}return L}
 /* ---------- giving: taste, repeats, allergy ---------- */
-const RCP={real:0,last:null,ctx:null};
+const RCP={real:0,last:null,ctx:null};try{if(typeof lifeStore==="function")lifeStore("RCP last recipe gift event + ctx (hold people of that life)",()=>{RCP.real=0;RCP.last=null;RCP.ctx=null})}catch(e){}
 function rcpRK(r){return r==="emp"||r==="th"||r==="maid"?r:r&&r.id!=null?"v"+r.id:""}
 function rcpLog(a){const W=BAL.rcp.fatW;a.rcpG=(a.rcpG||[]).filter(x=>wk()-x.w<W);return a.rcpG}
 function rcpRep(a,r,id){if(!a||!id)return 0;const rk=rcpRK(r);return rcpLog(a).filter(x=>x.r===rk&&x.id===id).length}
