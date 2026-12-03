@@ -84,5 +84,5 @@ window.pidRoomFix=pidRoomFix;
    of her is kept, so every life is one of the 84 painted women with all her dresses. Loaded saves are untouched (deser does not call start). */
 (function(){const s0=start;start=function(){const r=s0.apply(this,arguments);try{if(window.__nlInner&&S&&!S.pid&&!S.dead){
   const used=new Set((S.fidUsed||[]).filter(k=>!/^player:/.test(k)));let K=[];try{K=typeof f88Keys==="function"?f88Keys("consort"):pidKeys()}catch(e){K=pidKeys()}
-  const free=K.filter(k=>!used.has(k));const L=free.length?free:K;if(L.length){S.pid=L[Math.floor(Math.random()*L.length)%L.length];
+  const free=K.filter(k=>!used.has(k));const L=free.length?free:K;if(L.length){const u=typeof frngCall==="function"?frngCall("pid",null,[S],()=>Math.random()):Math.random()/* her face identity: the face stream (jfacerng), never the world's: K is empty until the figure lists came */;S.pid=L[Math.floor(u*L.length)%L.length];
    S.fidUsed=(S.fidUsed||[]).filter(k=>!/^player:/.test(k));pidEnforce()}}}catch(e){console.error("pid inner",e)}return r}})();
