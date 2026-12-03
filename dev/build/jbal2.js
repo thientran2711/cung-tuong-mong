@@ -29,7 +29,20 @@ BAL.kring={dimB:.48,dimS:.6,
  /* OWNER 26/11 ~21:45Z «3 size … small là những người ở xa, medium là những người ở gần hơn, large là những người mà tôi đang chọn»: EXACTLY 3 figure sizes in every ring
     (người · nhóm · bảo vật · danh hiệu · dung mạo): L = the front (the one she is choosing; ×1 = the LIVE stage size), M = the nearer ones (|seat| ≤ near), S = the far ones;
     dim follows the same tiers (dimL none, dimM light, dimS most = the full dim copy); between seats (while turning) the size/dim slide from one tier to the next */
- szL:1,szM:.66,szS:.46,near:1,dimL:0,dimM:.45,dimS:1};
+ szL:1,szM:.66,szS:.46,near:1,dimL:0,dimM:.45,dimS:1,
+ /* WHEEL CAP PER DEVICE (owner OD 29/11 ~20:12Z «cứ 7 món người gì đó thì ok» + CANON OVERWRITE ~20:13Z «12 người hay 7 người thì nó phụ thuộc vào cái iPad hay là cái điện
+    thoại màn hình dọc»; KK89 wheel audit): a ring (vòng người · vòng bảo vật) only for a FILTERED set of at most maxWheel[device] choices — kv1 (Fold / portrait) 7, kv2 (iPad
+    landscape) 12; a bigger set = the old grid / list; a crowded place with more people = vòng nhóm (each group ≤ the cap). minWheel = fewest people a stage-figure tap rings
+    (fewer = her plain kit card, MAIN rec on audit row 11). Read only through kitWheelMax / kitWheelFits (jkring.js). */
+ maxWheel:{kv1:7,kv2:12},
+ /* RING-ALL (owner OD 01/12 ~20:55Z «… mình đã bắt đầu đổ qua cái kiểu vòng quay, cái vòng người hoặc là vòng nhóm rồi, mà tại sao vẫn còn giữ cái kiểu 3 người, 2 người, 4 người»;
+    N21 «4 people on iPad» SUPERSEDED, CANON OVERWRITE of the KK89 row 10 «≥ 5 people» + row 11 «1–2 people → no ring»): the people of a place are seen and picked through the
+    kit person ring at ANY count — minRing = fewest people of rank at a place visit that open the ring on arrival (was KIT_RING.min 5), minWheel = fewest people a stage-figure
+    tap rings (was 3). Over maxWheel = vòng nhóm (ringPlan). */
+ minRing:1,minWheel:1};
+/* HẬU CUNG RANK LEVEL (owner OD 30/11 ~02:15Z, jhcring (6)): a phẩm bậc slot of the Phi tần ring shows at most rankShow figures of that rank (its plate = the rank word,
+   its line = the real count); «Xem từng người» shows them all, ≤ maxWheel per view */
+Object.assign(BAL,{hcring:{rankShow:3}});
 /* ACT SPLIT (jact wave 1, jact2 waves 2-3; owner-approved split 16/11). "!" happenings on Dư đồ: hapP = chance of a random happening in a buổi,
    hap2 = chance of a second one (never more than 2 per buổi); strollP = chance the Emperor's garden stroll takes the FIRST slot when he is in
    Ngự hoa viên (flag 2 of the wave-1 report: it was 9 in 300 buổi); rareMinGrade = Nội vụ phủ weekly rare item grade.
