@@ -5,8 +5,10 @@
 const pw=require('playwright');const fs=require('fs');const M=require('./ksg-measure');
 const OUT=process.env.KSG_OUT;let cur='?',seq=0;
 const ol=console.log;console.log=function(){if(arguments[0]==='..'){cur=String(arguments[1]);return}return ol.apply(console,arguments)};
-const wrapP=(p,vp)=>{const ev=p.evaluate.bind(p);let busy=false;
- p.evaluate=async function(fn,arg){if(!busy&&typeof fn==='function'&&/KIT_BLOCK/.test(fn.toString())){busy=true;try{const r=await ev(M.MEASURE,{name:cur,seq:++seq});
+const wrapP=(p,vp)=>{const ev=p.evaluate.bind(p);let busy=false;const shot0=p.screenshot.bind(p);
+ /* KSG_SHOTS=<dir>: one screen shot per measured frame (scratch only, never git) so a reviewer LOOKS at what the numbers say */
+ const look=async(r,nm)=>{if(process.env.KSG_SHOTS&&r&&r.rows&&r.rows.length){try{fs.mkdirSync(process.env.KSG_SHOTS,{recursive:true});await shot0({path:process.env.KSG_SHOTS+'/'+vp+'-'+String(nm).replace(/[^\w.-]+/g,'_')+'.png'})}catch(e){}}};
+ p.evaluate=async function(fn,arg){if(!busy&&typeof fn==='function'&&/KIT_BLOCK/.test(fn.toString())){busy=true;try{const r=await ev(M.MEASURE,{name:cur,seq:++seq});await look(r,cur);
    if(OUT&&r&&r.rows)for(const x of r.rows)fs.appendFileSync(OUT,JSON.stringify(Object.assign({dev:vp},x))+'\n')}catch(e){if(OUT)fs.appendFileSync(OUT,JSON.stringify({dev:vp,name:cur,err:String(e.message||e).slice(0,160)})+'\n')}busy=false}
   return ev(fn,arg)};
  /* a driver that LOOKS at a screen (kit-focus-fig.js …) is measured right before each of its screenshots; case = the shot name */
