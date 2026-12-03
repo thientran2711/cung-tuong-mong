@@ -435,3 +435,15 @@ GATES (branch 028fd4a8):
 Merge test with sibling review/lb1-55 1d988f7e (K-PIC-LADDER + K-END-FIT r5, also jpdlg.js / KIT.md): jpdlg.js + KIT.md auto-merge; conflicts only jksize.js (adjacent new KIT_SIZE keys tagCrown / infoMin: keep both) + index.html / sw.js (rebuild). LIVE moved to bc4a38e4 meanwhile → restack (built-only) when the lander asks.
 ALSO: K-END-FIT r5 not on LIVE yet (main bc4a38e4; lb1-55 not landed) → «FOR FOREMAN E2: K-END-FIT KIT READY <sha>» NOT written yet; whoever lands lb1-55 (LB-1) writes it, else next PK seat.
 TREES (this container): /home/user/wt/band8 = kit-coach-band, /home/user/wt/live8 = LIVE 3ca8c801 (+ untracked pdlg-band-scan.js), /home/user/wt/base8 = lb1-54 18133af0, /home/user/wt/ho8 = handover; out /home/user/wt/band8-out.
+
+### SEAT 8 · Foreman c7 order: coop-one-world seed-3 «merge differs» (S.court.tq) — is pdlg-pic r3 the cause? → NO; covered by review/coop-seed3-drift-r2 409dcdea
+PRIORITY #1 CHECK: review/coop-seed3-drift-r2 409dcdea (B-SEED3-TQ-DRIFT: jfacerng face stream, agLzRun one batch, rnd67 → NLR.story; probe 289fc795) | LIVE bc4a38e4 | lb1-57 bd8c39f8 (= lb1-54 on bc4a38e4).
+Code: the pdlg-pic r3 game delta (jpdlg.js) is DOM/CSS only (kitPersonDlgPic ladder + one rAF batch); no S write, no Math.random / crypto draw. It can only shift WHEN frames run → it moves a wall-clock / asset-arrival-dependent draw, which is exactly the root 409dcdea removes.
+| A/B ×10 interleaved, SEED=3, coop-one-world.js (same probe file) | red «merge differs» (S.court.tq 1) |
+|---|---|
+| lb1-57 bd8c39f8 (old probe) | 4/10 (runs 6, 8, 9, 10) |
+| LIVE bc4a38e4 (old probe) | 3/10 (runs 1, 5, 8) |
+| local merge lb1-57 + 409dcdea (built, not pushed), 409dcdea probe | 0/10 |
+| LIVE bc4a38e4, 409dcdea probe | 0/10 |
+| local merge lb1-57 + 409dcdea, OLD probe (= the game fix alone) | 0/10 |
+Verdict: the seed-3 split is a LIVE fault (3/10 on bc4a38e4), not added by pdlg-pic r3 (4/10 vs 3/10 = same family, same path); 409dcdea's GAME fix alone clears it on top of lb1-57 (0/10 with the old probe). No new branch (no duplicate). Merge lb1-57 × 409dcdea: source auto-merges; only index.html / sw.js conflict (rebuild). → lb1-57 is not blocked by this; it lands best together with / after 409dcdea. Logs /home/user/wt/band8-out/ab57/.
