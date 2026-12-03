@@ -66,3 +66,9 @@ What works ✔: static scan (typed figure sizes, key = file|selector|prop|value)
 Self-heal: none (the hook only reads). Laws: 4 / 9 / 10 / 11 intent ✔, but 11 (whole family measured) ✗ by 3, and the gate breaks LIVE ✗ by 1.
 Consequence: «SIZE FAIL» of lb1-train-3 given with this guard stands only as a canon question (KIT 56.17 fill vs L2985 table, already sent to MAIN), not as a gate result.
 ### VERDICT: ✗ FAIL 7513bf73 (4 points above). Rework on review/kit-size-guard r2 → I re-run: LIVE ×3 PASS (stable), M1 + M2 + a ring-only mutant RED, coverage table per kind × device.
+
+## CARRY CHECK 3 (16:23Z) — lb1-ccg ef2c7576c8d (= coop-court-gen 9c0e92a7 on LIVE c1d9d1bd, F BUNDLE 7 f-origin-null)
+FF of c1d9d1bd ✔ · same 4 source files, per-file +/- delta md5 == 9c0e92a7 over 8424b65f (merge.js c7a0208969, merge.test 127ee35cee, jcoopthinc 7dcda98fc1, coop-court-gen 60fb971df4) ✔.
+LIVE's new player bytes (j2/j3/j6/j8/j10): courtNew() + normAll repair builds S.court / S.maid / S.emp ONLY when missing; a fresh court has no .gen → the gen rule never fires on a repaired court ✔ (no co-op merge code touched).
+On the new base (built ef2c7576): merge.test «merge ok» · coop-court-gen PASS 7/7 · coop-one-world seeds 1–5 PASS.
+### VERDICT: ★ CARRY PASS lb1-ccg ef2c7576 (= REVIEW 3 PASS). Land: perf line + MAIN watches coop-worker.yml deploy.
