@@ -1384,3 +1384,4 @@ F-RV18 review f-law2-fam2 | review/f-law2-fam2-rv | session_01UV1Szk1ZhS3VZq35aX
 F-LAW2-FAM3 (law-2/3 cleanup: jone dead both branch + comments, poison Nhẹ «Được: Bạc +», vlget Nặng/Vừa 2nd card + hidden bạc price) | review/f-law2-fam3 | session_01UV1Szm6e4pPvrAKPhaYK7W (succ. of …SzhzRSPZ) | RUNNING | 03/12 00:47Z (FOREMAN F c7)
 TEST-STALE-HARNESS (MAIN ruling (b): stage-fig-size, dlg-fig-scan, fig-fill, kit-conform, panel-size, popup-fullbody PEND, event-dp-scan) | review/test-stale-harness | session_01N1tNP45DHtbPNGB7Ja1BJa (B-NEWLIFE-5, Foreman B c7) | RUNNING | 03/12 01:10Z
 F-ONECORE-4 (RASH/FXF + BBAC load order + twin bounds j65/jlogsync evidence + first content-table batch → BAL) | review/f-onecore-4 | session_01UV1SzkdJGNToMrPA7t98iU | RUNNING | 03/12 01:20Z (FOREMAN F c7)
+- (03/12 01:20Z) CLAIM E2: FOREMAN E2 = session_01DgYSWnuadnwTx7cVs3Lkd7 (ROOT child 3, depth 3) | RUNNING. child 2 session_01DgYSWnHJ4PEqnKsyaWYbUr handed over / stops.
