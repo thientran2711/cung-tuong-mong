@@ -89,3 +89,26 @@ KIT CHECK: test-only (end-fit-scan + new lib/pend-open.js = the one way card sca
 No self-heal: the probe shows the game shows every card by itself after the player's tap (same counts without the test's showModal) → the extra showModal is not hiding a softlock. The opener only taps like a player (coop-clear, the cover's «Vào», real taps by the first-run priority list), never removes a host.
 REAL GAME FAULT (new, surfaced by this scan, not the unit's): main-life card **PEND:pmLad** (choice XL, picture already out, figure at class) scrolls its text on BOTH devices (Fold .kpmain 639/612, iPad 457/431) = law 10 → ticket to the kit keeper (same family as SRV:night2 130/127 / SRV:ksp, keeper 26 ticket).
 ### VERDICT: ★ PASS (6e80a481, test-only). Lands with/after the K-PIC-LADDER 219bfe21 + END-FIT r5 3130200b stack (LB-1 restacks on LIVE bc4a38e7; built files unaffected — test files only). Ticket: PEND:pmLad text scroll Fold + iPad.
+
+## REVIEW 4 r3 — newlife-5b 09bd1d4f (B-NEWLIFE-4; shared pass taps the result toast «Tiếp» + «Nhận việc»/«Tạ ơn», settle depth 4; ghostQ stays FAIL, exempts only a visible hit-testable holding toast)
+Tree: 09bd1d4f + 9cdc0b29 on LIVE 3046dde8 build (file://, one at a time; re-run after a container restart).
+| check | r2 6821991f | r3 09bd1d4f |
+|---|---|---|
+| tutorial Fold ×2 / iPad ×2 | clean ×4 | **clean ×4** (rc 0, no ghostQ) ✔ |
+| tut-replay Fold ×5 | 4/5 (NOT idle ×1) | **5/5** ✔ |
+| tut-replay iPad ×5 | 5/5 | **5/5** ✔ |
+| ton-exact N=8 Fold ×2 / iPad ×2 | iPad 1/2 stuck «Việc tháng» | **rc 0 ×4; PAY 0 · FREE 0 · NOTE 0** ✔ |
+Code read: the ghost = result-first hold (jverdict RF.held, a visible «BẠI | …» toast holding the next card until «Tiếp» — by design); the pass now taps it like a player; ghostQ is still a FAIL whenever no visible holding toast explains the hidden card (no self-paint). The ~3 % «tour card missing dudo step 6» the author saw did not show in my 4 runs (open with the author).
+LIVE drift check: LIVE bc4a38e7 has not touched tutorial.js / lib/roulette.js / lib/boot-life.js / tut-replay.js since 3046dde8; merge onto bc4a38e7 clean (merge-tree) → rows carry.
+### VERDICT: ★ PASS — LAND READY review/test-newlife-5b 09bd1d4f (test-only; needs 9cdc0b29 tut-replay first — LIVE's tut-replay lacks «Nhận việc» → land review/test-newlife-4b 9cdc0b29 before/with it; LB-1 restacks on LIVE).
+
+## REVIEW 6 — K-AUDIT1-ROWS part 1 review/kit-audit1-rows 26369475 (B-KIT-PK-7 → PK-8; test-only; B-QC-4b QC PASS incl. mutants)
+KIT CHECK: reuses kitPick «CHỌN» confirm v2 (jkpick.js:133, owner OD 27/11 ~03:17Z), kitInfoOneLine + kitNoteBang «!» (KIT §6.3h). No game code. Laws: 2/3 (her tap → ✓ → act, the owner's confirm rule) · 9 (scan reads the kit's own one-line rule) · 16 (one-line rule untouched).
+| check (one at a time) | LIVE 3ca8c801 (own tests) | 26369475 |
+|---|---|---|
+| kit-focus-fig Fold + iPad | rc 1: «fig0: real tap on the action button did not call onAct» both | **rc 0** both ✔ |
+| kit-std-scan REPORT_ONLY ×3 | X08 1, 1, 0 (flaky: the 100 ms kit pass window) | **X08 0, 0, 0 · PASS ×3** ✔ |
+| QC-4b mutants (its report) | — | no ✓ → red both; cut row WITHOUT «!» → X08 4 (no self-heal) ✔ |
+Note: the scan calls kitInfoOneLine(document) in-page before measuring (the state a player sees ~100 ms later) — accepted because QC-4b's mutant proves a row without «!» still fails; a row the game never marks would also stay cut (the kit pass only adds «!» where its own rule applies).
+LIVE bc4a38e7 has not touched these 2 files since 3ca8c801; merge clean.
+### VERDICT: ★ PASS — LAND READY review/kit-audit1-rows 26369475 (test-only).
