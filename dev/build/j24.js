@@ -1,6 +1,6 @@
 /* ================= HARM BANDS, PEOPLE COME TO HER, AFFAIR ROAD WHEN THE THRONE ROAD IS BLOCKED ================= */
 /* C. danger of one person toward another, in plain bands (same for every NPC toward every NPC, and toward her) */
-const BANDS=[[0,"không",[]],[30,"nhỏ",["rumor","spy","trip"]],[60,"nặng",["frame","plant","block","bribe","accuse","vp","ksab","takeaway","steal","road"]],[80,"sát hại",["poison","kpoison","pond","pushp","musk","catswap","kframe"]]];
+/* BANDS lives in BAL.tbl (F-ONECORE-6, law 4): written in jbal.js; j24 / j28 / j40 read it only at play time; j30's split-merge B1 pushes moved there */
 function bandOf(d){let b=0;for(let i=0;i<BANDS.length;i++)if(d>=BANDS[i][0])b=i;return b}
 /* chance per buổi rises within a band */
 function rivalsBuoi(){let ev="";for(const v of liveRivals(true)){if(!v.alive||v.out)continue;const t=pickTarget(v);if(!t)continue;const d=danger(v,t),b=bandCut(v,d);if(!b)continue;
