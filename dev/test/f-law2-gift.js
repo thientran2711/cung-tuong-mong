@@ -4,10 +4,13 @@
        and the log names it; no 2nd choice card.
    (B) «Dâng lễ vật» / «Dâng quà lên …» / talk «Tặng quà» / act «Tặng quà»: ONE tap, the piece giftToPick names = jmind giftPickIx (the chooser the NPC
        givers use) for an NPC holding the same chest; the piece leaves her rương; the log names it; no 2nd card (giftto / giftpick never opens).
-   (C) «Bỏ độc»: the gift dialog of a dish carries ONE row per target (kit sub-tab «Bỏ độc», kgg pg), its poison = pgPickK(S, t) = the NPC poisoner's pick
-       (ACT.pgift f → pgGive is called with pgPickK(a, t)); every row has an odds word of the BAL.odds.cut ladder; a tap runs at once (dish + poison leave).
+   (B3) F-RV19: a consort not in the same place gets the gift by a servant (ptSend), no servant = locked «Chưa sai ai đi được» (no teleport), the co-op
+       friend by hand (ASK inside giveTo); no khắc = locked (no dead tap).
+   (C) «Bỏ độc»: the gift dialog of a dish carries, per target, ONE flat set Nhẹ · Vừa · Nặng (BAL.tbl.PGTIER), one draw inside a tier, every held poison
+       a face over draws; odds word on each row; a tap runs at once (dish + poison leave). NPC poisoner: tier by oán (npcOan), nearest held tier, ACT.pgift runs it.
    (D) «Làm lành với <người>» PEND.tsmend: ≤ 3 buttons, each with ONE tier word, ≤ 1 per tier; Tạ lỗi and Nhún nhường are both faces over states.
-   (E) mutant: the old «Gửi quà mừng» opener (push giftpick) is caught by (A).
+   (E) mutant: the old «Gửi quà mừng» opener (push giftpick) is caught by (A). Mutants run by hand: by-hand road for an apart consort (B3) and
+       «strongest poison» rows (C) are caught.
    usage: node dev/test/f-law2-gift.js <index.html>      exit 1 on FAIL */
 const {chromium}=require('playwright');const path=require('path');
 (async()=>{const b=await chromium.launch();const pg=await (await b.newContext({viewport:{width:755,height:1000},reducedMotion:'reduce',serviceWorkers:'block'})).newPage();
@@ -55,24 +58,42 @@ const {chromium}=require('playwright');const path=require('path');
    if(back&&LOG.some(l=>/Mất: /.test(l)))out.f.push(`B ${tag}: returned piece but the log says Mất`);Q.length=0};
   runB("emp door",'emp',()=>{const M=DOOR.more({kind:"emp"},DOOR.byK("dl"));const o=M.find(x=>x.id==="x:giftemp");if(!o){out.f.push("B emp: no row");return}if(!o.x.includes(giftName(giftToPick("emp").e)))out.f.push("B emp: face does not name the piece");o.go()});
   if(!S.thDead)runB("th talk",'th',()=>{const o=talkOpts({kind:"th"}).find(a=>a&&a.n==="Dâng lễ vật");if(!o){out.f.push("B th: no row");return}o.open()});
-  runB("rival talk",v,()=>{const o=talkOpts({kind:"rival",ref:v}).find(a=>a&&a.n==="Tặng quà");if(!o){out.B.talkSkip=1;giftToGo(v);return}if(o.door&&o.m){const x=o.m.find(z=>z.n==="Tặng quà");if(x)return(x.open||x.go)()}(o.open||o.go||(()=>giftToGo(v)))()});
+  {const tg0=together;together=()=>true;try{runB("rival talk",v,()=>{const o=talkOpts({kind:"rival",ref:v}).find(a=>a&&a.n==="Tặng quà");if(!o){out.B.talkSkip=1;giftToGo(v);return}if(o.door&&o.m){const x=o.m.find(z=>z.n==="Tặng quà");if(x)return(x.open||x.go)()}(o.open||o.go||(()=>giftToGo(v)))()});}finally{together=tg0}}
   runB("kgmgive",'emp',()=>{const B=courtMeet("emp").join("");if(!/data-kgmgive/.test(B))out.f.push("B kgmgive: no button");giftToGo("emp")});
   /* (B2) a poison / forbidden good is never the auto pick (her chest: Hạc đỉnh hồng + one cheap piece) */
   {const cheap=pieces().sort((x,y)=>IT[x].pr-IT[y].pr)[0];setup(0,false);S.inv.push({k:"hacdinh"},{k:cheap},{k:"hacdinh"});
    for(const [tag,t] of [["emp","emp"],["th","th"],["rival",v]]){const P=giftToPick(t);out.B["forbid:"+tag]=P&&P.e.k;if(P&&(IT[P.e.k].il||PGX[P.e.k]))out.f.push(`B2 ${tag}: picked ${P.e.k}`)}
    for(const [tag,P] of [["le",tsLePick(S,v)],["mend",tsGiftPick(S,[v])]]){out.B["forbid:"+tag]=P&&P.k+(P.o?":"+P.o.e.k:"");if(P&&P.k==="piece"&&(IT[P.o.e.k].il||PGX[P.o.e.k]))out.f.push(`B2 ${tag}: picked ${P.o.e.k}`)}}
-  /* (C) Bỏ độc */
+  /* (B3) F-RV19 blocking 1: a consort NOT in the same place gets the gift by a servant (the old jptime §8 road), never by hand */
+  {const tg0=together,bs0=bestSent,ps0=ptSend,gv0=giveTo;let sent=null,hand=null;ptSend=o=>{sent=o;return{}};giveTo=function(a,r,i){hand={r:r&&r.name||r};return gv0.apply(this,arguments)};
+   try{together=()=>false;
+    setup(300,true);bestSent=()=>null;const why=giftToWhy(v),n0=S.inv.length;giftToGo(v);out.B.apartNone={why,items:S.inv.length-n0,sent:!!sent,hand};
+    if(!ptOn())out.f.push("B3 ptOn is off: cannot test the apart road");if(!/^Chưa sai ai đi được/.test(why))out.f.push(`B3 apart+no servant: not locked «${why}»`);if(S.inv.length!==n0||sent||hand)out.f.push("B3 apart+no servant: something moved (teleport)");
+    setup(300,true);sent=null;hand=null;const sv={name:"Tiểu Thúy",sid:7,loyal:60};bestSent=()=>sv;const P=giftToPick(v),line=giftToLine(v);const m0=S.inv.length;giftToGo(v);
+    out.B.apartSend={line,items:S.inv.length-m0,sent:sent&&{who:sent.who,kind:sent.kind,item:sent.a&&sent.a.item&&sent.a.item.k},hand};
+    if(!sent||sent.kind!=="gift"||!sent.a||sent.a.item!==P.e)out.f.push("B3 apart+servant: no ptSend with the picked piece");if(hand)out.f.push("B3 apart+servant: given by hand too");if(S.inv.length!==m0-1)out.f.push("B3 apart+servant: piece not out of her chest");if(!line.includes(sv.name))out.f.push("B3 face does not name the servant");
+    setup(300,true);sent=null;hand=null;v.coop=1;giftToGo(v);delete v.coop;out.B.coop={sent:!!sent,hand};if(sent||!hand)out.f.push("B3 co-op friend: not the by-hand (ASK) road");
+    /* advisory 3: no dead tap — khắc out → the talk row is locked */
+    setup(300,true);together=()=>true;used=BAL.time.khac;const o=talkOpts({kind:"rival",ref:v}).find(a=>a&&a.n==="Tặng quà");out.B.noKhac=o&&{lock:!!o.lock,t:o.t};const wk=giftToWhy(v);out.B.noKhac.why=wk;if(!wk)out.f.push("B3 giftToWhy empty without khắc");if(o&&!o.lock)out.f.push("B3 talk Tặng quà not locked without khắc");used=0}
+   finally{together=tg0;bestSent=bs0;ptSend=ps0;giveTo=gv0;delete v.coop}}
+  /* (C) Bỏ độc: per target ONE flat set Nhẹ · Vừa · Nặng (BAL.tbl.PGTIER), one draw inside a tier; NPC by the same table */
   {setup(300,false);const dish=Object.keys(IT).find(k=>typeof pgFood==="function"&&pgFood({k}));const pks=Object.keys(PGX);for(const k of pks)S.inv.push({k});S.inv.push({k:dish});
-   const ix=S.inv.length-1;const INV0=S.inv.map(e=>Object.assign({},e));const d=PEND.giftpick({ix});const R=(d&&d.o||[]).filter(o=>o&&o.kgg==="pg");const tg=new Map();
-   for(const o of R){const k=o.pgt;tg.set(k,(tg.get(k)||0)+1);if(o.pgk!==pgPickK(S,o.pgt))out.f.push(`C row ${pl(o.n)}: poison ≠ pgPickK`);
-    if(!/^(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững)/.test(pl(o.x||"")))out.f.push(`C row ${pl(o.n)}: no odds word`)}
-   out.C.rows=R.length;out.C.targets=tg.size;if(!R.length)out.f.push("C no Bỏ độc rows");for(const [k,n] of tg)if(n>1)out.f.push(`C target ${k.name||k} has ${n} rows`);
-   if(d&&d.o.some(o=>o&&/^Bỏ độc vào…/.test(o.n||"")))out.f.push("C old opener row still there");
-   const o=R.find(x=>x.pgt&&typeof x.pgt==="object"&&!x.off&&!x.lock);if(o){const n0=S.inv.length;Q.length=0;LOG.length=0;const m={t:"Tặng quà",opts:[o],pid:"giftpick",pp:{ix}};pushModal(m);chooseM(0);
-    const sec=Q.filter(x=>x!==m&&isChoice(x)&&x.pid!=="pgin").map(x=>x.pid);out.C.tap={items:S.inv.length-n0,second:sec,log:LOG.slice(-1)};if(sec.length)out.f.push(`C 2nd card ${sec}`);if(S.inv.length-n0!==-2)out.f.push(`C dish + poison not gone (${S.inv.length-n0})`);Q.length=0}
-   /* law 1: the NPC poisoner */
-   const g0=pgGive;let pk0=null;pgGive=(a,t,i,pk)=>{pk0=pk;return""};const sv=w.inv;w.inv=INV0;try{out.C.dbg={ix:w.inv.findIndex(pgFood),pk:pgPickK(w,u),ok:ACT.pgift.ok(w,u),r:String(ACT.pgift.f(w,u)).slice(0,120)}}finally{pgGive=g0}
-   if(pk0!==pgPickK(w,u))out.f.push(`C NPC poison ${pk0} ≠ pgPickK ${pgPickK(w,u)}`);out.C.npc=pk0;w.inv=sv}
+   const ix=S.inv.length-1;const INV0=S.inv.map(e=>Object.assign({},e));const T=BAL.tbl.PGTIER.k;const seen={};const TW=["nhẹ","vừa","nặng"];const preg0=u.preg,hid0=u.hidden;u.preg=1;u.hidden=false;
+   for(let n=0;n<30;n++){const d=PEND.giftpick({ix});const R=(d&&d.o||[]).filter(o=>o&&o.kgg==="pg");if(!n){out.C.rows=R.length;if(d&&d.o.some(o=>o&&/^Bỏ độc vào…/.test(o.n||"")))out.f.push("C old opener row still there")}
+    const per=new Map();for(const o of R){const k=typeof o.pgt==="object"?"v"+o.pgt.id:o.pgt;const tw=(pl(o.n).match(/ · (nhẹ|vừa|nặng)$/)||[])[1];if(!tw){out.f.push(`C row ${pl(o.n)} has no tier word`);continue}
+     if(TW[T[o.pgk]]!==tw)out.f.push(`C row ${pl(o.n)}: tier ${tw} ≠ table ${TW[T[o.pgk]]}`);const m=per.get(k)||{};m[tw]=(m[tw]||0)+1;per.set(k,m);if(o.pgt===u)seen[o.pgk]=1;
+     if(!n&&!/^(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững)/.test(pl(o.x||"")))out.f.push(`C row ${pl(o.n)}: no odds word`)}
+    for(const [k,m] of per){const c=Object.values(m);if(c.some(x=>x>1)||c.length>3)out.f.push(`C target ${k}: ${JSON.stringify(m)}`)}}
+   out.C.seenOnPregnant=Object.keys(seen);for(const k of pks)if(!seen[k])out.f.push(`C poison ${k} never a face for a pregnant consort`);
+   const o=(PEND.giftpick({ix}).o||[]).find(x=>x&&x.kgg==="pg"&&x.pgt&&typeof x.pgt==="object"&&!x.off&&!x.lock);if(o){const n0=S.inv.length;Q.length=0;LOG.length=0;const m={t:"Tặng quà",opts:[o],pid:"giftpick",pp:{ix}};pushModal(m);chooseM(0);
+    const sec=Q.filter(x=>x!==m&&isChoice(x)&&x.pid!=="pgin").map(x=>x.pid);out.C.tap={row:pl(o.n),items:S.inv.length-n0,second:sec};if(sec.length)out.f.push(`C 2nd card ${sec}`);if(S.inv.length-n0!==-2)out.f.push(`C dish + poison not gone (${S.inv.length-n0})`);
+    if(S.inv.some(e=>e===o.pgk))0;Q.length=0}
+   u.preg=preg0;u.hidden=hid0;
+   /* law 1: the NPC poisoner — its tier by oán (BAL.tbl.PGTIER.npcOan), the nearest held tier, a held poison of it; ACT.pgift runs that pick */
+   const C=BAL.tbl.PGTIER.npcOan;const sv=w.inv;w.inv=INV0.filter(e=>e.k!=="xahuong");const oan0=oan;const g0=pgGive;out.C.npc={};
+   try{for(const [h,want] of [[0,0],[C[0],1],[C[1],2]]){oan=()=>h;let pk=null;pgGive=(a,t,i,k)=>{pk=k;return""};ACT.pgift.f(w,u);out.C.npc[h]=pk;if(!pk||T[pk]!==want)out.f.push(`C NPC oán ${h}: poison ${pk} tier ${pk&&T[pk]} ≠ ${want}`)}
+    w.inv=INV0.filter(e=>e.k!=="hacdinh"&&e.k!=="xahuong");oan=()=>C[1];let pk=null;pgGive=(a,t,i,k)=>{pk=k;return""};ACT.pgift.f(w,u);out.C.npcNoNang=pk;if(!pk||T[pk]!==1)out.f.push(`C NPC with no nặng poison: ${pk} not the nearest lower tier`)}
+   finally{oan=oan0;pgGive=g0;w.inv=sv}}
   /* (D) tsmend flat set */
   const q=rivals[0]&&rivals[0].queen?rivals[0]:null;const nq=V.find(x=>!x.queen&&x!==q);const faces={};
   for(const [tv,tag] of [[nq,"rival"],[q,"queen"]].filter(x=>x[0]))for(const rk of [0,7]){setup(300,false);const r0=S.rank;S.rank=rk;S.buoi=0;oanAdd(tv,S,20);

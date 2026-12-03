@@ -163,11 +163,25 @@ function giftWhyTop(L){const C={};for(const x of L){const w=String(x.why||"").tr
    PEND.giftto stays only as a builder for a card held in an old save. */
 function giftToOk(t){return e=>!!e&&!e.h&&!!(e.wk||IT[e.k])&&!(typeof tsGiftNo==="function"&&tsGiftNo(e))/* never a poison, forbidden good, letter, keepsake, tainted piece */&&giftEval(e,t).ok}
 function giftToPick(t){const i=typeof giftPickIx==="function"?giftPickIx(S,t,giftToOk(t)):-1;if(i<0)return null;const e=S.inv[i];return{i,e,g:giftEval(e,t)}}
-function giftToLine(t){const P=giftToPick(t);if(!P)return"";const th=/ · thành: (.*)$/.exec(P.g.x||"");return `tốn: ${BAL.time.cost.give} khắc, ${giftName(P.e)} −1${th?" · thành: "+th[1]:""}`}
+/* F-LAW2-GIFT r2 (F-RV19 blocking 1, law 6b/c): the road is the one the old picker row ran (jptime §8) — a consort NOT in the same place gets the gift
+   by a real servant (ptSend «mang quà sang cung …», ptRow("gift") khắc, then the wait); no servant → locked «Chưa sai ai đi được»; together, Hoàng
+   thượng / Thái hậu (an audience) and the co-op friend (the ASK act inside giveTo, coop-ptime-reds) → by hand (giveTo). */
+function giftToRoad(t){try{if(!t||typeof t!=="object"||t.coop||typeof ptOn!=="function"||!ptOn()||together(S,t))return{k:"hand",c:BAL.time.cost.give};
+ const s=bestSent(S);return s?{k:"send",s,c:ptRow("gift").o}:{k:"none",c:ptRow("gift").o,why:`Chưa sai ai đi được: ${ptNoSentWhy()}`}}catch(e){return{k:"hand",c:BAL.time.cost.give}}}
+/* advisory 4: her taste for this piece unknown to her → the face says so (giftPickIx skips only KNOWN dislikes, like every NPC giver) */
+function giftToTaste(t,e){try{if(!t||typeof t!=="object"||typeof giftKnLikes!=="function")return"";const G=giftKeys(e),KL=giftKnLikes(S,t),KD=giftKnDis(S,t);
+ return G.length&&!G.some(k=>KL.includes(k)||KD.includes(k))?` · kèm: chưa rõ ${t.name} có ưa ${giftName(e)} không; không ưa thì có thể trả lại`:""}catch(x){return""}}
+function giftToLine(t){const P=giftToPick(t);if(!P)return"";const R=giftToRoad(t);const th=/ · thành: (.*)$/.exec(P.g.x||"");
+ return `tốn: ${R.c} khắc, ${giftName(P.e)} −1${R.k==="send"?`, ${R.s.name} mang đi (${ptWaitTxt("gift")})`:""}${th?" · thành: "+th[1]:""}${giftToTaste(t,P.e)}`}
 function giftToWho(t){return t==="emp"?"Hoàng thượng":t==="th"?"Thái hậu":t==="maid"?(S.maid||{}).name||"":(t&&t.name)||""}
-/* the same one tap for a consort (talk «Tặng quà», her act «Tặng quà» on a rival's card) — F-LAW2-GIFT law 11: the whole «person → piece list» family */
-function giftToWhy(t){const n=S.inv.filter(e=>e&&!e.h&&(e.wk||IT[e.k])).length;return !n?"rương trống":!giftToPick(t)?`chưa có món dâng được (${giftWhyTop(giftBagFor(t).filter(x=>!x.ok))||"không món nào hợp"})`:!can(BAL.time.cost.give)?(typeof whyTime==="function"&&giftPlain(whyTime(BAL.time.cost.give))||"hết khắc buổi này"):""}
-function giftToGo(t){const P=giftToPick(t);if(!P||!can(BAL.time.cost.give))return;spend(BAL.time.cost.give);const nm=giftName(P.e);window.__kitLastEvArt={src:giftArt(P.e).src,lab:nm};
+/* the same one tap for a consort (talk «Tặng quà», her act «Tặng quà» on a rival's card) — F-LAW2-GIFT law 11: the whole «person → piece list» family.
+   Every reason is a lock (advisory 3: no dead tap), khắc included. */
+function giftToWhy(t){const n=S.inv.filter(e=>e&&!e.h&&(e.wk||IT[e.k])).length;if(!n)return"rương trống";if(!giftToPick(t))return `chưa có món tặng được (${giftWhyTop(giftBagFor(t).filter(x=>!x.ok))||"không món nào hợp"})`;
+ const R=giftToRoad(t);if(R.k==="none")return R.why;return !can(R.c)?(typeof whyTime==="function"&&giftPlain(whyTime(R.c))||"hết khắc buổi này"):""}
+function giftToGo(t){const P=giftToPick(t);const R=giftToRoad(t);if(!P||R.k==="none"||!can(R.c))return;const nm=giftName(P.e);
+ if(R.k==="send"){const s=R.s;S.inv.splice(P.i,1);ptSend({who:ptPid(s),nm:s.name,kind:"gift",place:palaceOf(t),tgt:"v"+t.id,a:{v:t.id,sid:s.sid,item:P.e},lbl:`mang quà sang cung ${t.name}`});spend(R.c);
+  log(`${s.name} mang ${nm} sang cung ${t.name} (${ptWaitTxt("gift")}). Mất: ${nm} −1.`);return}
+ spend(R.c);window.__kitLastEvArt={src:giftArt(P.e).src,lab:nm};
  const up=t==="emp"||t==="th";const r=giveTo(S,t,P.i);const back=giveTo.out==="back"||giveTo.out==="refused";/* a returned / refused piece is home again: nothing lost, no «Mất» (law 3) */
  log(`${r||`Ngươi ${up?"dâng":"tặng"} ${nm} ${up?"lên ":""}${giftToWho(t)}.`}${back?"":` Mất: ${nm} −1.`}`.replace(/\s+/g," ").trim())}
 PEND.giftto=p=>{const t=p.t;const L0=giftBagFor(t);if(!L0.length)return{t:"<p>Rương trống: chưa có món nào để dâng.</p>",o:[{n:"Thôi",fx:{},kgx:1}]};

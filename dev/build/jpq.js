@@ -119,7 +119,7 @@ function pqMonth(){const Z=pqS();let ev="";if(Z.alert>0)Z.alert--;if(Z.cd>0)Z.cd
 function pqNpc(v){if(!pqHost()||!S||S.dead||!v||!v.alive||v.out||v.confined)return"";const Z=pqS();if(Z.cd>0||Z.done||Z.inq||Z.slow)return"";
  const ks=pqKinds(v);if(!ks.length)return"";const ix=(v.inv||[]).findIndex(pgFood);if(ix<0)return"";
  for(const who of ["emp","th"]){const M=pqMotive(v,who);if(!M.ok)continue;const w=persW(v,"pgift");if(!(w>0)||!roll(BAL.pq.npc.try*w))continue;
-  Z.cd=BAL.pq.npc.cd;pqCount("npc_try");return pqGive(v,who,ix,pgPickK(v,who)||ks[0])/* F-LAW2-GIFT: the same pick as her row */}return""}
+  Z.cd=BAL.pq.npc.cd;pqCount("npc_try");return pqGive(v,who,ix,pgNpcPick(v,who)||ks[0])/* F-LAW2-GIFT r2: the same tier table + draw as her row */}return""}
 (function(){if(typeof npcMonthly!=="function")return;const m0=npcMonthly;npcMonthly=function(v){const r=m0.apply(this,arguments);let x="";try{x=pqNpc(v)}catch(e){console.error("pq npc",e)}return x?(r||"")+x:r}})();
 /* her card: two more targets in jpoison's "Bỏ độc vào…" picker (kit options; closed ones say why) */
 function pqLine(who,k,X){const P=PGX[k],Q=BAL.pq;const won=k==="hacdinh"?`${PQ_N[who]} băng hà`:`${PQ_N[who]} suy dần, thọ bớt ${Q.slowCut} năm`;
