@@ -127,11 +127,14 @@ if(typeof empAct==="function"){const e0=empAct;empAct=function(i,k){const v=type
 /* pillow slander (j8 night2 «Thì thầm nói xấu» / jagemp pillowNpc): the verdict + ONE plain sentence in her Sổ ghi */
 if(typeof pillowDo==="function"){const p0=pillowDo;pillowDo=function(a,t){if(!S||!a||!t||a===t)return p0.apply(this,arguments);
  const f={a,t,ok:null};const me=a===S;const nm=me?`<span data-k61skip>${typeof kaWho==="function"?kaWho(t):t.name}</span>`:"";/* her chosen target: real name + title, never «???» */
- const G=BAL.tw.g.pillow,dg=typeof DG==="function"&&DG();/* E2-NIGHT-SUBLINK (law 3 ③): the sentence names the person AND the real change (BAL.tw.g.pillow, the numbers pillowDo applies) */
- const sen=o=>o===true?`Gối đầu, ngươi thì thầm nói xấu ${nm}: ngài nghe lọt tai, ${t.name} Sủng -${G.hit}, ${t.name} quý ngươi -${G.rel}${f.susp?`; ngài sinh nghi ${t.name}: Danh -${G.susp[1]}`:""}.`:o===false?`Gối đầu, ngươi thì thầm nói xấu ${nm}: bị lộ, ${t.name} thù ngươi (quý ngươi -${G.relF}); ngài ${dg?`quay ra nghi ngươi: Sủng -${G.dg[0]}, Danh -${G.dg[1]}`:`chán ghét ngươi: Sủng -${G.fail}, Danh -${G.danhF}`}.`/* E2-NIGHT-FLOW: the named result of the NẶNG pool (jagemp pillowDo) */:o==="soft"?`Ngươi định nói xấu ${nm}, rồi lại thôi không nói.`:"";
+ const dg=typeof DG==="function"&&DG();/* E2-NIGHT-SUBLINK (law 3 ③): the sentence names the person AND the change that really happened — measured
+   before / after pillowDo (BAL.tw.g.pillow steps, after the day's pace caps, jopace opDn / stat-pace), so a capped step never shows a number that did not land */
+ const snap=()=>({ts:t.sung||0,td:t.danh||0,rq:Math.round(aff(t,S)),ss:S.sung||0,sd:S.danh||0}),z0=me?snap():null;
+ const dd=(k,w)=>{const v=f.dl?f.dl[k]:0;return v?`${w} ${v>0?"+":""}${v}`:""},jn=(...L)=>L.filter(Boolean).join(", ");
+ const sen=o=>o===true?`Gối đầu, ngươi thì thầm nói xấu ${nm}: ngài nghe lọt tai${(q=>q?`, ${t.name} ${q}`:"")(jn(dd("ts","Sủng"),dd("rq","quý ngươi")))}${f.susp?`; ngài sinh nghi ${t.name}${(q=>q?`: ${q}`:"")(dd("td","Danh"))}`:""}.`:o===false?`Gối đầu, ngươi thì thầm nói xấu ${nm}: bị lộ, ${t.name} thù ngươi${(q=>q?` (${q})`:"")(dd("rq","quý ngươi"))}; ngài ${dg?"quay ra nghi ngươi":"chán ghét ngươi"}${(q=>q?`: ${q}`:"")(jn(dd("ss","Sủng"),dd("sd","Danh")))}.`/* E2-NIGHT-FLOW: the named result of the NẶNG pool (jagemp pillowDo) */:o==="soft"?`Ngươi định nói xấu ${nm}, rồi lại thôi không nói.`:"";
  const x=me&&isP(t)?kaAim(t,{ok:()=>f.ok,n:`Thì thầm nói xấu ${t.name}`,sen}):t===S&&isP(a)?kaAim(S,{by:a,ok:()=>f.ok,n:"nói xấu ngươi bên gối"}):null;
  F.push(f);let r;try{r=p0.apply(this,arguments)}finally{F.pop()}
- f.ok=r&&r.ok?true:r&&r.soft?"soft":false;f.susp=!!(r&&r.susp);if(me&&f.ok!=="soft"){try{log(sen(f.ok))}catch(e){}}if(x)st(me?"pillow":"pillowOnHer");return r}}
+ f.ok=r&&r.ok?true:r&&r.soft?"soft":false;f.susp=!!(r&&r.susp);if(z0){const z1=snap();f.dl={};for(const k in z0)f.dl[k]=Math.round(z1[k]-z0[k])}if(me&&f.ok!=="soft"){try{log(sen(f.ok))}catch(e){}}if(x)st(me?"pillow":"pillowOnHer");return r}}
 /* gifts to a person (Tặng quà / giftpick): the target's thiện cảm shows on the «Người ấy» row */
 if(typeof giveTo==="function"){const g0=giveTo;giveTo=function(a,r,ix){const e=a&&a.inv&&a.inv[ix];
  const x=S&&a===S&&isP(r)?kaAim(r,{n:e?`Tặng ${typeof iname==="function"?iname(e):"quà"}`:"Tặng quà"}):S&&r===S&&isP(a)?kaAim(S,{by:a,n:"tặng quà ngươi"}):null;
