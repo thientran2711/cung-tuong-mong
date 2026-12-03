@@ -21,3 +21,7 @@ SELF-HEAL JUDGEMENT (law: a test must never self-heal a game fault): NOT a self-
 Run (my box, built b690c2a8, live Worker): coop-e2e 143 ok / 0 FAIL, exit 0; same world after week 1 / 2 / 3 + rejoin ok; the new excuse did not fire in this run (the split is 3/10; the author's A/B ×10 interleaved on 409dcdea: split 3/10 → 0/10).
 Laws: 6 (real world: the gate still proves one world at every merge) ✔ · 11 (one rule for the whole feeling group, not one key) ✔ · 4 n/a · UI laws n/a.
 ### VERDICT: ★ RV PASS b690c2a8 (test-only; no SIZE OK needed — 0 UI bytes). Lands with its coop stack line (409dcdea); LB-1 restacks on LIVE 8424b65f → I carry-check.
+
+## CARRY CHECK 2 (~16:20Z) — lb1-train-3b e9ccd96a589 (= train-3 e8464957 + b690c2a8)
+FF of e8464957 ✔ · diff vs e8464957 = dev/test/coop-e2e.js only (+8 / −4) ✔ · its +/- lines == b690c2a8's reviewed delta (REVIEW 1) byte for byte ✔ · built index.html / sw.js / dev/build unchanged ✔.
+### VERDICT: ★ CARRY PASS e9ccd96a589 = CARRY CHECK 1 (train-3) + REVIEW 1 (feelgroup). Land waits QC-5 short gates + SIZE OK (KEEPER 28).
