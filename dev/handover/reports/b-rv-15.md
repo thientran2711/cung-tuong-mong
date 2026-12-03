@@ -138,3 +138,16 @@ KIT CHECK: reuses kitPersonDlg + kitPersonDlgFit (jpdlg, §50.2), KIT_SIZE (new 
 | kit-std-scan REPORT_ONLY | — | PASS ✔ |
 LOOK (ui-tour cap «tut», Fold + iPad, looked 3×): branch — «Tống ma ma» tag sits just above her hair ornament on both devices, figure/feet/frame identical to base; base — the tag floats ~46 px above her head with an empty band. Same frame shape on both devices (consistency ✔). Pre-existing, NOT this unit (same on base): Fold coach «Chơi thế nào · trang 3/4» text column runs under the «Bỏ qua lời dặn / Tiếp» row («Tư trang …» cut at the bottom) → ticket to keeper (law 10 coach text fit).
 ### VERDICT: ★ PASS — LAND READY review/kit-coach-band 028fd4a8 with/after its base review/lb1-54 18133af0 (LB-1 restacks on LIVE).
+
+## REVIEW 9 — K-TB-FIT review/kit-topbar-fit 9b479bb8 (keeper 27; FF of LIVE a2299a71; Foreman B ticket 6)
+KIT CHECK: reuses KIT §42.2 box #kntbox (jnotice boxPaint / scan), KIT_SIZE.edge (12, one core). Change: box spot keeps KIT_SIZE.edge from the bar's hits (was 3 px), one MutationObserver on header.hud re-checks on bar word change, re-check on font landing. Laws 9 ✔ · 4 ✔ · 10/11 (whole top-bar family) — see item 1.
+| check | LIVE a2299a71 | 9b479bb8 |
+|---|---|---|
+| topbar-box-gap (88 cases = every WX_BUOI word × 4 buổi, font held + landed) Fold 755x1000 | min gap 6 px, under the gap 19 / 35 | min 14 px, 0 / 0 ✔ |
+| iPad 1180x820 | min 3.7 px, under 9 / 1 | min 12 px, 0 / 0 ✔ |
+| Fold cover 412x1058 | min 13.5, 0 / 0 | min 24.5, 0 / 0 |
+| kit-std-scan REPORT_ONLY | — | PASS |
+LOOK (my header shots @2, sticky notice up, «sương sớm», looked 3×): Fold — the «!» box stands clear of «Buổi sáng ●●●● / sương sớm» with room ✔ (LIVE: box touching «sương sớm»). iPad — box clear left of «Buổi sáng … Chưa điểm trang», «Quẻ Hạ», «Về phòng» ✔. **Fold cover 412x1058 — the box now sits ON the «TRẦN NỮ» seal picture (covers about half of it), top-right corner**; on LIVE the same width put the box in the free room of row 2 (beside «sương sớm»), seal whole.
+Test read: the gap scan measures TEXT nodes only (TreeWalker SHOW_TEXT) — a box over a picture / button of the bar reads as a pass, so the cover regression is invisible to it. No self-heal (render() is the game's own path when the word changes).
+### VERDICT: FAIL (1) → keeper 27 (+ Foreman B c8)
+1. Fold cover (412x1058): the «!» box covers the bar's seal picture «TRẦN NỮ» (law 10 «whole but never touching» / law 11 whole bar family: words AND pictures AND buttons). Fix in the box scan (the seal / portrait / chips / ☰ are hits too, kept KIT_SIZE.edge away) and extend topbar-box-gap to every element of header.hud (img, button, chip boxes), not only text; proof: gap scan 0 under on Fold + iPad + cover with pictures counted, mutant LIVE still red, + LOOK of the cover. (Side note, check on r2: on the cover the «Kiếp thứ nhất» chip ran off the right edge in my branch shot — longer rank line in that life; confirm it is the same on LIVE with that name, else part of item 1.)
