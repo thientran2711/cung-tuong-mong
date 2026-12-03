@@ -2488,3 +2488,4 @@ Checks asked: QC-5 core gates + end-fit-scan iPad + pdlg-band + kit-guide/mg-cra
 - (03/12 ~22:40Z) B-RV-21 ★ RV PASS K-TB-FIT r3 1ec7be78 (b-rv-21.md REVIEW 1 a296cb83; 11.2 px Fold gap = gp-1 tolerance, same in r2 → nit T8-rv to PK-9). r3 = RV PASS + SIZE OK → waits QC-2b perf ×3 + T7; then LB-1 restack on 9f16ddc4 (carry). NOTE ticket names: RV-21's nit = «T8-rv»; union inv off-by-one = «T9» (rename of my earlier T8).
 - (03/12 ~22:45Z) RV-21 ★ RV CARRY PASS cpn-9f1 8da3277f424 → posted ★ READY FOR MAIN (alone). cqp-9f1 + 105-9f1 carries running.
 - (03/12 ~22:48Z) RV-21 ★ RV CARRY PASS cqp-a98-9f1 b947a5546fa (queued at MAIN after cpn). 105-9f1 carry running.
+- (03/12 ~22:52Z) RV-21 ★ RV CARRY PASS 105-9f1 c691256c708 (b-rv-21.md CARRY 1–3). Unit 85 gate-complete, queued at MAIN after cqp. RV-21 now FULL RV T5 on 669d07f0 (judging 1/6 spc.rel:me vs LIVE ×n).
