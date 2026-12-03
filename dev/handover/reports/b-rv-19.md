@@ -104,3 +104,25 @@ On the build: worker tests chat / merge / seat / stale / thin / vault / ws all O
 - unit 84 lb1-100 371c010c9a6 (veil-keep = lb1-84 1af9ea6b over 052e8a4f): FF ✔ · removed 0 ✔ · same files, sorted +/- delta per file identical ✔ · no file shared with the LIVE move 052e8a4f→c1d9d1bd ✔ · veil-keep-top on the build: «PASS: no place veil over a top layer that stays; a plain walk still veils» ✔.
 - unit 83 lb1-104 8d806d7a750 (= lb1-83 60dace3e over 052e8a4f: coop seed-3 stack + K-COACH-BAND + K-PDLG-BTNROOM): FF ✔ · removed 0 ✔ · same files, deltas identical ✔ · only shared file with the LIVE move = jbal.js (LIVE's lines kept: FF; unit lines identical) ✔ · on the build: pdlg-btn-scan Fold 0/15 · iPad 0/8 ✔; pdlg-band-scan iPad 0/8 ✔, Fold run 1 = 1 of 14 over (box loaded by a parallel guard run), rerun 0 of 15 (band 8 everywhere) → intermittent, not a carry fault (ticket to PK: rerun under QC-5).
 ### VERDICT: ★ CARRY PASS lb1-100 371c010c9a6 · ★ CARRY PASS lb1-104 8d806d7a750.
+
+## REVIEW 6 — kit-size-guard r2 review/kit-size-guard-r2 6a7b9bab (KEEPER 28 → 29; test-only, FF of LIVE c1d9d1bd)
+PRIORITY #1 CHECK: Foreman B order 16:42Z | my REVIEW 4 FAIL (4 points) | kit-conform.js + lib/pend-open.js = unit 81 blobs (md5 33eecebe77 / 00b5ca7085 = train-3) ✔ | claims B-RV-19.
+KIT CHECK: n/a (test-only).
+Runs (my box, repo root served over http like coregates; LIVE c1d9d1bd player bytes): L1 seed 7, L2 seed 7, L3 seed 11 (a different life = what any branch that changes the random draw count gets), M1 / M2 / Mring = the branch's own KSG_MUTANT 1 / 2 / ring. Honest note: L1 and L2 overlapped other browser jobs on the box (kit-end-reveal, co-op / pdlg scans); L3 did not matter (seed).
+| run | result | why |
+|---|---|---|
+| L1 LIVE seed 7 | FAIL | coverage: focus iPad 0 < floor 1 — kit-focus-fig «real tap on an action button hits DIV.kscn-veil» |
+| L2 LIVE seed 7 | FAIL | coverage: focus Fold 0 < floor 1 — kit-focus-fig threw «Cannot read properties of null (reading 'getBoundingClientRect')» |
+| L3 LIVE seed 11 | FAIL | two scales beyond LIVE: iPad kitStage PEND:cmTt maid m10 526.7 vs consort c25 511.5, spread 15.2 > frozen 13 |
+| M1 size frames 150 px | RED ✔ | 11 figures off size + 1 typed size |
+| M2 stage / focus / ring 150 px | RED ✔ | 201 figures off size |
+| Mring ring only | RED ✔ | 195 figures off size |
+REVIEW 4 points: (1) leftover-layer counting — FIXED ✔ (hit-tested figures; no focus row inside a frame case in 6 runs) · (2) tier-less kinds frozen without a value — FIXED ✔ (LIVE band ±6 %; M2 / Mring RED) · (3) coverage floor — PRESENT ✔ but see 3 below · (4) bucket key — FIXED ✔ (value ±2 px + case list, WATCH line for a frozen value in a new case).
+Coverage now: kit-conform opens 79–82 cases per device (was 24–27), 209–222 figures per run ✔.
+### FAIL — numbered for KEEPER 29
+1. LIVE 0 of 3 PASS on my box (2 of 3 from the FOCUS DRIVER, not from a size): kit-focus-fig misses its tap (DIV.kscn-veil on top, the same family QC-5 saw on train-3) or throws on a null element → the coverage floor turns a driver hiccup into a size FAIL on LIVE. Fix the driver (wait until the veil is gone / tap the real button the player way) and report a driver error as «DRIVER ERROR — rerun», never as a size verdict; then LIVE ×3 PASS.
+2. LIFE-DEPENDENT baseline: the «same» freeze (max two-scale spread per kind × device: stage iPad 13, Fold 22) and the case lists come from one seed's lives; another life (seed 11) reds LIVE itself (15.2 > 13). Every branch that changes the random draw count gets another life → false reds. Freeze the same-scale fault from several seeds (≥ 3) or as one kit fault per kind (the stage draws by picture box, not by body), and prove LIVE PASS on 2 other seeds.
+3. FLOOR 0 = UNGUARDED: kitStage (both devices), event stage (Fold) and size frame (Fold) have floor 0 (one LIVE run reached none), so a branch that stops reaching them still passes that line; L1 measured 0 kitStage figures. Floor ≥ 1 where LIVE reaches them in most seeds, or a dedicated driver case that always opens one stage / one event stage / one Fold size frame.
+4. BASELINE SOURCE (also in r1; I missed it then): hook 97 reads $WT/dev/test/kit-size-baseline.json (the branch's own copy) before the kit's → a branch can widen its own frozen faults. Read the LIVE / KIT copy (or FAIL when the branch's copy differs from LIVE's and the author is not the keeper).
+5. NOT a code point, a duty: the baseline freezes REAL LIVE faults the owner can see — XL figure 117.9 px vs KIT_SIZE XL3 393 (kszFeetFit reads '100%' as 100 px: the Emperor tiny in «night1»), Fold NL 60 px, two consorts on one stage 13–22 px apart («người thì cao, người thì thấp», OD L2985). The freeze is right for a gate, but each needs a fix ticket on the kit keeper's list → MAIN.
+### VERDICT: ✗ FAIL 6a7b9bab (5 points; 1–4 are gate correctness). Re-run after r3: LIVE seed 7 ×3 + seeds 11 / 23 PASS, M1 / M2 / Mring RED, a driver hiccup never red.
