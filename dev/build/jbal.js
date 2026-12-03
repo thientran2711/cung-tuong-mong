@@ -579,6 +579,18 @@ Object.assign(BAL.tbl,{PERS:{
  datinh:{tend:"thị tẩm nhiều, rải khắp",w:{visit:1.6},slight:1,forgive:1},lanhlung:{tend:"sủng lên chậm, phai chậm",w:{visit:.7},slight:1,forgive:1},chamchinh:{tend:"ít thị tẩm, trọng người bàn việc",w:{visit:.7,reward:1.1},slight:1,forgive:1},
  danghi:{tend:"Đa nghi, lời vu cáo khó gỡ",w:{punish:1.3},slight:1.2,forgive:.8},mesac:{tend:"trọng sắc",w:{visit:1.2},slight:1,forgive:1},trongtai:{tend:"trọng tài nghệ",w:{reward:1.2},slight:1,forgive:1},hieuthao:{tend:"nghe lời Thái hậu",w:{},slight:1,forgive:1}
 }});const PERS=BAL.tbl.PERS;
+/* F-ONECORE-6 (law 4): j1.js ORIGINS, written here because j1.js loads before the rulebook. Every read is at play time except the boot title's save repair
+   (j6 loadSlot: a save whose rank is NaN takes its origin's rank) — there slotOrigR leaves the rank open and slotRkN writes the word once the script has run. Same literal. */
+Object.assign(BAL.tbl,{ORIGINS:[
+ {k:"tt",n:"Con gái Tể tướng",r:2,t:"Nhà quyền thế. Hoàng hậu coi ngươi là mối lo."},
+ {k:"dtq",n:"Con gái Đại tướng quân",r:1,t:"Cha giữ binh quyền biên ải. Thân thể khỏe mạnh."},
+ {k:"muoi",n:"Con gái nhà buôn muối",r:0,t:"Giàu mà xuất thân thấp. Có bạc để mua lòng người."},
+ {k:"cn",n:"Cung nữ được sủng hạnh",r:1,ally:1,t:"Từng hầu trà ở Càn Thanh cung. Quen biết khắp đám cung nhân."},
+ {k:"nc",on:"Công chúa hòa thân",land:"Cao Ly",n:"Công chúa nước Cao Ly hòa thân",r:3,t:"Người nước phiên. Thái hậu không ưa."},
+ {k:"td",n:"Con gái tội thần",r:0,ally:1,t:"Cả nhà bị xử trảm. Ngươi vào cung để báo thù."},
+ {k:"ch",n:"Cháu gái Thái hậu",r:2,t:"Có Thái hậu chống lưng."},
+ {k:"thd",n:"Con gái thầy đồ nghèo",r:0,t:"Thơ văn hơn người, ngoài ra không có gì."}
+]});const ORIGINS=BAL.tbl.ORIGINS;
 /* F-ONECORE-6 (law 4): j1.js RANKS, written here because j1.js loads before the rulebook. Every read in j1..j40 is at play time; the one read while the script
    loads (j6 showTitle, the first title draw at index 26) goes through slotRkN, and j74 redraws the slots with the kit rows at load. Same literal. */
 Object.assign(BAL.tbl,{RANKS:[

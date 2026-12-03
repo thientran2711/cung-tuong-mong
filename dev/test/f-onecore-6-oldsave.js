@@ -1,5 +1,5 @@
-/* F-ONECORE-6 (law 4): RANKS + BANDS live in BAL.tbl (jbal.js). Proof that the title / resume path still works with saves made by an OLDER build:
-   saves are made in OLD (a normal life in sổ 1, a life whose rank is NaN in sổ 2 — the FLIGHT B repair path, a third life in sổ 3), then NEW boots
+/* F-ONECORE-6 (law 4): RANKS + BANDS + ORIGINS live in BAL.tbl (jbal.js). Proof that the title / resume path still works with saves made by an OLDER build:
+   saves are made in OLD (a normal life in sổ 1, lives whose rank is NaN in sổ 2 and sổ 3 (rank 5 before) — the FLIGHT B repair path, read by the boot title before the rulebook), then NEW boots
    on Fold 755x1000 and iPad 1180x820 with that storage: 0 page errors, the title slot list equals the one BASE (the same source before this move)
    draws from the same storage, «Tiếp tục kiếp này» resumes sổ 1 and sổ 2 (rank word shown, BANDS / RANKS read), a week passes.
    usage: node dev/test/f-onecore-6-oldsave.js <old.html> <base.html> <new.html> */
@@ -17,7 +17,7 @@ async function page(b,html,W,H,store){const ctx=await b.newContext({viewport:{wi
  /* 1. OLD build makes three saves */
  const o=await page(b,OLD,755,1000,null);
  const store=await o.p.evaluate(()=>{const out={};for(const n of [1,2,3]){SLOT=n;document.getElementById('title').hidden=true;start();Q.length=0;
-   if(n===3)S.rank=5;for(let i=0;i<2;i++){try{nextBuoi()}catch(e){}Q.length=0}quiet=false;save();if(n===2){const d=JSON.parse(slotGet(SK(2)));d.S.rank=null;slotPut(SK(2),JSON.stringify(d))}}
+   if(n===3)S.rank=5;for(let i=0;i<2;i++){try{nextBuoi()}catch(e){}Q.length=0}quiet=false;save();if(n>=2){const d=JSON.parse(slotGet(SK(n)));d.S.rank=null;slotPut(SK(n),JSON.stringify(d))}}
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);out[k]=localStorage.getItem(k)}return out});
  ok(!o.errs.length,'OLD build: saves made, no page errors',o.errs.slice(0,3));await o.ctx.close();
  for(const [W,H] of [[755,1000],[1180,820]]){
@@ -27,8 +27,8 @@ async function page(b,html,W,H,store){const ctx=await b.newContext({viewport:{wi
   ok(t.vis&&t.load===3,`${W}x${H} title shows 3 saved sổ`,t.load);ok(t.txt===bt,`${W}x${H} title slot list = BASE (text + HTML)`,t.txt===bt?undefined:[t.txt,bt]);
   for(const s of [1,2,3]){const r=await p.evaluate(async s=>{const d=loadSlot(s);if(!d)return{err:'no save '+s};document.querySelector(`#slots [data-load="${s}"]`).click();await new Promise(z=>setTimeout(z,800));
     Q.length=0;const rk=typeof rkName==='function'?rkName(S):'';let wk=0;try{for(let i=0;i<3;i++){nextBuoi();Q.length=0}wk=1}catch(e){wk=String(e)}
-    const bands=BANDS===BAL.tbl.BANDS&&RANKS===BAL.tbl.RANKS&&BANDS[2][2].indexOf('lygian')>=0&&BANDS[3][2].indexOf('slowpoison')>=0;
-    const r={name:S.name,rank:S.rank,rk,wk,bands,hidden:document.getElementById('title').hidden};try{save()}catch(e){}try{showTitle()}catch(e){r.title=String(e)}return r},s);
-   ok(!r.err&&r.hidden&&r.wk===1&&r.bands&&typeof r.rank==='number'&&r.rk,`${W}x${H} sổ ${s} resumes, a week of buổi passes, BANDS/RANKS = BAL.tbl`,r)}
+    const bands=BANDS===BAL.tbl.BANDS&&RANKS===BAL.tbl.RANKS&&ORIGINS===BAL.tbl.ORIGINS&&BANDS[2][2].indexOf('lygian')>=0&&BANDS[3][2].indexOf('slowpoison')>=0;
+    const r={name:S.name,rank:S.rank,orig:S.origin&&S.origin.k,rk,wk,bands,hidden:document.getElementById('title').hidden};try{save()}catch(e){}try{showTitle()}catch(e){r.title=String(e)}return r},s);
+   ok(!r.err&&r.hidden&&r.wk===1&&r.bands&&typeof r.rank==='number'&&r.rk,`${W}x${H} sổ ${s} resumes, a week of buổi passes, BANDS/RANKS/ORIGINS = BAL.tbl`,r)}
   ok(!n.errs.length,`${W}x${H} NEW build: 0 page errors`,n.errs.slice(0,3));await n.ctx.close()}
  await b.close();const f=res.filter(x=>!x).length;console.log('RESULT',res.length-f,'/',res.length);process.exit(f?1:0)})().catch(e=>{console.error(e);process.exit(2)});
