@@ -552,3 +552,41 @@ Object.assign(BAL.tbl,{BBAC:{night:0,contest:20,son:30,dau:15,promo:20,accuse:10
    tables: jlogsync {th,hh,mat:[0,10],bac:[0,1e9]} and j65 {th,hh} whose fallback [0,100] took Tai mắt as full only at 100 and Bạc as full at 100.
    The real rules: th / hh clamp -100..100 (j1 apply), Tai mắt = her real list capped at BAL.ag.know.tm.cap (jagknow tmSync), Bạc ≥ 0 with no top. */
 Object.assign(BAL.tbl,{STATBD:{th:[-100,100],hh:[-100,100],get mat(){return [0,BAL.ag.know.tm.cap]},bac:[0,1e9]}});const STATBD=BAL.tbl.STATBD;
+/* F-ONECORE-5 (law 4): j1.js RANKS, written here because j1.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{RANKS:[
+ {n:"Đáp ứng",s:0,d:0},{n:"Thường tại",s:15,d:10},{n:"Quý nhân",s:25,d:20},{n:"Tần",s:38,d:30},
+ {n:"Phi",s:52,d:42},{n:"Quý phi",s:66,d:55},{n:"Hoàng quý phi",s:78,d:68},{n:"Hoàng hậu",s:85,d:78}]});const RANKS=BAL.tbl.RANKS;
+/* F-ONECORE-5 (law 4): j1.js ORIGINS, written here because j1.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{ORIGINS:[
+ {k:"tt",n:"Con gái Tể tướng",r:2,t:"Nhà quyền thế. Hoàng hậu coi ngươi là mối lo."},
+ {k:"dtq",n:"Con gái Đại tướng quân",r:1,t:"Cha giữ binh quyền biên ải. Thân thể khỏe mạnh."},
+ {k:"muoi",n:"Con gái nhà buôn muối",r:0,t:"Giàu mà xuất thân thấp. Có bạc để mua lòng người."},
+ {k:"cn",n:"Cung nữ được sủng hạnh",r:1,ally:1,t:"Từng hầu trà ở Càn Thanh cung. Quen biết khắp đám cung nhân."},
+ {k:"nc",on:"Công chúa hòa thân",land:"Cao Ly",n:"Công chúa nước Cao Ly hòa thân",r:3,t:"Người nước phiên. Thái hậu không ưa."},
+ {k:"td",n:"Con gái tội thần",r:0,ally:1,t:"Cả nhà bị xử trảm. Ngươi vào cung để báo thù."},
+ {k:"ch",n:"Cháu gái Thái hậu",r:2,t:"Có Thái hậu chống lưng."},
+ {k:"thd",n:"Con gái thầy đồ nghèo",r:0,t:"Thơ văn hơn người, ngoài ra không có gì."}
+]});const ORIGINS=BAL.tbl.ORIGINS;
+/* F-ONECORE-5 (law 4): j1.js TRAITS, written here because j1.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{TRAITS:[["Xảo quyệt",80],["Kiêu ngạo",55],["Ân cần",15],["Kín đáo",45],["Tham vọng",65],["Khiêm nhường",25]]});const TRAITS=BAL.tbl.TRAITS;
+/* F-ONECORE-5 (law 4): j13.js ILL, written here because j13.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{ILL:{phonghan:{n:"Phong hàn",sea:["Thu","Đông"],die:0,cont:1},sotret:{n:"Sốt rét",sea:["Hạ"],die:.5},kietly:{n:"Kiết lỵ",sea:["Hạ"],die:.6,cont:1},
+ lao:{n:"Lao phổi",slow:1,die:1,sac:-1},daumua:{n:"Đậu mùa",cont:1,die:1,scar:-8},tambenh:{n:"Tâm bệnh",die:0,sung:-2},hausan:{n:"Hậu sản",die:.5},
+ docman:{n:"Trúng độc mãn tính",die:.8},matngu:{n:"Chứng mất ngủ",die:0},longthe:{n:"Long thể bất an",die:.6}}});const ILL=BAL.tbl.ILL;
+/* F-ONECORE-5 (law 4): j13.js LOTS, written here because j13.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{LOTS:[[0,"Phượng hoàng đậu ngọn ngô đồng,\nMây lành năm sắc phủ hoàng cung.","Mọi việc hanh thông, cơ hội lớn."],[0,"Trăng tròn soi giữa hồ thu,\nThuyền xuôi gió thuận, mây mù tan hết.","Điều mong sẽ thành."],[0,"Cành mai nở giữa tuyết sương,\nMột mình đứng vững, trăm hương cúi đầu.","Vững lòng thì thắng."],[0,"Rồng về biển cả, hổ về non,\nĐúng thời đúng chỗ, việc nào cũng tròn.","Thời vận đang đến."],[0,"Mưa xuân thấm đất, lúa đâm bông,\nGieo gì gặt nấy, chẳng uổng công.","Công sức được đền đáp."],[0,"Ngọc trong đá vỡ lộ ánh quang,\nNgười tài gặp chủ, rạng muôn phương.","Tài năng được thấy."],
+ [1,"Gió đông đưa cánh én về,\nTin vui đâu đó gần kề cửa son.","Có tin mừng nhỏ."],[1,"Sen nở hồ trong, hương ngát xa,\nLòng ngay thì chẳng sợ ai gièm pha.","Giữ đức, được lợi."],[1,"Đường xa có bạn cùng đi,\nKhó khăn chia sẻ, ngại gì gian nan.","Nên kết giao."],[1,"Nước chảy đá mòn, chí chẳng sờn,\nTừng bước vững vàng, quả ngọt hơn.","Kiên nhẫn sẽ thành."],[1,"Đèn khuya soi quyển sách hiền,\nChữ vàng nét ngọc, tiếng truyền bốn phương.","Học hành có tiến bộ."],[1,"Trúc xanh qua bão vẫn còn,\nCong mình theo gió, chẳng mòn gốc sâu.","Mềm mỏng thì yên."],
+ [2,"Mây che nửa mảnh trăng rằm,\nViệc chưa rõ ngọn, chớ lầm vội tin.","Chưa tốt chưa xấu, nên chờ."],[2,"Thuyền đi giữa khúc sông dài,\nChẳng nhanh chẳng chậm, chớ nài sóng to.","Bình thường."],[2,"Hoa nở có lúc, tàn có khi,\nThuận theo trời đất, lo gì mai sau.","Thuận theo tự nhiên."],[2,"Ngựa hay chưa gặp người hay,\nHãy còn chờ đợi một ngày mai sau.","Thời chưa đến."],[2,"Chén trà nguội giữa đêm thanh,\nLòng người khó đoán, chớ đành nói ra.","Giữ lời."],[2,"Cửa đóng then cài, khách chửa sang,\nYên ổn trong nhà, chớ ra đàng xa.","Ở yên là hơn."],
+ [3,"Gió tây thổi lạnh ngõ cung,\nLời ngon tiếng ngọt, độc trong chén vàng.","Coi chừng người gần."],[3,"Lá vàng rụng xuống thềm rêu,\nViệc mong chưa tới, sầu nhiều hơn vui.","Việc khó thành."],[3,"Mưa dầm nước ngập lối đi,\nBước chân chậm lại, chớ thì tranh đua.","Nên lùi một bước."],[3,"Chim lạc bầy giữa trời đông,\nMột mình khó chống bão giông bốn bề.","Thiếu người giúp."],[3,"Gương mờ khó thấy mặt mình,\nLòng còn mê muội, chớ đành ra tay.","Đừng hành động vội."],[3,"Hương tàn khói tắt giữa đêm,\nNgười đi chẳng lại, nỗi niềm ai hay.","Có điều buồn."],
+ [4,"Rắn độc nằm trong bụi hoa,\nBước chân chẳng cẩn, máu sa thềm hồng.","Đại hung, coi chừng mưu hại."],[4,"Thuyền con gặp sóng giữa dòng,\nBuồm rách lái gãy, mênh mông bốn bề.","Nguy hiểm, nên giữ mình."],[4,"Trăng khuyết, đèn tắt, cửa cài,\nTiếng cú kêu sương, ai hay lòng người.","Có kẻ hãm hại trong tối."],[4,"Cây cao gió lớn dễ nghiêng,\nDanh cao hiểm lắm, ưu phiền theo sau.","Danh vọng gặp họa."],[4,"Hổ dữ rình bên suối khuya,\nĐi đêm một bước, chia lìa trăm năm.","Chớ mạo hiểm."],[4,"Mây đen kéo kín trời tây,\nMưa giông sấm sét, đổ ngay trên đầu.","Tai họa bất ngờ."]]});const LOTS=BAL.tbl.LOTS;
+/* F-ONECORE-5 (law 4): j22.js MROLES, written here because j22.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{MROLES:[["Thị vệ","thị vệ",["vuon","thu"],24,8],["Thái y","thái y",["tyv"],29,6],["Vương gia","vương gia",["vuon","tn"],27,6],["Nhạc sư","nhạc sư",["vuon"],31,10],["Sứ thần","sứ thần",["thu","vuon"],34,8],["Họa sư","họa sư",["vuon","tn"],30,10]]});const MROLES=BAL.tbl.MROLES;
+/* F-ONECORE-5 (law 4): j24.js SCAUSE, written here because j24.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{SCAUSE:{tham:[["ăn cắp trâm bạc",1]],nhat:[["ngủ quên lúc canh cửa",1],["làm vỡ chén ngọc",1]],chuyen:[["nhiều chuyện, lộ tin trong cung",1],["báo tin hay từ cung khác",0]],lanh:[["phát hiện mùi lạ trong điểm tâm",0],["báo tin hay từ cung khác",0]],trung:[["che chắn cho chủ khi bị xô",0],["làm việc chăm chỉ",0]]}});const SCAUSE=BAL.tbl.SCAUSE;
+/* F-ONECORE-5 (law 4): j28.js PERS, written here because j28.js loads before the rulebook; read only at play time. Same literal. */
+Object.assign(BAL.tbl,{PERS:{
+ /* the Emperor's traits drive his visits, punishments and rewards; men too */
+ nongnay:{tend:"phạt nặng, sủng thất thường",w:{punish:2,reward:.8},slight:1.5,forgive:.6},nhantu:{tend:"hay khoan thứ, trọng đức",w:{punish:.5,reward:1.4,pardon:2},slight:.7,forgive:1.6},
+ datinh:{tend:"thị tẩm nhiều, rải khắp",w:{visit:1.6},slight:1,forgive:1},lanhlung:{tend:"sủng lên chậm, phai chậm",w:{visit:.7},slight:1,forgive:1},chamchinh:{tend:"ít thị tẩm, trọng người bàn việc",w:{visit:.7,reward:1.1},slight:1,forgive:1},
+ danghi:{tend:"Đa nghi, lời vu cáo khó gỡ",w:{punish:1.3},slight:1.2,forgive:.8},mesac:{tend:"trọng sắc",w:{visit:1.2},slight:1,forgive:1},trongtai:{tend:"trọng tài nghệ",w:{reward:1.2},slight:1,forgive:1},hieuthao:{tend:"nghe lời Thái hậu",w:{},slight:1,forgive:1}
+}});const PERS=BAL.tbl.PERS;

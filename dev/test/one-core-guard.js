@@ -162,11 +162,11 @@ const TBL_KEEP=(()=>{const o={};const add=(why,list)=>list.split(/\s+/).filter(B
   const re2=/\bconst\s+([A-Z][A-Z0-9_]+)\s*=\s*BAL\.tbl\.([A-Z][A-Z0-9_]+)\s*(?=[;,)\n])/g;while((m=re2.exec(J)))if(m[1]!==m[2])fail.push(`${f}: const ${m[1]}=BAL.tbl.${m[2]} — an alias keeps its own name (G6)`)}
  for(const id in TBL_KEEP)if(!seen.has(id))fail.push(`G6 keep-list entry ${id} no longer seen: drop it from TBL_KEEP (the list only shrinks)`)}
 /* G6b CONTENT TABLES (F-ONECORE-4): a top-level ALL-CAPS table that mixes words with numbers (pure data, no code). The rule ones move into BAL.tbl
-   batch by batch (F-ONECORE-4 batch 1: DIL KTE M70 ORD70 KG82_F KG82_F85 SUCC_END RANKED_B RANKED_S TH_ARCH KC KC2HAB SHELF_TASTE_W CDC). The ones
+   batch by batch (F-ONECORE-4 batch 1: DIL KTE M70 ORD70 KG82_F KG82_F85 SUCC_END RANKED_B RANKED_S TH_ARCH KC KC2HAB SHELF_TASTE_W CDC; F-ONECORE-5 batch 2: WKR MCAL + the J95 knobs as BAL.tbl.J95K + RANKS ORIGINS TRAITS ILL LOTS MROLES SCAUSE PERS written in jbal.js, as BBAC). The ones
    still in their module are listed here; a NEW one fails, a listed one that is gone fails until its entry is dropped (the list only shrinks). */
 const CONTENT_OPEN=(()=>{const o={};const add=(why,list)=>list.split(/\s+/).filter(Boolean).forEach(k=>o[k]=why);
- add('RULE, next batch; loads before jbal.js (needs the BBAC pattern: written in jbal, read at play time — check every load-time use first)','j1.js:RANKS j1.js:ORIGINS j1.js:TRAITS j13.js:ILL j13.js:LOTS j22.js:MROLES j24.js:BANDS j24.js:SCAUSE j28.js:PERS');
- add('RULE, next batch','jrd_bd.js:BDP jwhy.js:WHYK jitev.js:IEV_IT jwkr.js:WKR j95.js:J95 jkc.js:KCPL jkc3.js:KC3THAY jmcal.js:MCAL jpres.js:KPG');
+ add('RULE, open: j24 reads BANDS while it loads (before jbal.js): moving it needs that load-time read moved to play time first (F-ONECORE-5 tried: TDZ at load)','j24.js:BANDS');
+ add('no rule number: only 0/1 flags (man / in-house / gift-able / shown) or effect counts beside words (F-ONECORE-5 check)','jrd_bd.js:BDP jwhy.js:WHYK jitev.js:IEV_IT jkc.js:KCPL jkc3.js:KC3THAY jpres.js:KPG');
  add('art / layout / kit sizes / colour / sound','j26.js:MAPH jkit.js:KIT_PET jcraft_ve.js:K91VE_PAINT jcraft_hoa.js:KCH_SEAS jcraft_hoa.js:KCH_OTHER jtd.js:TD_VOICE jpal.js:PAL_WEST j93.js:KEG jface.js:FXILLX jface.js:FXDOC jface.js:FXDOCX jpetcare.js:PETC jtitle.js:KIT_TITLES jfx.js:FX jfxkit.js:KFK_SP jfxkit.js:KFK_SHEET jpres.js:KPC jph.js:KIT_PH jpm.js:KPM_DATA jbuoi.js:BTR_SEA jbuoi.js:BTR_FEST jksize.js:KIT_SIZE jmapz.js:MAPZ_DTV jmapz.js:KIT_MAPZ jkitsel.js:KIT_SCN jkhand.js:KIT_HAND jkstage.js:KIT_STAGE jkpp.js:KPP jaccr.js:ACCR jktop.js:KTB');
  return o})();
 {const end=(J,i)=>{let d=0;for(let j=i;j<J.length;j++){const c=J[j];if('{[('.includes(c))d++;else if('}])'.includes(c)){d--;if(!d)return j+1}}return J.length};const seen=new Set();
