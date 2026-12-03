@@ -356,3 +356,23 @@ OPEN for seat 5: (1) the e2e of b02d31f8 (/home/user/wt/hang/Q*/log.txt if the c
 --port 8799`, then `COOP_B_BANHOA=1 COOP_B_ORIGIN=tt node dev/test/coop-e2e.js <out> http://127.0.0.1:8799` ×5 vs LIVE) → RV READY coop-queued-paint;
 (2) variant B #kxcatch (above); (3) deeper JOB 2 per-viewer pace rows (needs a Foreman ruling, see JOB 2).
 
+
+### SEAT 5 (B-COOP-N14-5, session_01N1tNP4Kp7pkNbrfmwmUxDf, depth 2, START_CTX ~4 %) — 03/12 ~18:40Z
+PRIORITY #1 CHECK: seat continues existing work — SEAT 4 → SEAT 5 handover above; FOREMAN_B_STATUS ~16:37Z; no other worker on co-op hang / coop-queued-paint.
+- Restack: b02d31f8 → **review/coop-queued-paint-c1d** on LIVE c1d9d1bd (force-push to the old name refused by the auto-mode classifier; old branch untouched).
+  a3596d6d = the restack; **f28287fc = HEAD** (new, below).
+- e2e run 1 on a3596d6d found the SAME hang family through another door: HOST «cyFree 3 → endHold Q2 → endHold Q4», Q[0] «err:Việc chủ sai»,
+  #modal hidden (a showModal gate held the card, the gate lifted, nobody repainted; ptTick door alone was not enough) → week 3 never folded (10 FAIL).
+- Fix (law 11, whole family): jcoopworld **qPaint()** called from tryEnd whenever the co-op wait (week end / pendBuoi / wantB) holds on a non-empty Q:
+  #modal hidden + no scene (kscn-on) + no dialog (kitDialogOpen(), not body.kdlg-on which lags a frame) → showModal() (its own gates still decide);
+  one try per top card per **BAL.coopTm.qPaintMs = 1000** (law 4); the existing 2.5 s held-end beat re-runs it when a gate lifts. window.coopQPaint for tests.
+- dev/test/queued-paint.js **9/9** (new rows: a scene keeps the card waiting; the held end paints a card nobody painted; static: tryEnd goes through qPaint).
+  LIVE c1d9d1bd FAIL (4/6 + coopQPaint missing).
+- coop-e2e (local wrangler :8799, COOP_B_BANHOA=1 COOP_B_ORIGIN=tt, logs /home/user/wt/hang5/*, container-local):
+  | tree | runs | result |
+  | a3596d6d (ptTick door only) | 1 | 125 ok / 10 FAIL — the host hang above |
+  | **f28287fc** | 5 | 143/0, 143/0, 143/0, 143/0, 143/1 («ipad #next enabled» = known LIVE L10 row) — no hang |
+  | LIVE c1d9d1bd | 4 | 142/2 (world diff after week 3 + «ipad #next enabled»), 143/0, 143/0, 143/0 |
+- Variant B (#kxcatch over card options): WIP probe **review/coop-kxcatch-b** (dev/test/kxcatch-dead.js, seeded fuzz of result card / hold / tap /
+  dialog open-close, invariant «catcher shown ⇒ its card seen + close set; never over open dialog options»). Found only the kmUp fade-in transient
+  (catcher over a card at opacity 0 for < 700 ms, normal). No stuck catcher reproduced; dialog coverage still thin (onDlg 1). OPEN.
