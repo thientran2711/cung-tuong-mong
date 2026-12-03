@@ -9,7 +9,7 @@
    Picture: KIT_RASH overlay (img/rash-1..3.png, gpt-2-6), placed from the veil fit boxes (nose bridge = band line);
    layer order portrait < rash < scar < veil < frame. Shown only when the player knows (herself, or knows(p)).
    KIT_RASH.ready=true: owner approved the overlays (15/11; nấc 1 redrawn, nấc 2–3 as drawn). ================= */
-const RASH={d:[0,5,10,16],wk:[0,1,2,3],spring:4,luck:1,cos:5,actBac:15,actDuc:-4,sevW:[.5,.35,.15],medBac:15,npcMed:30,cd:3};
+Object.assign(BAL.tbl,{RASH:{d:[0,5,10,16],wk:[0,1,2,3],spring:4,luck:1,cos:5,actBac:15,actDuc:-4,sevW:[.5,.35,.15],medBac:15,npcMed:30,cd:3}});const RASH=BAL.tbl.RASH;
 const RASH_N=["","nhẹ","vừa","nặng"];
 function rashPick(W){const x=Math.random();return x<W[0]?1:x<W[0]+W[1]?2:3}
 function rashName(p){return p===S?"ngươi":fxName(p)}

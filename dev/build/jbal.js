@@ -545,3 +545,6 @@ if(typeof IT!=="undefined")for(const k in BAL.itFx)if(IT[k])Object.assign(IT[k],
 Object.assign(BAL,{tier:Object.assign(BAL.tier||{},{prep:{bac:[0,5,15],q:[1,2,3],suc:5,sucMin:30,jb:{min:2,base:1,per:3}}})});
 /* the +«được ưa» the jewellery a consort really wears adds to her night (law 6c: wearBonus reads her own chest; the shelf set Sắc is not jewellery) */
 function prepJb(p){try{const wb=wearBonus(p),js=(wb.sac||0)-(wb.shSac||0),J=BAL.tier.prep.jb;return js>0?Math.max(J.min,J.base+Math.round(js/J.per)):0}catch(e){return 0}}
+/* F-ONECORE-4 (law 4): j20's bestow bạc table, written here because j20 loads before the rulebook (assemble index 36 < jbal 58). j20 reads it only at
+   play time (bestow wrapper, awCard); jecon turns its night entry into a getter of BAL.nightBac. Same literal as j20 had. */
+Object.assign(BAL.tbl,{BBAC:{night:0,contest:20,son:30,dau:15,promo:20,accuse:10,story:10,birthday:15,sinhthan:20,nurse:15}});const BBAC=BAL.tbl.BBAC;
