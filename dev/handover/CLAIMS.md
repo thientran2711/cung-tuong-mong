@@ -1401,3 +1401,4 @@ RV-E2-83 session id = session_01DgYSWoDC32jcTbkNjVF9TC (opus) | RUNNING | 03/12 
 f-onecore-5 review | review/f-onecore-5-r2 | session_01UV1SzjCM4PVzBQMz8a7tAy (F-RV20) | RUNNING | 03/12 05:28Z
 RV-E2-83 session_01DgYSWoDC32jcTbkNjVF9TC DONE PASS review/e2-night-sublink-rv-e2 b9a7598f (archived) | 03/12 06:10Z
 | 03/12 06:24Z | d-spy-empty | D-SPY-EMPTY session_01964izFMPvkb6uLVwqppmS1 | FOREMAN D c5 | j78/jwhy spy family text (law 3/6a) |
+RV-E2-84 (reviewer review/e2-end-reveal 9687d62a, E2-END-REVEAL) | reports/e2-end-reveal-rv-e2.md | (opening, opus, Foreman E2 ROOT child 3) | RUNNING | 03/12 06:33Z
