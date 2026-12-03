@@ -21,7 +21,7 @@ const R=()=>{try{return BAL.endc.rev}catch(e){return null}};
 const sents=s=>strip(s).replace(/([.!?…])\s+(?=[\p{Lu}“"«])/gu,"$1\n").split("\n").map(x=>x.trim()).filter(Boolean);/* no regex lookbehind: Safari < 16.4 (webkit-syntax gate) */
 function endRevArgs(h,t,fate,alive){const B=R()||{kick:{}},K=B.kick||{};
  const live=typeof overAlive==="function"?overAlive(fate,alive):alive!==false;const H=strip(h);
- const kick=/^Đại kết cục/.test(H)?K.ge:live?K.live:K.dead;
+ const kick=K.ge&&H.indexOf(K.ge)===0?K.ge:live?K.live:K.dead;/* the grand kicker read from BAL.endc.rev.kick (law 4: no word typed here) */
  let nm=strip(S.kend||H);if(kick&&nm.indexOf(kick+" · ")===0)nm=nm.slice(kick.length+3);
  const title=kick&&nm&&nm!==kick?`${kick} · ${nm}`:(nm||kick||"");
  const ec=S.ecEp&&S.ecEp.f===S.fate?S.ecEp:null,lv=S.lvEp&&S.lvEp.f===S.fate?S.lvEp:null;
