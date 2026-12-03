@@ -127,3 +127,14 @@ coop-e2e A/B interleaved (COOP_B_BANHOA=1 COOP_B_ORIGIN=tt, local wrangler worke
 coop-one-world SEED 3 + 7 ×3 each: LIVE 6/6, N14 6/6, stack 6/6 (PK-8's 10× seed 3: LIVE bc4a38e7 3/10 red → +409dcdea 0/10). one-core-guard (stack) PASS. face-rng-scan PASS.
 Reading: N14 alone is clearly worse than LIVE in the same interleaved rounds (4/5 vs 1/5; the «emoH» world split appears only with N14 code) → N14 must NOT land alone. With the drift fix (seeded story/face streams, no wall-clock batch cut) the stack is at LIVE's level (1/5) and fixes a LIVE split (S.court.tq seed 3, PK-8; my LIVE round-1 face split S.fidUsed is the same face family). One «emoH» split remains on the stack (1/5) → OPEN ticket (law 11 family, not a waiver): R#n.emoH (emotion key + why) differs between seats after week 2–3 → B-COOP seat to find the unseeded draw behind emoH.
 ### VERDICT: ★ PASS for the STACK only — LAND READY review/coop-seed3-drift-r2 409dcdea (contains N14 r5 6daf32a0; LB-1 restacks on LIVE a2299a71: only index.html / sw.js conflict → rebuild). N14 r5 6daf32a0 alone = FAIL (never land without 409dcdea). Ticket: emoH world split 1/5 on the stack. GO-LIVE note: co-op Worker unchanged by both units.
+
+## REVIEW 8 — K-COACH-BAND review/kit-coach-band 028fd4a8 (B-KIT-PK-8; one commit on review/lb1-54 18133af0; MAIN-AUDIT-1 C, Foreman B ruling a)
+KIT CHECK: reuses kitPersonDlg + kitPersonDlgFit (jpdlg, §50.2), KIT_SIZE (new key tagCrown 8 in jksize — one core), KIT §32.2e text + kit sample note. Change = ONE place (kitPersonDlgFit) → the whole family (kitCoach + kitTip person dialogs); only the name tag moves (transform), body / feet / frame unchanged. Laws: 9 ✔ · 10 (no empty band above the head) ✔ · 11 (one fit for every person dialog; pdlg-band-scan walks every coach card) ✔ · 4 (tagCrown in KIT_SIZE, no typed px elsewhere) ✔.
+| check (one at a time) | base lb1-54 18133af0 | 028fd4a8 |
+|---|---|---|
+| pdlg-band-scan Fold (branch scan run on both) | **15/15 cards band 46** (tag 85-100, crown 145) | **0/14 over**: band 8, body 401, feet 12, frame 560x574 ✔ |
+| pdlg-band-scan iPad | (author: 8/8 band 61) | **0/7 over**: band 8, body 401, feet 12 ✔ |
+| pdlg-pic-scan Fold / iPad | — | 0/15 · 0/8 ✔ |
+| kit-std-scan REPORT_ONLY | — | PASS ✔ |
+LOOK (ui-tour cap «tut», Fold + iPad, looked 3×): branch — «Tống ma ma» tag sits just above her hair ornament on both devices, figure/feet/frame identical to base; base — the tag floats ~46 px above her head with an empty band. Same frame shape on both devices (consistency ✔). Pre-existing, NOT this unit (same on base): Fold coach «Chơi thế nào · trang 3/4» text column runs under the «Bỏ qua lời dặn / Tiếp» row («Tư trang …» cut at the bottom) → ticket to keeper (law 10 coach text fit).
+### VERDICT: ★ PASS — LAND READY review/kit-coach-band 028fd4a8 with/after its base review/lb1-54 18133af0 (LB-1 restacks on LIVE).
