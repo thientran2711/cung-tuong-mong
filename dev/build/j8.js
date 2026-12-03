@@ -43,7 +43,7 @@ function rstats(v,rank){rank=rank==null?(v.queen?7:v.rank):rank;
 /* F-ORIGIN-NULL (whole family, dev/test/f-origin-null-scan.js): the fields a save can lack that the resume reads unguarded (deser itself: homePeople,
    allKids; then render / buổi) — start()'s own defaults. Called by deser right after S is set, before anything reads her. The ones that make a person
    (court, close maid, Emperor) are built only when missing, so a whole save draws nothing new. */
-function saveFill(){if(S.name==null)S.name="";if(S.kids==null)S.kids=[];if(S.turn==null)S.turn=0;if(S.st==null)S.st={step:0,done:0,tag:""};
+function saveFill(){if(S.name==null)S.name="";if(S.kids==null)S.kids=[];if(S.turn==null)S.turn=0;if(S.st==null)S.st={step:0,done:0,tag:""};if(S.logs==null)S.logs=[]/* RV22: log() unshifts into it (rtCards / every log line) */;
  if(S.court==null)S.court=courtNew();if(S.maid==null&&!(typeof noHomeMaid==="function"&&noHomeMaid()))S.maid=maidStart()/* RV22: a thôn nữ at home has NO maid by canon (jroad8 noHomeMaid) — never draw one for her */;if(S.emp==null)S.emp=mkEmp()}
 function normAll(){const d=(k,x)=>{if(S[k]==null)S[k]=x};
  d("inv",[]);d("evm",{});d("rl",{});d("ro",{});d("chat",{});d("an",0);d("nightLog",[]);d("hieu","");d("block",0);d("dress",null);d("asthma",false);d("shop",[]);d("seen",{});d("ghen",0);

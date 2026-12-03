@@ -2,7 +2,8 @@
    One built page (Fold 755x1000): a life is made and saved; then for every top-level key of the save's S (and d.ok) two variants —
    key deleted, key = null — are loaded through the real title button path (loadSlot + the #slots data-load click) and played 3 buổi.
    A variant FAILS when anything throws (page error, console.error, or a throw out of the taps). Control: the unmodified save, 3 runs.
-   usage: node dev/test/f-origin-null-scan.js <index.html> [out.json] [--keys k1,k2]   exit 1 if any variant fails */
+   usage: [ORIG=<origin key>] node dev/test/f-origin-null-scan.js <index.html> [out.json] [--keys k1,k2]   exit 1 if any variant fails
+   RV22: a field read only on some roads (S.logs: rtCards on the tt road) hides from one random life — run it once per origin (ORIG=tt … thd). */
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const HTML=process.argv[2],OUT=process.argv[3]&&!process.argv[3].startsWith('--')?process.argv[3]:null;const KI=process.argv.indexOf('--keys');const ONLY=KI>0?process.argv[KI+1].split(','):null;
 const ROOT=path.resolve(__dirname,'../..');const URL0='http://ctm.local/';
@@ -12,8 +13,8 @@ const ROOT=path.resolve(__dirname,'../..');const URL0='http://ctm.local/';
  await ctx.route(/^https?:\/\/(?!ctm\.local)/,r=>r.abort());
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push('pageerror: '+(process.env.STACK?String(e.stack).slice(0,600):e.message.slice(0,160))));p.on('console',m=>{if(m.type()==='error')errs.push('console: '+m.text().slice(0,160))});p.setDefaultTimeout(300000);
  await p.goto(URL0,{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>window.__ctmBuilt===1&&typeof start==='function',null,{timeout:300000});await p.waitForTimeout(1500);
- const keys=await p.evaluate(()=>{SLOT=1;document.getElementById('title').hidden=true;start();Q.length=0;for(let i=0;i<3;i++){try{nextBuoi()}catch(e){}Q.length=0}quiet=false;save();
-  window.__base=slotGet(SK(1));return Object.keys(JSON.parse(window.__base).S)});
+ const keys=await p.evaluate((OG)=>{if(OG)window.__forceOrigin=OG;SLOT=1;document.getElementById('title').hidden=true;start();Q.length=0;for(let i=0;i<3;i++){try{nextBuoi()}catch(e){}Q.length=0}quiet=false;save();
+  window.__base=slotGet(SK(1));return Object.keys(JSON.parse(window.__base).S)},process.env.ORIG||'');
  errs.length=0;
  const run=async(label,mut)=>{errs.length=0;const r=await p.evaluate(async([mut])=>{const thrown=[];const d=JSON.parse(window.__base);try{(new Function('d',mut))(d)}catch(e){return{skip:String(e)}}
    slotPut(SK(1),JSON.stringify(d));try{showTitle()}catch(e){thrown.push('showTitle: '+e.message)}
