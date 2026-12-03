@@ -1,0 +1,13 @@
+{
+  "date": "12/03/2026",
+  "prompts": 14400,
+  "max_characters": 31997,
+  "all_below32000": true,
+  "wardrobe_unchanged_vs_V101": 14394,
+  "literal_colors_unchanged": 14400,
+  "face_unchanged_except_SS06_eye_sentence": true,
+  "six_tested_baselines_unchanged": 6,
+  "sway_terms_found": 0,
+  "builder_sample_match": "390/390",
+  "images_generated": 0
+}
