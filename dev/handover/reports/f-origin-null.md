@@ -1,7 +1,7 @@
 # F-ORIGIN-NULL — old saves that lost their origin or a person no longer crash the resume (whole family)
 
 Worker session_01UV1SzjD6TgzMZv5VruEhTB (F-ONECORE-6 seat) for FOREMAN F (c2 session_01UV1SzhsXD1f8s6A9fowJeP). depth 2.
-Branch **review/f-origin-null @ 9b68e039** (source 934b15ac + site rebuild 9b68e039** on LIVE 6d5babcd. Save/slot fix → lands ALONE.
+Branch **review/f-origin-null @ 9b68e039** (source 934b15ac + site rebuild) on LIVE 6d5babcd. Save/slot fix → lands ALONE.
 PRIORITY #1 CHECK: OD / ledger: none for origin-null / FLIGHT B repair beyond j6 loadSlot rank (FLIGHT B 29/11) | main: j6 deser `S.origin=originByKey(d.ok)` (no fallback), j8 normAll `d(k,x)` field defaults (reused), j1 origStartRow fallback `T.tt` (reused) | review/*: names with origin/save/slot/flight checked (f-origin*, b-oldsave-load, flight-*): none repairs a null origin | claims: CLAIMS.md F-ORIGIN-NULL = me.
 
 ## The fault (found in F-ONECORE-6)
