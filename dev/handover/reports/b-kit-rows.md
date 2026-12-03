@@ -1009,3 +1009,10 @@ Gate (end-fit-scan on a scratch merge 82 r8 + 81 lb1-103, iPad 1180x820, REPORT_
 | with K-SPK-FACE-FIT, Fold 755x1000 | 0 |
 Direct read: kc2Sel .kpmain 110/110 Fold, 93/93 iPad, speaker row 147x73 float left. LOOKED: «Hoàng thượng» face + name at the left of the story box, the story runs beside it (Fold + iPad): img/_review/kit-spk-face-fit/kc2Sel-755x1000.png, kc2Sel-1180x820.png. Size: CSS place only, no figure size touched (the guard measures fig-* only; the row is a portrait).
 For UNION-3: cherry-pick b2b4168e (jkstage.js + KIT.md + KIT_REQUESTS.md; rebuild index.html / sw.js).
+
+### KEEPER 29 — guard restacked on LIVE a98f9b96 + keeper backlog r29 checks (03/12 ~21:40Z)
+- review/kit-size-guard-r2 head **9f16ddc4** = r3 0e634f32 + 986f5785 + merge of LIVE a98f9b96 (test-only delta unchanged). LIVE a98 seed 7 = PASS (Fold focus driver threw once → rerun ok). RV-20 told.
+- Backlog (7) TICKET 7 jkring arrive() ignoring __bot / __kringOff: **gone on LIVE a98**. The goTo wrapper (jkring.js:347) opens the ring only through wants() (jkring.js:342), and wants() honours window.__bot and __kringOff; there is no separate arrive() any more, and «__kringArriveOff» is used nowhere. Closed, no change.
+- Backlog (5) press-keep families (klifewait cover; idle fit-pass write loop): press-keep.js ×3 on LIVE a98 (Fold + iPad, quiet box) = 3/3 PASS, including «idle dialog writes nothing for 2 s». Not reproduced → WATCH: a gate that sees either again sends me the log.
+- Backlog (4) TICKET 3 look-family «mood ✕»: look-family-scan ×2 quiet + ×3 under a 3-core CPU hog (4 cores) on LIVE a98 = 5/5 PASS. Not reproduced → WATCH, same rule.
+- Backlog (3) SRV law-10 family (ksp / night2 / pmLad / prep text column scroll in a picture frame): seen only on builds with unit 81 (END-FIT r5); on 81+82 iPad: night2 130/127, prep 130/127, pmLad intermittent. Waits for 81 (held on the MAIN KIT 56.17 ruling); I fix it on 81's line once 81 moves.
