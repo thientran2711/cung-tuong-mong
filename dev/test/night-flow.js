@@ -11,7 +11,12 @@ const {chromium}=require('playwright');const [,,URL]=process.argv;
   const fresh=()=>{for(const id of ['kload','kroul']){const x=document.getElementById(id);if(x)x.remove()}try{localStorage.clear()}catch(e){}SLOT=3;window.__bot=1;document.getElementById('title').hidden=true;
    for(let i=0;i<60;i++){start();if(!isSrv()&&!(typeof isKc==="function"&&isKc())&&!(window.cycOn&&cycOn(S)))break}Q.length=0;S.preg=0;S.pregUnk=0;S.hidden=false;S.fake=0;S.sung=50;S.bac=200;S.cyb=Object.assign(S.cyb||{},{lie:wk(),rk:wk(),rv:"lui",lck:wk()})/* RV-E2-36: lck = Kính sự phòng's khai-man check (jcycle L117, law 6a) already rolled this week — the harness's own lie mark made it take the night at random (2c / 6 / 1 / 8 flake, head and merge alike ~13 %) */;S.ntk=null;S.ntTry=null};
   const txt=h=>String(h||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
-  const names=m=>(m&&m.opts||[]).map(o=>o.n);
+  /* E2-NIGHT-SUBLINK: the K-CARD-SUBLINK option «Đổi người» (KIT §101.14 {sub, subOf}) is a LINK on the back of the Nặng card, not a card of
+     the set, so the set's names skip subOf options (the set itself stays Nhẹ · Vừa · Nặng = 3 cards) */
+  const names=m=>(m&&m.opts||[]).filter(o=>o&&o.subOf==null).map(o=>o.n);
+  /* E2-NIGHT-SUBLINK helper: she really knows k rivals (j61: met + named), so the Nặng card and its «Đổi người» link both show */
+  const mkKnown=k=>{const L=liveRivals(false).filter(x=>x&&x!==S);S.met=S.met||{};for(const x of L.slice(0,k)){S.met[x.id]=wk();try{k61Know(x,"gap",true,2)}catch(e){}}return n2Known()};
+  const agF=(ok,f)=>withRoll(false,()=>{const a=agTry,s=agSoft;agTry=()=>ok;agSoft=()=>false;try{return f()}finally{agTry=a;agSoft=s}});
   const OLD=/Tắm gội chờ giá|Tiến cử .* hầu thay|Cáo bệnh|Để mộc|Điểm trang|Tắm cánh hoa|Tập trước|^Hầu chuyện$/;
   /* play the top card with option i, then answer pickers with their first target; count taps until the queue holds no night card */
   const NP=new Set(["ksp","nfsum","ctnsum","night2","amNight","prep","night1"]);
@@ -36,8 +41,32 @@ const {chromium}=require('playwright');const [,,URL]=process.argv;
    ok("2c Xin ân hỏng: ngài mệt → Sủng down (real number), still one night",S.nights===1&&r.taps===1,{s0,s:S.sung,r})}
   /* 3 Thì thầm bên gối: picker of rivals she knows → 2 taps; hỏng = bị lộ: the target resents her, ngài chán ghét (Sủng, Danh down) */
   fresh();{const T=n2Known();if(!T.length){const v=liveRivals(false)[0];if(typeof kitKnow==="function"){}S.known=S.known||{}}
-   pushDil(mkP("ksp"),"Đêm thị tẩm");const has3=Q[0].opts.length===3;const t=n2Known()[0];const a0=t?aff(t,S):0,d0=S.danh;const r=t?withRoll(false,()=>{const a=agTry,s=agSoft;agTry=()=>false;agSoft=()=>false;try{return play(2)}finally{agTry=a;agSoft=s}}):null;
-   ok("3 Nặng: rival picker then the target = 2 taps; bị lộ → she resents her, Danh down",!t||(has3&&r.taps===2&&r.screens[1].pid==="night2"&&aff(t,S)<a0&&S.danh<d0&&S.nights===1),{t:t&&t.name,r,a0,a:t&&aff(t,S),d0,danh:S.danh})}
+   /* E2-NIGHT-SUBLINK (CA-E1): the picker road is now the «Đổi người» link (index iS); the old assertions stay on that road: picker then the
+      target = 2 taps (the picker lists the default first, pillowDef); bị lộ → she resents her, Danh down; one night */
+   mkKnown(3);pushDil(mkP("ksp"),"Đêm thị tẩm");const has3=names(Q[0]).length===3;const iS=Q[0].opts.findIndex(o=>o&&o.subOf!=null);const t=pillowDef(S,n2Known());const a0=t?aff(t,S):0,d0=S.danh;const r=t&&iS>=0?agF(false,()=>play(iS)):null;
+   ok("3 Nặng link «Đổi người»: rival picker then the target = 2 taps; bị lộ → she resents her, Danh down",!t||(has3&&iS>=0&&r.taps===2&&r.screens[1].pid==="night2"&&aff(t,S)<a0&&S.danh<d0&&S.nights===1),{t:t&&t.name,iS,r,a0,a:t&&aff(t,S),d0,danh:S.danh})}
+  /* 3a E2-NIGHT-SUBLINK (CA-E1, law 2 no chain): the Nặng card = ONE tap on the DEFAULT person (pillowDef = the one she resents most, the chooser
+     an NPC uses); its face names her; its link «Đổi người» rides it (subOf); the result sentence names her + the real numbers (law 3).
+     MUTANT: on the old build (Nặng → picker) this FAILs (2 taps, no subOf, no twT). */
+  fresh();{const T=mkKnown(3);pushDil(mkP("ksp"),"Đêm thị tẩm");const O=Q[0].opts,iN=O.findIndex(o=>o&&o.tier==="nặng"),iS=O.findIndex(o=>o&&o.subOf!=null);
+   const d=pillowDef(S,n2Known());const t=iN>=0&&O[iN].twT!=null?liveRivals(false).find(x=>x.id===O[iN].twT):null;const fx=txt(O[iN]&&O[iN].x);
+   const a0=t?aff(t,S):0,d0=S.danh;const r=t?agF(false,()=>play(iN)):null;const LL=(S.log||[]).slice(-8).map(x=>txt(x&&(x.t||x.h)||x)).join(" | ");
+   ok("3a Nặng ONE tap → the default person (pillowDef) — face names her, link «Đổi người» rides it; bị lộ → result names her + numbers",
+    T.length>=2&&!!t&&t===d&&r.taps===1&&fx.includes(t.name)&&iS>=0&&O[iS].subOf===iN&&O[iS].sub==="Đổi người"&&aff(t,S)<a0&&S.danh<d0&&S.nights===1&&LL.includes(t.name)&&/thù ngươi \(quý ngươi -\d+\)/.test(LL),
+    {T:T.map(x=>x.name),d:d&&d.name,t:t&&t.name,iN,iS,fx,r,a0,a:t&&aff(t,S),d0,danh:S.danh,LL:LL.slice(0,500)})}
+  /* 3b the link → the picker (default first, every rival she knows, «Thôi» last) → ANOTHER rival; thành: her Sủng down; one night */
+  fresh();{const T=mkKnown(3);pushDil(mkP("ksp"),"Đêm thị tẩm");const iS=Q[0].opts.findIndex(o=>o&&o.subOf!=null);const d=pillowDef(S,n2Known());let pk=null,o2=null,s0=0;
+   if(iS>=0)agF(true,()=>{chooseM(iS);pk=Q[0];const P=(pk&&pk.opts)||[];o2=P[1]&&P[1].kgt||null;s0=o2?o2.sung:0;chooseM(1);while(Q[0]&&Q[0].pid==="night2")Q.shift()});
+   ok("3b link → picker (default first, all known, «Thôi») → another rival: thành, her Sủng down; one night",T.length>=2&&!!pk&&pk.pp&&pk.pp.pick==="tw"&&pk.opts[0].kgt===d&&pk.opts.filter(o=>o.kgt).length===T.length&&pk.opts[pk.opts.length-1].n==="Thôi"&&!!o2&&o2!==d&&o2.sung<s0&&S.nights===1,
+    {T:T.map(x=>x.name),pk:pk&&pk.opts.map(o=>o.n),o2:o2&&o2.name,s0,s:o2&&o2.sung,ni:S.nights})}
+  /* 3c law 1 parity: an NPC's pillow talk scores with the SAME pillowScore; with jmind's slip off it hits exactly pillowDef */
+  fresh();{const v=liveRivals(false)[0];const mp=mindPick;let got=null,want=null;mindPick=L=>{let b=L[0];for(const x of L)if(x[1]>b[1])b=x;return b[0]};
+   try{const C=others(v).filter(x=>x&&x!==v&&x.alive!==false&&!(x.out&&x!==S)&&pillowScore(v,x)>0&&motiveOK(v,x,"provoke").ok);want=C.length?pillowDef(v,C):null;const r=agF(false,()=>pillowNpc(v,3));got=r?r.t:null}finally{mindPick=mp}
+   ok("3c NPC parity (law 1): pillowNpc scores by pillowScore → slip off = pillowDef (her one-tap default chooser)",typeof pillowDef==="function"&&/pillowScore/.test(String(pillowNpc))&&(want===null||got===want),{want:want&&want.name,got:got&&got.name})}
+  /* 3d old save: a queued picker card (pp.pick «tw», saved by the build before this one) still loads and plays to ONE night */
+  fresh();{mkKnown(2);Q.length=0;const d=mkP("night2",{src:"ksp",pick:"tw"});Q.push({t:"Đêm thị tẩm",h:d.t,opts:d.o,who:d.who,pid:"night2",pp:d.pp});const ser=serQ();Q.length=0;Q.push(...deserQ(JSON.parse(JSON.stringify(ser))));
+   const m=Q[0];const isP=!!(m&&m.pp&&m.pp.pick==="tw"&&m.opts.some(o=>o.kgt));const r=agF(false,()=>play(0));
+   ok("3d old save with a pending pick «tw» card loads (the picker) and plays to ONE night",isP&&S.nights===1&&r.taps===1,{isP,o:m&&m.opts.map(o=>o.n),r,ni:S.nights})}
   /* 4 hidden pregnancy: still in the draw, summoned; Vừa = Báo tin có thai; announcing stops the nights */
   fresh();{S.preg=1;S.pregWk=wk();S.hidden=true;S.pregUnk=0;const c=nightCh(S);pushDil(mkP("ksp"),"Đêm thị tẩm");const n=names(Q[0]);const h=txt(Q[0].h);
    withRoll(false,()=>play(1));
