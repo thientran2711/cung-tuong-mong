@@ -82,3 +82,23 @@ Laws: 4 ✔ (qPaintMs in BAL) · 6 ✔ (a real card is never lost in Q: both sea
 TICKET T5 (co-op, not blocking): «after rejoin: the same world on both seats» FAIL 2 of 4 branch runs on my box (c1d build, deployed Worker); not seen in N14-5's 5 local-Worker runs nor in the a98 143/143 run; LIVE not sampled enough here → one LIVE a98 ×3 sample on the deployed Worker by the co-op seat (rejoin path, coop-host-lag family).
 ### VERDICT: ★ RV PASS f28287fc · ★ CARRY PASS cqp-a98 6af3f027c6d (FF of LIVE a98f9b96).
 
+## REVIEW 7 (~22:00Z) — kit-size-guard r3: review/kit-size-guard-r2 9f16ddc4 (KEEPER 29; = r3 0e634f32 + 986f5785 waiver listed once + merge of LIVE a98f9b96; test-only, FF of LIVE a98f9b96)
+PRIORITY #1 CHECK: KEEPER 29 GUARD READY r3 18:48Z + restack note 19:20Z | RV-19 REVIEW 6 FAIL (5 points, b-rv-19.md) | reports/b-kit-rows.md «KEEPER 29 — GUARD READY r3» | claims KEEPER 29.
+KIT CHECK: n/a (test-only). Same delta as LB-1's kit-size-guard-r3-a98 fae320fe818 except the 986f5785 one-line waiver listing (kit-size-guard.js +1/-1) + built lines.
+Runs (my box, guard tree root over http, ALONE — no other browser job; player bytes = LIVE a98f9b96; baseline = the kit's copy):
+| run | rc | result | figures |
+|---|---|---|---|
+| LIVE seed 7 a | 0 | PASS | 287 |
+| LIVE seed 7 b | 0 | PASS | 278 |
+| LIVE seed 7 c | 0 | PASS | 287 |
+| LIVE seed 11 | 0 | PASS | 290 |
+| LIVE seed 23 | 0 | PASS | 289 |
+| M1 size frames 150 px | 1 | RED: 27 off size + 1 typed | 284 |
+| M2 stage / focus / ring 150 px | 1 | RED: 240 off size | 294 |
+| Mring | 1 | RED: 235 off size | 296 |
+Every driver rc 0 on every run (kit-conform 98–173 s, focus 13–19 s, anchor 24–40 s); no rerun needed, no DRIVER ERROR.
+REVIEW 6 points: (1) driver hiccup → rerun ≤ 2, still short = DRIVER ERROR exit 3 (hook 97 says «rerun», non-zero = never a PASS) ✔ (no hiccup on my 5 LIVE runs; the r2 L1/L2 veil + null were the scene layer, scenes now off in every driver context) · (2) kitStage two scales read on the drawn picture box (one box for every person) ✔, 2 other seeds PASS ✔; the 13–24 px body spread inside one box is LISTED (art line + T-SZ-3 for MAIN), M2 RED proves a box change is caught · (3) floors: anchors open night1 / shop / vnight / tsgiftpick / thbirthday / cmTt / cmTd / evpick on both devices every run; coverage on all 5 runs ≥ floor: kitStage 8–14 / 3, size frame 14 / 4, focus 1 / 1, ring 115–118 / 47–51 ✔ · (4) hook 97 reads $KIT/dev/test/kit-size-baseline.json only; a branch copy that differs is printed as NOTE and ignored ✔ · (5) tickets T-SZ-1..4 to MAIN (owner-visible faults stay frozen until fixed).
+CORRECTION to the READY note (not a fault): «event stage stays 0 … any figure there is RED» is not what runs — ANCHOR:shop measures one event-stage (.kesdlg) figure 384.1 px on both devices every run, judged «FAIL no KIT_SIZE tier (LIVE baseline)» = frozen in the ±6 % band, so a figure there passes while it stays in that band. Keeper: either list it on the T-SZ ticket (a figure in an event stage on LIVE) or say the rule as it runs.
+Laws: 4 ✔ (sizes read from KIT_SIZE, no typed number) · 9/10 ✔ (guard enforces one kit size per tier, OD L2985) · 11 ✔ (every frame kind) · 12 ✔ both devices · 16 ✔ (wheel cap waived, not changed).
+### VERDICT: ★ RV PASS 9f16ddc4 (kit-size-guard r3; FF of LIVE a98f9b96). fae320fe818 = same guard minus the 1-line waiver listing → land 9f16ddc4.
+
