@@ -177,6 +177,14 @@ const CONTENT_OPEN=(()=>{const o={};const add=(why,list)=>list.split(/\s+/).filt
    let d=0;for(let k=0;k<m.index;k++){const c=J[k];if(c==='{')d++;else if(c==='}')d--}if(d!==0)continue;
    const id=f+':'+m[2];seen.add(id);if(!CONTENT_OPEN[id])fail.push(`${id} is a content table with rule numbers typed outside BAL: move it into BAL.tbl (or, if not a rule, the reviewer lists it in CONTENT_OPEN) (G6b)`)}}
  for(const id in CONTENT_OPEN)if(!seen.has(id))fail.push(`G6b list entry ${id} no longer seen: drop it from CONTENT_OPEN (the list only shrinks)`)}
+/* G6c TYPED COOLDOWNS (F-ONECORE-7, main-audit-1 §(3) item 2: the j71 lập công families typed cd:9…60 in each MF call): a non-zero
+   cooldown typed as cd:N in code outside a BAL literal (Object.assign(BAL…) / BAL.tbl) fails; cd:0 (= no cooldown) is not a number to keep.
+   Move it into BAL.tbl (j71: BAL.tbl.MF7CD) and read it (cd:MF7CD.<family>). */
+{const end=(J,i)=>{let d=0;for(let j=i;j<J.length;j++){const c=J[j];if('{[('.includes(c))d++;else if('}])'.includes(c)){d--;if(!d)return j+1}}return J.length};
+ for(const f of ORDER){if(!/^j[\w]*\.js$/.test(f)||/^jbal|sd\.js$|^jgecat|^jgedata|^jselxd/.test(f))continue;const J=joinCode(lex(fs.readFileSync(path.join(B,f),'utf8')));
+  const spans=[];const ra=/Object\.assign\(\s*BAL\b/g;let m;while((m=ra.exec(J))){const a=m.index+'Object.assign'.length;spans.push([a,end(J,a)])}
+  const rc=/(?<![\w$.])cd\s*:\s*(?:[1-9]\d*(?:\.\d+)?|0?\.\d*[1-9]\d*)\b/g;while((m=rc.exec(J))){const i=m.index;if(spans.some(([a,b])=>i>=a&&i<b))continue;
+   fail.push(`${f}: «${m[0].replace(/\s+/g,'')}» is a cooldown typed outside BAL: move it into BAL.tbl and read it (one core, G6c)`)}}}
 /* 1. one value per BAL key */
 const sets={};
 function objKeys(src,i){let d=0,inS=null,keys=[],tok='',want=true;for(let j=i;j<src.length;j++){const c=src[j];
