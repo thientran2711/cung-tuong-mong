@@ -35,3 +35,18 @@ Branch: 0 fails over 8 origins (11,666 variants). LIVE fails over 7 origins = 22
 
 ## Sign-off
 None (j8 + tests only; no D / E2 files). No UI, no numbers, no wording.
+
+## F-RV22 (review of review/f-save-shape 04a4aee0)
+PRIORITY #1 CHECK: OD none for wrong-type shapes (parking line F-RV22 03/12) | main LIVE ee092cd1 (j8 saveFill from F-ORIGIN-NULL) | review/* review/f-save-shape 04a4aee0 | claims F-SAVE-SHAPE builder, F-RV22 reviewer.
+KIT CHECK: no UI part touched; quickcheck kit-std-scan total 0 (baseline 28), kit-size-guard PASS.
+
+**Verdict: RV PASS e89451ee** — branch **review/f-save-shape-rv22** (= 04a4aee0 + one reviewer fix; ancestor LIVE ee092cd1; lands ALONE; restack on current LIVE by the lander). 04a4aee0 alone = FAIL (law 6 / "a whole save is never touched"):
+- The generated table put ~107 keys in class «O» (object never empty). A wider sample (palace 8 origins x2 + servant road x4 + kc cnv x2, saved at buổi 0/6/30/90/200) found REAL saves with menW {} and rkSeen {} (kc cnv home; code also sets S.menW={} on menSchedRoad, S.nkn={} at k61 init). saveShapeFix dropped them to undefined: seeded A/B of a LIVE cnv save holding those values = DIFF (rkSeen lost from the save) on Fold + iPad.
+- Fix e89451ee: «O» = only the records a reader opens unguarded, each built whole and each a proven LIVE {} crash: maid emp court st knw rt tp. Every other object is «o» (may be empty). f-save-shape-sample.js GEN keeps O to that list (OREC), so a re-generation cannot widen it again (a sample can never prove an object is never {}).
+
+Checks on the final build (rebuilt from source; worker build matched its source except the build line):
+- Shape family scan SHAPES=1 (deleted / null / [] / {} / "" / "7", every top-level key, one life per origin, title-button load + 3 buổi), run one at a time: branch **0 fails / 11,558 variants over all 8 origins** (tt 1450 · dtq 1402 · muoi 1486 · cn 1414 · nc 1468 · td 1516 · ch 1408 · thd 1414). LIVE thd (not run by the worker): 30 fails (maid ×4, name [] {}, kids {} "" "7", nightLog {} "7", emp ×4, rcpL "7", staff {} "7", thO "7", ag "7", buoi [] {} "7", men {} "7", tb "7", knw [] {} "7", lost {}).
+- Seeded A/B dev/measure/f-onecore-3-same.js **6 lives x 37 months, idle box: SAME** (life hashes, 51 tables and boards byte-equal LIVE vs branch; errs 0). Plus own load A/B (seed before deser; masked sp13 e68 nrl colLid rkT0 nfX): normal / NaN-rank / cnv-home (incl. menW {} + rkSeen {}) SAME on Fold 755x1000 + iPad 1180x820.
+- Old saves: f-save-shape-oldsave.js 15/15 and f-origin-null-oldsave.js 15/15 (LIVE vs final; Fold + iPad; whole save title row + loaded state = LIVE; 0 page errors).
+- one-core-guard PASS · one-core-bind PASS. quickcheck gates G1–G4 all PASS (G4 coop-one-world PASS, dialog-fixed all pass, button-crawl, q-softlock, kit-std 0, kit-size-guard, anchor-table). quickcheck.js: open + LIVE old save + buổi OK; perf ceilings fail on this box for BOTH builds — control LIVE-vs-LIVE also fails (day longTasks200 79 > 72, max 6889 > 5000, buổi 6405 vs 2394); branch medians are equal or better than LIVE (tasks>200 49/68, tab 461/698) → box noise, not a regression.
+Laws: 6 (no real value dropped from a whole save; no person drawn when one exists) · 11 (whole family, all origins) · 4 n/a (no numbers).
