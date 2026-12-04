@@ -64,3 +64,8 @@ Git: FF of 9f16ddc4 ✔ · same files minus dev/test/lib/pend-open.js, absorbed 
 hook 97 KIT SIZE GUARD PASS (311 figs, unmeasured 0, groups 11). G1 + hook 93 ×3 per LB-1.
 ### VERDICT: ★ RV CARRY PASS lb1-100-a98-9f1 b9e7642787c (unit 84; RV-20 CARRY PASS of 83fabe82 carried).
 
+## CARRY 7 (~00:35Z 04/12) — unit 80 review/lb1-101-a98-9f1 a84dd7477a5 (= lb1-101-a98 8c56ee492d7 on LIVE 9f16ddc4; Foreman B child 5 order)
+Git: FF of 9f16ddc4 ✔ · same 7 files (j3 j79 jk4 KIT.md card-pick-keep.js index sw) ✔ · per-file delta equal except index.html CTM_BI stamp ✔ · sw.js identical ✔. hook 97 KIT SIZE GUARD PASS (280 figs, unmeasured 0).
+Code read vs hook 93 veil (LB-1 1/3 Fold «row text covered: DIV#kveil»): #kveil (jscrv) goes up on a view change and down on picture arrival / its dog timer (scrvReveal / scrvDog). Unit 80 touches none of that: (1) j3 kitModalOwnLive only decides the «không còn việc» empty panel; (2) j79 kidfig2 adds the #modal offset to a fixed figure's left/top (no new image, no load); (3) jk4 kitDlgReachOk compares against the scroller's visible part (layout class .kdreach only); (4) KIT_KEEP restores scrollTop only when the SAME card is redrawn within 3 s after a pointerdown inside a scroller — a press-keep row tap CHOOSES the option (next card / result), so no restore; and scroll restore cannot load pictures or hold the veil. → unit 80 cannot delay #kveil removal; it could move a row only on a same-card redraw, which the press-keep choose path does not hit. The veil FAIL family = T10 (LIVE 1/11 per Foreman B ruling); LB-1's 8+8 decides the numbers.
+### VERDICT: ★ RV CARRY PASS lb1-101-a98-9f1 a84dd7477a5 (unit 80; RV-20 CARRY PASS + REVIEW 9 ed85809f carried), hook 93 pending LB-1 8+8 vs LIVE.
+
