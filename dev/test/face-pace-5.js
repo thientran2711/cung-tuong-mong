@@ -54,7 +54,22 @@ const L=require('./lib/face-pace-page.js');const path=require('path');
      const got=[...seen].sort((a,b)=>a-b);
      for(const [fn,txt] of [["affSg",`thiện cảm ${fA}`]]){const f=rng("thiện cảm",txt);const ok=!!f&&got.every(x=>x>=f[0]&&x<=f[1])&&got.includes(f[0])&&got.includes(f[1]);
       out.push({ph:phase,who:"rel",ti:tn,k:"rel",lv:"",n,face:fn,shown:plain(txt),real:got.join("|"),ok})}}
-    v=pickV();S.dh=JSON.parse(d0)}};
+    v=pickV();S.dh=JSON.parse(d0)}
+   /* ---- RV-D-47: hh (queen liking «hau» share) / th faces, relTok + q72Tok, and the RESULT of relDo / q72Rel = the landed change ---- */
+   const live=typeof hhLive==="function"&&hhLive(S)&&typeof queenP==="function"&&queenP()&&queenP()!==S;
+   for(const tn of ["none","hien","cankiem","cankiem+hien"]){const d0=JSON.stringify(S.dh||{});const tl=tn==="cankiem+hien"?["cankiem","hien"]:TI[tn];
+    for(const [k,A,LV] of [["hh",[3,7],[30]],["th",[2,3,6],[10]]]){if(k==="hh"&&!live)continue;
+     for(const lv of LV)for(const n of A){setTi(S,tl);S[k]=lv;if(k==="hh"&&typeof hhSet==="function")hhSet(S,lv);const snap=JSON.stringify(ser());
+      const lab=k==="hh"?"Hoàng hậu với ngươi":"Thái hậu với ngươi";const lb2=k==="hh"?"Hoàng hậu → ta: thiện cảm":"Thái hậu → ta: thiện cảm";
+      const faces=[["fmt",fmt({[k]:n}),lb2.replace(/[→]/g,".")],["spSeeSay",`${lab} ${spSeeSay(balSg,k,n)}`,lab],k==="hh"?["q72Tok",plain(q72Tok({k:"hh"},n)),lab]:["relTok",plain(relTok({k:"th"},n)),lab]];
+      const seen=new Set(),ret=new Set();let mis=0;
+      const one=r=>{deser(JSON.parse(snap));setTi(S,tl);Math.random=r;try{quiet=true;const b=+S[k]||0;const got=k==="hh"?q72Rel({k:"hh"},n):relDo({k:"th"},n);const d=Math.round((+S[k]||0)-b);seen.add(d);if(got!==d)mis++}finally{Math.random=R0;quiet=false}};
+      one(()=>0);one(()=>0.9999999);for(let i=0;i<40;i++)one(seeded);deser(JSON.parse(snap));setTi(S,tl);
+      const got=[...seen].sort((a,b)=>a-b);
+      for(const [fn,txt,lb] of faces){const f=rng(lb,txt);const ok=!!f&&got.every(x=>x>=f[0]&&x<=f[1])&&got.includes(f[0])&&got.includes(f[1]);out.push({ph:phase,who:"her",ti:tn,k,lv,n,face:fn,shown:plain(txt),real:got.join("|"),ok})}
+      out.push({ph:phase,who:"result",ti:tn,k,lv,n,face:k==="hh"?"q72Rel":"relDo",shown:"returns the landed change",real:got.join("|")+(mis?` (${mis} draws printed another number)`:""),ok:!mis})}}
+    S.dh=JSON.parse(d0)}
+   out.push({ph:phase,who:"meta",ti:"",k:"hh",lv:"",n:"",face:"queen live",shown:String(!!live),real:"",ok:true})};
   run("fresh");
   /* to week 17: play on as face-pace-ab2 does (each queued card answered by its first open option, then endTurn) */
   const ans=()=>{let k=0;while(Q.length&&k++<40){const q=Q.shift();const O=(q.opts||q.o||[]).filter(x=>x&&typeof x.go==="function"&&!x.dis&&!x.off);if(O.length){try{O[0].go()}catch(e){}}}Q.length=0;if(S.mg)S.mg=null};

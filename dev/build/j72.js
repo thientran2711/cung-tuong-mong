@@ -61,12 +61,12 @@ function q72EmpNear(){try{if(S.where&&S.where.emp&&S.where.emp===S.place&&S.plac
    q72Tok(a,n) prints that dry run before the tap (0 ⇒ no token); q72Rel returns the same number, and the logs AFTER the tap print it with raw=1. */
 function q72See(a,n){try{if(!a||!n)return n;if(a.k==="hh")return typeof spSee==="function"?Math.round(spSee("hh",n)):n;if(a.k==="fallen")return a.o&&typeof affPreview==="function"?affPreview(a.o,S,n):n;
  if(a.k==="off"||a.k==="rsv"){const h=a.o||{};const v=h.af&&typeof h.af==="object"?h.af[key(S)]||0:0;return cl(v+n,-100,100)-v}if(a.k==="ak"||a.k==="fam")return 0;return typeof relSee==="function"?relSee(a.k==="ksp"?Object.assign({},a,{k:"eun"}):a,n):n}catch(e){return n}}
-function q72Tok(a,n,raw){if(!a||!n)return"";if(!raw){n=q72See(a,n);if(!n)return""}if(a.k==="hh")return (n>0?G72:R72)(`Hoàng hậu với ngươi ${n>0?"+":""}${n}`);
- if(a.k==="off")return (n>0?G72:R72)(`${a.o.name} thiện cảm với ngươi ${n>0?"+":""}${n}`);
- if(a.k==="fallen")return (n>0?G72:R72)(`${a.n} ${n>0?"thân":"mất thiện cảm"} ${n>0?"+":""}${n}`);
- if(a.k==="rsv")return (n>0?G72:R72)(`Thiện cảm ${a.n} với ngươi ${n>0?"+":""}${n}`);
+function q72Tok(a,n,raw){if(!a||!n)return"";let R="";if(!raw){const [x,y]=typeof spRg==="function"?spRg(()=>q72See(a,n)):[q72See(a,n),q72See(a,n)];if(!x&&!y)return"";n=y>0?y:x;if(x!==y)R=rgSay(x,y)}/* RV-D-47 2 */const N=R||`${n>0?"+":""}${n}`;if(a.k==="hh")return (n>0?G72:R72)(`Hoàng hậu với ngươi ${N}`);
+ if(a.k==="off")return (n>0?G72:R72)(`${a.o.name} thiện cảm với ngươi ${N}`);
+ if(a.k==="fallen")return (n>0?G72:R72)(`${a.n} ${n>0?"thân":"mất thiện cảm"} ${N}`);
+ if(a.k==="rsv")return (n>0?G72:R72)(`Thiện cảm ${a.n} với ngươi ${N}`);
  if(a.k==="ak"||a.k==="fam")return"";if(a.k==="ksp")return evRelTok(Object.assign({},a,{k:"eun"}),n,1);return evRelTok(a,n,1)}
-function q72Rel(a,n){if(!a||!n)return 0;const d=q72See(a,n);q72Rel0(a,n);return d}
+function q72Rel(a,n){if(!a||!n)return 0;if((a.k==="hh"||a.k==="th")&&typeof spGot==="function")return spGot(a.k,()=>q72Rel0(a,n));if((a.k==="fallen"||a.k==="rv")&&a.o&&typeof affGot==="function")return affGot(a.o,S,()=>q72Rel0(a,n));/* RV-D-47 4: measured */const d=q72See(a,n);q72Rel0(a,n);return d}
 function q72Rel0(a,n){try{if(a.k==="hh"){apply({hh:n});return}if(a.k==="off"){const h=a.o;h.af=h.af||{};h.af[key(S)]=cl((h.af[key(S)]||0)+n,-100,100);return}
  if(a.k==="fallen"){relAdd(S,a.o,n);return}if(a.k==="rsv"){const s=a.o;s.af=s.af||{};s.af[key(S)]=cl((s.af[key(S)]||0)+n,-100,100);return}if(a.k==="ak"||a.k==="fam")return;
  if(a.k==="ksp"){evRelDo(Object.assign({},a,{k:"eun"}),n);return}evRelDo(a,n)}catch(x){}}

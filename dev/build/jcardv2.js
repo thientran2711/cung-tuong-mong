@@ -45,7 +45,7 @@ function cv2KimCatch(t,a){const o=cvEvA(t,a,BAL.cva.kim.ev);return `Kim bạc đ
 function cv2Mc(){try{if(S.heir&&S.heir.k&&S.heir.k.alive)return {k:S.heir.k,v:S.heir.v||null};if(typeof kvOrder!=="function")return null;const o=kvOrder().slice().sort((a,b)=>S.ps?b.w-a.w:a.k.bt-b.k.bt);const x=o.find(z=>z.dich)||o[0];return x?{k:x.k,v:x.v||null}:null}catch(e){return null}}
 function cv2McMom(p){const m=cv2Mc();if(!m)return null;const v=m.v&&m.v!==S?m.v:S;return v===cvR(p)?null:v}/* null = the son is the holder's own */
 function cv2McSee(p){const m=cv2Mc();if(!m)return "biết tên hoàng tử trong mật chỉ";const v=cv2McMom(p),P=cvR(p);
- const r=v?`${v===S?"ngươi":"mẹ hoàng tử ấy"} thiện cảm ${balSg(cvSeeN(v,"rel:"+cvK(P),0,affPreview(v,P,cvB().mc.rel)/* the same affAdd step the tap runs, dry (j9) */,-1e9,1e9))}`:"";
+ const r=v?`${v===S?"ngươi":"mẹ hoàng tử ấy"} thiện cảm ${(()=>{const [a,b]=spRg(()=>affPreview(v,P,cvB().mc.rel));return spShift(balSg,cvSeeN(v,"rel:"+cvK(P),0,a,-1e9,1e9),a,b)})()}`:"";
  return ["biết tên hoàng tử trong mật chỉ",cvW(cvSee(p,Object.assign({},cvB().mc.win,{tam:v?cvB().mc.tamR:cvB().mc.tam})/* r5 (RV-E2-53 2): Tâm both ways (own son more) */),p),r].filter(Boolean).join(", ")}
 function cv2McWin(p){const m=cv2Mc(),P=cvR(p);if(!m)return `${cv2Giver(p,"mat_chi","Tổng quản")} lén mở hòm sau biển Chính Đại Quang Minh: hòm trống.`;const v=cv2McMom(p);
  const d=cvFx(p,Object.assign({},cvB().mc.win,{tam:v?cvB().mc.tamR:cvB().mc.tam})/* r5 (RV-E2-53 2): Tâm both ways (own son more) */,"dò mật chỉ");const n=v?cvDlt(v,"rel:"+cvK(P),()=>aff(v,P),()=>affAdd(v,P,cvB().mc.rel))/* ONE way, the one printed: the son's mother warms to the holder who stands with her son (j9 affAdd; the face = affPreview of this same step) */:0;

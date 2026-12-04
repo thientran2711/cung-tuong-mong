@@ -44,5 +44,30 @@ raw = sum(len(re.findall(r'(?<![A-Za-z0-9_.])(balSg|affTxt)\(spSee\("(rel|danh|t
 print(f'\nraw `balSg|affTxt(spSee("rel|danh|th|hh", …))` sites (print one number, no share range): {raw}')
 spo = [(f, m.start()) for f, s in src.items() for m in re.finditer(r'spPieceOf\(', s) if f != 'jstatpace.js']
 print(f'spPieceOf sites: {len(spo)} (raw writes flagged with the 5th arg: ' + ', '.join(f for f, s in src.items() for m in re.finditer(r'spPieceOf\([^`{}]*?,1\)\}', s)) + ')')
+# 3. RV-D-47 family rules (each must hold; a broken one = FAIL)
+J = '\n'.join(src.values())
+def body(name):
+    m = re.search(r'function ' + name + r'\(([^)]*)\)\{', J)
+    if not m: return ''
+    i = m.end(); d = 1; k = i
+    while d and k < len(J):
+        d += {'{': 1, '}': -1}.get(J[k], 0); k += 1
+    return J[i:k]
+bad = []
+chk = lambda ok, msg: bad.append(msg) if not ok else None
+chk('k==="hh"&&p===S&&spHhHau()' in body('spHas'), 'R1 hh face: spHas(S,"hh") misses the queen liking «hau» share (hhSee -> affPreview(queen, her))')
+chk('spRg(()=>relSee(a,n))' in body('relTok'), 'R2 relTok prints one end of relSee (th / rv share)')
+chk('spRg(()=>q72See(a,n))' in body('q72Tok'), 'R2 q72Tok prints one end of q72See (hh / fallen share)')
+pr = re.findall(r'(?:balSg|affTxt)\((?:cvSeeN\([^;]{0,80}?)?affPreview(?:Run)?\(', J)
+chk(not pr, f'R2 a face prints affPreview / affPreviewRun as one number: {len(pr)} site(s)')
+chk('spRg(()=>SE("rel",rw))' in src.get('jky.js', ''), 'R2 jky Thái hậu row prints one end of spSee("th")')
+rel = re.findall(r'spSeeSay\([^,]+,"rel",(BAL\.eff\.[A-Za-z0-9_.]+)\)', J)
+wrong = sorted({x for x in rel if re.search(r'\{(?:th|hh):' + re.escape(x) + r'\b', J)})
+chk(not wrong, f'R3 a «rel» face over an amount applied as th / hh: {wrong}')
+chk('spGot("th"' in body('relDo') and 'affGot(' in body('relDo'), 'R4 relDo returns the preview, not the landed change')
+chk('spGot(a.k' in body('q72Rel') and 'affGot(' in body('q72Rel'), 'R4 q72Rel returns the preview, not the landed change')
+print('\n## RV-D-47 family rules\n' + ('all hold' if not bad else '\n'.join('FAIL ' + x for x in bad)))
 if unk:
-    print('UNCLASSIFIED:', unk); sys.exit(1)
+    print('UNCLASSIFIED:', unk)
+if unk or bad:
+    sys.exit(1)

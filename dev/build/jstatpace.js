@@ -50,10 +50,12 @@ var SP_TM=null;
 function spTi(p,k,n){if(!n||!p||typeof dhTi!=="function")return n;return dhTi(p,k,n,SP_TM?1:0)}
 function spAt(m,f){const o=SP_TM;SP_TM=m;try{return f()}finally{SP_TM=o}}
 function spRg(f){const a=spAt(0,f),b=spAt(1,f);return a<=b?[a,b]:[b,a]}
-function spHas(p,k){try{if(!p||typeof p!=="object"||typeof dhTiR!=="function")return false;const a=dhTiR(p,k,1000),b=dhTiR(p,k,-1000);return a[0]!==1000||a[1]!==1000||b[0]!==-1000||b[1]!==-1000}catch(e){return false}}
+function spHas(p,k){try{if(!p||typeof p!=="object"||typeof dhTiR!=="function")return false;if(k==="hh"&&p===S&&spHhHau())return true;const a=dhTiR(p,k,1000),b=dhTiR(p,k,-1000);return a[0]!==1000||a[1]!==1000||b[0]!==-1000||b[1]!==-1000}catch(e){return false}}
 /* the share of p's liking for y: affAdd(x, y = the wearer) — x a consort or her (jdh hauX) */
+function spHhHau(){try{if(typeof hhLive!=="function"||!hhLive(S)||typeof queenP!=="function")return false;const q=queenP();return !!q&&q!==S&&spHauHas(q,S)}catch(e){return false}}/* RV-D-47 1: hhSee runs affPreview(queen, her) = her «hau» share */
 function spHauHas(x,y){try{return typeof dhHauTi==="function"&&!!x&&!!y&&dhHauTi(x,y,1000,0)!==1000}catch(e){return false}}
 /* a number printed with the share range: pr = the printer of one number (balSg / affTxt); f() = the whole number at the current SP_TM */
+function spShift(pr,d,a,b){return a===b?pr(d):rgSay(Math.min(d,d+b-a),Math.max(d,d+b-a))}/* RV-D-47 2: d landed at the low end a in a sandbox; b = the high end */
 function spSay(f,on,pr){if(!on)return pr(f());const [a,b]=spRg(f);return a===b?pr(a):rgSay(a,b)}
 /* spSee printed by pr (balSg / affTxt): a range when the share rounds by chance — rel: who's liking for her (her gHau gear / «hau» titles), danh / th / hh: hers */
 function spSeeSay(pr,k,n,who,own,noFold){const on=k==="rel"?!!who&&typeof who==="object"&&who!==S&&spHauHas(who,S):(k==="danh"||k==="th"||k==="hh")&&spHas(S,k);return spSay(()=>spSee(k,n,who,own,noFold),on,pr)}

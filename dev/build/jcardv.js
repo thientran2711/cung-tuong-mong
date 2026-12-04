@@ -216,7 +216,7 @@ const CV={
    p=>{const c=cvBhHouse(p),h=c?tdHead(c):null;return [`cung nữ thành người nhà ${h?cvBhN(c,h):"quan"}: nhà ấy nợ ${cvNm(p)} một ân tình`,h&&p===S?`${cvBhN(c,h)} thiện cảm ${balSg(cvSeeN(S,"af:"+c,cvAfMe(h),cvB().bh.af,0,100))}`:"",cvW(cvSee(p,cvB().bh.win),p)].filter(Boolean).join(", ")},()=>"",
    (p,x)=>cvBhWin(p,x),()=>"",p=>`mất cung nữ ${p===S&&S.maid?S.maid.name:"thân cận"}, Nội vụ phủ đưa người mới`]],npc:()=>0},
  dai_yen:{n:"Bày đại yến ngoài lệ",dom:"Sủng",src:p=>cvSt(p,"danh")>=cvG().danh&&cvSt(p,"sung")>=cvG().yenSung?{n:"Hoàng thượng"}:null,tgt:()=>null,
-  T:[["vừa","Bày đại yến",null,()=>({...cvB().yen.c}),()=>cvB().yen.o,p=>{const d=cvW(cvSee(p,{danh:BAL.eff.j71.danhGo_2,sung:BAL.eff.j71.sungGo}),p);const G=cvYenG(p).map(v=>`${cvNm(v)} ${balSg(cvSeeN(v,"rel:"+cvK(p),0,affPreview(v,cvR(p),BAL.eff.j71.go_5),-100,100))}`);
+  T:[["vừa","Bày đại yến",null,()=>({...cvB().yen.c}),()=>cvB().yen.o,p=>{const d=cvW(cvSee(p,{danh:BAL.eff.j71.danhGo_2,sung:BAL.eff.j71.sungGo}),p);const G=cvYenG(p).map(v=>`${cvNm(v)} ${(()=>{const [a,b]=spRg(()=>affPreview(v,cvR(p),BAL.eff.j71.go_5));return spShift(balSg,cvSeeN(v,"rel:"+cvK(p),0,a,-100,100),a,b)})()}`);
     return [d,G.length?`khách quý thiện cảm: ${G.join(", ")}`:""].filter(Boolean).join(", ")||"yến đã bày"},p=>`món hỏng, khách chê: ${cvLn([[p,cvSee(p,{danh:BAL.eff.j71.danhGo_3})]])||"mất mặt"}`,
    p=>{const d=cvFx(p,{danh:BAL.eff.j71.danhGo_2,sung:BAL.eff.j71.sungGo});const GV=cvYenG(p);const G=GV.map(v=>[v,cvDlt(v,"rel:"+cvK(p),()=>aff(v,p),()=>relAdd(p,v,BAL.eff.j71.go_5))]);
     return `Đại yến của ${cvNm(p)} được khen, Hoàng thượng ghé qua: ${cvW(d,p)||"vui vẻ"}${G.length?`; khách quý thiện cảm: ${G.map(([v,n])=>`${v===S?"ngươi":v.name} ${balSg(n)}`).join(", ")}`:""}.`},

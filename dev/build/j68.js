@@ -42,15 +42,15 @@ function A6(kind,id){try{
    real change — Thái hậu = apply({th}) (mood + pace, spSee), a consort's fall = relAdd → affAdd(her, me) (daily ghét cap, affPreview) — so a cap that
    takes 0 today shows nothing instead of a number the tap never takes. Direct writes (servant, kid, man, doctor, eunuch) land as written. */
 function relSee(a,n){try{if(!a||!n)return n;if(a.k==="th")return typeof spSee==="function"?Math.round(spSee("th",n)):n;if(a.k==="rv"&&n<0&&a.o&&typeof affPreview==="function")return affPreview(a.o,S,n);if(a.k==="man")return Math.round(n/2)/* relDo: af += n/2 */;return n}catch(e){return n}}
-function relTok(a,n,raw){if(!a||!n)return"";if(!raw){n=relSee(a,n);if(!n)return""}const nm=a.k==="th"?"Thái hậu với ngươi":a.k==="emp"?"Sủng":a.n;
- if(a.k==="rv")return n>0?G6(`${nm} ${pvQuy(a.o,n,"thiện cảm")}`):R6(`${nm} thiện cảm ${n}`);
- if(a.k==="sv"||a.k==="maid")return (n>0?G6:R6)(`Thiện cảm ${nm} ${n>0?"+":""}${n}`);
- if(a.k==="kid")return (n>0?G6:R6)(`${nm} quyến luyến ${n>0?"+":""}${n}`);
- if(a.k==="man")return (n>0?G6:R6)(`${nm} cảm kích ${n>0?"+":""}${n}`);
- if(a.k==="th")return (n>0?G6:R6)(`Thái hậu với ngươi ${n>0?"+":""}${n}`);
- if(a.k==="emp")return (n>0?G6:R6)(`Sủng ${n>0?"+":""}${n}`);
- if(a.k==="doc"||a.k==="eun")return (n>0?G6:R6)(`${nm} ${n>0?"nể ngươi":"mếch lòng"} ${n>0?"+":""}${n}`);return""}
-function relDo(a,n){if(!a||!n)return 0;const d=relSee(a,n);try{
+function relTok(a,n,raw){if(!a||!n)return"";let R="";if(!raw){const [x,y]=typeof spRg==="function"?spRg(()=>relSee(a,n)):[relSee(a,n),relSee(a,n)];if(!x&&!y)return"";n=y>0?y:x;if(x!==y)R=rgSay(x,y)}/* RV-D-47 2: a share that rounds by chance → both ends */const N=R||`${n>0?"+":""}${n}`;const nm=a.k==="th"?"Thái hậu với ngươi":a.k==="emp"?"Sủng":a.n;
+ if(a.k==="rv")return n>0?G6(`${nm} ${pvQuy(a.o,n,"thiện cảm")}`):R6(`${nm} thiện cảm ${N}`);
+ if(a.k==="sv"||a.k==="maid")return (n>0?G6:R6)(`Thiện cảm ${nm} ${N}`);
+ if(a.k==="kid")return (n>0?G6:R6)(`${nm} quyến luyến ${N}`);
+ if(a.k==="man")return (n>0?G6:R6)(`${nm} cảm kích ${N}`);
+ if(a.k==="th")return (n>0?G6:R6)(`Thái hậu với ngươi ${N}`);
+ if(a.k==="emp")return (n>0?G6:R6)(`Sủng ${N}`);
+ if(a.k==="doc"||a.k==="eun")return (n>0?G6:R6)(`${nm} ${n>0?"nể ngươi":"mếch lòng"} ${N}`);return""}
+function relDo(a,n){if(!a||!n)return 0;if(a.k==="th"&&typeof spGot==="function")return spGot("th",()=>apply({th:n}));if(a.k==="rv"&&a.o&&typeof affGot==="function")return affGot(a.o,S,()=>relAdd(S,a.o,n));/* RV-D-47 4: measured, never the preview */const d=relSee(a,n);try{
  if(a.k==="rv")relAdd(S,a.o,n);else if(a.k==="sv"||a.k==="maid")a.o.loyal=cl((a.o.loyal||0)+n,0,100);else if(a.k==="kid")a.o.fond=cl((a.o.fond||0)+n,0,100);
  else if(a.k==="man")a.o.af=(a.o.af||0)+d;else if(a.k==="th")apply({th:n});else if(a.k==="emp")apply({sung:n});else if((a.k==="doc"||a.k==="eun")&&a.o){a.o.af=a.o.af||{};if(typeof a.o.af==="object")a.o.af.me=(a.o.af.me||0)+n}}catch(x){}return d}
 function fx6(o){return Object.entries(o||{}).filter(([k,v])=>v&&(NAMES[k]||k==="an")).map(([k,v])=>{const n=k==="an"?"Ân tình":NAMES[k];const vv=k==="sung"?sg(v):v;return (vv>0?G6:R6)(k==="sung"?sgStat(v,n)/* SG-CARD marker */:statTxt(k,vv,n))})}
