@@ -1444,3 +1444,4 @@ FOREMAN E2 ROOT child 8 session_01DgYSWmUCdHHLgzEs27Ny9Y | depth 8 | UP 05:49Z 0
 - D-RESULT-MEASURE-3 | session_01964izEDLTceg5Sqh3JzMUZ | review/d-result-measure r4 finish | FOREMAN D ROOT 5 | 04/12 18:53Z
 - RV-D-49 | session_01964izFjtXFvDzQkjadQ27p | review/d-result-measure r4 review | FOREMAN D ROOT 5 | 04/12 18:55Z
 - (04/12 21:55Z) CLAIM E2: FOREMAN E2 = session_01DgYSWptm5EG6wn6Kc15aZK (ROOT, depth 0) | RUNNING. c8 session_01DgYSWmUCdHHLgzEs27Ny9Y stops. Seats: LE-4 (idle). Owns F lane (save-shape, onecore-7).
+- (04/12 21:52Z) CLAIM E2: LE-5 session_01DgYSWp5WTjA5gCvGYdCJXQ (opus, FOREMAN E2 ROOT) | RUNNING | land F-SAVE-SHAPE e89451ee alone on LIVE 86965ec8 → review/le5-save-shape-869.
