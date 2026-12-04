@@ -644,10 +644,10 @@ function eaNpcWeek(){if(!eaHost())return;const N=E().npc;try{eaMinFeel()}catch(e
   if(!eaActsJfeel()&&eaBarOk(p,g,E().npc.bar.out)){const ch=N.outCh*(E().out.t[T.k]||1);if(roll(ch)){const P=eaPick(p,g);if(P){const o=eaDo(p,P.r);if(o){cnt(EA_N.npcOut,kd+":"+P.r.k);cnt(EA_N.npcOutT,T.k);eaSay(p,o.h,o.target===S)}}}}
   else if(!eaBarOk(p,g,E().npc.bar.out)&&eaBarOk(p,g,N.bar.act)&&ag2Ch(p,N.actCh*(window.agOn&&agOn()?Math.min(BAL.ag.emo2.max,eaBarAbs(p)/N.bar.act):1))){/* AG-ALL-2: the stronger her feeling, the likelier she acts on it (her own inclination, BAL.ag.emo2) *//* the same emotion acts as hers, chosen to calm down: vent + the act's own price */
    const C=E().card,cg=g==="ghen"?"buon":g;
-   if(kd==="c"){const L=Object.keys(C).filter(k=>C[k].g===cg&&!(C[k].bac&&(p.bac||0)<C[k].bac));if(!L.length)continue;/* G3: the way to calm down she can afford that eases her most, near-best */const k=npwPick(L,x=>1+(C[x].emo||Math.abs(C[x].mood||0)),{all:true}),c=C[k];const o={};if(c.bac)o.bac=-c.bac;if(c.suc)o.suc=-c.suc;if(c.danh)o.danh=-c.danh;if(c.tai)o.tai=c.tai;if(c.duc)o.duc=c.duc;ap(p,o);
-    let m=null;if(c.loy){const ml=maidOf(p);if(ml.length){m=eaVictim(ml);loyAdd(m,-c.loy)}}if(c.oan)for(const x of liveC())if(x!==p)oanAdd(x,p,c.oan);
+   if(kd==="c"){const L=Object.keys(C).filter(k=>C[k].g===cg&&!(C[k].bac&&(p.bac||0)<C[k].bac));if(!L.length)continue;/* G3: the way to calm down she can afford that eases her most, near-best */const k=npwPick(L,x=>1+(C[x].emo||Math.abs(C[x].mood||0)),{all:true}),c=C[k];const o={};if(c.bac)o.bac=-c.bac;if(c.suc)o.suc=-c.suc;if(c.danh)o.danh=-c.danh;if(c.tai)o.tai=c.tai;if(c.duc)o.duc=c.duc;const gO=spGot(o,null,p);/* D-RESULT-MEASURE-2: ap(p,o) as before, landed */
+    let m=null,gM=0;if(c.loy){const ml=maidOf(p);if(ml.length){m=eaVictim(ml);gM=spGot("loyal",()=>loyAdd(m,-c.loy),m)}}if(c.oan)for(const x of liveC())if(x!==p)oanAdd(x,p,c.oan);
     ventNpc(p,c.emo||Math.abs(c.mood));cnt(EA_N.npcAct,kd+":"+k);const nmA={dapdo:"Đập đồ",mang:"Mắng cung nữ",khoc:"Khóc thầm",thu:"Viết thư nhà",dan:"Đàn hát tự thưởng",huong:"Thắp hương cầu an"}[k];
-    const cost=Object.keys(o).map(x=>EA_LB[x]?eaN(p,EA_LB[x],o[x]):"").concat(m?[`thiện cảm ${m.name} −${c.loy}`]:[]);
+    const cost=Object.keys(o).map(x=>EA_LB[x]?eaN(p,EA_LB[x],gO[x]):"").concat(m?[`thiện cảm ${m.name} ${affTxt(gM)}`]:[]);
     eaSay(p,eaL(`${Nm(p)} ${lc1(nmA)} cho nguôi lòng`,cost))}
    else{const nmA=(EA_NACT[kd]||{})[g];if(!nmA)continue;const o=eaDo(p,{k:"act",g,n:nmA});cnt(EA_N.npcAct,kd+":act");if(o)eaSay(p,o.h)}}}}
 /* men sent home stay off the map (j22 S.menW); the Emperor who vents / drinks alone turns fewer tablets that tuần (j8 flip: no tablet turned, as j55 does when the realm is in trouble) */

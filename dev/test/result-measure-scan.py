@@ -6,6 +6,7 @@ measured change (jstatpace spGot / spGotSay, sgStat / sgOf after the tap). FAIL 
   IDRES   a stat piece printing an amount held in a name (A[0], E.x) within 400 chars after apply / ap67 / apx, no spGot between.
   LOCRES  (R2) a lowercase local amount (-${sk}, -${d}) printed within 400 chars after a write (apply / ap / stfAp / relAdd / loyAdd / .loyal= …), no measure between.
   FXRES   (R2) a go() line printing the local amount of its own option fx ({danh:-sk}): the runner (j3 chooseM / jptime / jsummon) applied it; read spFxGot.
+  PREVRES (R2) a result piece printed through the pre-tap preview reader spSee / spSeeSay (the paced guess), not the landed change.
   CATRES  (R2) a stat label concatenated to a raw amount: "Sủng +"+x.
   R2 labels: Sủng | Danh | Đức | Tâm cơ | Sắc | Tài | Sức | Thái hậu | Hoàng hậu | thiện cảm | Thân | thù | Mẫu tử | lòng cung nhân, with up to 3 qualifier
           words («Tài con», «Thái hậu thiện cảm», «Danh nàng»); a compound amount (-${T.a+T.b}) is RAW; add(`…`) is a result opener.
@@ -80,7 +81,8 @@ for f in sorted(glob.glob(os.path.join(D, 'j*.js'))):
             e = close(ln, m.end())
             if m.group(0).endswith('balSg('): e = e[:-1] if e.endswith(')') else e
             if MEAS.search(e) or NAMEISH.search(e): continue
-            if RAW.search(e): verdict = 'RAWRES'
+            if re.search(r'\bspSee', e) and not RAW.search(e.replace('BAL.', '')): verdict = 'PREVRES'  # R2: a pre-tap preview reader (spSee / spSeeSay) printed as the result
+            elif RAW.search(e): verdict = 'RAWRES'
             elif LOC.match(e):
                 pre = ln[max(0, m.start() - 400):m.start()]; wm = list(WRITE.finditer(pre))
                 if wm and not MEAS.search(pre[wm[-1].start():]): verdict = 'LOCRES'
