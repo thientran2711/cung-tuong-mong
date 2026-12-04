@@ -33,6 +33,7 @@ function qnFid(q){if(q.fk)return q.fk;const U=figUsed();const used=new Set(U);(r
  let fr=Object.keys(KCIX).filter(k=>!used.has(k));
  if(!fr.length&&typeof FIGIX!=="undefined"&&FIGIX.consort)fr=Object.keys(FIGIX.consort).filter(k=>!used.has(k)).map(k=>"x:"+k);
  if(!fr.length)return null;q.fk=pick(fr);U.push(q.fk.replace(/^x:/,""));return q.fk}
+{const f0=qnFid;qnFid=function(){return typeof frngCall==="function"?frngCall("qnFid",this,arguments,f0):f0.apply(this,arguments)}}/* B-SEED3-TQ-DRIFT: a face pick (gated on the figure lists) draws from the face stream (jfacerng), never the world's */
 function qnFace(q){if(q&&!htKn(q))return Object.assign(SIL("f"),{rw:"Người lạ"});let src="";
  try{const k=qnFid(q);if(k&&k.startsWith("x:")){const L=FIGIX.consort[k.slice(2)];const f=L&&figBest(L,0,q.age||BAL.ageMin);if(f)src=figPath(f.por||f.file)}else if(k&&KCIX[k]){const f=figBest(KCIX[k],null,q.age||BAL.ageMin);if(f)src=figPath(f.por||f.file)}}catch(e){}
  return{rk:"",rw:"Quý nữ",src,hue:0,ini:String(q.name).split(" ").pop()[0],col:"#b0607a"}}

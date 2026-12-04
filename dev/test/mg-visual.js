@@ -21,11 +21,11 @@ let bad=0;const ok=(c,m,x)=>{if(!c)bad++;console.log((c?'ok  ':'FAIL')+' '+m+(x!
   const r=await p.evaluate(async(k)=>{const sleep=t=>new Promise(r=>setTimeout(r,t));const out={txt:[],dom:[]};
    try{kg82Close()}catch(e){}Q.length=0;const md=document.getElementById('modal');if(md)md.hidden=true;
    const P=CanvasRenderingContext2D.prototype,f0=P.fillText,s0=P.strokeText;let on=false;
-   P.fillText=function(t,...a){if(on)out.txt.push(String(t));return f0.call(this,t,...a)};P.strokeText=function(t,...a){if(on)out.txt.push(String(t));return s0.call(this,t,...a)};
+   const kitG=()=>/\bkg82Guide\b/.test(new Error().stack||'')/* K-MG-GUIDE (lib/kit-guide.js rule, OD 21/11 + MG-TAP-A 30/11): the ONE kit guiding line kg82Guide is allowed */;P.fillText=function(t,...a){if(on&&!kitG())out.txt.push(String(t));return f0.call(this,t,...a)};P.strokeText=function(t,...a){if(on&&!kitG())out.txt.push(String(t));return s0.call(this,t,...a)};
    try{playArt({art:k,title:'t',onDone(){}})}catch(e){out.err=String(e.message||e);P.fillText=f0;P.strokeText=s0;return out}
    await sleep(900);const box=kg82Box();const go=box&&box.querySelector('.kgr-go');if(go)go.click();
    await sleep(600);on=true;await sleep(3500);on=false;P.fillText=f0;P.strokeText=s0;
-   const bx=kg82Box();if(bx){const w=document.createTreeWalker(bx,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.textContent.trim();if(t&&!n.parentElement.closest('.kgr'))out.dom.push(t)}}
+   const bx=kg82Box();if(bx){const w=document.createTreeWalker(bx,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.textContent.trim();if(t&&!n.parentElement.closest('.kgr')&&!n.parentElement.closest('[data-kgkeep="1"]')/* OD 21/11 ~00:50Z mg-5s-clear: a button the engine marks data-kgkeep=1 KEEPS its short word («Quạt lửa») */)out.dom.push(t)}}
    out.phase=KG82.phase;try{kg82Close()}catch(e){}return out},k);
   const word=s=>/[A-Za-zÀ-ỹ]{2,}/.test(s);const w=[...new Set(r.txt.concat(r.dom).filter(word))];T[k]=w;
   if(k==='banh')ok(!r.err&&w.length===0,'play of banh (Nấu ăn) shows no word',w.slice(0,8));else console.log('info '+k+' words in play: '+w.length)}

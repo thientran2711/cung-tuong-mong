@@ -19,10 +19,18 @@ await ctx.addInitScript(()=>{window.COOP_URL='http://127.0.0.1:9';});
 const p=await ctx.newPage();p.setDefaultTimeout(240000);const errs=[];p.on('pageerror',e=>errs.push(e.message));if(process.env.DBGID){p.on('console',m=>{if(m.text().startsWith('DBG'))console.log(m.text().slice(0,600))});await ctx.addInitScript(([id,k])=>{window.__DBG={id,k}},[process.env.DBGID,process.env.DBGK])}
 await p.goto(BASE+'index.html',{waitUntil:'domcontentloaded'});
 await p.waitForFunction(()=>typeof start==='function'&&typeof endTurn==='function'&&window.COOPW&&window.COOP_ONE);
+/* B-SEED3-TQ-DRIFT (B-COOP-N14-2): the seeded run must start from the SAME page state on any CPU. The figure lists arrive by fetch after boot (j39 FIGS,
+   jfigx FIGXR, jkcg KCHY): f88Draw (an NPC consort's face, jf88) draws from the seeded stream only once FIGS is loaded — on a loaded box the run began before
+   the lists came, skipped those draws, and every later roll shifted (seed 3: the Tổng quản died on some runs only). Wait for the lists and a quiet network. */
+await p.waitForFunction(()=>typeof FIGS!=='undefined'&&FIGS.length>0&&(typeof figxLoad==='undefined'||figxLoad.ok),null,{timeout:120000}).catch(()=>{});
+await p.waitForLoadState('networkidle',{timeout:60000}).catch(()=>{});
 const WEEKS=+process.env.W||8,RUNS=+process.env.RUNS||8,SEED=+process.env.SEED||7;
 const out=await p.evaluate(([WEEKS,RUNS,SEED])=>{
  let seed=SEED;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};const nat=Math.random;
  const solo=worldOn();Math.random=rnd;/* one seeded run (env SEED): a failure can be replayed */
+ /* B-SEED3-TQ-DRIFT: the story rolls outside a rolled life (j67 rnd67: her road → her start arts → her deck) draw crypto by design; a replayable
+    run needs them seeded too: crypto.getRandomValues reads its own seeded stream here (never the world's rnd) */
+ {let cs=(SEED*2654435761)>>>0;const cg=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=a=>{if(!a||!a.length)return cg(a);for(let i=0;i<a.length;i++){cs=(Math.imul(cs,1664525)+1013904223)>>>0;a[i]=a.BYTES_PER_ELEMENT===1?cs>>>24:a.BYTES_PER_ELEMENT===2?cs>>>16:cs}return a}}
  /* coop-one-world-flake 22/11: the NPC agents (jagent agSlice / jagday agLzRun) decide in 3 ms wall-clock slices (BAL.ag.perf.slice) and leave the
     rest for a setTimeout(0) frame this one sync evaluate never yields: on a loaded CPU fewer NPCs decide, the seeded stream shifts, the run is
     not replayable. window.__agAll (the game's own switch, as the jagent tests use) runs every slice at once: same run on any CPU */
@@ -72,7 +80,11 @@ const out=await p.evaluate(([WEEKS,RUNS,SEED])=>{
    keys skipped by PID), and the empty-map leaf of these five maps is not a value (its keys, when any, are compared one by one). */
 const OWN=/^\.R\[#\d+\]\.(rl|ro|gp|ep|evm)$/;const DATE=/^\.S\.(year|month|tuan|turn|cnews)\b/;
 function flat(o,pre,acc){if(o&&typeof o==='object'){if(Array.isArray(o)&&o.length&&o.every(e=>e&&typeof e==='object'&&e.id!=null)){for(const e of o)flat(e,pre+'[#'+e.id+']',acc);return acc}
- const ks=Object.keys(o);if(!ks.length)acc[pre]=Array.isArray(o)?'[]':'{}';for(const k of ks)flat(o[k],pre+'.'+k,acc);return acc}acc[pre]=JSON.stringify(o);return acc}
+ /* B-COOP-N14-2 (quickcheck 50 flake «merge differs», S.court.tq, 2/20 under load): a map keyed by people holds the viewer's own key ("me" → 901 on the
+    host, 902 on the guest: PID, skipped); when the host's Tổng quản died that week (jmort kill: a NEW officer, af = {}) the merge kept the guest's relabelled
+    902 copy of the SAME "me" entry → af {902:n} vs the host's {} = one '{}' leaf, while every PID leaf is skipped. In a real room both seats map "me" to the
+    same pids and the merge gives {} (rule eq(b, base) → a). So the empty-map leaf counts only the NON-viewer keys: a map with only PID keys is '{}' too. */
+ const ks=Object.keys(o);if(!ks.filter(k=>!/^90[12]$/.test(k)).length)acc[pre]=Array.isArray(o)?'[]':'{}';for(const k of ks)flat(o[k],pre+'.'+k,acc);return acc}acc[pre]=JSON.stringify(o);return acc}
 const fl=W=>flat({S:W.S,R:W.R},'',{});
 /* per-viewer keys: her rows and any "me" key / value mapped to a pid (jcoopworld mapMe) differ by seat in this one-page probe */
 const PID=/\.90[12](\.|$)/;
@@ -81,6 +93,7 @@ const top=k=>{let m=k.match(/^\.R\[#\d+\]\.([^.\[]+)/);if(m)return 'R.'+m[1];m=k
 /* self-check of the compare (coop-one-world-flake): an empty own map that fills with HER row is no world change; an NPC key in it is */
 {const d=(a,b)=>{const x=fl({S:{},R:[{id:5,evm:a}]}),y=fl({S:{},R:[{id:5,evm:b}]});return [...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>!skip(k)&&x[k]!==y[k])};
  const own=d({},{902:2}),npc=d({},{41:1}),gone=d({902:1},{});
+ {/* B-COOP-N14-2: a people-keyed world map with only the viewer's key equals an empty one; an NPC key still counts */const f=(a,b)=>{const x=fl({S:{c:{af:a}},R:[]}),y=fl({S:{c:{af:b}},R:[]});return [...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>!skip(k)&&x[k]!==y[k])};const pv=f({},{902:-4}),nk=f({},{8:1});if(pv.length||nk.join()!=='.S.c.af,.S.c.af.8'){console.log('FAIL: compare self-check (pid map)',JSON.stringify({pv,nk}));process.exit(1)}}
  if(own.length||gone.length||npc.join()!=='.R[#5].evm.41'){console.log('FAIL: compare self-check',JSON.stringify({own,npc,gone}));process.exit(1)}}
 const raw={},netBad={},mergeBad={};let actOk=0,actN=0,errN=0;
 for(const r of out.res){if(r.H.err||r.G.err){errN++;console.log('ERR',r.H.err||r.G.err)}

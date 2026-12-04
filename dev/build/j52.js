@@ -39,7 +39,9 @@ function nlFaces(d){const H=nlHolders();let ch=false;const F=d.faces=d.faces||{h
  for(const k of ["fseen","fidUsed","usedFaces","thF"]){if(F[k]!==undefined)S[k]=Array.isArray(F[k])?F[k].slice():F[k];else if(S[k]!==undefined){F[k]=Array.isArray(S[k])?S[k].slice():S[k];ch=true}}
  if(ch&&NLP&&NLP.seed===d.seed)store.set(NL_KEY,d)}
 const _start52=start;
-function nlRun(d){const mr=Math.random;NLR={face:nlRng((d.seed^0x5bd1e995)>>>0)};Math.random=nlRng(d.seed);rid=0;try{if(typeof sidN!=="undefined")sidN=0}catch(e){}
+/* NLR.story (B-SEED3-TQ-DRIFT): the story rolls (j67 rnd67: her road, chapter shapes, f14Shift) draw crypto outside a rolled life; inside one they
+   draw this seeded stream, so the same seed builds the same road / arts on every seat and every replay (co-op core(), reload) */
+function nlRun(d){const mr=Math.random;NLR={face:nlRng((d.seed^0x5bd1e995)>>>0),story:nlRng((d.seed^0x2545f491)>>>0)};Math.random=nlRng(d.seed);rid=0;try{if(typeof sidN!=="undefined")sidN=0}catch(e){}
  try{_start52()}finally{Math.random=mr;NLR=null}}
 function nlFigsReady(){try{return typeof FIGSIG==="undefined"||FIGSIG!==""||!!(window.KCDN&&KCDN.m1fail>0)}catch(e){return true}}  /* review/coop-fig-retry-r2: a FIGURES read that already FAILED does not hold the card (the loader retries in the background, the figures fill in via render()) = as fast as before the retry existed */
 function nlBegin(){const go=()=>{const d=nlGet();NLP={seed:d.seed};nlRun(d);if(d.re)S.nlRe=d.re;nlFaces(d);nlCard()};

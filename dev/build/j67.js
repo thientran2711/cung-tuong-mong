@@ -15,7 +15,7 @@ function arcOpt(x,o){for(const k of ["c","w","l","fx"])if(x[k])o[k]={...x[k]};/*
 function arcBeats(F,B){for(const bk in F){const O=B&&B[bk]&&B[bk].o;if(Array.isArray(O))F[bk].forEach((x,i)=>{if(x&&O[i])arcOpt(x,O[i])})}}
 function arcFx(id,def){const F=BAL.arc.fx[id];if(!F)return def;const{E,...B}=F;arcBeats(B,def.B);if(E)for(const ek in E)if(def.E&&def.E[ek])arcOpt(E[ek],def.E[ek]);return def}
 function arcGb(){arcBeats(BAL.arc.gb,GB67)}
-function rnd67(){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}catch(e){return Math.random()}}
+function rnd67(){if(typeof NLR!=="undefined"&&NLR&&NLR.story)return NLR.story()/* a rolled life (j52 nlRun): its own seeded story stream */;try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}catch(e){return Math.random()}}
 function rI67(n){return Math.floor(rnd67()*n)}
 function pk67(a){return a[rI67(a.length)]}
 function sh67(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rI67(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}

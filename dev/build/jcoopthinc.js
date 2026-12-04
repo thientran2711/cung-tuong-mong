@@ -60,9 +60,14 @@ function lp(raw,root,path){if(!plain(raw)||raw[LENS])return raw;let p=PXM.get(ra
    if(me.root==="R"&&me.path.length===0){if(v.coop)return v;return lp(v,v.id,[])}   /* the list: each NPC is its own root; the friend entry is not the world */
    if(personal(me,k))return v;
    return lp(v,me.root,me.path.concat([k]))},
-  set(t,k,v){v=unl(v);/* the raw world holds raw objects; reads wrap them again */
+  set(t,k,v,rc){/* T11 (law 6b + 11): a write through a prototype child of the lens (a face stand-in, a gift view…) lands on the CHILD, never on
+   the backing row: ordinary [[Set]] on the row's current value with the child as receiver (own data key on the child, a setter runs with this=child) */
+   if(rc!==p)return Reflect.set(cur(t),k,v,rc);
+   v=unl(v);/* the raw world holds raw objects; reads wrap them again */
    if(sync()||personal(me,k)){/* the sync layer (host's world in) or her own part: lands as written */const o=cur(t);o[k]=v;if(o!==t&&!FR.length)t[k]=v;return true}
    const o=cow(t);o[k]=v;C.stat.ops++;return true},
+  /* deleteProperty / defineProperty take no receiver: a child's delete / defineProperty works on the child's own keys and never reaches
+     these traps (spec: ordinary [[Delete]] / [[DefineOwnProperty]]); only the lens itself (receiver = p) comes here (T11 test) */
   deleteProperty(t,k){if(sync()||personal(me,k)){delete cur(t)[k];return true}const o=cow(t);delete o[k];return true},
   defineProperty(t,k,d){if(sync()||personal(me,k))return Reflect.defineProperty(cur(t),k,d);const o=cow(t);return Reflect.defineProperty(o,k,d)},
   has(t,k){if(k===LENS||k===RAW)return true;return k in cur(t)},
@@ -79,7 +84,8 @@ let WB=null;   /* raw values of the world keys (the host's, in her perspective, 
 function lensW(fresh){if(!gOn()||!S)return;const s=S;if(fresh||!WB)WB={};
  for(const k of X.W_KEYS){const d=Object.getOwnPropertyDescriptor(s,k);if(d&&d.get&&d.get.__lens)continue;if(d)WB[k]=s[k];/* a key her S lacks gets the accessor too: a world key her loop creates (monthTick S.storms) lands in the frame, never on her S */
   const key=k;const g=function(){const F=topW(key);const v=F?F.v:WB[key];return plain(v)?lp(v,"W."+key,[]):v};g.__lens=1;
-  const st=function(v){v=unl(v);if(sync()){WB[key]=v;return}let F=FR[FR.length-1];if(!F)F=open("act",true);F.w[key]={v};F.roots.add("W."+key);C.stat.ops++};st.__lens=1;
+  const st=function(v){if(this!==s&&this!=null&&typeof this==="object"){/* T11 sibling: a prototype child of her S keeps its own key */
+   Object.defineProperty(this,key,{value:v,writable:true,enumerable:true,configurable:true});return}v=unl(v);if(sync()){WB[key]=v;return}let F=FR[FR.length-1];if(!F)F=open("act",true);F.w[key]={v};F.roots.add("W."+key);C.stat.ops++};st.__lens=1;
   Object.defineProperty(s,k,{get:g,set:st,enumerable:true,configurable:true})}}
 function topW(k){for(let i=FR.length-1;i>=0;i--)if(k in FR[i].w)return FR[i].w[k];return null}
 CW.lensW=()=>lensW(true);
