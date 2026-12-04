@@ -84,3 +84,36 @@ Re-run on my r2 build (base 010be7e2):
 Non-blocking note: pmLadMonth (jpma:274) measures each place with spGot, which rounds. Near the cap, paced Danh lands in fractions, so each piece reads «không đổi» while the month's line adds up to +2 (my probe at Danh 95). One spGot over the whole ladder, or summing before rounding, would make the line exact. This is optional.
 
 Not raw (checked): j76:144 and j80:21 (the Sức sleep gain g is computed as the landed amount); jpregroads:42 and jcycle (a → b pairs); jtoil:282 (Ghen is not a stat line here); jemoact:483 (y's favour, not a stat on the person card); jpq:69 (group clause; the clan members are measured and her piece is measured).
+
+## Round 3 delta: review/d-result-measure 716fe789 — VERDICT: FAIL (4 sites in one form + scan rule)
+PRIORITY #1 CHECK: rv-d-48 «Round 2 delta» R2-1…4 | author «Round 3» (handover be7225cf) | review/* review/d-result-measure 716fe789 | claims D-RESULT-MEASURE-2 session_01964izEoX2JTRumVHsoQZHp.
+
+**R2-1…R2-4 are fixed and verified.**
+- e67pun: runtime at NPC Sủng 0/3/50 prints «không đổi» / −3 / −10, matching what lands.
+- dhHieuGrant: measures the Danh and passes it to the notice (that notice has only this one caller).
+- lostPenalty and srvBeat: spGot, in both the log and the card.
+- Mutation: reverting j67, jdh2 and j42 to a5a85740 makes the scan FAIL 5 (LOCRES ×4, ALIASRES ×1).
+- The 6 extra fixes (jemoact scold/mvui/ovui, j70 scar ×2, jcardv) read correctly.
+
+**Sleep lines (Foreman D asked for a ruling): acceptable as a named residual.**
+- j80.js is not in assemble.py, so it never ships (dead file).
+- j76:144 reads her real Sức before the night (s0) and after sleep (mid), capped at sucCap. Only its built-in +1/+4 rest step is assumed instead of read after e0.
+- Follow-up: read S.suc after e0 so the line is exact.
+
+Re-run on my r3 build (base 010be7e2):
+- author A/B (5 × 240): byte-same, RNG equal.
+- own A/B (5 × 120): all rounds equal.
+- face-pace-3, -4 and -5, relshow-rt and tell-face: all PASS.
+- Fold 755x1000 and iPad 1180x820: 0 page errors, no sideways scroll.
+- scan: FAIL 0.
+- **Author probe (seeds 1-3 × 120): 376 pieces, mismatch 1 → FAIL.** The author reported «237 pieces, 0 mismatch»; their run must have used other seeds or rounds. The failing piece is in seed 1: «… Mạnh Thư Dao nắm # chứng cứ của Yến Tử Đàn; Danh Yến Tử Đàn #.» That is R3-1 below.
+
+**Still raw: one form the scan cannot see.** The pattern is label + person's name + amount, «<Stat> ${name} ${amount}», where the amount is not measured:
+- R3-1 **j85.js:201, the caught() wrapper** (every caught road, her and NPCs): `ap(a,{danh:caughtDanh})` / `apply(...)`, then «; Danh ${a===S?"ngươi":a.name} ${balSg(BAL.eff.j85.caughtDanh)}». Runtime: the author's own probe fails on it.
+- R3-2 **j8.js:190 «Tung tin đồn»** (NPC target): `ap(t,{danh:rumorDanh})`, then «Danh ${NM(t)} ${balSg(BAL.eff.j8.rumorDanh)}».
+- R3-3 **jface.js:222, slap with Thái hậu's rebuke** (her or NPC): `ap(a,{danh:B.thauDanh})`, then «(Danh ${a===S?"ngươi":NM(a)} ${B.thauDanh})». The raw number also has no sign handling.
+- R3-4 **j67.js:1651, choosing a teacher (child Tài)**: `k.tal=cl(k.tal+talGo,0,100)`, then «Tài ${k.name} ${balSg(BAL.eff.j67.talGo)}». It clamps at 100 (the same family as F4 «Tài con»).
+- **Scan rule:** allow a person-name expression (`${…name…}`, `${NM(…)}`, `${a===S?…}`) between the label and the amount in LAB, RAW, LOCRES and ALIASRES. R3-1…4 must show up as FAIL before the fix.
+- Checked, not raw: j7:69, j70:511 and jhouse:35 are faces. j29:117 and j8:192 already use affTxt. j8:223 prints a measured dd. jpoison:59 and jpq:58 show a status value.
+
+Non-blocking, as before: pmLadMonth rounds per piece. My probe's j55 tdSoMonth and jecon (direct go() with no runner) rows are artefacts of my harness: wrong NPC attribution, and no runner fx.
