@@ -28,7 +28,11 @@ function bribeServ(a,s){const o=ownerOf(s);const cost=nv(s,"bribeCost");if(!o||o
 /* what one sees of a servant: hidden trait until learned; at hire only age, origin and a vague impression */
 const ORIGINS_S=["con nhà nông ở Giang Nam","gia đình bao y kỳ tịch","con nhà buôn ở kinh thành","mồ côi, được Nội vụ phủ nuôi","con nhà thợ thêu Tô Châu","quê miền núi phía Bắc"];
 const IMPR={trung:["ít nói, cúi đầu","chăm chỉ, ít cười"],tham:["mắt hay liếc đồ quý","khéo nói, nhanh tay"],nhat:["rụt rè, nói lí nhí","ít nói, cúi đầu"],lanh:["mắt sáng, nhanh nhẹn","khéo nói, nhanh tay"],chuyen:["hay cười, nói nhiều","mắt sáng, nhanh nhẹn"]};
-function servMeta(s){if(!s.org)s.org=pick(ORIGINS_S);if(!s.imp)s.imp=pick(qv(IMPR,s)||["bình thường"]);return s}
+/* B-COOP-N14-5 T5 (coop-e2e «after rejoin: the same world», R#1.staff.#s22.org / .imp on the GUEST only): a servant's origin and look are drawn
+   the first time a screen shows her (strShow) — a random pick, so the two co-op seats drew different words for one world person (law 6b) and
+   the merge then dropped the guest's. Drawn from a fixed hash of who she is (as jtrong / jnet do): the same on both seats, any time. */
+function servMeta(s){const k=s.sid!=null?"s:"+s.sid:"n:"+(s.name||"");const hp=(L,t)=>typeof wdHash==="function"?L[wdHash(k+"|"+t)%L.length]:pick(L);
+ if(!s.org)s.org=hp(ORIGINS_S,"org");if(!s.imp)s.imp=hp(qv(IMPR,s)||["bình thường"],"imp");return s}
 function strShow(s){servMeta(s);const mine=ownerOf(s)===S;const known=s.kn||(!mine&&s.spyFor==="me");return known?netTxt(s):`nết chưa rõ · trông ${s.imp}`}
 function servLearn(s,why){if(!s||s.kn)return;s.kn=1;log(`${why}: biết ${s.name} là người ${netTxt(s)}.`);try{kitKnow({key:"srv:"+(s.sid!=null?s.sid:s.name),text:`${why}: biết ${s.name} là người ${netTxt(s)}.`})}catch(e){}}
 /* the household she starts with: known after the first weeks only by watching; new hires are strangers */
