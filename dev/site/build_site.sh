@@ -20,7 +20,13 @@ python3 $D/site/assets.py
 # empty = local img/ as before). The CDN manifests are precached by URL but not hashed into V (they change without a build).
 IMG_BASE=${CTM_IMG_BASE-$(sed -n 's/^const IMG_BASE="\([^"]*\)";.*/\1/p' $D/build/jcdn.js)}
 if [ -n "$IMG_BASE" ]; then SHELLF=$(cd $R && ls manifest.webmanifest assets.json audio/*.json 2>/dev/null || true)
- IMGJ=$(curl -sSf --retry 4 -H 'Cache-Control: no-cache' "${IMG_BASE}img/_index.json" | python3 -c 'import json,re,sys;[print(sys.argv[1]+k) for k,h,n in json.load(sys.stdin)["files"] if re.fullmatch(r"img/[^/_][^/]*\.json",k)]' "$IMG_BASE")
+ # HARD FAIL (b-build-cdn): a failed/empty/garbled CDN index must stop the build, never silently drop the manifests from sw.js PRE (RV-22 finding)
+ # explicit checks, not set -e (set -e is off when a caller runs this in an if / || / && context)
+ IDXF=$(mktemp); trap 'rm -f "$IDXF"' EXIT
+ curl -sSf --retry 4 -H 'Cache-Control: no-cache' "${IMG_BASE}img/_index.json" -o "$IDXF" || { echo "build_site.sh: FAIL: cannot fetch ${IMG_BASE}img/_index.json (curl exit $?) — refusing to build sw.js without the CDN manifests" >&2; exit 1; }
+ IMGJ=$(python3 -c 'import json,re,sys;[print(sys.argv[1]+k) for k,h,n in json.load(open(sys.argv[2]))["files"] if re.fullmatch(r"img/[^/_][^/]*\.json",k)]' "$IMG_BASE" "$IDXF") || { echo "build_site.sh: FAIL: ${IMG_BASE}img/_index.json is not a valid index" >&2; exit 1; }
+ [ -n "$IMGJ" ] || { echo "build_site.sh: FAIL: ${IMG_BASE}img/_index.json lists no img/*.json manifests — refusing to build sw.js without them" >&2; exit 1; }
+ for f in manifest.webmanifest assets.json; do [ -f "$R/$f" ] || { echo "build_site.sh: FAIL: $f missing from $R" >&2; exit 1; }; done
 else SHELLF=$(cd $R && ls manifest.webmanifest assets.json img/*.json audio/*.json 2>/dev/null || true); IMGJ=""; fi
 V=$(cd $R && cat index.html $SHELLF | sha256sum | cut -c1-12)
 PRE=$(printf '%s\n' index.html $SHELLF $IMGJ | sed 's/.*/"&"/' | paste -sd, | sed 's/^/[/;s/$/]/')
