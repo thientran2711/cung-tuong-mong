@@ -137,7 +137,11 @@ function scan(Rg,w,h,R,m,mode,up){if(w>Rg.right-Rg.left-2*m||h>Rg.bottom-Rg.top)
  const Y=[];for(let y=Rg.top;y+h<=Rg.bottom;y+=2)Y.push(y);if(up)Y.reverse();
  for(const y of Y)for(const x of X)if(!hits(R,x,y,w,h,m))return{x,y};return null}
 /* ---------- the BOX ---------- */
-let boxDirty=1,boxSig="";function boxPaint(){try{const hud=hudEl();let b=$("kntbox");const L=NT.list,U=unread();const live=typeof S!=="undefined"&&S&&!S.dead;
+/* r5 (T12, QC-2b: r4 boxPaint calls 2.8x LIVE, ~2x main-thread ms): ONE paint per change — every paint clears the wish (boxWant) and takes the bar
+   observer's pending records (they are covered by this paint, or are its own writes), so the frame-late re-check and the observer run a paint only
+   when the bar REALLY changed after the last paint */
+let boxWant=0;function boxPaint(){boxWant=0;const r=boxPaint1();try{if(boxMo)boxMo.takeRecords()}catch(e){}return r}
+let boxDirty=1,boxSig="";function boxPaint1(){try{const hud=hudEl();let b=$("kntbox");const L=NT.list,U=unread();const live=typeof S!=="undefined"&&S&&!S.dead;
  if(!hud||!L.length||!live){if(b)b.remove();return null}
  if(getComputedStyle(hud).position==="static")hud.style.position="relative";
  if(!b){b=document.createElement("button");b.type="button";b.id="kntbox";b.className="krailb kglyph kntb";b.innerHTML=`<i class="khap" aria-hidden="true">!</i>`}
@@ -249,7 +253,13 @@ let tbSub=null;function tbHook(){if(tbSub||typeof tinBaoOn!=="function")return;t
  kitNotice({id:"tb:"+it.id,kind:"tin",line:`${w?w+" báo: ":"Có tin: "}${pn}${it.ended?" vừa":""} có chuyện`,text:`${w&&!said?w+" báo: ":""}${ln}`,pic:scenePic(it.place),
   go:it.ended?null:()=>{try{tinBaoSeen(it.id)}catch(e){}goDuDo()},goLabel:"Để ta xem"})}catch(e){}})}
 /* ---------- repaint ---------- */
-const paintR=()=>(window.renderAfter||((k,g)=>g()))("knotice",()=>{tbHook();boxPaint();boxWatch();boxLate()});
+/* r5 (T12, QC-2b: r4 = a paint at render + a frame-late paint after EVERY render + one per observer frame = 2.8x LIVE calls, ~2x ms): a render now asks
+   for ONE paint in the next frame (the same frame-late re-check, so it runs after every later fit of the bar in that task — kitHdFit khd2 / kseal-pad,
+   kitTcFit zoom — and after any word written later; several renders and observer batches before that frame paint once). The box is made / removed /
+   re-attached at once (never missing for a moment); a stale spot does not reach the screen (the frame callback runs before the frame is drawn) — except a stage redraw run from
+   inside a frame callback (jlag2 __rdefer), whose re-check lands one frame later (16 ms; the same as r4's frame-late re-check for that path). */
+const paintR=()=>(window.renderAfter||((k,g)=>g()))("knotice",()=>{tbHook();boxWatch();const h=document.querySelector("header.hud"),b=$("kntbox");
+ const need=!!(h&&NT.list.length&&typeof S!=="undefined"&&S&&!S.dead);if(need!==!!(b&&b.parentNode===h))boxPaint();else{boxWant=1;boxLate()}});
 try{const r1=render;render=function(){const r=r1.apply(this,arguments);try{paintR()}catch(e){}return r};window.render=render}catch(e){}
 /* K-TB-FIT (Foreman B ticket 6, RV-17: Fold «sương sớm» cut by the «!»; law 11 = every top-bar word vs the box): the bar's words are also written AFTER
    render's repaint (kitWxChip weather word, the k3 bar layout, clocks) — the box re-checks its spot whenever ANY word / picture of the bar changes
@@ -257,12 +267,21 @@ try{const r1=render;render=function(){const r=r1.apply(this,arguments);try{paint
 /* r2/r3: a LAYOUT change of the bar (class / hidden; r4: one frame-late re-check after every render (boxLate) instead of every style write or a ResizeObserver — the k3 bar re-flows a word to the next row after render, Fold «trời quang», «mai nở trong tuyết» once the
    web font lands) also re-checks the box; the box's own moves are still ignored */
 let boxMo=null,boxMoEl=null,boxMoF=0;function boxWatch(){try{const h=document.querySelector("header.hud");if(!h||h===boxMoEl)return;if(boxMo)boxMo.disconnect();boxMoEl=h;
- boxMo=new MutationObserver(L=>{const b=$("kntbox");if(!L.some(m=>!(b&&(m.target===b||b.contains(m.target)))&&!(m.type==="childList"&&[...m.addedNodes,...m.removedNodes].every(n=>n===b))))return;
-  boxLate()});boxMo.observe(h,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden"]});
+ boxMo=new MutationObserver(L=>{const b=$("kntbox");
+  /* r5: an attribute counts only when its value really changed since before this batch (the FIRST old value per element + name vs now): kitHdFit's
+     classList.add of a class already there, kitTcFit's zoom "" → same zoom, wrote records with no change and each one re-ran the paint */
+  const A=new Map();let ch=0;for(const m of L){if(b&&(m.target===b||b.contains(m.target)))continue;
+   if(m.type==="childList"){if(![...m.addedNodes,...m.removedNodes].every(n=>n===b)){ch=1;break}continue}
+   let o=A.get(m.target);if(!o)A.set(m.target,o={});if(!(m.attributeName in o))o[m.attributeName]=m.oldValue}
+  if(!ch)for(const [e,o] of A){for(const k in o)if(e.getAttribute(k)!==o[k]){ch=1;break}if(ch)break}
+  if(!ch)return;boxWant=1;boxLate()});boxMo.observe(h,{childList:true,subtree:true,attributes:true,attributeOldValue:true,attributeFilter:["class","hidden","style"]});
+ /* r5: a picture of the bar that arrives later (portrait, seal) re-lays the bar with no DOM change — ask for the same frame-late re-check */
+ h.addEventListener("load",()=>{boxWant=1;boxLate()},true);
 }catch(e){}}
 /* r4 (QC-2b: a ResizeObserver on the bar stormed in ~44 % of runs — 33–41 calls, each a full re-search): no ResizeObserver. A word that re-flows AFTER
    render (the k3 bar lays out late) is caught by ONE frame-late re-check per render, shared with the observer's frame (the layout signature decides) */
-function boxLate(){if(boxMoF)return;boxMoF=requestAnimationFrame(()=>{boxMoF=0;try{boxPaint()}catch(e){}})}
+/* r5: the frame-late re-check paints only when a change was seen after the last paint (boxWant) */
+function boxLate(){if(boxMoF)return;boxMoF=requestAnimationFrame(()=>{boxMoF=0;if(boxWant)try{boxPaint()}catch(e){}})}
 try{document.fonts&&document.fonts.addEventListener("loadingdone",()=>{try{boxDirty=1;boxPaint()}catch(e){}})}catch(e){}/* K-TB-FIT: a web font that lands late (display=swap) widens the bar's words without a DOM change */
 let rt=0;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const b=$("kntbox");if(b)b.__ok=0;boxDirty=1;boxPaint();const c=$("kntchip");if(c)chipPlace(c)},80)});
 const st=document.createElement("style");st.id="kit-notice";st.textContent=`
