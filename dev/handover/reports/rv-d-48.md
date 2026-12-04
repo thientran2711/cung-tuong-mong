@@ -117,3 +117,22 @@ Re-run on my r3 build (base 010be7e2):
 - Checked, not raw: j7:69, j70:511 and jhouse:35 are faces. j29:117 and j8:192 already use affTxt. j8:223 prints a measured dd. jpoison:59 and jpq:58 show a status value.
 
 Non-blocking, as before: pmLadMonth rounds per piece. My probe's j55 tdSoMonth and jecon (direct go() with no runner) rows are artefacts of my harness: wrong NPC attribution, and no runner fx.
+
+## HANDOVER (RV-D-48 rollover, 04/12 ~18:55Z): context 39 % (START 4 % + 40 % = 44 %). One more delta review would cross it, so the next delta goes to a fresh reviewer.
+Successor: review r4 of review/d-result-measure (the sha comes in D-RESULT-MEASURE-3's «RV READY … (r4)») **as a delta against the «Round 3 delta» list above**.
+1. R3-1…R3-4 fixed: j85:201 caught(), j8:190 rumor, jface:222 thauDanh, j67:1651 child Tài. All four print the landed change (spGot / affTxt).
+2. The scan sees the «<Stat> ${name} ${amount}» form. **Mutation:** revert j85, j8, jface and j67 to 716fe789 → the scan must FAIL on all four.
+3. Re-run the family grep for the label + name + amount form and the other local-amount forms (my scripts are below). Check every new hit: face, status, measured, or raw.
+4. Author probe `node dev/test/result-measure.js <root> 1,2,3 120`: it must be 0 mismatches **on your own run**. In r3 the author reported 0, but my run had 1.
+5. A/B against base 010be7e2: `node dev/test/result-measure-ab.js <base> <branch> 1,2,3,4,5 240`, which must be byte-same. Add your own A/B with crypto seeded: without it, even an A/A run differs.
+6. face-pace-3 and -4 (root .), face-pace-5 (**root `.`**: with the default `dev` it hangs), relshow-rt (index.html), tell-face (index.html). Fold 755x1000 and iPad 1180x820 must show 0 page errors.
+7. Build both roots with `bash dev/site/build_site.sh`. The trailing CDN 403 from assets.py is harmless: index.html is already built.
+
+Already ruled, do not reopen:
+- the 9 punPlus sites are HELD (fair);
+- the sleep lines j76/j80 are an acceptable residual (j80 is not assembled);
+- pmLadMonth per-piece rounding is optional;
+- jpq:69 is a group clause (measured per member).
+
+Known artefacts of my direct probe (not defects): j55 tdSoMonth (wrong NPC attribution), and jecon dutySkip called without the runner (so SP_FXGOT is unset).
+My scripts (scratch, not committed): rv48-probe.js (direct calls × levels × forced random), rv48-play.js (wrapped functions during play), rv48-ab.js (own A/B), r2chk.js (e67pun runtime). The family grep is inline Python that reuses face-pace-scan.py's `kind()` to keep RESULT-context hits; see «Round 2 delta».
