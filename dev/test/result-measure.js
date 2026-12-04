@@ -2,7 +2,7 @@
    (every queued card: one option go() picked by a separate seeded picker, rivalsBuoi, endTurn), with her stats pushed before each step to a
    level of 0 / 3 / 50 / 95 / 100 and a «tiếng xấu» title (tham: Danh losses heavier), so the landed change often differs from the BAL amount.
    apply / ap(her) are wrapped: each call's landed change per stat (Sủng, Danh, Đức, Tâm cơ, Sắc, Tài) is recorded. Every log line written in that
-   step is read: each HER piece «Danh +n / -n / không đổi» (an NPC piece carries the LW mark and is skipped) must name a landed change of that
+   step is read: each HER piece «Danh +n / -n / không đổi» (an NPC piece carries the LW mark, or a rival is named before it in the same clause with no «ngươi» there: skipped) must name a landed change of that
    step (one call's change or the step's sum; «không đổi» = a call that landed 0). Rows: printed, landed set, ok.
    Server: in-process (lib/face-pace-page.js), never a background python server.
    usage: node dev/test/result-measure.js <root> [seeds=1,2,3] [rounds=120] [--show]   exit 1 on any mismatch */
@@ -22,7 +22,7 @@ const run=async(root,seed,rounds)=>{const {p,errs,close}=await L.open(path.resol
   const RX=/(^|[^\p{L}\d⁣])(Sủng|Danh|Đức|Tâm cơ|Sắc|Tài)(?!⁣)(?: năng)?:?\s*(không đổi|[+\-−]\d+)(?!\s*đến)/gu;
   const out=[];let pieces=0;const NMS=()=>{try{return (rivals||[]).concat(typeof liveRivals==="function"?liveRivals(true):[]).map(x=>x&&x.name).filter(Boolean)}catch(e){return[]}};
   const step=fn=>{push();calls=[];lines.length=0;const b=snap();try{fn()}catch(e){}const a=snap();
-   for(const ln of lines){const t=plain(ln);let m;RX.lastIndex=0;while((m=RX.exec(t))){const k=K[m[2]];const pre=t.slice(0,m.index+m[1].length);if(NMS().some(x=>pre.endsWith(x+" ")||pre.endsWith(x+": ")))continue;/* another person named right before the piece (no LW mark) */const n=m[3]==="không đổi"?0:+m[3].replace("−","-");pieces++;
+   for(const ln of lines){const t=plain(ln);let m;RX.lastIndex=0;while((m=RX.exec(t))){const k=K[m[2]];const pre=t.slice(0,m.index+m[1].length);const cl=pre.split(/[.;«»]/).pop();if(NMS().some(x=>pre.endsWith(x+" ")||pre.endsWith(x+": ")||(cl.includes(x)&&!/ngươi|của ngươi/.test(cl))))continue;/* another person named right before the piece (no LW mark) */const n=m[3]==="không đổi"?0:+m[3].replace("−","-");pieces++;
      const set=new Set(calls.map(c=>c[k]));set.add(Math.round(a[k]-b[k]));const touched=calls.some(c=>c[k]!==0)||a[k]!==b[k];
      if(!touched&&!calls.some(c=>k in c))continue;/* no apply this step: a story line, not a result of this tap */
      const ok=set.has(n);if(!ok)out.push({lab:m[2],n,landed:[...set].join("|"),txt:t.slice(Math.max(0,m.index-50),m.index+40)})}}};

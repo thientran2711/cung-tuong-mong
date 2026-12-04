@@ -3,6 +3,7 @@
 that names her or another person's stat change «Sủng|Danh|Đức|Tâm cơ|Sắc|Tài ${balSg(E)}» / «±${E}» from a BAL / rule amount E instead of the
 measured change (jstatpace spGot / spGotSay, sgStat / sgOf after the tap). FAIL rows:
   RAWRES  such a result site, not in ALLOW (ALLOW = file + amount → why it is not a post-tap result of this amount).
+  IDRES   a stat piece printing an amount held in a name (A[0], E.x) within 400 chars after apply / ap67 / apx, no spGot between.
   FMTRES  a result built with fmt(X) / fmtOf(p, X) / q72Fx(X) right after the same X was applied (apply / ap / ap67 / q72Ap / ap6): fmt is the
           pre-tap face printer (pace, title share range, no clamp), not the landed change.
 usage: python3 dev/test/result-measure-scan.py [build_dir]   exit 1 on any FAIL"""
@@ -50,14 +51,19 @@ for f in sorted(glob.glob(os.path.join(D, 'j*.js'))):
             w = why(b, e)
             if w: allowed.setdefault(w, []).append(f'{b}:{i}'); continue
             rows.append(('RAWRES', f'{b}:{i}', f'{m.group(1)} ← {e[:60]}'))
-    for m in re.finditer(r'(?<![\w.])(apply|ap67|ap6|q72Ap)\(([\w.]+)\)|(?<![\w.])ap\(([\w.]+),([\w.]+)\)', s):
-        x = m.group(2) or m.group(4); rest = s[m.end():m.end() + 700]
+    for m in re.finditer(r'(?<![\w.])(apply|ap67|ap6|q72Ap)\(([\w.]+)\)|(?<![\w.])ap\(([\w.]+),([\w.]+)\)|(?<![\w.])(?:apply|ap67)\(([\w.]+\[\d\])\)', s):
+        x = m.group(2) or m.group(4) or m.group(5); rest = s[m.end():m.end() + 1200]
         mm = re.search(r'(?<![\w.])(fmt|fmtOf|q72Fx)\(([\w.]+,)?' + re.escape(x) + r'\)', rest)
         if mm: rows.append(('FMTRES', f'{b}:{s.count(chr(10), 0, m.start()) + 1}', f'{m.group(0)} … {mm.group(0)}'))
     for m in re.finditer(r'(?<![\w.])(?:apply|ap67|q72Ap)\(([^()]{1,40})\)', s):
         rest = s[m.end():m.end() + 500]; mm = re.search(r'(?<![\w.])(?:fmt|fmtOf)\(([^()]{1,40})\)', rest)
         if mm and 'spGotSay' not in rest[:mm.start()] and re.sub(r'[^\w]', '', m.group(1)) and set(re.findall(r'\w+', m.group(1))) <= set(re.findall(r'\w+', mm.group(1))) and not re.fullmatch(r'[\w.]+', m.group(1)) and not re.fullmatch(r'\{bac:[^{}]*\}', m.group(1)):
             rows.append(('FMTRES', f'{b}:{s.count(chr(10), 0, m.start()) + 1}', f'{m.group(0)} … {mm.group(0)}'))
+    for m in re.finditer(r'(?<![\w.])(?:apply|ap67|apx)\(', s):
+        rest = s[m.end():m.end() + 400]
+        mm = re.search(r'(Sủng|Danh|Đức|Tâm cơ|Sắc|Tài) [+\-−]\$\{(?!S\.|p\.)([A-Za-z_]\w*(?:\[\d\]|\.[a-z]\w*))\}', rest)
+        if mm and 'spGot' not in rest[:mm.start()]:
+            rows.append(('IDRES', f'{b}:{s.count(chr(10), 0, m.start()) + 1}', f'{m.group(0)} … {mm.group(0)}'))
 print('## allowed (not a post-tap result of that amount)\n| why | sites |\n|---|---|')
 for w, L in allowed.items(): print(f'| {w} | {len(L)}: {", ".join(L)} |')
 print('\n| verdict | file:line | text |\n|---|---|---|')
