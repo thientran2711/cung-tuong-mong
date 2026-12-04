@@ -201,3 +201,17 @@ Not done (optional): pmLadMonth per-piece rounding near the cap — left for a l
 | A/B vs 010be7e2 (the branch base; ee092cd1 = the same D19 code restacked on other bundles, so byte-same is checked against the base) 5 × 240 | **PASS**: logs equal, 240/240 per seed, RNG 92750 / 85445 / 153248 / 84542 / 107996 equal, 0 errors |
 | face-pace-5 / -4 / -3, relshow-rt, tell-face | PASS ×5 |
 | Fold 755x1000 / iPad 1180x820 (real taps, 14 weeks) | 62 / 73 taps, **0 page errors**, no overflow |
+
+## Round 4 — IN PROGRESS, HANDOVER (D-RESULT-MEASURE-2 at ~42 %, rollover 45 %)
+PRIORITY #1 CHECK: OD law 3 + 11 | main ee092cd1 | review/d-result-measure 716fe789 (r3) | claims D-RESULT-MEASURE-2. Read: rv-d-48.md «Round 3 delta».
+Branch head **efd647fd** (pushed, NOT RV READY). One commit on 716fe789:
+- R3-1 j85:201 caught (her + NPC: spGot, landed in the appended «; Danh … n»), R3-2 j8:190 rumour (spGot on t), R3-3 jface:222 (spGot on a), R3-4 j67:1651 teacher Tài (spGot fn) + j67:1654 child health (before/after).
+- Scan R4: a person-name expression between label and amount («Danh ${NM(t)} ${balSg(X)}») → the next ${…} is the amount; `.replace(/…/, \`…\`)` is a result opener. New hits fixed: j70:427 spy maid thiện cảm, jfeel:261 caugat, jpetcare:195 (affGot t←a). ALLOW: j55:44 face; EVIDENCE COUNT j67:385/732, jrd_cn:16 (chứng cứ, named residual); PENALTY SPEC jact2:61 (accSneakPen returns {danh,txt} before its caller applies); «a → b» j75:236, jagacts:115.
+- scan FAIL 0; mutation (j85, j8, jface, j67 back to 716fe789) → FAIL 5, exit 1 (R3-1..4 + jact2 spec).
+
+OPEN for the next seat (do in this order):
+1. **A/B not yet byte-same:** seeds 1, 2, 4 PASS (240/240, RNG equal, call logs equal); seed 3 differs in `S.evd` from round 236, seed 5 in `S.j70` from round 124 (RNG + call logs equal in both). Suspect TEXT only: caught()'s returned line (now «Danh … <landed>») is stored as evidence text in S.evd, and the j70:427 / spy line text in S.j70. VERIFY by dumping the first differing value of both builds (roots /home/user/wt/rmbase = 010be7e2, /home/user/wt/rmnew5 = efd647fd); if text only, add those text fields to the A/B strip like S.wwin.H .end (r2), else fix the call shape.
+2. **Probe (seeds 1-3 × 120): 2 misses.** (a) «(Bạc -25, X thiện cảm +5, Y thiện cảm +7, tâm trạng …)» — a raw relation line (a feast / chuyện trò card); find it (grep «chuyện trò đến chiều»), measure with affGot, and see why the scan misses it (probably fmt-like builder). (b) «… luyện võ cho nguôi lòng, bỏ một phiên trực, Thiện cảm -3» = jemoact:497 (kd "m"), already spGot-measured; the probe does not track S.men — add S.men (loyal / af) to the probe's ents.
+3. Then: face-pace-3/4/5, relshow-rt, tell-face (`node dev/test/tell-face.js index.html`, relshow-rt takes index.html too), Fold + iPad page errors (scratch driver: open with lib/face-pace-page.js, window.__bot=1, rivalsBuoi()+endTurn(), click the first VISIBLE `#modal #mb/#mr button`).
+4. «RV READY review/d-result-measure <sha> (r4)» to FOREMAN D c8 session_01964izByEqN3PA94r57sFas AND RV-D-48 session_01964izD9C9FQH1P5PJMA36E + STATUS line.
+Optional still open: pmLadMonth per-piece rounding.
