@@ -1433,3 +1433,4 @@ FOREMAN E2 ROOT child 7 session_01DgYSWokrYhVeG8vbyFYufz | foreman E2 | RUNNING 
 T11 lens-receiver fix | review/coop-t11-lens-receiver | session_01N1tNP3fo8g3jdWx3HtVedJ | RUNNING | 04/12 00:41Z (Foreman B)
 - D-RESULT-MEASURE | session_01964izCm95zLJ99K2RMUv81 | review/d-result-measure | FOREMAN D c7 | 04/12 04:55Z
 FOREMAN E2 ROOT child 7 session_01DgYSWokrYhVeG8vbyFYufz → ROLLED to ROOT child 8 session_01DgYSWmUCdHHLgzEs27Ny9Y | 04/12 05:50Z
+FOREMAN E2 ROOT child 8 session_01DgYSWmUCdHHLgzEs27Ny9Y | depth 8 | UP 05:49Z 04/12 (from c7)
