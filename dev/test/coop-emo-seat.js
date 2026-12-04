@@ -102,8 +102,8 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
     the host's feelings, and at the merged week BOTH seats replay it the same; the host marks it taken (S.emoDone), the guest then drops it */
  const WHY='thử lòng: được hảo hữu đối đãi chu đáo';
  const tgt=await B.p.evaluate(why=>{const v=rivals.find(x=>x&&!x.coop&&x.alive&&!sameHouse(S,x));if(!v)return null;
-   ACT.__emoT={f:(a,t)=>{emoSet(t,'vui',40,why);return ''}};runAct(S,v,'__emoT');delete ACT.__emoT;return {id:v.id,q:(S.coopEmo||[]).length}},WHY);
- ok(tgt&&tgt.q===1,'guest: her own act on an NPC recorded once in her queue',tgt);
+   ACT.__emoT={f:(a,t)=>{emoSet(t,'vui',40,why);return ''}};runAct(S,v,'__emoT');delete ACT.__emoT;try{render()}catch(e){}/* T13: a real tap ends in render() → the seat copy (jcoopworld snapSoon, 1 s) holds the act; a bare runAct left it out, and a mid-week re-begin (reconnect: snapLoad + restore) dropped her act (2/10 fix, 1/10 LIVE) */return {id:v.id,q:(S.coopEmo||[]).length,seat:{pend:!!COOPW.pend,sent:COOPW.sent,week:COOP.state.week||0,bend:!!COOPW.bend}}},WHY);/* T13: her seat at the act (a week end already out = the act rides no blob) */
+ ok(tgt&&tgt.q===1,'guest: her own act on an NPC recorded once in her queue',tgt);await sleep(1500);/* the seat copy is written 1 s after the render (snapSoon), as after a real tap */
  ok(await nextWeek(w0),'week 1 merged on both');const W1=await same('after week 1');
  if(tgt){const cz=o=>o.p.evaluate(([id,why])=>{const v=rivals.find(x=>x&&String(x.id)===String(id));const m=(v&&v.mk||[]).filter(c=>c.why===why);return {n:m.length,s:m.map(c=>c.s),done:S.emoDone||0,q:(S.coopEmo||[]).length}},[tgt.id,WHY]);
   const ca=await cz(A),cb=await cz(B);ok(ca.n===1&&cb.n===1&&JSON.stringify(ca.s)===JSON.stringify(cb.s)&&ca.done>0,'merged week 1: her act\'s feeling is on that NPC once, the same on both seats; the host marked it taken',[ca,cb]);
