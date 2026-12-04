@@ -70,7 +70,7 @@ let DEED85=null;
 function withDeed(n,f){const o=DEED85;DEED85=n;try{return f()}finally{DEED85=o}}
 function deedRec(p,d,why){if(!p||!d)return;vNorm(p);p.dlog.push({w:(typeof wk==="function"?wk():0),n:why||"",d});if(p.dlog.length>16)p.dlog.shift()}
 function ducLow(s){return String(s||"").replace(/<[^>]+>/g,"").replace(/^./,c=>c.toLowerCase())}
-(function(){const a0=apply;apply=function(o){const d=o&&o.duc,b=S?S.duc:0;const r=a0.apply(this,arguments);try{if(d&&S){const dd=S.duc-b;if(dd&&DEED85){deedRec(S,dd,DEED85);if(!quiet)log(`<span class="${dd>0?"g":"r"}">Đức ${dd>0?"+":""}${dd} vì ${ducLow(DEED85)}.</span>`)}}}catch(e){}return r}})();
+(function(){const a0=apply;apply=function(o){const d=o&&o.duc,b=S?S.duc:0;const r=a0.apply(this,arguments);try{if(d&&S){const dd=S.duc-b;if(dd&&DEED85){deedRec(S,dd,DEED85);if(!quiet)log(`<span class="${dd>0?"g":"r"}">Đức ${affTxt(dd)} vì ${ducLow(DEED85)}.</span>`)}}}catch(e){}return r}})();
 (function(){const a0=ap;ap=function(p,o){const d=o&&o.duc;if(p===S||!d||!p)return a0.apply(this,arguments);const b=p.duc||0;const r=a0.apply(this,arguments);try{const dd=(p.duc||0)-b;if(dd)deedRec(p,dd,DEED85||"việc khuất tất")}catch(e){}return r}})();
 function ducAdd(p,n,why){if(!p||!n)return 0;return withDeed(why||"việc vừa làm",()=>{if(p===S){apply({duc:n})}else ap(p,{duc:n});return n})}
 /* every rulebook act (also when another module calls ACT[k].f directly) names itself */

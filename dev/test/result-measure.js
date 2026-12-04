@@ -36,6 +36,8 @@ const run=async(root,seed,rounds)=>{const {p,errs,close}=await L.open(path.resol
   const ents=()=>{const E=[];const add=(o,ks)=>{if(o&&typeof o==="object")E.push([o,ks])};const ST=["sung","danh","duc","tamco","sac","tai","suc","th","hh"];
    add(S,ST);for(const v of (rivals||[]))add(v,ST);try{for(const p of [S].concat(rivals||[])){add(p.maid,["loyal"]);for(const x of (p.staff||[]))add(x,["loyal"])}}catch(e){}
    try{for(const [k] of allKids())add(k,["hM","tal","hp"])}catch(e){}
+   /* r4 (RV-D-48 r3 probe miss b): the men of the palace (S.men): their own loyal and their liking of her (af.me) */
+   try{for(const x of (S.men||[])){add(x,["loyal"]);E.push([{__rel:1,get loyal(){try{return +((x.af||{}).me)||0}catch(e){return 0}}},["loyal"]])}}catch(e){}
    /* «thiện cảm» also names a consort's liking (aff, both ways): live readers under the same key */
    try{for(const v of (rivals||[])){E.push([{__rel:1,get loyal(){try{return aff(v,S)}catch(e){return 0}}},["loyal"]]);E.push([{__rel:1,get loyal(){try{return aff(S,v)}catch(e){return 0}}},["loyal"]])}}catch(e){}return E};
   const wsnap=()=>ents().map(([o,ks])=>[o,Object.fromEntries(ks.map(k=>[k,+o[k]||0]))]);

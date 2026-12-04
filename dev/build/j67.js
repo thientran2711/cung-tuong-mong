@@ -202,9 +202,9 @@ function e67ally(v,n){if(!rvOk67(v))return"";const d=affGot(v,S,()=>relAdd(S,v,n
 function e67foe(v,n){if(!rvOk67(v))return"";n=Math.round((n||15)/2);oanAdd(v,S,n);return `${v.name} oán ngươi thêm.`}
 function e67pun(v,n){if(!rvOk67(v))return"";const g=spGot("sung",()=>{v.sung=Math.max(0,(v.sung||0)-n)},v);/* D-RESULT-MEASURE r3: landed */return lwOf(v,`${v.name}: Sủng ${affTxt(g)}.`)}
 function e67demote(){const W=BAL.arc.e67.demote;apply(W);return `Hoàng thượng lạnh nhạt thêm: ${sgStat(W.sung)}.`}
-function e67bien(n){try{const T=trS();T.bien=cl(T.bien+n,0,100);return `Biên cương ${n>0?"+":""}${n}.`}catch(e){return""}}
-function e67kho(n){try{const T=trS();T.kho=cl(T.kho+n,0,100);return `Kho lúa ${n>0?"+":""}${n}.`}catch(e){return""}}
-function e67dad(n){try{const d=dad67();if(!d)return"";d.pow=cl((d.pow||50)+n,0,100);return `Thế lực nhà ${d.name} ${n>0?"+":""}${n}.`}catch(e){return""}}
+function e67bien(n){try{const T=trS();const b=+T.bien||0;T.bien=cl(T.bien+n,0,100);return `Biên cương ${affTxt(Math.round(T.bien-b))}.`/* D-RESULT-MEASURE r4: landed after the clamp */}catch(e){return""}}
+function e67kho(n){try{const T=trS();const b=+T.kho||0;T.kho=cl(T.kho+n,0,100);return `Kho lúa ${affTxt(Math.round(T.kho-b))}.`}catch(e){return""}}
+function e67dad(n){try{const d=dad67();if(!d)return"";const b=d.pow||50;d.pow=cl((d.pow||50)+n,0,100);return `Thế lực nhà ${d.name} ${affTxt(Math.round(d.pow-b))}.`}catch(e){return""}}
 /* ================= GENERIC COMPLICATIONS: any arc may list "G.<id>" in its complication pool; {sj} = the arc's subject ================= */
 Object.assign(GB67,{
 rumor:{h:"Lời đồn về {sj}",w:"maid",t:"{maid} hớt hải báo: khắp lục cung đang xì xào về {sj}, mỗi người thêm một câu.",o:[

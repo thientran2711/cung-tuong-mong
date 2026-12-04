@@ -330,13 +330,13 @@ window.q72Bot=function(){if(!S||S.dead||Q.length||!q72On())return false;const q=
  const easeEmp=()=>{const i=S.emp.ill;if(!i)return"";if(i.st>1){i.st--;return "Long thể nhẹ đi một bậc."}S.emp.ill=null;return "Long thể đã an."};
  const moodUp=()=>{if(S.emp.mood>0){S.emp.mood--;return `Tâm trạng Hoàng thượng khá lên (${MOODS[S.emp.mood][0].toLowerCase()}).`}return""};
  const feud=(a,b)=>aff(a,b)<=netTh(a,"ky")||aff(b,a)<=netTh(b,"ky");
- const relAB=n=>X=>{if(X.A&&X.B&&X.A.o&&X.B.o&&X.A.o.id!=null&&X.B.o.id!=null){relAdd(X.A.o,X.B.o,n);return `${X.A.n} và ${X.B.n} ${n>0?"bớt hiềm khích, thân hơn":"thêm hiềm khích"} (${n>0?"+":""}${n}).`}return""};
- const relQB=n=>X=>{const q=queenP();if(q&&q!==S&&X.B){relAdd(q,X.B.o,n);return `Hoàng hậu và ${X.B.n} ${n>0?"bớt căng thẳng":"thêm căng thẳng"} (${n>0?"+":""}${n}).`}return""};
+ const relAB=n=>X=>{if(X.A&&X.B&&X.A.o&&X.B.o&&X.A.o.id!=null&&X.B.o.id!=null){let dB=0;const dA=affGot(X.B.o,X.A.o,()=>{dB=affGot(X.A.o,X.B.o,()=>relAdd(X.A.o,X.B.o,n))});/* D-RESULT-MEASURE r4: both landed likings */return `${X.A.n} và ${X.B.n} ${n>0?"bớt hiềm khích, thân hơn":"thêm hiềm khích"} (${dA===dB?affTxt(dA):rgSay(Math.min(dA,dB),Math.max(dA,dB))}).`}return""};
+ const relQB=n=>X=>{const q=queenP();if(q&&q!==S&&X.B){let dB=0;const dA=affGot(X.B.o,q,()=>{dB=affGot(q,X.B.o,()=>relAdd(q,X.B.o,n))});return `Hoàng hậu và ${X.B.n} ${n>0?"bớt căng thẳng":"thêm căng thẳng"} (${dA===dB?affTxt(dA):rgSay(Math.min(dA,dB),Math.max(dA,dB))}).`}return""};
  const art=(k,g)=>()=>{addArt(k,g||1);const a=ARTS.find(z=>z.k===k);return `${a?a.n:k}: luyện thêm +${g||1}.`};
  const TD_=()=>typeof trS==="function"?trS():null;
- const bien=n=>()=>{const T=TD_();if(!T)return"";T.bien=cl(T.bien+n,0,100);return `Biên cương ${n>0?"+":""}${n}.`};
- const kho=n=>()=>{const T=TD_();if(!T)return"";T.kho=cl(T.kho+n,0,100);return `Kho lúa ${n>0?"+":""}${n}.`};
- const pow=(c,n)=>()=>{if(typeof tdPowAdd!=="function")return"";tdPowAdd(c,n);return `Nhà ${c} thế lực ${n>0?"+":""}${n}.`};
+ const bien=n=>()=>{const T=TD_();if(!T)return"";const b=+T.bien||0;T.bien=cl(T.bien+n,0,100);return `Biên cương ${affTxt(Math.round(T.bien-b))}.`}/* D-RESULT-MEASURE r4: landed after the clamp */;
+ const kho=n=>()=>{const T=TD_();if(!T)return"";const b=+T.kho||0;T.kho=cl(T.kho+n,0,100);return `Kho lúa ${affTxt(Math.round(T.kho-b))}.`};
+ const pow=(c,n)=>()=>{if(typeof tdPowAdd!=="function")return"";const b=tdPow(c);tdPowAdd(c,n);return `Nhà ${c} thế lực ${affTxt(Math.round(tdPow(c)-b))}.`};
  const bienLo=v=>{const T=TD_();return !!T&&T.bien<v},khoLo=v=>{const T=TD_();return !!T&&T.kho<v};
  const fest=(...M)=>c=>M.includes(c.m)?1:0;
  const qn=()=>{const q=queenP();return q&&q!==S?q:null};

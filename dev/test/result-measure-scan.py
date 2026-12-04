@@ -9,6 +9,8 @@ measured change (jstatpace spGot / spGotSay, sgStat / sgOf after the tap). FAIL 
   PREVRES (R2) a result piece printed through the pre-tap preview reader spSee / spSeeSay (the paced guess), not the landed change.
   ALIASRES (R3) a local alias of a rule amount (const d=H().danhG) printed as a post-tap result; LOCRES (R3) looks back over earlier lines and
           counts a direct property write of any stat key (v.sung = …).
+  GSIGN   (R5) the same form with any label, printed after a write / clamp within 400 chars, no measure between.
+  SIGNRES (R5, RV-D-49) the ternary-sign form «Danh ${x>0?"+":""}${x}» (a hand-made amount printer) in ANY context, amount not measured.
   R4      a person-name expression may sit between the label and the amount («Danh ${NM(t)} ${balSg(X)}»): the next ${…} is the amount.
   CATRES  (R2) a stat label concatenated to a raw amount: "Sủng +"+x.
   R2 labels: Sủng | Danh | Đức | Tâm cơ | Sắc | Tài | Sức | Thái hậu | Hoàng hậu | thiện cảm | Thân | thù | Mẫu tử | lòng cung nhân, with up to 3 qualifier
@@ -30,6 +32,8 @@ LAB = re.compile(r'(?<![\w\u00C0-\u1EF9])(' + STATS + r')((?: (?:[a-zà-ỹ]+|\$
 RAW = re.compile(r'BAL\.|(?<![\w.])-?[A-Z][A-Za-z0-9_]*(\.[\w\[\]]+)+')
 # R4: a person-name expression (NM(t), x.name, knowWho(a), a===S?"ngươi":…)
 NAMEX = re.compile(r'\.name\b|\bNMc?\(|\bNm\(|knowWho|"ngươi"|\bnm\w*\b|Name\(')
+# R5: a sign-only ternary piece ${x>0?"+":""} / ${x<0?"":"+"} / ${x>=0?"+":""}
+TERN = re.compile(r'^\s*[^?]{1,60}?\s*[<>]=?\s*0\s*\?\s*"\+?"\s*:\s*"\+?"\s*$')
 MEAS = re.compile(r'affTxt|spGot|affGot|oanGot|sgOf|sgStat|spFxGot|rgSay|Math\.round\(')
 # a person / place name or a current value (S.x), not an amount
 NAMEISH = re.compile(r'(\.name|\.n|Name|\bnm\w*|NM\w*|Nm\w*|kitNumVi\([^)]*\))\)?$|^S\.|^-?\(?S\.')
@@ -66,6 +70,7 @@ WHY = {
  'WORD: the piece is a word from a table (QUO_W / NET_TH_TH), not an amount': [('jemoact.js', 'QUO_W['), ('jnet.js', 'tv(')],
  'MEASURED «a → b»: the line prints the real value before and after the write (jpdist, jpregroads)': [('jpdist.js', 's0'), ('jpdist.js', 'd0'), ('jpregroads.js', 'a'), ('j75.js', 'x.b'), ('jcycle.js', 'b'), ('jcycle.js', 'd'), ('j75.js', 'b'), ('jagacts.js', 'b')],
  'SLEEP LINE: the night\'s Sức gain computed from her real value and the clamp (j76 / j80), not a rule amount; not checked per call (named residual)': [('j76.js', 'g'), ('j80.js', 'g')],
+ 'BẠC SUM: a bạc total of a stipend / fee line (Bạc lines are outside this family, named in r1)': [('j20.js', 'net'), ('j53.js', '+n-fee'), ('j54.js', '+n-fee')],
  'DEAD FALLBACK: the branch runs only when sgStat (the landed Sủng printer) is missing; sgStat is always loaded': [('jpromob.js', 'C.thSung')],
  'HELD: paid through punPlus(p, fx, f) — jaccw may hold the penalty into the punishment record and pay it later; measuring at the line would change the order (listed for the punishment unit)': [
   ('j4.js', 'BAL.eff.j4.danhMonth_4'), ('j8.js', 'BAL.eff.j8.danhVpAccuse'), ('j8.js', 'BAL.eff.j8.danhSearch'), ('j92.js', 'BAL.eff.j92.danhWdRemark'),
@@ -93,8 +98,18 @@ for f in sorted(glob.glob(os.path.join(D, 'j*.js'))):
     for L_ in s.split('\n'): off.append(off[-1] + len(L_) + 1)
     for i, ln in enumerate(s.split('\n'), 1):
         for m in LAB.finditer(ln):
-            if g['kind'](ln, m.start()) != 'result': continue
             e = close(ln, m.end()); endp = m.end() + len(e) + 1
+            # R5 (RV-D-49 pre-check): the ternary-sign form «Danh ${x>0?"+":""}${x}» is a hand-made amount printer: whatever the context
+            # (a text builder shared by the card and the result line, a push into a result list), the amount must be measured (affTxt / spGot …)
+            if TERN.match(e):
+                nx = re.match(r'\$\{', ln[endp:])
+                if not nx: continue
+                a2 = close(ln, endp + nx.end())
+                if MEAS.search(a2) or NAMEISH.search(a2): continue
+                w = why(b, a2, f'{b}:{i}')
+                if w: allowed.setdefault(w, []).append(f'{b}:{i}'); continue
+                rows.append(('SIGNRES', f'{b}:{i}', f'{(m.group(1) + m.group(2)).strip()} ← ${{{e[:30]}}}${{{a2[:40]}}}')); continue
+            if g['kind'](ln, m.start()) != 'result': continue
             if m.group(0).endswith('balSg('): e = e[:-1] if e.endswith(')') else e
             # R4 (RV-D-48 r3 delta): «Danh ${a===S?"ngươi":a.name} ${balSg(X)}» / «Tài ${k.name} ${…}»: a NAME expression between the label and the
             # amount — read the next ${…} as the amount
@@ -122,6 +137,19 @@ for f in sorted(glob.glob(os.path.join(D, 'j*.js'))):
             w = why(b, m.group(1), f'{b}:{i}')
             if w: allowed.setdefault(w, []).append(f'{b}:{i}'); continue
             rows.append(('CATRES', f'{b}:{i}', m.group(0)[:70]))
+    # R5 GSIGN (RV-D-49, law 11): the ternary-sign form with ANY label (Biên cương, Kho lúa, thế lực, «A và B (…)», «nàng với ngươi») printed
+    # after a write in the 800 chars before (a store / clamp «x.k=cl(…)», relAdd / affAdd / spAdd / tdPowAdd / toilBack / apply …), no measure between
+    for m in re.finditer(r'\$\{([^{}?]{1,40}?)\s*[<>]=?\s*0\s*\?\s*"\+?"\s*:\s*"\+?"\s*\}\$\{([^{}]{1,40})\}', s):
+        x = m.group(2)
+        if MEAS.search(x) or NAMEISH.search(x): continue
+        pre = s[max(0, m.start() - 800):m.start()]
+        wm = list(re.finditer(r'(?<![\w.])(apply|ap|relAdd|affAdd|spAdd|loyAdd|tdPowAdd|toilBack|tdRelAdd)\(|\.[a-z]\w*\s*=\s*cl[a-z]*\(', pre))
+        if not wm or MEAS.search(pre[wm[-1].start():]): continue
+        if re.search(r'(?<![\w.])(?:const|let)\s+' + re.escape(x.split('.')[0].strip()) + r'\s*=\s*[^;]*-\s*', pre[wm[-1].start():]): continue  # a measured diff (v = after − before)
+        at = f'{b}:{s.count(chr(10), 0, m.start()) + 1}'
+        w = why(b, x, at)
+        if w: allowed.setdefault(w, []).append(at); continue
+        rows.append(('GSIGN', at, m.group(0)[:70]))
     for m in re.finditer(r'(?<![\w.])(apply|ap67|ap6|q72Ap)\(([\w.]+)\)|(?<![\w.])ap\(([\w.]+),([\w.]+)\)|(?<![\w.])(?:apply|ap67)\(([\w.]+\[\d\])\)', s):
         x = m.group(2) or m.group(4) or m.group(5); rest = s[m.end():m.end() + 1200]
         mm = re.search(r'(?<![\w.])(fmt|fmtOf|q72Fx)\(([\w.]+,)?' + re.escape(x) + r'\)', rest)
