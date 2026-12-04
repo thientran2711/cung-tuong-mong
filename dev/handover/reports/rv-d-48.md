@@ -1,0 +1,55 @@
+RV-D-48 = session_01964izD9C9FQH1P5PJMA36E, START_CTX 4 % (get_session used_tokens read 0; own estimate ~40k of 1M). Ceiling 44 %.
+
+# RV-D-48 — review of review/d-result-measure 408ee4b5 (author D-RESULT-MEASURE)
+
+PRIORITY #1 CHECK: OD law 3 (the result names exactly what changed, with real numbers) + law 4 + law 11 | main ee092cd1 (D19 LIVE, spGot from d-face-pace-3) | review/* review/d-result-measure 408ee4b5, base review/d-face-pace-5 010be7e2 | claims D-RESULT-MEASURE session_01964izCm95zLJ99K2RMUv81. Read: the author report dev/handover/reports/d-result-measure.md, including its Residuals list.
+KIT CHECK: n/a. The change is text and logic only. It reuses spGot / affTxt / lwOther / kGood and the g / r spans that fmt already prints. No kit part, frame or CSS changed.
+
+## VERDICT: FAIL (small, precise list below)
+The core change is sound. spGot's object form adds no RNG draws and no state writes: two A/B harnesses agree byte for byte. Both probes are clean on the sites they reach, and every mutation is caught. The fail is on law 11: one site in the unit's own stat list (Danh) is still raw and missing from the author's Residuals. My runtime probe confirms it prints the wrong number. It slips through because of scan blind spots. Three lines this branch edited are still half-measured.
+
+## Checks
+| # | check | result |
+|---|---|---|
+| 1 | diff scope | 68 dev/build j*.js + 4 dev/test files. No CSS, kit, template or BAL change. jstatpace: spGot gains the object / person form, and spGotSay is added. jbalcore stealFail now uses the object form. j10 `pay` = `me?apply:ap(m)` is the same as spGot(...,m). OK |
+| 2 | own direct probe (rv48-probe.js): real functions called at her stat 0/3/50/95/100 × forced random 0.01/0.5/0.99, printed piece == landed change | stealFail her 27/0, stealFail NPC 27/0, frameExpose her 12/0, deathSentence (mercy) 27/0, e67heir 15/0, egKeWin 15/0, servDo che 5/0 (first run) → **0 mismatches on reached changed sites**. My raw control jty tyRob: 6 mismatches (see F1) |
+| 2b | own play probe (rv48-play.js): ~110 changed functions wrapped during seeded real play (seeds 21-24 × 150 rounds, stats pushed to 0/3/50/95/100 before every step). Her pieces summed per label == her landed change in that call | stealFail 26/0, end67 18/0, wdRemark 4/0, addArt 3/0, loKeepHear 1/0, res67 36/1 (sum noise: an unprinted Sủng change in the same call). wkGive 14/14: these are NPC pieces with no LW mark, and they reveal F3c (NPC raw) |
+| 2c | author probe, run by me on my build | seeds 1,2,3 × 120: 473 pieces, 0 mismatch, PASS |
+| 3 | law 11 family grep (own miss2 scan: every `${…BAL/CONST…}` next to a stat word, in RESULT context per the face-pace-scan lexer) | 154 hits. The ones this unit missed are in F1-F4 |
+| 3b | 9 HELD punPlus sites | **Fair hold.** jaccw.js:174 punPlus runs f() (which builds the text) first and pays fx in `finally` only if not held/done. j92:272 already prints "" when punHeldLast(). Measuring at the line would change the order. Keep it listed for the punishment unit |
+| 4 | A/B gameplay numbers vs base 010be7e2 (both built here) | author tool, my run: seeds 1-5 × 240 = 1200 rounds, log equal, 240/240 hashes per seed, RNG 92750/92750, 85445/85445, 153248/153248, 84542/84542 + seed 5 equal → PASS. Own A/B (rv48-ab.js, my own driver and picker; her + every rival's 10 stats + RNG count per round; seeds 41-45 × 120): 576/576 rounds equal, RNG 48840/48840, 61473/61473, 49258/49258, 48781/48781, 47706/47706, 0 page errors → **PASS**. (A first version that did not seed crypto failed A/A base vs base, so it was a broken harness. After seeding crypto, A/A = 120/120, then the A/B ran as above.) |
+| 5 | mutation: 3 sites reverted to base text (jbalcore stealFail, j67 e67heir heirNo, jty tyCharge pair) | scan FAIL 3 (stealFail FMTRES, e67heir RAWRES + IDRES; it misses jty, see F2). Author probe FAIL 12 (stealFail lines + «mặc trung y … Danh» 4). My probe: stealFail 3 + e67heir 9 mismatches. **Every mutation is caught by at least one tool** → PASS |
+| 6 | face-pace-3 PASS, face-pace-4 PASS, face-pace-5 PASS (root `.`: 1740 rows, 0 FAIL. With its default root `dev` it hangs at page open, because dev/index.html is the bare body), relshow-rt PASS, tell-face PASS (0 page errors). Fold 755x1000 + iPad 1180x820: 54/55 real taps over 18/19 weeks, 0 page errors, no horizontal overflow | PASS |
+| 7 | VANPHONG: new text is only re-flowed result clauses + «không đổi». No %. Cổ trang wording | PASS |
+
+## FAIL list (fix on the branch, then RV again)
+F1. **jty.js:114-115 (tyRob)**: `apply({danh:-(T.robDanh+T.robWalk)})` then the log prints `Danh -${T.robDanh+T.robWalk}`. This is raw, in the unit's own stat list, and NOT in the author's Residuals. Runtime: at her Danh 0 it prints −5 and lands 0; at Danh 3 it prints −5 and lands −3 (6 mismatches out of 15). The face on line 117 `(Danh -… đã mất trên đường)` is post-tap too (an info card after the rob), so it should show the landed number as well.
+F2. **Scan blind spots** (law 11: the scan must see the whole family):
+  - (a) a compound amount `-${T.a+T.b}` fails the fullmatch RAW regex (that is why F1 passed);
+  - (b) a lowercase local amount after a write, e.g. `Danh -${sk}` (jecon:88) and `Thái hậu quý ngươi -${d}` (jtrong:120). IDRES only looks at apply/ap67/apx plus an UPPER name;
+  - (c) a label with a qualifier: `Tài con ${balSg(-B.callTal)}` (jkidlife:41), `Thái hậu thiện cảm −${th}` (jemoact:459);
+  - (d) concatenated NPC text `"Sủng +"+ev.fx.sung` (j83:101).
+  Widen the scan so every one of these is listed: as FAIL, or as ALLOW with a written reason (jecon:88 runner-paid fx can be an ALLOW with that reason).
+F3. **Half-measured lines this branch edited** (the measured number is right there, or the sibling branch on the same line is measured):
+  - (a) j4.js:54: `gRm9=spGot({danh,th})` already holds the landed th, yet the line prints `Thái hậu ${balSg(BAL.eff.j4.thMonth)}`. Use affTxt(gRm9.th). Her th clamps at −100 (and my probe saw apply({th:-3}) land 0 at th −98).
+  - (b) jemoact.js:459 «quở»: the NPC branch is measured, but the her branch `apply({th:-th}) … Thái hậu thiện cảm −${th}` is raw.
+  - (c) j83.js:101 wkGive, NPC branch: `"Sủng +"+ev.fx.sung` is raw. Runtime: ap(NPC,{sung:2}) at NPC Sủng 95 or 100 lands **+0**, yet the line prints «Sủng +2» (my play probe saw 14 such pieces). The author's Residuals name «j83: NPC Sủng», but this line was edited in this unit and her branch beside it is measured, so the NPC branch should be fixed here too.
+F4. **Same-family raw result lines outside the scan's label set** (law 11). The foreman's brief scoped the stats to Sủng/Danh/Đức/Tâm cơ/Sắc/Tài, and the author names «Bạc and Sức» as residual. So these are NOT required in this unit, but the foreman must open the follow-up unit with this list (or widen this one):
+  - Thái hậu / Hoàng hậu: jtrong:120 (runtime: printed −3, landed −4 in a month tick), j4:54 (F3a), jinv:324, j55:131, j72:472/481, jemoact:459 (F3b).
+  - Sức: j14:64, j22:48, j30:28, j42:273/370/407/445, j8:195/212, jbal2:129, jface:227, jlooks:122, jmort:159, j13:45, jpetcare:198, jpoison:64/66/67, jrcp:153/167, jweather:62/63, j72:374/496/503 (NPC).
+  - servant/maid thiện cảm: j24:86, j78:118, jaudit:58/59, jcmaid:121, jmline:99, jpromsv:34, jsrvroad:109, jwhy:67, j8:507 (n2AskG «thiện cảm +BAL.pillow.vua.loy»).
+  - Thân: jlost:264/267/269.
+  - child Tài: jkidlife:41.
+  - NPC Danh: jmoment:154 (writes without clamp, so printed == landed today, but the write itself skips the clamp), jpq:69 (group clause, already a named residual).
+  - Fallbacks still raw if their measure is null: jemoact:524 `−${F.danh}`, jne:228/231 `balSg(A.warmDanh)`. These are low risk.
+
+## Notes (no action needed)
+- spGotSay drops non-NAMES keys and prints `maid` as nothing (v('maid') reads S.maid, an object, so 0). No changed site passes a maid key (checked every spGot(<var>) site: BAL.artB, ARTB85, praise/small/pz/win7, LO.thief, BAL.route.*, B.miss, heirNo, fx, a.fx). OK today, but a future maid key would silently vanish. A one-line guard in spGot would help.
+- spGot(o,null,p) with p undefined falls back to her (apply). Every changed call passes a defined person.
+
+## Tests run (all on my builds: /home/user/wt/rv48-base 010be7e2 and rv48-br 408ee4b5; dev/site/build_site.sh; assets.py CDN 403 is harmless)
+- result-measure-scan.py: FAIL 0 (allowed 56). After mutation: FAIL 3.
+- result-measure.js 1,2,3 × 120: 473 pieces, 0 mismatch, PASS. After mutation: 12 mismatches, FAIL.
+- result-measure-ab.js 1-5 × 240: PASS, byte-same.
+- own: rv48-probe.js, rv48-play.js, rv48-ab.js (A/A 120/120 then A/B 5 seeds PASS). These are scratch files, not committed. Results above.
+- face-pace-3 PASS · face-pace-4 PASS · face-pace-5 PASS (root .) · relshow-rt PASS · tell-face PASS.
