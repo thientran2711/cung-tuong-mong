@@ -54,8 +54,8 @@ function tyCost(k,ppl){const T=BAL.ty;const L=[];let danh=0,duc=0;if(!k)return{d
  if(tyRoyalAt(k,ppl)){danh+=T.royal;duc+=T.royalDuc;L.push(`trước mặt Hoàng thượng / Thái hậu: tai tiếng, Danh -${T.royal}, Đức -${T.royalDuc}`)}
  return{danh,duc,L}}
 function tyCharge(k){try{if(!tyOn(S)||!S.visit)return;const key=`${wk()}.${S.buoi||0}.${k}`;if(S.tyPaid===key)return;const c=tyCost(k,curPeople());if(!c.danh&&!c.duc)return;S.tyPaid=key;
- const fx={danh:-c.danh};if(c.duc)fx.duc=-c.duc;apply(fx);S.tyShame=(S.tyShame||0)+1;
- log(`Ngươi mặc trung y ${k==="home"?"tiếp người":"ra ngoài"}: ${c.L.join(" · ")}.`);
+ const fx={danh:-c.danh};if(c.duc)fx.duc=-c.duc;const g=spGot(fx);S.tyShame=(S.tyShame||0)+1;
+ log(`Ngươi mặc trung y ${k==="home"?"tiếp người":"ra ngoài"}: ${c.L.map(x=>x.replace(/[:,]?\s*(Danh|Đức) -\d+/g,"")).join(" · ")}: ${spGotSay(g,null,1)}.`);/* D-RESULT-MEASURE: the reasons, then what landed (was each BAL piece) */
  if(tyRoyalAt(k,curPeople()))for(const v of liveRivals(true).slice(0,3))try{newsAdd(v,"ty",`${S.name} mặc trung y mà ra mắt bề trên, khắp cung xì xào`,true)}catch(e){}}catch(e){console.error(e)}}
 /* review/event-cull: the robe wdAutoFor would put on her (by her own belief, as Tự chọn đồ) */
 function tyDressPick(){try{const pr=wdBest(S,Math.min(8,wdPOf(S)),e=>wdBelPE(S,e,S));const it=pr&&pr[1]&&wdItem(pr[1].e);return it?it.n:""}catch(e){return""}}

@@ -105,7 +105,7 @@ function vOddsFor(a,p){p=p||S;let b=0;if(!a||a.o==null||a.o>=100)return 0;if(DUN
 (function(){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);try{const sl=virtueBonus(S,"ngon").slip,od1=virtueBonus(S,"ngon").odds;(A||[]).forEach(a=>{if(a.o!=null&&a.o<100)a.o=oddsCl(a.o+od1+(DUNGRX.test(a.n||"")?virtueBonus(S,"dung").odds:0));if(sl&&a.l)for(const k in a.l){if(a.l[k]<0)a.l[k]=Math.min(0,a.l[k]+sl)}})}catch(e){}return A}})();
 /* ---- learning (her): arts keep j23's three roads; the courses have two ---- */
 (function(){const a0=addArt;addArt=function(k,g){if((k==="theu"||k==="nau")&&virtueBonus(S,"cong").prog)g+=1;vNorm(S);const l0=S.arts[k];const r=a0.call(this,k,g);
- for(let l=l0+1;l<=S.arts[k];l++){const b=k==="theu"?ARTB85.theu:null;if(b&&b[l]){apply(b[l]);log(`${ARTS.find(a=>a.k===k).n} bậc ${l}: ${fmt(b[l])}.`)}}return r}})();
+ for(let l=l0+1;l<=S.arts[k];l++){const b=k==="theu"?ARTB85.theu:null;if(b&&b[l]){const g=spGot(b[l]);log(`${ARTS.find(a=>a.k===k).n} bậc ${l}: ${spGotSay(g)}.`)}}return r}})();
 /* Tứ đức teacher fee = the palace teacher fee: 8% of the learner's bổng (coordinator s7 decision c; jrcp tchFeeOf); was a flat 5+5×bậc */
 function virCost(l,p){return typeof tchFeeOf==="function"?tchFeeOf(p||S):artFee(l)}
 function addVir(p,k,g){vNorm(p);const V=VIR.find(x=>x.k===k);if(!V)return;
@@ -151,7 +151,7 @@ function v85Month(){if(!S||S.dead)return"";let ev="";const season=S.turn%3===0;
   if(season){if(A.thi>=2)add("danh",E.thiDanhSeason);if(A.hoa>=2)add("danh",A.hoa>=4?E.hoaDanhSeason4:E.hoaDanhSeason)}
   if(A.y>=5)kidsOf(p).forEach(k=>{if(k.hp!=null)k.hp=Math.min(100,k.hp+BAL.eff.j85.hpV85Month)});
   if(A.cam>=5&&(p.sung||0)>=BAL.virx.camSung&&S.emp&&S.emp.mood>0&&roll(BAL.odb.j85.rlV85Month))S.emp.mood--;
-  if(Object.keys(f).length){if(me){apply(f);ev+=`Tài nghệ trong tháng: ${fmt(f)}. `}else ap(p,f)}
+  if(Object.keys(f).length){if(me){const r6k=["sung","danh","duc","tamco","sac","tai"].filter(k=>(f)&&(f)[k]),r6b=r6k.map(k=>+S[k]||0);apply(f);const r6t=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((f)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ");ev+=`Tài nghệ trong tháng: ${r6t}. `}else ap(p,f)}
   /* Đức: Hạnh bậc 3 keeps it rising; it moves Thái hậu / Hoàng hậu and the servants' Lòng */
   if(virtueBonus(p,"hanh").month&&ducOf(p)<BAL.virx.hanhCap)withDeed("giữ đức hạnh (Hạnh bậc 3)",()=>me?apply({duc:BAL.rl.j85.hanhDucMonth}):ap(p,{duc:BAL.rl.j85.hanhDucMonth}));
   const d=ducOf(p),q=queenP(),tf=d>=BAL.ducLv.up?BAL.rl.j85.ducTf:d<BAL.ducLv.down?-BAL.rl.j85.ducTf:0;

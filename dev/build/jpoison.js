@@ -62,7 +62,7 @@ function pgOdds(a,t,e){const P=BAL.pg;const G=pgGuard(t);const tr=Math.round((re
 function pgEffect(a,t,pk){const nm=t===S?"Ngươi":`${rkName(t)} ${t.name}`;
  if(pk==="hacdinh"){if(t===S){die("Trúng độc, không qua khỏi");return `<span class="r">Ngươi trúng độc.</span> `}ap(t,{suc:BAL.pg.hacSuc});try{dieIf(t,"Trúng độc, không qua khỏi")}catch(e){}return `<span class="r">${nm} trúng độc nặng.</span> `}
  if(pk==="docngam"){ap(t,{suc:BAL.eff.jpoison.sucPgEffect});t.sick=Math.max(t.sick||0,BAL.pg.sickMo);return lwOf(t,`${nm} ăn xong thì người mệt dần, thái y bảo trúng hàn khí (Sức ${balSg(BAL.eff.jpoison.sucPgEffect)}, ốm ${kitNumVi(BAL.pg.sickMo)} tháng). `)}
- if(pk==="phanhuy"){ap(t,{sac:BAL.eff.jpoison.sacPgEffect});return lwOf(t,`${nm} nổi mẩn khắp mặt (Sắc ${balSg(BAL.eff.jpoison.sacPgEffect)}). `)}
+ if(pk==="phanhuy"){const gPh=spGot({sac:BAL.eff.jpoison.sacPgEffect},null,t);return lwOf(t,`${nm} nổi mẩn khắp mặt (Sắc ${affTxt(gPh.sac)}). `)}
  if(pk==="xahuong"){if(t.preg&&!t.fake){t.preg=0;t.hidden=false;ap(t,{suc:BAL.eff.jpoison.sucPgEffect_2});return lwOf(t,`<span class="r">${nm} động thai, sảy mất đứa bé (Sức ${balSg(BAL.eff.jpoison.sucPgEffect_2)}).</span> `)}return `${nm} dùng xong không sao. `}
  if(pk==="meduoc"){ap(t,{suc:BAL.eff.jpoison.sucPgEffect_3});t.block=Math.max(t.block||0,BAL.pg.blockWk);return lwOf(t,`${nm} ngủ li bì cả ngày, lỡ thẻ bài ${BAL.pg.blockWk>1?`${kitNumVi(BAL.pg.blockWk)} tuần`:"tuần này"} (Sức ${balSg(BAL.eff.jpoison.sucPgEffect_3)}). `)}return""}
 /* the one act: same function for her and every NPC */

@@ -57,7 +57,7 @@ function kidLifeMonth(){if(!S||S.dead)return"";const B=kmB(),far=[];let ev="";
   if(k.kmS!==T&&(m===S||m.alive)){k.hM=cl(k.hM+B.estr,0,100);if(m===S)far.push(k.name)}}
  /* wards: the foster mother's bond (k.fM) grows while the child lives with her; the Danh of the foster mother on the first month */
  for(const [k,mo] of L){const f=kmFoster(k,mo);if(!f||f==="th"){k.kmF=null;continue}const fk=f===S?"me":"v"+f.id;
-  if(k.kmF!==fk){k.kmF=fk;k.fM=k.fM==null?kmB().hm0[0]:k.fM;ap(f,{danh:B.ward.danh});if(f===S)ev+=`<span class="g">${k.name} mất chỗ dựa nơi mẹ ruột, được giao về cung ngươi nuôi dạy.</span> Danh ${balSg(B.ward.danh)}. `}
+  if(k.kmF!==fk){k.kmF=fk;k.fM=k.fM==null?kmB().hm0[0]:k.fM;const gK=spGot({danh:B.ward.danh},null,f);if(f===S)ev+=`<span class="g">${k.name} mất chỗ dựa nơi mẹ ruột, được giao về cung ngươi nuôi dạy.</span> Danh ${affTxt(gK.danh)}. `}
   else k.fM=cl((k.fM||0)+B.visit,0,100)}
  if(far.length)ev+=`Lâu không gặp, ${far.join(", ")} với ngươi xa cách: Mẫu tử ${balSg(B.estr)}. `;return ev}
 /* the children tab: her wards («Con nuôi») */

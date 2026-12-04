@@ -67,8 +67,8 @@ function mlFeud(p){const B=mlB();let ev="";const G=mlGuest();if(G&&p===S)return"
   if(see)ev+=`${a.name} (cung ${NM(p)}) và ${b.name} (cung ${NM(t)}) giành việc ở Nội vụ phủ, cào cấu nhau giữa sân; ${l.name} bị tát. `}
  else if(k==="frame"){if(roll(B.frameCatch)){/* caught: b is cleared, a is punished by her own master to save face */
    a.loyal=cl(a.loyal-B.frameLoy,0,100);mlFx(typeof penGive==="function"?penGive:null,a,"quy","bị bắt quả tang vu oan người khác",p);
-   const d=mlCaught(p,t,"frame",deedW("mlframe"),`sai người hầu vu oan cung nữ cung ${t===S?"ta":t.name}`);
-   if(see)ev+=`${a.name} (cung ${NM(p)}) vu cho ${b.name} (cung ${NM(t)}) ăn cắp, bị ${t===S?"ngươi":t.name} tra ra; ${a.name} bị phạt quỳ${p===S?`; Danh −${B.caughtDanh}`:t===S&&d?`; chứng cứ về ${p.name} +${d}`:""}. `}
+   let d;const gF=spGot("danh",()=>{d=mlCaught(p,t,"frame",deedW("mlframe"),`sai người hầu vu oan cung nữ cung ${t===S?"ta":t.name}`)},p);
+   if(see)ev+=`${a.name} (cung ${NM(p)}) vu cho ${b.name} (cung ${NM(t)}) ăn cắp, bị ${t===S?"ngươi":t.name} tra ra; ${a.name} bị phạt quỳ${p===S?`; Danh ${affTxt(gF)}`:t===S&&d?`; chứng cứ về ${p.name} +${d}`:""}. `}
   else{b.loyal=cl(b.loyal-B.frameLoy,0,100);b.trouble=wk();mlFx(typeof penGive==="function"?penGive:null,b,"quy","bị vu ăn cắp",t);
    if(roll(B.frameOut)&&t!==S){t.staff.splice(t.staff.indexOf(b),1);mlC("frameOut")}if(see)ev+=`${a.name} (cung ${NM(p)}) vu cho ${b.name} (cung ${NM(t)}) ăn cắp; ${b.name} bị phạt quỳ${t===S?" (ngươi có thể Che chở ở Hậu cung › Cung nhân)":""}. `}}
  else ev+=mlPoisonDo(p,a,t,b,null,0,1);
@@ -82,8 +82,8 @@ function mlPoisonDo(p,a,t,b,caught,own,pre){const B=mlB();let ev="";const see=a=
  if(caught==null?roll(B.poisonCatch):caught){/* caught: the poisoner is taken to Thận hình ti (leaves her master) */mlC("poisonOut");
   if(a===S){mlCaught(p,t,"poison",B.poisonW,`người hầu bỏ độc cung nữ cung ${t.name}`,0,1);ev+=`Thái y tra ra độc trong bát cơm ngươi đưa sang. `;try{die("Bị Thái y tra ra bỏ độc người hầu cung khác, giải sang Thận hình ti")}catch(e){}return ev}
   const i=(p.staff||[]).indexOf(a);if(i>=0)p.staff.splice(i,1);
-  const d=mlCaught(p,t,"poison",B.poisonW,`sai người hầu bỏ độc cung nữ cung ${t===S?"ta":t.name}`,0,own);
-  if(see)ev+=`Thái y tra ra độc trong bát cơm ${AP} đưa sang; ${A} bị giải sang Thận hình ti${p===S?`; Danh −${B.caughtDanh}`:t===S&&d?`; chứng cứ về ${p.name} +${d}`:""}. `}
+  let d;const gP=spGot("danh",()=>{d=mlCaught(p,t,"poison",B.poisonW,`sai người hầu bỏ độc cung nữ cung ${t===S?"ta":t.name}`,0,own)},p);
+  if(see)ev+=`Thái y tra ra độc trong bát cơm ${AP} đưa sang; ${A} bị giải sang Thận hình ti${p===S?`; Danh ${affTxt(gP)}`:t===S&&d?`; chứng cứ về ${p.name} +${d}`:""}. `}
  return ev}
 /* 4. a consort targets another palace's maid (co-op guest: pickTarget (jcoopworld) returns only her, so an NPC's act aimed at her
    household lands on her side, NPC vs NPC rolls on the host) */

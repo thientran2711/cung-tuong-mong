@@ -85,7 +85,7 @@ function econStipend(p){const r=rkOf(p),me=p===S,staff=(p.staff||[]).length;let 
 let ECONLV=null;
 function econDutyOpts(A){const d=A.d,bt=A.bt,sk=A.sk,dd=A.dd;
  return [{n:"Chu toàn lễ nghĩa",fx:Object.assign({bac:-(d+bt)},d&&dd?{danh:dd}:{}),x:`tốn: Bạc -${d+bt} · thành: giữ thể diện${dd?`, ${spPiece("Danh","danh",dd)}`:""}${bt?" · phi tần được thưởng quý ngươi hơn":""}`,go:()=>{const x=econDoDuty(S,true,true);if(x.paid)log(`Ngươi chu toàn lễ nghĩa tháng: Bạc -${d+bt}${x.dg?`, Danh +${x.dg}`:""}.`);else log(`Không đủ bạc lo lễ nghĩa: Danh -${x.dn}${x.du?`, Đức -${x.du}`:""}.`)}},
-  {n:"Bớt lễ nghĩa",fx:{danh:-sk},x:`thành: giữ lại ${d+bt} lượng bạc · mất: ${spPiece("Danh","danh",-sk)}${BAL.dutySkip.duc?`, ${spPiece("Đức","duc",-BAL.dutySkip.duc)}`:""}`,go:()=>{econDoDuty(S,false,true);log(`Ngươi bớt lễ nghĩa tháng: Danh -${sk}${BAL.dutySkip.duc?`, Đức -${BAL.dutySkip.duc}`:""}.`)}}]}
+  {n:"Bớt lễ nghĩa",fx:{danh:-sk},x:`thành: giữ lại ${d+bt} lượng bạc · mất: ${spPiece("Danh","danh",-sk)}${BAL.dutySkip.duc?`, ${spPiece("Đức","duc",-BAL.dutySkip.duc)}`:""}`,go:()=>{const gDu=spGot("duc",()=>econDoDuty(S,false,true));log(`Ngươi bớt lễ nghĩa tháng: Danh -${sk}${BAL.dutySkip.duc?`, Đức ${affTxt(gDu)}`:""}.`)}}]}
 function econDutyTxt(A){const what=[A.d?`lễ nghĩa (lễ tiết, thưởng người hầu, tiếp khách) ${A.d} bạc`:"",A.bt?`ban thưởng phi tần dưới ${A.bt} bạc`:""].filter(Boolean).join(" · ");return `<p class="past">Việc theo phẩm ${A.rn} tháng này: ${what}.</p>`}
 const econStipCard=rcpReg("stipCard",A=>{const L=RCPRE?null:ECONLV;const card={ev:1,t:A.ttl,who:typeof pMe==="function"?pMe():null,h:A.h};
  let ev=null;if(A.SK&&typeof stipEvent==="function"){const SK=L&&L.SK||A.SK;const G=L&&L.G||(typeof ptGBack==="function"&&A.G?ptGBack(JSON.parse(A.G)):[]);ev=stipEvent(G,SK)}
@@ -194,7 +194,7 @@ function econLoyalMaid(p){return p.maid&&!p.maid.spyFor&&(p.maid.loyal||0)>=BAL.
 function econFavor(p){return consorts().filter(v=>v!==p&&!v.out&&v.alive!==false&&rel(v,p)>=netTh(v,"than2")).sort((x,y)=>rel(y,p)-rel(x,p))[0]||null}
 A("spyk","Tự đi dò la",{c:{},ok:()=>true,o:a=>oddsCl(oSpy(a)-BAL.selfMinus),get x(){return `không tốn bạc · tự đi nghe ngóng: dễ lộ hơn · lộ: ${spPiece("Danh","danh",BAL.eff.jecon.danhF)}`},f:(a,t)=>{
  if(aRoll(oddsCl(oSpy(a)-BAL.selfMinus),a)){ap(a,{tamco:BAL.rl.jecon.spykTam});return spyFind(a,t,"tự đi nghe ngóng")}
- relAdd(a,t,BAL.eff.jecon.f);ap(a,{danh:BAL.eff.jecon.danhF});return lwOf(a,`${NMc(a)} rình nghe chuyện ${NM(t)}: <span class="r">bị bắt gặp</span>. Danh ${balSg(BAL.eff.jecon.danhF)}. `)}});
+ relAdd(a,t,BAL.eff.jecon.f);const gE=spGot({danh:BAL.eff.jecon.danhF},null,a);return lwOf(a,`${NMc(a)} rình nghe chuyện ${NM(t)}: <span class="r">bị bắt gặp</span>. Danh ${affTxt(gE.danh)}. `)}});
 /* RECEIVER CHOICE (OD 18/11 ~21:15Z, no forced action): her trusted maid is the ORDERED one (j29 runAct: DIRTY + DIRTY_SENT → jagstf2 stf2Ord, obey / refuse /
    tell, the same as every sent servant); the target's maid answers through the SAME pick as «Mua chuộc cung nữ» (jrcv rcvMaidBribe, cnvBribeOpts with pay 0) */
 A("bribel","Sai cung nữ thân tín lấy lòng",{c:{},ok:(a,t)=>!!econLoyalMaid(a)&&!!t.maid,o:(a,t)=>oddsCl(oBribe(a,t)-BAL.selfMinus),x:`không tốn bạc · cung nữ thân tín thiện cảm -${BAL.loyalCost} · chậm và dễ hỏng hơn`,f:(a,t)=>{
@@ -214,5 +214,5 @@ try{for(const [k,g] of [["spyk","Hại nhỏ"],["bribel","Hại nặng"],["block
  AOUT.spyk=aoLz(()=>`nắm thêm ${balWord(balAb(BAL.eff.jtruth.evN))} chứng cứ nếu tìm ra${spPart("Tâm cơ","tamco",BAL.rl.jecon.spykTam,null,", ")}`/* D-SPY-EMPTY *//* previews: spyFind */,()=>`bị bắt gặp: ${spPiece("Danh","danh",BAL.eff.jecon.danhF)}, nàng thù ${balSg(BAL.eff.jecon.f)}`);AOUT.bribel=[`cung nữ của nàng ngả về phía ngươi (dò ra mưu kế: ${balAb(BAL.eff.jecon.evF)} chứng cứ)`,`bị báo cho chủ: nàng nắm ${balAb(BAL.ag.ev.one)} chứng cứ`];AOUT.blockf=["2 tuần nàng không được lật thẻ","không thành; người quen vẫn mất thiện cảm"];
  J78VERB.spyk="tự dò la {t}";J78VERB.bribel="sai cung nữ lấy lòng người của {t}";J78VERB.blockf="nhờ người rút thẻ bài của {t}"}catch(e){}
 /* watched more at high rank */
-(function(){const c0=caught;caught=function(a,t,ps,desc){const r=c0.apply(this,arguments);try{if(r&&a&&rkOf(a)>=BAL.watchRank){const n=rkOf(a)-BAL.watchRank+1;ap(a,{danh:-n});return r+lwOf(a,`Phẩm cao, nhiều mắt nhìn: Danh -${n}. `)}}catch(e){}return r}})();
+(function(){const c0=caught;caught=function(a,t,ps,desc){const r=c0.apply(this,arguments);try{if(r&&a&&rkOf(a)>=BAL.watchRank){const n=rkOf(a)-BAL.watchRank+1;const gWr=spGot({danh:-n},null,a);return r+lwOf(a,`Phẩm cao, nhiều mắt nhìn: Danh ${affTxt(gWr.danh)}. `)}}catch(e){}return r}})();
 window.econSchemePrice=econSchemePrice;window.actCAt=actCAt;window.econSchemeMul=econSchemeMul;

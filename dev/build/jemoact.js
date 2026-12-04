@@ -226,7 +226,7 @@ function eaCards(){const M=eaMine();if(!M.g)return[];const g=M.g==="ghen"?"buon"
  const emoNm=()=>{try{const e=emoGet(S);return e&&e.k!=="binh"&&e.k!=="vui"?EMO[e.k]:""}catch(e){return""}};
  const mk=(key,o)=>Object.assign({ea:key,o:100,k:C[key].k,dom:o.dom||"Sức khỏe",w:{},c:{},l:{}},o);
  if(g==="gian"){const c=C.dapdo;A.push(mk("dapdo",{n:"Đập đồ",t:"Ném vỡ chén trà, bình hoa cho hả cơn giận.",c:{bac:-c.bac},x:`${mood(c.mood)}${emoNm()?`, bớt ${emoNm()} ${c.emo}`:""} · kèm: cung nhân xì xào, ${spPiece("Danh","danh",-c.danh)}`,
-   go:()=>{apply({danh:-c.danh});const d=ventMe(c.mood,"đập đồ cho hả giận",c.emo);log(`Ngươi ném vỡ chén trà, bình hoa; cơn giận nguôi đi (tâm trạng ${sgn(d||c.mood)}). Cung nhân xì xào (Danh −${c.danh}).`)}}));
+   go:()=>{const gVd=spGot({danh:-c.danh});const d=ventMe(c.mood,"đập đồ cho hả giận",c.emo);log(`Ngươi ném vỡ chén trà, bình hoa; cơn giận nguôi đi (tâm trạng ${sgn(d||c.mood)}). Cung nhân xì xào (Danh ${affTxt(gVd.danh)}).`)}}));
   const L=myMaids();if(L.length){const c2=C.mang;const one=L.length===1?L[0]:null;
    A.push(mk("mang",{n:"Mắng cung nữ",dom:"Thưởng phạt",t:one?`Quát mắng ${one.name} một trận cho hả giận.`:"Chọn một cung nữ, quát mắng một trận cho hả giận.",x:`${mood(c2.mood)}${emoNm()?`, bớt ${emoNm()} ${c2.emo}`:""} · kèm: thiện cảm ${one?one.name:"người bị mắng"} −${c2.loy}`,
     go:()=>eaScoldPick(L,c2)}))}}
@@ -415,7 +415,7 @@ function eaDo(p,r){const at=typeof window.tpAt==="function"?window.tpAt(p,null):
 function eaDo0(p,r){const F=BAL.ea.fx[r.k]||{vent:BAL.ea.ventDef},me=p===S,res=[];let h="",target=null;const add=(t)=>res.push(t);
  /* the outburst spends the feeling: her bar moves toward calm (down from joy, up from a low mood); TEMPER-OUTBURST: an option of the choice (r.pv) vents BAL.ea.pick.vent, the same for all */
  const VV=r.pv?BAL.ea.pick.vent:F.vent;const vent=()=>{if(me){const d=ventMe((eaMV()>0?-1:1)*VV,lc1(r.n));if(d)add(`tâm trạng ${sgn(d)}`)}else ventNpc(p,VV)};
- const pay=(o)=>{if(me){if(!r.fxPaid)apply(o)}else ap(p,o);/* TEMPER-OUTBURST: her option row's fx already paid her own stats (j3 chooseM applies fx, then go) */for(const k in o){const lb=EA_LB[k]||(typeof NAMES!=="undefined"&&NAMES[k]);if(o[k]&&lb)add(me?`${lb} ${sgn(o[k])}`:eaN(p,lb,o[k]))}};
+ const pay=(o)=>{let g=null;if(me){if(!r.fxPaid)g=spGot(o)}else g=spGot(o,null,p);/* D-RESULT-MEASURE: g = the landed change (null when her row fx already paid it) *//* TEMPER-OUTBURST: her option row's fx already paid her own stats (j3 chooseM applies fx, then go) */for(const k in o){const lb=EA_LB[k]||(typeof NAMES!=="undefined"&&NAMES[k]);if(o[k]&&lb)add(me?`${lb} ${g?affTxt(g[k]):sgn(o[k])}`:eaN(p,lb,g?g[k]:o[k]))}return g};
  const ml=maidOf(p);const M=ml.length?eaVictim(ml):null;
  switch(r.k){
  case"dapdo":pay({bac:-Math.min(F.bac,me?S.bac:(p.bac||0)),danh:-F.danh});h=me?"Cơn giận dồn nén mấy hôm bỗng trào lên. Ngươi hất tay, chén trà, bình hoa vỡ tan dưới đất; cung nhân sợ hãi quỳ rạp thu dọn.":`${Nm(p)} nổi giận đập vỡ đồ trong cung.`;break;
@@ -442,11 +442,11 @@ function eaDo0(p,r){const F=BAL.ea.fx[r.k]||{vent:BAL.ea.ventDef},me=p===S,res=[
   case"trang":pay({bac:-Math.min(F.bac,me?S.bac:(p.bac||0)),sung:F.sung});h=me?"Ngươi sai mở rương lấy xiêm y mới, trâm ngọc mới, trang điểm lộng lẫy ngồi chờ ngự giá. Tin truyền đến tai Hoàng thượng.":`${Nm(p)} trang điểm lộng lẫy chờ ngự giá.`;break;
   case"tho":pay({suc:-F.suc,danh:F.danh});h=me?"Lòng vui, ngươi dạo vườn ngắm hoa, ngâm thơ đến tận khuya; sáng ra mấy câu thơ đã truyền khắp cung, còn người thì mỏi mệt.":`${Nm(p)} ngâm thơ ngắm hoa đến khuya.`;break;
   case"theu":pay({suc:-F.suc,sung:F.sung});h=me?"Lòng vui, ngươi ngồi thêu một chiếc túi thơm đến khuya rồi sai người dâng lên Hoàng thượng. Ngài cầm lên ngắm, khẽ mỉm cười.":`${Nm(p)} thêu túi thơm dâng Hoàng thượng.`;break;
-  case"kexau":{const t=eaRival(p);if(!t)return null;target=t;if(t===S)apply({danh:-F.rd});else ap(t,{danh:-F.rd});const dO=oanGot(t,p,()=>oanAdd(t,p,F.oan));pay({danh:-F.danh});if(me){add(lwOf(t,`${nm(t)} Danh −${F.rd}`));add(`${nm(t)} oán ngươi ${affTxt(dO)}`)}
+  case"kexau":{const t=eaRival(p);if(!t)return null;target=t;const gRd=spGot({danh:-F.rd},null,t);const dO=oanGot(t,p,()=>oanAdd(t,p,F.oan));pay({danh:-F.danh});if(me){add(lwOf(t,`${nm(t)} Danh ${affTxt(gRd.danh)}`));add(`${nm(t)} oán ngươi ${affTxt(dO)}`)}
    h=me?`Ngươi kể với cung nữ mấy chuyện chẳng hay về ${nm(t)}; chẳng mấy hôm lời đồn đã lan ra khỏi cung.`:`${Nm(p)} kể xấu ${t===S?"ngươi":t.name} với cung nữ; lời đồn lan khắp hậu cung.`;break}
-  case"cham":{const t=eaMockT(p);if(!t)return null;target=t;const d=affGot(t,p,()=>affAdd(t,p,-F.rel));oanAdd(t,p,F.oan);if(me)add(`${nm(t)} thiện cảm ${affTxt(d)}`);pay({danh:-F.danh});
+  case"cham":{const t=eaMockT(p);if(!t)return null;target=t;const d=affGot(t,p,()=>affAdd(t,p,-F.rel));oanAdd(t,p,F.oan);if(me)add(`${nm(t)} thiện cảm ${affTxt(d)}`);const gCh=pay({danh:-F.danh});
   h=me?`Gặp ${nm(t)} ở ngự hoa viên, cơn ghen trào lên, ngươi buông mấy câu châm chọc. Người xung quanh nghe rõ cả.`:`${Nm(p)} châm chọc ${t===S?"ngươi":t.name} trước mặt mọi người.`;
-  if(t===S&&!me)eaHitMe(p,"cham");break}
+  if(t===S&&!me)eaHitMe(p,"cham",{d:gCh?gCh.danh:null});break}
  case"thuong":{const st=staffOf(p);const b=Math.min(F.bac,me?S.bac:(p.bac||0));pay({bac:-b});for(const s of st)loyAdd(s,F.loy);add(`lòng cung nhân +${F.loy}`);h=me?"Lòng vui như mở hội, ngươi mở rương, thưởng bạc cho cả cung. Cung nhân mừng rỡ tạ ơn.":`${Nm(p)} vui vẻ thưởng bạc cho cung nhân.`;break}
  case"khoe":pay({danh:F.danh});try{if(me)ghenAll(F.ghen,"ngươi kể khoe ân sủng");else for(const x of liveC())if(x!==p)oanAdd(x,p,Math.round(F.ghen/BAL.ea.half))}catch(e){}if(me)add(`kẻ ganh ghen +${ghenN(F.ghen)}`);h=me?"Vui quá hóa đắc ý, ngươi kể chuyện ân sủng của mình với các phi tần. Có người cười theo, có người tái mặt.":`${Nm(p)} khoe khoang ân sủng với các phi tần.`;break;
  case"tiec":{pay({bac:-Math.min(F.bac,me?S.bac:(p.bac||0))});/* G3: she asks the two she likes best */const fr=[];{const P=liveC().filter(x=>x!==p);for(let n=0;n<F.n&&P.length;n++){const x=npwPick(P,y=>1+Math.max(0,aff(p,y)));if(!x)break;fr.push(x);P.splice(P.indexOf(x),1)}}const fd=fr.map(x=>affGot(x,p,()=>affAdd(x,p,F.aff)))/* the real rise per guest (law 4) */;if(me&&fr.length)add(fr.map((x,i)=>`${nm(x)} thiện cảm ${affTxt(fd[i])}`).join(", "));/* rv-plr4 r8 (undef-scan): x was out of scope here; each friend's gain is scaled by her own trust trait (j28 affAdd), so one line per person */
@@ -454,14 +454,14 @@ function eaDo0(p,r){const F=BAL.ea.fx[r.k]||{vent:BAL.ea.ventDef},me=p===S,res=[
  case"hat":pay({suc:-F.suc,tai:F.tai});h=me?"Vui quá, ngươi ôm đàn ca hát đến tận khuya, sáng ra mệt rã rời.":`${Nm(p)} ca hát thâu đêm.`;break;
  case"ban":{const L=liveC();for(const x of L)ap(x,{bac:F.bac});try{const T=S.trieu,N=NK().e;if(T&&T.kho!=null){T.kho=clp(T.kho-N.kho,0,100);add(`quốc khố −${N.kho}`)}}catch(x){}
   if(!S.out){apply({bac:F.bac});eaHitMe(p,"ban");add(`Bạc +${F.bac}`)}h=`${Nm(p)} vui, ban thưởng khắp hậu cung${S.out?"":", ngươi cũng có phần"}.`;break}
- case"noi":{const t=eaTargetET(p);if(!t)return null;target=t;if(t===S){apply({sung:-F.sung});eaHitMe(p,"noi")}else ap(t,{sung:-F.sung});add(eaN(t,"Sủng",-F.sung));h=`Hoàng thượng nổi giận với ${t===S?"ngươi":t.name}.`;break}
+ case"noi":{const t=eaTargetET(p);if(!t)return null;target=t;let gNo=-F.sung;if(t===S){apply({sung:-F.sung});eaHitMe(p,"noi")}else gNo=spGot("sung",()=>ap(t,{sung:-F.sung}),t);add(eaN(t,"Sủng",gNo));h=`Hoàng thượng nổi giận với ${t===S?"ngươi":t.name}.`;break}
  case"quo":{const t=eaTargetET(p);if(!t)return null;target=t;const Tq=eaTemper(p),Qm=Tq.k==="hot"?Q6().hot:Tq.k==="timid"?Q6().timid:1,th=Math.max(1,Math.round(F.th*Qm)),dn=Math.max(1,Math.round(F.danh*Qm));
-  if(t===S){apply({th:-th});eaHitMe(p,"quo",{n:th,tk:Tq.k});add(`Thái hậu thiện cảm −${th}`)}else if((rivals||[]).includes(t)){ap(t,{danh:-dn});add(eaN(t,"Danh",-dn))}h=`Thái hậu ${QUO_W[Tq.k]} ${t===S?"ngươi":t.name}.`;break}
+  if(t===S){apply({th:-th});eaHitMe(p,"quo",{n:th,tk:Tq.k});add(`Thái hậu thiện cảm −${th}`)}else if((rivals||[]).includes(t)){const gQd=spGot({danh:-dn},null,t);add(eaN(t,"Danh",gQd.danh))}h=`Thái hậu ${QUO_W[Tq.k]} ${t===S?"ngươi":t.name}.`;break}
  /* ---- the Emperor ---- */
  case"eruou":{const E=S.emp,N=NK().e;E.eaQ=W();E.eaQx=0;E.mood=Math.max(E.mood||0,2);let ill="";if(!illOf(E)&&roll(N.ill)&&eaIll(E,"phonghan"))ill=", nhiễm phong hàn"
   h=`Hoàng thượng một mình uống rượu đến khuya; đêm ấy không lật thẻ bài${ill}.`;break}
  case"emat":{const E=S.emp;E.mood=Math.max(E.mood||0,2);E.eaQ=W();E.eaQx=NK().e.away;h=`Hoàng thượng mất ngủ, thức phê tấu chương; tuần này long nhan mệt mỏi, ít vào hậu cung.`;break}
- case"nghi":{const t=eaTargetET(p);if(!t)return null;target=t;const n=NK().e.sung;if(t===S){apply({sung:-n});eaHitMe(p,"nghi",{n})}else ap(t,{sung:-n});add(eaN(t,"Sủng",-n));h=`Hoàng thượng sinh lòng nghi kỵ ${t===S?"ngươi":t.name}.`;break}
+ case"nghi":{const t=eaTargetET(p);if(!t)return null;target=t;const n=NK().e.sung;let gNg=-n;if(t===S){apply({sung:-n});eaHitMe(p,"nghi",{n})}else gNg=spGot("sung",()=>ap(t,{sung:-n}),t);add(eaN(t,"Sủng",gNg));h=`Hoàng thượng sinh lòng nghi kỵ ${t===S?"ngươi":t.name}.`;break}
  /* ---- Thái hậu ---- */
  case"tkinh":{const N=NK().t;let ill="";if(!S.thIll&&roll(N.ill)){eaIll(p,r.g==="so"?"matngu":"phonghan",r.g==="so"?"so":null);ill="; sáng ra người nhiễm bệnh"}
   const L=[S].concat(liveC()).filter(x=>!(x===S&&(S.out||S.dead||S.confined)));const f=L.sort((a,b)=>(b.th||0)-(a.th||0))[0];if(f){target=f;ap(f,{suc:-N.suc,th:N.thUp});add(eaN(f,"Sức",-N.suc));add(f===S?`Thái hậu thiện cảm +${N.thUp}`:`Thái hậu quý nàng thêm +${N.thUp}`)}
@@ -521,7 +521,7 @@ const eaHitMineCard=rcpReg("eaHitMine",(p,m)=>{if(!p||!m)return null;const c={ev
 function eaHitMe(p,k,o){try{o=o||{};cnt(EA_N.hitMe,k);const F=BAL.ea.fx[k]||{};const tk=o.tk||"even";
  if(!eaMeSlot())return;
  const quoH={hot:"Thái hậu đang giận, lúc thỉnh an đập tay xuống án, quở mắng ngươi nặng lời trước mặt mọi người.",even:"Thái hậu đang không vui, lúc thỉnh an nghiêm giọng quở trách ngươi mấy câu trước mặt mọi người.",timid:"Thái hậu đang không vui, lúc thỉnh an thở dài, khẽ trách ngươi mấy câu."}[tk];
- const T={cham:["Bị châm chọc",`<p>${Nm(p)} gặp ngươi ở ngự hoa viên, buông mấy câu châm chọc chua cay. Người xung quanh nghe rõ cả.</p>`,lwOf(p,`${Nm(p)} mất mặt (Danh −${F.danh}); ngươi để bụng`),"img/act-dap-tra-mia-h.webp"],
+ const T={cham:["Bị châm chọc",`<p>${Nm(p)} gặp ngươi ở ngự hoa viên, buông mấy câu châm chọc chua cay. Người xung quanh nghe rõ cả.</p>`,lwOf(p,`${Nm(p)} mất mặt (Danh ${o.d!=null?affTxt(o.d):`−${F.danh}`}); ngươi để bụng`),"img/act-dap-tra-mia-h.webp"],
   ban:[p===S.thO?"Thái hậu ban thưởng":"Hoàng thượng ban thưởng",`<p>${p===S.thO?"Thái hậu":"Hoàng thượng"} đang vui, ban thưởng khắp hậu cung. Thái giám mang bạc đến cung ngươi.</p>`,`Bạc +${F.bac}`,"img/act-thuong.webp"],
   noi:["Long nhan đại nộ",`<p>Hoàng thượng đang giận, một lời của ngươi chạm đúng chỗ phật ý. Ngài phất tay áo bỏ đi.</p>`,sgStat(-F.sung),"img/act-xu-toi-h.webp"],
   quo:["Thái hậu quở trách",`<p>${quoH}</p>`,`Thái hậu thiện cảm −${o.n||F.th}`,"img/act-xu-toi-h.webp"],
@@ -573,7 +573,7 @@ function eaExtMe(){const M=eaMine(),A=eaS(),X=E().ext,w=W();const ext=Math.abs(M
  if(!ext||A.xn<X.wk||(A.xcd||0)>w)return false;A.xcd=w+X.cd;A.xn=0;cnt(EA_N.ext,ext);const ui=!window.__bot&&typeof Q!=="undefined";
  let t,h,past,art;
  if(ext==="buon"||ext==="ghen"){catchIll(S,"tambenh");eaRoot(S,"tambenh",ext);t="Ưu uất thành bệnh";art="img/ev-benh-tat.webp";h=`<p>Nỗi buồn đè nặng mấy tuần liền, ngươi biếng ăn mất ngủ. Thái y bắt mạch, lắc đầu: “Tâm bệnh còn phải tâm dược chữa.”</p>`;past="Mắc Tâm bệnh"}
- else if(ext==="gian"){apply({danh:-X.danh});t="Lỡ lời";art="img/act-dap-tra-mia-h.webp";h=`<p>Cơn giận ủ mấy tuần liền, lúc thỉnh an ngươi buột miệng một câu nặng lời. Lời nói ra như bát nước hắt đi, cả hậu cung truyền tai nhau.</p>`;past=`Danh −${X.danh}`}
+ else if(ext==="gian"){const gXm=spGot({danh:-X.danh});t="Lỡ lời";art="img/act-dap-tra-mia-h.webp";h=`<p>Cơn giận ủ mấy tuần liền, lúc thỉnh an ngươi buột miệng một câu nặng lời. Lời nói ra như bát nước hắt đi, cả hậu cung truyền tai nhau.</p>`;past=`Danh ${affTxt(gXm.danh)}`}
  else if(ext==="vui"){try{ghenAll(X.ghen,"ngươi đắc ý ra mặt")}catch(e){}A.smug=w+X.smugWk;t="Đắc ý quên mình";art="img/ev-tin-don.webp";h=`<p>Mấy tuần liền mọi chuyện thuận lợi, ngươi vui ra mặt, nói cười chẳng giữ ý. Kẻ ganh ghét bắt đầu thì thầm sau lưng.</p>`;past=`Kẻ ganh ghen +${ghenN(X.ghen)}; ${X.smugWk} tuần tới kẻ ganh ghen thêm`}
  else if(ext==="so"){catchIll(S,"matngu");eaRoot(S,"matngu","so");t="Lo âu mất ngủ";art="img/act-xa-huong.webp";h=`<p>Lo âu mấy tuần liền, đêm nào ngươi cũng trằn trọc đến canh năm. Thái y nói ngươi mắc chứng mất ngủ.</p>`;past="Mắc Chứng mất ngủ"}
  log(`<span class="r">${t}.</span> ${past}.`);
@@ -586,7 +586,7 @@ function eaExtNpc(p,g){const X=E().ext,w=W(),e=p.emo;const ext=e&&g&&eaBarOk(p,g
  if(kd==="c"){
   if(sad){if(typeof catchIll==="function")catchIll(p,"tambenh");eaRoot(p,"tambenh",ext);line=`${Nm(p)} ưu uất thành bệnh.`}
   else if(ext==="so"){if(typeof catchIll==="function")catchIll(p,"matngu");eaRoot(p,"matngu","so");line=`${Nm(p)} lo âu đến mất ngủ.`}
-  else if(ext==="gian"){ap(p,{danh:-X.danh});line=eaL(`${Nm(p)} giận quá lỡ lời`,[eaN(p,"Danh",-X.danh)])}
+  else if(ext==="gian"){const gXg=spGot({danh:-X.danh},null,p);line=eaL(`${Nm(p)} giận quá lỡ lời`,[eaN(p,"Danh",gXg.danh)])}
   else if(ext==="vui"){for(const x of liveC())if(x!==p)oanAdd(x,p,X.oan);line=`${Nm(p)} đắc ý ra mặt, bị người ganh ghét.`}}
  else if(kd==="s"){
   if(sad||ext==="so"){eaIll(p,sad?"tambenh":"matngu",ext);line=`${p.name} ${sad?"ưu uất thành bệnh":"lo âu đến mất ngủ"}, phải nghỉ việc hầu.`}

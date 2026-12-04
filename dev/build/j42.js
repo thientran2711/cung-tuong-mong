@@ -215,11 +215,11 @@ function srvErrandDone(){const sn=S.srv.sent;if(!sn||sn.done)return"";sn.done=1;
  return r}
 /* E2-SIMPLIFY-B (law 2 no chains; owner «dò la, sau đó đem chứng cứ về»): news she hears is BẨM to her master in the same tap — the master holds
    SRVA.tellMis.ev chứng cứ of that consort, Chủ tin + (SRVA.tellMis.w). Was: hold it (S.srv.intel) › walk to the master › «Bẩm tin dò được». NPC servants the same (jagknow / jagstaff). */
-function srvTellNow(vid){const m=srvM();const v=vid!=null?RV(vid):null;if(!m||!v||!v.alive||v===m)return"";/*evok: servant-mode intel; capped*/const d=evA(m,v,SRVA.tellMis.ev);const w=srvWa("tellMis",S,m);apply(w);
+function srvTellNow(vid){const m=srvM();const v=vid!=null?RV(vid):null;if(!m||!v||!v.alive||v===m)return"";/*evok: servant-mode intel; capped*/const d=evA(m,v,SRVA.tellMis.ev);const w=srvWa("tellMis",S,m);const r6k=["sung","danh","duc","tamco","sac","tai"].filter(k=>(w)&&(w)[k]),r6b=r6k.map(k=>+S[k]||0);apply(w);const r6t=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((w)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ");
  /* law 3 / 6a: the line says what REALLY changed: a piece only when the deed cap let one in (evA returns it) */
- return ` Ngươi bẩm ngay với ${m.name}: ${d>0?`chủ nắm ${balAb(d)} chứng cứ của ${v.name}`:`chủ đã rõ chuyện ${v.name}, chưa thành chứng cứ mới`} · ${fmt(w)}.`}
-function srvBesideNow(m){if(!m)return"";const ok=roll(od(SRVA.beside.o(S,m)));apply(ok?SRVA.beside.w:SRVA.beside.l);
- return `Hầu bên cạnh ${m.name}: ${ok?'<span class="g">thành</span>':'<span class="r">hỏng</span>'}. ${fmt(ok?SRVA.beside.w:SRVA.beside.l)}.`}
+ return ` Ngươi bẩm ngay với ${m.name}: ${d>0?`chủ nắm ${balAb(d)} chứng cứ của ${v.name}`:`chủ đã rõ chuyện ${v.name}, chưa thành chứng cứ mới`} · ${r6t}.`}
+function srvBesideNow(m){if(!m)return"";const ok=roll(od(SRVA.beside.o(S,m)));const r6k=["sung","danh","duc","tamco","sac","tai"].filter(k=>(ok?SRVA.beside.w:SRVA.beside.l)&&(ok?SRVA.beside.w:SRVA.beside.l)[k]),r6b=r6k.map(k=>+S[k]||0);apply(ok?SRVA.beside.w:SRVA.beside.l);const r6t=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((ok?SRVA.beside.w:SRVA.beside.l)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ");
+ return `Hầu bên cạnh ${m.name}: ${ok?'<span class="g">thành</span>':'<span class="r">hỏng</span>'}. ${r6t}.`}
 /* E2-SIMPLIFY-B: the errand done in the same tap as the walk (the old chip «Làm xong» stays only for a save that holds an errand still open) */
 function srvErrandNow(){const sn=S.srv.sent;if(!sn||sn.done)return"";apply({tin:BAL.errand.tin});const r=srvErrandDone();
  return `Việc chủ sai: ${sn.n.replace(/^./,c=>c.toLowerCase())}: <span class="g">xong</span>. Chủ tin +${BAL.errand.tin} · công lao ${balSg(BAL.eff.j42.srvErrandDone_2)}.${r.replace(/^Xong việc chủ sai\./,"")}`}

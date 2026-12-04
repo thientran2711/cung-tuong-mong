@@ -33,10 +33,10 @@ const egQueen=()=>S.rank>=EG_HH(),egHeirMine=()=>!!(S.heir&&S.heir.k&&S.heir.k.a
    at the top seat below Hoàng hậu: Thái hậu and court weight for the lập hậu choice; already Hoàng hậu: the seat holds (che chở months). */
 function egHauWin(){const R=BAL.road.end;try{if(S.rank>=EG_HH()){S.shield=Math.max(S.shield||0,R.hauShield);return `Ngôi Trung cung vững thêm: ${R.hauShield} tháng không ai lay nổi.`}
  if(S.rank<EG_TOP()&&typeof exGrace==="function"){exGrace(S,"m");return `Được ân thi tấn phong ngay, khỏi đợi đủ điều kiện (lên ${egRankN(S.rank+1)} nếu qua).`}
- if(S.thDead){apply({danh:R.hauDanh});return `Triều thần nghiêng về ngươi khi bàn lập hậu: Danh +${R.hauDanh}.`}
- apply({th:R.hauTh,danh:R.hauDanh});return `Thái hậu và triều thần nghiêng về ngươi khi bàn lập hậu: Thái hậu quý ngươi +${R.hauTh}, Danh +${R.hauDanh}.`}catch(e){console.error(e)}return""}
+ if(S.thDead){const gRm25=spGot({danh:R.hauDanh});return `Triều thần nghiêng về ngươi khi bàn lập hậu: Danh ${affTxt(gRm25.danh)}.`}
+ const gRm26=spGot({th:R.hauTh,danh:R.hauDanh});return `Thái hậu và triều thần nghiêng về ngươi khi bàn lập hậu: Thái hậu quý ngươi +${R.hauTh}, Danh ${affTxt(gRm26.danh)}.`}catch(e){console.error(e)}return""}
 /* ch14 win: her son. No Thái tử yet and he is dear enough to Hoàng thượng → he is set (j1 setHeir); else his weight grows (j67 e67heir). */
-function egKeWin(){const R=BAL.road.end;try{const s=son67();if(!s){apply({danh:R.keDanh});return `Danh +${R.keDanh}: lục cung gọi ngươi là mẹ hiền.`}
+function egKeWin(){const R=BAL.road.end;try{const s=son67();if(!s){const gRm27=spGot({danh:R.keDanh});return `Danh ${affTxt(gRm27.danh)}: lục cung gọi ngươi là mẹ hiền.`}
  if(egHeirMine())return e67heir(R.keHeir);
  if(egHeirNone()&&(s.fond||0)>=R.keFond&&typeof setHeir==="function"){const d0=S.danh||0;setHeir(s,null);const dd=(S.danh||0)-d0;/* law 4 (review/j51-heir-danh): the Danh the jkidlife setHeir wrap really applied (BAL.kid.heirDanh; 0 when her own son already held it), as j3 / j51 print it */return `<b class="g">${s.name} được lập làm Thái tử.</b>${dd?` Danh ${balSg(dd)}.`:""}`}
  return e67heir(R.keHeir)}catch(e){console.error(e)}return""}

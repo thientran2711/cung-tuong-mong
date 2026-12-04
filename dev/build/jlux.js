@@ -159,13 +159,13 @@ function luxEdictTry(){const B=BAL.lux;if(!S||S.dead)return"";
  S.luxEdict={until:S.turn+B.edictM,at:S.turn,by};return luxEdictCard(S.luxEdict)}
 function luxMonthX(p){const B=BAL.lux;let r="";const me=p===S;if(!p||p.alive===false)return"";
  let x={lv:0,sc:0,bud:1};try{x=luxOf(p,{noMk:1})}catch(e){}const ratio=x.bud?x.sc/x.bud:0;/* month tick: clothes only (makeup-lux) */
- if(p.out){if(ratio>B.occ.lanh.hi){if(me){apply({duc:B.lanhDuc});r+=`Ở lãnh cung mà còn ăn vận xa xỉ, người ta chê ngươi không biết hối lỗi. Đức ${B.lanhDuc}. `}else ap(p,{duc:B.lanhDuc})}return r}
+ if(p.out){if(ratio>B.occ.lanh.hi){if(me){const gLx1=spGot({duc:B.lanhDuc});r+=`Ở lãnh cung mà còn ăn vận xa xỉ, người ta chê ngươi không biết hối lỗi. Đức ${affTxt(gLx1.duc)}. `}else ap(p,{duc:B.lanhDuc})}return r}
  const was=luxXaHoa(p);const rep=luxRepTick(p);
- if(rep>=B.repOn){if(me){apply({danh:B.repDanh});if(!S.thDead)apply({th:B.repTh});r+=`Hậu cung gọi ngươi là người xa hoa${!was?" (tiếng xa hoa mới nổi)":""}. Danh ${B.repDanh}${!S.thDead?`, Thái hậu ${B.repTh}`:""}. `}
+ if(rep>=B.repOn){if(me){const gLx2=spGot({danh:B.repDanh});if(!S.thDead)apply({th:B.repTh});r+=`Hậu cung gọi ngươi là người xa hoa${!was?" (tiếng xa hoa mới nổi)":""}. Danh ${affTxt(gLx2.danh)}${!S.thDead?`, Thái hậu ${B.repTh}`:""}. `}
   else{ap(p,{danh:B.repDanh});spAdd(p,"th",B.repTh)}}
  else if(was&&me)r+="Tiếng xa hoa của ngươi đã lắng. ";
- if(luxEdictOn()){const R=luxRange(p,"thinhan");if(ratio>R.hi){if(me){apply({duc:B.edictDuc});if(!S.thDead&&S.luxEdict.by==="th")apply({th:B.edictTh});r+=`<span class="r">Ngươi ăn vận quá lệnh tiết kiệm. Đức ${B.edictDuc}${!S.thDead&&S.luxEdict.by==="th"?`, Thái hậu ${B.edictTh}`:""}.</span> `}else ap(p,{duc:B.edictDuc})}
-  else if(x.sc>0&&ratio<=R.fit[1]&&roll(B.plainP)){if(me){apply({duc:B.plainDuc});r+=`Ngươi giữ lệnh tiết kiệm, được khen. Đức +${B.plainDuc}. `}else ap(p,{duc:B.plainDuc})}}
+ if(luxEdictOn()){const R=luxRange(p,"thinhan");if(ratio>R.hi){if(me){const gLx3=spGot({duc:B.edictDuc});if(!S.thDead&&S.luxEdict.by==="th")apply({th:B.edictTh});r+=`<span class="r">Ngươi ăn vận quá lệnh tiết kiệm. Đức ${affTxt(gLx3.duc)}${!S.thDead&&S.luxEdict.by==="th"?`, Thái hậu ${B.edictTh}`:""}.</span> `}else ap(p,{duc:B.edictDuc})}
+  else if(x.sc>0&&ratio<=R.fit[1]&&roll(B.plainP)){if(me){const gRm32=spGot({duc:B.plainDuc});r+=`Ngươi giữ lệnh tiết kiệm, được khen. Đức ${affTxt(gRm32.duc)}. `}else ap(p,{duc:B.plainDuc})}}
  /* NPCs learn: with tiếng xa hoa or above an edict they tone down (nết Kiêu ngạo / Tham vọng seldom) — j92 wdAutoFor one phẩm lower */
  if(!me){try{const over=luxXaHoa(p)||(luxEdictOn()&&ratio>luxRange(p,"thinhan").hi);const t=traitsOf(p);
   const W=BAL.ag.why.luxCalm;const proud=t.some(x=>x==="Kiêu ngạo"||x==="Tham vọng");/* npc-purpose G2: she weighs her name (tiếng xa hoa, the edict) against her pride */

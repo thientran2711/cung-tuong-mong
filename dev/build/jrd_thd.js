@@ -74,7 +74,7 @@ rdDef("thd_tho",6,{t:"Tập nháp bị trộm",w:"maid",sj:"tập thơ nháp c�
   mid:{tag:"Viết lại từ trí nhớ",t:"Ngươi có lại một phần thơ, phần kia trôi đi đâu không biết."},
   lose:{tag:"Tập nháp nằm trong tay {v}",t:()=>`Khám không ra. {v} được ${qOn()?"Hoàng hậu":"Hoàng thượng"} an ủi, còn ngươi bị nhắc nhở. Thơ ngươi giờ nằm trong tay người ghét ngươi nhất.`,
    /* the comforter's displeasure falls on Hoàng hậu favour only while she sits, else on Sủng (review road-b3-r1 item 5) */
-   go:(A,G)=>{rdOan(A,"v",G[0]);const d=qOn()?rdGo("thd_tho_6",0):rdGo("thd_tho_6",1);ap67(d);return fmt(d)}}}});
+   go:(A,G)=>{rdOan(A,"v",G[0]);const d=qOn()?rdGo("thd_tho_6",0):rdGo("thd_tho_6",1);const r6k=["sung","danh","duc","tamco","sac","tai"].filter(k=>(d)&&(d)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(d);return [spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((d)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ")}}}});
 
 rdDef("thd_tho",7,{t:"Vòng thi Ngự hoa viên",w:"emp",sj:"vòng thi Xuân thí",cast(A){A.n1=A.n1||(S.st.f14&&S.st.f14.n1)||"Hàn lâm học trò của cha";return rdCast(A,["v"])},
  g:"Xuân thí mở ở Ngự hoa viên. Hoàng thượng ngồi trên, Hàn lâm viện chấm thơ dưới, một nén hương cho một bài. {v} ngồi cách ngươi ba chỗ.",

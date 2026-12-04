@@ -271,7 +271,7 @@ function pmLadFor(a,t,x){if(!x||x.a!=="duel"||!pmLadOn(x.kind))return false;cons
 function pmLadAim(v){const A=B().lad.arts.slice().sort((x,y)=>pmTal(v,y)-pmTal(v,x));for(const k of A){if(k!=="dauho"&&!pmArts(v,v).some(z=>z.kind===k))continue;/* she plays that art herself */const L=pmLad(k),i=L.indexOf(v);if(i<=0)continue;
   for(let j=i-1;j>=Math.max(0,i-B().lad.reach);j--){const t=L[j];if(t&&live(t)&&!t.confined&&pmArts(v,t).some(z=>z.kind===k))return{p:t,kind:k}}}return null}
 /* places 1..n earn Danh each month (everyone the same, law 1) */
-function pmLadMonth(){const T=B().lad.top,out=[];for(const k of B().lad.arts){const L=pmLad(k);T.forEach((d,i)=>{const p=L[i];if(!p||!d)return;apx(p,{danh:d});if(p===S)out.push(`${pmKindN(k)} thứ ${i+1}: Danh +${d}`)})}
+function pmLadMonth(){const T=B().lad.top,out=[];for(const k of B().lad.arts){const L=pmLad(k);T.forEach((d,i)=>{const p=L[i];if(!p||!d)return;if(p===S){const g=spGot("danh",()=>apx(p,{danh:d}));out.push(`${pmKindN(k)} thứ ${i+1}: Danh ${affTxt(g)}`)}else apx(p,{danh:d})/* D-RESULT-MEASURE: her landed Danh */})}
  return out.length?`Bảng tài nghệ hậu cung — ${out.join(" · ")}.`:""}
 if(typeof monthPay==="function"){const m0=monthPay;monthPay=function(){let r=m0.apply(this,arguments);try{if(S&&!S.dead&&S.pmL){const t=pmLadMonth();if(t){log(t);}}}catch(e){console.error(e)}return r};window.monthPay=monthPay}
 /* ---------- C1 split board data ---------- */

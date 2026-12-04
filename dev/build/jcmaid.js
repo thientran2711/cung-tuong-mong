@@ -119,7 +119,7 @@ function cmMonthMe(){const B=cmB(),m=S.maid;if(!m)return"";
  if(cmTalOn(m)&&m.loyal>=B.talLoy){if(m.tal==="theu"){apply({bac:B.talBac});cmC("talBac",B.talBac)}else if(m.tal==="thuoc"){S.suc=cl(S.suc+B.talSuc,0,sucCap(S));cmC("talSuc",B.talSuc)}else if(m.tal==="nghe"&&cmSpyCh(m))ev+=cmFact(m,"nghe lỏm được chuyện")}
  /* secret: costs her until known; she confides when she trusts her */
  const s=m.sec;if(s&&!s.done){if(!m.secKn){if(m.loyal>=B.secTrust&&npcWhy("cmConf",{p:m},()=>roll(B.secTell))){m.secKn=1;cmC("secTell");if(s.k==="lover"){m.loyal=cl(m.loyal+B.secLoy,0,100);s.done=1;ev+=`${m.name} thú thật với ngươi chuyện đối thực với một thái giám; ngươi giữ kín cho nàng ta (thiện cảm +${B.secLoy}). `}else if(cdOk){dil("cmSec");return ev}}
-   else if(cmLeakCh(m,s)){cmC("secOut_"+s.k);if(s.k==="lover"){apply({danh:-B.secDanh});m.loyal=cl(m.loyal-B.secLoy,0,100);m.secKn=1;s.done=1;ev+=`Cung Chính ti bắt được ${m.name} đối thực với một thái giám; người ta cười chê cung ngươi. Danh −${B.secDanh}. `}
+   else if(cmLeakCh(m,s)){cmC("secOut_"+s.k);if(s.k==="lover"){const gS=spGot({danh:-B.secDanh});m.loyal=cl(m.loyal-B.secLoy,0,100);m.secKn=1;s.done=1;ev+=`Cung Chính ti bắt được ${m.name} đối thực với một thái giám; người ta cười chê cung ngươi. Danh ${affTxt(gS.danh)}. `}
     else if(s.k==="debt"){const g=Math.min(B.secBac,S.bac||0);apply({bac:-g});ev+=`Bạc cất trong hộp trang sức vơi đi ${g} lượng; không ai biết ai lấy. `}
     else if(s.k==="family"){m.loyal=cl(m.loyal-Math.round(B.secLoy/2),0,100)}
     else if(s.k==="spy"){const v=RV(s.by);if(v&&v.alive){const d=evA(v,S,BAL.eff.jcmaid.evD_2);if(d)cmC("spyLeak",d)}}}}
@@ -133,7 +133,7 @@ function cmMonthMe(){const B=cmB(),m=S.maid;if(!m)return"";
  if(m.src==="pick"&&k==="thd"&&cmTalOn(m))for(const x of (S.staff||[]))if(x.role==="maid"&&typeof servMerit==="function"){servMerit(x,B.thdMerit);cmC("thdMerit",B.thdMerit)}
  if((m.src==="room"&&roll(B.cnSpy))||(m.src==="pick"&&k==="cnv"&&cmTalOn(m)&&roll(B.cnvNet)))ev+=cmFact(m,m.src==="room"?"thuộc từng ngóc ngách, dò ra":"nghe đám cung nữ đồn");
  if(k==="td"&&!S.cmaid.tdOld&&!S.cmaid.tdNo&&cdOk&&roll(B.tdMeet)){S.cmaid.tdNo=1;dil("cmTd");return ev}
- if(m.src==="old"&&roll(B.tdExpose)){apply({danh:-B.tdDanh,th:-B.tdTh});mlFx(typeof slapGive==="function"?slapGive:null,m,S,"bị tra hỏi chuyện nhà cũ");cmC("tdExpose");ev+=`<span class="r">Có kẻ khui ra ${m.name} là gia nhân nhà tội thần; cả hai bị tra hỏi.</span> Danh −${B.tdDanh}, Thái hậu thiện cảm −${B.tdTh}. `}
+ if(m.src==="old"&&roll(B.tdExpose)){const gTd=spGot({danh:-B.tdDanh,th:-B.tdTh});mlFx(typeof slapGive==="function"?slapGive:null,m,S,"bị tra hỏi chuyện nhà cũ");cmC("tdExpose");ev+=`<span class="r">Có kẻ khui ra ${m.name} là gia nhân nhà tội thần; cả hai bị tra hỏi.</span> Danh ${affTxt(gTd.danh)}, Thái hậu thiện cảm ${affTxt(gTd.th)}. `}
  return ev}
 /* other consorts' maids: the same talents and secrets (host only in co-op: NPC state) */
 function cmMonthNpc(){const B=cmB();let ev="";if(typeof mlGuest==="function"&&mlGuest())return"";for(const p of liveRivals(true)){if(!p||p===S||p.coop||!p.maid)continue;cmInitNpc(p);const m=p.maid;

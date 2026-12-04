@@ -4,7 +4,7 @@
 /* fix r1 shared guards (FIX_ch.md): the Thái hậu's favour moves only while she lives; the Hoàng hậu's palace / title is named only while
    there is a Hoàng hậu (qOn), else the consort who holds the lục cung; ch_bi .4 rare ending «Người phi tần năm xưa còn sống» (r97) keeps
    Lâm thị alive in the later chapters; ch_benh: the drug shop is {v}'s family only for the {v} cast when .7 revealed it (S.st.f14.chbv). */
-const CHR_TH=n=>{if(S.thDead)return"";ap67({th:n});return fmt({th:n})};
+const CHR_TH=n=>{if(S.thDead)return"";const g=spGot("th",()=>ap67({th:n}));return spGotSay({th:g})};/* D-RESULT-MEASURE: the landed Thái hậu change */
 if(!RDQ.artY)RDQ.artY=()=>S.arts&&S.arts.y||0;/* same count as jrd_cn (loads earlier); kept here so jrd_ch stands alone */
 const CHTH=k=>BAL.road.chTh[k];/* Thái hậu / Hoàng hậu favour moved by a choice's go (key "<chapter>.<beat>.<option>|E.<end>|rare.<stat>"), BAL.road.chTh */
 RDQ.chcoTh=()=>S.thDead?0:S.th;RDQ.chco9=()=>S.thDead?S.danh:S.th;/* ch_co climax odds terms (rdOdds "kd", divided in BAL.road.fx): the Thái hậu's favour while she lives, else her Danh at .9 */

@@ -137,7 +137,7 @@ function monthMort(){if(!S||!M.on||S.dead)return "";initAll();let ev="";const K=
  return ev}
 /* the Thái hậu is gone: lục cung passes to the Hoàng hậu; her backing (or her disfavour) ends */
 function thShift(){let ev="Quốc tang ba tháng. ";const q=typeof queenP==="function"?queenP():null;
- if(q&&q!==S){ap(q,{danh:M.thDanh});ev+=`Hoàng hậu ${q.name} một mình nắm quyền lục cung. `}else if(S.rank>=7){apply({danh:M.thDanh});ev+=`Ngươi một mình nắm quyền lục cung. Danh +${M.thDanh}. `}
+ if(q&&q!==S){ap(q,{danh:M.thDanh});ev+=`Hoàng hậu ${q.name} một mình nắm quyền lục cung. `}else if(S.rank>=7){const gRm35=spGot({danh:M.thDanh});ev+=`Ngươi một mình nắm quyền lục cung. Danh ${affTxt(gRm35.danh)}. `}
  if(S.emp)S.emp.mood=2;return ev}
 window.mortMonth=monthMort;
 /* D8 poison road (jpq): one way to remove a person, the same as a lifespan death */

@@ -148,11 +148,11 @@ function ktRun(e,ch){const E=KTE[e];if(!E||!S)return;S.kt53t=S.turn;const L=ktLi
   if(skip){res.push({k,v,r:"skip",s:-99});continue}const d=ktEdge(k,E,prep);let s=d+R(41)-20;
   /* ODDS CAP: the noise draw keeps its result inside the one cap (capRes) */const ex=capRes(s>=KT.exc,ktPEx(d)),po=!ex&&capRes(s<=KT.poor,ktPPoor(d));if(ex)s=Math.max(s,KT.exc);else if(po)s=Math.min(s,KT.poor);else s=cl(s,KT.poor+1,KT.exc-1);res.push({k,v,s,r:ex?"ex":po?"poor":"ok"})}
  const top=res.filter(x=>x.r==="ex").sort((a,b)=>b.s-a.s)[0];let rev="";
- for(const x of res){const p=x.v||S,g=Object.assign({},KTG[x.r]);if(x===top)for(const kk in KTG.top)g[kk]=(g[kk]||0)+KTG.top[kk];ktApply(x.k,p,g);x.g=g;
+ for(const x of res){const p=x.v||S,g=Object.assign({},KTG[x.r]);if(x===top)for(const kk in KTG.top)g[kk]=(g[kk]||0)+KTG.top[kk];const f0=x.k.fond;x.gd=spGot("danh",()=>ktApply(x.k,p,g),p);x.gf=Math.round(x.k.fond-f0);x.g=g;
   x.k.lt={n:E.n,y:S.year,r:x.r,top:x===top?1:0};if(!x.v&&x.r!=="skip"&&npwPick(["tell","quiet"],y=>{const B=BAL.ag.why.g2b.rev;return y==="tell"?B.base+(x.k.tut||0)*B.tut:B.quiet})==="tell")rev+=ktReveal(x.k,"Thầy dạy tâu riêng:")}
  if(top&&!top.v)ghenAll(BAL.ghen.kidTop,"con ngươi hơn con người khác");
  const RW={ex:"Xuất sắc",ok:"Khá",poor:"Kém",skip:"Ở nhà"};
- const eff=x=>{const g=x.g,o=[];if(g.fond)o.push(`<span class="${g.fond>0?"g":"r"}">Hoàng thượng thương con ${g.fond>0?"+":""}${g.fond}</span>`);if(!x.v&&g.sung)o.push(`<span class="g">${x.p?sgOf(x.p,g.sung):sgStat(g.sung)}</span>`);if(!x.v&&g.danh)o.push(`<span class="${g.danh>0?"g":"r"}">Danh ${g.danh>0?"+":""}${g.danh}</span>`);return o.join(" · ")};
+ const eff=x=>{const g=x.g,o=[];if(g.fond)o.push(`<span class="${g.fond>0?"g":"r"}">Hoàng thượng thương con ${affTxt(x.gf)}</span>`);if(!x.v&&g.sung)o.push(`<span class="g">${x.p?sgOf(x.p,g.sung):sgStat(g.sung)}</span>`);if(!x.v&&g.danh)o.push(`<span class="${g.danh>0?"g":"r"}">Danh ${affTxt(x.gd)}</span>`);return o.join(" · ")};
  res.sort((a,b)=>b.s-a.s);const shown=res.filter(x=>!x.v||x===top||(x.r==="ex"&&res.indexOf(x)<4));const hid=res.filter(x=>!shown.includes(x));
  const cnt=r=>hid.filter(x=>x.r===r).length;const sum=hid.length?`Các hoàng tự khác (${hid.length}): ${["ex","ok","poor","skip"].filter(r=>cnt(r)).map(r=>`${cnt(r)} ${RW[r].toLowerCase()}`).join(", ")}.`:"";
  const rows=shown.map(x=>`<div class="ktr"><span>${mdH(kidFace(x.k),"xs")}<span>${x.k.name} · ${x.v?"con "+x.v.name:"<strong class=\"g\">con ngươi</strong>"}</span></span><b class="${x.r==="ex"?"g":x.r==="poor"||x.r==="skip"?"r":""}">${x===top?"Đứng đầu · ":""}${RW[x.r]}</b>${x.v?"":`<small>${eff(x)}</small>`}</div>`).join("");

@@ -65,8 +65,8 @@ function h54Hoa(k,p,paid){const me=p===S;if(!paid)ap(p,H54.hoa);k.hW={kind:"hoa"
 /* ---- titles: eldest or much loved → Trưởng công chúa; the Empress's daughter or great favour → Cố Luân công chúa ---- */
 function h54Titles(){let ev="";const D=h54Daus();const old=D.slice().sort((a,b)=>b[0].age-a[0].age)[0];
  for(const [k,p] of D){const q=p===queenP()||p===S&&S.rank>=7;let t=q||k.fond>=88?2:(old&&old[0]===k&&k.age>=12)||(k.fond>=72&&k.age>=10)?1:0;
-  if(t>(k.hT||0)){k.hT=t;const d=t===2?5:3;if(h54Live(p))ap(p,{danh:d});const why=t===2?(q?"con của Hoàng hậu":"được Hoàng thượng hết mực yêu thương"):(old&&old[0]===k&&k.age>=12?"trưởng nữ của Hoàng thượng":"được Hoàng thượng yêu thương");
-   const line=`Thánh chỉ: phong ${h54Gn(k)} làm ${H54T[t]} (${why}).${h54Live(p)?lwOf(p,` ${p===S?"Ngươi":p.name} Danh +${d}.`):""} `;if(p===S)ev+=`<span class="g">${line}</span>`;else log(line)}}
+  if(t>(k.hT||0)){k.hT=t;const d=t===2?5:3;let dh=0;if(h54Live(p))dh=spGot({danh:d},null,p).danh;const why=t===2?(q?"con của Hoàng hậu":"được Hoàng thượng hết mực yêu thương"):(old&&old[0]===k&&k.age>=12?"trưởng nữ của Hoàng thượng":"được Hoàng thượng yêu thương");
+   const line=`Thánh chỉ: phong ${h54Gn(k)} làm ${H54T[t]} (${why}).${h54Live(p)?lwOf(p,` ${p===S?"Ngươi":p.name} Danh ${affTxt(dh)}.`):""} `;if(p===S)ev+=`<span class="g">${line}</span>`;else log(line)}}
  return ev}
 /* ---- arts: natural growth, tutors (paid with the stipend), mothers teaching; j53's Văn helps Thi and Kỳ ---- */
 function h54TeachG(p,k,a){return 4+((p.arts||{})[a]||0)}
@@ -179,11 +179,11 @@ function h54Run(f,title,mine){const P=h54Perf();const byMom=new Map();P.forEach(
   else{k=ks.sort((x,y)=>h54Base(y,h54BestArt(y,f))-h54Base(x,h54BestArt(x,f)))[0];a=h54BestArt(k,f);if(h54PPoor(h54Base(k,a))>40&&!hasT(p,"Kiêu ngạo")&&roll(BAL.odb.j54.rlH54Run))skip=true}
   if(skip){res.push({k,p,r:"skip",s:-99});continue}const s=h54Base(k,a)+R(31);res.push({k,p,a,s,r:s>=H54.good?"good":s<H54.poor?"poor":"ok"})}
  if(!res.length)return"";const top=res.filter(x=>x.r==="good").sort((x,y)=>y.s-x.s)[0];
- for(const x of res){const g=Object.assign({},H54G[x.r]||{});if(x===top)for(const kk in H54G.top)g[kk]=(g[kk]||0)+H54G.top[kk];x.g=g;if(g.fond)x.k.fond=cl(x.k.fond+g.fond,0,100);if(x.r==="skip")x.k.hM=cl(x.k.hM+2,0,100);
-  const o={};if(g.sung)o.sung=g.sung;if(g.danh)o.danh=g.danh;if(Object.keys(o).length)ap(x.p,o)}
+ for(const x of res){const g=Object.assign({},H54G[x.r]||{});if(x===top)for(const kk in H54G.top)g[kk]=(g[kk]||0)+H54G.top[kk];x.g=g;const f0=x.k.fond;if(g.fond)x.k.fond=cl(x.k.fond+g.fond,0,100);x.gf=Math.round(x.k.fond-f0);if(x.r==="skip")x.k.hM=cl(x.k.hM+2,0,100);
+  const o={};if(g.sung)o.sung=g.sung;if(g.danh)o.danh=g.danh;x.d=Object.keys(o).length?spGot(o,null,x.p):{}}
 
  const RW={good:"Được khen",ok:"Bình thường",poor:"Vụng",skip:"Ở nhà"};
- const eff=x=>{const g=x.g,o=[];if(g.fond)o.push(`<span class="${g.fond>0?"g":"r"}">thương con ${g.fond>0?"+":""}${g.fond}</span>`);if(g.sung)o.push(`<span class="g">${x.p===S?sgStat(g.sung):`Sủng mẹ +${g.sung}`}</span>`);if(g.danh)o.push(`<span class="${g.danh>0?"g":"r"}">Danh ${x.p===S?"":"mẹ "}${g.danh>0?"+":""}${g.danh}</span>`);if(x.r==="skip")o.push(`<span class="g">Mẫu tử +2</span>`);return o.join(" · ")};
+ const eff=x=>{const g=x.g,o=[];if(g.fond)o.push(`<span class="${g.fond>0?"g":"r"}">thương con ${affTxt(x.gf)}</span>`);if(g.sung)o.push(`<span class="g">${x.p===S?sgStat(g.sung):`Sủng mẹ ${affTxt(x.d.sung)}`}</span>`);if(g.danh)o.push(`<span class="${g.danh>0?"g":"r"}">Danh ${x.p===S?"":"mẹ "}${affTxt(x.d.danh)}</span>`);if(x.r==="skip")o.push(`<span class="g">Mẫu tử +2</span>`);return o.join(" · ")};
  const rows=res.sort((x,y)=>y.s-x.s).map(x=>`<div class="h54r"><span>${mdH(kidFace(x.k),"xs")} ${h54Name(x.k)} · ${x.p===S?'<b class="g">con ngươi</b>':"con "+x.p.name}${x.a?` · ${H54N[x.a]}`:""}</span><b class="${x.r==="good"?"g":x.r==="poor"||x.r==="skip"?"r":""}">${x===top?"Đứng đầu · ":""}${RW[x.r]}</b><small>${eff(x)}</small></div>`).join("");
  const line=`${title}, các công chúa dâng nghệ: ${res.map(x=>`${h54Name(x.k)} ${x===top?"đứng đầu":RW[x.r].toLowerCase()}`).join("; ")}. `;
  if(mine){log(line);Q.unshift({t:`Công chúa dâng nghệ · ${title}`,h:`<div class="h54list">${rows}</div><p class="past">Được khen: thương con +${H54G.good.fond}, mẹ Danh +${H54G.good.danh}; đứng đầu thêm thương +${H54G.top.fond}, mẹ ${sgStat(H54G.top.sung)}, Danh +${H54G.top.danh}. Vụng: thương con ${H54G.poor.fond}, mẹ Danh ${H54G.poor.danh}. Ở nhà: thương con ${H54G.skip.fond}.</p>`});return""}

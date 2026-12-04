@@ -126,7 +126,7 @@ function nApply(v,g,res){const id=g.b+"_"+(res.i+1),sum=C(g).e[res.i][5];const o
   try{if(typeof dhInc==="function")dhInc(v,K().key(g.b,res.i,res.sh))}catch(e){}
   if(NB().leave.includes(sum)&&!v.queen){v.alive=false;dieMk(v,sum==="NUN"?"nun":"left");v.left=sum;if(sum==="NUN")v.nun=1;g.left=1}
   /* GE10: her help on this road (no betrayal) is remembered */
-  try{const H=v.nr&&Array.isArray(v.nr.hp)?v.nr.hp:[];if(H.some(x=>x[1]>0)&&!H.some(x=>x[1]<0)&&!v.nr.geRw){v.nr.geRw=1;const R=GB().help.rw;apply(R);res.help=fmt(R)}}catch(e){console.error(e)}
+  try{const H=v.nr&&Array.isArray(v.nr.hp)?v.nr.hp:[];if(H.some(x=>x[1]>0)&&!H.some(x=>x[1]<0)&&!v.nr.geRw){v.nr.geRw=1;const R=GB().help.rw;const r6k=["sung","danh","duc","tamco","sac","tai"].filter(k=>(R)&&(R)[k]),r6b=r6k.map(k=>+S[k]||0);apply(R);res.help=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((R)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ")}}catch(e){console.error(e)}
   log(`<b class="g">Thiên hạ truyền tin · Đại kết cục:</b> ${esc(v.name)} đã thành “${esc(res.ti)}”${out.length?` (${out.join(", ")})`:""}.${res.help?` Nhờ ngươi từng giúp một tay, nàng nhớ ơn: ${res.help}.`:""}`)}
  else{const L=res.quiet?{}:(GB().fail[id]||{});const fx={};for(const k of K().STATK)if(L[k]&&k in v)fx[k]=L[k];if(Object.keys(fx).length)ap(v,fx);res.fx=fx;
   const rk=nRank(v,L.rank||0);if(rk){out.push(rk);res.fall=1;log(`<span class="past">Tin trong cung · ${esc(v.name)} · ${esc(res.fail)}: bị giáng ${rk}.</span>`)}}
