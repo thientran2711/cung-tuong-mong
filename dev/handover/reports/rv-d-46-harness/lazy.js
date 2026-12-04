@@ -1,0 +1,12 @@
+const http=require('http'),fs=require('fs'),path=require('path');const {chromium}=require('playwright');
+(async()=>{const root=path.resolve(process.argv[2]);const srv=http.createServer((q,r)=>{fs.readFile(path.join(root,q.url.split('?')[0]),(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':'text/html'});r.end(d)})});
+ await new Promise(ok=>srv.listen(0,'127.0.0.1',ok));const b=await chromium.launch();const ctx=await b.newContext({serviceWorkers:'block'});await ctx.route(u=>!/^http:\/\/127\.0\.0\.1/.test(String(u)),r=>r.abort());const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`,{waitUntil:'domcontentloaded',timeout:0});await p.waitForFunction(()=>typeof start==='function',null,{timeout:0});await p.waitForTimeout(1500);
+ console.log(await p.evaluate(()=>{let s=5;Math.random=()=>{s=(s*16807)%2147483647;return s/2147483647};const kl=document.getElementById('kload');if(kl)kl.remove();SLOT=3;document.getElementById('title').hidden=true;window.__bot=1;start();quiet=true;
+  const o=[];const v=liveRivals(true).find(x=>!x.queen);J78.cardV=v;
+  const rd=()=>({fx:String(ACT.frame.x),sk:String(ACT.spyk.x),tc:String(ACT.tocao&&ACT.tocao.x),ps:String(ACT.petsteal&&ACT.petsteal.x),ak:String(AOUT.kframe[0]),af:String(AOUT.frame[0]),as:String(AOUT.spyk[0]),ax:String(AOUT.xx[0]),ag:String(AOUT.giahoa[0]),at:String(AOUT.tyrob&&AOUT.tyrob[0]),av:String(AOUT.vp[0]),ap:String(AOUT.pond[1])});
+  S.danh=50;S.tamco=10;v.danh=60;v.duc=60;const A=rd();S.danh=1;S.tamco=100;v.danh=2;v.duc=1;const B=rd();
+  for(const k in A)o.push(`${k}: ${A[k]===B[k]?"SAME":"changed"} | «${A[k].replace(/<[^>]+>/g,"").slice(0,90)}» → «${B[k].replace(/<[^>]+>/g,"").slice(0,90)}»`);
+  /* jcard cdFace wrapper still on the getters + a plain write still works */const d=Object.getOwnPropertyDescriptor(ACT.frame,"x");o.push("ACT.frame.x setter (jcard wrap): "+!!(d&&d.set));
+  /* placeHarms faces render */let n=0;for(const k of ["vuon","ngu","tra"]){n+=placeHarms(v,k).length}o.push("placeHarms rows "+n);
+  return o.join("\n")}));console.log("page errors",errs.length,errs.slice(0,2));await b.close();srv.close()})();
