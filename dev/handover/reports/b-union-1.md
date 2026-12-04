@@ -332,3 +332,13 @@ Largest deltas in UNCHANGED code (forced layout landing on the next reader): jk3
 - runs 2–9: PASS. Run 5 trap: where[902] written in HIS context (ctx undefined, keepFriendPos via render) = the allowed key.
 - run 10: **G1 week 3 FAIL: her phone inv 35 vs host store 34** (did not settle; hw [2,3]). New G1 shape, same «inv off by one» family as B-UNION-3's G2 inv 16/15 (1 of 13). OPEN.
 - **G3: reached 9 of 10, 0 fails, host trap armed (0 writes to host closeSeen / plWarn / fiN in any context).** Reasoned bound: closeSeen/plWarn = jstagehere tick() keyed bkey() = wk()-buổi in the render() wrapper; the probe sets the WORLD tuan 2 (wk 7→8) before the baseline, so the earlier 7-0→8-0 can only come from a repaint at the new wk; with her context open none happened in 9 runs; across B-UNION-3+4 G3 fired 1 of 16 reached runs. Next time it fires, the trap names the writer and whose context.
+
+### B-UNION-4 inv off-by-one hunt (Foreman B order 21:59Z) — INVTRAP=1 (every inv write on phone S / host S / host stores a,b: op, item, COOPW.ctx, inFC, stack)
+| build | runs | inv off-by-one | other fails |
+|---|---|---|---|
+| pure W8 3dfba227 (:8788) | 10 | **0** | G6 pick not tapped ×2 (runs 4, 5), G0b trung y Danh ×1 (run 5) = W8-own |
+| (A) 999ff2bc + trap (:8787) | 10 (container restart after run 5; runs 6–10 resumed same swaps) | **0** | setup «week merged once» ×1 (run 1), G1 «week merged once» timeout ×1 (run 10, W8-own shape), G6 not tapped ×1 (run 5), **guest console «lens rows TypeError: Converting circular structure to JSON … property '__cvR' closes the circle» ×1 (run 8)** |
+- inv off-by-one: (A) 1 of 20 G1 runs (B-UNION-4 run 10 above, before the trap) + B-UNION-3 G2 inv 16/15 1 of 13; W8 0 of 10. Did not recur with the trap → writer NOT named; trap stays in the test (INVTRAP=1) for the next hit. Not filed as T8 (not seen on W8).
+- NEW (A) run 8: jcoopthinc.js:95 lens rowsOf → snapRoot J(v) of a world row (R) that holds a jcardv.js:318 face proxy (Object.create(rival) + __cvR: rival) → the proxy got STORED inside world state (a real person record holds the card-face stand-in). 1 of 10 (A), 0 of 10 W8, 0 in thinR ×10. OPEN (jcardv is LIVE code; jcardv diff vs LIVE = lifeStore line only).
+- G3 over the 20 trapped runs of B-UNION-4: 0 fails (reached 18).
+- branch: review/lb1-43-union-a-r8-a98 **d9ab4a09** (= f64fd774 + test-only G3 host trap + INVTRAP).
