@@ -100,3 +100,17 @@ Runs:
 Laws: 4 ✔ · 6b ✔ real rival keeps her name, no __cvR in any row · 11 ✔ whole family scanned.
 ### VERDICT: ★ RV PASS a56e4f88 (T11; FF of LIVE 9f16ddc4). Carry onto the train when restacked (range-diff + delta + its unit / face e2e on the new build).
 
+## TRAIN CARRY (~05:30Z 04/12) — ONE CARRY review/b-train-1-8da 2b34ec06e8f = T5(+cqp) + 85 + 83 + 84 + 80 on LIVE 8da3277f (cpn landed) — MAIN speed order via Foreman B child 6
+PRIORITY #1 CHECK: Foreman B order | my CARRY 1–7 + REVIEW 2 | main 8da3277f | claims LB-1.
+Git: FF of 8da ✔ · every reviewed sha is an ancestor (cqp b947a55, T5 9b3f7bc, 85 c691256, 83 f6b1d87, 84 b9e7642, 80 a84dd74) ✔ · train file set over 8da = union of the unit file sets over 9f1 (no extra / missing) ✔ · every single-unit file blob-identical to its unit ✔ · 7 shared files (assemble.py, jbal2, jcoophl [cpn + T5], jcoopworld, jptime, KIT.md, queued-paint.js) = exact union of the unit deltas (sorted +/- multiset) ✔ · built index carries every unit (servMeta hash, hlBeatMs, qPaintMs, kitKeepAfter, kitModalOwnLive) ✔.
+Runs on the train build (deployed Worker; twins alternating with LIVE 8da3277f = /wt/cpn):
+| test | train 2b34ec0 | LIVE 8da3277f |
+|---|---|---|
+| one-core-guard · coop-one-world · queued-paint | PASS · PASS · 9/9 | — |
+| kit-std-scan REPORT_ONLY | 23 rules 0, page errors 0 | (PASS, REVIEW 1) |
+| coop-emo-seat ×6 / ×6 | 1 PASS · 5 FAIL: «start: same world» .R.n.emo.4 (emotion week stamp m.w host 3 vs guest 0) ×3, «week 3 merged» stall ×2 | 2 PASS · 4 FAIL: «start» emo.4 3 vs 0 ×3, week-1→3 stall cascade ×1 |
+| coop-e2e ×2 | 143/0 · 141/2 («R10RV after rejoin: maid names + Hoàng hậu với X» Châu Nhi −9 vs 0; «host #next heal» Chờ hảo hữu) | (REVIEW 2: same-world FAIL 2 of 3 on a98) |
+Bisect of the emo.4 split (one run each unless noted): LIVE 9f16ddc4 1/2 · T5-9f1 1/2 · unit 83 1/2 · unit 85 1/1 · unit 84 0/1 → LIVE family, present before any unit; the train is not worse than LIVE (5/6 vs 4/6, same signatures).
+TICKETS: T12 (co-op seat, LIVE fault, law 6): at the start the guest's NPC emotion week stamp m.w is 0 while the host's is 3 (coop-emo-seat «start: same world», ~50 % of runs on LIVE 8da and 9f1). T9 widened: relation number on the guest after rejoin (R10RV Châu Nhi −9 vs 0; earlier spc.rel:me) — viewer-relative numbers family, 1 of 2 train e2e.
+### VERDICT: ★ RV CARRY PASS b-train-1-8da 2b34ec06e8f (ONE carry of T5+cqp, 85, 83, 84, 80; co-op reds = LIVE-equal families T12 / T9 / stalls). Perf = QC-2b ×3 PASS; G1 + hook 97 per LB-1.
+
