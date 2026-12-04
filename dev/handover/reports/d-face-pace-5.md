@@ -103,3 +103,49 @@ Other gates on new: face-pace-4 PASS (119 rows), face-pace-3 PASS.
 
 ## Handover
 Done; nothing pending except restack on LIVE once D BUNDLE 18 lands (clean: this unit only adds on top of cc4ae454).
+
+---
+# Round 2 — fixes for RV-D-47 FAIL (review/d-face-pace-5 010be7e2, on 7bb63f5a)
+PRIORITY #1 CHECK: OD — none new | main 8da3277f (bundle 18 not landed; branch still on cc4ae454) | review/d-face-pace-5 7bb63f5a reviewed by RV-D-47 (FAIL 5 items; RNG fix + her / NPC / affSg / pvQuy shares PASSED, kept unchanged) | claims d-face-pace-5 = me; foreman = ROOT 4 child 6 session_01964izD6h5jxcFELpZ8WgNP.
+KIT CHECK: text + logic only; no chip / row / frame / size hunk; ranges = rgSay «a đến b» (VANPHONG row 42). No comment inside template-literal text.
+Context at start of round 2: 13 % (get_session).
+
+| RV-D-47 item | fix |
+|---|---|
+| 1 hh face misses queen-liking «hau» share | jstatpace `spHhHau()` (hhLive + queenP + spHauHas(queen, her)); `spHas(S,"hh")` true when it holds → fmt / spSeeSay / spPart hh print both ends |
+| 2 single-number share faces | j68 relTok and j72 q72Tok: `spRg(()=>relSee / q72See)` → `rgSay` when ends differ (covers j68:44 relSee th and j72:62 q72See hh + fallen); jky:245 Thái hậu row through spRg; jcardv:219 / jcardv2:48: affPreview ranged, sandbox (cvSeeN) still fed the low end as before, high end printed via new `spShift`; jgift:31 queen `spSay(()=>affPreviewRun(…),1,affTxt)`, hh step now folds spTi (gTren / th-hh titles) as apply does |
+| 3 j78:168 trinhth th printed with rel face | `spSeeSay(balSg,"th",…)` both amounts |
+| 4 relDo / q72Rel returned the preview | relDo: th → `spGot("th",…)`, rv → `affGot(a.o,S,…)`; q72Rel: hh / th → `spGot`, fallen / rv → `affGot` (measured landed change) |
+| 5 scan blind | face-pace-5-scan.py «RV-D-47 family rules» R1–R4 (hh on-check, relTok/q72Tok/jky ranged, no `balSg|affTxt(…affPreview(Run)(` print, no «rel» face over a BAL amount applied as th/hh, relDo/q72Rel measure). Probe face-pace-5.js adds hh (queen live) / th rows × titles none / hien / cankiem / cankiem+hien, faces fmt / spSeeSay / q72Tok / relTok, plus «result» rows: q72Rel / relDo return == landed change on every draw |
+
+Negative-amount previews (jaudit tatRelTxt, jhtseek:104, relSee rv n<0) left: hauX adds the share only for n > 0, so they are exact.
+
+## Scan mutation proof (each fixed file reverted to 7bb63f5a → scan exit 1)
+| reverted | scan FAIL rules |
+|---|---|
+| jstatpace.js | R1 |
+| j68.js | R2 relTok, R4 relDo |
+| j72.js | R2 q72Tok, R4 q72Rel |
+| jcardv.js | R2 affPreview print (1 site) |
+| jgift.js | R2 affPreview print (1 site) |
+| jky.js | R2 jky Thái hậu row |
+| j78.js | R3 [BAL.eff.j78.trinhth, trinhth_2] |
+New: all rules hold, exit 0. cc4ae454: R1, R2 ×4, R4 ×2 FAIL.
+
+## Probe face-pace-5 (round 2)
+| build | rows | FAIL |
+|---|---|---|
+| 7bb63f5a (round 1) | 1740 | **34** (her hh/th faces 19, result rows 15) |
+| new run 1 / 2 / 3 | 1740 / 1708 / 1708 | 0 / 0 / 0 — PASS ×3 (week-17 hh rows only when the queen is alive at week 17) |
+| m1: spHhHau check removed | 1708 | 4 (hh fmt / spSeeSay) |
+| m2: j68 + j72 back to 7bb63f5a | 1740 | 26 (relTok / q72Tok + results) |
+| m3: relDo / q72Rel measurement removed | 1708 | 12 (result rows) |
+| cc4ae454 | — | crashes (`spSeeSay` not defined: round 1 helpers absent) |
+Sample (new): cankiem hh lv 30 n 3: fmt «Hoàng hậu → ta: thiện cảm +2 đến +4», q72Tok same, real 2|4, q72Rel returns landed; hien th lv 10 n 3: relTok «Thái hậu với ngươi +3 đến +4», real 3|4.
+face-pace-4 PASS (119), face-pace-3 PASS.
+
+## A/B (face-pace-ab2, control = cc4ae454 + dry-run draw suppressed, vs 010be7e2), seeds 1–5 × 240
+Logged calls 12220 / 11241 / 13289 / 10075 / 14146 equal, log equal yes, RNG 92750 / 85445 / 153248 / 84542 / 107996 equal on both sides, errors 0/0 — identical to round 1 (only S.logs text differs). Round 2 adds no RNG draw (relDo / q72Rel no longer run the preview before the tap; previews draw nothing since round 1).
+
+## Handover
+Done; restack on LIVE when D BUNDLE 18 lands.
