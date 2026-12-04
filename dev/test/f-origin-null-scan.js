@@ -3,6 +3,7 @@
    key deleted, key = null — are loaded through the real title button path (loadSlot + the #slots data-load click) and played 3 buổi.
    A variant FAILS when anything throws (page error, console.error, or a throw out of the taps). Control: the unmodified save, 3 runs.
    usage: [ORIG=<origin key>] node dev/test/f-origin-null-scan.js <index.html> [out.json] [--keys k1,k2]   exit 1 if any variant fails
+   F-SAVE-SHAPE: SHAPES=1 adds the wrong-type variants [] / {} / "" / "7" (digits as a string) for every key (RV22 found 25 [] {} "" crashes).
    RV22: a field read only on some roads (S.logs: rtCards on the tt road) hides from one random life — run it once per origin (ORIG=tt … thd). */
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const HTML=process.argv[2],OUT=process.argv[3]&&!process.argv[3].startsWith('--')?process.argv[3]:null;const KI=process.argv.indexOf('--keys');const ONLY=KI>0?process.argv[KI+1].split(','):null;
@@ -26,7 +27,8 @@ const ROOT=path.resolve(__dirname,'../..');const URL0='http://ctm.local/';
  const res=[];for(let i=0;i<3;i++)res.push(await run('control '+i,''));
  const K=ONLY||keys;
  for(const k of ['ok'].concat(K)){const tgt=k==='ok'?'d':'d.S';
-  res.push(await run(k+' deleted',`delete ${tgt}[${JSON.stringify(k)}]`));res.push(await run(k+' = null',`${tgt}[${JSON.stringify(k)}]=null`))}
+  res.push(await run(k+' deleted',`delete ${tgt}[${JSON.stringify(k)}]`));res.push(await run(k+' = null',`${tgt}[${JSON.stringify(k)}]=null`));
+  if(process.env.SHAPES)for(const [nm,v] of [['[]','[]'],['{}','{}'],['""','""'],['"7"','"7"']])res.push(await run(k+' = '+nm,`${tgt}[${JSON.stringify(k)}]=${v}`))}
  res.push(await run('ok unknown','d.ok="zz_unknown"'));
  await b.close();const fails=res.filter(x=>!x.skip&&x.bad.length);
  for(const f of fails)console.log('FAIL',f.label,'::',f.bad.slice(0,2).join(' | '));
