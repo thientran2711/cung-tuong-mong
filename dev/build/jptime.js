@@ -400,7 +400,7 @@ function ptOrdTick(){if(!S||S.dead||!Array.isArray(S.ordQ)||!S.ordQ.length)retur
  for(const o of S.ordQ.slice()){if(now<o.due)continue;ptOrdDrop(o);let d=null;try{d=ptOrdCard(o)}catch(e){}const op=d&&d.o&&d.o.find(x=>x.n==="Từ chối");
   log(`<span class="r kpt">${ptOrdIs(o)?`Ngươi không đến nghe lệnh của ${o.byNm}`:`Ngươi để lời của ${o.byNm} quá hạn không đáp`}: coi như từ chối.</span>`);PT.stat.ordLate=(PT.stat.ordLate||0)+1;
   /* NOTICE-FIX-W (notice-seq row 7, law 3): the expiry line above is the ONE reason; the «Từ chối» answer runs its cost silently (PT.late: jrcv writes no «cáo bận» line) */
-  if(op){PT.landing=1;PT.late=1;try{if(op.fx&&Object.keys(op.fx).length)apply(op.fx);if(op.go)op.go()}catch(e){ptErr("ordLate",e)}finally{PT.landing=0;PT.late=0}}}
+  if(op){PT.landing=1;PT.late=1;try{SP_FXGOT=null;if(op.fx&&Object.keys(op.fx).length)SP_FXGOT={fx:op.fx,got:spGot(op.fx)};/* D-RESULT-MEASURE-2: apply(op.fx) as before, landed change kept */if(op.go)op.go()}catch(e){ptErr("ordLate",e)}finally{PT.landing=0;PT.late=0}}}
  ptIcon()}
 /* her master's order (j42 srvOrder → pushDil(mkP("cnvOrd"))): a notice, not a pop-up */
 (function(){try{const p0=pushDil;pushDil=function(d,title){try{if(ptOn()&&!PT.landing&&d&&d.pid==="cnvOrd"&&typeof isSrv==="function"&&isSrv()){ptOrdAdd("cnvOrd",d.pp,title,srvM());return""}}catch(e){ptErr("ord wire",e)}return p0.apply(this,arguments)};window.pushDil=pushDil}catch(e){ptErr("ord pushDil wire",e)}})();
@@ -459,7 +459,7 @@ function ptGBack(L){/* the real pieces again (law 6c): by index when it still ho
    return Object.assign({},o,{x:ptX("ask",o.x)},why?{lock:true,x:why,go:()=>{}}:{go:()=>{ptSend({who:"mm:me",nm:m.name,kind:"ask",place:"nvp",a:{G:ptGLite(G),bac:SK.bac||0,sup:SK.sup?key(SK.sup):null},lbl:"đến Nội vụ phủ đòi phần"});if(ptRow("ask").o)spend(ptRow("ask").o)}})})}catch(e){ptErr("stipEvent",e)}return ev}}catch(e){ptErr("stip wire",e)}})();
 ptReg("ask",a=>{const m=S.maid;if(!m){return{ok:null}}const SK={bac:a.a.bac,sup:a.a.sup?byKey(a.a.sup):null};const od=stipAskOdds(m,SK);const eun=stipEunName();const st=stipSt(S);
  if(roll(od)){if(SK.bac)apply({bac:SK.bac});stipRestore(S,ptGBack(a.a.G));log(`${m.name} đến Nội vụ phủ đòi đủ phần. ${eun} đành ${SK.bac?"trả lại bạc và ":""}đổi đồ tốt.`);return{ok:true,t:`${m.name} đi đòi trở về`}}
- m.loyal=cl((m.loyal||0)-BAL.eff.jstip.loyalGo,0,100);st.spite=S.turn;log(`<span class="r">${m.name} bị ${eun} mắng đuổi về.</span> Thiện cảm của cung nữ -${balAb(BAL.eff.jstip.loyalGo)}.`);return{ok:false,t:`${m.name} đi đòi trở về`}});
+ const gL=spGot("loyal",()=>{m.loyal=cl((m.loyal||0)-BAL.eff.jstip.loyalGo,0,100)},m);st.spite=S.turn;log(`<span class="r">${m.name} bị ${eun} mắng đuổi về.</span> Thiện cảm của cung nữ ${affTxt(gL)}.`);return{ok:false,t:`${m.name} đi đòi trở về`}});
 /* ---- 13. Sai người mua lén ngoài cung (jveil PEND.vlout): the bạc is paid at the order (the card's fx), the person brings the veil at due ---- */
 (function(){try{const v0=PEND.vlout;if(!v0)return;PEND.vlout=function(pp){const d=v0.apply(this,arguments);try{if(!d||!ptOn()||PT.landing)return d;const ag=vlAgent(S);if(!ag)return d;const id=ptPid(ag);const why=ptLockWhy(id);
   d.o=(d.o||[]).map(o=>{const m=o&&o.fx&&o.fx.bac<0?/^(.+?) · /.exec(o.n||""):null;const k=m?(vlOutList(S)||[]).find(x=>itm(x).n===m[1]):null;if(!k)return o;

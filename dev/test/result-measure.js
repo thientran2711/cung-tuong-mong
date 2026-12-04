@@ -4,6 +4,11 @@
    apply / ap(her) are wrapped: each call's landed change per stat (Sủng, Danh, Đức, Tâm cơ, Sắc, Tài) is recorded. Every log line written in that
    step is read: each HER piece «Danh +n / -n / không đổi» (an NPC piece carries the LW mark, or a rival is named before it in the same clause with no «ngươi» there: skipped) must name a landed change of that
    step (one call's change or the step's sum; «không đổi» = a call that landed 0). Rows: printed, landed set, ok.
+   R2 (D-RESULT-MEASURE-2, the wider family): every piece «Sức | Thái hậu… | thiện cảm… / Thiện cảm… / lòng cung nhân | Mẫu tử | Tài con / Tài năng
+   của con | Sức khỏe con | (an NPC's, LW-marked) Sủng / Danh / Đức / Tâm cơ / Sắc / Tài» must be one landed change of that key in the step, on ANY
+   person the step touched (her, every rival, every servant, every child): the stats of rivals (incl. Sức / Thái hậu), servants' thiện cảm and the
+   children's Mẫu tử / Tài / Sức khỏe are pushed to 0 / 3 / 50 / 95 / 100 (Sức ≥ 10, Thái hậu −100…100) before each step too. A range «a đến b»
+   checks both ends. Rows are counted per label family (table «family»).
    Server: in-process (lib/face-pace-page.js), never a background python server.
    usage: node dev/test/result-measure.js <root> [seeds=1,2,3] [rounds=120] [--show]   exit 1 on any mismatch */
 const L=require('./lib/face-pace-page.js');const path=require('path');
@@ -21,16 +26,33 @@ const run=async(root,seed,rounds)=>{const {p,errs,close}=await L.open(path.resol
   const plain=t=>t.replace(/<[^>]+>/g,"").replace(/&nbsp;| | /g," ");
   const RX=/(^|[^\p{L}\d⁣])(Sủng|Danh|Đức|Tâm cơ|Sắc|Tài)(?!⁣)(?: năng)?:?\s*(không đổi|[+\-−]\d+)(?!\s*đến)/gu;
   const out=[];let pieces=0;const NMS=()=>{try{return (rivals||[]).concat(typeof liveRivals==="function"?liveRivals(true):[]).map(x=>x&&x.name).filter(Boolean)}catch(e){return[]}};
-  const step=fn=>{push();calls=[];lines.length=0;const b=snap();try{fn()}catch(e){}const a=snap();
+  /* R2 wide family: every tracked person (her, rivals, servants, children) and key */
+  const WK={"Sức khỏe con":"hp","Tài năng của con":"tal","Tài con":"tal","Mẫu tử":"hM","lòng cung nhân":"loyal","Thiện cảm":"loyal","thiện cảm":"loyal","Thái hậu":"th","Sức":"suc"};
+  const ents=()=>{const E=[];const add=(o,ks)=>{if(o&&typeof o==="object")E.push([o,ks])};const ST=["sung","danh","duc","tamco","sac","tai","suc","th"];
+   add(S,ST);for(const v of (rivals||[]))add(v,ST);try{for(const p of [S].concat(rivals||[])){add(p.maid,["loyal"]);for(const x of (p.staff||[]))add(x,["loyal"])}}catch(e){}
+   try{for(const [k] of allKids())add(k,["hM","tal","hp"])}catch(e){}return E};
+  const wsnap=()=>ents().map(([o,ks])=>[o,Object.fromEntries(ks.map(k=>[k,+o[k]||0]))]);
+  const LVW={hp:[3,50,95,100],suc:[10,50,95,100],th:[-100,-98,0,95,100]};let wi=0;
+  const wpush=()=>{const i=wi++;for(const [o,ks] of ents()){if(o===S){S.suc=LVW.suc[i%4];S.th=LVW.th[i%5];continue}for(const k of ks){const L=LVW[k]||LV;if(k==="hM"&&o[k]==null)continue;o[k]=L[i%L.length]}}};
+  const WRX=/(^|[^\p{L}\d])(Sức khỏe con|Tài năng của con|Tài con|Mẫu tử|lòng cung nhân|[Tt]hiện cảm|Thái hậu|Sức|Sủng|Danh|Đức|Tâm cơ|Sắc|Tài)((?:\s(?:của|với|quý|thiện|cảm|cung|nữ|chủ|ngươi|nàng|[\p{Lu}][\p{Ll}]+)){0,4}?)(⁣)?(?: năng)?:?\s*(không đổi|[+\-−]\d+)(?:\s*đến\s*([+\-−]\d+|không đổi))?/gu;
+  const fam={};const famAdd=(f,ok)=>{fam[f]=fam[f]||[0,0];fam[f][0]++;if(!ok)fam[f][1]++};
+  const step=fn=>{push();wpush();calls=[];lines.length=0;const wb=wsnap();const b=snap();try{fn()}catch(e){}const a=snap();
+   {const D={};for(const [o,v0] of wb)for(const k in v0){const d=Math.round((+o[k]||0)-v0[k]);(D[k]=D[k]||new Set()).add(d)}
+    for(const ln of lines){const t=plain(ln);let m;WRX.lastIndex=0;while((m=WRX.exec(t))){const lab=m[2];const her6=K[lab]&&!m[4]&&!m[3].trim();if(her6)continue;/* her six stats: the check below */
+      const k=WK[lab]||K[lab];if(!k)continue;const set=D[k]||new Set([0]);if(![...set].some(x=>x!==0)&&!calls.length&&!/không đổi/.test(m[5]))continue;/* nothing of that key moved and no write: a story line */
+      const nums=[m[5]].concat(m[6]?[m[6]]:[]).map(x=>x==="không đổi"?0:+x.replace("−","-"));const ok=nums.every(n=>set.has(n));pieces++;famAdd(k,ok);
+      if(!ok)out.push({lab:lab+(m[3]||""),n:nums.join(" đến "),landed:[...set].join("|"),txt:t.slice(Math.max(0,m.index-50),m.index+50)})}}}
    for(const ln of lines){const t=plain(ln);let m;RX.lastIndex=0;while((m=RX.exec(t))){const k=K[m[2]];const pre=t.slice(0,m.index+m[1].length);const cl=pre.split(/[.;«»]/).pop();if(NMS().some(x=>pre.endsWith(x+" ")||pre.endsWith(x+": ")||(cl.includes(x)&&!/ngươi|của ngươi/.test(cl))))continue;/* another person named right before the piece (no LW mark) */const n=m[3]==="không đổi"?0:+m[3].replace("−","-");pieces++;
      const set=new Set(calls.map(c=>c[k]));set.add(Math.round(a[k]-b[k]));const touched=calls.some(c=>c[k]!==0)||a[k]!==b[k];
      if(!touched&&!calls.some(c=>k in c))continue;/* no apply this step: a story line, not a result of this tap */
      const ok=set.has(n);if(!ok)out.push({lab:m[2],n,landed:[...set].join("|"),txt:t.slice(Math.max(0,m.index-50),m.index+40)})}}};
   for(let i=0;i<rounds&&!S.dead;i++){step(()=>rivalsBuoi());let k=0;while(Q.length&&k++<40){const q=Q.shift();const O=(q.opts||q.o||[]).filter(x=>x&&typeof x.go==="function"&&!x.dis&&!x.off);if(O.length){const c=O[pick(O.length)];step(()=>c.go())}}Q.length=0;if(S.mg)S.mg=null;step(()=>endTurn())}
-  return {out,pieces}},[seed,rounds]);
+  return {out,pieces,fam}},[seed,rounds]);
  await close();return {...r,errs}};
 (async()=>{const root=process.argv[2]||'.';const seeds=(process.argv[3]||"1,2,3").split(",").map(Number),rounds=+(process.argv[4]||120),SHOW=process.argv.includes('--show');let bad=0,pc=0;const byT={};
  for(const sd of seeds){const r=await run(root,sd,rounds);bad+=r.out.length;pc+=r.pieces;console.log(`seed ${sd}: her result pieces ${r.pieces}, mismatch ${r.out.length}${r.errs.length?", page errors "+r.errs.length:""}`);
+  for(const f in r.fam){FAM[f]=FAM[f]||[0,0];FAM[f][0]+=r.fam[f][0];FAM[f][1]+=r.fam[f][1]}
   for(const o of r.out){const key=o.txt.replace(/[+\-−]?\d+/g,"#").slice(0,70);byT[key]=(byT[key]||0)+1;if(SHOW)console.log(`  ${o.lab} ${o.n} landed ${o.landed} «${o.txt}»`)}}
  const T=Object.entries(byT).sort((a,b)=>b[1]-a[1]);console.log("| printed piece (numbers as #) | mismatches |\n|---|---|");for(const [k,v] of T.slice(0,40))console.log(`| ${k.replace(/\|/g,"/")} | ${v} |`);
+ console.log("| family (R2 wide check, her + NPC + servants + children) | pieces | mismatch |\n|---|---|---|");for(const f in FAM)console.log(`| ${f} | ${FAM[f][0]} | ${FAM[f][1]} |`);
  console.log(`pieces ${pc}, mismatch ${bad}`);console.log(bad?"FAIL":"PASS");process.exit(bad?1:0)})();

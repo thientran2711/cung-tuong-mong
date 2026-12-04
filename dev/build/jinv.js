@@ -321,7 +321,7 @@ function kitLuxChip(x){return `<span class="kchip n kluxc">Xa xỉ <b>${x.sc}</b
 function luxMonth(p){try{if(!p||p.out||p.alive===false)return"";const x=luxOf(p,{noMk:1});/* month tick = clothes only (makeup-lux: xa xỉ of the face counts at events) */let r="";const me=p===S;
  if(x.lv>=2){const n=x.lv===3?3:1;liveRivals(true).forEach(v=>{if(v===p)return;const m=tv(LUX_TR,v)||1;ghenUp(v,Math.max(1,Math.round(n*m*(me?1:.5))),`thấy ${me?"ngươi":p.name} dùng đồ xa xỉ`,p)});
   if(me&&x.lv===3)r+="Hậu cung xì xào ngươi ăn mặc quá xa xỉ, nhiều người ghen. "}
- if(x.lv===3&&roll(cl(50-(p.duc|0)/2,10,50))){if(me){apply({th:BAL.eff.jinv.thLuxMonth});r+=`Thái hậu chê ngươi phô trương. Thái hậu ${balSg(BAL.eff.jinv.thLuxMonth)}. `}else ap(p,{danh:-2})}
+ if(x.lv===3&&roll(cl(50-(p.duc|0)/2,10,50))){if(me){const gLx=spGot({th:BAL.eff.jinv.thLuxMonth});r+=`Thái hậu chê ngươi phô trương. Thái hậu ${affTxt(gLx.th)}. `}else ap(p,{danh:-2})}
  const gz=x.lv===3?npwPick(liveRivals(true).filter(v=>v!==p),v=>hostility(v,p)-BAL.ag.why.g2lux.gos):null;/* npc-purpose G2c: the gossip = one who saw the dress at thỉnh an and bears her a grudge */
  if(gz&&roll(BAL.odb.jinv.rlLuxMonth)){if(me){const gRm28=spGot({danh:BAL.eff.jinv.danhLuxMonth});r+=`${npwNm(gz)} vốn có hiềm khích, đem chuyện ngươi phung phí đồn khắp cung. Danh ${affTxt(gRm28.danh)}. `}else ap(p,{danh:-1})}
  const pz=x.lv===0&&rkOf(p)>=3?npwPick(liveRivals(true).filter(v=>v!==p),v=>aff(v,p)-BAL.ag.why.g2lux.praise):null;/* npc-purpose G2c: praise comes from one who likes her */

@@ -53,7 +53,7 @@ function smLateCost(o,d){try{d=d||(o.pid==="err"?smErrCard(o):ptOrdCard(o));cons
    she was shown — its card is rebuilt from the order's own copy (o.pp.er) so «Từ chối» charges ITS row, never a later errand's */
 function smErrOld(o){const e=o.pp&&o.pp.er;if(!e||!S.srv||!isSrv()||!srvM())return null;const cur=S.srv.err;S.srv.err=Object.assign({},e,{acc:0,none:0,pop:1});try{return ptErrCard()}catch(x){return null}finally{S.srv.err=cur}}
 function smLate(o){ptOrdDrop(o);smUnq(o);let d=null;try{d=o.pid==="err"?(smErrCard(o)||smErrOld(o)):ptOrdCard(o)}catch(e){}const op=d&&d.o&&d.o.find(x=>x&&x.n==="Từ chối");if(!op){smGone(o);return}
- const b=smSnap();PT.landing=1;PT.late=1;try{if(op.fx&&Object.keys(op.fx).length)apply(op.fx);if(o.pid==="err"){/* its go is only «er.none + Ngươi thoái thác …»: the ONE line below says it */if(smErrSame(o)&&S.srv.err)S.srv.err.none=1}else if(op.go)op.go()}catch(e){console.error("jsummon late",e)}finally{PT.landing=0;PT.late=0}
+ const b=smSnap();PT.landing=1;PT.late=1;try{SP_FXGOT=null;if(op.fx&&Object.keys(op.fx).length)SP_FXGOT={fx:op.fx,got:spGot(op.fx)};/* D-RESULT-MEASURE-2: apply(op.fx) as before, landed change kept */if(o.pid==="err"){/* its go is only «er.none + Ngươi thoái thác …»: the ONE line below says it */if(smErrSame(o)&&S.srv.err)S.srv.err.none=1}else if(op.go)op.go()}catch(e){console.error("jsummon late",e)}finally{PT.landing=0;PT.late=0}
  const c=smDiff(b);SM.stat.late++;PT.stat.ordLate=(PT.stat.ordLate||0)+1;
  try{log(`<span class="r kpt">Quá hạn không đáp ${smOrdName(o)}: coi như Từ chối — ${c||"không mất gì thêm"}.</span>`)}catch(e){}try{ptIcon()}catch(e){}}
 (function(){if(typeof ptOrdTick!=="function"||typeof ptOrdMk!=="function")return;const t0=ptOrdTick;

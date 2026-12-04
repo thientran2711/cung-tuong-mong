@@ -119,7 +119,7 @@ function lkOutdoor(p,o){if(!lkLive(p)||p.coop)return"";   /* a co-op friend's we
  if(W&&W.lv>0){const x=lkCoverX(p,W.k);
   for(const [id,odds,lvR] of B.wx[W.k]||[]){if(roll(Math.round((odds[W.lv]||0)*x))){const g=lkGive(p,id,lvR==="lv"?W.lv:lvR,null,"wx");if(g)said.push(lkWord(id,g))}}
   if(W.k==="storm"&&roll(Math.round(B.b.fear.o*x))){try{if(typeof emoSet==="function")emoSet(p,"so",B.b.fear.v,"sấm sét giữa trời")}catch(e){}said.push("sấm nổ làm giật mình")}
-  if(W.k==="sun"&&W.lv>=2&&roll(Math.round(B.b.heat.o*x))){ap(p,{suc:-B.b.heat.suc});said.push(lwOf(p,`say nắng, Sức −${B.b.heat.suc}`))}}
+  if(W.k==="sun"&&W.lv>=2&&roll(Math.round(B.b.heat.o*x))){const gHt=spGot({suc:-B.b.heat.suc},null,p);said.push(lwOf(p,`say nắng, Sức ${affTxt(gHt.suc)}`))}}
  if(o.garden&&roll(B.env.canh)){const g=lkGive(p,"toc",1,null,"canh");lkGive(p,"moc",1,null,"canh");if(g)said.push("cành cây quẹt rối tóc, móc vạt áo")}
  try{if(roll(B.env.bun)&&(typeof wxDayAny==="function"?wxDayAny(1):S.wx&&S.wx.f===1)){const g=lkGive(p,"bun",1,null,"bun");if(g)said.push(lkWord("bun",g))}}catch(e){}
  return said.length?lkSay(p,said):""}

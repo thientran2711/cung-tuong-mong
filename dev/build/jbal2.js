@@ -125,8 +125,8 @@ Object.assign(BAL,{poisonBac:20});
    poisoning or planting a charm when caught keeps the death roll. Measured: 3 of 12 servant lives ended this way in the first two years. */
 Object.assign(BAL,{srvSpyHit:25});
 (function(){if(typeof srvDoOrder!=="function")return;const s0=srvDoOrder;srvDoOrder=function(k,t){if(k!=="spy"||!BAL.srvSpyHit)return s0.apply(this,arguments);
- const d0=die;die=function(why){if(/^Bị bắt quả tang khi dò la/.test(String(why))){apply({suc:-BAL.srvSpyHit,tin:-3});
-   log(`<span class="r">Ngươi bị bắt quả tang khi dò la ${t&&t.name||""}, bị đánh hai mươi trượng ở Thận Hình ti.</span> Sức -${BAL.srvSpyHit}.`);if(S.suc<=0)return d0("Chết dưới đòn ở Thận Hình ti");return}
+ const d0=die;die=function(why){if(/^Bị bắt quả tang khi dò la/.test(String(why))){const gSh=spGot({suc:-BAL.srvSpyHit,tin:-3});
+   log(`<span class="r">Ngươi bị bắt quả tang khi dò la ${t&&t.name||""}, bị đánh hai mươi trượng ở Thận Hình ti.</span> Sức ${affTxt(gSh.suc)}.`);if(S.suc<=0)return d0("Chết dưới đòn ở Thận Hình ti");return}
   return d0.apply(this,arguments)};
  try{return s0.apply(this,arguments)}finally{die=d0}}})();
 /* REVEAL PACING (owner 11/15 17:02Z "đồ bay ra quá nhanh"): every gift box / chest / tray / pouch / single reveal (KIT §54.1), ms.

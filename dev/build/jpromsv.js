@@ -31,7 +31,7 @@ function spSenior(o,s,r0){const L=(o.staff||[]).filter(x=>x!==s&&x.role===s.role
 function spKemTxt(o,s){try{const B=BAL.sp;let t="";const sn=spSenior(o,s,srk(s));if(sn)t+=` · kèm: ${sn.name} bị vượt mặt: thiện cảm -${B.envySenior}`;
  if(srk(s)+1>=B.head[s.role])t+=` · kèm: có thể sinh kiêu (${chanceW(spProudCh(s,true))}): ${B.proudMo} tháng thiện cảm -${B.proudLoy} mỗi tháng, có khi xin đi`;return t}catch(e){return""}}
 function spAfter(o,s,r0){const B=BAL.sp;const me=o===S;const sn=spSenior(o,s,r0);
- if(sn){sn.loyal=cl(sn.loyal-B.envySenior,0,100);if(me)log(`${sn.name} hầu lâu hơn mà bị ${s.name} vượt mặt, trong lòng không phục (thiện cảm -${B.envySenior}).`)}
+ if(sn){const gSn=spGot("loyal",()=>{sn.loyal=cl(sn.loyal-B.envySenior,0,100)},sn);if(me)log(`${sn.name} hầu lâu hơn mà bị ${s.name} vượt mặt, trong lòng không phục (thiện cảm ${affTxt(gSn)}).`)}
  if(spHead(s)&&!s.coop&&ag2Ch(s,spProudCh(s))){s.proud=S.turn+B.proudMo;if(me)log(`${s.name} từ khi lên ${srkName(s)} ra vẻ bề trên với kẻ hầu khác.`)}}
 /* the two-road card (KIT: tsPanel + tsOpt option cards with Cần / Tốn / Được / Mất / Kèm, the same as every dialog choice) */
 function spOpen(s){if(!S||!s||ownerOf(s)!==S)return;const nx=SRK[s.role][srk(s)+1];if(!nx)return;const c=dbCost(s),fv=spFav(S,s),od=dbOdds(S,s);

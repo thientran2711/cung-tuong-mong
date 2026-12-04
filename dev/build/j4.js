@@ -51,7 +51,7 @@ nc:{t:"Hòa thân",n:3,goal:"Phụ vương Cao Ly muốn ngươi làm tai mắt.
    if(st.path==="home"){const o=od(BAL.odb.j4.odO_6+st.m*15);if(roll(o)){apply({bac:BAL.eff.j4.bacMonth});stEnd(1,"Công thần của cố quốc");return `<b class="g">Cao Ly thắng trận nhờ tin ngươi gửi về. Đại Hy cầu hòa, cố quốc gửi vàng bạc tạ ơn.</b> Bạc ${balSg(BAL.eff.j4.bacMonth)}. `}
     if(roll(od(BAL.odb.j4.odMonth+S.tamco/2))){const gRm8=spGot({sung:BAL.eff.j4.sungMonth,danh:BAL.eff.j4.danhMonth_9});stEnd(-1,"Bị nghi làm gián điệp");return `<span class="r">Cao Ly thua trận. Cả triều nghi ngươi, nhưng không bắt được chứng cứ.</span> ${sgStat(BAL.eff.j4.sungMonth)} · Danh ${affTxt(gRm8.danh)}. `}
     stEnd(-1,"Gián điệp bị bắt");deathSentence("Cao Ly thua trận, thư mật của ngươi bị tìm thấy",crimeTier("spy"));return""}
-   if(st.m>=2){const gRm9=spGot({danh:BAL.eff.j4.danhMonth_5,th:BAL.eff.j4.thMonth});stEnd(1,"Đoạn tuyệt cố quốc, được triều đình tin");return `<b class="g">Chiến tranh với Cao Ly. Ngươi đứng hẳn về phía Đại Hy, cả triều kính phục.</b> Danh ${affTxt(gRm9.danh)} · Thái hậu ${balSg(BAL.eff.j4.thMonth)}. `}
+   if(st.m>=2){const gRm9=spGot({danh:BAL.eff.j4.danhMonth_5,th:BAL.eff.j4.thMonth});stEnd(1,"Đoạn tuyệt cố quốc, được triều đình tin");return `<b class="g">Chiến tranh với Cao Ly. Ngươi đứng hẳn về phía Đại Hy, cả triều kính phục.</b> Danh ${affTxt(gRm9.danh)} · Thái hậu ${affTxt(gRm9.th)}. `}
    const gRm10=spGot({sung:BAL.eff.j4.sungMonth_2,danh:BAL.eff.j4.danhMonth_10});stEnd(-1,"Bị nghi kỵ khi chiến tranh");return `<span class="r">Chiến tranh với Cao Ly. Triều thần nghi ngươi hai lòng.</span> ${sgStat(BAL.eff.j4.sungMonth_2)} · Danh ${affTxt(gRm10.danh)}. `}
   return""},
  acts(){const st=S.st;if(!st.path)return[];

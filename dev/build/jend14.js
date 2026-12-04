@@ -34,7 +34,7 @@ const egQueen=()=>S.rank>=EG_HH(),egHeirMine=()=>!!(S.heir&&S.heir.k&&S.heir.k.a
 function egHauWin(){const R=BAL.road.end;try{if(S.rank>=EG_HH()){S.shield=Math.max(S.shield||0,R.hauShield);return `Ngôi Trung cung vững thêm: ${R.hauShield} tháng không ai lay nổi.`}
  if(S.rank<EG_TOP()&&typeof exGrace==="function"){exGrace(S,"m");return `Được ân thi tấn phong ngay, khỏi đợi đủ điều kiện (lên ${egRankN(S.rank+1)} nếu qua).`}
  if(S.thDead){const gRm25=spGot({danh:R.hauDanh});return `Triều thần nghiêng về ngươi khi bàn lập hậu: Danh ${affTxt(gRm25.danh)}.`}
- const gRm26=spGot({th:R.hauTh,danh:R.hauDanh});return `Thái hậu và triều thần nghiêng về ngươi khi bàn lập hậu: Thái hậu quý ngươi +${R.hauTh}, Danh ${affTxt(gRm26.danh)}.`}catch(e){console.error(e)}return""}
+ const gRm26=spGot({th:R.hauTh,danh:R.hauDanh});return `Thái hậu và triều thần nghiêng về ngươi khi bàn lập hậu: Thái hậu quý ngươi ${affTxt(gRm26.th)}, Danh ${affTxt(gRm26.danh)}.`}catch(e){console.error(e)}return""}
 /* ch14 win: her son. No Thái tử yet and he is dear enough to Hoàng thượng → he is set (j1 setHeir); else his weight grows (j67 e67heir). */
 function egKeWin(){const R=BAL.road.end;try{const s=son67();if(!s){const gRm27=spGot({danh:R.keDanh});return `Danh ${affTxt(gRm27.danh)}: lục cung gọi ngươi là mẹ hiền.`}
  if(egHeirMine())return e67heir(R.keHeir);

@@ -270,7 +270,7 @@ function srvCards(){const m=srvMShown();/* F-PSYNC B34 rv3: no «Theo hầu ch�
  try{if(typeof knSrvCards==="function")for(const a of knSrvCards(m))X.push(a)}catch(e){console.error("jagknow cards",e)}
  X.forEach(a=>a.dom="");return X}
 function srvMeet(){const m=srvM();const L=allServ().filter(s=>ownerOf(s)!==m&&!S.srv.met.includes(s.sid));
- if(roll(SRVA.nvp.bully)){apply({suc:BAL.rl.j42.sucSrvMeet});log(`Tiểu thái giám Nội vụ phủ bắt nạt, bắt ngươi xách thêm hai gánh nước. Sức ${balSg(BAL.rl.j42.sucSrvMeet)}.`);return}
+ if(roll(SRVA.nvp.bully)){const gBl=spGot({suc:BAL.rl.j42.sucSrvMeet});log(`Tiểu thái giám Nội vụ phủ bắt nạt, bắt ngươi xách thêm hai gánh nước. Sức ${affTxt(gBl.suc)}.`);return}
  if(L.length){const s=pick(L);S.srv.met.push(s.sid);srvAf(s,5);log(`Ở Nội vụ phủ ngươi quen ${s.name}, ${srkName(s).toLowerCase()} của ${NM(ownerOf(s))}.`)}}
 (function(){const d0=deal;deal=function(){if(isSrv()){deck=srvCards();return}return d0.apply(this,arguments)}})();
 (function(){const a0=act;act=function(i){const a=deck[i];const was=a&&a.done;const r=a0.apply(this,arguments);
@@ -367,7 +367,7 @@ function srvDoOrder(k,t){const m=srvM();if(!m||!t)return;m.schemes=(m.schemes||0
  apply(Object.assign({},BAL.rl.j42.ord.fail));if(!roll(BAL.odb.j42.rlSrvDoOrder)){log("Việc không thành, may chưa ai thấy.");return}
  if(roll(BAL.odb.j42.rlSrvDoOrder_2)){die(`Bị bắt quả tang khi ${k==="poison"?"bỏ độc":k==="plant"?"cài bùa ngải":"dò la"} ${t.name}, bị đánh chết ở Thận Hình ti`);return}
  if(roll(confessRisk({tr:S.tamco>=60?"lanh":"",loyal:S.tin}))){/*evok: ordered scheme (schemes++)*/evA(t,m,BAL.eff.j42.evSrvDoOrder);relAdd(m,t,BAL.eff.j42.srvDoOrder);srvLaundry(`Bị bắt, ngươi khai ra ${m.name}. ${t.name} nắm ${balAb(BAL.eff.j42.evSrvDoOrder)} chứng cứ; chủ hận ngươi.`,BAL.ag.why.srv.pun.orderWk);S.tin=BAL.ag.why.srv.pun.orderTin;return}
- apply({suc:BAL.eff.j42.sucSrvDoOrder,tin:3});log(`Bị bắt và tra khảo, ngươi cắn răng không khai. Sức ${balSg(BAL.eff.j42.sucSrvDoOrder)}. Chủ nhân nhớ ơn.`);if(S.suc<=0&&!(typeof kietSave==="function"&&kietSave()))die("Chết dưới đòn tra khảo ở Thận Hình ti")}
+ const gTk=spGot({suc:BAL.eff.j42.sucSrvDoOrder,tin:3});log(`Bị bắt và tra khảo, ngươi cắn răng không khai. Sức ${affTxt(gTk.suc)}. Chủ nhân nhớ ơn.`);if(S.suc<=0&&!(typeof kietSave==="function"&&kietSave()))die("Chết dưới đòn tra khảo ở Thận Hình ti")}
 function srvBribeOffer(w){const m=srvM();const L=liveRivals(true).filter(v=>v!==m&&hostility(v,m)>=netThK(v,"host","hostLo")&&(v.bac||0)>=40);const v=w&&L.includes(w)?w:npwPick(L,x=>hostility(x,m));if(!v)return;pushDil(mkP("cnvBribe",{r:v.id}),"Bạc lạ")}/* npc-purpose G2a: the rival with the worst grudge against her mistress */
 function srvFramedEvent(w){const m=srvM();const L=srvColleagues().filter(s=>(S.srv.af[s.sid]||0)<0);const s=w&&L.includes(w)?w:npwPick(L,x=>-(S.srv.af[x.sid]||0));if(!s)return;pushDil(mkP("cnvFrame",{sid:s.sid}),"Bị vu oan")}/* npc-purpose G2a: the colleague who hates her most */
 function srvFriendTip(w){const f=srvFriendList();if(!f.length)return;const s=w&&f.includes(w)?w:npwPick(f,x=>S.srv.af[x.sid]||0);if(!s)return;const m=srvM();const L=liveRivals(true).filter(x=>x!==m);
@@ -403,8 +403,8 @@ function cnvOrdOpts(a,m,t,obey){const mal=m.malice||40;const q=queenP();const wh
  return [{id:"obey",n:"Giúp hết lòng",tag:"work",fx:{},x:"",go:obey},
   /* the 4 answers of OD L1876 for every order (owner 18/11 ~21:15Z): «Giúp qua loa» = the same deed, odds − BAL.road.hp.half (ordHalf, the ONE qua-loa number of OD L1876) */
   {id:"half",n:"Giúp qua loa",tag:"half",fx:{},x:"",go:obey?()=>ordHalf(obey):null},
-  {id:"refuse",n:"Từ chối",tag:"help",fx:{tin:mal>=60?-15:-10},x:`kèm: bị phạt quỳ đá vụn, Sức ${balSg(BAL.eff.j42.sucGo_2)}: ${chanceW(mal/2)}`,go:()=>{if(!roll(mal/2))return"";stfAp(a,{suc:BAL.eff.j42.sucGo_2});
-    if(a===S){log(`${m.name} sai người phạt ngươi quỳ trên đá vụn. Sức ${balSg(BAL.eff.j42.sucGo_2)}.`);if(S.suc<=0&&!(typeof kietSave==="function"&&kietSave()))die("Quỳ phạt đến kiệt sức mà chết");return""}if((a.suc||0)<=0&&!(typeof kietNpcSave==="function"&&kietNpcSave(a))&&typeof asOut==="function")asOut(a,"dead");return""}},
+  {id:"refuse",n:"Từ chối",tag:"help",fx:{tin:mal>=60?-15:-10},x:`kèm: bị phạt quỳ đá vụn, Sức ${balSg(BAL.eff.j42.sucGo_2)}: ${chanceW(mal/2)}`,go:()=>{if(!roll(mal/2))return"";const gKq=spGot("suc",()=>stfAp(a,{suc:BAL.eff.j42.sucGo_2}),a);
+    if(a===S){log(`${m.name} sai người phạt ngươi quỳ trên đá vụn. Sức ${affTxt(gKq)}.`);if(S.suc<=0&&!(typeof kietSave==="function"&&kietSave()))die("Quỳ phạt đến kiệt sức mà chết");return""}if((a.suc||0)<=0&&!(typeof kietNpcSave==="function"&&kietNpcSave(a))&&typeof asOut==="function")asOut(a,"dead");return""}},
   {id:"tell",n:`Mách lẻo: báo cho ${who.queen?"Hoàng hậu":who.name}`,tag:"flee",fx:{bac:20,danh:2},x:`${who.name} nắm ${balAb(BAL.ag.ev.two)} chứng cứ của ${m.name} · chủ biết thì ngươi bị đánh chết hoặc đày Tân Giả khố`,
    go:()=>{/*evok: mistress schemed (sec>0)*/const d=evA(who,m,BAL.ag.ev.two);if(a===S){S.srv.betray={by:who.id};return `Ngươi lén báo cho ${who.name} mưu của ${m.name}.`}a.betray={by:key(who)};return who===S&&d?`${a.name}, người hầu của ${m.name}, lén đến mật báo mưu của chủ: ${evSg(d)}.`:""}}]}
 /* reviewer r2 (review/coop-b1b5-r2, ONE CORE OD:L1267): the tai mắt terms, one text for every bribe card (solo j42 + co-op jcoopworld); pay / Chủ tin from BAL.coopBribe */
@@ -442,7 +442,7 @@ function cnvScoldOpts(a,m){const X=BAL.ag.par3.cnv.scold;const o=odA(a,X.beg.o+(
   {id:"beg",n:"Khóc lóc xin tha",tag:"social",o,fx:{},w:{tin:X.beg.tin},l:{tin:X.beg.tinL},x:`${word(o)} · thành: Chủ tin ${balSg(X.beg.tin)} · hỏng: Chủ tin ${balSg(X.beg.tinL)}`,
    go:ok=>{if(a===S)log(ok?"Chủ mềm lòng.":"Chủ càng bực.");return a===S?"":`${a.name} khóc lóc xin tha; ${m.name} ${ok?"mềm lòng":"càng bực"}`}},
   {id:"talk",n:"Cãi lại",tag:"flee",fx:{danh:X.talk.danh,tin:-X.talk.tin},x:`đám cung nhân nể · kèm: bị phạt quỳ, Sức ${balSg(-X.talk.suc)}: ${chanceW(X.talk.kneel)}`,
-   go:()=>{if(!roll(cnvOd(X.talk.kneel)))return a===S?"":`${a.name} cãi lại ${m.name}`;stfAp(a,{suc:-X.talk.suc});if(a===S){log(`Bị phạt quỳ giữa sân. Sức ${balSg(-X.talk.suc)}.`);if(S.suc<=0&&!(typeof kietSave==="function"&&kietSave()))die("Quỳ phạt đến kiệt sức mà chết");return""}
+   go:()=>{if(!roll(cnvOd(X.talk.kneel)))return a===S?"":`${a.name} cãi lại ${m.name}`;const gKs=spGot("suc",()=>stfAp(a,{suc:-X.talk.suc}),a);if(a===S){log(`Bị phạt quỳ giữa sân. Sức ${affTxt(gKs)}.`);if(S.suc<=0&&!(typeof kietSave==="function"&&kietSave()))die("Quỳ phạt đến kiệt sức mà chết");return""}
     if((a.suc||0)<=0&&!(typeof kietNpcSave==="function"&&kietNpcSave(a))&&typeof asOut==="function")asOut(a,"dead");return `${a.name} cãi lại ${m.name}, bị phạt quỳ giữa sân`}}]}
 /* yến tiệc đầu xuân / Thất tịch (months 1 and 7): she serves at her master's side */
 function cnvFestOpts(a,m){const X=BAL.ag.par3.cnv.fest;const o=odA(a,X.pour.o+(a.sac||0)/X.pour.sacD+(a.tai||0)/X.pour.taiD);

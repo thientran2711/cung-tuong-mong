@@ -322,7 +322,7 @@ function nbSet70(p,a,t,M){try{if(!p||!p.nb||!a||!t||!M||M.k==="joint"||p.foil||p
 function nbLend70(fn,self,args){const a=args&&args[0],N=nbOf70(a);if(!N)return fn.apply(self,args);a.bac=(a.bac||0)+N.pr;try{return fn.apply(self,args)}finally{a.bac-=N.pr}}
 let NB_RUN70=null;/* the actor whose twin act is running now (nbRun70): her / its mark is already taken off */
 function nbRun70(f0,self,args){const a=args[0],N=nbOf70(a);nbOff70(a);const rk=a===S?S.rank:a.rank;/* the rank she / it holds when the act starts (the face's; the act can demote) */const b1=(a.bac||0)+N.pr;a.bac=b1;const w0=NB_RUN70;NB_RUN70=a;let r;try{r=f0.apply(self,args)}finally{NB_RUN70=w0;const d=(a.bac||0)-b1,paid=Math.min(N.pr,Math.max(0,-d));a.bac=b1+d+paid-N.pr;
-  if(paid>0){const s=twinSuc(paid,rk,N.t);if(a===S){apply({suc:-s});log(`Không dùng bạc: ngươi bỏ sức thay ${paid} bạc (Sức -${s}).`)}else ap(a,{suc:-s})}}return r}
+  if(paid>0){const s=twinSuc(paid,rk,N.t);if(a===S){const gS=spGot({suc:-s});log(`Không dùng bạc: ngươi bỏ sức thay ${paid} bạc (Sức ${affTxt(gS.suc)}).`)}else ap(a,{suc:-s})}}return r}
 /* every act a plot strikes with (OWN70 + every M70 act: bribe / huydung … too, law 11), wrapped once */
 function nbWire70(){try{const K=new Set(Object.keys(OWN70));for(const m in M70)if(M70[m]&&M70[m].k)K.add(M70[m].k);for(const k of K){const A=ACT[k];if(!A||A.__nb70)continue;const o0=A.ok,f0=A.f;
    A.ok=function(a){return nbOf70(a)?nbLend70(o0,this,arguments):o0.apply(this,arguments)};A.f=function(a){return nbOf70(a)?nbRun70(f0,this,arguments):f0.apply(this,arguments)};A.__nb70=1}

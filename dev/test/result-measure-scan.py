@@ -4,6 +4,11 @@ that names her or another person's stat change «Sủng|Danh|Đức|Tâm cơ|S�
 measured change (jstatpace spGot / spGotSay, sgStat / sgOf after the tap). FAIL rows:
   RAWRES  such a result site, not in ALLOW (ALLOW = file + amount → why it is not a post-tap result of this amount).
   IDRES   a stat piece printing an amount held in a name (A[0], E.x) within 400 chars after apply / ap67 / apx, no spGot between.
+  LOCRES  (R2) a lowercase local amount (-${sk}, -${d}) printed within 400 chars after a write (apply / ap / stfAp / relAdd / loyAdd / .loyal= …), no measure between.
+  FXRES   (R2) a go() line printing the local amount of its own option fx ({danh:-sk}): the runner (j3 chooseM / jptime / jsummon) applied it; read spFxGot.
+  CATRES  (R2) a stat label concatenated to a raw amount: "Sủng +"+x.
+  R2 labels: Sủng | Danh | Đức | Tâm cơ | Sắc | Tài | Sức | Thái hậu | Hoàng hậu | thiện cảm | Thân | thù | Mẫu tử | lòng cung nhân, with up to 3 qualifier
+          words («Tài con», «Thái hậu thiện cảm», «Danh nàng»); a compound amount (-${T.a+T.b}) is RAW; add(`…`) is a result opener.
   FMTRES  a result built with fmt(X) / fmtOf(p, X) / q72Fx(X) right after the same X was applied (apply / ap / ap67 / q72Ap / ap6): fmt is the
           pre-tap face printer (pace, title share range, no clamp), not the landed change.
 usage: python3 dev/test/result-measure-scan.py [build_dir]   exit 1 on any FAIL"""
@@ -12,24 +17,51 @@ H = os.path.dirname(os.path.abspath(__file__))
 D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, '..', 'build')
 src = open(os.path.join(H, 'face-pace-scan.py'), encoding='utf8').read(); src = src[:src.index('rows = []')]
 g = {'__file__': os.path.join(H, 'face-pace-scan.py')}; exec(compile(src, 'face-pace-scan', 'exec'), g)
-LAB = re.compile(r'(Sủng|Danh|Đức|Tâm cơ|Sắc|Tài)(?: năng)?:? (?:\$\{balSg\(|[+\-−]\$\{|\$\{-?)')
-RAW = re.compile(r'BAL\.|^-?[A-Z][A-Za-z0-9_]*(\.[\w\[\]]+)+\)?$')
+# R2: jemoact's result collector add(`…`) is a result opener too
+g['RESCTX'] = re.compile(g['RESCTX'].pattern + r'|(?<![\w.])add\($')
+STATS = r'Sủng|Danh|Đức|Tâm cơ|Sắc|Tài|Sức|Thái hậu|Hoàng hậu|[Tt]hiện cảm|Thân|thù|Mẫu tử|lòng cung nhân'
+# R2 (RV-D-48 F2c): a label may carry a qualifier of up to 3 words / ${name} pieces («Tài con», «Thái hậu thiện cảm», «Thái hậu quý ngươi», «Danh nàng»)
+LAB = re.compile(r'(?<![\w\u00C0-\u1EF9])(' + STATS + r')((?: (?:[a-zà-ỹ]+|\$\{[\w.]+\})){0,3}?)(?: năng)?:? (?:\$\{balSg\(|[+\-−]\$\{|\$\{-?)')
+# R2 (F2a): a compound amount (-${T.a+T.b}) is raw too: any BAL. / CONST.key piece anywhere in it, unless a measured reader wraps it
+RAW = re.compile(r'BAL\.|(?<![\w.])-?[A-Z][A-Za-z0-9_]*(\.[\w\[\]]+)+')
+MEAS = re.compile(r'affTxt|spGot|affGot|oanGot|sgOf|sgStat|spFxGot|rgSay|Math\.round\(')
+# a person / place name or a current value (S.x), not an amount
+NAMEISH = re.compile(r'(\.name|\.n|Name|\bnm\w*|NM\w*|Nm\w*|kitNumVi\([^)]*\))\)?$|^S\.|^-?\(?S\.')
+# R2 (F2b): a lowercase local amount (-${sk}, -${d}, +${x.dg}) printed after a write in the same 400 chars with no measure between
+LOC = re.compile(r'^-?[a-z_][\w]*(\.[a-z]\w*)?$')
+WRITE = re.compile(r'(?<![\w.])(apply|ap|ap67|apx|stfAp|relAdd|affAdd|loyAdd|kmSee)\(|\.(loyal|tal|hM|th|danh|suc)\s*=(?!=)')
+# R2 (F2d): a stat label concatenated to a raw amount: "Sủng +"+x
+CAT = re.compile(r'["\'](?:' + STATS + r')\s*[+\-−]?["\']\s*\+\s*(?!affTxt|spGot)([\w.]+)')
 WHY = {
  'FACE: option text shown before the tap (thành / hỏng / có khi / tốn / gain= / fail= …), the face units own it': [
   ('j41.js', 'BAL.sneak.danh'), ('jstagehere.js', 'BAL.sneak.danh'), ('j53.js', 'KTG.'), ('j54.js', 'H54G.'), ('j71.js', 'BAL.rl.j71.danhCRun7'),
   ('j71.js', 'BAL.rl.j71.danhFxFin7'), ('j8.js', 'BAL.rl.j8.danhGo_2'), ('j8.js', 'G.'), ('j95.js', 'BAL.tw.g.accFail'), ('jaudit.js', 'E.danhDeathSentence'),
+  # R2 (wider labels): option / kèm / hỏng faces before the tap
+  ('j13.js', 'BAL.mort.life.cureSuc'), ('j15.js', 'BAL.tw.g.'), ('j15.js', 'BAL.ag.hh.'), ('j2.js', 'M.hh'), ('j71.js', 'J71.cost'), ('jbancung.js', '(B.fail.danh'),
+  ('jcover.js', 'V.danh['), ('jgift.js', 'BAL.empDay.suc'), ('jkcco.js', 'balSg'), ('jpromsv.js', 'B.envySenior'), ('jpromsv.js', 'B.proudLoy'), ('jsrvroad.js', 'BAL.db'),
+  ('jvisit.js', 'spSeeSay(balSg,"hh"'), ('jvisit.js', 'T.loss'),
   ('jhguest.js', 'R.danh'), ('jpet.js', 'BAL.rl.jpet.'), ('jpoison.js', 'P.duc'), ('jpq.js', 'Q.duc'), ('jrcp.js', 'BAL.eff.jrcp.danhLose'), ('jvisit.js', 'V.')],
  'HELP / RULE TEXT: a rule paragraph (base amounts), not a change': [('j20.js', 'BAL.dh.hieu.danhG')],
  'STATUS: a current value, a requirement, an item / overlay description or the kit demo page — no change is named': [
   ('j3.js', 'S.sac'), ('j65.js', 'S.'), ('j70.js', 'L.d'), ('jtsb.js', 'L.d'), ('jrash.js', 'RASH.d'), ('jinv.js', 'IT.'), ('jkc.js', 'BAL.kc2.st.kc.nuPhuTu'),
-  ('jkitpage.js', 'G.hh')],
+  ('jkitpage.js', 'G.hh'),
+  # R2: a requirement / threshold («từ», «cần», «dưới», «không dưới»), an item description, a status word band, the kit demo page
+  ('jaudit.js', 'v.suc>='), ('jgiftreal.js', 'BAL.itFx.'), ('jinv.js', 'BAL.ngocboiSung'), ('jkitpage.js', 'G.bac'), ('jkitpage.js', 'kaN('), ('jpetcare.js', 'BAL.eff.jpetcare.babySuc'),
+  ('jpoison.js', 'BAL.gift.th'), ('jpq.js', 'BAL.pq.gate'), ('jstip.js', 'B.safeSung'), ('jstip.js', 'balSg'), ('jtc.js', 'BAL.loy.trust'), ('jtut.js', 'balAb(BAL.loy.warn)'),
+  ('jrcp.js', 'BAL.rcp.tRel'), ('jtds.js', 'BAL.rcp.tRel')],
+ 'WORD: the piece is a word from a table (QUO_W / NET_TH_TH), not an amount': [('jemoact.js', 'QUO_W['), ('jnet.js', 'tv(')],
+ 'MEASURED «a → b»: the line prints the real value before and after the write (jpdist, jpregroads)': [('jpdist.js', 's0'), ('jpdist.js', 'd0'), ('jpregroads.js', 'a')],
+ 'DEAD FALLBACK: the branch runs only when sgStat (the landed Sủng printer) is missing; sgStat is always loaded': [('jpromob.js', 'C.thSung')],
  'HELD: paid through punPlus(p, fx, f) — jaccw may hold the penalty into the punishment record and pay it later; measuring at the line would change the order (listed for the punishment unit)': [
   ('j4.js', 'BAL.eff.j4.danhMonth_4'), ('j8.js', 'BAL.eff.j8.danhVpAccuse'), ('j8.js', 'BAL.eff.j8.danhSearch'), ('j92.js', 'BAL.eff.j92.danhWdRemark'),
   ('j92.js', 'BAL.eff.j92.danhWdAccuse'), ('j92.js', 'BAL.rl.j92.danhWdFrameResolve_2'), ('jdress.js', 'BAL.eff.j92.danhWdAccuse_3'), ('jshelf.js', 'BAL.eff.j8.danhVpAccuse')],
 }
-def why(f, e):
+def why(f, e, at=None):
     for w, L in WHY.items():
         for ff, pre in L:
+            if pre.startswith('@'):
+                if at == ff + ':' + pre[1:]: return w
+                continue
             if f == ff and (e.lstrip('-').startswith(pre) or (ff == 'jshelf.js' and pre in e)): return w
     return None
 def close(s, i):
@@ -47,10 +79,22 @@ for f in sorted(glob.glob(os.path.join(D, 'j*.js'))):
             if g['kind'](ln, m.start()) != 'result': continue
             e = close(ln, m.end())
             if m.group(0).endswith('balSg('): e = e[:-1] if e.endswith(')') else e
-            if not RAW.search(e): continue
-            w = why(b, e)
+            if MEAS.search(e) or NAMEISH.search(e): continue
+            if RAW.search(e): verdict = 'RAWRES'
+            elif LOC.match(e):
+                pre = ln[max(0, m.start() - 400):m.start()]; wm = list(WRITE.finditer(pre))
+                if wm and not MEAS.search(pre[wm[-1].start():]): verdict = 'LOCRES'
+                elif re.search(r'fx:\{[^{}]*\b\w+:-?' + re.escape(e.lstrip('-').split('.')[0]) + r'\b', ln[:m.start()]): verdict = 'FXRES'  # R2: the option's own fx (the runner applies it before go) printed raw in go
+                else: continue
+            else: continue
+            w = why(b, e, f'{b}:{i}')
             if w: allowed.setdefault(w, []).append(f'{b}:{i}'); continue
-            rows.append(('RAWRES', f'{b}:{i}', f'{m.group(1)} ← {e[:60]}'))
+            rows.append((verdict, f'{b}:{i}', f'{(m.group(1) + m.group(2)).strip()} ← {e[:60]}'))
+        for m in CAT.finditer(ln):
+            if NAMEISH.search(m.group(1)) or m.group(1) in ('sg', 'hgSg'): continue
+            w = why(b, m.group(1), f'{b}:{i}')
+            if w: allowed.setdefault(w, []).append(f'{b}:{i}'); continue
+            rows.append(('CATRES', f'{b}:{i}', m.group(0)[:70]))
     for m in re.finditer(r'(?<![\w.])(apply|ap67|ap6|q72Ap)\(([\w.]+)\)|(?<![\w.])ap\(([\w.]+),([\w.]+)\)|(?<![\w.])(?:apply|ap67)\(([\w.]+\[\d\])\)', s):
         x = m.group(2) or m.group(4) or m.group(5); rest = s[m.end():m.end() + 1200]
         mm = re.search(r'(?<![\w.])(fmt|fmtOf|q72Fx)\(([\w.]+,)?' + re.escape(x) + r'\)', rest)

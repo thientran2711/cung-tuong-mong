@@ -93,10 +93,10 @@ function mlHit(p){const B=mlB();const HP=(typeof asOn==="function"&&asOn())?(p==
    player consort's own buttons (mlHitBtns, the servant card of another palace) run this; caught: given or rolled at BAL.mline.hitCatch */
 function mlHitDo(p,t,s,k,caught){const B=mlB();mlC("hit_"+k);let ev="";const see=mlSee(t)||p===S;const PN=p===S?"ngươi":p.name,PB=p===S?"Ngươi":p.name;
  if(k==="bribe"){const r=bribeServ(p,s);if(t===S&&r&&s.spyFor!==key(p))ev+=r}
- else if(k==="beat"){mlFx(typeof slapGive==="function"?slapGive:null,s,p,`bị ${PN} đánh`);s.loyal=cl(s.loyal+B.beatLoy,0,100);
+ else if(k==="beat"){mlFx(typeof slapGive==="function"?slapGive:null,s,p,`bị ${PN} đánh`);const gBy=spGot("loyal",()=>{s.loyal=cl(s.loyal+B.beatLoy,0,100)},s);/* D-RESULT-MEASURE-2 */
   /* a beating is done in the open: always a true deed; the victim's mistress resents it, and holds proof of it at hitEv % */
   deedAdd(p,"mlbeat",t,deedW("mlbeat"),`đánh người hầu cung ${t===S?"ta":t.name} giữa đường`);oanAdd(t,p,B.caughtOan);const d=roll(B.hitEv)?evA(t,p,B.evN):0;mlC("ev",d);if(t===S)mlC("evMe",d);
-  if(see)ev+=`${PB} gặp ${s.name} (cung ${NM(t)}) giữa đường, bắt quỳ, sai vả miệng${t===S?`; nàng về khóc với ngươi (thiện cảm +${B.beatLoy})${d?`; chứng cứ về ${p.name} +${d}`:""}`:""}. `}
+  if(see)ev+=`${PB} gặp ${s.name} (cung ${NM(t)}) giữa đường, bắt quỳ, sai vả miệng${t===S?`; nàng về khóc với ngươi (thiện cảm ${affTxt(gBy)})${d?`; chứng cứ về ${p.name} +${d}`:""}`:""}. `}
  else if(caught==null?roll(B.hitCatch):caught){/* caught: the maid is cleared, the consort behind it is exposed */const d=mlCaught(p,t,"hframe",deedW("mlhframe"),`vu oan người hầu cung ${t===S?"ta":t.name}`,1);
   if(see)ev+=`Người của ${PN} vu cho ${s.name} (cung ${NM(t)}) làm vỡ đồ ngự tứ, bị tra ra; ${PN} mất mặt${t===S&&d?`; chứng cứ về ${p.name} +${d}`:""}. `}
  else{s.loyal=cl(s.loyal-B.frameLoy,0,100);s.trouble=wk();mlFx(typeof penGive==="function"?penGive:null,s,"quy",`bị ${PN} vu tội`,p);if(t!==S&&roll(B.frameOut)){t.staff.splice(t.staff.indexOf(s),1);mlC("frameOut")}

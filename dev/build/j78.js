@@ -114,8 +114,8 @@ function j78gainTxt(v,E){const A=evidenceActs(v);const tw=whyTime(BAL.time.cost.
 /* ---------- 3. eavesdrops that now say WHAT was learned ---------- */
 /* the target of a maid's dò la is fixed for the buổi, so the card can name her and the failure can say who caught the maid */
 function j78maidT(){const L=liveRivals(true);if(!L.length)return null;S.mspy=S.mspy||{};if(S.mspy.b!==bkey()||!L.some(v=>v.id===S.mspy.id))S.mspy={b:bkey(),id:npwPick(L,v=>1+Math.max(0,hostility(v,S))).id};/* NPC-PURPOSE G3: she is sent after the one who threatens her mistress most (near-best by hostility) */return RV(S.mspy.id)}
-function j78maidFail(ag){/* previews: spyMaidRun (jwhy takes the maid's lòng before it calls this) */const x=j78maidT();if(!x)return;const dO=oanGot(x,S,()=>oanAdd(x,S,BAL.eff.j78.j78maidFail));S.mspy.done=1;const M=ag||S.maid;
- log(`${M.name} nấp nghe ngoài cửa sổ ${placeName(palaceOf(x))} thì bị người của ${j78who(x)} bắt gặp, bị phạt quỳ ngoài sân. ${M.role==="eunuch"?"Hắn":"Nàng"} sợ vì bị sai việc nguy hiểm: thiện cảm -${balAb(BAL.eff.jwhy.loyalSpyMaidRun)}. ${j78Who(x)} đoán ra ngươi sai người dò mình: oán ngươi ${affTxt(dO)}.`)}
+function j78maidFail(ag,gMl){/* previews: spyMaidRun (jwhy takes the maid's lòng before it calls this) */const x=j78maidT();if(!x)return;const dO=oanGot(x,S,()=>oanAdd(x,S,BAL.eff.j78.j78maidFail));S.mspy.done=1;const M=ag||S.maid;
+ log(`${M.name} nấp nghe ngoài cửa sổ ${placeName(palaceOf(x))} thì bị người của ${j78who(x)} bắt gặp, bị phạt quỳ ngoài sân. ${M.role==="eunuch"?"Hắn":"Nàng"} sợ vì bị sai việc nguy hiểm: thiện cảm ${gMl!=null?affTxt(gMl):"-"+balAb(BAL.eff.jwhy.loyalSpyMaidRun)}. ${j78Who(x)} đoán ra ngươi sai người dò mình: oán ngươi ${affTxt(dO)}.`)}
 function j78maidSpy(ag){const x=j78maidT();if(!x)return"";const M=ag||S.maid;
  const facts=intelLearn(x,2,{by:M.name,how:"Sai đi dò la"});J78.ctx={how:`${M.name} được sai đi dò la`};const n=chSearch(S,M,()=>evA(S,x,BAL.eff.j78.evN));evdSync();J78.ctx=null;
  log(`${M.name} nghe lén chuyện của ${j78who(x)}: ${facts}${n?"":chMissed()?" "+chMissTxt(x):" Không có gì sai trái để làm chứng cứ."} ${J78_WHERE}`);return ""}

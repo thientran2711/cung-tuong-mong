@@ -151,7 +151,7 @@ function npcPass(){if(!B.on||!S||S.dead||!host())return;const pt=painter();if(!p
   /* the SAME two roads as hers (law 1): the agent picks by the same value (equal, so either), the bribe only with the bạc in hand */
   const RD=moRoads(moOdds(v,emp)),seen=(S.mat||0)>=B.seeMat||k===S.place;
   const road=(v.bac||0)>=RD.br&&typeof npwPick==="function"?npwPick(["sit","bribe"],x=>RD[x])||"sit":"sit";(S.moRoad=S.moRoad||{})[road]=(S.moRoad[road]||0)+1;
-  if(road==="bribe"){v.bac=Math.max(0,(v.bac||0)-RD.br);if(roll(B.rumor)){v.danh=(v.danh||0)+B.rumorDanh;try{if(seen)log(`Có người đồn ${NM(v)} đút lót ${pt.name}. Danh nàng ${balSg(B.rumorDanh)}.`)}catch(e){}}}
+  if(road==="bribe"){v.bac=Math.max(0,(v.bac||0)-RD.br);if(roll(B.rumor)){const gRu=spGot("danh",()=>{v.danh=(v.danh||0)+B.rumorDanh},v);try{if(seen)log(`Có người đồn ${NM(v)} đút lót ${pt.name}. Danh nàng ${affTxt(gRu)}.`)}catch(e){}}}
   if(roll(road==="bribe"?RD.p1:RD.p0)){grant(v,open[0],road==="bribe"?"lót tay họa sư":"họa sư vẽ");if(emp&&B.sungEmp)v.sung=(v.sung||0)+B.sungEmp;
    try{if(seen)log(`${NM(v)}: ${pt.name} vẽ nàng trong cảnh «${B.list[open[0]].n}».`)}catch(e){}}
   return}}
