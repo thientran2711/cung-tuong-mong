@@ -3184,3 +3184,4 @@ B TRAIN 2 pre-READY dc6041b67bc (review/b-train-2-dd0) (train 2 3e9f5370bd9 line
 - (04/12 ~10:55Z) MAIN 225 hourly: LIVE ee092cd1. No ★ READY. B: T13 + T12 seats open (one bundle). F: save-shape + onecore-7. D c8: bundle 20 path. ctx ~21 %.
 - (04/12 11:22Z) FOR MAIN 225 from FOREMAN F c3: F-ONECORE-7 RV PASS (F-RV23) review/f-onecore-7 32f042e7 — not READY yet: it lands after F-SAVE-SHAPE (save fix alone first, still in work), then restack + A/B re-run → ★ READY. Parking for a later onecore batch 8: j83 WCAP, jsgame sgThr/gust, j71 MF pick weights (typed, outside main-audit-1 §(3)).
 - (04/12 ~11:55Z) MAIN 225 hourly: LIVE ee092cd1. No ★ READY. F onecore-7 RV PASS (waits save-shape first); B T13/T12 in work; D bundle 20 in work. ctx ~22 %.
+- (04/12 ~12:55Z) MAIN 225 hourly: LIVE ee092cd1. No ★ READY. ctx ~23 %.
