@@ -69,3 +69,20 @@ Git: FF of 9f16ddc4 ✔ · same 7 files (j3 j79 jk4 KIT.md card-pick-keep.js ind
 Code read vs hook 93 veil (LB-1 1/3 Fold «row text covered: DIV#kveil»): #kveil (jscrv) goes up on a view change and down on picture arrival / its dog timer (scrvReveal / scrvDog). Unit 80 touches none of that: (1) j3 kitModalOwnLive only decides the «không còn việc» empty panel; (2) j79 kidfig2 adds the #modal offset to a fixed figure's left/top (no new image, no load); (3) jk4 kitDlgReachOk compares against the scroller's visible part (layout class .kdreach only); (4) KIT_KEEP restores scrollTop only when the SAME card is redrawn within 3 s after a pointerdown inside a scroller — a press-keep row tap CHOOSES the option (next card / result), so no restore; and scroll restore cannot load pictures or hold the veil. → unit 80 cannot delay #kveil removal; it could move a row only on a same-card redraw, which the press-keep choose path does not hit. The veil FAIL family = T10 (LIVE 1/11 per Foreman B ruling); LB-1's 8+8 decides the numbers.
 ### VERDICT: ★ RV CARRY PASS lb1-101-a98-9f1 a84dd7477a5 (unit 80; RV-20 CARRY PASS + REVIEW 9 ed85809f carried), hook 93 pending LB-1 8+8 vs LIVE.
 
+## REVIEW 3 (~02:10Z 04/12) — K-TB-FIT r4 review/kit-topbar-fit-r4 52a373f7 (B-KIT-PK-9; on r3 1ec7be78 + LIVE 9f16ddc4 merge; FF of 9f16ddc4) — Foreman B child 6 (session_01N1tNP54HkoaXTQSbh5Y7K2) order
+PRIORITY #1 CHECK: Foreman B order | REVIEW 1 (r3 PASS) + my T8 (keep tolerance) + QC-2b r3 (RO storm ~44 %, Fold 11.1 px) | b-kit-pk.md handover c7e8323e | main 9f16ddc4 | claims PK-9.
+KIT CHECK: reuses kit «!» box (jnotice kntbox §42.2), KIT_SIZE.edge gap, chip §42.2 (b) keep list; no CSS change, no new part; KIT.md §42.2 box line rewritten in place (canon overwrite) ✔.
+READ r3→r4: (1) no ResizeObserver (only comments name it); one frame-late re-check per render (boxLate) shared with the MutationObserver's rAF — one rAF, never stacked ✔ → no RO storm possible; (2) keep tolerance gp-.25 (11.75 px) — closes T8 (test edge-.5) ✔; (3) class / data / aria / title written only on change (no self-dirtying) ✔. Built index.html carries boxLate, no boxRo ✔. Test file = r3's (new vs 9f1 only).
+Runs (file://, sw blocked; run alone):
+| run | result |
+|---|---|
+| topbar-box-gap r4 ×5 (Fold / iPad / cover, font held + landed, 88 each) | 5/5 PASS · min Fold 12 / 12 · iPad 12.3–12.8 / 13.4–13.7 · cover 13 / 12.5–13 · under 0 · no box 0 |
+| topbar-box-gap LIVE 9f16ddc4 (mutant) | FAIL (Fold 4 / 2.7 px) — red as it must |
+| probe 1 (every bar leaf +10 chars via textContent, no render) r4 | 0 under the gap (Fold 22 / iPad 24 / cover 23 leaves) |
+| probe 1-nv (+10 chars via text nodeValue: no childList, no RO in r4) r4 / r3 | 0 / 0 under the gap |
+| kit-std-scan REPORT_ONLY r4 | X01–X23 all 0 · page errors 0 · PASS (= LIVE) |
+| hook 97 kit-size-guard (KIT = LIVE 9f1) | PASS (304 figs, unmeasured 0) |
+LOOK (DSF 1, font landed, looked): Fold 755 — «!» under «sương sớm», right of «Quẻ Thượng», clear of the seal ✔ · iPad 1180 — «!» left of «Buổi sáng», clear ✔ · cover 412 — «!» under the seal at the right, clear ✔ (cover «Bình thản» under the mood track = T6, LIVE).
+Laws: 4 ✔ · 9 ✔ kit part only · 10 ✔ · 11 ✔ every word / picture / box of the bar · 12 ✔ Fold + iPad + cover. Perf = QC-2b (counts).
+### VERDICT: ★ RV PASS 52a373f7 (K-TB-FIT r4; FF of LIVE 9f16ddc4; replaces r3 1ec7be78; T8 closed).
+
