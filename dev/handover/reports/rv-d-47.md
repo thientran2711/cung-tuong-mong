@@ -68,3 +68,33 @@ quickcheck.js --runs 5 (new = branch, old = cc4ae454; my A/B running alongside, 
 0 UI / kit / size hunk; tplc.py (own lexer, sanity-tested): 0 comments inside template-literal text on added lines. Wording: ranges «a đến b» via rgSay (VANPHONG row 42), «không đổi» zero; jss rival line «được lợi: … / không đổi»; no %, no new odds words.
 
 Harness: dev/handover/reports/rv-d-47-harness/ (rng.js, lp.js, lpb.js, th.js, rl.js, ab2.js, tplc.py, tests2.sh; plus RV-D-46's). Control build: cc4ae454 + the 1-line jdh stub (in rv47-ctl, not pushed). No shots in git; no CDN review folder used.
+
+---
+# RV-D-47 delta — review/d-face-pace-5 010be7e2 (r2 = 7bb63f5a + 1 commit) — **PASS 010be7e2**
+PRIORITY #1 CHECK: OD none new | main dd05b9e7 (D BUNDLE 18 LIVE 03:55Z; 010be7e2 still sits on cc4ae454 → LD-3 restacks it into bundle 19, as the author says) | review/* d-face-pace-5 (this) | claims: D-FACE-PACE-5 session_01964izCm95zLJ99K2RMUv81, report «Round 2» in d-face-pace-5.md.
+KIT CHECK: text + logic only — reuses rgSay / spRg / spSay / G6 R6 G72 R72 tokens; class / style / token counts on the r2 changed lines − vs + identical (G6 7 · R6 7 · G72 4 · R72 4); 0 comments inside template-literal text (tplc.py, vs 7bb63f5a and vs cc4ae454). Diff = 8 build files (j68, j72, j78, jcardv, jcardv2, jgift, jky, jstatpace) + the 2 face-pace-5 test files — all in the family; no other hunk.
+Context: START 4 %, delta started at 29 % (get_session), finished under 44 %.
+
+## The 5 FAIL items — closed (own probes, not the author's)
+| item | 7bb63f5a | 010be7e2 |
+|---|---|---|
+| 1 hh face misses the queen-liking hau share | gHau «+3» real 3\|4; cankiem «+2» real 2\|3 | lp2.js fresh: her fmt / spSeeSay / q72Tok hh rows 0 bad (only the known pre-existing fmt Danh-clamp rows remain, 8); week 17 (hh17b.js, queen alive): gHau n3 «+5 đến +7» real 5\|7, cankiem n6 «+8 đến +9» real 8\|9, gHau+cankiem n3 «+4 đến +7» real 4\|5\|7, no-share rows one number = real |
+| 2 single-number share faces | relSee th / q72See hh+fallen / jky / jcardv / jcardv2 / jgift low end only | relTok 192 rows 0 bad; q72Tok hh 128 + fallen 96 rows 0 bad; jcardv spShift form 0 bad; jgift spSay form 0 bad (96 each). My grep: the only single-end spSee / affPreview calls left are the inner ends wrapped by spRg (j68:44, j72:62, jky:245) and the negative-amount ones (tatRelTxt, jhtseek:104, relSee rv n<0: hauX adds no share below 0) |
+| 3 j78 trinhth th gain printed as rel | «+2», real 2\|3 / 0 | j78:168 `spSeeSay(balSg,"th",…)` both amounts; th.js: gTren / hien / maubang «+2 đến +3» real 2\|3, th 50 «+1 đến +2» real 1\|2 |
+| 4 relDo / q72Rel return the preview | printed 3, landed 4 | rl.js: printed == landed on every draw (relDo th 4/4\|3/3, q72Rel hh 6/6\|5/5, 7/7\|6/6 …); callers (j68f / j68h / j72 / j72c) only print the value |
+| 5 scan blind | — | R1–R4 added; mutation proof re-run by me: reverting each of jstatpace / j68 / j72 / jcardv / jcardv2 / jgift / jky / j78 to 7bb63f5a → exit 1 with the matching rule; cc4ae454 → exit 1; 010be7e2 → «all hold», exit 0 |
+
+## Still true from round 1
+- **A/B control vs 010be7e2 — byte-same** (control = cc4ae454 + the dry-run draw stubbed; ab2.js, 5 seeds × 300): 16403 / 14954 / 10775 / 13730 / 3780 calls, cards 369 / 449 / 82 / 395 / 80, log equal yes, no-log save hashes 240/240 · 300/300 · 168/168 · 300/300 · 56/56, RNG 106554 / 113238 / 101129 / 102086 / 28393 both sides, errors 0/0 — the same rows as round 1 → r2 moved no live number.
+- **RNG family 0 draws** (rng.js, 40 preview calls, her + NPC holding hau / danh / sung / tren titles + gHau gear): 0 draws, save unchanged.
+- Her spPiece, NPC spPieceOf / sgOf, affSg, pvQuy: 0 bad (fresh + week 17).
+
+## Tests ×3 — PASS (one known-kind flake)
+face-pace PASS ×3 · face-pace-3 / -4 / -5 PASS ×3 · one-core-guard / one-core-bind / tell-face / deed-duc-face PASS ×3 · face-pace-scan FAIL 0 ×3 · face-pace-5-scan «all hold» ×3 · relshow-rt PASS 2/3 + 6/6 extra (8/9): run 3 MISS «ghen→oán 9» (NPC→NPC oán from ghenUp, want +10) — that path is not in this unit's diff (no ghenUp / oanAdd / oanCool change), unseeded life; the test's want ignores the oán pace carry. Control 6/6 PASS on the same box; for the test owner.
+Page errors: errs.js Fold 755x1000 + iPad 1180x820 0 / 0; A/B 0/0; probes 0.
+
+## Notes (not FAIL)
+1. Scan R1, R2 (relTok / q72Tok / jky) and R4 are string checks anchored to the fixed functions: they guard these sites but would not see a NEW site of the same shape (e.g. a fresh `Math.round(spSee("th",…))` face). R2-affPreview-print and R3 are generic. Worth a generic rule later.
+2. jcardv / jcardv2 spShift moves the sandbox result by (high − low) without the sandbox clamp (−100..100 / ±1e9): only off when the liking already sits at the clamp; probe rows pass.
+3. Pre-existing (control shows the same in the same world): liking faces through spSeeSay / spPart with a `who` take the BAL amount without the target's nết / her mood bar (face +8, real 9 with no share) — for the pace owner; and the fmt Danh clamp past 0 (known).
+Harness added: rv-d-47-harness/lp2.js, hh17b.js.
