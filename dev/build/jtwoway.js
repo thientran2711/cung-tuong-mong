@@ -117,7 +117,7 @@ function twFollowT(v){const L=liveRivals(true).concat(S&&!S.out&&!S.dead?[S]:[])
   add("follow",`nàng ${pvQuy(v,g.follow,"quý ngươi")}`);
   add("gossip",`thành: <span class="g">phi tần ngươi ghét Danh -${g.gossip}</span> · không có ai để nói thì chỉ là chuyện phiếm`)/* E-GAIN3c: the foe's loss is her gain (explicit green, kit KP12) */;
   add("admon",`thành: <span class="g">Sủng nàng -${g.admon}</span> · <span class="g">hai tuần ngài để ý người khác</span>`);
-  add("flaunt",`thành: Danh +${g.flauntDanh} · kèm: <span class="r">mọi phi tần khác ghen +${g.flaunt}</span>`)}catch(e){console.error(e)}return A}})();
+  add("flaunt",`thành: ${spPiece("Danh","danh",g.flauntDanh)} · kèm: <span class="r">mọi phi tần khác ghen +${g.flaunt}</span>`)}catch(e){console.error(e)}return A}})();
 /* her Thái hậu / Hoàng hậu greetings: the same BAL.tw cost (gains stay in her card's w/l, which read the same numbers) */
 (function(){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);try{if(p&&(p.kind==="th"||p.kind==="hh")){const g=G();for(const a of A){
   if(p.kind==="th"&&a.n==="Thỉnh an, chép kinh"){a.c=twCost("thTH");a.o=od(g.thTHo);a.w={th:g.thTH[0],danh:g.thTH[1],duc:g.thTH[2]};a.l={th:g.thTH[3]}}

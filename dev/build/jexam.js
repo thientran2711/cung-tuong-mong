@@ -124,7 +124,7 @@ function promoCost(p,src){const B=BAL.psk,me=p===S;let t="";try{
  else if(src==="emp"){if(me)apply({th:-B.emp.th});let n=0;
   const dE=[];/* PVQUY-POST-3 (law 4): a result line prints the real oán each one took (oanGot), never the pvOanAny preview */for(const v of liveRivals(true)){const s=typeof rgSideOf==="function"?rgSideOf(v):null;if(s&&s!=="emp"){dE.push(oanGot(v,p,()=>oanAdd(v,p,B.emp.oan)));n++}}
   const eLo=dE.length?Math.min(...dE):0,eHi=dE.length?Math.max(...dE):0;
-  if(me)t=`Thái hậu lạnh nhạt (Thái hậu quý ngươi −${B.emp.th}); ${n?`${n} phi tần phe thua`:"phe thua"} để bụng ngươi${n?` (oán ${eLo===eHi?affTxt(eLo):eLo&&eHi?`${affTxt(eLo)} đến ${affTxt(eHi)}`:`người không đổi, người ${affTxt(eLo||eHi)}`})`:""}. `}
+  if(me)t=`Thái hậu lạnh nhạt (Thái hậu quý ngươi −${B.emp.th}); ${n?`${n} phi tần phe thua`:"phe thua"} để bụng ngươi${n?` (oán ${rgSay(eLo,eHi)})`:""}. `}
  else if(src==="th"){if(me){apply({sung:-B.th.sung});S.psErr={n:B.th.errN,at:wk()+B.th.errAt};
   t=`Bệ hạ coi ngươi là người của Thái hậu (${sgStat(-B.th.sung)}); Thái hậu sẽ còn sai ngươi làm việc (${B.th.errN} việc nhờ). `}}
  else if(src==="quyen"){if(me){apply({danh:-B.quyen.danh});S.psStrike={at:S.turn+B.quyen.after,p:B.quyen.p,n:0};

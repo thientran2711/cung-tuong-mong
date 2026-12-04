@@ -45,7 +45,7 @@ function affPreviewRun(x,y,fn){const o=AFF_DRY,D={live:1,undo:[]};let b=0,a=0;tr
  finally{AFF_DRY=o;for(let i=D.undo.length-1;i>=0;i--){const [M,k,h,old,sp,f]=D.undo[i];if(f){f();continue}if(M)M[k]=old;else h.rel=old;if(sp==="null")delete h.spc;else h.spc=JSON.parse(sp)}}return Math.round(a-b)}
 /* the signed preview word for a card line («thiện cảm +6»), the balSg form of affPreview */
 /* her nết not all known (the honest-range rule, jaudit aaMulRange): a rise shows «+a đến +b» = the same chain with the lowest / highest trust she could have */
-function affSg(x,y,n){const a=affPreview(x,y,n);try{if(n>0&&typeof x==="object"&&x&&x!==S&&x!==y&&typeof aaMulRange==="function"){const r=aaMulRange(x,"trust");if(r[0]!==r[1]){const lo=affPreview(x,y,n,r[0]),hi=affPreview(x,y,n,r[1]);if(lo!==hi)return `${balSg(Math.min(lo,hi))} đến ${balSg(Math.max(lo,hi))}`}}}catch(e){}return affTxt(a)}
+function affSg(x,y,n){const a=affPreview(x,y,n);try{if(n>0&&typeof x==="object"&&x&&x!==S&&x!==y&&typeof aaMulRange==="function"){const r=aaMulRange(x,"trust");if(r[0]!==r[1]){const lo=affPreview(x,y,n,r[0]),hi=affPreview(x,y,n,r[1]);if(lo!==hi)return rgSay(Math.min(lo,hi),Math.max(lo,hi))}}}catch(e){}return affTxt(a)}
 function oan(x,y){if(!x||!y||x===y)return 0;if(relMS(x)||relMS(y))return msOan(x,y);const R=BAL.linkRange.ro;if(x===S)return relCl(S.ro[y.id],R);if(y===S)return relCl(x.oan,R);return relCl(x.ro[y.id],R)}
 function oanAdd(x,y,n){if(!x||!y||x===y)return;/* review/oan-pace (b): a rise is one bounded step per cause, never stacked in one incident, capped per day (joanpace opUp, BAL.oanPace); then stat-pace below */if(n>0&&typeof opUp==="function"){n=opUp(x,y,n);if(!(n>0))return}if(relMS(x)||relMS(y))return msOanAdd(x,y,n);const R=BAL.linkRange.ro,c=v=>cl(Math.round(v),R[0],R[1]);const pg=(now)=>typeof spG==="function"?spG("oan",x,now||0,n,spRk(y),"oan:"+(y===S?"me":y.id)):n;/* stat-pace: a rise of oán (jstatpace) */if(x===S){S.ro[y.id]=c((S.ro[y.id]||0)+pg(S.ro[y.id]));return}if(y===S){x.oan=c((x.oan||0)+pg(x.oan));return}x.ro[y.id]=c((x.ro[y.id]||0)+pg(x.ro[y.id]))}
 /* every man and servant who can hold a relation (the oán fade, the old-save fill, the Ân oán groups) */
@@ -67,6 +67,8 @@ function oanGot(x,y,fn){let b=0,er=null;try{b=oan(x,y)}catch(e){}try{fn()}catch(
 function affGot(x,y,fn){let b=0,er=null;try{b=aff(x,y)}catch(e){}try{fn()}catch(e){er=e}let a=b;try{a=aff(x,y)}catch(e){}if(er)throw er;/* K-AFFGOT-NITS (b): measure, then rethrow — never swallow the caller's error */return Math.round(a-b)}
 /* K-AFFGOT-NITS (a) (RV-180, RV-192 law 11): EVERY printed affGot / oanGot result goes through this helper; the measured change as words — «+3» / «-2», a change capped or rescaled to 0 = «không đổi», never «+0» */
 function affTxt(d){return d?balSg(d):"không đổi"}
+/* D-FACE-PACE-3 (law 3 wording, one helper): a signed range «a đến b» — a 0 end reads «không đổi» as a single 0 does («không đổi đến +4», never «0 đến +4») */
+function rgSay(a,b){return a===b?affTxt(a):`${affTxt(a)} đến ${affTxt(b)}`}
 function relAdd(x,y,n){if(!x||!y||x===y)return;affAdd(x,y,n);affAdd(y,x,n);const k=BAL.relOan;if(n<0){oanAdd(y,x,-n*k.hurt);oanAdd(x,y,-n*k.doer)}else{oanAdd(y,x,-n*k.mend)}}
 function hostility(v,t){return oan(v,t)+Math.max(0,-aff(v,t))/2+(t===S?v.ghen/2:Math.max(0,(t.sung-v.sung)/3))+(rkOf(t)>=rkOf(v)?8:0)}
 
@@ -166,7 +168,7 @@ function placeHarms(v,k){const H=[];if(sameHouse(S,v))return H;
  const act=(key2,n,x)=>{const a=ACT[key2];if(a&&a.ok(S,v))H.push({n,o:a.o?actOdds(S,v,key2):100,act:1,x:[a.x||"",fmt((typeof actCSee==="function"?actCSee(key2,a.c):a.c))].filter(Boolean).join(" · "),run:()=>runAct(S,v,key2)})};
  act("spy","Dò la");act("rumor","Tung tin đồn");
  if(FOOD.includes(k)||k[0]==="r"){act("poison","Bỏ độc vào trà nàng");act("musk","Bỏ xạ hương vào thuốc nàng")}
- if(k==="vuon"){H.push({n:"Đẩy nàng xuống hồ sen",o:odA(S,40+S.tamco/4),act:1,x:`Đức ${balSg(BAL.eff.j9.ducPushPond)} · lộ: bị phạt`,run:()=>pushPond(S,v)});act("pond","Đẩy con nàng xuống hồ")}
+ if(k==="vuon"){H.push({n:"Đẩy nàng xuống hồ sen",o:odA(S,40+S.tamco/4),act:1,x:`${spPiece("Đức","duc",BAL.eff.j9.ducPushPond)} · lộ: bị phạt`,run:()=>pushPond(S,v)});act("pond","Đẩy con nàng xuống hồ")}
  H.push({n:"Ngáng chân nàng",o:odA(S,50+S.tamco/5),act:1,/* NB-b: trip() applies — win: Danh nàng danhTrip, relAdd(a,t,trip); seen: relAdd(a,t,trip_2) + chứng cứ evTrip */x:`${v.preg&&!v.hidden?"nàng đang có thai":"nàng bẽ mặt"}: Danh nàng ${balSg(BAL.eff.j9.danhTrip)}, ${pvRel(v,BAL.eff.j9.trip)} · bị thấy: ${pvRel(v,BAL.eff.j9.trip_2)}, nàng nắm ${balAb(BAL.eff.j9.evTrip)} chứng cứ`,run:()=>trip(S,v)});
  act("frame","Vu oan");act("vp","Tố vượt phẩm");act("xx","Tố xa xỉ");
  return H}

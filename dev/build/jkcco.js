@@ -89,11 +89,11 @@ PEND.kcco=p=>{const m0=p&&p.m;if(!m0||!S||S.dead)return null;const m=Object.assi
  if(m.kind==="gift"){const e=m.pl.e;if(!e||!e.k)return null;const it=itm(e.k);
   return{who:who(),t:`<p>Ngày thăm nuôi, hảo hữu ${fn} ${at} gửi đến <b>${esc(it.n)}</b>.</p><p class="past">${it.d||""}</p>`,o:[
    {n:"Nhận",fx:{},x:`cất vào rương · tình hảo hữu ${balSg(C.gift.bond)}`,go:go(()=>{itIn(e,m);bond(C.gift.bond);answer(m,"take");hist(`Nhận ${it.n} của ${m.fn}`);return`Ngươi nhận ${it.n} của ${m.fn}.`})},
-   {n:"Trả lại quà",fx:{},x:`được: Đức ${balSg(C.gift.backDuc)} (giữ lễ, không nợ ai) · mất: tình hảo hữu ${balSg(-C.gift.backBond)} · món đồ về tay nàng`,go:go(()=>{apply({duc:C.gift.backDuc});bond(-C.gift.backBond);answer(m,"back");hist(`Trả lại ${it.n} cho ${m.fn}`);return`Ngươi gửi trả ${it.n} cho ${m.fn}.`})}]}}
+   {n:"Trả lại quà",fx:{},x:`được: ${spPiece("Đức","duc",C.gift.backDuc)} (giữ lễ, không nợ ai) · mất: tình hảo hữu ${balSg(-C.gift.backBond)} · món đồ về tay nàng`,go:go(()=>{apply({duc:C.gift.backDuc});bond(-C.gift.backBond);answer(m,"back");hist(`Trả lại ${it.n} cho ${m.fn}`);return`Ngươi gửi trả ${it.n} cho ${m.fn}.`})}]}}
  if(m.kind==="so"&&m.pl.dir==="up"){if(!myClan())return null;
   return{who:who(),t:`<p>Phụ thân của hảo hữu ${fn} muốn dâng sớ tiến cử nhà họ ngươi (nhà ${esc(myClan())}).</p>`,o:[
-   {n:"Đội ơn, xin nhận",fx:{},x:`được: nhà ${myClan()} thế lực ${balSg(C.so.pow)}, ${nameTxt(C.so.danh)} · mất: Đức ${balSg(-C.so.beDuc)} (bị coi là cùng phe nhà ${m.fc||"nàng"})`,go:go(()=>{nameMove(C.so.danh);apply({duc:-C.so.beDuc});bond(C.so.bond);answer(m,"ok");hist(`Nhận sớ tiến cử của nhà ${m.fn}`);return`Sớ tiến cử dâng lên. Người ta nhắc đến nhà ${myClan()}.`})},
-   {n:"Xin thôi, tránh tiếng kết bè",fx:{},x:`an toàn · được: Đức ${balSg(C.so.noDuc)} · không ai nói ngươi kéo bè`,go:go(()=>{apply({duc:C.so.noDuc});answer(m,"no");hist(`Từ chối sớ tiến cử của nhà ${m.fn}`);return"Ngươi khéo léo xin thôi."})}]}}
+   {n:"Đội ơn, xin nhận",fx:{},x:`được: nhà ${myClan()} thế lực ${balSg(C.so.pow)}, ${nameTxt(C.so.danh)} · mất: ${spPiece("Đức","duc",-C.so.beDuc)} (bị coi là cùng phe nhà ${m.fc||"nàng"})`,go:go(()=>{nameMove(C.so.danh);apply({duc:-C.so.beDuc});bond(C.so.bond);answer(m,"ok");hist(`Nhận sớ tiến cử của nhà ${m.fn}`);return`Sớ tiến cử dâng lên. Người ta nhắc đến nhà ${myClan()}.`})},
+   {n:"Xin thôi, tránh tiếng kết bè",fx:{},x:`an toàn · được: ${spPiece("Đức","duc",C.so.noDuc)} · không ai nói ngươi kéo bè`,go:go(()=>{apply({duc:C.so.noDuc});answer(m,"no");hist(`Từ chối sớ tiến cử của nhà ${m.fn}`);return"Ngươi khéo léo xin thôi."})}]}}
  if(m.kind==="so"){const v=RV(m.pl.v);return{who:who(),t:`<p>Phụ thân của hảo hữu ${fn} đã dâng sớ hặc nhà ${esc(m.pl.c||"")}${v?` (nhà của ${esc(v.name)})`:""}.</p>`+kitRows([["Nhà "+(m.pl.c||""),`thế lực ${balSg(-m.pl.pow)}`,"r"]]),o:[
    {n:"Biết rồi",fx:{},x:"an toàn",go:go(()=>{hist(`Nhà ${m.fn} hặc nhà ${m.pl.c}`);return""})}]}}
  if(m.kind==="rumour"){const n=m.pl.n;
@@ -101,12 +101,12 @@ PEND.kcco=p=>{const m0=p&&p.m;if(!m0||!S||S.dead)return null;const m=Object.assi
    {n:"Biết rồi",fx:{},x:`được: ${nameTxt(n)} · tình hảo hữu ${balSg(C.rumour.bond)}`,go:go(()=>{nameMove(n);bond(C.rumour.bond);hist(`${m.fn} nói tốt cho ngươi`);return""})}]};
   const o=C.rumour.fix,oo=oddsCl(o.o+Math.round((S.danh||0)*o.k)),hurt=()=>{nameMove(-n);bond(-C.rumour.bond);hist(`Lời đồn xấu về ngươi`)};
   return{who:who(),t:`<p>Có lời xấu về ngươi lan ${m.fs==="h"?"khắp kinh thành":"từ trong cung ra"}. Người ta bảo gốc gác từ phía hảo hữu ${fn}.</p>`,o:[
-   {n:"Mặc kệ",fx:{},x:`được: Đức ${balSg(o.duc)} (không chấp) · mất: ${nameTxt(-n)}`,go:go(()=>{apply({duc:o.duc});hurt();return"Ngươi mặc kệ lời đồn."})},
+   {n:"Mặc kệ",fx:{},x:`được: ${spPiece("Đức","duc",o.duc)} (không chấp) · mất: ${nameTxt(-n)}`,go:go(()=>{apply({duc:o.duc});hurt();return"Ngươi mặc kệ lời đồn."})},
    {n:"Bỏ bạc thuê người dập tin",fx:{bac:-o.bac},x:`${word(oo)} · tốn: Bạc ${o.bac} · thành: lời đồn tắt · hỏng: ${nameTxt(-n)}`,go:go(()=>{if(roll(oo)){hist("Dập được lời đồn");return"Lời đồn tắt dần."}hurt();return"Lời đồn vẫn lan."})},
    {n:"Tự đi giải thích",fx:{suc:-o.suc},x:`${word(oo)} · tốn: Sức ${o.suc} · thành: lời đồn tắt · hỏng: ${nameTxt(-n)}`,go:go(()=>{if(roll(oo)){hist("Giải thích, lời đồn tắt");return"Người ta tin lời ngươi."}hurt();return"Chẳng ai nghe ngươi giải thích."})}]}}
  if(m.kind==="join"){const J0=C.join,host=S.rank>=PAL_HEAD&&!S.out,oo=oddsCl(J0.o+Math.round((S.sung||0)*J0.k)),qw=grantBy();
   return{who:who(),t:`<p>Hảo hữu ${fn} qua kỳ tuyển tú, nay vào cung, phong ${esc(RANKS[m.pl.rank]?RANKS[m.pl.rank].n:"")}.</p>`,o:[
-   host?{n:"Xin ban nàng về ở cung mình",fx:{suc:-J0.suc},x:`${word(oo)} · tốn: Sức ${J0.suc} · thành: nàng ở thiên điện cung ngươi, tình hảo hữu ${balSg(J0.bond)} · hỏng: Sủng ${balSg(-J0.sung)}`,go:go(()=>{
+   host?{n:"Xin ban nàng về ở cung mình",fx:{suc:-J0.suc},x:`${word(oo)} · tốn: Sức ${J0.suc} · thành: nàng ở thiên điện cung ngươi, tình hảo hữu ${balSg(J0.bond)} · hỏng: ${spPiece("Sủng","sung",-J0.sung)}`,go:go(()=>{
     if(roll(oo)){bond(J0.bond);answer(m,"ok",{rh:pidOf(seat()),qw});hist(`${m.fn} về ở thiên điện cung ngươi`);return`${qw} chuẩn tấu: ${m.fn} về ở thiên điện cung ngươi.`}
     apply({sung:-J0.sung});answer(m,"fail",{qw});return`${qw} không chuẩn.`})}:null,
    {n:"Gửi lời mừng",fx:{},x:`an toàn · được: tình hảo hữu ${balSg(J0.greet)}${host?"":" · ngươi chưa làm chủ vị, chưa xin được nàng về cung"}`,go:go(()=>{bond(J0.greet);answer(m,"greet");hist(`Mừng ${m.fn} vào cung`);return""})}].filter(Boolean)}}

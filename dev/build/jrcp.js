@@ -183,8 +183,8 @@ PEND.rcpacc=pp=>{const r=rcpTgt(pp.t);if(!r)return null;const acc=pp.acc!=null?b
  const fail=`bị phạt vì mưu hại ${who}, Danh ${balSg(BAL.eff.jrcp.danhLose)}${acc&&acc!==r?`, ${accN} nắm ${balAb(BAL.eff.jrcp.evLose)} chứng cứ của ta`:""}`;
  const lose=()=>{apply({danh:BAL.eff.jrcp.danhLose});if(acc&&acc!==S)evA(acc,S,BAL.eff.jrcp.evLose);punish(S,`dâng đồ làm ${who} phát bệnh`,sev)};
  const win=()=>{apply({danh:BAL.eff.jrcp.danhWin});if(acc&&acc!==S&&acc!==r){relAdd(S,acc,BAL.eff.jrcp.win)}log(`Ta được minh oan: ${who} vốn kiêng ${A}, ta không cố ý.`)};
- const O=[{n:`Kêu oan: ta không biết ${rcpThey(r)} kiêng ${A}`,fx:{},x:`${word(o1)} · thành: được minh oan, Danh ${balSg(BAL.eff.jrcp.danhWin)} · hỏng: ${fail}`,go:()=>{if(roll(o1))win();else lose()}},
-  {n:"Mời thái y làm chứng: chỉ là kiêng kỵ",fx:{bac:-fee},x:`${word(o2)} · thành: được minh oan, Danh ${balSg(BAL.eff.jrcp.danhWin)} · hỏng: ${fail}`,go:()=>{if(roll(o2))win();else lose()}}];
+ const O=[{n:`Kêu oan: ta không biết ${rcpThey(r)} kiêng ${A}`,fx:{},x:`${word(o1)} · thành: được minh oan, ${spPiece("Danh","danh",BAL.eff.jrcp.danhWin)} · hỏng: ${fail}`,go:()=>{if(roll(o1))win();else lose()}},
+  {n:"Mời thái y làm chứng: chỉ là kiêng kỵ",fx:{bac:-fee},x:`${word(o2)} · thành: được minh oan, ${spPiece("Danh","danh",BAL.eff.jrcp.danhWin)} · hỏng: ${fail}`,go:()=>{if(roll(o2))win();else lose()}}];
  if(S.maid)O.push({n:`Để ${S.maid.name} nhận lỗi thay`,fx:{danh:-2},x:`thành: ta không bị phạt · kèm: ${S.maid.name} bị đánh, Thiện cảm -${balAb(BAL.eff.jrcp.loyalGo)}`,go:()=>{S.maid.loyal=cl((S.maid.loyal||0)-BAL.eff.jrcp.loyalGo,0,100);log(`${S.maid.name} quỳ nhận đã lỡ tay bỏ ${A} vào, bị đánh hai mươi trượng.`)}});
  O.push({n:"Nhận lỗi vô ý, xin chịu phạt nhẹ",fx:big?(r==="emp"?{sung:-3,danh:-2}:{th:-5,danh:-2}):{danh:-2},x:big?"":`thành: không bị phạt · kèm: ${r.name} oán ta thêm`,go:()=>{if(!big)relAdd(S,r,BAL.eff.jrcp.go)}});
  return{who:acc&&acc!==S?(typeof pv==="function"?pv(acc):undefined):undefined,

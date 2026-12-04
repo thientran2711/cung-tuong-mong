@@ -92,7 +92,7 @@ EVD.tang={place:w=>w.x.why==="queen"?"kn":"tn",
  card(w){for(let i=Q.length-1;i>=0;i--)if(Q[i]&&Q[i].t==="Quốc tang"&&!Q[i].wwin)Q.splice(i,1);/* j92's announcement: ours carries the same words + her options */
   return{wwin:1,t:"Quốc tang",who:pEmp(),h:`<p>${w.cause}. ${w.txt||""}</p><p class="past">Mặc đồ đỏ hay vàng lúc này là tội. Nên thay y phục, tháo trâm (Tư trang).</p>`}},
  scene(w){const b=B().tang.rite;const P=wPresent(EVD.tang.place(w));return{t:"Linh cữu",h:`<p>Quan tài đặt giữa chính điện, khói hương nghi ngút. ${P.length?nmList(P)+" đang quỳ túc trực.":"Cung nhân thay nhau túc trực."}</p>`,
-  opts:[{n:"Quỳ túc trực, tụng kinh",fx:{suc:-b.suc},x:`thành: Đức +${b.duc}, Thái hậu +${b.th}`,go:()=>{apply({duc:b.duc});if(!S.thDead&&w.x.why!=="th")apply({th:b.th})}},
+  opts:[{n:"Quỳ túc trực, tụng kinh",fx:{suc:-b.suc},x:`thành: ${spPiece("Đức","duc",b.duc)}, Thái hậu +${b.th}`,go:()=>{apply({duc:b.duc});if(!S.thDead&&w.x.why!=="th")apply({th:b.th})}},
    {n:"Thắp nén hương rồi lui",fx:{},x:"không được mất gì"}]}},
  night(w,p){return wNow0(w)<(B().tang.noNight[w.x.why]||1)},feast:1};
 /* 2 NGỰ GIÁ XA CUNG (rows 10 + 11): tế Giao (calendar), thu săn (autumn, peace), tuần du (good years), thân chinh (a lost war).
@@ -114,8 +114,8 @@ EVD.away={place:w=>"thu",
   if(w.x.won)worldStart("xa","Thắng trận trở về, ban ân xá");return r},
  card(w){const me=(w.x.f||[]).includes("me");if(!me)return{t:wName(w),who:pEmp(),h:`<p>${w.cause}.</p><p>${w.txt||""}</p>`};
   const b=B().away;return{t:wName(w),who:pEmp(),h:`<p>${w.cause}.</p><p>${w.txt||""}</p><p>Thái giám truyền chỉ: ngươi được chọn theo hầu.</p>`,
-   opts:[{n:"Theo hầu ngự giá",fx:{},x:`thành: đi cùng ngài, hết chuyến Sủng +${b.folSung}`},
-    {n:"Cáo bệnh ở lại",fx:{suc:BAL.cv.decl.suc},x:`thành: ở lại nghỉ, khỏi đường xa vất vả · kèm: nhường chỗ cho người khác, Danh ${b.stayDanh}`,go:()=>{w.x.f=(w.x.f||[]).filter(x=>x!=="me");apply({danh:b.stayDanh});
+   opts:[{n:"Theo hầu ngự giá",fx:{},x:`thành: đi cùng ngài, hết chuyến ${spPiece("Sủng","sung",b.folSung)}`},
+    {n:"Cáo bệnh ở lại",fx:{suc:BAL.cv.decl.suc},x:`thành: ở lại nghỉ, khỏi đường xa vất vả · kèm: nhường chỗ cho người khác, ${spPiece("Danh","danh",b.stayDanh)}`,go:()=>{w.x.f=(w.x.f||[]).filter(x=>x!=="me");apply({danh:b.stayDanh});
       const C=liveR().filter(v=>!v.preg&&!v.confined&&!(w.x.f||[]).includes(v.id));if(C.length){const v=npcPick(null,C.map(v=>[v,Math.max(1,rawNight(v))*mW(v,"social")]));if(v){w.x.f.push(v.id);log(`${v.name} theo hầu thay ngươi.`)}}}}]}},
  night(w,p){return !(w.x.f||[]).includes(pid(p))},emp:1};
 /* 3 ĐẠI TUYỂN TÚ NỮ (row 2): every 3 years at the KC.ty clock (the player's own road already runs on it). Reuses newRival/drawFace/palFix
@@ -148,7 +148,7 @@ EVD.hoa={place:w=>{const p=byPid(w.x.who);return p&&p!==S&&typeof palaceOf==="fu
  card(w){const p=byPid(w.x.who);try{if(p&&p!==S&&p.alive&&EVI&&EVI.fire){const pp=EVI.fire.pp()||{};pp.v=p.id;const d=mkP("fire",pp);if(d){log(`${w.cause}. ${w.txt||""}`);return{t:"Hỏa hoạn lớn",h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp}}}}catch(e){wErr("fire card",e)}
   return{t:"Hỏa hoạn lớn",who:pEmp(),h:`<p>${w.cause}.</p><p>${w.txt||""}</p>`,headArt:typeof tsbArt==="function"?tsbArt("ev-hoa-hoan","Hỏa hoạn"):undefined}},
  scene(w){const b=B().hoa;const p=byPid(w.x.who);if(!p||p===S)return null;return{t:"Đám cháy đêm qua",who:pv(p),h:`<p>Cung ${p.name} còn khói. Nàng đứng giữa đống đồ cháy dở.</p>`,
-  opts:[{n:"Mang đồ sang giúp",fx:{bac:-b.helpBac},x:`thành: ${p.name} ${pvQuy(p,b.helpAff,"quý ngươi")}, Đức +${b.helpDuc}`,go:()=>{affAdd(p,S,b.helpAff);apply({duc:b.helpDuc})}},
+  opts:[{n:"Mang đồ sang giúp",fx:{bac:-b.helpBac},x:`thành: ${p.name} ${pvQuy(p,b.helpAff,"quý ngươi")}, ${spPiece("Đức","duc",b.helpDuc)}`,go:()=>{affAdd(p,S,b.helpAff);apply({duc:b.helpDuc})}},
    {n:"Hỏi han vài câu rồi về",fx:{},x:"không được mất gì"}]}},
  night(w,p){return false}};
 /* 5 THIÊN TAI (row 5): j55 flood / drought whose relief FAILED and Kho lúa is low. Reuses j55 (Hộ bộ roll, Kho lúa), j3 mood, the stipend
@@ -158,8 +158,8 @@ EVD.dis={place:w=>"cnh",
    if(k==="give"&&(v.bac||0)>=b.give){ap(v,{bac:-b.give,danh:b.giveDanh});spAdd(v,"th",b.giveTh);G.push(v)}else if(k==="keep"&&(v.bac||0)>=b.stingyBac){ap(v,{danh:b.stingyDanh});K.push(v)}}
   w.x.G=G.map(v=>v.id);return `Hoàng thượng giảm thiện, bãi yến tiệc; bổng lộc trong cung bớt ${Math.round(b.payCut*10)} phần 10 cho đến khi qua nạn.${G.length?` Quyên bạc cứu đói: ${nmList(G)}.`:""}${K.length?` Bị chê keo kiệt: ${nmList(K)}.`:""}`},
  end(w){if(roll(B().xa.afterDis))worldStart("xa","Qua cơn thiên tai, ban ân điển");return "Nạn đói đã qua, cung cấm thôi giảm thiện."},
- card(w){const b=B().dis;const o=meCons()?[{n:"Quyên bạc cứu đói",fx:{bac:-b.give},x:`thành: Danh +${b.giveDanh}, Thái hậu +${b.giveTh}`,go:()=>apply({danh:b.giveDanh,th:b.giveTh})},
-   {n:"Bớt chi dùng trong cung",fx:{},x:`thành: Đức +${b.thrift.duc}`,go:()=>apply(b.thrift)},
+ card(w){const b=B().dis;const o=meCons()?[{n:"Quyên bạc cứu đói",fx:{bac:-b.give},x:`thành: ${spPiece("Danh","danh",b.giveDanh)}, Thái hậu +${b.giveTh}`,go:()=>apply({danh:b.giveDanh,th:b.giveTh})},
+   {n:"Bớt chi dùng trong cung",fx:{},x:`thành: ${spPiece("Đức","duc",b.thrift.duc)}`,go:()=>apply(b.thrift)},
    {n:"Làm như không biết",fx:{suc:BAL.cv.rest},x:(S.bac||0)>=b.stingyBac?`giữ sức · kèm: bị chê keo kiệt, Danh ${b.stingyDanh}`:"giữ sức",go:()=>{if((S.bac||0)>=b.stingyBac)apply({danh:b.stingyDanh})}}]:null;
   return{t:wName(w),who:pEmp(),h:`<p>${w.cause}.</p><p>${w.txt||""}</p>`,opts:o||undefined}},
  night(w,p){return false},feast:1,pay:1};
@@ -184,7 +184,7 @@ EVD.su={place:w=>"thu",
  card(w){return{t:"Sứ đoàn vào triều",who:pEmp(),h:`<p>${w.cause}.</p><p>${w.txt||""}</p>`}},
  scene(w){const b=B().su;const ok=meCons()&&rkOf(S)>=b.rank;const o=od(b.show[0]+(S.tai||0)/b.show[1]);
   return{t:"Yến tiếp sứ",who:pEmp(),h:`<p>Sứ thần dâng lễ vật lạ, bá quan ngồi kín hai bên.</p>${ok?"":`<p class="past">Phẩm của ngươi chưa được dự yến; chỉ đứng xa mà xem.</p>`}`,
-   opts:ok?[{n:"Dâng một khúc đàn trong yến",fx:{},x:`${word(o)} · thành: Sủng +${b.showSung}, Danh +${b.showDanh} · hỏng: Danh ${b.failDanh}`,go:()=>{if(agTry(o))apply({sung:b.showSung,danh:b.showDanh});else if(agSoft(o))agSoftTxt(S,"Dâng một khúc đàn trong yến");else apply({danh:b.failDanh})}},
+   opts:ok?[{n:"Dâng một khúc đàn trong yến",fx:{},x:`${word(o)} · thành: ${spPiece("Sủng","sung",b.showSung)}, ${spPiece("Danh","danh",b.showDanh)} · hỏng: ${spPiece("Danh","danh",b.failDanh)}`,go:()=>{if(agTry(o))apply({sung:b.showSung,danh:b.showDanh});else if(agSoft(o))agSoftTxt(S,"Dâng một khúc đàn trong yến");else apply({danh:b.failDanh})}},
     {n:"Ngồi yên giữ lễ",fx:{},x:"không được mất gì"}]:[{n:"Đứng xem rồi về",fx:{},x:"không được mất gì"}]}},
  night(w,p){return false}};
 /* 8 ĐẠI THỌ (row 3): the Emperor's 40/50/60… or Thái hậu's 60/70/80 birthday (j71 Tiết Vạn thọ / Thánh thọ days). Reuses FEST days,
@@ -196,9 +196,9 @@ EVD.tho={place:w=>w.x.who==="th"?"tn":"thu",
  end(w){return "Đại yến mừng thọ đã tan; lễ vật các cung đã được ghi sổ."},
  card(w){const b=B().tho;const th=w.x.who==="th";const o=od(b.make[0]+(S.tai||0)/b.make[1]);
   return{t:wName(w),who:pEmp(),h:`<p>${w.cause}.</p><p>${w.txt||""}</p>`,opts:meCons()?[
-   {n:"Dâng lễ vật quý",fx:{bac:-b.big},x:`thành: Sủng +${b.sungBig}${th?`, Thái hậu +${b.thBig}`:""}`,go:()=>apply(th?{sung:b.sungBig,th:b.thBig}:{sung:b.sungBig})},
-   {n:"Dâng lễ vật vừa phải",fx:{bac:-b.mid},x:`thành: Sủng +${b.sungMid}`,go:()=>apply({sung:b.sungMid})},
-   {n:"Tự tay làm lễ vật",fx:{suc:-b.makeSuc},x:`${word(o)} · thành: Sủng +${b.sungBig} · hỏng: không ai để ý`,go:()=>{if(agTry(o))apply({sung:b.sungBig})}}]:undefined}},
+   {n:"Dâng lễ vật quý",fx:{bac:-b.big},x:`thành: ${spPiece("Sủng","sung",b.sungBig)}${th?`, Thái hậu +${b.thBig}`:""}`,go:()=>apply(th?{sung:b.sungBig,th:b.thBig}:{sung:b.sungBig})},
+   {n:"Dâng lễ vật vừa phải",fx:{bac:-b.mid},x:`thành: ${spPiece("Sủng","sung",b.sungMid)}`,go:()=>apply({sung:b.sungMid})},
+   {n:"Tự tay làm lễ vật",fx:{suc:-b.makeSuc},x:`${word(o)} · thành: ${spPiece("Sủng","sung",b.sungBig)} · hỏng: không ai để ý`,go:()=>{if(agTry(o))apply({sung:b.sungBig})}}]:undefined}},
  night(w,p){return false}};
 /* 9 THIÊN TƯỢNG (row 7): eclipse / comet read by Khâm Thiên giám. Reuses the j7 comet card (it names her or a rival) — it leaves the weekly
    random pool and comes only with this window (LUẬT SỬA CẢ NHÓM); j3 mood; no feasts for the window. */

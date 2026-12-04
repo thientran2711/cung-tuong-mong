@@ -67,7 +67,7 @@ function illCards(){const A=[];const i=illOf(S);
   A.push({n:"Sang Thái y viện xin thuốc",t:"Tự đi lấy thang thuốc theo đơn của thái y trực viện.",c:{...V.c},o:100,inner:1,oi:treatO(S,"vien"),k:V.k,w:{},dom:"Sức khỏe",lock:!!vw,...(vw?{t:vw}:{}),x:treatX(S),go:treatGo("vien")});
   const cw=S.out?"Ở lãnh cung, không dâng thư lên Hoàng thượng được":S.sung+C.c.sung<0?"Chưa đủ Sủng để cầu xin":"";
   A.push({n:"Cầu xin ngự y",t:"Dâng thư cầu Hoàng thượng ban ngự y đến chữa bệnh.",c:{...C.c},o:100,inner:1,oi:treatO(S,"cau"),k:C.k,w:{},dom:"Sức khỏe",lock:!!cw,...(cw?{t:cw}:{}),x:treatX(S),go:treatGo("cau")})}
- else if(!S.fakeIll)A.push({n:"Giả bệnh",t:"Cáo bệnh để Hoàng thượng thương xót, tránh việc khó.",c:BAL.tw.fakeIll,o:100,inner:1,oi:100-fakeIllRisk()/* law 7 (review/m-fix-3): the corner word = the whole road, the months of being found out included */,k:1,w:{sung:BAL.tw.g.ill},x:`${BAL.tw.g.illWk} tháng: dễ được lật thẻ hơn · kèm: thái y bắt mạch ra (Danh -${BAL.tw.g.illDanh}, cấm túc ${punishMonths()} tháng): ${chanceW(fakeIllRisk())}`,go:()=>{S.fakeIll=BAL.tw.g.illWk}});
+ else if(!S.fakeIll)A.push({n:"Giả bệnh",t:"Cáo bệnh để Hoàng thượng thương xót, tránh việc khó.",c:BAL.tw.fakeIll,o:100,inner:1,oi:100-fakeIllRisk()/* law 7 (review/m-fix-3): the corner word = the whole road, the months of being found out included */,k:1,w:{sung:BAL.tw.g.ill},x:`${BAL.tw.g.illWk} tháng: dễ được lật thẻ hơn · kèm: thái y bắt mạch ra (${spPiece("Danh","danh",-BAL.tw.g.illDanh)}, cấm túc ${punishMonths()} tháng): ${chanceW(fakeIllRisk())}`,go:()=>{S.fakeIll=BAL.tw.g.illWk}});
  return A}
 
 /* ================= THE TUẦN'S FORTUNE: xin xăm ================= */
