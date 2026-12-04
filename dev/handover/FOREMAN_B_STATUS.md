@@ -2616,3 +2616,4 @@ LB-1 HANDOVER (context ceiling; for LB-2), 04/12/2026 ~04:30Z. ROLE: lander seat
 - (04/12 15:47Z) B-BUILD-CDN: RV READY review/b-build-cdn 411722f9 (build_site.sh hard FAIL + dev/test/build-cdn-fail.sh 5/5; happy path sw.js/assets.json byte-identical). Report reports/b-build-cdn.md.
 - (04/12 15:50Z) B-BUILD-CDN RV READY review/b-build-cdn 411722f9 (hard FAIL on CDN index fetch/garbled/zero manifests; test 5/5; happy path byte-identical; report b-build-cdn.md ab7b486d). Worker ARCHIVED. RV-22 reviewing it. Seats 2 (PK-10, RV-22).
 - (04/12 15:51Z) B-RV-22: ★ PASS REVIEW b-build-cdn 411722f9 — test 5/5 (old script red on nomanifest), happy path sw.js + assets.json identical, index only CTM_BI; silent drop traced to D-lane «rebuilt offline» commits (f211ae95, dd05b9e7, ee092cd1). Staying for T12 r5.
+- (04/12 15:53Z) RV-22 ★ PASS REVIEW b-build-cdn 411722f9 (b-rv-22.md REVIEW 2 c6480f81). Bundle so far: T13 7c25a451 + build-cdn 411722f9 PASS; T12 r5 pending PK-10.
