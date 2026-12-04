@@ -41,7 +41,7 @@ const run=async(root,seed,rounds)=>{const {p,errs,close}=await L.open(path.resol
   const wsnap=()=>ents().map(([o,ks])=>[o,Object.fromEntries(ks.map(k=>[k,+o[k]||0]))]);
   const LVW={hp:[3,50,95,100],suc:[10,50,95,100],th:[-100,-98,0,95,100]};let wi=0;
   const wpush=()=>{const i=wi++;for(const [o,ks] of ents()){if(o===S){S.suc=LVW.suc[i%4];S.th=LVW.th[i%5];continue}for(const k of ks){const L=LVW[k]||LV;if(k==="hM"&&o[k]==null)continue;o[k]=L[i%L.length]}}};
-  const WRX=/(^|[^\p{L}\d])(Sức khỏe con|Tài năng của con|Tài con|Mẫu tử|lòng cung nhân|[Tt]hiện cảm|Thái hậu|Sức|Sủng|Danh|Đức|Tâm cơ|Sắc|Tài)((?:\s(?:của|với|quý|thiện|cảm|cung|nữ|chủ|ngươi|nàng|[\p{Lu}][\p{Ll}]+)){0,4}?)(⁣)?(?: năng)?:?\s*(không đổi|[+\-−]\d+)(?:\s*đến\s*([+\-−]\d+|không đổi))?/gu;
+  const WRX=/(^|[^\p{L}\d])(Sức khỏe con|Tài năng của con|Tài con|Mẫu tử|lòng cung nhân|[Tt]hiện cảm|Thái hậu|Sức|Sủng|Danh|Đức|Tâm cơ|Sắc|Tài)((?:\s(?:của|với|quý|thiện|cảm|cung|nữ|chủ|ngươi|nàng|[\p{Lu}][\p{Ll}]+)){0,4}?)(⁣)?(?: năng)?:?\s*(không đổi|[+\-−]\d+)(?:\s*đến\s*([+\-−]\d+|không đổi))?(?![\d\s]*→)/gu;
   const fam={};const famAdd=(f,ok)=>{fam[f]=fam[f]||[0,0];fam[f][0]++;if(!ok)fam[f][1]++};
   /* every write to a tracked key (s.loyal = …, loyAdd inside an IIFE, k.hM = …) is seen: an accessor for the step, a plain value again after */
   const trap=()=>{const T=[];for(const [o,ks] of ents()){if(o.__rel)continue;for(const k of ks){if(!Object.prototype.hasOwnProperty.call(o,k))continue;const dsc=Object.getOwnPropertyDescriptor(o,k);if(!dsc||!("value" in dsc)||!dsc.configurable)continue;let val=o[k];
@@ -55,7 +55,7 @@ const run=async(root,seed,rounds)=>{const {p,errs,close}=await L.open(path.resol
       const nums=[m[5]].concat(m[6]?[m[6]]:[]).map(x=>x==="không đổi"?0:+x.replace("−","-"));const ok=nums.every(n=>set.has(n));pieces++;famAdd(k,ok);
       if(!ok)out.push({lab:lab+(m[3]||""),n:nums.join(" đến "),landed:[...set].join("|"),txt:t.slice(Math.max(0,m.index-50),m.index+50)})}}}
    for(const ln of lines){const t=plain(ln);let m;RX.lastIndex=0;while((m=RX.exec(t))){const k=K[m[2]];const pre=t.slice(0,m.index+m[1].length);const cl=pre.split(/[.;«»]/).pop();if(NMS().some(x=>pre.endsWith(x+" ")||pre.endsWith(x+": ")||(cl.includes(x)&&!/ngươi|của ngươi/.test(cl))))continue;/* another person named right before the piece (no LW mark) */const n=m[3]==="không đổi"?0:+m[3].replace("−","-");pieces++;
-     const set=new Set(calls.map(c=>c[k]));set.add(Math.round(a[k]-b[k]));const touched=calls.some(c=>c[k]!==0)||a[k]!==b[k];
+     const set=new Set(calls.map(c=>c[k]));for(const c of wcalls)if(k in c)set.add(c[k]);/* R2: every write seen by the step accessors too */set.add(Math.round(a[k]-b[k]));const touched=calls.some(c=>c[k]!==0)||a[k]!==b[k];
      if(!touched&&!calls.some(c=>k in c))continue;/* no apply this step: a story line, not a result of this tap */
      const ok=set.has(n);if(!ok)out.push({lab:m[2],n,landed:[...set].join("|"),txt:t.slice(Math.max(0,m.index-50),m.index+40)})}}};
   for(let i=0;i<rounds&&!S.dead;i++){step(()=>rivalsBuoi());let k=0;while(Q.length&&k++<40){const q=Q.shift();const O=(q.opts||q.o||[]).filter(x=>x&&typeof x.go==="function"&&!x.dis&&!x.off);if(O.length){const c=O[pick(O.length)];step(()=>c.go())}}Q.length=0;if(S.mg)S.mg=null;step(()=>endTurn())}
