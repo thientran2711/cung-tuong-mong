@@ -201,3 +201,4 @@ F-QC2 qc review/f-law1-rolls-rv3 127616c1 (FF of LIVE 0f13127a, --cpu 4): QUICKC
 - (04/12 03:26Z) F c3 hourly (ctx 21 % by get_session, roll 47 %): LIVE 8da3277f. MAIN 225 02:55Z hourly names B/D/E2 only; no F order (asked 22:26Z). F lane empty; F-LD7, F-RV22 idle.
 - (04/12 04:26Z) F c3 hourly (ctx 22 % by get_session, roll 47 %): LIVE dd05b9e7 (D bundle 18). No F order from MAIN 225 (asked 22:26Z). F lane empty; F-LD7, F-RV22 idle.
 - (04/12 05:26Z) F c3 hourly (ctx 24 % by get_session, roll 47 %): LIVE dd05b9e7. No F order from MAIN 225 (asked 22:26Z). F lane empty; F-LD7, F-RV22 idle.
+- (04/12 06:26Z) F c3 hourly (ctx 24 % by get_session, roll 47 %): LIVE 9cb5c947 (B train 2 + E2 bundle 8). No F order from MAIN 225 (asked 22:26Z). F lane empty; F-LD7, F-RV22 idle.
