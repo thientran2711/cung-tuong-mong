@@ -53,3 +53,34 @@ F4. **Same-family raw result lines outside the scan's label set** (law 11). The 
 - result-measure-ab.js 1-5 × 240: PASS, byte-same.
 - own: rv48-probe.js, rv48-play.js, rv48-ab.js (A/A 120/120 then A/B 5 seeds PASS). These are scratch files, not committed. Results above.
 - face-pace-3 PASS · face-pace-4 PASS · face-pace-5 PASS (root .) · relshow-rt PASS · tell-face PASS.
+
+## Round 2 delta: review/d-result-measure a5a85740 (r2 on 408ee4b5) — VERDICT: FAIL (4 sites + scan rule)
+PRIORITY #1 CHECK: rv-d-48 F1–F4 above | author «Round 2» in reports/d-result-measure.md (handover 03072b27) | review/* review/d-result-measure a5a85740 | claims D-RESULT-MEASURE-2 session_01964izEoX2JTRumVHsoQZHp.
+
+**F1–F4 are fixed.** Checked one by one:
+- jty:114-115: gRb, measured. My direct probe now gives tyRob 0 mismatches out of 15 (it was 6).
+- j4:54: affTxt(gRm9.th).
+- jemoact quở: her Thái hậu goes through gQt.
+- j83 wkGive NPC: spGotSay({sung}), LW-marked.
+- jecon:88: spFxGot(fCut) from the runners' SP_FXGOT. j3:152 still applies through spGot's object form (apply), so the order is unchanged.
+- jtrong:120, jkidlife:41 (Mẫu tử + Tài con), and the F4 Sức lines I sampled: all measured.
+
+Re-run on my r2 build (base 010be7e2):
+- result-measure-scan: FAIL 0.
+- author probe (seeds 1-3 × 120): 360 pieces, 0 mismatches, PASS.
+- author A/B (5 × 240): byte-same, RNG equal 92750/85445/153248/84542/107996.
+- own A/B (seeds 41-45 × 120): all rounds equal, RNG equal, PASS.
+- face-pace-3, -4 and -5 (root .), relshow-rt and tell-face all PASS.
+- Fold 755x1000 and iPad 1180x820: 0 page errors and no sideways scroll.
+- No new %, and the wording is cổ trang.
+
+**Still raw: post-tap lines the scan still cannot see.** In all four the amount is a local name, and the write is a direct write or an ap/apply on another line (or in another function):
+- R2-1 **j67.js:203 e67pun** (NPC Sủng, inside the brief's stat list): `v.sung=Math.max(0,(v.sung||0)-n); … «${v.name}: Sủng -${n}.»`. **Runtime:** with NPC Sủng at 0 it prints −10 and lands 0; at 3 it prints −10 and lands −3.
+- R2-2 **jdh2.js:79 dhHieuNotice** (her Danh): dhHieuGrant applies `ap(p,{danh:d})` (jdh2:72), then the notice prints «Danh +${d}». At Danh 100 the line still says +d while 0 lands. (The j8 site passes quiet and measures; this non-quiet notice path does not.)
+- R2-3 **jdh2.js:166 lostPenalty** (her Danh): `ap(o,{danh:-d}); if(o===S)log(«… Danh -${d}.»)`. It is raw: at Danh below d the line prints −d while less lands.
+- R2-4 **j42.js:348 srvBeat** (her Sức): `apply({suc:-d}); log(«… Sức -${d}.»)`, and the same in the card on that line (`<p class="r">Sức -${d}</p>`). The apply and the log sit on separate lines, so the "local amount after a write" rule misses it.
+- Scan rule (law 11): a local amount printed after a write to the same stat must be flagged when (a) the write is a direct property write (`v.sung=…`, `S.danh=…`), (b) the write is in the calling function (dhHieuGrant → dhHieuNotice), or (c) the write is on a previous line. Each of R2-1…4 must show up as FAIL before the fix.
+
+Non-blocking note: pmLadMonth (jpma:274) measures each place with spGot, which rounds. Near the cap, paced Danh lands in fractions, so each piece reads «không đổi» while the month's line adds up to +2 (my probe at Danh 95). One spGot over the whole ladder, or summing before rounding, would make the line exact. This is optional.
+
+Not raw (checked): j76:144 and j80:21 (the Sức sleep gain g is computed as the landed amount); jpregroads:42 and jcycle (a → b pairs); jtoil:282 (Ghen is not a stat line here); jemoact:483 (y's favour, not a stat on the person card); jpq:69 (group clause; the clan members are measured and her piece is measured).
