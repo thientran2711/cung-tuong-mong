@@ -7,6 +7,8 @@ measured change (jstatpace spGot / spGotSay, sgStat / sgOf after the tap). FAIL 
   LOCRES  (R2) a lowercase local amount (-${sk}, -${d}) printed within 400 chars after a write (apply / ap / stfAp / relAdd / loyAdd / .loyal= …), no measure between.
   FXRES   (R2) a go() line printing the local amount of its own option fx ({danh:-sk}): the runner (j3 chooseM / jptime / jsummon) applied it; read spFxGot.
   PREVRES (R2) a result piece printed through the pre-tap preview reader spSee / spSeeSay (the paced guess), not the landed change.
+  ALIASRES (R3) a local alias of a rule amount (const d=H().danhG) printed as a post-tap result; LOCRES (R3) looks back over earlier lines and
+          counts a direct property write of any stat key (v.sung = …).
   CATRES  (R2) a stat label concatenated to a raw amount: "Sủng +"+x.
   R2 labels: Sủng | Danh | Đức | Tâm cơ | Sắc | Tài | Sức | Thái hậu | Hoàng hậu | thiện cảm | Thân | thù | Mẫu tử | lòng cung nhân, with up to 3 qualifier
           words («Tài con», «Thái hậu thiện cảm», «Danh nàng»); a compound amount (-${T.a+T.b}) is RAW; add(`…`) is a result opener.
@@ -30,7 +32,11 @@ MEAS = re.compile(r'affTxt|spGot|affGot|oanGot|sgOf|sgStat|spFxGot|rgSay|Math\.r
 NAMEISH = re.compile(r'(\.name|\.n|Name|\bnm\w*|NM\w*|Nm\w*|kitNumVi\([^)]*\))\)?$|^S\.|^-?\(?S\.')
 # R2 (F2b): a lowercase local amount (-${sk}, -${d}, +${x.dg}) printed after a write in the same 400 chars with no measure between
 LOC = re.compile(r'^-?[a-z_][\w]*(\.[a-z]\w*)?$')
-WRITE = re.compile(r'(?<![\w.])(apply|ap|ap67|apx|stfAp|relAdd|affAdd|loyAdd|kmSee)\(|\.(loyal|tal|hM|th|danh|suc)\s*=(?!=)')
+# R3 (RV-D-48 r2 delta): a direct property write of any stat key counts as a write (v.sung = …), and the look-back runs over earlier lines too
+WRITE = re.compile(r'(?<![\w.])(apply|ap|ap67|apx|stfAp|relAdd|affAdd|loyAdd|kmSee)\(|\.(loyal|tal|hM|th|hh|danh|suc|sung|duc|tamco|sac|tai|fond|hp)\s*=(?!=)')
+# R3: a local alias of a rule amount (const d=H().danhG / =I().lostDanh / =BAL.x / =B.y) printed as the result: the write may sit in the caller (dhHieuGrant → dhHieuNotice)
+ALIAS = re.compile(r'(?:const|let)\s+([a-z_]\w*)\s*=\s*([^;,{}]{1,60})')
+RULEAMT = re.compile(r'BAL\.|(?<![\w.])[A-Z]\w*\(\)\.\w|(?<![\w.])(?!S\.)[A-Z][A-Za-z0-9_]*\.[a-z]\w*')
 # R2 (F2d): a stat label concatenated to a raw amount: "Sủng +"+x
 CAT = re.compile(r'["\'](?:' + STATS + r')\s*[+\-−]?["\']\s*\+\s*(?!affTxt|spGot)([\w.]+)')
 WHY = {
@@ -49,9 +55,12 @@ WHY = {
   # R2: a requirement / threshold («từ», «cần», «dưới», «không dưới»), an item description, a status word band, the kit demo page
   ('jaudit.js', 'v.suc>='), ('jgiftreal.js', 'BAL.itFx.'), ('jinv.js', 'BAL.ngocboiSung'), ('jkitpage.js', 'G.bac'), ('jkitpage.js', 'kaN('), ('jpetcare.js', 'BAL.eff.jpetcare.babySuc'),
   ('jpoison.js', 'BAL.gift.th'), ('jpq.js', 'BAL.pq.gate'), ('jstip.js', 'B.safeSung'), ('jstip.js', 'balSg'), ('jtc.js', 'BAL.loy.trust'), ('jtut.js', 'balAb(BAL.loy.warn)'),
-  ('jrcp.js', 'BAL.rcp.tRel'), ('jtds.js', 'BAL.rcp.tRel')],
+  ('jrcp.js', 'BAL.rcp.tRel'), ('jtds.js', 'BAL.rcp.tRel'), ('j8.js', 'k.hp'), ('jpq.js', 'dn'),
+  # R3 faces: ('jffav.js', 'c.suc') tốn:, ('jrcv.js', '-n') «có thể đem chuyện đi kể»
+  ('jffav.js', 'c.suc'), ('jrcv.js', 'n')],
  'WORD: the piece is a word from a table (QUO_W / NET_TH_TH), not an amount': [('jemoact.js', 'QUO_W['), ('jnet.js', 'tv(')],
- 'MEASURED «a → b»: the line prints the real value before and after the write (jpdist, jpregroads)': [('jpdist.js', 's0'), ('jpdist.js', 'd0'), ('jpregroads.js', 'a')],
+ 'MEASURED «a → b»: the line prints the real value before and after the write (jpdist, jpregroads)': [('jpdist.js', 's0'), ('jpdist.js', 'd0'), ('jpregroads.js', 'a'), ('j75.js', 'x.b'), ('jcycle.js', 'b'), ('jcycle.js', 'd')],
+ 'SLEEP LINE: the night\'s Sức gain computed from her real value and the clamp (j76 / j80), not a rule amount; not checked per call (named residual)': [('j76.js', 'g'), ('j80.js', 'g')],
  'DEAD FALLBACK: the branch runs only when sgStat (the landed Sủng printer) is missing; sgStat is always loaded': [('jpromob.js', 'C.thSung')],
  'HELD: paid through punPlus(p, fx, f) — jaccw may hold the penalty into the punishment record and pay it later; measuring at the line would change the order (listed for the punishment unit)': [
   ('j4.js', 'BAL.eff.j4.danhMonth_4'), ('j8.js', 'BAL.eff.j8.danhVpAccuse'), ('j8.js', 'BAL.eff.j8.danhSearch'), ('j92.js', 'BAL.eff.j92.danhWdRemark'),
@@ -75,6 +84,8 @@ for f in sorted(glob.glob(os.path.join(D, 'j*.js'))):
     b = os.path.basename(f)
     if b == 'all.js': continue
     s = open(f, encoding='utf8').read()
+    off = [0]
+    for L_ in s.split('\n'): off.append(off[-1] + len(L_) + 1)
     for i, ln in enumerate(s.split('\n'), 1):
         for m in LAB.finditer(ln):
             if g['kind'](ln, m.start()) != 'result': continue
@@ -84,9 +95,11 @@ for f in sorted(glob.glob(os.path.join(D, 'j*.js'))):
             if re.search(r'\bspSee', e) and not RAW.search(e.replace('BAL.', '')): verdict = 'PREVRES'  # R2: a pre-tap preview reader (spSee / spSeeSay) printed as the result
             elif RAW.search(e): verdict = 'RAWRES'
             elif LOC.match(e):
-                pre = ln[max(0, m.start() - 400):m.start()]; wm = list(WRITE.finditer(pre))
+                at = off[i - 1] + m.start(); pre = s[max(0, at - 400):at]; wm = list(WRITE.finditer(pre))
+                nm = e.lstrip('-').split('.')[0]; al = [a for a in ALIAS.finditer(s[max(0, at - 600):at]) if a.group(1) == nm]
                 if wm and not MEAS.search(pre[wm[-1].start():]): verdict = 'LOCRES'
                 elif re.search(r'fx:\{[^{}]*\b\w+:-?' + re.escape(e.lstrip('-').split('.')[0]) + r'\b', ln[:m.start()]): verdict = 'FXRES'  # R2: the option's own fx (the runner applies it before go) printed raw in go
+                elif al and RULEAMT.search(al[-1].group(2)) and not MEAS.search(al[-1].group(2)): verdict = 'ALIASRES'  # R3
                 else: continue
             else: continue
             w = why(b, e, f'{b}:{i}')

@@ -241,8 +241,8 @@ function eaCards(){const M=eaMine();if(!M.g)return[];const g=M.g==="ghen"?"buon"
  return A.slice(0,BAL.ea.cardMax)}
 window.eaCards=eaCards;
 /* Mắng cung nữ: she chooses the maid (kit event choice; one maid = no question) */
-function eaScoldOne(m,c){loyAdd(m,-c.loy);const d=ventMe(c.mood,`mắng ${m.name}`,c.emo);try{if(typeof emoEv==="function")emoEv(m,"loyalDown",`bị chủ nhân quát mắng`)}catch(e){}
- log(`Ngươi quát mắng ${m.name} một trận; cơn giận nguôi đi (tâm trạng ${sgn(d||c.mood)}), ${m.name} cúi đầu chịu mắng (thiện cảm −${c.loy}).`)}
+function eaScoldOne(m,c){const gSl=spGot("loyal",()=>loyAdd(m,-c.loy),m);/* D-RESULT-MEASURE r3 */const d=ventMe(c.mood,`mắng ${m.name}`,c.emo);try{if(typeof emoEv==="function")emoEv(m,"loyalDown",`bị chủ nhân quát mắng`)}catch(e){}
+ log(`Ngươi quát mắng ${m.name} một trận; cơn giận nguôi đi (tâm trạng ${sgn(d||c.mood)}), ${m.name} cúi đầu chịu mắng (thiện cảm ${affTxt(gSl)}).`)}
 function eaScoldPick(L,c){if(L.length===1)return eaScoldOne(L[0],c);
  Q.push({ev:1,kind:"ring"/* KIT §101.9: which servant = vòng người */,t:"Mắng cung nữ",emoSeal:{k:"gian",who:"me"},art:"img/act-phat-vo-co-h.webp",h:`<p>Cơn giận chưa nguôi. Ngươi gọi cung nữ vào.</p><p>Mắng ai?</p>`,
   opts:L.map(m=>({n:`Mắng ${m.name}`,risk:"an toàn",hint:`hả giận; ${m.name} buồn lòng`,x:`thành: tâm trạng +${c.mood} · kèm: thiện cảm ${m.name} −${c.loy} (nay ${m.loyal||0})`,fx:{},go:()=>eaScoldOne(m,c)}))})}
@@ -473,14 +473,14 @@ function eaDo0(p,r){const F=BAL.ea.fx[r.k]||{vent:BAL.ea.ventDef},me=p===S,res=[
  case"mbo":{const N=NK().m;eaAway(p,N.away);h=`${p.name} ${lc1(r.n)} ${N.away} tuần, vắng mặt trong cung.`;break}
  case"mruou":{const N=NK().m;const gL=spGot("loyal",()=>loyAdd(p,-N.loy),p);const s=eaSick(p,"phonghan");h=`${p.name} uống rượu giải sầu, lỡ phiên trực (Thiện cảm ${affTxt(gL)})${s?", sinh bệnh":""}.`;break}
  case"mhoi":{const N=NK().m;if((p.tinh||0)>0){p.tinh=Math.max(0,(p.tinh||0)-N.tinh);add(eaN(p,"quý ngươi",-N.tinh));h=`${p.name} hậm hực ra mặt, lạnh nhạt với ngươi.`}else{const gL=spGot("loyal",()=>loyAdd(p,-N.loy),p);h=`${p.name} hậm hực ra mặt, bị thượng quan trách (Thiện cảm ${affTxt(gL)}).`}break}
- case"mvui":{const N=NK().m;const half=Math.ceil(N.loy/BAL.ea.half);loyAdd(p,-half);const kn=(p.tinh||0)>=N.knT||(p.af||0)>=N.knA;if(kn){p.tinh=Math.min(100,(p.tinh||0)+N.tinh);add(eaN(p,"quý ngươi",N.tinh))}
-  h=`${p.name} vui, mở tiệc đãi bằng hữu, mải vui lơ là việc (Thiện cảm −${half})${kn?`; gặp ngươi thì niềm nở hơn`:""}.`;break}
+ case"mvui":{const N=NK().m;const half=Math.ceil(N.loy/BAL.ea.half);const gHf=spGot("loyal",()=>loyAdd(p,-half),p);const kn=(p.tinh||0)>=N.knT||(p.af||0)>=N.knA;if(kn){p.tinh=Math.min(100,(p.tinh||0)+N.tinh);add(eaN(p,"quý ngươi",N.tinh))}
+  h=`${p.name} vui, mở tiệc đãi bằng hữu, mải vui lơ là việc (Thiện cảm ${affTxt(gHf)})${kn?`; gặp ngươi thì niềm nở hơn`:""}.`;break}
  /* ---- court eunuchs / Thái y viện ---- */
  case"okho":{const n=NK().o.af;eaAfAll(p,-n);h=`${p.name} ${lc1(r.n)} (các cung mất lòng y −${n}).`;break}
  case"okhoc":{const s=eaSick(p,r.g==="so"?"matngu":"phonghan",r.g==="so"?"so":null);h=`${p.name} ${lc1(r.n)}${s?", sinh bệnh":", mấy hôm phờ phạc"}.`;if(!s)eaAfAll(p,-NK().one);break}
  case"ole":{const n=Math.ceil(NK().o.af/BAL.ea.half);eaAfAll(p,-n);h=`${p.name} ${lc1(r.n)}; việc các cung chậm trễ (các cung mất lòng y −${n}).`;break}
  case"ohoi":{const t=eaTopSung();if(!t)return null;target=t;const n=NK().o.af*BAL.ea.ohoiK;eaAfOne(p,t,-n);h=`${p.name} ${lc1(r.n)}: ${t===S?"ngươi":t.name} mất lòng y (lòng y −${n}).`;break}
- case"ovui":{const n=NK().o.af,half=Math.ceil(n/BAL.ea.half),f=eaAfFav(p);eaAfAll(p,-half);if(f)eaAfOne(p,f,n+half);h=`${p.name} vui, nâng đỡ ${f?(f===S?"ngươi":f.name):"người quen"} (thiện cảm y +${n}); các cung khác thấy y thiên vị (thiện cảm y −${half}).`;break}
+ case"ovui":{const n=NK().o.af,half=Math.ceil(n/BAL.ea.half),f=eaAfFav(p);const fk=f?(f===S?"me":f.id):null,af0=fk&&p.af?(p.af[fk]||0):0;eaAfAll(p,-half);if(f)eaAfOne(p,f,n+half);const gAf=fk?Math.round(((p.af&&p.af[fk])||0)-af0):0;/* D-RESULT-MEASURE r3: the favourite's landed liking, net of the all-round fall */h=`${p.name} vui, nâng đỡ ${f?(f===S?"ngươi":f.name):"người quen"} (thiện cảm y ${affTxt(gAf)}); các cung khác thấy y thiên vị (thiện cảm y −${half}).`;break}
  /* ---- ministers (news of the court) ---- */
  case"qgian":{const N=NK().q;p.pow=clp((p.pow||0)-N.pow,0,100);const c=eaClan(p,-1);if(c)tdRelAdd(p.c,c,-N.rel);h=`${p.name} (${p.c}) ${lc1(r.n)}${c?`, đắc tội phe ${c}`:""}: bị Hoàng thượng khiển trách (thế ở triều −${N.pow}).`;break}
  case"qbo":{const N=NK().q;p.pow=clp((p.pow||0)-N.pow,0,100);h=`${p.name} (${p.c}) ${lc1(r.n)}; việc bộ bỏ trễ (thế ở triều −${N.pow}).`;break}

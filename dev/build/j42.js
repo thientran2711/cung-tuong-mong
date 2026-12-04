@@ -344,8 +344,8 @@ function srvReassign(why,to){const old=S.srv.mid;const L=liveRivals(true).filter
 function srvKill(why){return die(why)}
 /* a master has her servant beaten n trượng (row 12 r3: a named punishment core, gated + warned like srvLaundry; was inline in srvMoodEvent).
    Sức − (BAL.accw.beat: d + R(r) for n trượng, scaled by n); Sức cạn = death under the rod (Kiệt save first) */
-function srvBeat(why,n,mid){if(!isSrv()||S.dead)return;const m=RV(mid)||srvM();if(!m||m.alive===false)return;const B=BAL.accw.beat;n=Math.max(1,n|0);const d=Math.max(1,Math.round((B.d+R(B.r))*n/B.n));apply({suc:-d});
- log(`<span class="r">${m.name} sai thái giám đánh ngươi ${n} trượng.</span> Sức -${d}.`);Q.push({t:"Bị đánh đòn",cls:"end",who:pv(m),h:`<p>${why} ${n} trượng.</p><p class="r">Sức -${d}</p>`});
+function srvBeat(why,n,mid){if(!isSrv()||S.dead)return;const m=RV(mid)||srvM();if(!m||m.alive===false)return;const B=BAL.accw.beat;n=Math.max(1,n|0);const d=Math.max(1,Math.round((B.d+R(B.r))*n/B.n));const gSb=spGot({suc:-d});/* D-RESULT-MEASURE r3: landed */
+ log(`<span class="r">${m.name} sai thái giám đánh ngươi ${n} trượng.</span> Sức ${affTxt(gSb.suc)}.`);Q.push({t:"Bị đánh đòn",cls:"end",who:pv(m),h:`<p>${why} ${n} trượng.</p><p class="r">Sức ${affTxt(gSb.suc)}</p>`});
  if(S.suc<=0&&!(typeof kietSave==="function"&&kietSave()))die(`Bị ${m.name} sai đánh trượng đến chết`)}
 function srvLaundry(why,weeks){if(!isSrv())return;if(S.srv.lau<=0)S.srv.rk0=Math.max(1,S.srv.rk);S.srv.rk=0;S.srv.lau=weeks;S.srv.lw=0;S.place="tgk";S.visit=srvVisitOf("tgk");S.srv.sent=null;S.srv.spyFor=null;
  log(`<span class="r">${why} Ngươi bị đày xuống Tân Giả khố ${weeks} tuần.</span>`);

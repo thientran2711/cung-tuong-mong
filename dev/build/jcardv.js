@@ -271,7 +271,7 @@ function cvAdW(p,x){const d=cvW(cvSee(p,{duc:cvB().ad.duc}),p);if(!x)return d||"
  return [`${cvNm(x)} rời lãnh cung, nợ ${cvNm(p)} một ân tình`,d].filter(Boolean).join(", ")}
 function cvAdWin(p,x){const dd=cvFx(p,{duc:cvB().ad.duc});const D=cvW(dd,p);
  if(x.k==="sv"){const s=x.o;s.out=0;const l=cvDlt(S,"loy:"+s.sid,()=>s.loyal,()=>{s.loyal=cl((s.loyal||0)+cvB().ad.loy,0,100)});if(!S.staff.includes(s))S.staff.push(s);S.cvTgk=(S.cvTgk||[]).filter(z=>z!==s);try{q72DebtAdd(q72A("sv",s.sid),1)}catch(e){}
-  return `Nhân ngày đại lễ, ${s.name} được tha khỏi Tân Giả khố, về hầu ngươi: thiện cảm ${balSg(l)}, nợ ngươi một ân tình${D?`; ${D}`:""}.`}
+  return `Nhân ngày đại lễ, ${s.name} được tha khỏi Tân Giả khố, về hầu ngươi: thiện cảm ${affTxt(l)}, nợ ngươi một ân tình${D?`; ${D}`:""}.`}
  if(x.k==="fam"){const pw=cvDlt(S,"pow:"+x.c,()=>tdHead(x.c).pow,()=>tdPowAdd(x.c,cvB().ad.pow));S.cvFam.done=1;try{tdNews(`Nhân đại lễ, ${x.name} được phục chức.`)}catch(e){}return `Nhân ngày đại lễ, phụ thân ${x.name} được phục chức: nhà ${x.c} thế lực ${balSg(pw)}${D?`; ${D}`:""}.`}
  const v=x.o;coldFree(v);if(p===S)try{q72DebtAdd(q72A("rv",v.id),1)}catch(e){}
  const foe=p!==S&&!S.dead&&hostility(v,S)>=cvB().npcHate;return `Nhân ngày đại lễ, ${cvNm(p)} xin tha cho ${v.name}: ${v.name} rời lãnh cung${p===S?", nợ ngươi một ân tình":""}${foe?` (${v.name} vốn thù ngươi)`:""}${D?`; ${cvNm(p)} ${D}`:""}.`}
