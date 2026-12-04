@@ -173,3 +173,31 @@ Left as is (scan ALLOW with the written reason, or named):
 ### Handover (if a round 3 is needed)
 - Same build / test commands as above. Roots: /home/user/wt/rmbase (010be7e2), rmnew3 (r2 head build). At most 2 chromium jobs at once.
 - Rules learned: (1) never write a helper property onto a saved object (servant / NPC) — keep measured values in locals; (2) the probe's per-write accessors must be removed after each step; (3) a world-window end text lives in S.wwin.H (text only).
+
+## Round 3 (fix round for RV-D-48 «Round 2 delta», FOREMAN D c8)
+D-RESULT-MEASURE-2 = session_01964izEoX2JTRumVHsoQZHp (same seat), START_CTX ~5 %, now ~40 %.
+
+PRIORITY #1 CHECK: OD law 3 + law 11 | main ee092cd1 | review/d-result-measure a5a85740 (r2) | claims D-RESULT-MEASURE-2. Read: reports/rv-d-48.md «Round 2 delta».
+KIT CHECK: text/logic only, no UI.
+
+Branch: `review/d-result-measure` **716fe789** (1 commit on a5a85740).
+
+| item | before (a5a85740) | after |
+|---|---|---|
+| R2-1 j67:203 e67pun (NPC) | `Sủng -${n}` after a direct write | spGot fn form on v.sung → affTxt (LW mark kept) |
+| R2-2 jdh2:79 dhHieuNotice | `Danh +${d}` (d = H().danhG; the ap is in the caller dhHieuGrant) | dhHieuGrant measures (spGot, same ap call) and passes the landed value |
+| R2-3 jdh2:166 lostPenalty | `Danh -${d}` (ap on the line before) | spGot({danh:-d},null,o) → affTxt |
+| R2-4 j42:348 srvBeat | `Sức -${d}` in the log and the card | spGot({suc:-d}) → affTxt in both |
+| scan R3 | LOCRES looked only at the same line, writes = calls + 6 keys | LOCRES looks back 400 chars over earlier lines; a direct property write of any stat key (.sung / .danh / .duc / .tamco / .sac / .tai / .suc / .th / .hh / .loyal / .tal / .hM / .fond / .hp) is a write; **ALIASRES**: a local alias of a rule amount (const d=H().danhG / I().x / BAL.x / B.y, not S.x) printed as a result — catches the write in the caller |
+| new hits of the R3 scan, fixed | | jemoact eaScoldOne (her maid, «thiện cảm −c.loy»), jemoact mvui («Thiện cảm −half»), jemoact ovui («thiện cảm y +n»: the favourite's net af change), j70 scar «Sắc -perm» ×2, jcardv:274 (balSg(l) → affTxt(l), l is cvDlt) |
+| new hits, ALLOW with reason | | «a → b» real values: j75:190, jcycle:120/287; status: j8:220 «Sức khỏe còn k.hp», jpq:92 (an item name); faces: jffav:77 (tốn:), jrcv:95 («có thể … kể»); SLEEP LINE (named residual): j76:144, j80:21 (night gain from her real value + clamp; j80 uses 100, not sucCap) |
+
+Not done (optional): pmLadMonth per-piece rounding near the cap — left for a later unit.
+
+| check | result |
+|---|---|
+| scan | **FAIL 0**; mutation (j67, jdh2, j42 back to a5a85740) → **FAIL 5, exit 1** (LOCRES j42:348 ×2, j67:203, jdh2:166, ALIASRES jdh2:79) |
+| probe 1,2,3 × 120 (R2 wide) | 237 pieces, **0 mismatch**, PASS |
+| A/B vs 010be7e2 (the branch base; ee092cd1 = the same D19 code restacked on other bundles, so byte-same is checked against the base) 5 × 240 | **PASS**: logs equal, 240/240 per seed, RNG 92750 / 85445 / 153248 / 84542 / 107996 equal, 0 errors |
+| face-pace-5 / -4 / -3, relshow-rt, tell-face | PASS ×5 |
+| Fold 755x1000 / iPad 1180x820 (real taps, 14 weeks) | 62 / 73 taps, **0 page errors**, no overflow |
