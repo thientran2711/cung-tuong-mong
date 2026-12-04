@@ -227,7 +227,7 @@ W("chStartArc67",o=>function(B,E){const on=spineOn();if(on)noCard=1;let r;try{r=
 /* ---------- month start: Lỡ dịp for last month's mission, then open this month's ---------- */
 function ssMiss(A){const ms=A.ms;const b=beatDef67(A,ms.b);A.ms=null;const B=SB();let t="";
  try{apply(B.miss)}catch(e){}A.sc=Math.max(0,(A.sc||0)+B.missSc);
- const v=foeOf(A);if(v)try{ap(v,B.missFoe);t=` ${nameOf(v)} được lợi: ${fmt(B.missFoe).replace(/<[^>]+>/g,"")}.`}catch(e){}
+ const v=foeOf(A);if(v)try{const b0={};for(const k in B.missFoe)b0[k]=+v[k]||0;ap(v,B.missFoe);const d={};for(const k in b0)d[k]=Math.round((+v[k]||0)-b0[k]);/* D-FACE-PACE-5 (laws 1 + 3): the result names what really landed on HER rival (was fmt = her own printer, her title share) */const w=Object.keys(d).filter(k=>d[k]&&NAMES[k]).map(k=>statTxt(k,d[k])).join(" · ");t=` ${nameOf(v)} được lợi: ${w||"không đổi"}.`}catch(e){}
  try{A.hist.push(`${fill67(b&&(b.l||b.h)||"",A)}: lỡ dịp`)}catch(e){}A.used.push(ms.b);A.cur=null;A.i++;
  ssLog({t:S.turn,a:A.a,b:ms.b,k:ms.k,o:"miss"});
  try{log(`<b class="r">${lab67(A)} · Lỡ dịp «${fill67(b&&b.h||"",A)}».</b> Hết tháng mà ngươi chưa ra tay. ${fmt(B.miss)}${B.missSc?` · Lợi thế ${B.missSc}`:""}.${t}`)}catch(e){}

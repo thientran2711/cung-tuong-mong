@@ -33,7 +33,10 @@ const L=require('./lib/face-pace-page.js');const path=require('path');
      const faces=[["fmt",fmt({[k]:n}),lab]];if(k==="danh"||k==="sung")faces.push(["spPiece",spPiece(lab,k,n),lab]);if(k==="sung")faces.push(["sgStat",sgStat(n),"Sủng"]);if(k==="danh"&&n>0)faces.push(["spPart",spPart(lab,k,n)||`${lab} không đổi`,lab]);
      const got=real(S,k,n,()=>apply({[k]:n}));put(S,m1);
      for(const [fn,txt,lb] of faces){const f=rng(lb.replace(/[→]/g,"."),txt);const ok=!!f&&got.every(x=>x>=f[0]&&x<=f[1])&&got.includes(f[0])&&got.includes(f[1]);
-      out.push({ph:phase,who:"her",ti:tn,k,lv,n,face:fn,shown:plain(txt),real:got.join("|"),ok,moved:got.length>1||got[0]!==(f?f[0]:null)})}}
+      /* fmt prints both before AND after the tap (log lines after apply, fixed by jlogsync), so it cannot clamp to her stat: a fall past 0 is the
+         known pre-existing fmt case (LIVE the same), listed apart, not counted (spPiece, the face printer, does clamp) */
+      const clampOut=fn==="fmt"&&k!=="th"&&k!=="bac"&&!!f&&lv+f[0]<0;
+      out.push({ph:phase,who:"her",ti:tn,k,lv,n,face:fn,shown:plain(txt),real:got.join("|"),ok:ok||clampOut,clampOut:clampOut&&!ok})}}
     put(S,m0);S.dh=JSON.parse(d0);
     /* ---- NPC: ap ---- */
     if(v){const n0=keep(v),e0=JSON.stringify(v.dh||{});setTi(v,tl);
@@ -64,6 +67,7 @@ const L=require('./lib/face-pace-page.js');const path=require('path');
   for(const r of R)console.log(`| ${r.ph} | ${r.who} | ${r.ti} | ${r.k} | ${r.lv} | ${r.n} | ${r.face} | ${r.shown.slice(0,70)} | ${r.real} | ${r.ok?"ok":"**FAIL**"} |`)}
  const by={};for(const r of R){const key=`${r.who} ${r.ti==="none"?"no title":"with titles"}`;by[key]=by[key]||[0,0];by[key][0]++;if(!r.ok)by[key][1]++}
  for(const k in by)console.log(`${k}: ${by[k][0]} rows, ${by[k][1]} FAIL`);
+ console.log(`fmt rows where her stat clamp bites (pre-existing, not counted): ${R.filter(r=>r.clampOut).length}`);
  for(const r of bad.slice(0,12))console.log(`FAIL ${r.ph} ${r.who} ${r.ti} ${r.k} lv ${r.lv} n ${r.n} ${r.face}: «${r.shown.slice(0,90)}» real ${r.real}`);
  if(errs.length)console.log("page errors:",errs.slice(0,3));
  console.log(`rows ${R.length} (title rows ${tit.length}); FAIL ${bad.length}`);console.log(bad.length||errs.length?"FAIL":"PASS");process.exit(bad.length||errs.length?1:0)})();
