@@ -33,3 +33,9 @@
 - next-dead twin ×3 (FIX-6, «B stale S.mg» fold/ipad): bundle 8791 = FAIL/FAIL/PASS (2/3 fail) · base c691256c 8792 = FAIL/FAIL/FAIL (3/3) · LIVE 9f16ddc4 8793 = PASS/FAIL/FAIL (2/3). Fail lines all «B stale S.mg … healed within 2000+ ms» mg:true next:true. Bundle no worse than base; on this box LIVE also fails 2/3 (not 0/14) → harness/timing-flaky, owned by B hold.
 - quickcheck --runs 3: QUICKCHECK PASS; CORE G4 reds = 90-button-crawl, 92b-look-family, 95-next-dead (all known LIVE-side). Perf median new/live: render 144/142, tab 315/323, buổi 1514/688 (runs 794/2168/1514 vs 688/2229/669 — noisy, buoiCards 1 run each), tasks>200 20/18.
 - http servers killed. NOT ★: waits 85 PUSHED + B hold cleared; then restack FF + perf ×3.
+
+## Bundle 8 restack on B train 1 — 4185cda42 (le-4, 03:40Z)
+- review/le4-bundle-8 4185cda42 = merge of B train review/b-train-1-8da 2b34ec06e into 09006d30 (normal push; built-only conflicts → rebuild). FF of train + LIVE 8da3277f · 0 deleted · delta vs train = E2 only · SW only V/Build · dupfn 231 = train.
+- e2-endrev-gate (http) PASS · e2-end-reveal PASS · kit-end-reveal PASS · size guard PASS (no new fault; baseline 282/6).
+- quickcheck --runs 3: QUICKCHECK PASS; CORE G4 reds 90-button-crawl, 92b-look-family, 94-q-softlock (all known LIVE-side; 95 next-dead passed this time). Perf median new/live: render 201/250, tab 297/269, buổi 2912/3771, tasks>200 22/26 → no regression, ×5 not needed.
+- NOT ★: B trains on HOLD (RV-21 coop-emo-seat bisect); ★ only on the train B names (likely train 2 3e9f5370) after built-only re-merge + endrev-gate + e2-end-reveal + hook 97 (perf carry if only B files moved).
