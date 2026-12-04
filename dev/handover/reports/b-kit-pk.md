@@ -545,3 +545,24 @@ Counters (tb9out/cnt.js: fresh life + sticky notice, 40 render() 250 ms apart + 
 (MO cb include LIVE's own bar observers; ours are now ~0 cost each: total callback time 3–6 ms per window; one early r3 try read 19.5k = the under-bar state rescanning every paint → fixed by (3).)
 topbar-box-gap on r3 ×2 (Fold / iPad / cover, font held + landed): 0 under, min 12 · 12.3 · 12.5 px. LOOK: forced no-room case → box under the bar between the stage people, clear; normal Fold box right top beside the seal 12+ px.
 → QC-2b perf re-run on 1ec7be78 + RV-20.
+
+### SEAT 9 · K-TB-FIT r4 (Foreman B c4 order 22:31Z: r3 not landable — RO storm ~44 % runs + Fold font-landed gap 11.1 px) → review/kit-topbar-fit-r4 52a373f7 (r3 + merge LIVE 9f16ddc4 + one commit)
+PRIORITY #1 CHECK: QC-2b r3 table (FOREMAN_B_STATUS 22:31Z) + RV-21 REVIEW 1 nit T8-rv (11.2 px = gp-1 keep tolerance) | main 9f16ddc4 | review/kit-topbar-fit-r3 1ec7be78 | claims PK-9.
+Fix (jnotice.js): (1) NO ResizeObserver (the storm source); a word that re-flows after render is caught by ONE frame-late re-check per render (boxLate, shared rAF with the bar observer; the r3 layout signature decides whether to search); (2) keep-tolerance gp-.25 (was gp-1: a kept spot could sit 11 px from a bar part — the «tuyết dày» 11.1 px / RV-21 11.2 px family; every bar part goes through the same hits check, so the whole bar group is covered); (3) box writes only on change (class kbusy/kbadge/kntcalm, data-n, aria-label, title) — a same-value write dirtied style and forced the layout read.
+topbar-box-gap full 3-device (Fold 755x1000 / iPad 1180x820 / cover 412x1058, 88 cases × font held + landed) ×5 on r4: 5/5 PASS, 0 under (before: r3 1/3 FAIL 11.1 px).
+T7-like counters ×6 alternating (tb9out/t7.js: iPad 1180x820, CPU ×4, new life settled + 10 render() + 1 buổi via quickcheck.js BUOI/SETTLE; measuring build patch wraps boxPaint; RO = ALL header.hud ResizeObservers, ours = 0 in r4):
+| run | LIVE 9f16ddc4 boxPaint calls / ms / RO cb / gCS(bar) | r4 52a373f7 boxPaint calls / ms / RO cb / gCS(bar) |
+|---|---|---|
+| t1 | 70 / 242 / 2 / 19059 | 183 / 325 / 2 / 15492 |
+| t2 | 65 / 230 / 10 / 13643 | 192 / 345 / 2 / 18144 |
+| t3 | 70 / 253 / 2 / 19038 | 193 / 425 / 2 / 16067 |
+| t4 | 65 / 266 / 14 / 16671 | 195 / 377 / 2 / 19708 |
+| t5 | 67 / 232 / 2 / 15437 | 224 / 464 / 2 / 22317 (buổi left 4 cards) |
+| t6 | 74 / 274 / 2 / 19755 | 194 / 358 / 2 / 16186 |
+Storm runs: r4 0/6 (RO cb 2 = other code's observer, same as LIVE's floor); boxPaint ms median r4 ~361 vs LIVE ~248 (×1.45; r3 in QC-2b's harness light cluster ~800 vs 388 = ×2.1); calls ×2.8 but each mostly the cheap signature exit; gCS on bar elements (all code) same range as LIVE. My harness ≠ QC-2b's (theirs to end of buổi on a day life); QC-2b re-measure is the gate.
+→ KEEPER SIZE + RV-21 + QC-2b (Foreman B order).
+
+## HANDOVER seat 9 → seat 10 (04/12 ~00:50Z; ctx 46 % of 1M ≥ roll line 44 %; worker rule: Foreman B opens the successor)
+DONE: unit 80 KIT_KEEP → BAL = review/kit-card-keep-bal ed85809f (RV PASS + CARRY PASS + SIZE OK; waits QC-5) · K-TB-FIT r2 b4887e63 (RV-20 PASS) → r3 1ec7be78 (RV-21 PASS, QC-2b not landable) → r4 52a373f7 (above).
+OPEN: (1) K-TB-FIT r4 52a373f7: await KEEPER SIZE / RV-21 / QC-2b; on a perf FAIL the next lever is fewer boxPaint calls (MO callback → boxLate fires on every bar childList; could skip when all records are inside rows outside the box's neighbourhood) — do NOT bring back a ResizeObserver. (2) T6 cover-412 «Kiếp thứ nhất» chip under the seal + «100/100» at the edge = keeper/PK backlog (RV-20 note; LIVE same). (3) If LIVE moves: both branches restack by merge + rebuild (built-only conflicts so far).
+TOOLS (this container): /home/user/wt/tb9 = r4 tree; /home/user/wt/pk9 = kit-card-keep-bal; /home/user/wt/tb9out/ = probe.js / probe4.js (LOOK, forced no-room), cnt.js (bar MO / gCS counters), t7.js (T7-like counters; meas/live.html r3.html r4.html), r4proof.log; /home/user/wt/ho9 = handover.
