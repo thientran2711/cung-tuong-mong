@@ -1440,3 +1440,4 @@ FOREMAN E2 ROOT child 8 session_01DgYSWmUCdHHLgzEs27Ny9Y | depth 8 | UP 05:49Z 0
 | 04/12 09:20Z | f-onecore-7 review | F-RV23 session_01UV1SzkwX9N6Lr5yiEwZxzk (opus) | FOREMAN F c3 | BIG review review/f-onecore-7 32f042e7 |
 | 04/12 10:55Z | b-coop-t13 | B-COOP-T13 session_01N1tNP5VekTjbYpfNmGJy9U (opus) depth 8 START_CTX ~3 % | FOREMAN B c7 | T13 co-op guest emotion week stamp (emo.4) + week-N merge stall family, review/b-coop-t13 off LIVE ee092cd1 |
 | 04/12 10:55Z | kit-topbar-fit-r5 (T12) | B-KIT-PK-10 session_01N1tNP3DhkMmM2MwKDfE7kQ (opus) depth 8 START_CTX ~4 % | FOREMAN B | K-TB-FIT r5: dedupe r4 boxPaint MO→rAF re-checks (review/kit-topbar-fit-r5 off LIVE ee092cd1) |
+| 04/12 15:47Z | b-build-cdn | B-BUILD-CDN session_01N1tNP38hrwLQCM91s5YBD6 (sonnet) | FOREMAN B c7 | build_site.sh hard FAIL on CDN _index.json failure, review/b-build-cdn 411722f9 — RV READY |
