@@ -53,3 +53,17 @@ coop-e2e ×2: 143 ok / 0 FAIL both (LIVE twins ×2: 143 / 0) · one-core-guard P
 
 Logs (container-local): /home/user/wt/out/{scan-*,tw/*,e2e/*}.log. No screenshots taken (no UI change).
 Handover: none needed (ctx well under the roll line).
+
+---
+# REVIEW 2 — review/b-build-cdn 411722f9 (off LIVE ee092cd1; MAIN 14:55Z order, tool-only unit for the T12+T13 bundle)
+PRIORITY #1 CHECK: Foreman B order 15:47Z | worker report b-build-cdn.md (ab7b486d) | LIVE ee092cd1 dev/site/build_site.sh:22-24 | review/* none other | claims B-RV-22.
+## Verdict: **★ PASS REVIEW b-build-cdn 411722f9** (FF of LIVE ee092cd1)
+- Files: dev/site/build_site.sh (+7/−1), dev/test/build-cdn-fail.sh (new). No player code, no built file committed.
+- build-cdn-fail.sh on 411722f9: refused / http404 / garbled / nomanifest / good = **5/5 PASS**. Same test with ee092cd1's build_site.sh: refused / 404 / garbled already rc 1 (set -e + python on empty input), **nomanifest rc 0 = FAIL** (the silent drop) → red on old, green on new.
+- Happy path, real CDN, same tree: old script vs new script → sw.js identical, assets.json identical, index.html differs only in the CTM_BI line («411722f9+» vs «411722f9»: dirty-tree stamp). New sw.js lists the CDN manifests.
+- Code: curl to a mktemp file with explicit `|| exit 1`, parse with its own `||` exit, empty IMGJ = exit 1, manifest.webmanifest / assets.json present check; trap EXIT only removes the temp file (no other trap in the script). Messages clear.
+- Family scan complete: remaining `|| true` on SHELLF `ls` (audio/*.json optional — now guarded for the two required files), buildinfo `|| echo skipped` (after V, no shell hash effect) — both deliberate. Offline branch (CTM_IMG_BASE="") is an explicit opt-in mode, not a silent fallback; it is kept.
+## Another path to the silent drop (worker's question) — evidence
+- Every LIVE sw.js WITHOUT the CDN manifests is a D-lane commit whose message says **«rebuilt offline»**: f211ae95, dd05b9e7, ee092cd1; every B build in between (2b34ec06, 4185cda4, 3e9f5370, dc6041b6, 9cb5c947) has them. Yet those three sw.js carry IMG='https://ctm-img…/' (a CTM_IMG_BASE="" build would give IMG='').
+- So the drop came from the D offline recipe: either a CDN base pointing at a stub/local index with no img/*.json (= case nomanifest, now hard FAIL) or a sw.js / index pieced together from an offline (CTM_IMG_BASE="") build and a CDN build (no script can catch a hand-carried file).
+- Suggested follow-up (not a FAIL): a gate on the BUILT file — when sw.js IMG is non-empty its PRE must hold IMG+img/*.json (cheap grep, run in the carry / train check) — and tell Foreman D that an offline build's index.html / sw.js / assets.json are never committed (d-data-cd already says «restored before commit»).
