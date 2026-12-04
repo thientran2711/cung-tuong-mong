@@ -1,0 +1,55 @@
+# B-RV-22 — independent review of review/b-coop-t13 7c25a451 (Foreman B reviewer seat)
+
+PRIORITY #1 CHECK: brief b-rv-22.md (aa16c80a) | B-RV-21 HANDOVER (end of b-rv-21.md: method, twinning, co-op LIVE families) reused whole | worker report b-coop-t13.md | main/LIVE ee092cd1 jcoophl.js HL.diff, jcoopone.js EMO_G / CW.emoHost, jcoopworld.js HOST_ONLY toCanon:139/146, coop/worker/src/merge.js m3:43 | review/* none other for T13 | claims: B-RV-22 (this seat, session_01N1tNP51fFZjPgvRBoS5621, depth 8, START_CTX ~5 %).
+KIT CHECK: no UI part touched (client co-op sync + tests only) — kit-std-scan not applicable.
+
+## Verdict
+**★ PASS REVIEW b-coop-t13 7c25a451** (FF of LIVE ee092cd1; Foreman B may carry it into the ONE B bundle with T12 per MAIN GO 09:55Z).
+
+## Git
+- 7c25a451 → a29390a3 → bc56fd05 → ee092cd1 (FF of LIVE). 37 files: jcoophl.js, jcoopone.js, 33 tests (30 kopts one-liners + coop-emo-seat + 2 new scans), index.html, sw.js.
+- **No coop/ (Worker / merge.js) change** (diff stat empty for coop/).
+- Rebuild in the branch tree (`dev/site/build_site.sh`): index.html differs ONLY in the CTM_BI stamp line; sw.js byte-identical (shell 2911981d250c).
+- Info (not T13): branch sw.js PRE now lists the CDN img/*.json manifests, LIVE ee092cd1's sw.js does not. build_site.sh builds them from `${IMG_BASE}img/_index.json` (curl); LIVE's build (LD-3 built-only restack) evidently ran with that curl failing — the failure is silent (no set -e). The branch restores the intended builder output. Suggest a ticket: build_site.sh must stop when the CDN index fetch fails.
+
+## Code check (root cause + no double count)
+- Root cause holds: old HL.diff walked into every record and skipped any number not in NOADD/HSET (`skip++`), so emo.w (week stamp) and HOST_ONLY numbers (S.cm lv) never travelled live; the guest kept the old stamp all week → «start» .R.n.emo.4 host 3 / guest 0, S.cm stale lv.
+- Fix: `ho` flag = EMO_G key at an emoAt person position (R[id], R[id].staff/kids[x], S.emp, S.thO, S.court[c], S.men[i]) or a HOST_ONLY S key → numbers inside are sent. Positions checked against CW.emoHost (jcoopone:92-95): identical set. `__` stamps (__mkAt / __mkL in EMO_G) still never sent (key test before the number test).
+- No double count on the guest: at level < 3 the guest's stateOn() is false (worldOn() false on seat b, thinW() false), so toCanon copies HOST_ONLY from the room base (jcoopworld:139) and CW.emoHost puts EMO_G back from the base (:146) → merge m3(base, host, base) = host. HL itself runs only when !lvl3 — the same condition, so no window where a live-sent number is also added. Solo untouched (live() needs CW.on).
+- Real guest apply (jcoophl apply) reads "s" ops by path with toLive/mapMe — the scan's re-implemented apply matches it on S / R / id steps; the real path is covered by coop-emo-seat.
+- Minor (nit, no FAIL): `CW.emoG||[...]` fallback is a second short copy of the list; jcoopone always sets CW.emoG when COOPW exists, so it is dead in practice.
+
+## Family scan (law 11) — coop-t13-stamp-scan
+| tree | run 1 | run 2 |
+|---|---|---|
+| LIVE ee092cd1 (scan copied untracked) | FAIL 6 | FAIL 6 |
+| fix 7c25a451 | PASS 0 | PASS 0 |
+coop-kopts-harness-scan: LIVE FAIL (34 borrowers, 30 without install) → fix PASS 34/34.
+
+## coop-emo-seat — 10 twins, fix ‖ LIVE side by side (same branch test copied into LIVE; deployed Worker)
+| signature | fix | LIVE |
+|---|---|---|
+| **T13 «start» R.n.emo.4 stale week stamp (3 \| 0)** | **0/10** | **4/10** (runs 2, 4, 8 ×3 persons, 10) |
+| «start» compare race (number / whole emo not relayed yet: R.3.suc 76\|80; R.3.emo k chuyentam\|binh) — LIVE family 2 | 0 | 2 |
+| week stall on a servant seat (host: modal «Việc chủ sai» open, 60 s of clear() never answers; cascades to 5 fails) — LIVE family 3 (B-RV-21: stalls on LIVE too) | 1 (run 3) | 0 |
+| PASS 25/25 | **9/10** | 4/10 |
+The one red on the fix is the servant-seat stall: UI / harness, no world-sync read involved (host is stuck before its week end; pend:true sent:0); named LIVE family, ticket below.
+
+## Other gates (fix tree)
+coop-e2e ×2: 143 ok / 0 FAIL both (LIVE twins ×2: 143 / 0) · one-core-guard PASS · coop-one-world PASS · coop-t11-family-scan PASS.
+
+## Tests do not self-heal a game fault
+- a29390a3: `render()` after runAct + 1.5 s wait = what a real tap does (the act handler ends in render → snapSoon 1 s). Not masking T13 (the T13 read is the «start» compare, before it). Residual (a), real but small: an act inside the 1 s before a reconnect is lost — ticket below.
+- kopts install: lib/kopts is the test-side choice reader only (__kopt* helpers); no game code touched.
+
+## Laws
+4 ✔ no number typed · 6 ✔ one world (guest reads the host's stamps live) · 11 ✔ whole family (every EMO_G position + every HOST_ONLY key; kopts 30 tests) · 13 ✔ reuses EMO_G / emoHost / HOST_ONLY / lib/kopts · 1/2/3/7/9/10/12 not touched (no UI, no wording).
+
+## Tickets (text for Foreman B; numbers are proposals, Foreman assigns)
+- **proposed T14 (residual b) — co-op week stall on a servant seat.** Two sightings: (1) b-coop-t13 tw2/fix3b: guest servant, modal «Chương 2 khép lại» (only ✕) under the standing kfoc «Hầu hạ 2/2» panel; lib/coop-clear 4c keeps choosing a spent plaque (quota full, nothing changes) and never reaches the chapter modal → her week end never goes out. (2) B-RV-22 tw/fix-3: host servant, modal «Việc chủ sai» (Từ chối / Giúp hết lòng / Để sau!) stays open 60 s through clear() → host pend:true sent:0, both «Chờ hảo hữu…». Ask: (i) game UI — can a real player SEE and close a modal that opens under a standing kfoc panel (z-order / focus; law 12 Fold + iPad shots)? If not → game fault, kit owner (kpanel/modal stacking). (ii) harness — coop-clear must not re-pick a plaque that changes nothing (quota n/n) and must answer the top modal first (✕ / «Để sau»). Fix both sides that fail; scan = run coop-emo-seat + coop-e2e with a forced servant life ×10.
+- **proposed T15 (residual a, small)** — her act in the ~1 s before a reconnect is not in the seat copy (snapSoon after render), a re-begin drops it. Write the seat copy at once after an act that queued coopEmo, or on pagehide.
+- **proposed T16 (test, family 2)** — coop-emo-seat «start» compares live views before the host's in-week delta is relayed; wait for COOPW.hl.stat.sent / guest applied before comparing.
+- **Build (info)** — build_site.sh: CDN _index.json fetch failure is silent and drops the CDN manifests from sw.js PRE (seen on LIVE ee092cd1).
+
+Logs (container-local): /home/user/wt/out/{scan-*,tw/*,e2e/*}.log. No screenshots taken (no UI change).
+Handover: none needed (ctx well under the roll line).
