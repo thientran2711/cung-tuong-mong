@@ -96,3 +96,17 @@ The call shape was fixed twice to reach this:
   - `dev/test/result-measure-ab.js` (A/B)
   - `dev/test/result-measure-sites.md` (site table)
 - index.html is not committed (restored).
+
+## Handover (for a fix-round seat; worker session_01964izCm95zLJ99K2RMUv81 at ~37 %, START_CTX ~3 %)
+- Branch review/d-result-measure 408ee4b5 on base 010be7e2 (D19, now LIVE). Reviewer: RV-D-48. Fix rounds go on the same branch as new commits (no force push).
+- Build: `bash dev/site/build_site.sh` exits 1 (CDN index 403), but index.html is still written. Copy it into a root dir and run `git checkout -- index.html` before committing. Never commit index.html.
+- Tests, run from the repo root. A root is a dir holding index.html. face-pace-3 needs the repo root with the new index.html copied in.
+  - `python3 dev/test/result-measure-scan.py` (FAIL 0 expected)
+  - `node dev/test/result-measure.js <root> 1,2,3 120`
+  - `node dev/test/result-measure-ab.js <baseRoot> <newRoot> 1,2,3,4,5 240` (at most 2 in parallel, or chromium crashes)
+  - `node dev/test/face-pace-{5,4,3}.js <root>`
+- Rules learned:
+  - spGot(obj,null,p) calls ap(p,obj) whenever p is passed. Where the base called apply() for her, pass no person, or the A/B call log differs.
+  - punPlus sites are HELD (jaccw). Never split them.
+  - Every "Thay đổi" card row after a tap must reuse the measured text, never fmt(fx).
+- Site table: dev/test/result-measure-sites.md. Its punPlus-split rows are superseded (reverted).
