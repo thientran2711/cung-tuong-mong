@@ -457,7 +457,11 @@ function kitDlgReachOk(d){try{const P=d.getBoundingClientRect(),vb=Math.min(P.bo
   let ok=false;for(let a=b.parentElement;a&&a!==d.parentElement;a=a.parentElement){if(!/auto|scroll/.test(getComputedStyle(a).overflowY)||a.scrollHeight<=a.clientHeight+2)continue;
    const A=a.getBoundingClientRect(),bot=Math.min(A.bottom,vb),top=Math.max(A.top,vt);if(bot-top<40)continue;
    const off=r.top-A.top+a.scrollTop;/* the option's centre with this scroller at the top / at the end */
-   if((c<vt&&A.top+off+k>=top)||(c>vb-4&&A.top+off-(a.scrollHeight-a.clientHeight)+k<=bot-4)){ok=true;break}}
+   /* K-REACH-CLIP (keeper 26, TICKET 2 root): «above / below» is measured against THIS scroller's visible part (top / bot), not the screen — an option
+      scrolled below a .kpscroll that ends above a pinned row (the identity card on Fold: roads at y 928 under a scroller ending at 827, screen 1000) is
+      reachable by that scroller; the old screen test (c > vb−4) called it a dead end, made #mb the one scroller (.kdreach) and pushed the pinned
+      «Nhận thân phận» 800 px off the screen */
+   if((c<top&&A.top+off+k>=top)||(c>bot-4&&A.top+off-(a.scrollHeight-a.clientHeight)+k<=bot-4)){ok=true;break}}
   if(!ok)return false}
  return true}catch(e){return true}}
 function kitDlgReach(){try{const M=document.getElementById("modal");if(!M||M.hidden){kdrStop();return false}const d=M.querySelector(".dlg.kpanel");if(!d||d.classList.contains("kdreach2")||!d.getClientRects().length){kdrStop();return false}
@@ -1511,3 +1515,34 @@ window.kitActPicSize=kitActPicSize;try{addEventListener("resize",()=>{clearTimeo
  try{const R=root&&root.querySelectorAll?root:document;requestAnimationFrame(()=>kitOptFitAll(R))}catch(e){}return r};window.kaNorm=kaNorm})();/* §6.2b: picture form by content after every normalisation */
 /* KIT §6.2b: every dialog shown → its option cards pick their picture form (tall / square) once laid out; the ResizeObserver keeps them right after */
 (function(){if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){const r=s0.apply(this,arguments);try{const M=document.getElementById("modal");requestAnimationFrame(()=>requestAnimationFrame(()=>kitOptFitAll(M)))}catch(e){}return r};window.showModal=showModal})();
+/* ===== KIT §56.19b A PICK INSIDE A CARD THAT REDRAWS THE SAME CARD KEEPS ITS PLACE (TICKET 2, keeper 26; NEWLIFE-4 proof: «Thân phận kiếp này»
+   road hand → enlarged card → ✓ → the card scrolled back to its top on Fold AND iPad; same family: Độ khó, Dung mạo and every in-card control whose
+   handler redraws the card through showModal — nlCard, diffSet, a picker that rebuilds Q[0]). 56.19 keeps the scroll of a re-LAYOUT in the same DOM;
+   a redraw builds new scrollers (scrollTop 0). ONE place, every frame (law 9 / 11):
+   - a tap on a control INSIDE a scroller of #modal (or on the enlarged card / its ✓ of a hand that lies inside one, §101.10) records the scroll of
+     every scroller of the frame (#mb, .kpscroll, .opts, .k3right, .k3body) + the card it was on;
+   - every showModal within KIT_KEEP.ms that draws THE SAME card (the same object, or the same title + class + pid + people) puts every scroller back
+     (now, next frame, after the late fit passes); a tap on a pinned action (outside every scroller: Nhận / Đổi thân phận, ✕) or another card starts at the top;
+   - a tap on a layer opened over the card (item ring) keeps the record until the card is drawn again;
+   - her own scroll / wheel / touch after the redraw stops the restore (never fights her finger). */
+/* one core (law 4, one-core-guard G6b): the keep window + the late re-put times live in BAL.tbl.KIT_KEEP (same values, one object); KIT_KEEP = its alias */
+Object.assign(BAL.tbl,{KIT_KEEP:{ms:3000,again:[0,120,360,700],sel:["#mb",".kpscroll",".opts",".k3right",".k3body"]}});const KIT_KEEP=BAL.tbl.KIT_KEEP;
+let kitKeepRec=null;
+function kitKeepKey(m){try{if(!m)return null;return [m.t||"",m.cls||"",m.pid||"",(m.faces||[]).map(f=>f&&f[1]).join(",")].join("|")}catch(e){return null}}
+function kitKeepScrollers(M){const L=[];try{const mb=document.getElementById("mb");KIT_KEEP.sel.forEach(s=>{(s==="#mb"?[mb]:[...M.querySelectorAll(s)]).forEach((e,i)=>{if(e&&M.contains(e))L.push([s,i,e])})})}catch(e){}return L}
+function kitKeepTap(ev){try{const M=document.getElementById("modal");if(!M||M.hidden||typeof Q==="undefined"||!Q[0])return;let t=ev.target;if(!t||!t.closest)return;
+ /* a tap on a layer OVER the card that a pick inside it opened (the Dung mạo item ring §104.4: «Chọn», ✕) keeps the record alive until the card is drawn again */
+ if(!M.contains(t)){if(kitKeepRec&&!kitKeepRec.stop&&kitKeepRec.m===Q[0])kitKeepRec.at=performance.now();return}
+ const zp=t.closest(".khplate,.khconf");if(zp){const dl=zp.closest(".dlg");const L=dl&&dl.querySelector(".opts.khand>button.klift");if(L)t=L}
+ const sc=kitKeepScrollers(M);if(!sc.some(([s,i,e])=>e!==M&&e.contains(t)&&e.scrollHeight>e.clientHeight+2)){kitKeepRec=null;return}
+ const tops=sc.filter(([s,i,e])=>e.scrollTop>0).map(([s,i,e])=>[s,i,e.scrollTop]);kitKeepRec=tops.length?{m:Q[0],k:kitKeepKey(Q[0]),at:performance.now(),tops}:null}catch(e){kitKeepRec=null}}
+function kitKeepPut(R){try{const M=document.getElementById("modal");if(!M||M.hidden||R.stop)return;const sc=kitKeepScrollers(M);
+ R.tops.forEach(([s,i,top])=>{const f=sc.find(x=>x[0]===s&&x[1]===i);const e=f&&f[2];if(e&&e.isConnected&&e.scrollTop<top-2&&e.scrollHeight>e.clientHeight+2){e.scrollTop=top;R.put=(R.put||0)+1}})}catch(e){console.error("kitKeepPut",e)}}
+function kitKeepAfter(){try{const R=kitKeepRec;if(!R||R.stop)return;if(performance.now()-R.at>KIT_KEEP.ms){kitKeepRec=null;return}/* the record stays for the window: a handler may redraw the card twice (render → nlCard) */const m=typeof Q!=="undefined"?Q[0]:null;
+ if(!m||!(m===R.m||kitKeepKey(m)===R.k))return;const M=document.getElementById("modal");
+ if(!R.ear){R.ear=1;const stop=()=>{R.stop=1};["wheel","touchstart","pointerdown","keydown"].forEach(n=>M.addEventListener(n,stop,{once:true,passive:true,capture:true}))}
+ KIT_KEEP.again.forEach(ms=>ms?setTimeout(()=>kitKeepPut(R),ms):kitKeepPut(R));requestAnimationFrame(()=>kitKeepPut(R));window.__kitKeepLast=R}catch(e){console.error("kitKeepAfter",e)}}
+window.kitKeepAfter=kitKeepAfter;window.KIT_KEEP=KIT_KEEP;
+(function(){document.addEventListener("pointerdown",kitKeepTap,true);
+ /* the record is taken at pointerdown (before any click handler redraws); a keyboard / synthetic click has no pointerdown → no record = as before */
+ setTimeout(()=>{if(typeof showModal!=="function")return;const s0=showModal;showModal=function(){const r=s0.apply(this,arguments);kitKeepAfter();return r};window.showModal=showModal},0)})();
