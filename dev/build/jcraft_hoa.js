@@ -124,7 +124,7 @@ function kcHoa(box,env){const C=kg82Canvas(box,1.08,480),{g,W,H}=C;C.cv.dataset.
   kg82DrawPops(g,pops,now);
   /* HOA-FIX: the ONE guide line of the step (or the last step's «đúng / chưa đúng»), drawn on the board in the kit label style */
   {const stp=step();const m=P.msg&&now-P.msg.a<1600?P.msg:null;const cs=P.st[P.cur],t=m?m.t:stp==="pick"?"Chọn hoa đúng mùa trong khung cửa":stp==="cut"?`Cắt cành ${role(cs.i)}: chạm ${band*cs.Lt<3?"vạch":"trong dải"} sáng trên cành`:stp==="seat"?"Chạm miệng bình để cắm cành":stp==="lean"?`Nghiêng cành ${role(P.last.i)}: chạm ${fan<2?"vòng":"trong quạt"} sáng`:stp==="done"?"Đã cắm đủ: chạm ✓ để thầy chấm":"";
-   if(t){g.save();g.font=k91F(700,Math.max(14,Math.min(19,W*.03)),1);g.textAlign="center";g.textBaseline="middle";g.fillStyle=m?(m.ok?K91C.good():K91C.red()):K91C.ink;kg82Lbl(g,t,W/2,stp==="pick"?H*.375:H*.215,W-20);g.restore()}
+   if(t)kg82Guide(g,t,W/2,stp==="pick"?H*.375:H*.215,m?(m.ok?"go":"bad"):"wait",13,W-20)/* K-MG-GUIDE (MG-TAP-A, owner OD 30/11 ~02:15Z: the step line IS the kit's ONE guiding line kg82Guide, never a second part): was a private kg82Lbl line, same place, kit tone + size */
    if(stp==="pick"){const i=P.fl.findIndex(f=>f.main);if(i>=0){const c=pickPos(i);handAt("pick",c.x,c.y+rB*.4)}}}
   const on=phase==="pick"||phase==="play";/* the ONE live grade (crHud → mgLive): done vases + the open one's time part + vases to come */
   crHud(env,on?mgReach(sum+10/NR*mgPace(env,"hoa",now-P.t0,P.lim),r+1,NR):mgReach(sum,Math.min(NR,r+1),NR),r,NR,on?left:null)});

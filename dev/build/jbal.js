@@ -190,6 +190,12 @@ Object.assign(BAL.orig,{doan:{
  tt:{"":["nau","vu"]},dtq:{"":["theu","cam"]},muoi:{"":["hoa","vu"]},cn:{"":["ky","vu"]},
  nc:{"":["thi","theu"],nc_vuong:["theu","hanh"],nc_tuc:["thi","cam"]},bd:{"":["thi","theu"],bd_tuc:["thi","hoa"]},
  td:{"":["vu","nau"]},ch:{"":["nau","theu"],ch_benh:["theu","ky"]},thd:{"":["vu","cam"]},cnv:{"":["thi","ky"]}}});
+/* KEEP GAP (co-op part H, owner OD 30/11 ~06:00Z verbatim «Ok, câu 5 theo khuyến nghị 20-30% đi» on OD L2048 ~08:00Z «dù mà tôi có chơi 2 người, chơi 5 người,
+   10 người đi chăng nữa thì tất cả là đều dựa theo cái tay của cái người đó»): every player's mini-game result is normalized by HER OWN hand b (jmgid mgIdOff, the ONE
+   path, solo and co-op, every seat), and keeps keepGap of the gap between her b and the median (BAL.orig.id.prior): offset = tgt[class] − b + keepGap·(b − prior).
+   So real skill gives a slight edge (a hand 2.5 above the median keeps +0.6), never the whole lead; study bậc (mgTier board ease) + identity (tgt) drive progression.
+   keepBand = the owner's band [lo, hi]; a keepGap set outside it is clamped into it (jmgid keepGap()). The same share rides her skip / odds roll (mgIdShift). */
+BAL.coop=Object.assign({},BAL.coop||{},{keepGap:.25,keepBand:[.2,.3]});
 /* ONE CORE (OD:L1267): her household on the room stage (jhouse.js), Tứ đức works (jtds.js), Tứ đức lessons (jtd.js). Same values as before. */
 Object.assign(BAL,{
  house:{ /* jhouse.js: acts on a household servant's stage card */

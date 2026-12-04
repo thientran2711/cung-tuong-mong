@@ -55,6 +55,7 @@ function giveFace(st){if(!S||!st||isGuest())return;
  let k=keys("mama").find(x=>!U.has(x));
  if(!k){const fm=keys("maid").filter(x=>!U.has(x)&&((FIGIX.maid||{})[x]||[]).some(f=>(f.tier==null||f.tier==="")&&f.ageBand===BAL.ageArt[3]&&f.por));if(fm.length)k=fm[Math.floor(Math.random()*fm.length)]}
  if(k){st.fid=k;figUsed().push(k)}}
+{const f0=giveFace;giveFace=function(){return typeof frngCall==="function"?frngCall("giveFace",this,arguments,f0):f0.apply(this,arguments)}}/* B-SEED3-TQ-DRIFT: a face pick (gated on the figure lists) draws from the face stream (jfacerng), never the world's */
 function elderInit(){if(!S||isGuest())return;thH();
  for(const post of B().posts){let st=elderBy(post.id);if(!st)st=mk(post,0,rint(post.age[0],post.age[1]));place(st);giveFace(st)}
  for(const st of elders()){st.elder=1;try{const K=typeof k61S==="function"?k61S():S.known;if(K&&typeof kOf61==="function"){const k=kOf61(st);if((+K[k]||0)<2)K[k]=2}}catch(e){}}}

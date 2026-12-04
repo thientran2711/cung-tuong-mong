@@ -1217,7 +1217,9 @@ function kpIdLay(M){try{const im=M.querySelector(":scope > img.kidfig2"),d=M.que
  Hs=Math.max(40,Hs);let ih=Hs/bf,iw=ih*ar;
  const floor=lb-(A-Hs*(1+cRef))/2;/* 32.2b: the painted figure centred between the two lines → gap above the crown = gap under the feet */
  let left=Math.round(colL+kitFullFigX(fb,iw,colW,side?0:colL,colW));const top=Math.round(floor-fb.b*ih);
- Object.assign(im.style,{left:left+"px",top:top+"px",bottom:"auto",width:Math.round(iw)+"px",height:Math.round(ih)+"px",objectFit:"fill"});
+ /* K-KID-TOPBAR (keeper 26, MAIN-AUDIT-1 B): img.kidfig2 is position:fixed (screen px) but the lines above are in #modal px; since KIT §107 the top bar stays and #modal starts at --ktb (161 px), so the figure stood 161 px too high — on iPad her head under the top bar. Add the modal box offset. */
+ left+=Math.round(mr.left);const topS=top+Math.round(mr.top);
+ Object.assign(im.style,{left:left+"px",top:topS+"px",bottom:"auto",width:Math.round(iw)+"px",height:Math.round(ih)+"px",objectFit:"fill"});
  im.style.removeProperty("-webkit-mask-image");im.style.removeProperty("mask-image");
  /* review/fig-cutout-code: the HD twin is picked from `sizes` (jfighd kitFigHD); refresh it to the width just set, or a stale smaller
     width left from an earlier layout keeps the 900 px file and the browser upscales her face */

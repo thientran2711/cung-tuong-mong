@@ -147,7 +147,7 @@ PEND.plantsv=()=>({t:"<p>Cài người hầu của ngươi vào cung ai?</p>",o:
 
 /* ================= FACTIONS ================= */
 const CLANS=["Tể tướng","Đại tướng quân","Lễ bộ","Hộ bộ","Hàn lâm"];
-function clanOf(p){if(p===S)return {tt:"Tể tướng",dtq:"Đại tướng quân",ch:"Thái hậu",thd:"Hàn lâm"}[S.origin.k]||"";if(!p.clan)p.clan=pick(CLANS);return p.clan}
+function clanOf(p){if(p===S)return {tt:"Tể tướng",dtq:"Đại tướng quân",ch:"Thái hậu",thd:"Hàn lâm"}[S.origin.k]||"";if(!p.clan){/* B-COOP-N14-5 T5 (law 11, the servMeta family): a lazy clan is drawn from a fixed hash of the person, the same on both co-op seats */const k=p.sid!=null?"s:"+p.sid:p.id!=null?"id:"+p.id+":"+(p.name||""):"n:"+(p.name||"");p.clan=typeof wdHash==="function"?CLANS[wdHash(k+"|clan")%CLANS.length]:pick(CLANS)}return p.clan}
 function facOf(p){return (S.facs||[]).find(f=>f.m.includes(key(p)))||null}
 /* cold-faction (law 1 + 6, whole family): ONE «present» rule for faction life. She is out of it while in lãnh cung (S.out from cold(), not the
    srvW / kcW stand-in S.out of the servant / tiểu thư road); an NPC (and the co-op friend's mirror, v.out = her cold) while dead or out.
