@@ -1443,3 +1443,4 @@ FOREMAN E2 ROOT child 8 session_01DgYSWmUCdHHLgzEs27Ny9Y | depth 8 | UP 05:49Z 0
 | 04/12 15:47Z | b-build-cdn | B-BUILD-CDN session_01N1tNP38hrwLQCM91s5YBD6 (sonnet) | FOREMAN B c7 | build_site.sh hard FAIL on CDN _index.json failure, review/b-build-cdn 411722f9 — RV READY |
 - D-RESULT-MEASURE-3 | session_01964izEDLTceg5Sqh3JzMUZ | review/d-result-measure r4 finish | FOREMAN D ROOT 5 | 04/12 18:53Z
 - RV-D-49 | session_01964izFjtXFvDzQkjadQ27p | review/d-result-measure r4 review | FOREMAN D ROOT 5 | 04/12 18:55Z
+- (04/12 21:55Z) CLAIM E2: FOREMAN E2 = session_01DgYSWptm5EG6wn6Kc15aZK (ROOT, depth 0) | RUNNING. c8 session_01DgYSWmUCdHHLgzEs27Ny9Y stops. Seats: LE-4 (idle). Owns F lane (save-shape, onecore-7).
