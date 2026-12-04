@@ -56,19 +56,33 @@ function canon(){const d=ser(),pid=pidOf(CW.seat);const W={S:{},R:[]};for(const 
 function eq(a,b){return a===b||JSON.stringify(a)===JSON.stringify(b)}
 /* ops: ["s",path,value] set · ["d",path] delete · ["a",path,elem] add an id element · ["r",path,"i5"|"s7"] remove an id element.
    path steps: "S" | "R" | key | ["i",id] / ["s",sid] (array element by id / sid) */
-function diff(b,n){const ops=[];let skip=0;
- const walk=(bv,nv,path,key)=>{if(eq(bv,nv))return;if(typeof key==="string"&&key.slice(0,2)==="__")return;
+/* T13 (coop-emo-seat «start: same world» R#n.emo.4 = the week stamp m.w, host 3 | guest 0; law 6 one world + law 11 whole family):
+   a value the week merge takes from the HOST ONLY never counts a number twice (the guest's toCanon puts the room base's copy back before
+   the merge: HOST_ONLY world keys, jcoopworld toCanon; every world person's feeling group EMO_G, jcoopone CW.emoHost), so it is sent WHOLE,
+   its numbers included. Before: the diff walked into it like any record and kept every number except NOADD for the merge — a new feeling
+   reached her as {k, v, why, t, e, c} with the OLD week stamp w (and a stacked feeling with its old w), so for the rest of the week her
+   seat read a feeling stamped at another week (jemo / jevb / jmoodknow read e.w === this week: mistress mood, the cause box, migrations).
+   The person positions here are exactly emoHost's: R[id], R[id].staff[sid], R[id].kids, S.emp, S.thO, S.court[c], S.men[i]. */
+const HOK=new Set(X.HOST_ONLY||[]);
+const EMOG=()=>new Set(CW.emoG||["emo","mk","emoH","mck"]);
+function emoAt(path){const n=path.length;/* path = the person's own path (the feeling key comes next) */
+ if(path[0]==="R")return n===2&&Array.isArray(path[1])||n===4&&(path[2]==="staff"||path[2]==="kids")&&Array.isArray(path[3]);
+ if(path[0]==="S")return n===2&&(path[1]==="emp"||path[1]==="thO")||n===3&&path[1]==="court"&&typeof path[2]==="string"||n===3&&path[1]==="men"&&Array.isArray(path[2]);
+ return false}
+HL.emoAt=emoAt;
+function diff(b,n){const ops=[];let skip=0;const EG=EMOG();
+ const walk=(bv,nv,path,key,ho)=>{if(eq(bv,nv))return;if(typeof key==="string"&&key.slice(0,2)==="__")return;
   if(nv===undefined){ops.push(["d",path]);return}
-  if(isNum(bv)&&isNum(nv)&&!NOADD.has(key)&&!HSET.has(key)){skip++;return}
-  if(plain(bv)&&plain(nv)){for(const k of new Set(Object.keys(bv).concat(Object.keys(nv))))walk(bv[k],nv[k],path.concat([k]),NOADDM.has(key)?key:k);return}
+  if(isNum(bv)&&isNum(nv)&&!ho&&!NOADD.has(key)&&!HSET.has(key)){skip++;return}
+  if(plain(bv)&&plain(nv)){for(const k of new Set(Object.keys(bv).concat(Object.keys(nv))))walk(bv[k],nv[k],path.concat([k]),NOADDM.has(key)?key:k,ho||EG.has(k)&&emoAt(path));return}
   if(idArr(bv)&&idArr(nv)){const bm=new Map(bv.map(e=>[idOf(e),e])),nm=new Map(nv.map(e=>[idOf(e),e]));
-   for(const [i,e] of nm){const st=[i[0],i[0]==="i"?e.id:e.sid];if(bm.has(i))walk(bm.get(i),e,path.concat([st]),key);else ops.push(["a",path,e])}
+   for(const [i,e] of nm){const st=[i[0],i[0]==="i"?e.id:e.sid];if(bm.has(i))walk(bm.get(i),e,path.concat([st]),key,ho);else ops.push(["a",path,e])}
    for(const [i] of bm)if(!nm.has(i))ops.push(["r",path,i]);return}
   ops.push(["s",path,nv===undefined?null:nv])};
- for(const k of new Set(Object.keys(b.S).concat(Object.keys(n.S))))walk(b.S[k],n.S[k],["S",k],k);
+ for(const k of new Set(Object.keys(b.S).concat(Object.keys(n.S))))walk(b.S[k],n.S[k],["S",k],k,HOK.has(k));
  for(const id of new Set(Object.keys(b.R).concat(Object.keys(n.R)))){const bv=b.R[id],nv=n.R[id];
   if(!bv&&nv){ops.push(["a",["R"],nv]);continue}if(bv&&!nv){ops.push(["r",["R"],"i"+id]);continue}
-  for(const k of new Set(Object.keys(bv).concat(Object.keys(nv))))walk(bv[k],nv[k],["R",["i",bv.id],k],k)}
+  for(const k of new Set(Object.keys(bv).concat(Object.keys(nv))))walk(bv[k],nv[k],["R",["i",bv.id],k],k,EG.has(k))}
  HL.stat.skipNum+=skip;return ops}
 HL.diff=diff;HL.canon=canon;
 

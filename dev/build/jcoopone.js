@@ -83,6 +83,7 @@ queueMicrotask(()=>wrap("mkSync",f=>function(p){const C=window.COOPW;if(C&&C.on&
 queueMicrotask(()=>wrap("emoSet",f=>function(p){if(emoRp)return f.apply(this,arguments);const r=emoR(p);if(emoOff(r))return;if(r&&own&&guest()&&!mine(r))emoRec(r,arguments);return f.apply(this,arguments)}));
 const CWo=window.COOPW;
 if(CWo){
+ CWo.emoG=EMO_G;/* T13: the ONE feeling group list (jcoophl sends it whole, live) */
  const J=x=>x==null?x:JSON.parse(JSON.stringify(x));
  const gCopy=(o,b)=>{if(!o||typeof o!=="object")return;for(const f of EMO_G){if(b&&typeof b==="object"&&f in b)o[f]=J(b[f]);else delete o[f]}};
  const kOf=x=>x&&typeof x==="object"?(x.sid!=null?"s"+x.sid:x.id!=null?"i"+x.id:typeof x.name==="string"&&x.name?"n"+x.name:null):null;
