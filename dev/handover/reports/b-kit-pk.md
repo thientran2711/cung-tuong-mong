@@ -566,3 +566,33 @@ Storm runs: r4 0/6 (RO cb 2 = other code's observer, same as LIVE's floor); boxP
 DONE: unit 80 KIT_KEEP → BAL = review/kit-card-keep-bal ed85809f (RV PASS + CARRY PASS + SIZE OK; waits QC-5) · K-TB-FIT r2 b4887e63 (RV-20 PASS) → r3 1ec7be78 (RV-21 PASS, QC-2b not landable) → r4 52a373f7 (above).
 OPEN: (1) K-TB-FIT r4 52a373f7: await KEEPER SIZE / RV-21 / QC-2b; on a perf FAIL the next lever is fewer boxPaint calls (MO callback → boxLate fires on every bar childList; could skip when all records are inside rows outside the box's neighbourhood) — do NOT bring back a ResizeObserver. (2) T6 cover-412 «Kiếp thứ nhất» chip under the seal + «100/100» at the edge = keeper/PK backlog (RV-20 note; LIVE same). (3) If LIVE moves: both branches restack by merge + rebuild (built-only conflicts so far).
 TOOLS (this container): /home/user/wt/tb9 = r4 tree; /home/user/wt/pk9 = kit-card-keep-bal; /home/user/wt/tb9out/ = probe.js / probe4.js (LOOK, forced no-room), cnt.js (bar MO / gCS counters), t7.js (T7-like counters; meas/live.html r3.html r4.html), r4proof.log; /home/user/wt/ho9 = handover.
+
+## SEAT 10 — B-KIT-PK-10 = session_01N1tNP3DhkMmM2MwKDfE7kQ; depth 8; START_CTX ~4 % of 1M (roll at 44 %, ceiling 60 %)
+### T12 K-TB-FIT r5 (MAIN 225 GO 09:55Z, brief briefs/b-kit-pk-10.md) → review/kit-topbar-fit-r5 ef0b0b7e (one commit on LIVE ee092cd1)
+PRIORITY #1 CHECK: QC-2b r4 T7 table + ticket T12 (FOREMAN_B_STATUS 04/12 02:15Z) | main ee092cd1 (r4 52a373f7 LIVE) | review/kit-topbar-fit-r4 52a373f7 | claims PK-10 (CLAIMS 10:55Z).
+KIT CHECK: reuses the KIT §42.2 «!» box (kitNotice / boxPaint) only — no new chip / row / frame; `REPORT_ONLY=1 node dev/test/kit-std-scan.js dev/index.html` → KIT-STD-SCAN PASS. Size-neutral (no figure / frame size touched).
+Cause (counted by call stack): r4 painted at every render (sync) AND again in the frame-late rAF after EVERY render, plus once per bar-observer frame; most observer frames were same-value attribute writes (kitHdFit classList.add of a class already there; kitTcFit zoom "" → same zoom).
+Fix (jnotice.js only):
+1. a render no longer paints twice: it asks for the r4 frame-late re-check (one paint in the next frame, after every later fit in that task; several renders / observer batches before that frame paint once). Made / removed / re-attached at once (structural case stays synchronous — the box is never missing).
+2. the bar observer counts an attribute only when its value REALLY changed (first old value per element+name vs now; attributeOldValue), filter class / hidden / style; childList as before; + a capture «load» listener on the bar (a late picture re-lays the bar with no DOM change).
+3. every paint clears the wish (boxWant) and takes the observer's pending records (covered by this paint / its own writes); the rAF paints only if a change was seen after the last paint.
+Kept: no ResizeObserver; keep-tolerance gp-.25; r3 layout signature; fonts loadingdone + resize paths unchanged.
+Tried and dropped (measured worse): microtask paint at task end (calls −20 % but ms +60 %: the read lands on a dirty layout); markup key to skip the read (never hit: the portrait's data-kav changes every render); sync paint + observer gating only (ms no better). The first rAF build without «style»/«load» had 1 of 9 cover-412 runs with 4 cases ON «Có cơ» / «còn 3 tuần» (a late style / picture change unseen) → fixed by (2); since then cover 412 ×6 + full ×5 = 0 under.
+Proof:
+| test | r5 ef0b0b7e |
+|---|---|
+| topbar-box-gap full 3 devices (Fold 755x1000 / iPad 1180x820 / cover 412x1058; 88 cases × font held + landed) ×5 | 5/5 PASS, 0 under; min Fold 12 · iPad 12.0–13.5 · cover 12.5–13 px |
+| T7-like ×6 alternating vs LIVE ee092cd1 (dev/tools/quickcheck.js perf driver, iPad 1180x820, CPU ×4, new life + 8 tab visits + 1 buổi; boxPaint wrapped in a patched copy of both builds) | below |
+| run | r5 calls / ms / bar-MO cb / full searches | LIVE ee092cd1 (r4) calls / ms / MO cb / full |
+|---|---|---|
+| 1 | 145 / 604 / 564 / 38 | 212 / 855 / 518 / 56 |
+| 2 | 164 / 523 / 719 / 15 | 207 / 812 / 511 / 55 |
+| 3 | 172 / 569 / 717 / 15 | 211 / 995 / 507 / 54 |
+| 4 | 150 / 819 / 591 / 38 | 213 / 898 / 525 / 56 |
+| 5 | 153 / 602 / 599 / 39 | 229 / 640 / 613 / 15 |
+| 6 | 174 / 567 / 740 / 15 | 210 / 872 / 525 / 55 |
+| median | 159 / 586 | 212 / 864 → calls −25 %, boxPaint ms −32 % |
+(QC-2b's r4 table was vs pre-r4 LIVE 9f16ddc4: r4 235 vs 83 calls, 743 vs 373 ms; r5 closes ~75 % of that ms gap in my harness; QC-2b re-measure is the gate.) Gate medians same run (6/side): render 328/343, tab 652/718, buổi 2777/~2.6k ms; the harness FAIL lines are day-life longTasks200 > 72 ceilings, LIVE over too (twinned).
+Other checks: one-core-guard PASS; stage-here DEV=fold 42 faults = LIVE 42 (same kinds: toast-cover 32, rail-cover 11, float-toast 1, chipcount 1 — pre-existing); save-unseen-lists full run fails = LIVE's except fold exask-last (branch FAIL once) → SUL_ONLY=exask-last ×3 alternating: r5 3/3 PASS, LIVE 3/3 PASS = flaky, not this unit.
+Known limit (stated in code): a stage redraw run from INSIDE a frame callback (jlag2 __rdefer) gets its re-check one frame later (16 ms) — the same as r4's frame-late path.
+→ RV READY + QC-2b (T7 ×9) + keeper SIZE (size-neutral). Re-run: `node dev/test/topbar-box-gap.js file://<tree>/index.html`; T7 harness = /home/user/wt/tb10out/mk.js (builds dev/tools/_t7qc.js from quickcheck.js; untracked).
