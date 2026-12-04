@@ -1434,3 +1434,5 @@ T11 lens-receiver fix | review/coop-t11-lens-receiver | session_01N1tNP3fo8g3jdW
 - D-RESULT-MEASURE | session_01964izCm95zLJ99K2RMUv81 | review/d-result-measure | FOREMAN D c7 | 04/12 04:55Z
 FOREMAN E2 ROOT child 7 session_01DgYSWokrYhVeG8vbyFYufz → ROLLED to ROOT child 8 session_01DgYSWmUCdHHLgzEs27Ny9Y | 04/12 05:50Z
 FOREMAN E2 ROOT child 8 session_01DgYSWmUCdHHLgzEs27Ny9Y | depth 8 | UP 05:49Z 04/12 (from c7)
+| 04/12 08:27Z | f-save-shape | F-SAVE-SHAPE session_01UV1SzibEwTq5x2H7SMysgC (opus) | FOREMAN F c3 | wrong-type save values ([]/{}/"") crash resume — whole family, lands ALONE |
+| 04/12 08:27Z | f-onecore-7 | F-ONECORE-7 session_01UV1SzgupaZ4ZTraKt1LrrZ (opus) | FOREMAN F c3 | one core batch 7: main-audit-1 outside-guard debt → BAL (numbers unchanged) |
