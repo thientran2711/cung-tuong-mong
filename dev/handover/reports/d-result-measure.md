@@ -110,3 +110,66 @@ The call shape was fixed twice to reach this:
   - punPlus sites are HELD (jaccw). Never split them.
   - Every "Thay đổi" card row after a tap must reuse the measured text, never fmt(fx).
 - Site table: dev/test/result-measure-sites.md. Its punPlus-split rows are superseded (reverted).
+
+## Round 2 (fix round for RV-D-48)
+D-RESULT-MEASURE-2 = session_01964izEoX2JTRumVHsoQZHp, START_CTX ~5 % (get_session used_tokens read 0; own estimate ~45k of 1M). Rollover at 45 %.
+
+PRIORITY #1 CHECK: OD law 3 (the result names exactly what changed) + law 11 (whole group) | main ee092cd1 (spGot exists, jstatpace) | review/* review/d-result-measure 408ee4b5 (this unit, round 1) | claims D-RESULT-MEASURE session_01964izCm95zLJ99K2RMUv81 (author, out of context; this seat takes the fix round). Read: this report (incl. HANDOVER) + reports/rv-d-48.md.
+KIT CHECK: text/logic only. No UI, no kit part, no CSS. Reused spGot / spGotSay / affTxt / affGot / rgSay / lwOf. One tiny reader added next to spGot (jstatpace `SP_FXGOT` + `spFxGot`, see F2b), no new printer.
+
+Branch: `review/d-result-measure` **a5a85740** (3 commits on 408ee4b5: d7a0e9e7, 1d887028, a5a85740). Base for A/B: 010be7e2 (D19 = LIVE content).
+
+### What changed (RV-D-48 FAIL list)
+| item | before (408ee4b5) | after |
+|---|---|---|
+| F1 jty tyRob (log + the info card face) | `Danh -${T.robDanh+T.robWalk}` raw | `spGot({danh:…})` → `Danh ${affTxt(gRb.danh)}`; card: «(Danh −n đã mất trên đường)» or «(Danh không đổi)» |
+| F2a scan: compound amount | RAW was a fullmatch | RAW = any `BAL.` / `CONST.key` piece in the amount (`-${T.a+T.b}` caught) |
+| F2b scan: lowercase local amount | only apply/ap67/apx + UPPER names | **LOCRES**: `-${sk}`, `-${d}` within 400 chars after a write (apply / ap / stfAp / relAdd / affAdd / loyAdd / kmSee / `.loyal=` …) with no measure between. **FXRES**: a go() line printing the local amount of its own option fx (jecon `fx:{danh:-sk}`, applied by the runner before go) |
+| F2c scan: qualified labels | 6 bare labels | labels + Sức, Thái hậu, Hoàng hậu, thiện cảm / Thiện cảm, Thân, thù, Mẫu tử, lòng cung nhân, with ≤3 qualifier words («Tài con», «Thái hậu thiện cảm», «Thái hậu quý ngươi», «Danh nàng», «thiện cảm ${name}»); `add(\`…\`)` is a result opener (jemoact) |
+| F2d scan: concatenation | none | **CATRES** `"Sủng +"+x` |
+| F2 extra | — | **PREVRES**: a result piece printed through the pre-tap preview `spSee` / `spSeeSay` (j24 tha / thưởng ×3, jagknow tell-fear) |
+| F2 jecon:87/88 | raw `Danh +${x.dg}` / `Danh -${sk}` | the runners (j3 chooseM, jptime, jsummon) call `spGot(c.fx)` in place of `apply(c.fx)` (the same apply call) and keep `SP_FXGOT={fx,got}`; jecon go() prints `affTxt(spFxGot(fCut,"danh") ?? -sk)` (the fallback only when go() is called without a runner) |
+| F3a j4:54 | `Thái hậu ${balSg(BAL…thMonth)}` | `Thái hậu ${affTxt(gRm9.th)}` |
+| F3b jemoact quở (her) | `apply({th:-th})` … `−${th}` | `spGot({th:-th})` → `affTxt` |
+| F3c j83 wkGive / dâng Thái hậu | NPC `"Sủng +"+ev.fx.sung`; her th / hh / suc on fmt | one landed map r6g for her or the NPC giver (keys + th / hh / suc); NPC piece = `spGotSay({sung},a,true)` (LW mark); j83 maid gift «Thiện cảm X +n» measured on a.maid.loyal |
+| F4 Thái hậu / Hoàng hậu | jtrong:120, jinv:324, j55:131 (her + NPC; Hoàng hậu via affGot), j72:472/481 (NPC), j8:358, jexam:127, jend14:37 (half), jlux:164/167 (half), jdis:74 (NPC Sủng / Thái hậu; relation now measured on the pair it moves r→a, was r→S) | all `spGot` / `affGot` → `affTxt` |
+| F4 Sức | j14:64, j22:48, j30:28, j42:273/370/407/445 (stfAp via spGot fn form), j8:195/196/212, jbal2:129, jface:227, jlooks:122, jmort:159, jpetcare:198, jpoison:64/66/67, jrcp:153/167, jweather:62/63, j72:374/496/503, j70:325, jcover:109 | all measured (her `apply` stays apply, an NPC's `ap` stays ap) |
+| F4 servant / maid thiện cảm | j24:86/87/88, j78:118 (jwhy passes the landed value), jaudit:58 (envy of the others: `rgSay` min…max) / 59, jcmaid:121, jmline:99, jpromsv:34, jwhy:67, j8:507 (n2AskG, Xin ân), j14:54, j72:405/411×2, jemoact mang / đánh / soát / thưởng / mcai / mruou / mhoi / s / m / gian / đắc ý (11 sites), jemoact NPC calm-down cost (ap + maid, eaNpcWeek), jagknow:399, jfeel:267, jpoison:102, jptime:462, jstip:153, jseason:56 | `spGot("loyal",fn,s)` → `affTxt`; groups → `rgSay(min,max)` of the landed values; an empty staff prints no clause |
+| F4 Thân / thù | jlost:264/267/269, j77:180 (quý + Danh) | `affGot(S,h,…)` → `affTxt` |
+| F4 child | jkidlife:41 (Mẫu tử + Tài con), jkidlife:36/62 (Mẫu tử, groups), j54:157 go (Mẫu tử ×2), j25:60/61, jact:82 (Sức khỏe con), j68f:59, j68g:54/55/56 (Tài năng của con), j8 n2AskG kid fondness | measured; where kmSee would make the first-sight draw (kmHM, one R()), it is called first at the same point (same draw, same order) so the base value exists before the measure |
+| F4 NPC Danh | jmoment:154, jworld2:172, jpma:69 (what the winner really took) / 96 | measured |
+| evidence (same line) | jpoison:75 «Hoàng hậu nắm thêm N chứng cứ» | the pieces evA really added (deed cap) |
+| spGot maid key (RV note) | spGot read `S.maid` (an object → 0) | `maid` reads `p.maid.loyal` |
+
+Left as is (scan ALLOW with the written reason, or named):
+- **HELD (unchanged, reviewer: fair):** the 9 punPlus sites (j4:40, j8:249/399, j92:272/295/297/367, jdress:77, jshelf:304) — punishment unit.
+- ALLOW FACE (pre-tap option / kèm / hỏng text): j13:45, j15:51/57, j2:265, j71:340/392, jbancung:87, jcover:178, jgift:242/243, jkcco:157/159/160, jpromsv:31/32, jsrvroad:109, jvisit:70.
+- ALLOW STATUS / requirement / item text / kit demo: jaudit:134 (word band), jgiftreal:42, jinv:280, jkitpage:95/118, jpetcare:33, jpoison:164, jpq:139, jstip:54/72, jtc:28, jtut:333, jrcp:257, jtds:88.
+- ALLOW WORD (no number): jemoact:459 `QUO_W`, jnet:128/129.
+- ALLOW MEASURED «a → b»: jpdist:54, jpregroads:42.
+- ALLOW DEAD FALLBACK: jpromob:100 (`"Sủng −"+…` only if sgStat is missing).
+- Fallbacks kept (measure absent only for an old save / a card rebuilt without it): jemoact:524 `−${F.danh}`, jne:228/231, j78:118 (`gMl` missing), jecon (`??`), j8 n2AskG (`M` missing).
+- Not in this family (named for later units): j76 «Ngủ một đêm: Sức +g» is computed from real before / mid values (+ the rest step) — not checked per call; Bạc lines; oán / ghen lines.
+
+### Before / after
+| check | 408ee4b5 (r1) | a5a85740 (r2) |
+|---|---|---|
+| R2 scan `python3 dev/test/result-measure-scan.py` | **FAIL 93** (base 010be7e2: FAIL 270 = RAWRES 200, FMTRES 31, IDRES 16, LOCRES 15, PREVRES 4, CATRES 4, FXRES 1) | **FAIL 0** |
+| scan mutation: jty, jtrong, j83 reverted to 408ee4b5 | | **FAIL 3, exit 1** (RAWRES jty:115, LOCRES jtrong:120, CATRES j83:102) |
+| probe `node dev/test/result-measure.js <root> 1,2,3 120` (R2 wide family: her + NPC + servants + children, levels 0/3/50/95/100, Sức ≥10, Thái hậu −100…100) | base 010be7e2 seeds 1-2: 441 pieces, **109 mismatch** (wide families loyal 1, th 3) | seeds 1-3: 416 pieces, **0 mismatch**, PASS (wide family: thiện cảm 53, Thái hậu 25, Sức 15, Hoàng hậu 3, NPC Sủng 1; all 0) |
+| A/B `node dev/test/result-measure-ab.js rmbase rmnew 1,2,3,4,5 240` vs 010be7e2 | | **PASS** 5 seeds × 240: call logs equal, round hashes 240/240 each, RNG 92750/92750, 85445/85445, 153248/153248, 84542/84542, 107996/107996, 0 page errors |
+| face-pace-5 / -4 / -3, relshow-rt, tell-face | | face-pace-5 PASS (1708 rows, FAIL 0) · face-pace-4 PASS (119 rows) · face-pace-3 PASS · relshow-rt PASS · tell-face PASS (0 page errors) |
+| page errors Fold 755x1000 + iPad 1180x820 (real taps, 14 weeks each) | | Fold: 31 taps, iPad: 303 taps, 14 weeks each, **0 page errors**, no horizontal overflow |
+
+**Probe R2:** every printed piece of Sức / Thái hậu / Hoàng hậu / thiện cảm / lòng cung nhân / Mẫu tử / Tài con / Sức khỏe con, and every LW-marked NPC piece, must equal one landed change of that key in the step on a real person: every apply / ap call (any person), and every write to a tracked key (an accessor on her, every rival, servant and child for the step only, then a plain value again — so writes inside IIFEs like jemoact loyAdd are seen). «X → ta: thiện cảm» reads as X's stat; «a → b» pairs and the log-sync tick lines («Sang tuần mới: …», measured by jlogsync's own snapshots) and the j76 morning line are skipped. The probe found 3 more raw lines on the way (jemoact NPC calm-down cost, jagknow fear, j8 Xin ân); all fixed in this round.
+
+**A/B note:** the first full A/B on the r2 build matched calls, RNG and 4 seeds byte for byte; seed 3 differed in `S.wwin.H[].end` from round ~43 on — the closing TEXT of a world window (jworld2 trom end line, now measured). The A/B already leaves out log text (S.logs, S.hrec/S.news .t); it now also leaves out this `.end` text. Every number, id and week still counts.
+
+### Files
+- build: 55 j*.js (text/logic; the 3 runners keep the same apply call).
+- tests: `dev/test/result-measure-scan.py` (R2 rules), `dev/test/result-measure.js` (R2 wide probe), `dev/test/result-measure-ab.js` (.end text).
+- index.html not committed.
+
+### Handover (if a round 3 is needed)
+- Same build / test commands as above. Roots: /home/user/wt/rmbase (010be7e2), rmnew3 (r2 head build). At most 2 chromium jobs at once.
+- Rules learned: (1) never write a helper property onto a saved object (servant / NPC) — keep measured values in locals; (2) the probe's per-write accessors must be removed after each step; (3) a world-window end text lives in S.wwin.H (text only).
