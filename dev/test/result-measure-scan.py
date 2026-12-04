@@ -9,6 +9,7 @@ measured change (jstatpace spGot / spGotSay, sgStat / sgOf after the tap). FAIL 
   PREVRES (R2) a result piece printed through the pre-tap preview reader spSee / spSeeSay (the paced guess), not the landed change.
   ALIASRES (R3) a local alias of a rule amount (const d=H().danhG) printed as a post-tap result; LOCRES (R3) looks back over earlier lines and
           counts a direct property write of any stat key (v.sung = …).
+  R4      a person-name expression may sit between the label and the amount («Danh ${NM(t)} ${balSg(X)}»): the next ${…} is the amount.
   CATRES  (R2) a stat label concatenated to a raw amount: "Sủng +"+x.
   R2 labels: Sủng | Danh | Đức | Tâm cơ | Sắc | Tài | Sức | Thái hậu | Hoàng hậu | thiện cảm | Thân | thù | Mẫu tử | lòng cung nhân, with up to 3 qualifier
           words («Tài con», «Thái hậu thiện cảm», «Danh nàng»); a compound amount (-${T.a+T.b}) is RAW; add(`…`) is a result opener.
@@ -21,12 +22,14 @@ D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, '..', 'build')
 src = open(os.path.join(H, 'face-pace-scan.py'), encoding='utf8').read(); src = src[:src.index('rows = []')]
 g = {'__file__': os.path.join(H, 'face-pace-scan.py')}; exec(compile(src, 'face-pace-scan', 'exec'), g)
 # R2: jemoact's result collector add(`…`) is a result opener too
-g['RESCTX'] = re.compile(g['RESCTX'].pattern + r'|(?<![\w.])add\($')
+g['RESCTX'] = re.compile(g['RESCTX'].pattern + r'|(?<![\w.])add\($|\.replace\(/[^/]*/[a-z]*,$')
 STATS = r'Sủng|Danh|Đức|Tâm cơ|Sắc|Tài|Sức|Thái hậu|Hoàng hậu|[Tt]hiện cảm|Thân|thù|Mẫu tử|lòng cung nhân'
 # R2 (RV-D-48 F2c): a label may carry a qualifier of up to 3 words / ${name} pieces («Tài con», «Thái hậu thiện cảm», «Thái hậu quý ngươi», «Danh nàng»)
 LAB = re.compile(r'(?<![\w\u00C0-\u1EF9])(' + STATS + r')((?: (?:[a-zà-ỹ]+|\$\{[\w.]+\})){0,3}?)(?: năng)?:? (?:\$\{balSg\(|[+\-−]\$\{|\$\{-?)')
 # R2 (F2a): a compound amount (-${T.a+T.b}) is raw too: any BAL. / CONST.key piece anywhere in it, unless a measured reader wraps it
 RAW = re.compile(r'BAL\.|(?<![\w.])-?[A-Z][A-Za-z0-9_]*(\.[\w\[\]]+)+')
+# R4: a person-name expression (NM(t), x.name, knowWho(a), a===S?"ngươi":…)
+NAMEX = re.compile(r'\.name\b|\bNMc?\(|\bNm\(|knowWho|"ngươi"|\bnm\w*\b|Name\(')
 MEAS = re.compile(r'affTxt|spGot|affGot|oanGot|sgOf|sgStat|spFxGot|rgSay|Math\.round\(')
 # a person / place name or a current value (S.x), not an amount
 NAMEISH = re.compile(r'(\.name|\.n|Name|\bnm\w*|NM\w*|Nm\w*|kitNumVi\([^)]*\))\)?$|^S\.|^-?\(?S\.')
@@ -57,9 +60,11 @@ WHY = {
   ('jpoison.js', 'BAL.gift.th'), ('jpq.js', 'BAL.pq.gate'), ('jstip.js', 'B.safeSung'), ('jstip.js', 'balSg'), ('jtc.js', 'BAL.loy.trust'), ('jtut.js', 'balAb(BAL.loy.warn)'),
   ('jrcp.js', 'BAL.rcp.tRel'), ('jtds.js', 'BAL.rcp.tRel'), ('j8.js', 'k.hp'), ('jpq.js', 'dn'),
   # R3 faces: ('jffav.js', 'c.suc') tốn:, ('jrcv.js', '-n') «có thể đem chuyện đi kể»
-  ('jffav.js', 'c.suc'), ('jrcv.js', 'n')],
+  ('jffav.js', 'c.suc'), ('jrcv.js', 'n'), ('j55.js', 'BAL.eff.j55.ccStep')],
+ 'PENALTY SPEC: jact2 accSneakPen returns {danh, txt} BEFORE its caller applies it (the txt is the spec of the pending penalty; named residual for the caller)': [('jact2.js', 'd')],
+ 'EVIDENCE COUNT: «Chứng cứ về Hoàng hậu ${name} ±n» — chứng cứ pieces, not a stat of this family (named residual for an evidence unit)': [('j67.js', 'BAL.eff.j67.evGo_'), ('jrd_cn.js', 'balAb(BAL.eff.jrd_cn.evCN_HHCLEAR)')],
  'WORD: the piece is a word from a table (QUO_W / NET_TH_TH), not an amount': [('jemoact.js', 'QUO_W['), ('jnet.js', 'tv(')],
- 'MEASURED «a → b»: the line prints the real value before and after the write (jpdist, jpregroads)': [('jpdist.js', 's0'), ('jpdist.js', 'd0'), ('jpregroads.js', 'a'), ('j75.js', 'x.b'), ('jcycle.js', 'b'), ('jcycle.js', 'd')],
+ 'MEASURED «a → b»: the line prints the real value before and after the write (jpdist, jpregroads)': [('jpdist.js', 's0'), ('jpdist.js', 'd0'), ('jpregroads.js', 'a'), ('j75.js', 'x.b'), ('jcycle.js', 'b'), ('jcycle.js', 'd'), ('j75.js', 'b'), ('jagacts.js', 'b')],
  'SLEEP LINE: the night\'s Sức gain computed from her real value and the clamp (j76 / j80), not a rule amount; not checked per call (named residual)': [('j76.js', 'g'), ('j80.js', 'g')],
  'DEAD FALLBACK: the branch runs only when sgStat (the landed Sủng printer) is missing; sgStat is always loaded': [('jpromob.js', 'C.thSung')],
  'HELD: paid through punPlus(p, fx, f) — jaccw may hold the penalty into the punishment record and pay it later; measuring at the line would change the order (listed for the punishment unit)': [
@@ -89,8 +94,15 @@ for f in sorted(glob.glob(os.path.join(D, 'j*.js'))):
     for i, ln in enumerate(s.split('\n'), 1):
         for m in LAB.finditer(ln):
             if g['kind'](ln, m.start()) != 'result': continue
-            e = close(ln, m.end())
+            e = close(ln, m.end()); endp = m.end() + len(e) + 1
             if m.group(0).endswith('balSg('): e = e[:-1] if e.endswith(')') else e
+            # R4 (RV-D-48 r3 delta): «Danh ${a===S?"ngươi":a.name} ${balSg(X)}» / «Tài ${k.name} ${…}»: a NAME expression between the label and the
+            # amount — read the next ${…} as the amount
+            if NAMEX.search(e) and not MEAS.search(e):
+                nx = re.match(r'\s*(\$\{balSg\(|[+\-−]\$\{|\$\{-?)', ln[endp:])
+                if not nx: continue
+                e = close(ln, endp + nx.end())
+                if nx.group(1).endswith('balSg('): e = e[:-1] if e.endswith(')') else e
             if MEAS.search(e) or NAMEISH.search(e): continue
             if re.search(r'\bspSee', e) and not RAW.search(e.replace('BAL.', '')): verdict = 'PREVRES'  # R2: a pre-tap preview reader (spSee / spSeeSay) printed as the result
             elif RAW.search(e): verdict = 'RAWRES'
