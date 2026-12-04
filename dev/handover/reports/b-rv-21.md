@@ -86,3 +86,17 @@ LOOK (DSF 1, font landed, looked): Fold 755 — «!» under «sương sớm», r
 Laws: 4 ✔ · 9 ✔ kit part only · 10 ✔ · 11 ✔ every word / picture / box of the bar · 12 ✔ Fold + iPad + cover. Perf = QC-2b (counts).
 ### VERDICT: ★ RV PASS 52a373f7 (K-TB-FIT r4; FF of LIVE 9f16ddc4; replaces r3 1ec7be78; T8 closed).
 
+## REVIEW 4 (~03:10Z 04/12) — T11 co-op lens receiver review/coop-t11-lens-receiver a56e4f88 (B-COOP-T11 session_01N1tNP3fo8g3jdWx3HtVedJ; FF of LIVE 9f16ddc4; co-op = BIG review)
+PRIORITY #1 CHECK: Foreman B child 6 order | law 6b | reports/b-coop-t11.md (90741b94) | main none (LIVE fault) | claims B-COOP-T11.
+KIT CHECK: no UI part touched (jcoopthinc.js only + 3 tests).
+READ: (1) lens Proxy set(t,k,v,rc): receiver ≠ the lens → Reflect.set(cur(t),k,v,rc) = ordinary [[Set]] → an own data key on the child / a setter with this = child; the backing world row is never written by a prototype child ✔ (jcardv:318 face stand-in «nàng» + __cvR no longer renames the real rival / plants a circular __cvR in the row = law 6b ✔). Receiver = lens → old path unchanged ✔. (2) lensW world-key setter: this ≠ her S → own key on the child (Object.create(S)) ✔; S itself is never wrapped in a Proxy in the build (only Proxies: lens + 4 read-only tables with no set trap) → no write of hers is diverted ✔. (3) delete / defineProperty traps take no receiver; a child's delete / define never reaches them (spec) ✔. Solo: lens + lensW run only when gOn() (thin co-op guest) → solo paths byte-equal in behaviour ✔. Family (law 11): every Object.create(non-null) = jcardv:318, jcoopworld:878 giftFrom view (now safe), jcoopthinc:54 cow copy of a raw object; no setPrototypeOf / __proto__ literal; every Proxy set trap honours the receiver — coop-t11-family-scan PASS; tests changed only by adding T11's own (no self-heal).
+Runs:
+| run | t11 a56e4f88 | LIVE 9f16ddc4 (same test copied in, untracked, removed after) |
+|---|---|---|
+| coop-t11-lens-receiver unit | 21/21 PASS | 8/21 (circular __cvR in «lens rows / lens ops») |
+| coop-t11-face-e2e (deployed Worker, host + guest, alternating) ×3 | 3/3 PASS 10/10 | 3/3 FAIL «guest console: __cvR circular» |
+| coop-e2e ×2 | 143/0 · 141/2 «after week 1/2: same world» R#n.emoH host ahead = the T5 family (LIVE fault, fixed by T5 9b3f7bc8, not stacked here) | (LIVE samples REVIEW 2: same-world FAIL 2 of 3) |
+| one-core-guard · coop-one-world | PASS · PASS | — |
+Laws: 4 ✔ · 6b ✔ real rival keeps her name, no __cvR in any row · 11 ✔ whole family scanned.
+### VERDICT: ★ RV PASS a56e4f88 (T11; FF of LIVE 9f16ddc4). Carry onto the train when restacked (range-diff + delta + its unit / face e2e on the new build).
+
