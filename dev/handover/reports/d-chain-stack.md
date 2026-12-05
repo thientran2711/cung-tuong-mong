@@ -201,3 +201,5 @@ ev-talk-2 callers: NOT in (a) (they call kitTalk, which (a) removes) → they ri
 **STATE (E2-DCHAIN-2, 05/12):** NOT RV READY yet — one kit fault left: X21 kitPick lifted-plaque ✓ placement on iPad (stack-a only; LIVE clean). Needs an E2-KIT fix, then quickcheck again (with a longer timeout, ≥2400 s). Every other in-process gate PASS or equal to LIVE.
 
 **HANDOVER (E2-DCHAIN-2, depth 3, START_CTX ~5 %):** tip review/d-chain-stack-a 09bad09a (built). Tools in /home/user/wt/dch-tools (not in git). Next: after the E2-KIT X21 fix lands on stack-a → rebuild → hook 96-kit-std-scan + quickcheck alone → RV READY with «URL gates → reviewer».
+
+**UPDATE (E2-DCHAIN-2, 05/12 ~17:55Z):** stack-a fast-forwarded to E2-KIT-3 X21 fix e106d3ec (kit-std-scan.js + KIT.md only, no build change). Hook 96-kit-std-scan alone on e106d3ec: PASS (total 0, baseline 28). **RV READY review/d-chain-stack-a e106d3ec · SIZE OK 09bad09a (same build)**. URL gates → reviewer: hook 96 on the new X21, kit-pick ✓ tap/clip, and the list above. quickcheck timeout ≥2400 s.
