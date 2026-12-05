@@ -85,7 +85,15 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
   const t0=Date.now();while(Date.now()-t0<60000){await clear(A);await clear(B);const a=await D(A),c=await D(B);if(a.w>w0&&c.w>w0&&!a.pend&&!c.pend)return true;await sleep(500)}
   /* stuck dump (same as the other bots' «advanced for both»): both seats' screen + night word (THE helper's SCR) + the co-op trace */
   const SCR=require('./lib/coop-clear.js').SCR,dq=o=>o.p.evaluate(()=>({w:COOP.state.week,k:COOPW.tm.myKey(),pend:COOPW.pend,sent:COOPW.sent,cyHold:COOPW.cyHold,nf:typeof nfDebug==='function'?nfDebug():null,next:(document.getElementById('next')||{}).textContent,tr:(COOPW.tr||[]).slice(-16)})).catch(e=>e.message);
-  console.log('STUCK week '+w0+' '+JSON.stringify({A:await dq(A),B:await dq(B),sA:await A.p.evaluate(SCR).catch(e=>e.message),sB:await B.p.evaluate(SCR).catch(e=>e.message)}));return false}
+  console.log('STUCK week '+w0+' '+JSON.stringify({A:await dq(A),B:await dq(B),sA:await A.p.evaluate(SCR).catch(e=>e.message),sB:await B.p.evaluate(SCR).catch(e=>e.message)}));
+  /* RV-E2-87 F4 classifier: can a PLAYER tap out? every visible button / option on screen, and whether a tap at its centre lands on it
+     (elementFromPoint = the topmost thing under the finger): «tap:true» = a real tap reaches it; plus a screenshot per seat */
+  const TAPS=()=>{const vis=x=>{const r=x.getBoundingClientRect();return r.width>4&&r.height>4&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth&&getComputedStyle(x).visibility!=='hidden'&&x.offsetParent!==null};
+   const L=[...document.querySelectorAll('button,[role=button],.kfoc-b,.kfoc-next,.kit-x,.kring-x,[data-km-close]')].filter(vis);
+   return {vw:[innerWidth,innerHeight],layers:[...document.querySelectorAll('#modal:not([hidden]),.kfoc,.kscn,.kring')].map(x=>x.id||x.className.split(' ').slice(0,3).join('.')+':'+getComputedStyle(x).zIndex),
+    btn:L.slice(0,40).map(x=>{const r=x.getBoundingClientRect();const h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return (x.textContent||x.getAttribute('aria-label')||x.className).trim().slice(0,24)+'|'+(x.className||'').split(' ')[0]+'|tap:'+(!!h&&(h===x||x.contains(h)))})}};
+  for(const [o,n] of [[A,'A'],[B,'B']]){console.log('TAPS '+n+' '+JSON.stringify(await o.p.evaluate(TAPS).catch(e=>e.message)));try{await o.p.screenshot({path:OUT+'/stuck-'+w0+'-'+n+'.png'})}catch(e){}}
+  return false}
  async function toDay(){for(let g=0;g<6;g++){const a=await D(A);if(a.b<LAST)return;await nextWeek(a.w)}}
  await A.p.evaluate(()=>Object.assign(BAL.coopTm,{buoiMs:240000,pauseCapMs:6000}));await A.p.evaluate(()=>COOPW.tm.reset());
  /* the shared world as this seat sees it: every NPC's public numbers + the Emperor / Thái hậu / court / palace men / weather / date */
