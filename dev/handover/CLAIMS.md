@@ -1469,3 +1469,4 @@ FOREMAN E2 ROOT child 1 session_01DgYSWogystmrJAJ47w21r2 → ROLLED to ROOT chil
 FOREMAN E2 ROOT child 2 session_01DgYSWnTHLb9wwoGds6DJUh → ROLLED to ROOT child 3 session_01DgYSWknG2uoSazPAomDQ6P | 05/12 18:57Z
 - (05/12 18:58Z) CLAIM E2: RV-E2-90 DONE (PASS card r12 76171783), archived.
 FOREMAN E2 ROOT child 3 session_01DgYSWknG2uoSazPAomDQ6P | E2 lane (8 seats) | RUNNING | 05/12 19:08Z
+- (05/12 20:45Z) CLAIM E2: RV-E2-92 session_01DgYSWnyggvP3X3tryLK82i (sonnet, FOREMAN E2 c3) | review/e2-kit-card-r12 3377e6a9 | RUNNING | independent re-review of card r12 round 2 (OD:2976).
