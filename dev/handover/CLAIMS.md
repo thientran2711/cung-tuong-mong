@@ -1459,7 +1459,6 @@ FOREMAN E2 ROOT child 1 session_01DgYSWogystmrJAJ47w21r2 → ROLLED to ROOT chil
 - (05/12 09:24Z) FOREMAN E2 = ROOT child 2 session_01DgYSWnTHLb9wwoGds6DJUh | E2 lane (co-op T14–T16, W8, N14h, T17 kit) | RUNNING | took over from child 1.
 - (05/12 10:09Z) CLAIM E2: LE-6 session_01DgYSWpuRmDQhyNfysw22uB (opus, FOREMAN E2 c2) | review/le6-kit-tb-relay | RUNNING | land K-TB-FIT-RELAY T17 alone. RV-E2-89 DONE (PASS ec24e0e3), archived.
 - (05/12 11:18Z) CLAIM E2: E2-DCHAIN-1 session_01DgYSWnoAB8VQFjLXcc95fD (opus, FOREMAN E2 c2) | review/ev-talk-2-stack + review/d-chain-stack | RUNNING | D-CHAIN STACK restack on LIVE d0edf060 (moved from MAIN 226 11:15Z).
-<<<<<<< HEAD
 - (05/12 11:38Z) CLAIM E2: E2-KIT-2 session_01DgYSWms2Zripmf4Jygpr1w (sonnet, FOREMAN E2 c2) | review/e2-kit-card-r12 | RUNNING | E2 kit keeper: K-CARD-R12 (card r11 on LIVE + G1 fix) + SIZE OK. E2-KIT-1 ROLLED/ARCHIVED.
 - (05/12 11:55Z) CLAIM E2: RV-E2-88 session_01DgYSWkuKCkstD9JpEMGJRU (opus, FOREMAN E2 c2) | review/e2-coop-w8 78efd87f | RUNNING | independent full review of W8 (9 conflicts).
 - (05/12 12:21Z) CLAIM E2: E2-DCHAIN-2 session_01DgYSWkZVao1CA54FmeEt1Z (opus, FOREMAN E2 c2) | review/d-chain-stack | RUNNING | successor of E2-DCHAIN-1 (ROLLED/ARCHIVED). E2-KIT-2 adds K-DCHAIN-FIX (review/e2-kit-dchain-fix).
@@ -1470,5 +1469,3 @@ FOREMAN E2 ROOT child 1 session_01DgYSWogystmrJAJ47w21r2 → ROLLED to ROOT chil
 FOREMAN E2 ROOT child 2 session_01DgYSWnTHLb9wwoGds6DJUh → ROLLED to ROOT child 3 session_01DgYSWknG2uoSazPAomDQ6P | 05/12 18:57Z
 - (05/12 18:58Z) CLAIM E2: RV-E2-90 DONE (PASS card r12 76171783), archived.
 FOREMAN E2 ROOT child 3 session_01DgYSWknG2uoSazPAomDQ6P | E2 lane (8 seats) | RUNNING | 05/12 19:08Z
-=======
->>>>>>> 7ddd53253 (RV-E2-87: T15 re-review PASS 22b1c727)
