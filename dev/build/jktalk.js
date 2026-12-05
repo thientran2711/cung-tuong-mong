@@ -20,10 +20,12 @@
      dialog box (§93.3 kitDlgBox, kit ✕ kitXAdd); closing it goes back to the same line;
    - tap / Enter / Space = finish the typing line, the next tap = the next line («▸» while more remain); nothing is cut or shrunk (a long line scrolls inside its box);
    - calm / reduced motion = whole line at once. Geometry knobs KIT_TALK (layout px like KIT_STAGE); speed = BAL.kdlg.msWord (§95, law 4). */
-const KIT_TALK={bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,minH:64/* the least a dimmed box keeps when the speaker needs the room (its label + a line) */,pad:10,midMin:340/* iPad: the boxes go BETWEEN the figures when that gap is this wide */,faceK:.24/* face = the top share of a painted figure the boxes keep clear of (one page) */,holdMax:180000/* a held scene never outlives 3 min without its card */,dim:.68/* opacity of the box of the one NOT speaking (still readable) */,fade:200,
+/* KIT_TALK lives in BAL.tbl (law 4, one core G6): the geometry knobs are rulebook numbers; the const is only the alias */
+Object.assign(BAL.tbl,{KIT_TALK:{bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,minH:64/* the least a dimmed box keeps when the speaker needs the room (its label + a line) */,pad:10,midMin:340/* iPad: the boxes go BETWEEN the figures when that gap is this wide */,faceK:.24/* face = the top share of a painted figure the boxes keep clear of (one page) */,holdMax:180000/* a held scene never outlives 3 min without its card */,dim:.68/* opacity of the box of the one NOT speaking (still readable) */,fade:200,
  /* r11 TWO-BOX OLD LAYOUT (owner OD 02/12 ~13:10Z + OD:L2289): the RIGHT person = HALF BODY at the bottom-right — her picture is k × the full-figure height and only
     the top `show` share of it stands above the layer bottom (the layer clips the legs); [one page, two pages] */
- half:{k:[1.18,1.42],show:[.56,.52]},maxW:[9999,760]/* box L widest [one page, two pages] (iPad: a short line never runs the whole stage) */};
+ half:{k:[1.18,1.42],show:[.56,.52]},maxW:[9999,760]/* box L widest [one page, two pages] (iPad: a short line never runs the whole stage) */}});
+const KIT_TALK=BAL.tbl.KIT_TALK;
 function ktalkIp(){try{return kitView().pages===2?1:0}catch(e){return document.documentElement.classList.contains("kv2")?1:0}}
 function ktalkStill(){try{return typeof kitHandStill==="function"?kitHandStill():(typeof kscnCalm==="function"&&kscnCalm())}catch(e){return false}}
 /* the speaker label = THE ONE kit rank + name entry (KIT 48.6 kitRankName → kitNameRank, OD L2429; keeper B-KIT-ROWS-5 15:55Z (5)): who = a person object
