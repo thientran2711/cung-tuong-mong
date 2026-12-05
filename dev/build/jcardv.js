@@ -189,7 +189,7 @@ const CV={
     p=>{const r=cvFx(p,cvB().dem.nhe,"một đêm ngoài phố");const L=cvB().dem.items.filter(k=>itm(k)!==IT_NONE);const k=L.length?pick(L):null;if(k)invAdd(p,{k});return `Một đêm ngoài phố rồi về kịp trước canh năm: ${cvW(r,p)||"lòng nhẹ"}${k?`, mua được ${itm(k).n}`:""}.`},p=>cvDemLose(p,"nhẹ")],
    ["vừa","Đưa một người ra khỏi cung",p=>[["có cung nữ thân cận",p!==S||!!S.maid]],()=>({...cvB().dem.c}),()=>cvB().dem.o["vừa"],
     p=>{const m=p===S&&S.maid;return [`người thân của ${m?"cung nữ "+m.name:"cung nữ"} ra khỏi cung`,cvW(cvSee(p,cvB().dem.vua),p),m?`${m.name} thiện cảm ${balSg(cvSeeN(S,"loy:maid",m.loyal,cvB().dem.vuaLoy,0,100))}`:""].filter(Boolean).join(", ")},p=>`bị bắt ở cổng: ${cvPunSee(p,cvB().dem.sev["vừa"])}`,
-    p=>{const r=cvFx(p,cvB().dem.vua);const m=p===S&&S.maid;const l=m?cvDlt(S,"loy:maid",()=>S.maid.loyal,()=>{S.maid.loyal=cl(S.maid.loyal+cvB().dem.vuaLoy,0,100)}):0;return `Người thân của ${m?"cung nữ "+m.name:"cung nữ"} được đưa ra khỏi cung: ${[cvW(r,p),m?`${m.name} thiện cảm ${balSg(l)}`:""].filter(Boolean).join(", ")||"việc êm"}.`},p=>cvDemLose(p,"vừa")],
+    p=>{const r=cvFx(p,cvB().dem.vua);const m=p===S&&S.maid;const l=m?cvDlt(S,"loy:maid",()=>S.maid.loyal,()=>{S.maid.loyal=cl(S.maid.loyal+cvB().dem.vuaLoy,0,100)}):0;return `Người thân của ${m?"cung nữ "+m.name:"cung nữ"} được đưa ra khỏi cung: ${[cvW(r,p),m?`${m.name} thiện cảm ${affTxt(l)}`:""].filter(Boolean).join(", ")||"việc êm"}.`},p=>cvDemLose(p,"vừa")],
    ["nặng","Trốn hẳn khỏi cung",null,()=>({...cvB().dem.c}),()=>cvB().dem.o["nặng"],()=>"ra khỏi cung, sống đời thường dân (kết thúc kiếp này)",()=>"bị bắt: ban chết, hay được tha chết mà giáng vị, cấm túc hoặc đày lãnh cung; nhà bị liên lụy",
     p=>{if(p===S){const g=cvGate();return cvFlee(g&&g.name)}return cvNpcFled(p)},
     p=>{if(p===S){rtCaughtEsc("theo");return ""}return cvNpcCaught(p)},
@@ -219,7 +219,7 @@ const CV={
   T:[["vừa","Bày đại yến",null,()=>({...cvB().yen.c}),()=>cvB().yen.o,p=>{const d=cvW(cvSee(p,{danh:BAL.eff.j71.danhGo_2,sung:BAL.eff.j71.sungGo}),p);const G=cvYenG(p).map(v=>`${cvNm(v)} ${(()=>{const [a,b]=spRg(()=>affPreview(v,cvR(p),BAL.eff.j71.go_5));return spShift(balSg,cvSeeN(v,"rel:"+cvK(p),0,a,-100,100),a,b)})()}`);
     return [d,G.length?`khách quý thiện cảm: ${G.join(", ")}`:""].filter(Boolean).join(", ")||"yến đã bày"},p=>`món hỏng, khách chê: ${cvLn([[p,cvSee(p,{danh:BAL.eff.j71.danhGo_3})]])||"mất mặt"}`,
    p=>{const d=cvFx(p,{danh:BAL.eff.j71.danhGo_2,sung:BAL.eff.j71.sungGo});const GV=cvYenG(p);const G=GV.map(v=>[v,cvDlt(v,"rel:"+cvK(p),()=>aff(v,p),()=>relAdd(p,v,BAL.eff.j71.go_5))]);
-    return `Đại yến của ${cvNm(p)} được khen, Hoàng thượng ghé qua: ${cvW(d,p)||"vui vẻ"}${G.length?`; khách quý thiện cảm: ${G.map(([v,n])=>`${v===S?"ngươi":v.name} ${balSg(n)}`).join(", ")}`:""}.`},
+    return `Đại yến của ${cvNm(p)} được khen, Hoàng thượng ghé qua: ${cvW(d,p)||"vui vẻ"}${G.length?`; khách quý thiện cảm: ${G.map(([v,n])=>`${v===S?"ngươi":v.name} ${affTxt(n)}`).join(", ")}`:""}.`},
    p=>{const d=cvFx(p,{danh:BAL.eff.j71.danhGo_3});return `Đại yến trục trặc, món ăn hỏng: ${cvLn([[p,d]])||cvNm(p)+" mất mặt"}.`}]],npc:()=>0},
 };
 /* the guests of a feast (BAL.cva.yen.guests): the first living consorts; an NPC's feast has her among the guests (law 1) */
@@ -271,7 +271,7 @@ function cvAdW(p,x){const d=cvW(cvSee(p,{duc:cvB().ad.duc}),p);if(!x)return d||"
  return [`${cvNm(x)} rời lãnh cung, nợ ${cvNm(p)} một ân tình`,d].filter(Boolean).join(", ")}
 function cvAdWin(p,x){const dd=cvFx(p,{duc:cvB().ad.duc});const D=cvW(dd,p);
  if(x.k==="sv"){const s=x.o;s.out=0;const l=cvDlt(S,"loy:"+s.sid,()=>s.loyal,()=>{s.loyal=cl((s.loyal||0)+cvB().ad.loy,0,100)});if(!S.staff.includes(s))S.staff.push(s);S.cvTgk=(S.cvTgk||[]).filter(z=>z!==s);try{q72DebtAdd(q72A("sv",s.sid),1)}catch(e){}
-  return `Nhân ngày đại lễ, ${s.name} được tha khỏi Tân Giả khố, về hầu ngươi: thiện cảm ${balSg(l)}, nợ ngươi một ân tình${D?`; ${D}`:""}.`}
+  return `Nhân ngày đại lễ, ${s.name} được tha khỏi Tân Giả khố, về hầu ngươi: thiện cảm ${affTxt(l)}, nợ ngươi một ân tình${D?`; ${D}`:""}.`}
  if(x.k==="fam"){const pw=cvDlt(S,"pow:"+x.c,()=>tdHead(x.c).pow,()=>tdPowAdd(x.c,cvB().ad.pow));S.cvFam.done=1;try{tdNews(`Nhân đại lễ, ${x.name} được phục chức.`)}catch(e){}return `Nhân ngày đại lễ, phụ thân ${x.name} được phục chức: nhà ${x.c} thế lực ${balSg(pw)}${D?`; ${D}`:""}.`}
  const v=x.o;coldFree(v);if(p===S)try{q72DebtAdd(q72A("rv",v.id),1)}catch(e){}
  const foe=p!==S&&!S.dead&&hostility(v,S)>=cvB().npcHate;return `Nhân ngày đại lễ, ${cvNm(p)} xin tha cho ${v.name}: ${v.name} rời lãnh cung${p===S?", nợ ngươi một ân tình":""}${foe?` (${v.name} vốn thù ngươi)`:""}${D?`; ${cvNm(p)} ${D}`:""}.`}

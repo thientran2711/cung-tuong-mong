@@ -81,7 +81,7 @@ function m3(base, a, b, inP, key, pth) {
     if (isObj(base) && "gen" in a && a.gen !== base.gen && b.gen === base.gen) return a;
     /* RV-19 ticket: she already sees the successor (gen relayed live, = host's): her acts on HIM land — merged from an empty base (a new man), so the
        old man's rows never come back and the host's own numbers win a clash */
-    if (isObj(base) && "gen" in a && a.gen !== base.gen && b.gen === a.gen) return m3({ gen: a.gen }, a, b, inP, key);
+    if (isObj(base) && "gen" in a && a.gen !== base.gen && b.gen === a.gen) return m3({ gen: a.gen }, a, b, inP, key, pth);   // RV-E2-88 nit: keep the path
     const bs = isObj(base) ? base : {}; const out = {};
     const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
     for (const k of keys) {

@@ -283,25 +283,25 @@ function shelfCause(a,t,kind){if(!a||!t||a===t||t.alive===false||t.out)return nu
 window.shelfCause=shelfCause;
 function shelfStrip(t){const z=shelfOf(t);const L=Object.keys(z.g).filter(s=>z.g[s]).sort((x,y)=>shelfPiece(z.g[y])-shelfPiece(z.g[x]));return L.length?shelfTake(t,L[0]):""}
 function shelfInq(a,t){for(const o of liveRivals(true))if(o!==a&&o!==t&&o.alive&&!o.out)shelfLook(o,t,"tra xét",true)}/* the inquiry makes the room known */
-function shelfFalse(a,t,what){const B=BAL.shelf.acc,A0=NMc(a),T0=NM(t);ap(a,{danh:B.falseDanhA});ap(t,{danh:B.falseDanhT});relAdd(a,t,B.falseRel);
- return `${A0} tố ${T0} ${what}; <span class="${a===S?"r":"g"}">tra xét ra không có chuyện đó</span>, ${a===S?"ngươi":a.name} bị quở vì tố bừa. ${lwOf(a,`Danh ${B.falseDanhA}`)}, ${T0} ${lwOf(t,`Danh +${B.falseDanhT}`)}. `}
+function shelfFalse(a,t,what){const B=BAL.shelf.acc,A0=NMc(a),T0=NM(t);const fa=spGot({danh:B.falseDanhA},null,a).danh,ft=spGot({danh:B.falseDanhT},null,t).danh;relAdd(a,t,B.falseRel);
+ return `${A0} tố ${T0} ${what}; <span class="${a===S?"r":"g"}">tra xét ra không có chuyện đó</span>, ${a===S?"ngươi":a.name} bị quở vì tố bừa. ${lwOf(a,`Danh ${affTxt(fa)}`)}, ${T0} ${lwOf(t,`Danh ${affTxt(ft)}`)}. `}
 function shelfAccuse(a,t){const B=BAL.shelf.acc;const x=shelfLux(t);let judge="";try{judge=judgeName(t)}catch(e){judge="Hoàng hậu"}const A0=NMc(a),T0=NM(t);shelfInq(a,t);
  if(x.sc<=x.bud)return shelfFalse(a,t,"bày biện xa xỉ");
  const w=SHELF_LV[x.lv].toLowerCase();
- if(!roll(oVP(a))){ap(a,{danh:B.waveDanhA});relAdd(a,t,B.rel);return `${A0} tố ${T0} bày biện xa xỉ (phòng ${w}), ${judge} bỏ qua, chỉ dặn lần sau giữ ý. ${a===S?"Danh "+B.waveDanhA+". ":""}`}
- relAdd(a,t,B.rel);ap(a,{danh:B.danhA});const off=shelfStrip(t);ap(t,{duc:B.ducT,danh:B.danhT});try{t.luxRep=Math.min(BAL.lux.repMax,(t.luxRep||0)+B.repT)}catch(e){}
- return lwOf(t,`${A0} tố ${T0} bày biện xa xỉ (phòng ${w}): <span class="${t===S?"r":"g"}">thành</span>. ${off?off+" phải cất vào rương. ":""}${NMc(t)} Đức ${B.ducT}, Danh ${B.danhT}. `)}
+ if(!roll(oVP(a))){const wa=spGot({danh:B.waveDanhA},null,a).danh;relAdd(a,t,B.rel);return `${A0} tố ${T0} bày biện xa xỉ (phòng ${w}), ${judge} bỏ qua, chỉ dặn lần sau giữ ý. ${a===S?"Danh "+affTxt(wa)+". ":""}`}
+ relAdd(a,t,B.rel);ap(a,{danh:B.danhA});const off=shelfStrip(t);const gx=spGot({duc:B.ducT,danh:B.danhT},null,t);try{t.luxRep=Math.min(BAL.lux.repMax,(t.luxRep||0)+B.repT)}catch(e){}
+ return lwOf(t,`${A0} tố ${T0} bày biện xa xỉ (phòng ${w}): <span class="${t===S?"r":"g"}">thành</span>. ${off?off+" phải cất vào rương. ":""}${NMc(t)} Đức ${affTxt(gx.duc)}, Danh ${affTxt(gx.danh)}. `)}
 window.shelfAccuse=shelfAccuse;
 /* any piece may stand (owner OD 17/11 ~19:50Z); a proven vượt phẩm finding is judged: a ngự ban piece only goes back to the chest (Danh vpDanhT),
    any other over-rank piece is confiscated (jil "conf", Nội vụ phủ store) and she is punished like a worn vượt phẩm (j8 vpAccuse: punish + BAL.eff.j8.danhVpAccuse) */
 function shelfVpAccuse(a,t){const B=BAL.shelf.acc;let judge="";try{judge=judgeName(t)}catch(e){judge="Hoàng hậu"}const A0=NMc(a),T0=NM(t);shelfInq(a,t);
  const z=shelfOf(t),G=Object.keys(z.g).filter(g=>shelfOver(t,z.g[g]));if(!G.length)return shelfFalse(a,t,"bày đồ vượt phẩm");
  const ngu=G.filter(g=>z.g[g].from==="emp"),own=G.filter(g=>z.g[g].from!=="emp");
- if(!roll(oVP(a))){ap(a,{danh:B.waveDanhA});relAdd(a,t,B.rel);return `${A0} tố ${T0} bày đồ vượt phẩm, ${judge} bỏ qua${own.length?"":", vì là đồ ngự ban"}. ${a===S?"Danh "+B.waveDanhA+". ":""}`}
- relAdd(a,t,B.rel);ap(a,{danh:B.danhA});const back=ngu.map(g=>shelfTake(t,g)).filter(Boolean);let gone=[];
+ if(!roll(oVP(a))){const wa=spGot({danh:B.waveDanhA},null,a).danh;relAdd(a,t,B.rel);return `${A0} tố ${T0} bày đồ vượt phẩm, ${judge} bỏ qua${own.length?"":", vì là đồ ngự ban"}. ${a===S?"Danh "+affTxt(wa)+". ":""}`}
+ relAdd(a,t,B.rel);ap(a,{danh:B.danhA});const back=ngu.map(g=>shelfTake(t,g)).filter(Boolean);let gone=[],vd=0;
  if(own.length){const E=own.map(g=>z.g[g]);gone=E.map(shelfNm);for(const g of own)shelfTake(t,g);try{ilFilter(t,e=>!E.includes(e),"conf")}catch(x){t.inv=(t.inv||[]).filter(e=>!E.includes(e))}
-  try{punPlus(t,{danh:BAL.eff.j8.danhVpAccuse},()=>punish(t,"vượt phẩm",B.vpConf))}catch(x){}}else ap(t,{danh:B.vpDanhT});
- return lwOf(t,`${A0} tố ${T0} bày đồ vượt phẩm: <span class="${t===S?"r":"g"}">thành</span>. ${back.length?`${judge} dạy đồ ngự ban quá phẩm thì cất giữ, không bày ra: ${back.join(", ")} phải cất vào rương. `:""}${gone.length?`${gone.join(", ")} bị tịch thu. `:""}${NMc(t)} Danh ${own.length?balSg(BAL.eff.j8.danhVpAccuse):B.vpDanhT}. `)}
+  try{punPlus(t,{danh:BAL.eff.j8.danhVpAccuse},()=>punish(t,"vượt phẩm",B.vpConf))}catch(x){}}else vd=spGot({danh:B.vpDanhT},null,t).danh;
+ return lwOf(t,`${A0} tố ${T0} bày đồ vượt phẩm: <span class="${t===S?"r":"g"}">thành</span>. ${back.length?`${judge} dạy đồ ngự ban quá phẩm thì cất giữ, không bày ra: ${back.join(", ")} phải cất vào rương. `:""}${gone.length?`${gone.join(", ")} bị tịch thu. `:""}${NMc(t)} Danh ${own.length?balSg(BAL.eff.j8.danhVpAccuse):affTxt(vd)}. `)}
 window.shelfVpAccuse=shelfVpAccuse;
 /* hook the two acts (load order free: jdress may be assembled before OR after this file, and its A("xx") replaces ACT.xx) — run now, after every module, and before each week */
 function shelfHook1(id,name,why,run){const X=typeof ACT==="object"?ACT[id]:null;if(X&&X.__sh)return;
@@ -326,8 +326,8 @@ npwReg("g3acc",{who:c=>[c.a],why:(a,c)=>{const B=BAL.shelf.acc;const L=c.T.filte
 /* Thái hậu: her own taste decides; she hears of a room through the palace talk (someone saw it or heard of it) — even ngự ban can be "quá xa xỉ" to her (owner OD 17/11 ~19:50Z) */
 function shelfThRebuke(){if(!S||S.thDead)return;const B=BAL.shelf.th;const P=[S].concat(liveRivals(true)).filter(p=>p&&p.alive!==false&&!p.out);
  for(const t of P){if(shelfLvFor("th",t)<2)continue;/* G3: someone who saw the room carries it to her (a grudge against the owner, npcTell); nobody → she never hears */const tl=npcTell(t,{from:P.filter(o=>o!==t&&o!==S&&shelfSeen(o,t)),to:S.thO||{}});if(!tl||!roll(B.o))continue;
-  const ngu=shelfList(t).some(e=>e.from==="emp");ap(t,{th:B.thAff,danh:B.danh});/* the one stat path (Thái hậu favour runs −100…100) */try{if(typeof emoSet==="function")emoSet(t,"buon",B.mood,"bị Thái hậu quở vì phòng ốc xa xỉ")}catch(e){}
-  const h=`Thái hậu nghe ${npwNm(tl.who)} nói phòng ${t===S?"ngươi":t.name} bày biện quá xa xỉ${ngu?", đồ ngự ban cũng không nên phô ra như thế":""}, cho gọi đến quở trách. Thái hậu thiện cảm ${B.thAff}, Danh ${B.danh}.`;
+  const ngu=shelfList(t).some(e=>e.from==="emp");const gr=spGot({th:B.thAff,danh:B.danh},null,t);/* the one stat path (Thái hậu favour runs −100…100) */try{if(typeof emoSet==="function")emoSet(t,"buon",B.mood,"bị Thái hậu quở vì phòng ốc xa xỉ")}catch(e){}
+  const h=`Thái hậu nghe ${npwNm(tl.who)} nói phòng ${t===S?"ngươi":t.name} bày biện quá xa xỉ${ngu?", đồ ngự ban cũng không nên phô ra như thế":""}, cho gọi đến quở trách. Thái hậu thiện cảm ${affTxt(gr.th)}, Danh ${affTxt(gr.danh)}.`;
   if(t===S){if(!(typeof tsbBot==="function"&&tsbBot()))Q.push({t:"Thái hậu quở",who:typeof pTH==="function"?pTH():null,h:`<p>${h}</p>`})}else try{newsAdd(t,"xx",h,false)}catch(e){}}}
 /* ---------- the week: plants (decay, servants' care, withered, dead pot), NPC arrange, mood, rumours; the month: reputation, NPC charges ---------- */
 function shelfSrvQ(s){const P=BAL.shelf.plant;if(!s)return 0;let q=P.srvBase+(s.loyal||0)*P.srvLoyK;const T=[].concat(s.traits||[],typeof s.tr==="string"?[s.tr]:[]);for(const t of T)q+=P.srvTr[t]||0;return cl(q,0,P.srvMax)}

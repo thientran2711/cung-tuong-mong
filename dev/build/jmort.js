@@ -137,7 +137,7 @@ function monthMort(){if(!S||!M.on||S.dead)return "";initAll();let ev="";const K=
  return ev}
 /* the Thái hậu is gone: lục cung passes to the Hoàng hậu; her backing (or her disfavour) ends */
 function thShift(){let ev="Quốc tang ba tháng. ";const q=typeof queenP==="function"?queenP():null;
- if(q&&q!==S){ap(q,{danh:M.thDanh});ev+=`Hoàng hậu ${q.name} một mình nắm quyền lục cung. `}else if(S.rank>=7){apply({danh:M.thDanh});ev+=`Ngươi một mình nắm quyền lục cung. Danh +${M.thDanh}. `}
+ if(q&&q!==S){ap(q,{danh:M.thDanh});ev+=`Hoàng hậu ${q.name} một mình nắm quyền lục cung. `}else if(S.rank>=7){const gRm35=spGot({danh:M.thDanh});ev+=`Ngươi một mình nắm quyền lục cung. Danh ${affTxt(gRm35.danh)}. `}
  if(S.emp)S.emp.mood=2;return ev}
 window.mortMonth=monthMort;
 /* D8 poison road (jpq): one way to remove a person, the same as a lifespan death */
@@ -156,7 +156,7 @@ window.mortKill=function(p,why){return kill(p,why,kidSet())};
 /* treatment of the omen illness: switch 3 (care) — 0: the lifespan holds, thuốc chỉ đỡ đau; 1: a cure adds careAdd years once per careMax */
 (function(){const t0=treat;treat=function(p,way){const i=p&&p.ill;if(!M.on||!(i&&i.mort))return t0.apply(this,arguments);
  if(!M.life.care||(p.thoX||0)>=M.life.careMax){ap(p,{suc:M.life.cureSuc});return "Thái y lắc đầu: tuổi trời đã định, thang thuốc chỉ giúp bớt đau. "}
- if(roll(way==="ty"?M.life.cureTy:M.life.cureOther)){const add=Math.min(M.life.careAdd,M.life.careMax-(p.thoX||0));p.thoX=(p.thoX||0)+add;p.tho+=add;p.ill=null;return `${NMc(p)} qua cơn nguy, sức khỏe hồi lại. `}ap(p,{suc:M.life.cureSuc});/* ILL-ROOT (law 3): a missed treatment still eases the pain */return lwOf(p,`Chưa qua cơn nguy, nhưng thang thuốc giúp bớt đau (Sức +${M.life.cureSuc}). `)}})();
+ if(roll(way==="ty"?M.life.cureTy:M.life.cureOther)){const add=Math.min(M.life.careAdd,M.life.careMax-(p.thoX||0));p.thoX=(p.thoX||0)+add;p.tho+=add;p.ill=null;return `${NMc(p)} qua cơn nguy, sức khỏe hồi lại. `}const gCu=spGot({suc:M.life.cureSuc},null,p);/* ILL-ROOT (law 3): a missed treatment still eases the pain */return lwOf(p,`Chưa qua cơn nguy, nhưng thang thuốc giúp bớt đau (Sức ${affTxt(gCu.suc)}). `)}})();
 /* switch 3, care=1 (owner 16/11: care lengthens life only a little, HARD CEILING careMax years in all; số trời decides the rest; care counts
    only while kept up, and it lowers illness risk a bit). careN(p) = sources kept up now: Sức ≥ careSuc, a thái y of her own (doctor), Y thuật ≥ 2.
    Each new year: each source gives careP % for +1 year (total never above careMax); a year with no source and Sức < careLapse takes one
@@ -181,22 +181,22 @@ function birthEvent(t,h){if(typeof Q==="object"&&Q)Q.push({t,kind:"news",h})}
 (function(){const b0=birthP;birthP=function(p,fake){if(!M.on||fake||!p)return b0.apply(this,arguments);const me=p===S,B=M.birth;
  const r=birthRisk(p);const br0=birthRisk;let res;
  /* stillbirth */
- if(roll(B.stillP+Math.max(0,(p.age||20)-35)*B.stillAge)){ap(p,{suc:-B.stillSuc});p.stillN=(p.stillN||0)+1;if(me)S.mortGrief=M.griefMo;p.lastBirth=S.turn;
-  return me?`<span class="r">Ngươi trở dạ suốt một đêm, đứa bé sinh ra đã không còn hơi thở (thai chết lưu).</span> Sức -${B.stillSuc}. `:`<span class="r">${p.name} lâm bồn, thai chết lưu.</span> `}
+ if(roll(B.stillP+Math.max(0,(p.age||20)-35)*B.stillAge)){const gSt=spGot({suc:-B.stillSuc},null,p).suc;/* RV-MAIN-1 F1 */p.stillN=(p.stillN||0)+1;if(me)S.mortGrief=M.griefMo;p.lastBirth=S.turn;
+  return me?`<span class="r">Ngươi trở dạ suốt một đêm, đứa bé sinh ra đã không còn hơi thở (thai chết lưu).</span> Sức ${affTxt(gSt)}. `:`<span class="r">${p.name} lâm bồn, thai chết lưu.</span> `}
  if(!roll(r*B.hardX)){birthRisk=()=>0;try{return b0.apply(this,arguments)}finally{birthRisk=br0}}
  p.hardN=(p.hardN||0)+1;
  if(roll(B.choiceP)){const guess=roll(B.emp.boyGuess);const o=keepMomOdds(p,guess);const mom=roll(o);
   const who=me?"ngươi":p.name;const head=`Bà đỡ quỳ ngoài điện: ${who} khó sinh, chỉ giữ được một. ${guess?"Thái y đoán là hoàng tử. ":""}Hoàng thượng lặng đi hồi lâu rồi phán: `;
-  if(mom){ap(p,{suc:-B.hardSuc});p.lastBirth=S.turn;if(roll(B.barrenP))p.barren=1;p.choiceN=(p.choiceN||0)+1;
-   const t=head+"“Giữ mẹ.” Đứa bé không giữ được."+(p.barren?" Thái y nói từ nay khó lòng có thai lại.":"");if(me){S.mortGrief=M.griefMo;birthEvent("Giữ mẹ hay giữ con",`<p>${t}</p><p class="past">Sức -${B.hardSuc}</p>`)}
+  if(mom){const gHm=spGot({suc:-B.hardSuc},null,p).suc;/* RV-MAIN-1 F1 */p.lastBirth=S.turn;if(roll(B.barrenP))p.barren=1;p.choiceN=(p.choiceN||0)+1;
+   const t=head+"“Giữ mẹ.” Đứa bé không giữ được."+(p.barren?" Thái y nói từ nay khó lòng có thai lại.":"");if(me){S.mortGrief=M.griefMo;birthEvent("Giữ mẹ hay giữ con",`<p>${t}</p><p class="past">Sức ${affTxt(gHm)}</p>`)}
    return `<span class="r">${t}</span> `}
   /* giữ con: the child is born, the mother dies */
   p.choiceN=(p.choiceN||0)+1;birthRisk=()=>0;try{res=b0.apply(this,arguments)}finally{birthRisk=br0}
   const t=head+"“Giữ con.”";if(me){die(`${t} Ngươi gắng sinh hạ hài nhi rồi nhắm mắt`);return ""}
   p.alive=false;dieMk(p,"birth");if(p.queen)p.queen=false;return res+`<span class="r">${t} ${p.name} sinh hạ hài nhi rồi qua đời.</span> `}
  if(roll(B.hardDie)){if(me){die("Khó sinh, băng huyết mà chết");return ""}p.alive=false;dieMk(p,"birth");if(p.queen)p.queen=false;return `<span class="r">${p.name} khó sinh, băng huyết mà chết.</span> `}
- birthRisk=()=>0;try{res=b0.apply(this,arguments)}finally{birthRisk=br0}ap(p,{suc:-B.hardSuc});if(roll(B.barrenP))p.barren=1;
- return res+(me?`<span class="r">Ngươi khó sinh, vượt cạn suốt hai ngày mới qua khỏi.</span> Sức -${B.hardSuc}. ${p.barren?"Thái y nói từ nay khó lòng có thai lại. ":""}`:`${p.name} khó sinh nhưng qua khỏi. `)}})();
+ birthRisk=()=>0;try{res=b0.apply(this,arguments)}finally{birthRisk=br0}const gHd=spGot({suc:-B.hardSuc},null,p).suc;/* RV-MAIN-1 F1 */if(roll(B.barrenP))p.barren=1;
+ return res+(me?`<span class="r">Ngươi khó sinh, vượt cạn suốt hai ngày mới qua khỏi.</span> Sức ${affTxt(gHd)}. ${p.barren?"Thái y nói từ nay khó lòng có thai lại. ":""}`:`${p.name} khó sinh nhưng qua khỏi. `)}})();
 /* a woman the Thái y says can never conceive again */
 (function(){const c0=conceiveCh;conceiveCh=function(p){if(M.on&&(p||S).barren)return 0;return c0.apply(this,arguments)}})();
 /* newborn death in the first month (part of the child curve) */

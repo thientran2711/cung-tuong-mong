@@ -121,14 +121,14 @@ function promoCost(p,src){const B=BAL.psk,me=p===S;let t="";try{
   let n=0;const MO=[];/* PVQUY-POST-2: one row per person, the real change */for(const v of liveRivals(true))if(v!==p&&v!==q&&!v.out&&typeof sonsOf==="function"&&sonsOf(v).length){MO.push(`${v.name} oán ngươi ${affTxt(oanGot(v,p,()=>oanAdd(v,p,B.son1.momOan)))}`);n++}
   if(p!==S&&S!==q&&!S.out&&typeof sonsOf==="function"&&sonsOf(S).length)oanAdd(S,p,B.son1.momOan);
   if(me)t=`Hoàng hậu${n?` và ${n} vị có hoàng tử`:""} thấy ngươi thành mối lo (oán ngươi ${affTxt(dQ)}${n?`, ${MO.join(", ")}`:""}). `}
- else if(src==="emp"){if(me)apply({th:-B.emp.th});let n=0;
+ else if(src==="emp"){const gEx=me?spGot({th:-B.emp.th}):null;let n=0;
   const dE=[];/* PVQUY-POST-3 (law 4): a result line prints the real oán each one took (oanGot), never the pvOanAny preview */for(const v of liveRivals(true)){const s=typeof rgSideOf==="function"?rgSideOf(v):null;if(s&&s!=="emp"){dE.push(oanGot(v,p,()=>oanAdd(v,p,B.emp.oan)));n++}}
   const eLo=dE.length?Math.min(...dE):0,eHi=dE.length?Math.max(...dE):0;
-  if(me)t=`Thái hậu lạnh nhạt (Thái hậu quý ngươi −${B.emp.th}); ${n?`${n} phi tần phe thua`:"phe thua"} để bụng ngươi${n?` (oán ${rgSay(eLo,eHi)})`:""}. `}
+  if(me)t=`Thái hậu lạnh nhạt (Thái hậu quý ngươi ${affTxt(gEx.th)}); ${n?`${n} phi tần phe thua`:"phe thua"} để bụng ngươi${n?` (oán ${rgSay(eLo,eHi)})`:""}. `}
  else if(src==="th"){if(me){apply({sung:-B.th.sung});S.psErr={n:B.th.errN,at:wk()+B.th.errAt};
   t=`Bệ hạ coi ngươi là người của Thái hậu (${sgStat(-B.th.sung)}); Thái hậu sẽ còn sai ngươi làm việc (${B.th.errN} việc nhờ). `}}
- else if(src==="quyen"){if(me){apply({danh:-B.quyen.danh});S.psStrike={at:S.turn+B.quyen.after,p:B.quyen.p,n:0};
-  t=`Thiên hạ chê ngươi dựa thế nhà quyền thần (Danh −${B.quyen.danh}); bệ hạ lớn lên rồi, e có ngày tính sổ. `}}
+ else if(src==="quyen"){if(me){const gQ=spGot({danh:-B.quyen.danh});S.psStrike={at:S.turn+B.quyen.after,p:B.quyen.p,n:0};
+  t=`Thiên hạ chê ngươi dựa thế nhà quyền thần (Danh ${affTxt(gQ.danh)}); bệ hạ lớn lên rồi, e có ngày tính sổ. `}}
  }catch(e){console.error("promoCost",e)}return t}
 /* full seat (owner 07:20Z, replaces «Ân chỉ chờ phong»): a LARGE one-off compensation instead of the rank — big silver, rare gifts (Hoàng
    thượng's bestow), an honorific name character (phong hiệu, no rank change; silver instead if she already has one), an office / favour for her
@@ -152,7 +152,7 @@ function promoMonth(){let ev="";try{const B=BAL.psk;
   const Lp=L.slice();while(Lp.length&&!x){const T=npwPick(Lp,need);if(!T)break;Lp.splice(Lp.indexOf(T),1);try{x=A&&q72Make(T,A)}catch(e){x=null}}
   if(x){q72Offer(x,"");E.n--;E.at=wk()+B.th.errGap;if(E.n<=0)S.psErr=null}}
  const k=S.psStrike;if(k&&!S.dead&&S.turn>=k.at&&!S.empDead){if(k.n>=B.quyen.max){S.psStrike=null}else if(npcWhy("psStrike",{p:S},()=>roll(k.p))){/* npc-purpose G2: the grown Emperor strikes only when his favour for her is low enough to remember */k.n++;S.psStrike=null;
-  apply({sung:-B.quyen.hitSung,danh:-B.quyen.hitDanh});log(`<span class="r">Bệ hạ đã lớn, nhớ chuyện cũ nhà quyền thần tiến cử ngươi</span>: ${sgStat(-B.quyen.hitSung)}, Danh −${B.quyen.hitDanh}.`)}}
+  const gQ2=spGot({sung:-B.quyen.hitSung,danh:-B.quyen.hitDanh});log(`<span class="r">Bệ hạ đã lớn, nhớ chuyện cũ nhà quyền thần tiến cử ngươi</span>: ${sgStat(-B.quyen.hitSung)}, Danh ${affTxt(gQ2.danh)}.`)}}
  }catch(e){console.error("promoMonth",e)}return ev}
 (function(){if(typeof rivalsMonth!=="function")return;const r0=rivalsMonth;rivalsMonth=function(){const a=promoMonth();return a+(r0.apply(this,arguments)||"")}})();
 function exGrace(p,sex){const e=exS(p);e.grace=e.to;e.gw=sex==="f"?"f":"m";e.cd=0;e.lapse=0;const me=p===S;const why=exGw(e);
@@ -227,7 +227,7 @@ function exAskCdW(ex,e){const n=ex===2?exSrvCdN(e.to):exCd(e.to);return pbWkIn(n
 /* a window never sat waits BAL.ex.cdLapse months (a fail keeps exCd); under the kỳ rule it waits to the next kỳ like a fail (pbCdKy), so the date it prints is true */
 function exCdLapse(to){const n=BAL.ex.cdLapse;if(n==null)return exCd(to);let k=0;try{if(typeof pbCdKy==="function")k=pbCdKy()||0}catch(e){}return Math.max(n,k)/* the kỳ rule: never a date before the next kỳ */}
 (function(){const d0=deal;deal=function(){const r=d0.apply(this,arguments);try{if(exOn()&&!S.out&&!exSrv(S)&&S.ex&&S.ex.w1!=null&&!S.ex.pass)exAdd()}catch(e){}return r}})();
-(function(){const r0=runOpt;runOpt=function(a){if(a&&a.exam){if(!canPay(a))return null;if(a.c)apply(a.c);log(`${a.exLbl||`Dự khảo hạch tấn phong ${exRk(exS(S).to)}.`} ${fmt(a.c)||""}`);try{a.go()}catch(e){console.error(e)}return true}return r0.apply(this,arguments)}})();
+(function(){const r0=runOpt;runOpt=function(a){if(a&&a.exam){if(!canPay(a))return null;const r6k=SPMK.filter(k=>(a.c)&&(a.c)[k]),r6b=r6k.map(k=>+S[k]||0);if(a.c)apply(a.c);const r6t=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((a.c)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ");log(`${a.exLbl||`Dự khảo hạch tấn phong ${exRk(exS(S).to)}.`} ${r6t||""}`);try{a.go()}catch(e){console.error(e)}return true}return r0.apply(this,arguments)}})();
 (function(){const c0=cardH;cardH=function(a){let h=c0.apply(this,arguments);try{if(a&&a.exam)h=h.split("không mất gì").join(`trượt: chờ ${pbWkIn(a.cdN||exCd(exS(S).to))} tuần mới được thi lại`).replace(/<button\b/,'<button data-kexam="1"')}catch(e){}return h}})();
 /* its category word on the picture frame: an exam of etiquette and duties is «Lễ nghi», not the default «Giao thiệp» (same pattern as j79 sung-ai) */
 try{KIT_ACT_CATS.unshift(["le-nghi",/khảo hạch tấn phong|khảo hạch nội vụ phủ/i])}catch(e){}

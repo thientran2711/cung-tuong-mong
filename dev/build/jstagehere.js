@@ -131,13 +131,13 @@ function stayPen(k,G){try{if(!S||S.dead||S.out||S.confined||!k||k==="home"||S.pl
   if(typeof kitNotice==="function")kitNotice({id:"closeout:"+bk+"|"+k,kind:"close",line:"Cung nhân tiễn ta về tẩm cung",text:`${n} đã hết giờ tiếp${w}; ${G.nf?"ta chưa được báo trước":"ta không còn khắc để tự về"}, cung nhân tiễn ta về tẩm cung. Không phải lỗi của ta: không ai bắt tội.`,pic});
   try{render()}catch(e){}return}
  if(roll(accSneakO(k))){log(`Ở lại ${n} sau giờ đóng cửa: không ai hay.`);return}
- apply({danh:-BAL.sneak.danh});log(`<span class="r">Ở lại ${n} sau giờ đóng cửa, bị bắt gặp: Danh -${BAL.sneak.danh}.</span>`);const cut0=S.cutPay||0,c0=S.confined||0;
+ const gOv=spGot({danh:-BAL.sneak.danh});log(`<span class="r">Ở lại ${n} sau giờ đóng cửa, bị bắt gặp: Danh ${affTxt(gOv.danh)}.</span>`);const cut0=S.cutPay||0,c0=S.confined||0;
  /* NEVER cấm túc for overstaying: a weight that would confine falls back to NHẸ */
  let sv=PC().sev;try{if(typeof punishMonths==="function"&&punishMonths(sv)>0)sv=0}catch(e){sv=0}
  window.__punQuiet=1;try{/* already warned (the place plaque «chỉ được ở đến …», OD 25/11 ~23:33Z): passes the jaccw gate */(typeof awOk==="function"?awOk:f=>f())(()=>punish(S,`ở lại ${n} sau giờ đóng cửa`,sv))}finally{window.__punQuiet=0}
  if((S.confined||0)>c0){console.error("place-close: overstay confined",sv);S.confined=c0}
  if(typeof plHome==="function")plHome("")/* the kit notice below says it: no second line notice */;
- if(typeof kitNotice==="function")kitNotice({id:"closepen:"+bk+"|"+k,kind:"close",line:`Quá giờ ở ${n}: Danh -${BAL.sneak.danh}`,text:`Ta bị bắt gặp nán lại ${n} sau giờ đóng cửa${w}, phải về tẩm cung. Danh -${BAL.sneak.danh}, ${(S.cutPay||0)>cut0?`khất bổng ${S.cutPay} tháng`:"bị cảnh cáo"}. Lỗi nhẹ: không bị cấm túc.`,pic});
+ if(typeof kitNotice==="function")kitNotice({id:"closepen:"+bk+"|"+k,kind:"close",line:`Quá giờ ở ${n}: Danh ${affTxt(gOv.danh)}`,text:`Ta bị bắt gặp nán lại ${n} sau giờ đóng cửa${w}, phải về tẩm cung. Danh ${affTxt(gOv.danh)}, ${(S.cutPay||0)>cut0?`khất bổng ${S.cutPay} tháng`:"bị cảnh cáo"}. Lỗi nhẹ: không bị cấm túc.`,pic});
  try{render()}catch(e){}}catch(e){console.error("stayPen",e)}}
 window.stayPen=stayPen;
 /* kept name for older callers / tests: the turn now opens the grace (no roll at the turn) */

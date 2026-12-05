@@ -50,8 +50,8 @@ function accBtns(k,st){const L=[];
 /* acts */
 function accSneak(k){if(!S||S.dead||Q.length||S.out||S.confined)return;const tc=travel(S.place,k);if(!can(tc+BAL.btn.accSneak.k))return;const nm=accName(k);const o=accSneakO(k);spend(BAL.btn.accSneak.k);
  if(roll(o)){accGrant(S,k);log(`Lẻn vào ${nm} trót lọt.`);window.__accSilent=0;goTo(k);if(S.place!==k)render();return}
- spend(tc);apply({danh:-BAL.sneak.danh});log(`<span class="r">Lẻn vào ${nm}, bị thị vệ bắt được: Danh -${BAL.sneak.danh}.</span>`);punish(S,`tự tiện lẻn vào ${nm}`,1);
- Q.push({t:"Bị bắt",h:`<p>Thị vệ ${nm} bắt được ngươi ở cửa hông. Chuyện truyền khắp lục cung.</p><p class="r">Danh -${BAL.sneak.danh} ·${S.confined?`cấm túc ${S.confined} tháng`:"bị phạt"}</p>`});showModal();render()}
+ spend(tc);const gSk=spGot({danh:-BAL.sneak.danh});log(`<span class="r">Lẻn vào ${nm}, bị thị vệ bắt được: Danh ${affTxt(gSk.danh)}.</span>`);punish(S,`tự tiện lẻn vào ${nm}`,1);
+ Q.push({t:"Bị bắt",h:`<p>Thị vệ ${nm} bắt được ngươi ở cửa hông. Chuyện truyền khắp lục cung.</p><p class="r">Danh ${affTxt(gSk.danh)} ·${S.confined?`cấm túc ${S.confined} tháng`:"bị phạt"}</p>`});showModal();render()}
 function accAsk(k){if(!S||S.dead||Q.length||!can(BAL.btn.accAsk.k))return;const st=accState(k);if(!st.ask||st.empAway)return;const nm=accName(k);const o=accAskO(k);spend(BAL.btn.accAsk.k);
  if(roll(o)){accGrant(S,k);const aw=typeof j77When==="function"?j77When(k===S.place?0:travel(S.place,k)):" buổi này";/* the walk may spill: say the arrival buổi (day-khắc r2) */log(`Xin vào ${nm}: được cho vào${aw}.`);Q.push({t:st.ask==="yk"?"Được yết kiến":"Được mời vào",h:`<p>${st.ask==="yk"?"Thái giám truyền khẩu dụ: Hoàng thượng cho ngươi vào.":"Cung nữ ra cửa mời ngươi vào."}</p><p class="g">Được vào ${nm}${aw}.</p>`});}
  else{log(`Xin vào ${nm}: bị từ chối.`);Q.push({t:"Bị từ chối",h:`<p>${st.ask==="yk"?`Thái giám ra cửa: “Hoàng thượng đang ${S.emp.mood>=2?"không vui":"bận"}, ${kSay({srv:"m"},S,"{goi}")} xin hồi cung.”`:"Cung nữ ra cửa: “Chủ tử nhà nô tỳ không tiện tiếp.”"}</p>`})}
@@ -69,7 +69,7 @@ document.addEventListener("click",e=>{const s=e.target.closest("[data-acsneak]")
    opts.push({n:"Thôi",fx:{},x:""});Q.push({t:accName(k),h:`<p>Không vào được lúc này: <b>${a.why}</b>.</p>${st.kind&&!st.sneakOk?`<p class="past">Lẻn vào: ${typeof j77Bound==="function"?j77Bound(st.tc+1):`không đủ khắc (cần ${st.tc+2})`}.</p>`:""}`,opts});showModal()}
   return}
  const prev=S.place;const r=g0.apply(this,arguments);
- try{if(k==="lc"&&S.place==="lc"&&prev!=="lc"&&!S.out){apply({danh:-BAL.sneak.seen});log(`Bị thấy lui tới Trường Môn viện: Danh -${BAL.sneak.seen}.`);if(S.visit)S.visit.msg=(S.visit.msg?S.visit.msg+" ":"")+`Có người thấy ngươi ở lãnh cung: Danh -${BAL.sneak.seen}.`}}catch(e){}
+ try{if(k==="lc"&&S.place==="lc"&&prev!=="lc"&&!S.out){const gSn=spGot({danh:-BAL.sneak.seen});log(`Bị thấy lui tới Trường Môn viện: Danh ${affTxt(gSn.danh)}.`);if(S.visit)S.visit.msg=(S.visit.msg?S.visit.msg+" ":"")+`Có người thấy ngươi ở lãnh cung: Danh ${affTxt(gSn.danh)}.`}}catch(e){}
  return r}})();
 /* the new buổi re-enters her place quietly (a closed place sends her home without a card) */
 /* owner 11/15 06:35Z: the new buổi starts AT her place (S.place stays) with the new occupants — the gate is not asked again (she is
