@@ -61,3 +61,23 @@ Faults:
 2. **F2 (cause of the red is not what the fix-round says)** fx-br-2 «week 1 merged on both» FAIL + «merged week 1: her act's feeling … n:0» — NO endmark in either trace (the new still-life wait passed). STUCK dump: guest pend:true, sent -1, endHold Q3→Q1, modal «Việc chủ sai» held UNDER an open kfoc ring («Hầu hạ 2/2 … ✓»), hold.cfd ["drop"]. That is the T14 game bug (dayq gate (c), card held under a focused ring; fixed by review/e2-coop-t14, not on LIVE yet) — a GAME fault showing through, not harness churn; the test was right to FAIL. The author's endmark/life-turn cause may be real for their run, but it is a second cause; write both in the family table.
 3. **F3 (same family, law 11)** :152 «later weeks: … never applied twice» passes q.n<=1 — in fx-br-2 her act was LOST (n:0 on both seats after weeks 2–3) and this line still said ok. Ask: n===1 (or FAIL with «act lost» when week 1 FAILed).
 On the T18 question (foreman): the run-2 red I saw is the T14 ring/card stick, not week-0 life churn; I could not reproduce a guest endmark in 6 runs (0 «(cause)» lines).
+
+## T16 r4 re-review — review/e2-coop-t16 efd5e19c — FAIL (F1–F3 fixed; F4 open) (RV-E2-87, 05/12)
+PRIORITY #1 CHECK: diff e38698cd..efd5e19c = dev/test/coop-emo-seat.js only (test-only; game = LIVE e38698cd incl. T14); dupfn 170 = LIVE.
+Runs (local Worker :8788):
+| run | result |
+|---|---|
+| branch ×5 | 28/28 · **29/30 FAIL (STUCK wk 2)** · 28/28 · **27/32 FAIL (STUCK wk 0,1,2)** · 28/28 |
+| T16_NOBEAT=1 | FAIL «host hl beat ran by itself» + marker «NO BEAT» ✓ |
+| T16_NOAPPLY=1 (author's ws filter) | FAIL marker «beat sent 1, NOT applied» ✓ |
+| my game-level no-apply probe (guest jcoophl apply() off, build only) | FAIL marker ×2 ✓ (was PASS 27/27 on aa43cd24) |
+| LIVE e38698cd + LIVE's own test | 24/25 FAIL «.R.1.bac 320 \| 330» = the own-play race T16 removes |
+- F1 fixed: host marker on a world NPC must reach the guest through the game's own beat; both no-apply probes now FAIL.
+- F2 (cause write-up): see F4 — the card-under-ring red is NOT gone on the T14 base.
+- F3 fixed: «later weeks» gated by W1ok; br-4 shows it now FAILs a lost act («W1ok:false, n:0»).
+- ✕-only fallback in clear(): last in the chain, a player tap; OK.
+
+4. **F4 (open: 2/5 branch runs stuck; unclassified, law 7)** 
+   - br-2: STUCK week 2 — guest #modal «Kỳ ngộ» (2 options) under an OPEN person ring (.kfoc kfoc-still «Giao thiệp 2/8 · Mưu kế · Hại người …»), Q ["kyngo"], guest k 2:2 «Đợi hảo hữu». Same family as my aa43cd24 F2 («Việc chủ sai» under «Hầu hạ»), now WITH T14 (dqRingUp/dqRingBack) on the base. Either T14's gate does not cover this case (DQ.user set? ring opened after the card?), which would be a game fault → a T14b ticket, or the bot opened the ring and clear() never closes it → a harness gap.
+   - br-4: STUCK weeks 0, 1 and 2 — HOST in the jfocus card scene «Việc khó xử» (scn ✕ ‹ ›; buttons kfoc-b kfoc-face kpk-b «Nhờ Cung nữ thân tín» / «Nhờ ma ma Thái hậu…»), Q ["j7c","Kính sự phòng ghi sổ"], pend true, endHold Q4→Q2; clear() never taps these face/plaque options. The host's person also changes (qk Hoa Vân Thường|pf). 
+   Ask: trace each (who opened the ring; why the face options are not taken: is Q[0].dfSeen false while the scene shows them?) and file each as a game ticket (test right to FAIL) or fix clear() with a tap a player can make, proven by a trace. If FOREMAN E2 rules both reds belong to separate tickets (outside T16's diff), T16's own changes (F1–F3) are PASS-grade.
