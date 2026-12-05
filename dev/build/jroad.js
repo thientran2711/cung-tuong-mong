@@ -237,12 +237,12 @@ setTimeout(()=>{
   const B=BAL.road.hp,a=ARC67[A.a];let P,w,k;try{P=rdHpWho(A,tag.hp);w=rdHpW(A,P);k=rdHpDraw(w);P.word=rdHpWord(P,w)}catch(e){console.error(e);return done(r0.apply(this,arguments))}
   rdHpNote(P,k);const line=rdHpLine(A,P,k),kw=B.kw[rdHpLk(P,k)?"lk":RDHP_K[k]],head=`<b>${lab67(A)} · ${a.t}</b>: `;
   if(k===2){const sr=x=>x&&x.src67||x,raw=b.o.indexOf(sr(o)),X=A.hpNo&&A.hpNo.b===bid?A.hpNo:{b:bid,i:[]};const left=opts67(A,b).filter(x=>sr(x)!==sr(o)&&!X.i.includes(b.o.indexOf(sr(x))));
-   if(left.length){X.i.push(raw);A.hpNo=X;ap67(B.noC);log(`${head}${kw}. ${line} ${fmt(B.noC)}`);A.rq={i:A.i,t:[`${kw}: ${line}`]};A.cur=null;A.nb=bid;fireBeat67(A);return}
+   if(left.length){X.i.push(raw);A.hpNo=X;const r6k=SPMK.filter(k=>(B.noC)&&(B.noC)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(B.noC);log(`${head}${kw}. ${line} ${[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((B.noC)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ")}`);A.rq={i:A.i,t:[`${kw}: ${line}`]};A.cur=null;A.nb=bid;fireBeat67(A);return}
    /* nothing else left in this hồi (a filter hid the free option): the refusal is a plain failure of the option */
    log(`${head}${kw}. ${line}`);return done(r0.call(this,tk,bid,i,0))}
   if(line)log(`${head}${kw}. ${line}`);
   if(k===0)return done(r0.apply(this,arguments));
   if(k===1)return done(r0.call(this,tk,bid,i,odds>=100?100-B.half:Math.max(B.min,odds-B.half)));
-  const r=r0.call(this,tk,bid,i,0);try{const fx={duc:-B.sab.duc};ap67(fx);let ex=fmt(fx);const v=rv67(A,"v");if(v&&v!==P.p){const dO=oanGot(v,S,()=>oanAdd(v,S,B.sab.oan));ex+=` · ${v.name} oán ta ${affTxt(dO)}`}log(`${head}${kw}: ${ex}`)}catch(e){console.error(e)}
+  const r=r0.call(this,tk,bid,i,0);try{const fx={duc:-B.sab.duc};const r6k=SPMK.filter(k=>(fx)&&(fx)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(fx);let ex=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((fx)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ");const v=rv67(A,"v");if(v&&v!==P.p){const dO=oanGot(v,S,()=>oanAdd(v,S,B.sab.oan));ex+=` · ${v.name} oán ta ${affTxt(dO)}`}log(`${head}${kw}: ${ex}`)}catch(e){console.error(e)}
   return done(r)}}catch(e){console.error(e)}},0);
 window.rdHpWho=rdHpWho;window.rdHpW=rdHpW;window.rdHpWord=rdHpWord;window.rdHpTag=rdHpTag;window.rdHpLine=rdHpLine;window.rdHpLab=rdHpLab;

@@ -780,8 +780,8 @@ function famApply(ops){const out=[];let loud=0;if(!Array.isArray(ops))return {ou
   if(o.op==="ktake"){S.kids.splice(S.kids.indexOf(kd),1);const to=o.to!=null?RV(o.to):null;/* p2 B4: an NPC took the child (the host's world already holds it in her house) */
    if(!to&&f){f.kids=f.kids||[];f.kids.push(kd)}const tn=to?to.name:friendName();
    if(S.heir&&S.heir.k===kd)S.heir.v=to||f||null;out.push(`<span class="r">${esc(kd.name)} bị bế sang cung ${esc(tn)} nuôi, vì phẩm vị ngươi còn thấp.</span>`);continue}
-  if(o.op==="kd"){const d=o.d||{},L=[];for(const x of ["hp","tal","fond"])if(typeof d[x]==="number"){kd[x]=x==="hp"?Math.max(1,(kd[x]||0)+d[x]):cl((kd[x]||0)+d[x],0,100)}
-   if(d.hp)L.push(`Sức khỏe ${d.hp>0?"+":""}${d.hp}`);if(d.tal)L.push(`Tài ${d.tal>0?"+":""}${d.tal}`);if(d.fond)L.push(`Hoàng thượng thương nó ${d.fond>0?"+":""}${d.fond}`);
+  if(o.op==="kd"){const d=o.d||{},L=[],g={};for(const x of ["hp","tal","fond"])if(typeof d[x]==="number"){const b=+kd[x]||0;kd[x]=x==="hp"?Math.max(1,(kd[x]||0)+d[x]):cl((kd[x]||0)+d[x],0,100);g[x]=Math.round((+kd[x]||0)-b)}/* D-RESULT-MEASURE r4: the landed change after the clamp */
+   if(d.hp)L.push(`Sức khỏe ${affTxt(g.hp)}`);if(d.tal)L.push(`Tài ${affTxt(g.tal)}`);if(d.fond)L.push(`Hoàng thượng thương nó ${affTxt(g.fond)}`);
    if(o.heir0&&kd.heir){kd.heir=false;if(S.heir&&S.heir.k===kd)S.heir=null;L.push("bị phế ngôi Thái tử")}
    out.push(`<span class="r">${esc(kd.name)} gặp chuyện</span>${L.length?` (${L.join(", ")})`:""}.`)}}
  return {out,loud}}

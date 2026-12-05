@@ -56,7 +56,7 @@ EV6("kidFight","kid",{a:["kid","rv"],pp:()=>{const a=kid6(k=>k.age>=4&&k.age<=15
 EV6("kidGift","kid",{a:["kid"],pp:()=>{const a=kid6(k=>k.age>=5);return a==null?null:{a0:a}},w:C=>1,
  v:["{A} chạy sang khoe bức tranh vẽ mẹ, nét non nớt mà giống lạ.","{A} học thuộc bài thơ, muốn đọc cho mẹ nghe trước khi đọc cho phụ hoàng.","{A} nhặt được tổ chim non, xin mẹ cho nuôi.","{A} xin mẹ cho học cưỡi ngựa như các anh."],
  o:X=>[c6("Dành cả buổi bên con",{c:{suc:-4},r:[[X.A,10]]}),
-  c6("Mời thầy giỏi dạy thêm",{c:{bac:-30},ok:()=>{X.A.o.tal=cl((X.A.o.tal||40)+BAL.eff.j68f.talOk_2,0,100);return `${X.A.n} được thầy giỏi dạy. Tài năng của con ${balSg(BAL.eff.j68f.talOk_2)}.`},wt:[G6("con tiến bộ")]}),
+  c6("Mời thầy giỏi dạy thêm",{c:{bac:-30},ok:()=>{const t0=X.A.o.tal||40;X.A.o.tal=cl(t0+BAL.eff.j68f.talOk_2,0,100);return `${X.A.n} được thầy giỏi dạy. Tài năng của con ${affTxt(X.A.o.tal-t0)}.`},wt:[G6("con tiến bộ")]}),
   c6("Dẫn con đến hầu phụ hoàng",{p:od(BAL.odb.j68f.odP_10+S.sung/3),w:{sung:3},r:[[X.A,4]],l:{sung:-1},lt:[R6("ngài bận, con buồn")]})]});
 /* ---------- KẺ HẦU (loyalty tests) ---------- */
 EV6("bribedServ","serv",{a:["sv","rv"],pp:()=>{const a=sv6();const b=rv6(fo6)??rv6();return a==null||b==null?null:{a0:a,a1:b}},w:C=>1.3,

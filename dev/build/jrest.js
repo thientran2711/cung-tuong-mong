@@ -73,8 +73,8 @@ function iuX(p,kind,w,tonicIx){const T=[],G=Object.assign({},w||{}),M=[];const a
 function iuLine(p,kind,tonic){return iuX(p,kind,{},-1)}
 /* the consumable branch of useItem (j8) for these pieces: useItem refuses a piece that is also a gift (it.gv: Trà Quân Sơn, yến…), which an act
    that brews / burns it must still spend — same gain (IT[k].use, BAL), same taint hurt (taintHit), the piece is used up (ilDur) */
-function iuUse(p,i){const e=p.inv[i],it=e&&IT[e.k];if(!it||e.h)return"";p.inv.splice(i,1);const u=itm(e.k).use||{};if(Object.keys(u).length)ap(p,u);if(e.t&&typeof taintHit==="function")taintHit(p,e,true);
- return `${typeof NMc==="function"?NMc(p):p.name} dùng ${it.n}. ${typeof fmt==="function"?fmt(u):""}`}
+function iuUse(p,i){const e=p.inv[i],it=e&&IT[e.k];if(!it||e.h)return"";p.inv.splice(i,1);const u=itm(e.k).use||{};const r6k=SPMK.filter(k=>(u)&&(u)[k]),r6b=r6k.map(k=>+p[k]||0);if(Object.keys(u).length)ap(p,u);const r6t=typeof fmt==="function"?[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+p[k]||0)-r6b[i])])),p),fmt(Object.fromEntries(Object.entries((u)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · "):"";if(e.t&&typeof taintHit==="function")taintHit(p,e,true);
+ return `${typeof NMc==="function"?NMc(p):p.name} dùng ${it.n}. ${r6t}`}
 /* AFTER: spend through useItem (j8) and name it; returns the text (her: logged; NPC: appended to the agent's line) */
 function iuSpend(p,kind,tonic){if(!iuOn()||!p||p.dead)return"";const out=[];for(const P of iuPlan(kind,tonic)){const i=iuPick(p,P.keys);if(i<0)continue;const k=p.inv[i].k;
   const r=iuUse(p,i);if(!r)continue;out.push(`${r.replace(/\s+$/,"")} · rương còn ${iuLeft(p,k)} ${iuUnit(k)}`)}return out.join(" ")}

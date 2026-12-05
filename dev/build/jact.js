@@ -79,7 +79,7 @@ const AD_ACTNAME={"Bỏ độc vào trà nàng":"poison","Bỏ xạ hương vào
 if(typeof kidActs==="function"){const k0=kidActs;kidActs=function(k){const L=k0.apply(this,arguments);try{if(k&&k.alive&&S.arts&&S.arts.y>=BAL.ag.cx2.kidHeal.y&&k.hp<70&&!adSrv()){const t2=whyTime(2);
   L.push(pbtn(`data-kid="heal" data-kn="${k.name}"${capAt(BAL.btn.kidHeal)}`,"Tự bốc thuốc cho con",`${capW()} · tốn: ${BAL.btn.kidHeal.k} khắc, Sức -${BAL.btn.kidHeal.suc} · thành: Sức khỏe con +30 (Y thuật của ngươi)`,t2||(S.suc<BAL.sucNeed.yKid?"thiếu Sức":"")))}}catch(e){}return L}}
 if(typeof kidAct==="function"){const k0=kidAct;kidAct=function(a,name){if(a!=="heal")return k0.apply(this,arguments);const k=S.kids.find(x=>x.name===name&&x.alive);
- const K=BAL.btn.kidHeal;if(!k||S.dead||Q.length||!can(K.k)||S.suc<BAL.sucNeed.yKid||!(S.arts.y>=BAL.ag.cx2.kidHeal.y))return;const b=rsnap();spend(K.k);apply({suc:-K.suc});const ct=kidCure(k,BAL.eff.jact.hpTop,"self");log(`Ngươi tự bốc thuốc cho ${k.name}: Sức khỏe con ${balSg(BAL.eff.jact.hpTop)}.`+(ct?" "+ct:""));resultShow("Việc của con",b,"sure");render()}}
+ const K=BAL.btn.kidHeal;if(!k||S.dead||Q.length||!can(K.k)||S.suc<BAL.sucNeed.yKid||!(S.arts.y>=BAL.ag.cx2.kidHeal.y))return;const b=rsnap();spend(K.k);apply({suc:-K.suc});let ct="";const gH=spGot("hp",()=>{ct=kidCure(k,BAL.eff.jact.hpTop,"self")},k);log(`Ngươi tự bốc thuốc cho ${k.name}: Sức khỏe con ${affTxt(gH)}.`+(ct?" "+ct:""));resultShow("Việc của con",b,"sure");render()}}
 /* ---------- 4. grey card tap = the reason (kit popover). A disabled button gets no click: open on pointerup, and keep the
    click that follows (on touch it can come later) from closing the popover at once. ---------- */
 window.addEventListener("click",e=>{const R=window.__adGreyR;if(R&&Date.now()-(window.__adGreyT||0)<1500&&e.clientX>=R.left&&e.clientX<=R.right&&e.clientY>=R.top&&e.clientY<=R.bottom){e.stopPropagation();e.preventDefault()}},true);
@@ -103,7 +103,7 @@ if(typeof kitShop==="function"){const ks0=kitShop;kitShop=function(o){try{const 
   if(R&&Array.isArray(o.items)&&!o.items.some(x=>x.k===R.k)&&IT[R.k]){const k=R.k,it=itm(k);const a=typeof itemArt==="function"?itemArt(k):null;
    o.items.unshift({k,src:kitItemSrc(k,""),src512:a&&a.src512||"",name:it.n,sub:`Hàng hiếm tuần này · ${it.kd||""}`,grade:a?a.grade|0:0,lux:it.sl||it.dr?luxVal(k):0,price:it.pr||0,mark:["hàng hiếm","g"],/* kitItem corner tag on the tile (KIT §28.13) */
     eff:kitShopEff(k),rows:kitItemRows(k),stock:1,have:()=>invCount(S,e=>e.k===k&&!e.h),
-    onBuy:(x,q)=>{if(!S.adRare||S.adRare.sold)return;apply({bac:-x.price});invAdd(S,{k});S.adRare.sold=1;x.stock=0;x.why="Đã mua; tuần sau có món khác";log(`Mua ${it.n} (hàng hiếm). Bạc -${x.price}`)}})}}catch(e){console.error("jact rare",e)}
+    onBuy:(x,q)=>{if(!S.adRare||S.adRare.sold)return;const gPr=spGot({bac:-x.price}).bac;/* RV-MAIN-1 F1 */invAdd(S,{k});S.adRare.sold=1;x.stock=0;x.why="Đã mua; tuần sau có món khác";log(`Mua ${it.n} (hàng hiếm). Bạc ${affTxt(gPr)}`)}})}}catch(e){console.error("jact rare",e)}
  return ks0.apply(this,arguments)}}
 /* ---------- 6. place icons (kit icon set) + happening mark ---------- */
 /* KIT §78 PLACE GLYPHS = PAINTED PLACE PICTURES ONLY (map-r8 26/11, MAIN 163 ruling + RV-163B: a stat glyph «danh / duc / sung / suc / bac» never stands for a place — it reads as a stat):

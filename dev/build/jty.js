@@ -54,8 +54,8 @@ function tyCost(k,ppl){const T=BAL.ty;const L=[];let danh=0,duc=0;if(!k)return{d
  if(tyRoyalAt(k,ppl)){danh+=T.royal;duc+=T.royalDuc;L.push(`trước mặt Hoàng thượng / Thái hậu: tai tiếng, Danh -${T.royal}, Đức -${T.royalDuc}`)}
  return{danh,duc,L}}
 function tyCharge(k){try{if(!tyOn(S)||!S.visit)return;const key=`${wk()}.${S.buoi||0}.${k}`;if(S.tyPaid===key)return;const c=tyCost(k,curPeople());if(!c.danh&&!c.duc)return;S.tyPaid=key;
- const fx={danh:-c.danh};if(c.duc)fx.duc=-c.duc;apply(fx);S.tyShame=(S.tyShame||0)+1;
- log(`Ngươi mặc trung y ${k==="home"?"tiếp người":"ra ngoài"}: ${c.L.join(" · ")}.`);
+ const fx={danh:-c.danh};if(c.duc)fx.duc=-c.duc;const g=spGot(fx);S.tyShame=(S.tyShame||0)+1;
+ log(`Ngươi mặc trung y ${k==="home"?"tiếp người":"ra ngoài"}: ${c.L.map(x=>x.replace(/[:,]?\s*(Danh|Đức) -\d+/g,"")).join(" · ")}: ${spGotSay(g,null,1)}.`);/* D-RESULT-MEASURE: the reasons, then what landed (was each BAL piece) */
  if(tyRoyalAt(k,curPeople()))for(const v of liveRivals(true).slice(0,3))try{newsAdd(v,"ty",`${S.name} mặc trung y mà ra mắt bề trên, khắp cung xì xào`,true)}catch(e){}}catch(e){console.error(e)}}
 /* review/event-cull: the robe wdAutoFor would put on her (by her own belief, as Tự chọn đồ) */
 function tyDressPick(){try{const pr=wdBest(S,Math.min(8,wdPOf(S)),e=>wdBelPE(S,e,S));const it=pr&&pr[1]&&wdItem(pr[1].e);return it?it.n:""}catch(e){return""}}
@@ -111,10 +111,10 @@ function tyRobOdds(k,n){const T=BAL.ty;let o=0;const night=(S.buoi||0)>=(typeof 
    return `<button class="mspot${cls}" data-go="${k}"${attrs}>${inner}</button>`})}catch(e){}return h}})();
 function tyRob(k){const T=BAL.ty;const w=wdOf(S);const e=w.y;if(!e||!wdItem(e))return false;const it=wdItem(e);const plot=S.tyOmen&&S.tyOmen.until>=wk()?RV(S.tyOmen.by):null;
  w.y=null;/* item conservation (jil): the robe sits in the plotter's chest */if(typeof ilRob==="function")ilRob(S,e,plot);S.tyOmen=null;tyLost(S,"cuop");S.tyRobbed=(S.tyRobbed||0)+1;
- const nm=typeof accName==="function"?accName(k):k;apply({danh:-(T.robDanh+T.robWalk)});
- log(`Trên đường ở ${nm}, kẻ lạ giật mất ${it.n}. Ngươi phải mặc trung y về cung (Danh -${T.robDanh+T.robWalk}).`);
+ const nm=typeof accName==="function"?accName(k):k;const gRb=spGot({danh:-(T.robDanh+T.robWalk)});/* D-RESULT-MEASURE-2: the landed Danh */
+ log(`Trên đường ở ${nm}, kẻ lạ giật mất ${it.n}. Ngươi phải mặc trung y về cung (Danh ${affTxt(gRb.danh)}).`);
  Q.unshift({t:"Bị giật y phục giữa đường",kind:"notice",act:1,h:`<p class="past">${when()}</p><p>${(S.buoi||0)>=(typeof B4L==="number"?B4L:3)?"Trời tối":"Nơi vắng người"}, ở ${nm} có kẻ bịt mặt xông ra giật mất ${it.n} của ngươi rồi chạy biến.</p><p>Ngươi mất ${it.n}, chỉ còn trung y, đành cúi đầu đi về tẩm cung.</p><p>Nội vụ phủ sẽ cấp lại áo sau ${T.reissueWk} tuần; muốn sớm hơn thì mặc áo khác trong Tư trang.</p>${plot?`<p>Cung nhân thì thầm: kẻ ấy hình như là người của ${plot.name}.</p>`:""}`,
-  opts:[{n:"Về tẩm cung",fx:{},x:`(Danh -${T.robDanh+T.robWalk} đã mất trên đường)`,go:()=>{}}]});
+  opts:[{n:"Về tẩm cung",fx:{},x:gRb.danh?`(Danh ${affTxt(gRb.danh)} đã mất trên đường)`:"(Danh không đổi)",go:()=>{}}]});
  try{for(const v of liveRivals(true).slice(0,2))newsAdd(v,"ty",`Nghe nói ${S.name} bị giật y phục giữa đường, phải mặc trung y về cung`,true)}catch(x){}
  window.__tyGo=1;try{const a=window.__accSilent;window.__accSilent=1;window.__walkFree=1;goTo("home");window.__accSilent=a}finally{window.__tyGo=0;window.__walkFree=0}return true}
 (function(){if(typeof goTo!=="function")return;const g0=goTo;goTo=function(k){const p0=S&&S.place;const r=g0.apply(this,arguments);
