@@ -92,8 +92,14 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
  const SNAP=o=>o.p.evaluate(()=>window.__ws||{});
  function diff(a,b,pre,out){if(JSON.stringify(a)===JSON.stringify(b))return out;if(a&&b&&typeof a==='object'&&typeof b==='object'){for(const k of new Set([...Object.keys(a),...Object.keys(b)]))diff(a[k],b[k],pre+'.'+k,out);return out}
   out.push(pre+': '+JSON.stringify(a)+' | '+JSON.stringify(b));return out}
+ /* T16 (E2-COOP-1, test-only): with no merged-week snapshot the LIVE views are compared; the host's in-week writes reach the guest only by
+    its next hl send (jcoophl check on its triggers) → compare too early = a race (whole emo missing / date one step apart, same on LIVE).
+    The host checks now; when it sent something, wait for the guest to apply it (HL.stat applied/miss moves), then compare. */
+ async function hlSync(){const st=()=>B.p.evaluate(()=>{const s=COOPW.hl&&COOPW.hl.stat;return s?(s.applied|0)+'/'+(s.miss|0):''});const g0=await st();
+  const sent=await A.p.evaluate(()=>{const H=COOPW.hl;if(!H||!H.check)return -1;const n=H.stat.sent;H.check('t16');return H.stat.sent-n});
+  if(sent<=0)return sent<0?'n/a':'0 to send';const t0=Date.now();while(Date.now()-t0<15000){if(await st()!==g0){await sleep(300);return 'sent '+sent+', applied'}await sleep(200)}return 'sent '+sent+', NOT applied in 15 s'}
  async function same(tag){for(let i=0;i<3;i++){await clear(A);await clear(B);await sleep(300)}const w=(await D(A)).w;const sa=await SNAP(A),sb=await SNAP(B);
-  if(!sa[w]||!sb[w]){const a=await WORLD(A),c=await WORLD(B);const d=diff(a,c,'',[]);ok(d.length===0,tag+': (no merged-week snapshot on '+(!sa[w]?'A':'B')+') both seats read the same world now',d.slice(0,12));return a}
+  if(!sa[w]||!sb[w]){const hs=await hlSync();const a=await WORLD(A),c=await WORLD(B);const d=diff(a,c,'',[]);ok(d.length===0,tag+': (no merged-week snapshot on '+(!sa[w]?'A':'B')+') both seats read the same world now (after host hl '+hs+')',d.slice(0,12));return a}
   const d=diff(sa[w],sb[w],'',[]);ok(d.length===0,tag+': at the merged week '+w+' both seats read the same world ('+Object.keys(sa[w].R).length+' NPCs, date '+sa[w].date+')',d.slice(0,12));
   const live=diff(await WORLD(A),await WORLD(B),'',[]);console.log('     (info) live view now differs on',live.length,'paths:',live.slice(0,6).join(' ; '));return sa[w]}
  await hook(A);await hook(B);await toDay();
