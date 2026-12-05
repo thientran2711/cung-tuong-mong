@@ -66,8 +66,15 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
   await clear(o);await sleep(4500);const v0=await sv(o);
   /* a seatok lost in the socket drop: the server holds cur, the page still cur-1; the rejoin's "room" told the page msv=cur */
   await o.p.evaluate(()=>{const c=COOPW.seatVer().ssv;COOP.state.msv=c;COOPW.ssv=c-1});
-  const m=await mark(o);await sleep(150);await rebegin(o);await sleep(3000);await clear(o);const v1=await sv(o);
-  const n=await now(o);ok(n.danh===m.danh,'RV87 '+nm+': act kept',{m,n});
+  /* E2-COOP-1 (T15 fix round): a life turn (COOPW trace «endmark») landing between the mark and the re-begin ends the life the act was
+     made in — the flush rightly skips it (same on LIVE); that try is void, not a seat-version fault → one more try (seen 1 in 12 runs) */
+  let m,tl;for(let t=0;t<3;t++){tl='rv87-mark-'+t+'-'+Date.now();await o.p.evaluate(k=>COOPW.tr.push(k),tl);m=await mark(o);await sleep(150);await rebegin(o);await sleep(3000);
+   const turned=await o.p.evaluate(k=>{const i=COOPW.tr.indexOf(k);return i<0||COOPW.tr.slice(i).some(x=>/^endmark/.test(x))},tl);
+   if(!turned)break;console.log('   info RV87 '+nm+': a life turned around the act (endmark) — try again');await clear(o);await sleep(4500);
+   await o.p.evaluate(()=>{const c=COOPW.seatVer().ssv;COOP.state.msv=c;COOPW.ssv=c-1})}
+  /* E2-COOP-1 (T15 fix round): read her person BEFORE clear() — clear() takes a card's first road, which can move Danh or end the buổi
+     (seen: danh 45→47 u1, and 40→28 u0 after clear on a kept act) */
+  const n=await now(o);await clear(o);const v1=await sv(o);ok(n.danh===m.danh,'RV87 '+nm+': act kept',{m,n});
   ok(!v1.old,'RV87 '+nm+': seat copy NOT marked old after the re-begin (server keeps taking her copy)',{v0,v1});
   await mark(o);await sleep(5000);const v2=await sv(o);ok(v2.ssv>v1.ssv,'RV87 '+nm+': a later act reaches the server seat copy (ssv moves)',{v1,v2})}
  ok(!A.errs.length&&!B.errs.length,'no page error',[A.errs.slice(0,3),B.errs.slice(0,3)]);

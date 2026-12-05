@@ -941,8 +941,11 @@ function onState(m){T("state");if(!CW.on||!m.state)return;const C=m.state;
 function newLife(){CW.inLife=true;CW.newLife=true;try{start()}catch(e){console.error(e)}}
 /* T15 (E2-COOP-1; law 6 + 11): a re-begin on a page that is still playing (socket drop → rejoin → COOP "start") reads the rolling copy
    (snapLoad) right after fromCanon; that copy is written only ~1 s after a render (snapSoon) → an act made in that window was lost.
-   The page's own week is flushed into the copy FIRST (only when this page holds a live week of the room: same guards as CW.snap). */
-function snapFlush(){try{if(CW.on&&S&&!S.dead&&CW.base&&!CW.inLife&&!CW.ctx){clearTimeout(svT);svT=0;snapSave(true);T("snap flush")}}catch(e){console.error("coop snapFlush",e)}}
+   The page's own week is flushed into the copy FIRST (only when this page holds a live week of the room: same guards as CW.snap).
+   RV-E2-87 F1: the flush writes the LOCAL copy only. A server push here would carry the stale CW.ssv (set later in begin) → after a lost
+   seatok the Worker answers "seatold" AFTER begin cleared CW.seatOld → the server seat copy froze for the week. snapLoad then picks this
+   local copy (same device) and sets CW.ssv = max(local, room msv); the next snapSoon after begin pushes it with the right version. */
+function snapFlush(){try{if(CW.on&&S&&!S.dead&&CW.base&&!CW.inLife&&!CW.ctx){clearTimeout(svT);svT=0;snapSave(true,true);T("snap flush (local)")}}catch(e){console.error("coop snapFlush",e)}}
 CW.snapFlush=snapFlush;
 function begin(d){snapFlush();T("begin");CW.on=true;CW.cyHold=null;CW.cyK="";clearTimeout(CW.cyT);CW.cyT=null;CW.cyTo=null;CW.seat=d.you||COOP.state.you;CW.ssv=COOP.state.msv||0;CW.ssvWk=wk();CW.seatOld=false;const C=d.state||COOP.state.C;CW.base=C?J(C):null;CW.sent=-1;CW.pend=false;CW.wkIn=C&&typeof C.week==="number"?C.week:undefined;
  const s=COOP.state;
@@ -1247,9 +1250,9 @@ CW.forceBend=()=>{if(eW())return CW.eForce?CW.eForce():false;if(!CW.on||!S||S.de
    least as new); else the server copy when its version is newer than the last version this device saw, else the local one. */
 const SNK="ctm-coop-wk",SEAT_MS=3000;let svT=0,seatT=0,seatAt=0,seatLast="";
 const DEV=(()=>{try{let d=localStorage.getItem("ctm-coop-dev");if(!d){d=Math.random().toString(36).slice(2,12)+Date.now().toString(36);localStorage.setItem("ctm-coop-dev",d)}return d}catch(e){return "x"+Math.random().toString(36).slice(2,10)}})();
-function snapSave(now){svT=0;let o=null;try{o=CW.snap&&CW.snap();if(o){o.dev=DEV;o.sv=CW.ssv||0}}catch(e){console.error("coop snap",e)}if(!o)return;
+function snapSave(now,localOnly){svT=0;let o=null;try{o=CW.snap&&CW.snap();if(o){o.dev=DEV;o.sv=CW.ssv||0}}catch(e){console.error("coop snap",e)}if(!o)return;
  /* E-FIX-3 (E81r 3): a refused local write is told (saveBlocked kit notice) and no longer skips the seat push to the server copy */
- try{slotPut(SNK,JSON.stringify(o));if(typeof saveOk==="function")saveOk("coop")}catch(e){if(typeof saveBlocked==="function")saveBlocked("coop")}try{seatPush(o,now)}catch(e){console.error("coop seatPush",e)}}
+ try{slotPut(SNK,JSON.stringify(o));if(typeof saveOk==="function")saveOk("coop")}catch(e){if(typeof saveBlocked==="function")saveBlocked("coop")}if(!localOnly)try{seatPush(o,now)}catch(e){console.error("coop seatPush",e)}}
 function snapSoon(){if(CW.on&&!svT)svT=setTimeout(snapSave,1000)}
 CW.snapNow=()=>{try{clearTimeout(svT)}catch(e){}snapSave(true)};/* r4: a carried card is in her seat copy at once (a reload right after the carry keeps it) */
 /* review/lag-play-2: the seat copy is ~40 KB; when the server can (room reply caps "seatd") only the PARTS that changed since the copy
@@ -1285,7 +1288,7 @@ function snapOk(o,C){const P=C&&C.P&&C.P[CW.seat];
 function pickSnap(L,R){if(!R)return L;if(!L)return R;if(R.dev&&R.dev===L.dev)return L;return (R.sv||0)>(L.sv||0)?R:L}
 function snapLoad(C){try{let L=null;try{L=JSON.parse(slotGet(SNK)||"null")}catch(e){}if(!snapOk(L,C))L=null;
  const R=snapOk(COOP.state.mine,C)?COOP.state.mine:null;const o=pickSnap(L,R);
- CW.ssv=Math.max(L&&L.sv||0,COOP.state.msv||0);CW.ssvWk=wk();CW.seatOld=false;seatLast="";if(o)T("snap "+(o===R?"server":"local")+" sv"+(o.sv||0));return o}catch(e){return null}}
+ CW.ssv=Math.max(L&&L.sv||0,COOP.state.msv||0);CW.ssvWk=wk();CW.seatOld=false;seatLast="";seatBusy=0;seatPend=null;seatBase=null;/* RV-E2-87 F1: a (re-)begin = a fresh socket: a seatok lost with the old one never comes → no 10 s wait, full copy next */if(o)T("snap "+(o===R?"server":"local")+" sv"+(o.sv||0));return o}catch(e){return null}}
 CW.pickSnap=pickSnap;CW.seatVer=()=>({ssv:CW.ssv||0,dev:DEV,old:!!CW.seatOld});
 /* review/coop-rebirth-resync (F A-COOP #3 room RCT6, law 6 + 11): a life that ENDED in the room (any over(): death, ban hoa, xuất cung …)
    left her seat copies (this device's rolling snapshot + the server's seat copy) at the last moment she was alive (CW.snap is null once
