@@ -77,6 +77,21 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
   const painted=await until(o,()=>{const M=document.getElementById('modal');return !!(M&&!M.hidden&&/Thẻ thử/.test(M.textContent))},null,2000);
   ok(painted,`${nm}: a READY press with a card queued unpainted paints it (within 2 s)`,{r0,tr:await o.p.evaluate(()=>COOPW.tr.slice(-4))});
   for(let i=0;i<4;i++){await clear(o);await sleep(300)}}
+ /* N14h L13 e2e red (guest «qPaint gate dlg:kfoc.kfoc-kv2 Q4», week after rebirth): a PERSON RING (.kfoc, role=dialog) stands open while her
+    cards wait unpainted. kitDialogOpen() counts the ring → qPaint returned before showModal, so the co-op ring rule (T14, jdayq showModal:
+    a card that is not the ring's own steps the ring back) never ran → both seats waited. A held wait must bring the card OVER the ring
+    (ring stepped back), focused ring and still ring alike. */
+ const openRing=(o,foc)=>o.p.evaluate(async foc=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));kitRing.open({mode:'person'});await sl(2600);if(foc)try{kitRing.focus()}catch(e){}await sl(1800);return !!kitRing.cur},foc);
+ const top=o=>o.p.evaluate(()=>{const M=document.getElementById('modal');const shown=!!M&&!M.hidden&&M.getClientRects().length>0&&/Thẻ thử/.test(M.textContent);let on=null;
+  if(shown){const b=(M.querySelector('.box')||M).getBoundingClientRect();const e=document.elementFromPoint(b.x+b.width/2,b.y+Math.min(b.height/2,40));on=e?(e.closest('#modal')?'modal':(e.closest('.kfoc')?'kfoc':(e.id||e.className||e.tagName).toString().slice(0,40))):null}
+  return {ring:!!(window.kitRing&&kitRing.cur),shown,on,gate:COOPW.qpGate||'',tr:COOPW.tr.slice(-4)}});
+ for(const [o,nm] of [[B,'guest'],[A,'host']])for(const foc of [true,false]){await idle(o);
+  if(!await openRing(o,foc)){console.log(`   info ${nm} ring ${foc?'focused':'still'}: setup — ring did not open, case skipped`);continue}
+  const r0=await o.p.evaluate(()=>{const M=document.getElementById('modal');if(M&&!M.hidden)return {busy:1};Q.push({t:'Thẻ thử N14h',h:'<p>Thẻ thử (ring).</p>'});COOPW.wantB=(COOP.state.week||0)+':'+(S.buoi||0);return {Q:Q.length}});
+  if(r0.busy){console.log(`   info ${nm}: seat busy — case skipped`);continue}
+  let t=null;const t0=Date.now();while(Date.now()-t0<12000){t=await top(o);if(t.shown&&t.on==='modal')break;await sleep(400)}
+  ok(t&&t.shown&&t.on==='modal'&&!t.ring,`${nm} ring ${foc?'focused':'still'}: a held wait brings the unpainted card over the person ring (ring stepped back) within 12 s`,{r0,t});
+  await o.p.evaluate(()=>{COOPW.wantB=null;try{kitRing.cur&&kitRing.close(true)}catch(e){}});for(let i=0;i<4;i++){await clear(o);await sleep(300)}}
  ok(!A.errs.length&&!B.errs.length,'no page error',[A.errs.slice(0,3),B.errs.slice(0,3)]);
  const f=res.filter(r=>!r[0]).length;console.log(f?`FAIL ${f}`:`ALL PASS (${res.length})`);await b.close();process.exit(f?1:0)
 })().catch(e=>{console.error(e);process.exit(2)});
