@@ -131,3 +131,73 @@ NOT RUN yet: A/B LIVE vs branch, face-pace-3/4/5, tell-face, relshow-rt, role-pa
 ### HANDOVER (E2-DCHAIN-1 → successor; written at ctx ~40 %, START_CTX ~5 %)
 Worktrees on this box (may be gone): /home/user/wt/dch (branch), /home/user/wt/live (LIVE d0edf060 built root), /home/user/wt/dchv (virtual base, delete), tools /home/user/wt/dch-tools (tokmerge.py token 3-way, res.py hunk resolver, tdiff.py, batch1.sh gate batch, pw/probe.js + warnshot.js). Servers: python http.server 8765 (branch) / 8766 (LIVE).
 Next steps: (a) get the E2 ruling on item 1 and the kit fix of item 2; (b) merge ev-talk-2's own caller diff (5a885e20 jdlgs + dlgs-play + ev-talk-adapter, f4614be9, 0fb997fc, 37519e27) on top — its kit part is already in via lc51-b; (c) rerun batch1.sh (`batch1.sh /home/user/wt/dch 8765 br2`), then the not-run gates above, A/B ≤2 processes, quickcheck ×3 ALONE vs LIVE (commit the build first: quickcheck needs the sha's own build); (d) commit ONE rebuild, push, «RV READY review/d-chain-stack <sha>» to FOREMAN E2; the reviewer must also cover lc51-b (its B-RV-7 PASS was on an old base) and the hand-resolved table above.
+
+## E2-DCHAIN-2 (session_01DgYSWkZVao1CA54FmeEt1Z, depth 3, START_CTX ~5 %)
+
+
+## E2-DCHAIN-2 (session_01DgYSWkZVao1CA54FmeEt1Z, depth 3, START_CTX ~5 %, opus) — card r12 merged
+PRIORITY #1 CHECK: WIP review/d-chain-stack 1486ca10 | LIVE d0edf060 | card r12 review/e2-kit-card-r12 e2571c2e (SIZE OK e2571c2e, RV-E2-90 reviewing) | claims: E2-DCHAIN-1 rolled → me.
+- review/d-chain-stack **b38e9a18** = 1486ca10 + merge r12 e2571c2e. Kit merge base = **c19d41e5** (LB1-7-UNION = latest lc51-b commit contained in r11/r12, found with the GitHub compare API) instead of LIVE: 28 git hunks (10 files) → 7 line hunks after a token 3-way (tool /home/user/wt/dch-tools/tokmerge.py, one token per line through git merge-file).
+| file | resolution | lc51-b hunk overridden by r12? |
+|---|---|---|
+| jkpick liftFrame | r12 body: tk (✓ half) counted in the frame floor and the .kpk-tall room (B-KIT-ROWS-14 r5) | YES (liftFrame body) |
+| jkpick makeWay call | lc51-b ONE VERTICAL RULE kept (B-RV-6 FAIL 1 fix), now `liftFrame(P,n,hh,kc,k,gh,tk)` | no (kept) |
+| jkstage plaque acts | lc51-b `kitPlaqueOf(b,i)` (one reader, carries kem/road/ways/tonX) over r12's inline reader | no (kept) |
+| jktalk, jkitsel (kitTalk.room / track), jkhand, jkring, kit-hand.js | clean on the kit base = r12's changes on lc51-b's copy | YES (r12 newer flip/talk) |
+| KIT.md | K-Q-RAW-ZERO: stack text (superset); §98.20b: stack text + r12 K-LIFT-TOP r5 paragraph | union |
+| CHANGE.txt | stack lines; flip line → r12's newer wording; + r12 «Nhận lời» line | union |
+| assemble.py | token union: 555 files, every file of LIVE / stack / r12 present, no duplicate | — |
+| index.html / sw.js | LIVE (one rebuild at the end) | — |
+- Checks: node --check all jk*.js + kit-hand.js OK; assemble.py parses; build_site.sh rc 0 on the pre-merge tip.
+- **BLOCKED (permission STOP)**: starting a local `python3 -m http.server` to serve the built roots was refused 3× by the session's permission check («Undermining Oversight»). Every URL gate needs it. Told FOREMAN E2 (options: allow it / another seat runs URL gates / in-process gates only). No gate has run on b38e9a18.
+- Tip sent to E2-KIT-2 for K-DCHAIN-FIX.
+
+
+### E2-DCHAIN-2 — PATH (a): review/d-chain-stack-a (MAIN 226 ruling 13:55Z: no uncleared flip / two-box talk look; FOREMAN E2: (a) = THE d-chain unit, b38e9a18 parked as (b))
+PRIORITY #1 CHECK: MAIN 226 13:55Z ruling (END of MAIN_STATUS) | LIVE e38698cd | review/e2-kit-dchain-fix-a fe8d2575 (E2-KIT-3, SIZE OK) | OD L2766 (✓ on the plaque bottom edge = owner canon 30/11 ~13:15Z), OD L2897 (tier face = range), KIT.md L1448 K-EVID-EXACT.
+Commits on review/d-chain-stack-a: d7071119 (1486ca10 minus B's flip + talk kit) → 92551b26 + fe8d2575 (E2-KIT-3: kitActCore locked-way note; jkpick makeWay + ✓ bottom edge restored; K-FACE-INSIDE) → cb1ad837 (d-focus-gm game fix) → 3e678b3f (test align, K-EVID-EXACT) → 09bad09a (merge LIVE e38698cd, built-only conflict, fresh build).
+
+**Option (a) numbers.** The flip + talk set = lb1-6 b4fcf19a → lb1-7 aec08de2 (kit-hand-flip d9052ccc + talk-log-r2 + talk-api-r2 + talk-at) + talk-log-z 394dd92e = 22 files +551/−139. Reverse-applied (git merge-file base aec08de2 → b4fcf19a, then token 3-way): 15 files clean, 9 conflicted → 4 left → hand-resolved. GAME (non-kit) callers that needed a change: **0** (only ev-talk-2's jdlgs callers call kitTalk; they are not in this stack and ride the (b) unit). At the tip: kitTalk / ktalk / KIT_TALK / kitTalkHolds / kitDialogue.log / kitHandFresh / kitHandSubOf / kitHandSubs / kstgTalkDeal / kstgTalkLines / kstgLight = 0 refs, 0 defs; jktalk.js out of assemble; flip/talk tests deleted (kit-card-sublink, kit-hand-flip-video, kit-talk-api, kit-talk-ring) or back to pre-flip checks. Dropped with the flip commit: CHANGE lines «Lá bài lựa chọn nay lật…» and «Nói chuyện với một người … «Thử lòng» nay gọi là «Dò la»» (FOREMAN E2: correct).
+
+**My fault + family scan (law 11).** The reverse-apply deleted `function makeWay` (and the OD:L2766 ✓-bottom-edge code) in jkpick.js but left 2 calls → ReferenceError on every lift; E2-KIT-3 restored it (fe8d2575). Scan of every JS file the reverse-apply touched — definitions removed 1486ca10 → d7071119 and whether still called:
+| file | removed defs | still called at d7071119 | at tip 09bad09a |
+|---|---|---|---|
+| jkpick.js | makeWay, k0 (local) | **makeWay 2 calls → ReferenceError** | makeWay defined again (6 refs, 1 def) |
+| jkhand.js | kitHandFresh, kitHandSubOf, kitHandSubs (flip-only), k (local) | 0 | 0 |
+| jkstage.js | kstgLight, kstgTalkDeal, kstgTalkLines (talk-only) | 0 | 0 |
+| jkitsel.js | kitDialogue.log (talk-only) | 0 | 0 |
+| jkring.js, jkitpage.js | none | — | — |
+LIVE kit functions missing at the tip (jkhand / jkitsel / jkpick / jkring / jkstage / jkitpage): none. NEW GATE so it cannot hide again: dangling-call scan (/home/user/wt/dch-tools/dangling.py <root> <LIVE root> <pre-revert root>: every function name defined in any of the roots and still called must be defined at the root) — d7071119 → «DANGLING CALLS: makeWay» (exit 1), 09bad09a → none (exit 0); it is in my gate batch.
+
+**d-focus-gm (41/147 FAIL, E2-KIT-3 log on fe8d2575) — diagnosis + fix:**
+| family | cause | fix |
+|---|---|---|
+| P6 / P8 / P10 flat tier buttons: lifted Được / Mất = «picked member's own pieces» | LIVE E2-N1-RIVAL r3/r4 (RV-E2-13/19, OD L2897) gives a FLAT tier button its tier RANGE (kline, «ra một trong: …»); the stack's D-FOCUS-GM dfOneFace painted one picked member (o.mx) over it = dropped a LIVE fix | GAME jdf dfOneFace: `o.ftier` reads its kline like a tier door. Test: expectation = fx(o.kline); ✓ = a variant of that tier's pool (ONE.pool); khắc / Bạc taken inside the printed range |
+| P5 «Dò la»: picks / ✓ runs «another member» | test seeded turn:buổi:id:door: — LIVE seedOf = turn:buổi:who:door:tier:logSeq | jone exports ONE.seedOf (the same rule); the test uses it |
+| tier doors (xtri, Dò la tier card): plaque Tốn ≠ range | LIVE door face (jone RV-215 SERV-ROAD / MAIN 212) lists each tier «Nhẹ <việc>: 1 khắc, Bạc 20 · …» | test accepts that form when every tier of the card = its own piece, amount for amount (else the old range rule) |
+| «Dò la» Được/Mất «chứng cứ +1 nếu tìm ra» | LIVE kit K-EVID-EXACT (KIT.md L1448, FOREMAN D 01/12, OD L2677 marks for STATS only, law 6c) keeps a proof count exact | FOREMAN E2 ruling option A: test exempts a piece the kit's own kitEvN names (no second rule; kit untouched) |
+| «Nâng đỡ» (home maid) plaque does not lift on a real tap | not diagnosed (needs a URL run with GMDBG) | **open → reviewer** |
+Not re-run after the fix (URL gate; local server refused for E2-KIT-3 too) → reviewer.
+
+**A/B «what moved» (result-measure-ab, LIVE vs stack-a, seeds 1-3 × 120; traced variant prints the call site at the first diff):** all 3 differ, as expected for a logic unit. Seed 3: save differs from round 1 only in `S.wsee` = the 3-pool charge fold (BAL.charge pools, OD L2934, jcharge chFold); first log diff #589 covNpcTurn charges another NPC's Bạc. Seed 1: same card «Kỳ nguyệt sự», same pick «Giữ thẻ bài trên khay», the roll flips (LIVE fail Sủng −6 Danh −4, stack success): the RNG draw count drifts before it (4740 vs 4704 in 6 rounds) in the face-forcing pass (changed AOUT / face texts draw their random variants) — not a rule change of that act. Seed 2: log equal to #396, then month order npcMerit7 vs servTraitMonth after the save drift.
+
+**Gates on 09bad09a (fresh build, LIVE = e38698cd):**
+| gate | stack-a | LIVE e38698cd | note |
+|---|---|---|---|
+| result-measure-scan.py | FAIL 0 | — | |
+| dangling-call scan (new) | none | — | d7071119 caught makeWay |
+| result-measure probe seeds 1-3 ×120 | PASS (alone) | — | one FAIL 1 seen on b38e9a18 beside 2 other processes, rerun 0 → load flake |
+| face-pace-3 / 4 / 5 | PASS / PASS / PASS | — | face-pace-5 needs root «.» (raw dev root hangs, no charset) |
+| tell-face Fold / iPad | PASS / PASS | — | |
+| relshow-rt | PASS | — | |
+| role-parity | 1 FAIL (10 gaps: 8× P-ONLY label «Mệnh truyện: Buổi thỉnh an đầu tiên», N-ONLY drop, N-ONLY maid:beside) | **same 1 FAIL, same 10 gaps** | LIVE's, jss.js not touched by the stack |
+| dupfn | 163 | 162 | +faceOf jfocus×jnhv, note/route/who in jacct/jaccp — inside IIFEs |
+| global-names scan | 10 twice · 3 CLASH | 10 twice · 3 CLASH | no new clash |
+| quickcheck ×3 alone (timeout 1500 s each) | **FAIL** — all 3 runs hit the timeout before the last hooks (96-noise-hygiene / 97-kit-size-guard never finished). 96-kit-std-scan FAIL 2/2: **X21** ipad pick:lifted `button.kbtn.khok.kpk-gob` «plaque ✓ not in the TOP-RIGHT corner» (✓ sits BELOW the lifted plaque, shot out/ks-dcha/kit-std/ipad-pick-lift.png); X18 fold result `button.kit-x` 1/2 (flaky). 90-button-crawl FAIL 1/3 («vacuous home: 0 home taps», flaky). Other hooks rc 0 ×3. | hook 96-kit-std-scan alone on LIVE e38698cd: **PASS** (total 0); on stack-a: FAIL X21 1 > baseline 0 → **a stack-a regression, kit** | X21 = kitPick plaque layout (stack-a kpk CSS has a new grid plaque body vs LIVE: 151 vs 124 kpk rules). Law 9: not mine → E2-KIT seat. |
+| SIZE OK | **SIZE OK 09bad09a** (E2-KIT-3, static diff read; fe8d2575 kit files unchanged since its SIZE OK fe8d2575) | | |
+**URL gates → reviewer** (local http.server refused by the permission check for me and for E2-KIT-3; not worked around): d-focus-gm (+ «Nâng đỡ» lift), d-focus-gm-b (138/138 on fe8d2575 by E2-KIT-3), d-tier-range, d-chain, d-chain-plot-scan, kit-plaque-toncut (8/8 on 4100eb47 by E2-KIT-2), accuse-plaque Fold + iPad («none» iPad face fit: K-FACE-INSIDE in fe8d2575, not re-run), kk89b-wheel7, evid-door / evid-trade / dback / accuse-tier, kit-pick / kit-hand / kit-stage, Fold 755x1000 + iPad 1180x820 0 pageerror + shots of every changed door, old-save beyond quickcheck's.
+ev-talk-2 callers: NOT in (a) (they call kitTalk, which (a) removes) → they ride the (b) unit with card r12 (FOREMAN E2 agreed).
+
+**STATE (E2-DCHAIN-2, 05/12):** NOT RV READY yet — one kit fault left: X21 kitPick lifted-plaque ✓ placement on iPad (stack-a only; LIVE clean). Needs an E2-KIT fix, then quickcheck again (with a longer timeout, ≥2400 s). Every other in-process gate PASS or equal to LIVE.
+
+**HANDOVER (E2-DCHAIN-2, depth 3, START_CTX ~5 %):** tip review/d-chain-stack-a 09bad09a (built). Tools in /home/user/wt/dch-tools (not in git). Next: after the E2-KIT X21 fix lands on stack-a → rebuild → hook 96-kit-std-scan + quickcheck alone → RV READY with «URL gates → reviewer».
