@@ -236,3 +236,27 @@ KIT CHECK: text/logic only, no UI.
 4. Mutation vs 716fe789 for the r4 set (j85, j8, jface, j67 + the 110b163b files) → FAIL ≥5, exit 1.
 5. «RV READY review/d-result-measure <sha> (r4)» to the D-lane foreman (now FOREMAN B) AND reviewer RV-D-49 session_01964izFjtXFvDzQkjadQ27p + STATUS line.
 Do NOT commit offline-built index.html / sw.js / assets.json.
+
+## Round 4 — RESULT (D-RESULT-MEASURE-4, MAIN 225): RV READY review/d-result-measure dba8f897
+PRIORITY #1 CHECK: OD law 3 + 4 + 11 | main c28acc3f (LIVE) | review/d-result-measure 110b163b → dba8f897 | claims D-RESULT-MEASURE-4 (MAIN 225 worker).
+KIT CHECK: text/logic only, no UI.
+
+### Commits on 110b163b
+- e23acaa5 merge LIVE c3f55244 (+ CDN rebuild); A/B harness AB_DUMP=<S keys> (per-round JSON of S.<key>, prints the first deep diff).
+- dcea1143 merge LIVE c28acc3f (F-ONECORE-7). j71 conflict (3 blocks): our measured npc lines (spGot/affTxt) + main's `cd:MF7CD.*`; index.html / sw.js theirs, rebuilt once with CDN (build_site rc 0, sw.js has IMG + img/*.json).
+- bcee9660 **probe miss fixed (family)**: j67 res67 printed «Thái hậu → ta: thiện cảm +2 đến +3» after the tap, because it measured only the six stats and sent th / hh / Sức / Bạc to fmt (the face, a range, no clamp). Now there is ONE measured key list, `SPMK` (j1: six + suc, th, hh, bac). It replaces the six-key literal in all 24 r6k/r7k sites (j2, j42×2, j67×4, j72, j72c, j8, j83×2, j85, jagknow, jexam, jgenpc, jrd_cnv×4, jrd_thd, jrest, jroad×2). Scan **R6 SIXONLY** = a before/after measure over the six-key literal. CDN rebuild.
+- dba8f897 A/B strip adds `S.evd[..].proves`. Reason: it is the evidence's TEXT, copied from the result line that made it (j78:108 `c.__t`), and it is read only for display (j78:95/213 group-by-text counts, j79:229/989 rows). The other evd fields (ref, aim, how, when, ids) still count.
+
+### Tests (final code = bcee9660; dba8f897 changes only the test harness)
+- Scan `result-measure-scan.py`: FAIL 0. Mutation (j85/j8/jface/j67 → 716fe789; jaudit/jtoil/jcoopworld/j72/jmkt/jkring-item/jreign/jdc → efd647fd; the 11 SPMK-only files → dcea1143): FAIL 50, exit 1 (SIXONLY 24, GSIGN 11, SIGNRES 10, RAWRES 5). The ternary-sign rules R5 are kept.
+- Probe `result-measure.js <fin> 1,2,3 120`: 327 pieces, 0 mismatches. On 110b163b it had 1 mismatch: the res67 line above. The 2a «tiệc … chuyện trò đến chiều» miss did not come back: its pieces use affGot per guest, and the probe reads aff(v,S) for every rival (no probe change needed).
+- A/B LIVE c28acc3f vs bcee9660, AB_DUMP=evd,j70, seeds 1-5 × 240: **PASS on every seed**, 1034 rounds: log equal, round hashes equal, RNG equal (94860 / 53671 / 100958 / 84387 / 103977), 0 page errors.
+  - Seeds 2 and 3 ended their life at 120 and 174 rounds.
+  - Seeds 1 and 3 had only `S.evd.*.proves` text diffs (Danh -10 measured vs raw), stripped as above.
+  - S.j70: equal on all 240 rounds of seed 5. The earlier «S.j70 seed 5 round 124» does not reproduce on this base.
+- face-pace-3 PASS, face-pace-4 PASS (119 rows), face-pace-5 (root .) PASS (1740 rows, FAIL 0), tell-face PASS, one-core-guard PASS.
+- relshow-rt PASS on bcee9660. Its «ghen→oán 9» miss is a flake that was there before this branch: 1/6 runs on LIVE main and 1/6 on this branch, same message (random rival pair in the ghen→oán check).
+- Fold 755x1000: 60 taps, 0 page errors, 0 overflow. iPad 1180x820: 29 taps, 0 page errors, 0 overflow. Driver: 20 weeks of rivalsBuoi + tap the first visible `#modal .opts / #mb / #mr` button (else ✕) + endTurn.
+
+### Tool lesson (for reviewers)
+- Run result-measure.js / result-measure-ab.js on a SITE-BUILT root (index.html from build_site.sh, or `git show <sha>:index.html` into a folder). The raw `<wt>/dev/index.html` has no `<meta charset>`. Over the in-process http server the game script fails to parse, so `typeof start` never becomes a function and the run waits forever at 0 CPU. That is why the «~40 min» runs never finished. On a built root, 240 rounds take ~10 min per side.
