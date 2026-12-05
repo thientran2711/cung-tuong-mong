@@ -46,6 +46,7 @@ Note (not a fault): in co-op any centre card that is not hers / not the ring's o
 (5) Fold 755x1000 + iPad 1180x820 title boot: 0 pageerror, no h-scroll; e2e 07-after3 Fold shot looked at (result card, bars, footer intact) ✔. (6) dupfn ✔. (7) tests drive real rooms ✔.
 LIVE moved to d0edf060 (D-RESULT-MEASURE; touches jcoopworld.js kd op only, far from begin/snap): `git merge-tree` d0edf060 × 22b1c727 → conflicts index.html + sw.js ONLY (built files) → lander restacks with one CDN rebuild.
 **RV-E2-87 PASS review/e2-coop-t15 22b1c727** — descendant of c28acc3f, not of LIVE d0edf060: ★ LAND after a built-only restack on d0edf060 (dev merge clean). Ticket for parking: T15b device switch inside the 1 s window (LIVE-equal).
+<<<<<<< HEAD
 
 ## T16 re-review — review/e2-coop-t16 aa43cd24 — FAIL (RV-E2-87, 05/12)
 PRIORITY #1 CHECK: diff 7783314a..aa43cd24 and c28acc3f..aa43cd24 = dev/test/coop-emo-seat.js only (test-only, game = LIVE c28acc3f); LIVE now d0edf060 (coop/worker unchanged; jcoopworld.js 4 lines) — twin run on a d0edf060 build with the branch test; author's T18 ticket noted (FOREMAN E2), judged apart.
@@ -61,3 +62,5 @@ Faults:
 2. **F2 (cause of the red is not what the fix-round says)** fx-br-2 «week 1 merged on both» FAIL + «merged week 1: her act's feeling … n:0» — NO endmark in either trace (the new still-life wait passed). STUCK dump: guest pend:true, sent -1, endHold Q3→Q1, modal «Việc chủ sai» held UNDER an open kfoc ring («Hầu hạ 2/2 … ✓»), hold.cfd ["drop"]. That is the T14 game bug (dayq gate (c), card held under a focused ring; fixed by review/e2-coop-t14, not on LIVE yet) — a GAME fault showing through, not harness churn; the test was right to FAIL. The author's endmark/life-turn cause may be real for their run, but it is a second cause; write both in the family table.
 3. **F3 (same family, law 11)** :152 «later weeks: … never applied twice» passes q.n<=1 — in fx-br-2 her act was LOST (n:0 on both seats after weeks 2–3) and this line still said ok. Ask: n===1 (or FAIL with «act lost» when week 1 FAILed).
 On the T18 question (foreman): the run-2 red I saw is the T14 ring/card stick, not week-0 life churn; I could not reproduce a guest endmark in 6 runs (0 «(cause)» lines).
+=======
+>>>>>>> 7ddd53253 (RV-E2-87: T15 re-review PASS 22b1c727)
