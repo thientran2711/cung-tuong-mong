@@ -104,6 +104,8 @@ function dqRingWho(R){try{return R&&R.sel>=0&&R.list[R.sel]?R.list[R.sel].i:null
 function dqRingOwn(m){try{const R=dqRing();const i=dqRingWho(R);return i!=null&&!!m&&!!m.opts&&typeof dfWhoIdx==="function"&&dfWhoIdx(m)===i}catch(e){return false}}
 /* the card would open a jdfv encounter (.kfoc on the stage) while the ring covers the stage */
 function dqUnderRing(m){try{if(!dqRing()||!m||!m.opts||!m.opts.length||m.dfSeen||dqRingOwn(m))return false;if(typeof dfWhoIdx!=="function"||typeof dfEncOn!=="function")return false;return dfEncOn()&&dfWhoIdx(m)>=0}catch(e){return false}}
+/* T14: any person ring whose layer is on screen (focused or not), not the ring's own dialog */
+function dqRingUp(){try{const R=window.kitRing&&kitRing.cur;return !!(R&&R.L&&!(R.o&&R.o.modal)&&dqShown(R.L))}catch(e){return false}}
 function dqRingBack(){try{if(window.kitRing&&kitRing.cur){kitRing.close(true);DQ.stat.ringBack=(DQ.stat.ringBack||0)+1;return true}}catch(e){console.error("dayq ring",e)}return false}
 /* (3) the encounter of Q[0] is «playing» only while its view is on screen and on top of the stage (the ring's own adapter is its scene) */
 function dqEncGhost(){try{const D=window.DF,m=Q[0];if(!D||!D.F||!m||D.encM!==m)return false;if(typeof tab!=="undefined"&&tab!=="act")return false/* parked by a tab: her room waits for her (dqRoomWait cue, fix-6 A) */;let el=null;try{el=D.F.el}catch(e){}
@@ -240,6 +242,12 @@ function dqInstall(){
   /* r4 (LC22 HOLD, dress-tap FAIL: the «Xong việc» card her 1st Y phục tap queued was painted over Điểm trang at her NEXT tap): only a card THIS tap
      queued (not in DQ.preQ, the queue when her finger came down) is hers. A card that was already waiting when she tapped inside her own screen
      (Điểm trang / Tư trang / a shop / a picker / a mini-game / the person view) keeps waiting until she leaves it — never painted mid-flow. */
+  /* T14 (E2-COOP-1; laws 3 + 11, co-op servant-seat week stall): in a CO-OP ROOM the solo ring rules (1)/(2) and the «bring» tap (dqBring) do
+     not run (dqUi), so a centre card («Chương 2 khép lại», «Việc chủ sai» …) that holds her week end was either HELD behind the standing person
+     ring (gate (c) counts the focused ring as her activity; nothing in co-op brings it) or painted UNDER it (.kfoc z 46 over #modal z 42) when
+     the ring was not focused: she saw only the ring, both seats waited. Co-op: a card that is not the ring's own and not one her tap made steps
+     the ring back first, as solo (2). Paint / navigation only (no S key, no draw, no message) → one world kept; bots: off (dqUiC). */
+  try{if(window.COOPW&&COOPW.on&&dqUiC()&&Q.length&&!DQ.user&&Q[0]&&!Q[0].dfSeen&&!(DQ.mine&&Q[0]===DQ.mine)&&dqRingUp()&&!dqRingOwn(Q[0])){DQ.stat.ringCoop=(DQ.stat.ringCoop||0)+1;dqRingBack()}}catch(e){console.error("dayq ring coop",e)}
   let old=false;try{if(dqUiC()&&Q.length&&Q[0]!==DQ.mine){const a=dqActEl();if(a&&dqInside(a)){if(DQ.preQ&&DQ.preQ.has(Q[0])&&!DQ.user&&!dqPlaying()&&dqHidden($("modal")))old=true;else DQ.mine=Q[0]}}}catch(e){}
   if(dqHoldC()&&Q.length&&!DQ.user&&!(DQ.mine&&Q[0]===DQ.mine)&&!(dqUi()&&dqDawn())&&(old||dqActBlocks())){DQ.stat.actHeld++;try{const M=$("modal");if(M&&!dqHidden(M))DQ_HID.set.call(M,true)}catch(e){}dqArmModal();return}
   if(dqUi()&&Q.length&&dqDawn()&&!DQ.user){DQ.stat.modalHeld++;try{const M=$("modal");if(M&&!dqHidden(M))DQ_HID.set.call(M,true)}catch(e){}dqArmModal();return}
