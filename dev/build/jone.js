@@ -151,7 +151,7 @@ function pick(r,L,seed){const ok=L.filter(m=>!m.off);if(!ok.length)return null;c
  const top=Math.max(...ok.map(lv));const C=ok.filter(m=>lv(m)===top);const pm=Math.max(...C.map(m=>prefOf(r,m)));const P=C.filter(m=>prefOf(r,m)===pm);
  return P[h%P.length]}
 ONE.lv=m=>{const o=oddsM(m);return o>=100?KIT_ODDS.length-1:(typeof oddsLv==="function"?oddsLv(o):Math.floor(o*KIT_ODDS.length/100))};
-ONE.pick=pick;
+ONE.pick=pick;ONE.seedOf=(r,p,t)=>seedOf(r,who(p),t)/* E2-DCHAIN-2: the face / tap seed (turn:buổi:who:door:tier:logSeq), read by tests — never a second rule */;
 /* the pool a FLAT harm tier draws from (law 2 «many real results» + OD L2897 favour her): her best odds word and the word just below; the face lists exactly these (r3) */
 function pool(ok){const lv=ONE.lv;if(!ok.length)return ok;const top=Math.max(...ok.map(lv));return ok.filter(m=>lv(m)>=top-1)}
 ONE.pool=(r,L)=>{const ok=L.filter(m=>!m.off);return (M[r.k]||{}).harm&&FLAT.has(r.k)?pool(ok):ok};

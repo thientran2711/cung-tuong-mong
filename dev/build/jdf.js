@@ -64,7 +64,7 @@ window.dfNoHint=dfNoHint;
 function dfOneFace(o){if(!o||!o.door||typeof ONE!=="object"||!ONE||typeof ONE.mode!=="function"||ONE.mode(o.door)!=="tier"/* only a TIER-row door wears the ways face (jone WORD-CLEAR-2 ONE.face); a «one» row (talk sets) already shows its member's line */||typeof optLine!=="function"||typeof kitFaceOf!=="function")return null;
  /* the same family, a door with 2–3 tiers (the tap opens the tier card, «Dò la tin tức»): its Được / Mất = the RANGE over its open tiers — the door's own kit line
     (jone K-TIER-RANGE kline: Được / Mất union, odds range), the face the ways face hides; its Tốn stays the host's */
- const tier=o.one==="tier"&&typeof o.kline==="string"&&o.kline;if(o.one!=="one"&&!tier)return null;
+ const tier=(o.one==="tier"||!!o.ftier)&&typeof o.kline==="string"&&o.kline;/* E2-DCHAIN-2 (LIVE jone E2-N1-RIVAL r3/r4, RV-E2-13/19, OD L2897 «the face before the tap shows the tier's Tốn/Được/Mất range»): a FLAT tier button («Làm nhục · vừa», o.ftier) wears its tier kline (range over the variants it may run, «ra một trong: …») — never one picked member's line (the stack's D-FOCUS-GM face hid the other variants) */if(o.one!=="one"&&!tier)return null;
  try{const h=tier?o.kline:String(optLine(Object.assign({},o))||"");if(!h)return null;
  const rd=x=>{const e=document.createElement("div");e.innerHTML=/class="(kb|kr )/.test(x)?x:(typeof kitParse==="function"?kitParse(x):x);return e};const d=rd(h);
  /* Được / Mất (+ odds word) from the picked member's OWN line (jone d.mx, unflattened: a taste piece «chuộng giản dị» stays); Tốn from the option line (own price + the other ways' pieces) */
