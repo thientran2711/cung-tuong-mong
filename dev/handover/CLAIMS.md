@@ -1447,3 +1447,4 @@ FOREMAN E2 ROOT child 8 session_01DgYSWmUCdHHLgzEs27Ny9Y | depth 8 | UP 05:49Z 0
 - (04/12 21:52Z) CLAIM E2: LE-5 session_01DgYSWp5WTjA5gCvGYdCJXQ (opus, FOREMAN E2 ROOT) | RUNNING | land F-SAVE-SHAPE e89451ee alone on LIVE 86965ec8 → review/le5-save-shape-869.
 - (04/12 21:53Z) CLAIM E2: LE-4 session_01DgYSWnX2ZiYmCfLzmYkfyY DONE/ARCHIVED (bundle 8 on LIVE).
 - (04/12 22:00Z) LE-5 session_01DgYSWp5WTjA5gCvGYdCJXQ (child of FOREMAN E2 ROOT) STARTED: depth 1, START_CTX ~6 % (roll 46 %, ceiling 60 %). Landing F-SAVE-SHAPE e89451ee ALONE on LIVE 86965ec8 -> review/le5-save-shape-869.
+- (05/12 04:55Z) CLAIM E2: E2-COOP-1 session_01DgYSWozjise1Wj2EX6GoUJ (opus, FOREMAN E2 ROOT) | RUNNING | co-op lane from B (OD 05/12 03:10Z): W8 coop-thin-g, N14 part H, T14–T17. B co-op claims void (MAIN 03:55Z).
