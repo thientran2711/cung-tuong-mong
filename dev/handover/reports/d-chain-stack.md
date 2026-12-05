@@ -203,3 +203,43 @@ ev-talk-2 callers: NOT in (a) (they call kitTalk, which (a) removes) → they ri
 **HANDOVER (E2-DCHAIN-2, depth 3, START_CTX ~5 %):** tip review/d-chain-stack-a 09bad09a (built). Tools in /home/user/wt/dch-tools (not in git). Next: after the E2-KIT X21 fix lands on stack-a → rebuild → hook 96-kit-std-scan + quickcheck alone → RV READY with «URL gates → reviewer».
 
 **UPDATE (E2-DCHAIN-2, 05/12 ~17:55Z):** stack-a fast-forwarded to E2-KIT-3 X21 fix e106d3ec (kit-std-scan.js + KIT.md only, no build change). Hook 96-kit-std-scan alone on e106d3ec: PASS (total 0, baseline 28). **RV READY review/d-chain-stack-a e106d3ec · SIZE OK 09bad09a (same build)**. URL gates → reviewer: hook 96 on the new X21, kit-pick ✓ tap/clip, and the list above. quickcheck timeout ≥2400 s.
+
+### E2-DCHAIN-2 — RV-E2-91 FAULT 1 fix (role word printed twice)
+
+Cause: act-card3 (in the stack since the D-ACCUSE-TIER re-stack d14d65c5, not on LIVE) made a stranger's name the role word (`k61Cap(k61MaskT(p))`) instead of «???». The flip callers still printed `rankName(p)+" "+nameOf(p)`, so a stranger showed «Đáp ứng Đáp ứng».
+Fix (OD 29/11 ~19:34Z «a stranger's plate = her role word alone»):
+- jflip.js: new `rnOf(p)`. A stranger shows the role word ONCE; a known person shows rank + name. Used at all 4 places that printed rank + name: deck label :123, result tn :219, fin :224, night result :285. `tagOf` passes rank "" for a stranger, so the plate shows the role word once.
+- j61.js:206 (stage person card, same family): the rank line `k61Desc` («một vị Tần») is dropped when it only repeats the role word on the name line. A description that adds something (emp «một nam nhân áo vàng», th, eunuch…) stays.
+
+Family scan (rank word + mask role word in one line). Static grep over dev/build/j*.js: templates `${rank…} ${nameOf|k61MaskT|k61Mask|kitName|menStageNm|j59title(…)}` and kitNameRank(rank, masked) calls. Other rank+name pairs print the raw `p.name`; they are never the masked role word, so they are not this family.
+
+| site | before | after |
+|---|---|---|
+| jflip :123 deck label (title/aria) | «Đáp ứng Đáp ứng» | «Đáp ứng» |
+| jflip :219 result «Tối nay: / Hoàng thượng lật thẻ» | doubled | once |
+| jflip :224 fin «Đêm …: X» | doubled | once |
+| jflip :285 night result | doubled | once |
+| jflip tagOf (card plate) | rank «Đáp ứng» + name «Đáp ứng» (kit dedup) | role word once |
+| j61 :206 stage person card | name «Tần» + rank «Một vị Tần» | name «Tần» only |
+| jmen menStageNm (stage token getter) | role word alone (no rank before it) | unchanged, OK |
+| j59 j59tagHTML | stranger = role word alone (j59only) | unchanged, OK |
+| j61 :210/:213/:409 (pager, token tag, kname) | role word alone | unchanged, OK |
+
+Runtime probe (scratch, file://, iPad; cfResHTML for every live rival × 3 outcomes): e106d3ec build: 7/7 strangers doubled. Fixed build: 0/8 doubled, 0 «???», 0 pageerror.
+
+Fix commit: review/d-chain-stack-a **2dd5834c** (jflip.js + j61.js + rebuilt index.html/sw.js).
+
+URL gates over file:// (no server, no wrapper; test code from stack-a), on 2dd5834c, compared with the pre-fix build e106d3ec and LIVE e38698cd:
+
+| gate | 2dd5834c | e106d3ec | LIVE | verdict |
+|---|---|---|---|---|
+| hook 96 kit-std-scan | PASS 0 | — | PASS | OK |
+| kit-pick Fold+iPad | PASS | — | — | OK (RV-E2-91 repro) |
+| d-focus-gm-b | PASS 144/144 | | | OK |
+| kit-plaque-toncut | PASS 8/8 | | | OK |
+| accuse-plaque Fold+iPad, kk89b-wheel7, evid-door Fold+iPad, evid-trade, dback, accuse-tier Fold+iPad, kit-stage | PASS | | | OK |
+| kit-hand | FAIL 1 (ipad c2a text unscrolled) | PASS | FAIL 1 (same) | LIVE's (flaky) |
+| d-tier-range | FAIL 2/27 (lifted «Dò la» Tốn shows the per-tier list, test wants the nhẹ range) | FAIL 2/25 (same) | FAIL 2/23 (Tốn empty) | stack: test vs per-tier Tốn form (jone RV-215) — OPEN |
+| d-focus-gm | FAIL 7/148 (✓ runs another member than the face on «Hãm hại · nhẹ»; plaque khắc missing; P9 Được/Mất) | FAIL 10–11/144 | cannot run (no stack features) | stack, not from this fix — OPEN |
+| d-chain | FAIL 2/35 (Lời cảnh báo → Làm lành not in ≤2 taps) | FAIL 2/35 (same) | cannot run | stack — OPEN |
+| d-chain-plot-scan | FAIL 16 (poison/rumor door plaque Được/Mất ≠ real outcome 8/64 each) | FAIL 26 | cannot run | stack — OPEN |
