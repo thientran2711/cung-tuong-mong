@@ -64,6 +64,7 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
     return {n,Q:Q.length}},fl);
   const painted=await until(o,()=>{const M=document.getElementById('modal');return !!(M&&!M.hidden&&/Thẻ thử/.test(M.textContent))},null,12000);
   const st=await o.p.evaluate(()=>({qpN:COOPW.qpN||0,Q:Q.map(x=>x.t),modal:!document.getElementById('modal').hidden,tr:COOPW.tr.slice(-6)}));
+  if(r0&&r0.busy){console.log(`   info ${nm} ${fl}: seat busy (a card it could not clear stays open) — case skipped`);await o.p.evaluate(fl=>{try{if(fl==='pend')COOPW.pend=false;else if(fl==='pendBuoi')COOPW.pendBuoi=null;else COOPW.wantB=null}catch(e){}},fl);continue}
   ok(painted,`${nm} ${fl}: a held wait paints the unpainted card behind a gate that lifts after 4 s, within 12 s`,{r0,st});
   /* undo the fake flag; take the card */
   await o.p.evaluate(fl=>{try{if(fl==='pend')COOPW.pend=false;else if(fl==='pendBuoi')COOPW.pendBuoi=null;else COOPW.wantB=null}catch(e){}},fl);

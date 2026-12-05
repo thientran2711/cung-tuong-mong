@@ -994,7 +994,8 @@ let tryT=0;function tryEnd(){tryT=0;if(CW.on&&CW.pend&&resWait()){tryT=setTimeou
 window.coopQPaint=()=>qPaint();
 function qPaint(){try{if(!CW.on||!S||S.dead||!Array.isArray(Q)||!Q.length)return;const M=document.getElementById("modal");if(!M||!M.hidden)return;
  /* RV-E2-88 F5: the gate that holds an unpainted card is named in the trace once per change (a stall then says what it waits on) */
- const B=document.body;const gate=S.mg?"mg":B&&B.classList.contains("kscn-on")?"kscn":typeof kitDialogOpen==="function"&&kitDialogOpen()?"dlg":"";
+ const B=document.body;const dlgOf=()=>{try{for(const d of document.querySelectorAll('[role="dialog"]')){if(d.closest("#rtoast,#kupdline,#modal"))continue;if(!d.getClientRects().length)continue;const cs=getComputedStyle(d);if(cs.visibility==="hidden"||+cs.opacity===0)continue;return (d.id||String(d.className).split(" ").slice(0,2).join("."))}}catch(e){}return "?"};
+ const gate=S.mg?"mg":B&&B.classList.contains("kscn-on")?"kscn":typeof kitDialogOpen==="function"&&kitDialogOpen()?"dlg:"+dlgOf():"";
  if(gate){const g="qPaint gate "+gate+" Q"+Q.length;if(CW.qpGate!==g){CW.qpGate=g;T(g)}return}CW.qpGate="";/* not body.kdlg-on: it lags one frame (rAF) behind; kitDialogOpen() is the live answer */
  const ms=BAL.coopTm.qPaintMs,n=Date.now();if(CW.qpTop===Q[0]&&n-CW.qpAt<ms)return
  CW.qpTop=Q[0];CW.qpAt=n;CW.qpN=(CW.qpN||0)+1;T("qPaint Q"+Q.length);showModal()}catch(e){console.error("qPaint",e)}}
