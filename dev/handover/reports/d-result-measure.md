@@ -260,3 +260,44 @@ KIT CHECK: text/logic only, no UI.
 
 ### Tool lesson (for reviewers)
 - Run result-measure.js / result-measure-ab.js on a SITE-BUILT root (index.html from build_site.sh, or `git show <sha>:index.html` into a folder). The raw `<wt>/dev/index.html` has no `<meta charset>`. Over the in-process http server the game script fails to parse, so `typeof start` never becomes a function and the run waits forever at 0 CPU. That is why the «~40 min» runs never finished. On a built root, 240 rounds take ~10 min per side.
+
+## Round 4 — FIX for RV-MAIN-1 (D-RESULT-MEASURE-4): RV READY review/d-result-measure d0edf060
+PRIORITY #1 CHECK: OD law 3 + 11 | main c28acc3f (LIVE, contained) | review/d-result-measure dba8f897 → d0edf060 | claims D-RESULT-MEASURE-4.
+
+### F1: every listed post-tap line now prints the landed change (spGot / a before-after read)
+- Danh: jnroadhp nhFin, jcmaid cnTurn, jky seen (her or NPC).
+- Thái hậu: jvisit:94, jemoact «thái hậu» tdui (Sức + th), jemoact ext gian / vui (617/618/619), j72 gioiTh fn (NPC).
+- Sức: jlooks hot tea (the sibling of :122), j8 miscarriage ×2, jkh miscarriage, jmort stillbirth / keep mother / hard birth, jky cure.
+- jky st: Sức is now measured too (the `k!=="suc"` exception is gone). jky NPC finder cost Sức / Bạc is measured. For her, that cost is the card fx (Tốn), paid by the runner.
+- j24 svPunishNoCause: Đức (her or NPC master) and the servant's clamped thiện cảm.
+- jts guard: Sủng / Danh.
+- jemoact `eaN(p,lab,n,got)`: got = n is landed, printed as is. Every caller now passes a measured value:
+  - eyen NPC Sủng (469), evui Sủng (613/614);
+  - «quý ngươi» tinh (475/476);
+  - Tài con (493/500/608), plus «được thương» fond (608);
+  - egian her Sủng (612). The «Sủng của mỗi người −n» group clause is an ALLOW.
+- Bạc costs with no gate in sight are measured: j77 accLead, jact rare buy, jinv buy, jworld pay cut.
+
+### F2: scan R7 SAMEEXPR
+- Rule: a write of key k with expression E (apply / ap / apx / ap67 {k:E}, or p.k = cl/clp/Math.max/min(p.k ± E, …)). Then, on the same line or the next 2 lines, the label of k printed with ±${E}, ${balSg|sgn|balAb|sg(E)} or eaN(…,"label",E), with no spGot / affGot / spFxGot between.
+- Named ALLOWs, keyed by (file, E), each with its reason:
+  - BẠC GAIN: no pace, no upper cap; j1 apply floors her Bạc at 0 only. 21 sites.
+  - GATED BẠC COST: bac ≥ cost checked, or min(cost, bac), or lock:. 11 sites.
+  - T7 offer faces (j72 tr:): shown before «Nhận lời».
+  - The jemoact group clause.
+- Scan on d0edf060: FAIL 0.
+
+### F3: mutation
+- Revert jnroadhp / jcmaid / jlooks to dba8f897 → SAMEEXPR 3 (jcmaid:99, jlooks:159, jnroadhp:54), exit 1.
+- Revert all 16 fixed files → FAIL 23, exit 1.
+
+### Gates on d0edf060 (site-built roots)
+- Probe seeds 1-3 × 120: 422 pieces, 0 mismatches.
+- A/B LIVE c28acc3f vs d0edf060, seeds 1-5 × 240: PASS on every seed, 1034 rounds. Log, hashes and RNG are equal (94860 / 53671 / 100958 / 84387 / 103977). Only `S.evd.*.proves` text differs, and it is stripped.
+- face-pace-3 / 4 / 5 PASS, tell-face PASS, relshow-rt PASS.
+- Fold 755x1000: 48 taps, 0 page errors. iPad 1180x820: 43 taps, 0 page errors. 0 overflow on both.
+- quickcheck.sh, run alone: own build = committed, core gates PASS, all 19 hooks done. **perf FAIL on ceilings only, and these were there before:**
+  - day-life longTasks200 104 / 91 / 86 > 72, and longTaskMaxMs 6809 > 5000.
+  - LIVE c28acc3f vs LIVE on the same box fails the same two ceilings: day life 78 > 72, longTaskMaxMs 5810 > 5000.
+  - Against LIVE every gate passes: render 305/331, tab 625/619, buổi 6951/5697 (gate 8545), tasks>200 91/86 (gate 129).
+  - An earlier quickcheck run beside the A/B jobs timed out, and its button-crawl was vacuous (0 home taps, CPU starvation). In the solo run the button-crawl hook ran clean.
