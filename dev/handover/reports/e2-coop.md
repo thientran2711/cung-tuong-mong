@@ -43,3 +43,24 @@ Family (law 11) — every reader of the rolling copy and every deferred writer:
 | endMark (life ended) | clears svT on purpose | unchanged |
 | server seat push throttle seatT (3 s) | a device switch inside 3 s could miss the act | flush pushes now (snapSave(true)) ✔ |
 Test dev/test/coop-t15-flush.js (real room, local Worker; each seat: Danh +7 and one khắc + render, re-begin after DT): LIVE c3f55244 **FAIL 2** (R1 150 ms guest + host lost; R2 1600 ms control kept) → fix **ALL PASS 11**. one-core-guard PASS · coop-one-world PASS. No UI / size hunk.
+
+## T14 — co-op servant-seat week stall (review/e2-coop-t14 e482330f, off LIVE c3f55244)
+Repro on LIVE (coop-emo-seat twin run, LIVE c3f55244 1 of 3 and 3 of 3 sets): servant guest (cnv), STUCK week 2: guest pend:true sent:1, Q [«Chương 2 khép lại», «Chương 3 …»], `#modal` «Chương 2 khép lại» (✕ only) open, and over it the person ring `.kfoc kfoc-still` (tabs «Hầu hạ 2/2 · Ban thưởng 0/1 · Giao thiệp 0/1», plaques, ✓). KIT layers: #modal z 42 < .kfoc z 46.
+Root cause = GAME (co-op only): jdayq keeps cards off the ring in SOLO only — rule (2) steps the ring back for a visitor card, rule (1) holds a card while she talks and ONE tap on «Sang ngày mới / Chờ tin» brings it (dqBring); all behind dqUi() = solo. In a co-op room gate (c) (dqUiC, DAYQ-3) still HOLDS the card while the focused ring is open, but nothing brings it (no dqBring, #next says «Chờ hảo hữu…»); when the ring is not focused the card is painted UNDER it. Either way she sees only the ring and her week end never goes out (both seats wait). The bot's loop on full-quota plaques is the same picture.
+Fix (jdayq showModal wrapper, before gate (c)): in a co-op room a card that is not the ring's own (dqRingOwn), not one her tap made (DQ.user / DQ.mine), not a jdfv encounter (dfSeen) steps any on-screen person ring back first (dqRingUp + dqRingBack) = solo rule (2) applied to every centre card. Paint / navigation only (no S key, no draw, no message → one world kept); bots off (dqUiC); solo untouched (COOPW.on guard).
+Family (law 11) — every layer that can stand above a centre card in a co-op room:
+| layer over #modal | before (co-op) | after |
+|---|---|---|
+| person ring, focused (.kfoc via kitRing, sel ≥ 0) | card held by gate (c), nothing brings it → stall | ring steps back, card shown ✔ |
+| person ring, not focused (kfoc-still) | card painted under it → invisible | ring steps back ✔ |
+| ring's own card (visitor about the held person, dqRingOwn) | plays in the ring | unchanged ✔ |
+| jdfv person view she opened (DF.F, not the ring) | held by gate (c) until she closes it (its ✕ on screen) = DAYQ-3 rule | unchanged (her own view, visible way out) |
+| kit scene .kscn (z 57) | qPaint / gate waits for the scene end | unchanged |
+| result card #rtoast | above #modal by design (KIT 7.4) | unchanged |
+| a card left unpainted in Q | qPaint (cqp, LIVE) | unchanged |
+Test dev/test/coop-t14-ring.js (real room, local Worker, each seat: ring open + focused, then a queued card): LIVE **FAIL 2** (card not shown, ring still up) → fix **ALL PASS 11** (control: ring with no card stays open). Regressions: dayq-hold-coop 14/14 ×2 (one earlier red A3 «kit scene not open at 400 ms» under a 3-suite CPU load; LIVE 14/14), dayq-ring (solo, Fold + iPad) PASS 22, one-core PASS, build rc 0. coop-emo-seat ×3 on T14 + coop-e2e twin running. No UI / size hunk (no kit part touched; the ring closes through its own kitRing.close).
+
+## T16 — coop-emo-seat start-compare race (review/e2-coop-t16 14cb9c72, test-only)
+same() with no merged-week snapshot now calls the host's HL.check and, when it sent something, waits (≤15 s) until the guest's HL.stat applied/miss moves, then compares. Runs: T16 ×3 = 25/25 ×3 (the sync branch logged «0 to send» each time = the race did not fire in these runs) vs LIVE ×3 = 25/25, 23/25, 23/25 (LIVE reds = week-3 servant stall = T14, plus the after-rejoin diff that follows it). Honest note: the race itself (B saw 2–3 in 20) was not reproduced in 6 runs; the fix is the mechanism B named.
+
+## T17 — KIT REQUEST filed (K-TB-FIT-RELAY, dev/kit/KIT_REQUESTS.md 24807d31); co-op seat stopped on it (kit part, law 9).
