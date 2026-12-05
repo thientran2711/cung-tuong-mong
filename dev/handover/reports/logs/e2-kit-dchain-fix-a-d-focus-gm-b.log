@@ -1,0 +1,156 @@
+PASS Fold: jobs found (12: Dò la, Dò la (nơi chốn), Tung tin đồn, Tung tin đồn (nơi chốn), Bỏ độc vào trà nàng, Bỏ độc vào trà nàng (nơi chốn), Đẩy con nàng xuống hồ, Đẩy con nàng xuống hồ (nơi chốn), Vu oan, Vu oan (nơi chốn), Nghe lén, Mua chuộc)
+PASS Fold «Dò la»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Nghe ngóng","Giao cho người làm"],"close":[],"x":true}
+PASS Fold «Dò la» → «Bại» lifted: Được / Mất rows drawn  {"Thành":["chứng cứ +1 nếu tìm ra","Tâm cơ +","tin cậy Thải Nguyệt +++"],"Mất":["bị lộ: thiện cảm −−","oán ta ++"],"Ghi chú":["(tự chơi 30 giây: khéo thì lên Có cơ, vụng thì xuống Khó lường)"]}
+PASS Fold «Dò la» → «Bại»: stat changes are marks (no exact signed number)  []
+PASS Fold «Dò la» → «Bại»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị lộ: thiện cảm −−","oán ta ++"]
+PASS Fold «Dò la» → «Bại» lifted: Được / Mất rows drawn  {"Thành":["chứng cứ +1 nếu tìm ra","Tâm cơ +","tin cậy Thải Nguyệt +++"],"Mất":["bị lộ: thiện cảm −−","oán ta ++"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS Fold «Dò la» → «Bại»: stat changes are marks (no exact signed number)  []
+PASS Fold «Dò la» → «Bại»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị lộ: thiện cảm −−","oán ta ++"]
+PASS Fold «Dò la (nơi chốn)»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Nghe ngóng","Giao cho người làm"],"close":[],"x":true}
+PASS Fold «Dò la (nơi chốn)» → «Bại» lifted: Được / Mất rows drawn  {"Thành":["chứng cứ +1 nếu tìm ra","Tâm cơ +","tin cậy Thải Nguyệt +++"],"Mất":["bị lộ: thiện cảm −−","oán ta ++"],"Ghi chú":["(tự chơi 30 giây: khéo thì lên Có cơ, vụng thì xuống Khó lường)"]}
+PASS Fold «Dò la (nơi chốn)» → «Bại»: stat changes are marks (no exact signed number)  []
+PASS Fold «Dò la (nơi chốn)» → «Bại»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị lộ: thiện cảm −−","oán ta ++"]
+PASS Fold «Dò la (nơi chốn)» → «Bại» lifted: Được / Mất rows drawn  {"Thành":["chứng cứ +1 nếu tìm ra","Tâm cơ +","tin cậy Thải Nguyệt +++"],"Mất":["bị lộ: thiện cảm −−","oán ta ++"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS Fold «Dò la (nơi chốn)» → «Bại»: stat changes are marks (no exact signed number)  []
+PASS Fold «Dò la (nơi chốn)» → «Bại»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị lộ: thiện cảm −−","oán ta ++"]
+PASS Fold «Tung tin đồn»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Truyền lời","Giao cho người làm"],"close":[],"x":true}
+PASS Fold «Tung tin đồn» → «Tự ra tay: Truyền lời» lifted: Được / Mất rows drawn  {"Thành":["Danh nàng ta −−−, Bạc −−"],"Mất":["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"],"Ghi chú":["(tự chơi 3 hồi, mỗi hồi 11 giây: khéo thì lên Có cơ, vụng thì xuống Khó lường)"]}
+PASS Fold «Tung tin đồn» → «Tự ra tay: Truyền lời»: stat changes are marks (no exact signed number)  []
+PASS Fold «Tung tin đồn» → «Tự ra tay: Truyền lời»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"]
+PASS Fold «Tung tin đồn» → «Giao cho người làm» lifted: Được / Mất rows drawn  {"Thành":["Danh nàng ta −−−, Bạc −−"],"Mất":["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS Fold «Tung tin đồn» → «Giao cho người làm»: stat changes are marks (no exact signed number)  []
+PASS Fold «Tung tin đồn» → «Giao cho người làm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"]
+PASS Fold «Tung tin đồn (nơi chốn)»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Truyền lời","Giao cho người làm"],"close":[],"x":true}
+PASS Fold «Tung tin đồn (nơi chốn)» → «Tự ra tay: Truyền lời» lifted: Được / Mất rows drawn  {"Thành":["Danh nàng ta −−−, Bạc −−"],"Mất":["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"],"Ghi chú":["(tự chơi 3 hồi, mỗi hồi 11 giây: khéo thì lên Có cơ, vụng thì xuống Khó lường)"]}
+PASS Fold «Tung tin đồn (nơi chốn)» → «Tự ra tay: Truyền lời»: stat changes are marks (no exact signed number)  []
+PASS Fold «Tung tin đồn (nơi chốn)» → «Tự ra tay: Truyền lời»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"]
+PASS Fold «Tung tin đồn (nơi chốn)» → «Giao cho người làm» lifted: Được / Mất rows drawn  {"Thành":["Danh nàng ta −−−, Bạc −−"],"Mất":["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS Fold «Tung tin đồn (nơi chốn)» → «Giao cho người làm»: stat changes are marks (no exact signed number)  []
+PASS Fold «Tung tin đồn (nơi chốn)» → «Giao cho người làm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"]
+PASS Fold «Bỏ độc vào trà nàng»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Thời cơ","Giao cho người làm"],"close":[],"x":true}
+PASS Fold «Bỏ độc vào trà nàng» → «Tự ra tay: Thời cơ» lifted: Được / Mất rows drawn  {"Thành":["nàng ta trúng độc","nàng ta không chết (có thuốc giải)"],"Mất":["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"],"Ghi chú":["(tự chơi 3 hồi, mỗi hồi 8 giây: khéo thì lên Hiểm, vụng thì xuống Mong manh)"]}
+PASS Fold «Bỏ độc vào trà nàng» → «Tự ra tay: Thời cơ»: stat changes are marks (no exact signed number)  []
+PASS Fold «Bỏ độc vào trà nàng» → «Tự ra tay: Thời cơ»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"]
+PASS Fold «Bỏ độc vào trà nàng» → «Giao cho người làm» lifted: Được / Mất rows drawn  {"Thành":["nàng ta trúng độc","nàng ta không chết (có thuốc giải)"],"Mất":["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS Fold «Bỏ độc vào trà nàng» → «Giao cho người làm»: stat changes are marks (no exact signed number)  []
+PASS Fold «Bỏ độc vào trà nàng» → «Giao cho người làm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"]
+PASS Fold «Bỏ độc vào trà nàng (nơi chốn)»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Thời cơ","Giao cho người làm"],"close":[],"x":true}
+PASS Fold «Bỏ độc vào trà nàng (nơi chốn)» → «Tự ra tay: Thời cơ» lifted: Được / Mất rows drawn  {"Thành":["nàng ta trúng độc","nàng ta không chết (có thuốc giải)"],"Mất":["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"],"Ghi chú":["(tự chơi 3 hồi, mỗi hồi 8 giây: khéo thì lên Hiểm, vụng thì xuống Mong manh)"]}
+PASS Fold «Bỏ độc vào trà nàng (nơi chốn)» → «Tự ra tay: Thời cơ»: stat changes are marks (no exact signed number)  []
+PASS Fold «Bỏ độc vào trà nàng (nơi chốn)» → «Tự ra tay: Thời cơ»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"]
+PASS Fold «Bỏ độc vào trà nàng (nơi chốn)» → «Giao cho người làm» lifted: Được / Mất rows drawn  {"Thành":["nàng ta trúng độc","nàng ta không chết (có thuốc giải)"],"Mất":["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS Fold «Bỏ độc vào trà nàng (nơi chốn)» → «Giao cho người làm»: stat changes are marks (no exact signed number)  []
+PASS Fold «Bỏ độc vào trà nàng (nơi chốn)» → «Giao cho người làm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"]
+PASS Fold «Đẩy con nàng xuống hồ»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Thời cơ","Giao cho người làm"],"close":[],"x":true}
+PASS Fold «Đẩy con nàng xuống hồ» → «Tự ra tay: Thời cơ» lifted: Được / Mất rows drawn  {"Thành":["con nàng ta rơi xuống hồ","con nàng ta chết: khả năng rất cao"],"Mất":["bị bắt: Danh −−−","bị phạt: cấm túc 1 tháng"],"Ghi chú":["(tự chơi 3 hồi, mỗi hồi 8 giây: khéo thì lên Có cơ, vụng thì xuống Khó lường)"]}
+PASS Fold «Đẩy con nàng xuống hồ» → «Tự ra tay: Thời cơ»: stat changes are marks (no exact signed number)  []
+PASS Fold «Đẩy con nàng xuống hồ» → «Tự ra tay: Thời cơ»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị bắt: Danh −−−","bị phạt: cấm túc 1 tháng"]
+PASS Fold «Đẩy con nàng xuống hồ» → «Giao cho người làm» lifted: Được / Mất rows drawn  {"Thành":["con nàng ta rơi xuống hồ","con nàng ta chết: khả năng rất cao"],"Mất":["bị bắt: Danh −−−","bị phạt: cấm túc 1 tháng"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS Fold «Đẩy con nàng xuống hồ» → «Giao cho người làm»: stat changes are marks (no exact signed number)  []
+PASS Fold «Đẩy con nàng xuống hồ» → «Giao cho người làm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị bắt: Danh −−−","bị phạt: cấm túc 1 tháng"]
+PASS Fold «Đẩy con nàng xuống hồ (nơi chốn)»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Thời cơ","Giao cho người làm"],"close":[],"x":true}
+PASS Fold «Đẩy con nàng xuống hồ (nơi chốn)» → «Tự ra tay: Thời cơ» lifted: Được / Mất rows drawn  {"Thành":["con nàng ta rơi xuống hồ","con nàng ta chết: khả năng rất cao"],"Mất":["bị bắt: Danh −−−","bị phạt: cấm túc 1 tháng"],"Ghi chú":["(tự chơi 3 hồi, mỗi hồi 8 giây: khéo thì lên Có cơ, vụng thì xuống Khó lường)"]}
+PASS Fold «Đẩy con nàng xuống hồ (nơi chốn)» → «Tự ra tay: Thời cơ»: stat changes are marks (no exact signed number)  []
+PASS Fold «Đẩy con nàng xuống hồ (nơi chốn)» → «Tự ra tay: Thời cơ»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị bắt: Danh −−−","bị phạt: cấm túc 1 tháng"]
+PASS Fold «Đẩy con nàng xuống hồ (nơi chốn)» → «Giao cho người làm» lifted: Được / Mất rows drawn  {"Thành":["con nàng ta rơi xuống hồ","con nàng ta chết: khả năng rất cao"],"Mất":["bị bắt: Danh −−−","bị phạt: cấm túc 1 tháng"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS Fold «Đẩy con nàng xuống hồ (nơi chốn)» → «Giao cho người làm»: stat changes are marks (no exact signed number)  []
+PASS Fold «Đẩy con nàng xuống hồ (nơi chốn)» → «Giao cho người làm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị bắt: Danh −−−","bị phạt: cấm túc 1 tháng"]
+  («Vu oan»: no scheme-game card for this deed in this world — skipped)
+  («Vu oan (nơi chốn)»: no scheme-game card for this deed in this world — skipped)
+PASS Fold «Nghe lén»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Nghe ngóng","Giao cho người làm"],"close":[],"x":true}
+PASS Fold «Nghe lén» → «Bại» lifted: Được / Mất rows drawn  {"Thành":["biết 1 điều thật về nàng ta","chứng cứ +1 nếu nàng ta từng làm điều sai"],"Mất":["Tốn công, không được gì"],"Ghi chú":["Nghe lén câu chuyện","(tự chơi 30 giây: khéo thì lên Tùy duyên, vụng thì xuống Hiểm)"]}
+PASS Fold «Nghe lén» → «Bại»: stat changes are marks (no exact signed number)  []
+PASS Fold «Nghe lén» → «Bại»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["Tốn công, không được gì"]
+PASS Fold «Nghe lén» → «Bại» lifted: Được / Mất rows drawn  {"Thành":["biết 1 điều thật về nàng ta","chứng cứ +1 nếu nàng ta từng làm điều sai"],"Mất":["Tốn công, không được gì"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt","Nghe lén câu chuyện"]}
+PASS Fold «Nghe lén» → «Bại»: stat changes are marks (no exact signed number)  []
+PASS Fold «Nghe lén» → «Bại»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["Tốn công, không được gì"]
+PASS Fold «Mua chuộc»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Mặc cả","Giao cho người làm"],"close":[],"x":true}
+PASS Fold «Mua chuộc» → «Kèm» lifted: Được / Mất rows drawn  {"Thành":["thành tai mắt của ta","tốn 30 bạc"],"Mất":["không mất bạc"],"Ghi chú":["Mua chuộc một vị cung nữ","(tự chơi 3 hồi, mỗi hồi 9 giây: khéo thì lên Hiểm, vụng thì xuống Mong manh)"]}
+PASS Fold «Mua chuộc» → «Kèm»: stat changes are marks (no exact signed number)  []
+PASS Fold «Mua chuộc» → «Kèm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["không mất bạc"]
+PASS Fold «Mua chuộc» → «Kèm» lifted: Được / Mất rows drawn  {"Thành":["thành tai mắt của ta","tốn 30 bạc"],"Mất":["không mất bạc"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt","Mua chuộc một vị cung nữ"]}
+PASS Fold «Mua chuộc» → «Kèm»: stat changes are marks (no exact signed number)  []
+PASS Fold «Mua chuộc» → «Kèm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["không mất bạc"]
+PASS Fold: page errors 0
+PASS iPad: jobs found (12: Dò la, Dò la (nơi chốn), Tung tin đồn, Tung tin đồn (nơi chốn), Bỏ độc vào trà nàng, Bỏ độc vào trà nàng (nơi chốn), Đẩy con nàng xuống hồ, Đẩy con nàng xuống hồ (nơi chốn), Vu oan, Vu oan (nơi chốn), Nghe lén, Mua chuộc)
+PASS iPad «Dò la»: no close-only card drawn; leaving = the kit ✕  {"cards":[],"close":[],"x":true}
+PASS iPad «Dò la (nơi chốn)»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Nghe ngóng","Giao cho người làm"],"close":[],"x":true}
+PASS iPad «Dò la (nơi chốn)» → «Bại» lifted: Được / Mất rows drawn  {"Thành":["chứng cứ +1 nếu tìm ra","Tâm cơ +","tin cậy Thải Nguyệt +++"],"Mất":["bị lộ: thiện cảm −−","oán ta ++"],"Ghi chú":["(tự chơi 30 giây: khéo thì lên Có cơ, vụng thì xuống Khó lường)"]}
+PASS iPad «Dò la (nơi chốn)» → «Bại»: stat changes are marks (no exact signed number)  []
+PASS iPad «Dò la (nơi chốn)» → «Bại»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị lộ: thiện cảm −−","oán ta ++"]
+PASS iPad «Dò la (nơi chốn)» → «Bại» lifted: Được / Mất rows drawn  {"Thành":["chứng cứ +1 nếu tìm ra","Tâm cơ +","tin cậy Thải Nguyệt +++"],"Mất":["bị lộ: thiện cảm −−","oán ta ++"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS iPad «Dò la (nơi chốn)» → «Bại»: stat changes are marks (no exact signed number)  []
+PASS iPad «Dò la (nơi chốn)» → «Bại»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị lộ: thiện cảm −−","oán ta ++"]
+PASS iPad «Tung tin đồn»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Truyền lời","Giao cho người làm"],"close":[],"x":true}
+PASS iPad «Tung tin đồn» → «Tự ra tay: Truyền lời» lifted: Được / Mất rows drawn  {"Thành":["Danh nàng ta −−−, Bạc −−"],"Mất":["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"],"Ghi chú":["(tự chơi 3 hồi, mỗi hồi 11 giây: khéo thì lên Có cơ, vụng thì xuống Khó lường)"]}
+PASS iPad «Tung tin đồn» → «Tự ra tay: Truyền lời»: stat changes are marks (no exact signed number)  []
+PASS iPad «Tung tin đồn» → «Tự ra tay: Truyền lời»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"]
+PASS iPad «Tung tin đồn» → «Giao cho người làm» lifted: Được / Mất rows drawn  {"Thành":["Danh nàng ta −−−, Bạc −−"],"Mất":["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS iPad «Tung tin đồn» → «Giao cho người làm»: stat changes are marks (no exact signed number)  []
+PASS iPad «Tung tin đồn» → «Giao cho người làm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"]
+PASS iPad «Tung tin đồn (nơi chốn)»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Truyền lời","Giao cho người làm"],"close":[],"x":true}
+PASS iPad «Tung tin đồn (nơi chốn)» → «Tự ra tay: Truyền lời» lifted: Được / Mất rows drawn  {"Thành":["Danh nàng ta −−−, Bạc −−"],"Mất":["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"],"Ghi chú":["(tự chơi 3 hồi, mỗi hồi 11 giây: khéo thì lên Có cơ, vụng thì xuống Khó lường)"]}
+PASS iPad «Tung tin đồn (nơi chốn)» → «Tự ra tay: Truyền lời»: stat changes are marks (no exact signed number)  []
+PASS iPad «Tung tin đồn (nơi chốn)» → «Tự ra tay: Truyền lời»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"]
+PASS iPad «Tung tin đồn (nơi chốn)» → «Giao cho người làm» lifted: Được / Mất rows drawn  {"Thành":["Danh nàng ta −−−, Bạc −−"],"Mất":["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS iPad «Tung tin đồn (nơi chốn)» → «Giao cho người làm»: stat changes are marks (no exact signed number)  []
+PASS iPad «Tung tin đồn (nơi chốn)» → «Giao cho người làm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++"]
+PASS iPad «Bỏ độc vào trà nàng»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Thời cơ","Giao cho người làm"],"close":[],"x":true}
+PASS iPad «Bỏ độc vào trà nàng» → «Tự ra tay: Thời cơ» lifted: Được / Mất rows drawn  {"Thành":["nàng ta trúng độc","nàng ta không chết (có thuốc giải)"],"Mất":["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"],"Ghi chú":["(tự chơi 3 hồi, mỗi hồi 8 giây: khéo thì lên Hiểm, vụng thì xuống Mong manh)"]}
+PASS iPad «Bỏ độc vào trà nàng» → «Tự ra tay: Thời cơ»: stat changes are marks (no exact signed number)  []
+PASS iPad «Bỏ độc vào trà nàng» → «Tự ra tay: Thời cơ»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"]
+PASS iPad «Bỏ độc vào trà nàng» → «Giao cho người làm» lifted: Được / Mất rows drawn  {"Thành":["nàng ta trúng độc","nàng ta không chết (có thuốc giải)"],"Mất":["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS iPad «Bỏ độc vào trà nàng» → «Giao cho người làm»: stat changes are marks (no exact signed number)  []
+PASS iPad «Bỏ độc vào trà nàng» → «Giao cho người làm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"]
+PASS iPad «Bỏ độc vào trà nàng (nơi chốn)»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Thời cơ","Giao cho người làm"],"close":[],"x":true}
+PASS iPad «Bỏ độc vào trà nàng (nơi chốn)» → «Tự ra tay: Thời cơ» lifted: Được / Mất rows drawn  {"Thành":["nàng ta trúng độc","nàng ta không chết (có thuốc giải)"],"Mất":["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"],"Ghi chú":["(tự chơi 3 hồi, mỗi hồi 8 giây: khéo thì lên Hiểm, vụng thì xuống Mong manh)"]}
+PASS iPad «Bỏ độc vào trà nàng (nơi chốn)» → «Tự ra tay: Thời cơ»: stat changes are marks (no exact signed number)  []
+PASS iPad «Bỏ độc vào trà nàng (nơi chốn)» → «Tự ra tay: Thời cơ»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"]
+PASS iPad «Bỏ độc vào trà nàng (nơi chốn)» → «Giao cho người làm» lifted: Được / Mất rows drawn  {"Thành":["nàng ta trúng độc","nàng ta không chết (có thuốc giải)"],"Mất":["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS iPad «Bỏ độc vào trà nàng (nơi chốn)» → «Giao cho người làm»: stat changes are marks (no exact signed number)  []
+PASS iPad «Bỏ độc vào trà nàng (nơi chốn)» → «Giao cho người làm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị tra ra: tội chết — năm đầu được tha một lần: giáng một bậc","cấm túc 3 tháng","Danh −−−","Sủng −−−"]
+PASS iPad «Đẩy con nàng xuống hồ»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Thời cơ","Giao cho người làm"],"close":[],"x":true}
+PASS iPad «Đẩy con nàng xuống hồ» → «Tự ra tay: Thời cơ» lifted: Được / Mất rows drawn  {"Thành":["con nàng ta rơi xuống hồ","con nàng ta chết: khả năng rất cao"],"Mất":["bị bắt: Danh −−−","bị phạt: cấm túc 2 tháng"],"Ghi chú":["(tự chơi 3 hồi, mỗi hồi 8 giây: khéo thì lên Tùy duyên, vụng thì xuống Hiểm)"]}
+PASS iPad «Đẩy con nàng xuống hồ» → «Tự ra tay: Thời cơ»: stat changes are marks (no exact signed number)  []
+PASS iPad «Đẩy con nàng xuống hồ» → «Tự ra tay: Thời cơ»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị bắt: Danh −−−","bị phạt: cấm túc 2 tháng"]
+PASS iPad «Đẩy con nàng xuống hồ» → «Giao cho người làm» lifted: Được / Mất rows drawn  {"Thành":["con nàng ta rơi xuống hồ","con nàng ta chết: khả năng rất cao"],"Mất":["bị bắt: Danh −−−","bị phạt: cấm túc 2 tháng"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS iPad «Đẩy con nàng xuống hồ» → «Giao cho người làm»: stat changes are marks (no exact signed number)  []
+PASS iPad «Đẩy con nàng xuống hồ» → «Giao cho người làm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị bắt: Danh −−−","bị phạt: cấm túc 2 tháng"]
+PASS iPad «Đẩy con nàng xuống hồ (nơi chốn)»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Thời cơ","Giao cho người làm"],"close":[],"x":true}
+PASS iPad «Đẩy con nàng xuống hồ (nơi chốn)» → «Tự ra tay: Thời cơ» lifted: Được / Mất rows drawn  {"Thành":["con nàng ta rơi xuống hồ","con nàng ta chết: khả năng rất cao"],"Mất":["bị bắt: Danh −−−","bị phạt: cấm túc 2 tháng"],"Ghi chú":["(tự chơi 3 hồi, mỗi hồi 8 giây: khéo thì lên Tùy duyên, vụng thì xuống Hiểm)"]}
+PASS iPad «Đẩy con nàng xuống hồ (nơi chốn)» → «Tự ra tay: Thời cơ»: stat changes are marks (no exact signed number)  []
+PASS iPad «Đẩy con nàng xuống hồ (nơi chốn)» → «Tự ra tay: Thời cơ»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị bắt: Danh −−−","bị phạt: cấm túc 2 tháng"]
+PASS iPad «Đẩy con nàng xuống hồ (nơi chốn)» → «Giao cho người làm» lifted: Được / Mất rows drawn  {"Thành":["con nàng ta rơi xuống hồ","con nàng ta chết: khả năng rất cao"],"Mất":["bị bắt: Danh −−−","bị phạt: cấm túc 2 tháng"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt"]}
+PASS iPad «Đẩy con nàng xuống hồ (nơi chốn)» → «Giao cho người làm»: stat changes are marks (no exact signed number)  []
+PASS iPad «Đẩy con nàng xuống hồ (nơi chốn)» → «Giao cho người làm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["bị bắt: Danh −−−","bị phạt: cấm túc 2 tháng"]
+  («Vu oan»: no scheme-game card for this deed in this world — skipped)
+  («Vu oan (nơi chốn)»: no scheme-game card for this deed in this world — skipped)
+PASS iPad «Nghe lén»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Nghe ngóng","Giao cho người làm"],"close":[],"x":true}
+PASS iPad «Nghe lén» → «Bại» lifted: Được / Mất rows drawn  {"Thành":["biết 1 điều thật về nàng ta","chứng cứ +1 nếu nàng ta từng làm điều sai"],"Mất":["Tốn công, không được gì"],"Ghi chú":["Nghe lén câu chuyện","(tự chơi 30 giây: khéo thì lên Tùy duyên, vụng thì xuống Hiểm)"]}
+PASS iPad «Nghe lén» → «Bại»: stat changes are marks (no exact signed number)  []
+PASS iPad «Nghe lén» → «Bại»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["Tốn công, không được gì"]
+PASS iPad «Nghe lén» → «Bại» lifted: Được / Mất rows drawn  {"Thành":["biết 1 điều thật về nàng ta","chứng cứ +1 nếu nàng ta từng làm điều sai"],"Mất":["Tốn công, không được gì"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt","Nghe lén câu chuyện"]}
+PASS iPad «Nghe lén» → «Bại»: stat changes are marks (no exact signed number)  []
+PASS iPad «Nghe lén» → «Bại»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["Tốn công, không được gì"]
+PASS iPad «Mua chuộc»: no close-only card drawn; leaving = the kit ✕  {"cards":["Tự ra tay: Mặc cả","Giao cho người làm"],"close":[],"x":true}
+PASS iPad «Mua chuộc» → «Kèm» lifted: Được / Mất rows drawn  {"Thành":["thành tai mắt của ta","tốn 15 bạc"],"Mất":["không mất bạc"],"Ghi chú":["Mua chuộc một vị cung nữ","(tự chơi 3 hồi, mỗi hồi 9 giây: khéo thì lên Có cơ, vụng thì xuống Khó lường)"]}
+PASS iPad «Mua chuộc» → «Kèm»: stat changes are marks (no exact signed number)  []
+PASS iPad «Mua chuộc» → «Kèm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["không mất bạc"]
+PASS iPad «Mua chuộc» → «Kèm» lifted: Được / Mất rows drawn  {"Thành":["thành tai mắt của ta","tốn 15 bạc"],"Mất":["không mất bạc"],"Ghi chú":["giao cho Cung nữ tam đẳng Thải Nguyệt","Mua chuộc một vị cung nữ"]}
+PASS iPad «Mua chuộc» → «Kèm»: stat changes are marks (no exact signed number)  []
+PASS iPad «Mua chuộc» → «Kèm»: Mất holds no hint (it is the Kèm / Ghi chú row)  ["không mất bạc"]
+PASS iPad: page errors 0
+REPORT evidence pieces as drawn (Foreman D: counts stay exact):
+  Fold «Dò la» → «Bại»: «chứng cứ +1 nếu tìm ra»
+  Fold «Dò la (nơi chốn)» → «Bại»: «chứng cứ +1 nếu tìm ra»
+  Fold «Tung tin đồn» → «Tự ra tay: Truyền lời»: «không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++»
+  Fold «Tung tin đồn» → «Giao cho người làm»: «không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++»
+  Fold «Tung tin đồn (nơi chốn)» → «Tự ra tay: Truyền lời»: «không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++»
+  Fold «Tung tin đồn (nơi chốn)» → «Giao cho người làm»: «không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++»
+  Fold «Nghe lén» → «Bại»: «chứng cứ +1 nếu nàng ta từng làm điều sai»
+  iPad «Dò la (nơi chốn)» → «Bại»: «chứng cứ +1 nếu tìm ra»
+  iPad «Tung tin đồn» → «Tự ra tay: Truyền lời»: «không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++»
+  iPad «Tung tin đồn» → «Giao cho người làm»: «không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++»
+  iPad «Tung tin đồn (nơi chốn)» → «Tự ra tay: Truyền lời»: «không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++»
+  iPad «Tung tin đồn (nơi chốn)» → «Giao cho người làm»: «không ai tin: nàng ta nắm 1 chứng cứ, thiện cảm −−, oán ta ++»
+ALL PASS 138/138
