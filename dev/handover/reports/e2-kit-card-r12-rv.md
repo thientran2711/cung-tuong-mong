@@ -32,3 +32,22 @@ KIT CHECK: reuses kitTalk (§95.6/95.7), kitHand flip (§101), kitScene/kitDialo
 fold/ipad-talk-stage (Lời nhờ stage; iPad both full body), fold-talk-stage-cold-boxR-160px-FAIL (fault 2), fold/ipad-talk-held-dealt-hand, fold/ipad-scene-talk, fold/ipad-card-turned-over-talk (card flip beside/over the talk), fold/ipad-card-back-odds-sublink (back odds row «Hiểm», Đổi người link). iPad = good; Fold stage = good; Fold scene-talk / talk-held = fault 1.
 
 ~ rv done; r12 → back to E2-KIT-2 for faults 1–2, keeper for fault 3.
+
+---
+## RE-REVIEW (append) — review/e2-kit-card-r12 76171783 (= ba6f77eb fix round + KIT.md §95.6 canon overwrite + build line; game bytes identical to ba6f77eb, tested there)
+
+PRIORITY #1 CHECK: OD 03/12 ~03:05Z ruling 2 + KIT SIZE GUARD | main LIVE e38698cd (76171783 is a DESCENDANT: merge 47f5084b) | review/e2-kit-card-r12 | claims: E2-KIT-3 author.
+
+### VERDICT: RV-E2-90 PASS review/e2-kit-card-r12 76171783
+
+| r1 fault | re-review result |
+|---|---|
+| F1 Fold right person 73–115 px below box R | FIXED. kit-talk-two T8 (head top − box R top ≤ gap+2) 0 in all 4 Fold hosts; T4 same-scale 0; I looked at Fold stage (Phụ tuyến), scene-talk, talk-held (dealt hand), dlgs-scene: her head stands level with box R's top, directly under box L, no empty gap; her lower part fades as a bust (`.ktk-bust`, same soft mask as the dealt-hand fade, kit-consistent); with the hand dealt nothing lies over her chest. iPad unchanged: both full body, boxes between. |
+| F2 cold-start T1/T6 | FIXED. kit-talk-two run cold ×2 in my fresh chromium (and warm ×1 earlier): ALL PASS Fold + iPad, T1–T8 0. Stage box R width still varies 160–263 px with the figure width (observation: 160 px = clamp; never overlaps now). |
+| F3 SIZE OK / second signature | hook 97 ×3 on the fix round: PASS ×3 (301 / 305 / 294 figures, unmeasured 0, static 6 = LIVE baseline) + once more inside quickcheck: PASS. No size change claimed or found (positions + mask only). My second signature: SIZE OK 76171783 (guard tables $QC_OUT/kit-size/kit-size-guard.md; Fold kitStage figures 608–635, inside ±6 % of LIVE). Keeper's sign-off per OD stays his. |
+
+Other gates on the fix round: build = rebuild with CDN identical except the build line; 76171783 vs ba6f77eb = KIT.md §95.6 (canon overwritten in place, F1 text replaces the half-body text, no second version) + build line only. one-core-guard PASS (2327 ≤ 2328). dupfn 179 = LIVE e38698cd 179, 26 new names all unique, only kstgTalkShow removed (no caller left). Tests PASS: kit-talk-two, kit-stage, kit-flip-move (fold 37 / iPad 37 hosts, M1–M8 0), kit-flip-fit (99/103 cards, 0), kit-scene-nofig (71/72 hosts, 0), kit-q72-back, kit-card-sublink, kit-talk-api, kit-talk-ring, kit-hand-hidden, kit-hand-sn, kit-hand, kit-pop-cards, badge-hand, kit-plaque-confirm, kit-pick, dialog-fixed, 0 pageerror. kit-face-r3: one run iPad C4=1 (cmTd speaker face), rerun ×2 on the branch PASS, LIVE e38698cd reproduces C4 on a rerun (Fold) → pre-existing flake, not this branch. quickcheck alone: open 1961 ms, old save ok, perf new/live render 251/231, tab 433/432, buổi 1926/2097, tasks>200 ms 36/31 (same class as LIVE); every hook PASS except 90-button-crawl: the SAME dead button «Cất đồ, ra Tiền sảnh» (selx · Dưỡng Tú viện) that LIVE e38698cd fails (fold, run 1 of this review) — pre-existing on LIVE, not this branch (r12 passed the crawl 105 taps on r1).
+
+Observations (unchanged, not faults): Fold stage box R narrow (160 px clamp) with wrapped name; turned card hides the speech boxes (canon §101.10b (c)); Bại «thiện cảm hai bên –» is LIVE text (jk2b, law 3 for its owner).
+
+Shots (dev/handover/reports/shots/e2-kit-card-r12/, replaced with the 76171783 set, each looked 3×, Fold 755x1000 + iPad 1180x820 full screen): fold/ipad scene-talk, talk-held-dealt-hand, dlgs-scene, stage-talk-dealt-hand, card-turned-over-talk, card-back-odds-sublink; the r1 FAIL shot is kept as r1-…-FAIL. For sếp's re-LOOK via MAIN. Landing: ★ LAND READY (descendant of LIVE e38698cd; MAIN alone pushes; sếp's «LOOK OK» still required per MAIN 226).
