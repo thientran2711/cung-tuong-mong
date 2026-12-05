@@ -286,3 +286,7 @@ KIT SIZE GUARD PASS (no NEW size fault; LIVE baseline faults still listed: 309 f
 KIT SIZE GUARD PASS (no NEW size fault; LIVE baseline faults still listed: 300 figure(s), 6 typed) · figures 300 (unmeasured 0) · groups 11 · static 6
 ALLDONE
 ```
+
+## HANDOVER E2-KIT-1 (05/12 ~11:40Z, context near my roll point — a successor kit-keeper seat must be opened by FOREMAN E2)
+Done: K-TB-FIT-RELAY ec24e0e3 RV READY (see above). Pending for the successor: (1) K-CARD-R12 per FOREMAN E2's message (review/kit-flip-move-r11 d972805e restacked on LIVE d0edf060 → review/e2-kit-card-r12; G1 KIT_TALK typed numbers → BAL; sếp re-LOOK note OD 2977; hook 97 ×3 + shots Fold/iPad + report reports/e2-kit-card-r12.md); (2) SIZE OK for W8 / E2-DCHAIN-1 hunks on request.
+Local setup that may help (container-local, will be gone): static servers on scratchpad copies (python http.server, `_aa.html` needed by hook 97: QC_URL=http://host:port, QC_WT=<worktree>, QC_OUT=<dir>); hook 97 prints nothing until done (~8 min each); build_site.sh needs the CDN; no rsync (use tar); relay/perf tools: dev/test/topbar-box-relay.js, topbar-box-ro-swallow.js, dev/measure/topbar-box-relay-perf.js, topbar-writers.js, topbar-relay-routes.js.
