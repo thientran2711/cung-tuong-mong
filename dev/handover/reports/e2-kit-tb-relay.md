@@ -290,3 +290,41 @@ ALLDONE
 ## HANDOVER E2-KIT-1 (05/12 ~11:40Z, context near my roll point — a successor kit-keeper seat must be opened by FOREMAN E2)
 Done: K-TB-FIT-RELAY ec24e0e3 RV READY (see above). Pending for the successor: (1) K-CARD-R12 per FOREMAN E2's message (review/kit-flip-move-r11 d972805e restacked on LIVE d0edf060 → review/e2-kit-card-r12; G1 KIT_TALK typed numbers → BAL; sếp re-LOOK note OD 2977; hook 97 ×3 + shots Fold/iPad + report reports/e2-kit-card-r12.md); (2) SIZE OK for W8 / E2-DCHAIN-1 hunks on request.
 Local setup that may help (container-local, will be gone): static servers on scratchpad copies (python http.server, `_aa.html` needed by hook 97: QC_URL=http://host:port, QC_WT=<worktree>, QC_OUT=<dir>); hook 97 prints nothing until done (~8 min each); build_site.sh needs the CDN; no rsync (use tar); relay/perf tools: dev/test/topbar-box-relay.js, topbar-box-ro-swallow.js, dev/measure/topbar-box-relay-perf.js, topbar-writers.js, topbar-relay-routes.js.
+
+## LE-6 (lander, FOREMAN E2 ROOT child 2 session_01DgYSWnTHLb9wwoGds6DJUh) — 05/12 14:48Z
+depth 3 · START_CTX ~5 % (context_usage read 0; own estimate).
+PRIORITY #1 CHECK: OD MAIN 226 05:55Z T17 → E2 kit seat | main LIVE c28acc3f, then d0edf060 (no boxRo) | review/e2-kit-tb-relay ec24e0e3 RV-E2-89 PASS + SIZE OK; review/e2-coop-t14 9dd5a13e RV-E2-87 PASS (added by FOREMAN E2 10:25Z) | claims LE-6 only.
+KIT CHECK: reuses #kntbox (§42.2) as is (T17 = re-measure routes only); T14 = kitRing close order only. No new part. kit-std-scan: run 1 X18 = 1 (random «Lời mời cùng chơi» card, ✕ in its title pill, untouched by both units), runs 2 + 3 PASS (≤ baseline). kit-size-guard PASS ×3.
+
+**Branch review/le6-kit-tb-relay @ e38698cd** = ec24e0e3 (T17) + 4740432e (KIT.md §42.2(c) N1, docs only) + merge of 9dd5a13e (T14) + merge of LIVE d0edf060 (LIVE moved from c28acc3f at 11:18Z). Each merge had a built-only conflict (index.html + sw.js) → took theirs, rebuilt once per merge with dev/site/build_site.sh, CDN reachable (img/_index.json 200), rc 0, no markers. No source conflict.
+- FF of LIVE d0edf060 (merge-base --is-ancestor OK), deletions 0. Changed vs LIVE: dev/build/jnotice.js, dev/build/jdayq.js, dev/kit/KIT.md, dev/measure/topbar-box-relay-perf.js, dev/measure/topbar-relay-routes.js, dev/measure/topbar-writers.js, dev/test/topbar-box-relay.js, dev/test/topbar-box-ro-swallow.js, dev/test/coop-t14-ring.js, index.html, sw.js. Non-dev = index.html + sw.js only.
+- Per-unit blob-identical: T17 6/6 vs ec24e0e3 (KIT.md differs by the N1 hunk only); T14 2/2 vs 9dd5a13e.
+- N1: KIT.md §42.2(c) now says the ResizeObserver watches the bar and EVERY element inside it except #kntbox, re-synced each render (canon overwrite, in place).
+- sw.js PRE: 28 img/*.json manifests + 29 CDN refs = LIVE 28/29.
+- dupfn: duplicate function names LIVE 219 = branch 219; new names boxRoSync, dqRingUp (0 on LIVE); no LIVE function overridden.
+
+Gates: quickcheck.sh HEAD --cpu 4 --runs 3, three runs, CTM_LIVE_REF origin/main d0edf060.
+| gate | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| G1 (guard · text · khac · bind · textrule) | 5/5 | 5/5 | 5/5 |
+| G2 rules-one-source (errs 0, errsOld 0) | rc 0 | rc 0 | rc 0 |
+| G3 kit-conform 755x1000 | rc 0 (90/30, floats none) | rc 0 (90/31) | rc 0 (93/30) |
+| hook 93 press-keep | PASS | PASS | PASS |
+| hook 97 kit-size-guard | PASS 303 figs | PASS 315 | PASS 297 |
+| hook 96 kit-std-scan | X18 1 > 0 (random card, see KIT CHECK) | PASS | PASS |
+| hook 90 button-crawl | killed at 600 s timeout | killed at 600 s timeout | FAIL 1 dead «Cất đồ, ra Tiền sảnh» (Dưỡng Tú viện .klifewait) |
+| other G4 hooks | PASS | PASS | PASS |
+| quickcheck verdict | FAIL (90/96 + perf ceilings) | FAIL (90 + perf ceilings) | FAIL (90 + perf ceilings) |
+- hook 90 twin, run alone after the 3 runs (no 600 s cap): LIVE d0edf060 PASS 0 faults (400 s), branch PASS 0 faults (476 s). The run-3 dead button is the same klifewait flake LE-5 twinned on LIVE 86965ec8 («LIVE-equal flake»); runs 1–2 = timeout on a slow box (first load 31 s). Not this bundle.
+- PERF ×3 --cpu 4 (9 runs per side, pooled median new/LIVE): render 307/292 ms · tab 680/664 · buổi 3677/3513 · tasks>200 95/84 · longMax 6842/6370 · open 2925/2899. Per-run buổi medians swing both ways (5206/2212, 4647/5706, 2267/6080). The absolute ceilings (day longTasks200 72, longMax 5000) fail on BOTH sides on this box today (LIVE 72–98 tasks); the earlier run 1 on 783a2bc4 vs c28acc3f gave the same picture (render 407/372, tasks 109/98, buổi 3451/3428). Relative: ≈ LIVE (tasks>200 +13 % pooled, inside the run-to-run swing 72–115).
+
+Proofs (built branch e38698cd, local http servers; LIVE d0edf060):
+- topbar-box-relay: cover 412x1058 ×5 PASS (min 12.5), Fold 755x1000 ×3 PASS (min 12–12.5), iPad 1180x820 ×3 PASS (min 12–12.2); 0 pageerror. LIVE control cover ×2 FAIL (6 under the gap each, down to 0 px).
+- topbar-box-gap (3 sizes, font held + landed): PASS, min 12–13.4 px.
+- topbar-box-ro-swallow cover ×10: PASS (0 FAIL); LIVE ×5: FAIL 4 (stale) + 1 invalid.
+- coop-t14-ring (local Worker, wrangler dev --local 8788, alternating): branch ALL PASS 11 ×3; LIVE FAIL 2 ×3 (run 2 LIVE host «ring did not open» = harness setup red, as RV-E2-87 saw).
+- coop-e2e host + guest twin on the same Worker: branch 143 ok / 0 FAIL, LIVE 143 / 0; 0 pageerror.
+- dayq-hold-coop: PASS 14/14 (first run cut its summary line; rerun alone 14/14 rc 0).
+- OLD-SAVE (saves made by LIVE d0edf060, Fold 755x1000 + iPad 1180x820, 3 buổi): f-save-shape-oldsave 15/15, f-origin-null-oldsave 15/15; 0 pageerror.
+- Screenshots (scratch only) Fold 755x1000 + iPad 1180x820 of the top bar with the lit «!» box, looked at: Fold box between «sương sớm» and the seal, iPad box left of «Buổi sáng», clear of every word and picture on both. The rebirth roulette #kroul covers the bar at life start, so it was hidden with a CSS rule for the shot.
+Verdict: ★ READY TO PUSH (E2 bundle T17 + T14). ROLLBACK d0edf060.
