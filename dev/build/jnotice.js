@@ -281,8 +281,8 @@ let boxMo=null,boxMoEl=null,boxMoF=0,boxRo=null;function boxWatch(){try{const h=
  /* r5: a picture of the bar that arrives later (portrait, seal) re-lays the bar with no DOM change — ask for the same frame-late re-check */
  h.addEventListener("load",()=>{boxWant=1;boxLate()},true);
 }catch(e){}}
-/* the bar's parts the ResizeObserver watches (the bar itself + every id / button / seal / weather / clock part); a part that arrives later is added at every render (its first callback only records its size) */
-let boxRoSet=null,boxRoSz=null;function boxRoSync(h){if(!boxRo||!h)return;for(const e of [h,...h.querySelectorAll("[id],button,.kseal,.k3wx,.k3tt")]){if(e.id==="kntbox"||boxRoSet.has(e))continue;boxRoSet.add(e);boxRo.observe(e)}}
+/* the bar's parts the ResizeObserver watches (the bar itself + EVERY element inside it, the box excepted — a word outside the named parts can grow or move onto the box too); a part that arrives later is added at every render (its first callback only records its size) */
+let boxRoSet=null,boxRoSz=null;function boxRoSync(h){if(!boxRo||!h)return;for(const e of [h,...h.querySelectorAll("*")]){if(e.id==="kntbox"||boxRoSet.has(e)||e.closest("#kntbox"))continue;boxRoSet.add(e);boxRo.observe(e)}}
 /* r4 (QC-2b: a ResizeObserver on the bar stormed in ~44 % of runs — 33–41 calls, each a full re-search): no ResizeObserver. A word that re-flows AFTER
    render (the k3 bar lays out late) is caught by ONE frame-late re-check per render, shared with the observer's frame (the layout signature decides) */
 /* r5: the frame-late re-check paints only when a change was seen after the last paint (boxWant) */
