@@ -43,7 +43,7 @@ function j72cTrace(sd,X,res){const o=sd.object;if(!o)return"";const j=q72c();con
  let g="";if(res==="ok"&&o.it&&typeof IT!=="undefined"&&IT[o.it]&&typeof goodsGive==="function"){try{g=goodsGive(S,o.it,{from:"story",who:X.A?X.A.n:""})}catch(e){g=""}}
  return `${nm}: ${tr}.${g?` Ngươi nhận ${g}.`:""}`}
 function j72cTwist(sd,X,x){const w=sd.twist;if(!w||!(x&&x.p&&x.p.tw))return"";const tier=sd.tier||"m";const g=j72cVal(w.gain,tier,1),l=j72cVal(w.loss,tier,-1);
- const fx=Object.assign({},g.fx);for(const k in l.fx)fx[k]=(fx[k]||0)+l.fx[k];const r6k=["sung","danh","duc","tamco","sac","tai"].filter(k=>fx[k]),r6b=r6k.map(k=>+S[k]||0);q72Ap(fx);const r=g.r+l.r,rb=g.rb+l.rb;const r1=r?q72Rel(X.A,r):0,rb1=rb&&X.B?q72Rel(X.B,rb):0;/* EV-FACE-RESCAN-2: the real change (q72Rel), printed raw */
+ const fx=Object.assign({},g.fx);for(const k in l.fx)fx[k]=(fx[k]||0)+l.fx[k];const r6k=SPMK.filter(k=>fx[k]),r6b=r6k.map(k=>+S[k]||0);q72Ap(fx);const r=g.r+l.r,rb=g.rb+l.rb;const r1=r?q72Rel(X.A,r):0,rb1=rb&&X.B?q72Rel(X.B,rb):0;/* EV-FACE-RESCAN-2: the real change (q72Rel), printed raw */
  const tk=(spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])])))||"").split(" · ").filter(Boolean).concat(q72Fx(Object.fromEntries(Object.entries((fx)||{}).filter(([k])=>!r6k.includes(k))))).concat(r1?[q72Tok(X.A,r1,1)]:[]).concat(rb1?[q72Tok(X.B,rb1,1)]:[]).map(plain).filter(Boolean);
  return `${q72Txt(j72cTxt(w.text,sd),X)}${tk.length?` (${tk.join(", ")})`:""}`}
 function j72cPl(at){return at==="A"||at==="B"||at==="home"?at:(at||"")}

@@ -151,7 +151,7 @@ function v85Month(){if(!S||S.dead)return"";let ev="";const season=S.turn%3===0;
   if(season){if(A.thi>=2)add("danh",E.thiDanhSeason);if(A.hoa>=2)add("danh",A.hoa>=4?E.hoaDanhSeason4:E.hoaDanhSeason)}
   if(A.y>=5)kidsOf(p).forEach(k=>{if(k.hp!=null)k.hp=Math.min(100,k.hp+BAL.eff.j85.hpV85Month)});
   if(A.cam>=5&&(p.sung||0)>=BAL.virx.camSung&&S.emp&&S.emp.mood>0&&roll(BAL.odb.j85.rlV85Month))S.emp.mood--;
-  if(Object.keys(f).length){if(me){const r6k=["sung","danh","duc","tamco","sac","tai"].filter(k=>(f)&&(f)[k]),r6b=r6k.map(k=>+S[k]||0);apply(f);const r6t=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((f)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ");ev+=`Tài nghệ trong tháng: ${r6t}. `}else ap(p,f)}
+  if(Object.keys(f).length){if(me){const r6k=SPMK.filter(k=>(f)&&(f)[k]),r6b=r6k.map(k=>+S[k]||0);apply(f);const r6t=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((f)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ");ev+=`Tài nghệ trong tháng: ${r6t}. `}else ap(p,f)}
   /* Đức: Hạnh bậc 3 keeps it rising; it moves Thái hậu / Hoàng hậu and the servants' Lòng */
   if(virtueBonus(p,"hanh").month&&ducOf(p)<BAL.virx.hanhCap)withDeed("giữ đức hạnh (Hạnh bậc 3)",()=>me?apply({duc:BAL.rl.j85.hanhDucMonth}):ap(p,{duc:BAL.rl.j85.hanhDucMonth}));
   const d=ducOf(p),q=queenP(),tf=d>=BAL.ducLv.up?BAL.rl.j85.ducTf:d<BAL.ducLv.down?-BAL.rl.j85.ducTf:0;

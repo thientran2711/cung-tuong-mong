@@ -10,6 +10,7 @@ measured change (jstatpace spGot / spGotSay, sgStat / sgOf after the tap). FAIL 
   ALIASRES (R3) a local alias of a rule amount (const d=H().danhG) printed as a post-tap result; LOCRES (R3) looks back over earlier lines and
           counts a direct property write of any stat key (v.sung = …).
   GSIGN   (R5) the same form with any label, printed after a write / clamp within 400 chars, no measure between.
+  SIXONLY (R6) a before/after measure over the six-key literal only: Sức / Thái hậu / Hoàng hậu / Bạc fall to fmt (face) after the tap; use SPMK.
   SIGNRES (R5, RV-D-49) the ternary-sign form «Danh ${x>0?"+":""}${x}» (a hand-made amount printer) in ANY context, amount not measured.
   R4      a person-name expression may sit between the label and the amount («Danh ${NM(t)} ${balSg(X)}»): the next ${…} is the amount.
   CATRES  (R2) a stat label concatenated to a raw amount: "Sủng +"+x.
@@ -163,6 +164,13 @@ for f in sorted(glob.glob(os.path.join(D, 'j*.js'))):
         mm = re.search(r'(Sủng|Danh|Đức|Tâm cơ|Sắc|Tài) [+\-−]\$\{(?!S\.|p\.)([A-Za-z_]\w*(?:\[\d\]|\.[a-z]\w*))\}', rest)
         if mm and 'spGot' not in rest[:mm.start()]:
             rows.append(('IDRES', f'{b}:{s.count(chr(10), 0, m.start()) + 1}', f'{m.group(0)} … {mm.group(0)}'))
+    # R6 SIXONLY (D-RESULT-MEASURE-4, probe miss j67 res67 «Thái hậu → ta: thiện cảm +2 đến +3»): a result measure over the six-key literal
+    # ["sung","danh","duc","tamco","sac","tai"].filter(k=>…) leaves Sức / Thái hậu / Hoàng hậu / Bạc to fmt (the face, a range, no clamp) after the tap.
+    # The measured key list is SPMK (j1); a six-only literal feeding a before/after read is a FAIL.
+    for m in re.finditer(r'\["sung","danh","duc","tamco","sac","tai"\]\.filter\(k=>', s):
+        rest = s[m.end():m.end() + 300]
+        if re.search(r'=\s*\w+\.map\(k=>\+(?:S|p)\[k\]', rest):
+            rows.append(('SIXONLY', f'{b}:{s.count(chr(10), 0, m.start()) + 1}', m.group(0) + rest[:40]))
 print('## allowed (not a post-tap result of that amount)\n| why | sites |\n|---|---|')
 for w, L in allowed.items(): print(f'| {w} | {len(L)}: {", ".join(L)} |')
 print('\n| verdict | file:line | text |\n|---|---|---|')

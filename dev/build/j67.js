@@ -145,7 +145,7 @@ PEND.j67=p=>{if(!v267())return null;const A=th67(p.t);if(!A||A.a!==p.a||A.cur!==
   return {n:fill67(o.n,A),fx,x,j67:line,go:()=>res67(p.t,p.b,i,od0)}})}};
 (function(){const d0=dilLine;dilLine=function(c){if(c&&c.j67)return kitParse(oddsLead(c,c.j67))/* law 4: a rolled j67 line names its odds by p */;return d0.apply(this,arguments)}})();
 function res67(tk,bid,i,odds){const A=th67(tk);if(!A||A.cur!==bid)return;const a=ARC67[A.a],b=beatDef67(A,bid);const o=opts67(A,b)[i];if(!o)return;
- const sure=odds>=100,ok=sure||roll(odds);const r7o=sure||ok?o.w:o.l,r7k=["sung","danh","duc","tamco","sac","tai"].filter(k=>r7o&&r7o[k]),r7b=r7k.map(k=>+S[k]||0);if(!sure){ap67(ok?o.w:o.l);if(ok&&o.sc)A.sc+=o.sc;if(!ok&&o.sf)A.sc=Math.max(0,A.sc+o.sf)}else{ap67(o.w);if(o.sc)A.sc+=o.sc}
+ const sure=odds>=100,ok=sure||roll(odds);const r7o=sure||ok?o.w:o.l,r7k=SPMK.filter(k=>r7o&&r7o[k]),r7b=r7k.map(k=>+S[k]||0);if(!sure){ap67(ok?o.w:o.l);if(ok&&o.sc)A.sc+=o.sc;if(!ok&&o.sf)A.sc=Math.max(0,A.sc+o.sf)}else{ap67(o.w);if(o.sc)A.sc+=o.sc}
  if(ok&&o.f)A.f[o.f]=1;if(!ok&&o.ff)A.f[o.ff]=1;let extra="";try{if(o.go)extra=o.go(A,ok)||""}catch(e){console.error(e)}
  const said=fill67(ok?(o.rt||""):(o.rf||""),A,b&&b.w);/* rt/rf take the beat speaker's address tokens too (reviewer r1: Hoàng thượng nàng / ái phi) */
  log(`<b>${lab67(A)} · ${a.t}</b>: ${sure?"":ok?'<span class="g">Thành.</span> ':'<span class="r">Bại.</span> '}${said}${" "+[spGotSay(Object.fromEntries(r7k.map((k,i)=>[k,Math.round((+S[k]||0)-r7b[i])]))),fmt(Object.fromEntries(Object.entries(r7o||{}).filter(([k])=>!r7k.includes(k))))].filter(Boolean).join(" · ")}${extra?" "+extra:""}`);
@@ -1722,7 +1722,7 @@ function reward67(theme,tier){if(tier<0)return null;const k=(RPOOL67[theme]||RPO
 function rTier67(A,E,ign){if(ign)return -1;const long=A&&A.seq&&A.seq.length>=5?1:0;return E.k>0?1+long+(A.sc>=3?1:0):E.k===0?0:-1}
 /* chapter end (replaces the earlier one: reward instead of a random gift; ignored chapters say so) */
 function end67(A,k,ign){const a=ARC67[A.a],E=a.E[k]||a.E[Object.keys(a.E)[0]];A.done=E.k>0?1:E.k<0?-1:2;A.tag=fill67(E.tag,A)+(ign?" (bỏ dở)":"");A.end=k;A.cur=null;A.nb=null;
- const r6k=["sung","danh","duc","tamco","sac","tai"].filter(k=>(E.fx)&&(E.fx)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(E.fx);const r6t=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((E.fx)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ");let extra="";try{if(E.go)extra=E.go(A)||""}catch(e){console.error(e)}
+ const r6k=SPMK.filter(k=>(E.fx)&&(E.fx)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(E.fx);const r6t=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((E.fx)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ");let extra="";try{if(E.go)extra=E.go(A)||""}catch(e){console.error(e)}
  if(ign){const W=BAL.arc.ign;A.sc=0;const gIg=spGot("danh",()=>ap67(W));extra=(extra?extra+" ":"")+`Bỏ mặc quá hạn: mất Lợi thế, Danh ${affTxt(gIg)}.`}
  const cls=E.k>0?"g":E.k<0?"r":"";const body=fill67(E.t,A);const isM=A===S.st.M;
  const R=isM&&!S.dead?reward67(RTHEME67[A.a]||"court",rTier67(A,E,ign)):null;
@@ -1750,7 +1750,7 @@ function chAdvance67(E){const c=S.st.ch;S.st.M=null;
   if(p.startsWith("ms:")){const id=p.slice(3);if(id==="hau"&&S.rank>=7)continue;if(id==="ke"&&S.heir&&!S.heir.v)continue;msStart67(id);return}}
  c.all=1;S.st.done=S.st.done||1;syncMain67()}
 function chFinale67(){const c=S.st.ch;const L=c.past.filter(x=>x.a&&ARC67[x.a]&&ARC67[x.a].o===c.k);const sum=L.reduce((x,y)=>x+y.k,0),Q0=QUEST67[c.k]||QUEST67.tt;
- const Cq=BAL.arc.questCut,e=sum>=Cq[0]?0:sum>=Cq[1]?1:2;const P=Q0.e[e];c.done=1;c.fin=P[0];S.st.tag=P[0];const r7o=P[1],r7k=["sung","danh","duc","tamco","sac","tai"].filter(k=>r7o&&r7o[k]),r7b=r7k.map(k=>+S[k]||0);ap67(P[1]);const T=BAL.road.finTier,R=reward67("family",[T.win,T.mid,T.lose][e]);
+ const Cq=BAL.arc.questCut,e=sum>=Cq[0]?0:sum>=Cq[1]?1:2;const P=Q0.e[e];c.done=1;c.fin=P[0];S.st.tag=P[0];const r7o=P[1],r7k=SPMK.filter(k=>r7o&&r7o[k]),r7b=r7k.map(k=>+S[k]||0);ap67(P[1]);const T=BAL.road.finTier,R=reward67("family",[T.win,T.mid,T.lose][e]);
  const r7t=[spGotSay(Object.fromEntries(r7k.map((k,i)=>[k,Math.round((+S[k]||0)-r7b[i])]))),fmt(Object.fromEntries(Object.entries(r7o||{}).filter(([k])=>!r7k.includes(k))))].filter(Boolean).join(" · ");log(`<b class="${e===0?"g":e===2?"r":""}">Khép nẻo đời «${Q0.t}»: ${P[0]}.</b> ${P[2]} ${r7t}`);
  card67("result",`Khép nẻo đời: ${Q0.t}`,[["Kết quả",P[0],e===0?"g":e===2?"r":""],["Các chương",L.map(x=>`Chương ${x.n}: ${ARC67[x.a].t} · <span class="${x.k>0?"g":x.k<0?"r":""}">${x.tag}</span>`).join("<br>")],["Sự việc",P[2]],["Thay đổi",r7t],R&&R.row,["Về sau","Mệnh truyện còn tiếp: những chương giữa đời, con cái, ngôi Trung cung"]],pMe())}
 function chEnd67(A,E,ign){const c=S.st.ch;if(!c)return;c.past.push({a:A.a,tag:A.tag,k:ign?-1:E.k,n:c.n,ign:!!ign});chAdvance67(E);syncMain67()}
@@ -1763,7 +1763,7 @@ function msHan67(m,form){const d=m&&MS67[m.id];const L=d&&d.lim?d.lim():0;
  const left=Math.max(0,m.t0+L-S.turn);return["Hạn",`còn ${left} tháng, rồi chương tự khép, không thưởng`,left<=1?"r":""]}
 function msStart67(id){const c=S.st.ch;c.n++;S.st.ms={id,r0:S.rank,t0:S.turn};S.st.M=null;const d=MS67[id];
  log(`<b>Chương ${c.n}: ${d.t()}.</b> ${d.g()}`);card67("info",`Chương ${c.n}: ${d.t()}`,[["Mục tiêu",d.g()],["Các bước",steps67(d.steps(S.st.ms))],msHan67(S.st.ms,1)],pMe(),Q0n67());syncMain67()}
-function msCheck67(){const m=S.st.ms,c=S.st.ch;if(!m||!c||!msDone67(m))return;const d=MS67[m.id];const r6k=["sung","danh","duc","tamco","sac","tai"].filter(k=>(d.fx)&&(d.fx)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(d.fx);const r6t=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((d.fx)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ");const R=d.rw?reward67(d.rw[0],d.rw[1]):null;
+function msCheck67(){const m=S.st.ms,c=S.st.ch;if(!m||!c||!msDone67(m))return;const d=MS67[m.id];const r6k=SPMK.filter(k=>(d.fx)&&(d.fx)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(d.fx);const r6t=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((d.fx)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ");const R=d.rw?reward67(d.rw[0],d.rw[1]):null;
  c.past.push({ms:m.id,t:d.t(),tag:"Xong",k:BAL.arc.tier.win,n:c.n});log(`<b class="g">Chương ${c.n} «${d.t()}» xong.</b> ${d.end} ${r6t}${R?` Phần thưởng: ${itm(R.k).n}.`:""}`);
  card67("result",`Chương ${c.n} khép lại`,[["Kết quả","Xong","g"],["Sự việc",d.end],["Thay đổi",r6t],R&&R.row],pMe(),d.t());S.st.ms=null;chAdvance67(null);syncMain67()}
 /* the "Mệnh truyện" card: the only way an arc chapter moves on (not while she is a servant: then beats come on their own) */

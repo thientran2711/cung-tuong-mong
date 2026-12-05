@@ -595,8 +595,8 @@ const MATT=(m,c)=>A=>{const x=MATR()?c:m;return typeof x==="function"?x(A):x};
 const MATM=()=>CNV_MOK();/* the road's mistress is alive and in her palace */
 const matMis=(n,o)=>{const m=CNV_MIS();if(!m||!m.alive)return;if(n)relAdd(S,m,n);if(o)oanAdd(m,S,o)};
 /* maid-only effects; Chủ tin only while the road's mistress is still the one she serves */
-const matSrv=o=>{if(!S.srv||S.srv.risen)return"";if(o&&"tin" in o&&!CNV_MCUR()){o=Object.assign({},o);delete o.tin}const r6k=["sung","danh","duc","tamco","sac","tai"].filter(k=>(o)&&(o)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(o);try{return [spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((o)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ")}catch(e){return""}};
-const matCon=o=>{if(!MATR())return"";const r6k=["sung","danh","duc","tamco","sac","tai"].filter(k=>(o)&&(o)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(o);try{return [spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((o)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ")}catch(e){return""}};
+const matSrv=o=>{if(!S.srv||S.srv.risen)return"";if(o&&"tin" in o&&!CNV_MCUR()){o=Object.assign({},o);delete o.tin}const r6k=SPMK.filter(k=>(o)&&(o)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(o);try{return [spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((o)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ")}catch(e){return""}};
+const matCon=o=>{if(!MATR())return"";const r6k=SPMK.filter(k=>(o)&&(o)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(o);try{return [spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((o)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ")}catch(e){return""}};
 const MATV={v:x=>x.id!==CNV_MID()&&x.id!==(S.srv&&S.srv.mid)};
 /* one option, two states (review road-b3-r1 item 3): consort version on Sủng (need nsrv), maid twin with the overrides m on «Hoàng thượng để ý» (need srv) */
 const MAT2=(o,m)=>[Object.assign({},o,{need:(o.need||[]).concat("nsrv")}),Object.assign({},o,{need:(o.need||[]).concat("srv")},m)];
@@ -904,8 +904,8 @@ CNV_QFIX("cnv_mat");
    the inner palace's favour use CNV_QV (Hoàng hậu, Thái hậu for an empty seat, the Emperor when both are gone, _hd_cnv.js). */
 const LMMR=()=>!!(S.srv&&S.srv.risen);
 const LMMT=(m,c)=>A=>{const x=LMMR()?c:m;return typeof x==="function"?x(A):x};
-const lmmSrv=o=>{if(!S.srv||S.srv.risen)return"";const r6k=["sung","danh","duc","tamco","sac","tai"].filter(k=>(o)&&(o)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(o);try{return [spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((o)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ")}catch(e){return""}};
-const lmmCon=o=>{if(!LMMR())return"";const r6k=["sung","danh","duc","tamco","sac","tai"].filter(k=>(o)&&(o)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(o);try{return [spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((o)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ")}catch(e){return""}};
+const lmmSrv=o=>{if(!S.srv||S.srv.risen)return"";const r6k=SPMK.filter(k=>(o)&&(o)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(o);try{return [spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((o)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ")}catch(e){return""}};
+const lmmCon=o=>{if(!LMMR())return"";const r6k=SPMK.filter(k=>(o)&&(o)[k]),r6b=r6k.map(k=>+S[k]||0);ap67(o);try{return [spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((o)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ")}catch(e){return""}};
 /* ma ma's state after .8: cleared ("win"), freed without her post ("mid"), condemned to Tân Giả khố ("lose") */
 const LMMF=()=>rdEnd(8)||"win";
 /* the box of names (.10) is whole for the rare finale: .10 ended win or mid, and she did not burn it (flag set by the burn option) */
