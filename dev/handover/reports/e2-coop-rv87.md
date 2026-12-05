@@ -46,3 +46,18 @@ Note (not a fault): in co-op any centre card that is not hers / not the ring's o
 (5) Fold 755x1000 + iPad 1180x820 title boot: 0 pageerror, no h-scroll; e2e 07-after3 Fold shot looked at (result card, bars, footer intact) ✔. (6) dupfn ✔. (7) tests drive real rooms ✔.
 LIVE moved to d0edf060 (D-RESULT-MEASURE; touches jcoopworld.js kd op only, far from begin/snap): `git merge-tree` d0edf060 × 22b1c727 → conflicts index.html + sw.js ONLY (built files) → lander restacks with one CDN rebuild.
 **RV-E2-87 PASS review/e2-coop-t15 22b1c727** — descendant of c28acc3f, not of LIVE d0edf060: ★ LAND after a built-only restack on d0edf060 (dev merge clean). Ticket for parking: T15b device switch inside the 1 s window (LIVE-equal).
+
+## T16 re-review — review/e2-coop-t16 aa43cd24 — FAIL (RV-E2-87, 05/12)
+PRIORITY #1 CHECK: diff 7783314a..aa43cd24 and c28acc3f..aa43cd24 = dev/test/coop-emo-seat.js only (test-only, game = LIVE c28acc3f); LIVE now d0edf060 (coop/worker unchanged; jcoopworld.js 4 lines) — twin run on a d0edf060 build with the branch test; author's T18 ticket noted (FOREMAN E2), judged apart.
+Runs (local Worker :8788):
+- branch: 27/27, **26/28 FAIL** (fx-br-2, see F2), 27/27
+- T16_NOBEAT=1 control: FAIL «start: the host hl beat ran by itself within 3 beats» (checks 48→48) — the beat check works (my FAIL fault fixed).
+- d0edf060 game + branch test: 27/27 ×2.
+- **no-apply probe** (built index.html only, never committed: guest jcoophl apply() returns at once): **PASS 27/27** — see F1.
+- dupfn 170 (= LIVE). Fold/iPad: no game change (test-only) → same as LIVE, not re-shot.
+
+Faults:
+1. **F1 (law 7: the test no longer catches the fault it exists for)** dev/test/coop-emo-seat.js:118 — with no merged-week snapshot, the pass condition is now «COOPW.base equal on both seats». At week 0 both seats are built from the same room C, so this holds by construction; the live-view compare (the only real sync proof here) was downgraded to an (info) line. Repro: no-apply probe → «start: … both seats hold the same room world (week 0; host hl beat, 0 to send)» ok, while «(info) live view differs on 43 paths: .date "1/3/0/1" | "1/3/0/0" ; .R.1.emo.0 "chuyentam" | "binh" …» → whole run PASS 27/27. 7783314a/LIVE's test FAILs that state. Also :108 «beat sent N, NOT applied in 15 s» only returns a string, never ok(false). Ask: keep a real sync check after the beat — FAIL on NOT applied, and compare the live view excluding ONLY the paths her own play wrote since the last merge (or the host-owned fields incl. .date); prove it with this no-apply probe FAILing and the normal run passing ×3.
+2. **F2 (cause of the red is not what the fix-round says)** fx-br-2 «week 1 merged on both» FAIL + «merged week 1: her act's feeling … n:0» — NO endmark in either trace (the new still-life wait passed). STUCK dump: guest pend:true, sent -1, endHold Q3→Q1, modal «Việc chủ sai» held UNDER an open kfoc ring («Hầu hạ 2/2 … ✓»), hold.cfd ["drop"]. That is the T14 game bug (dayq gate (c), card held under a focused ring; fixed by review/e2-coop-t14, not on LIVE yet) — a GAME fault showing through, not harness churn; the test was right to FAIL. The author's endmark/life-turn cause may be real for their run, but it is a second cause; write both in the family table.
+3. **F3 (same family, law 11)** :152 «later weeks: … never applied twice» passes q.n<=1 — in fx-br-2 her act was LOST (n:0 on both seats after weeks 2–3) and this line still said ok. Ask: n===1 (or FAIL with «act lost» when week 1 FAILed).
+On the T18 question (foreman): the run-2 red I saw is the T14 ring/card stick, not week-0 life churn; I could not reproduce a guest endmark in 6 runs (0 «(cause)» lines).
