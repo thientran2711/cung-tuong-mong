@@ -50,3 +50,34 @@ Checks on the final build (rebuilt from source; worker build matched its source 
 - Old saves: f-save-shape-oldsave.js 15/15 and f-origin-null-oldsave.js 15/15 (LIVE vs final; Fold + iPad; whole save title row + loaded state = LIVE; 0 page errors).
 - one-core-guard PASS · one-core-bind PASS. quickcheck gates G1–G4 all PASS (G4 coop-one-world PASS, dialog-fixed all pass, button-crawl, q-softlock, kit-std 0, kit-size-guard, anchor-table). quickcheck.js: open + LIVE old save + buổi OK; perf ceilings fail on this box for BOTH builds — control LIVE-vs-LIVE also fails (day longTasks200 79 > 72, max 6889 > 5000, buổi 6405 vs 2394); branch medians are equal or better than LIVE (tasks>200 49/68, tab 461/698) → box noise, not a regression.
 Laws: 6 (no real value dropped from a whole save; no person drawn when one exists) · 11 (whole family, all origins) · 4 n/a (no numbers).
+
+## LE-5 (lander, FOREMAN E2 ROOT session_01DgYSWptm5EG6wn6Kc15aZK) — 05/12 02:15Z
+PRIORITY #1 CHECK: OD «save fix lands ALONE, BIG review» (brief f-save-shape.md, MAIN 225 07:55Z) | main LIVE 86965ec8: no SAVE_SHAPE | review/* f-save-shape-rv22 e89451ee ★ RV PASS (F-RV22) | claims LE-5 only (brief briefs/le5-save-shape.md).
+KIT CHECK: no UI part touched (j8 save path + tests); kit-std-scan total 0 (baseline 28) ×3, kit-size-guard PASS ×3.
+
+**Branch review/le5-save-shape-869 @ c3f55244** = merge of e89451ee (ancestor ee092cd1) onto LIVE 86965ec8. Only index.html + sw.js conflicted → theirs, rebuilt ONCE with dev/site/build_site.sh, CDN reachable (img/_index.json 200), rc 0, no markers. No source conflict.
+- FF of LIVE 86965ec8 (merge-base --is-ancestor OK), deletions 0. Changed vs LIVE: dev/build/j8.js, dev/test/f-origin-null-scan.js, dev/test/f-save-shape-oldsave.js (new), dev/test/f-save-shape-sample.js (new), index.html, sw.js. Non-dev changed = index.html + sw.js only.
+- Per-unit dev files blob-identical to e89451ee: 4/4, 0 mismatch.
+- Logic-only: index.html delta vs LIVE = the j8 SAVE_SHAPE / saveShapeFix / saveFill lines + build line (CTM_BI) + BUILD hash; 0 CSS / size / layout hunks → no keeper SIZE OK needed. sw.js delta = V only; PRE holds IMG (29 CDN refs) + 30 img/*.json manifests (= LIVE 30/29).
+- Build line note: CTM_BI "c" shows LIVE's merge subject (build made before the merge commit, same as LB-3); cosmetic.
+
+Gates (quickcheck.sh HEAD --cpu 4 --runs 3, three runs, CTM_LIVE_REF = origin/main 86965ec8):
+| gate | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| G1 (guard · text · khac · bind · textrule) | 5/5 | 5/5 | 5/5 |
+| G2 rules-one-source (old save ok, errs 0) | rc 0 | rc 0 | rc 0 |
+| G3 kit-conform 755x1000 | rc 0 (95/26, floats none) | rc 0 (93/27) | rc 0 (95/26) |
+| hook 93 press-keep | PASS 12/12 | PASS 12/12 | PASS 12/12 |
+| hook 97 kit-size-guard | PASS 306 figs | PASS 306 | PASS 311 |
+| hook 90 button-crawl | FAIL 1 dead | PASS | PASS |
+| other G4 hooks | all PASS | all PASS | all PASS |
+| quickcheck (open · LIVE old save · perf) | PASS | PASS | PASS |
+- hook 90 run-1 fail = «Cất đồ, ra Tiền sảnh» disabled while the Dưỡng Tú viện modal is still .klifewait (next tap on the same button PASS). Twinned on LIVE 86965ec8 (same crawler, 2 runs): LIVE run 2 shows the SAME dead button → LIVE-equal flake, not this unit (no UI touched). Pooled: new 2/3 PASS, LIVE 1/2 PASS.
+- hook 93: no new-side fail → no twin needed.
+- PERF ×3 --cpu 4 (9 runs per side, pooled median new/LIVE): render 216/237 ms · tab 364/359 · buổi 1774/1674 · tasks>200 30/26 · longMax 3312/4133; each run QUICKCHECK PASS (within ceilings).
+
+Proofs:
+- OLD-SAVE (saves made by LIVE 86965ec8, Fold 755x1000 + iPad 1180x820, 3 buổi each): f-save-shape-oldsave.js **15/15**, f-origin-null-oldsave.js **15/15**; whole save title row + loaded state = LIVE; 0 pageerror.
+- Seeded A/B dev/measure/f-onecore-3-same.js LIVE 86965ec8 vs branch, 6 lives × 37 months: **SAME PASS** (tables, 222 month hashes, boards identical; errs 0).
+- Shape scan (F-RV22 tool, SHAPES=1 f-origin-null-scan.js, branch): **0 fails / 11,600 variants, control fails 0** — tt 1378 · dtq 1462 · muoi 1462 · cn 1444 · nc 1456 · td 1522 · ch 1426 · thd 1450. (nc first died «Target crashed» with 3 jobs in parallel; rerun alone = 0 fails.)
+Verdict: ★ READY TO PUSH ALONE. ROLLBACK 86965ec8.
