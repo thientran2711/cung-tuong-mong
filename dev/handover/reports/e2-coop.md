@@ -14,3 +14,32 @@ PRIORITY #1 CHECK: OD 05/12 03:10Z split (MAIN 225 03:15Z/03:55Z) | main c3f5524
 | T16 coop-emo-seat start-compare race | none (test only) | — | — | n/a | ticket | test waits for host hl sent / guest applied | test-only → review/e2-coop-t16 |
 | T17 cover 412x1058 topbar box stale after late k3 bar re-lay | none | — | — | n/a | ticket FOR MAIN (RV-22, 04/12 16:55Z) | LIVE family, rare; kit topbar (K-TB-FIT box observer) | KIT FIRST: kit part (jnotice box) → file in dev/kit/KIT_REQUESTS.md; this seat stops on it |
 | T11 / T13 / T5 / cqp / cpn | — | — | — | YES — CLOSED (LIVE per brief) | — | — | none |
+
+## W8 — restack on LIVE c3f55244 (review/e2-coop-w8 ac8b892a)
+Method: diff bd4e5a98..3dfba227 (pure W8, RV-13 + QC PASS) minus index.html/sw.js, `git apply --3way` on c3f55244: 146 files clean, 9 conflicted, resolved by hand:
+| file | LIVE side | W8 side | resolution |
+|---|---|---|---|
+| coop/worker/src/merge.js | NOADDM key carry (N14-4 pace) | path arg for isBody clamp | both: `m3(...,NOADDM.has(key)?key:k, pth?pth+"."+k:k)` |
+| coop/worker/test/merge.test.mjs | N14-4 court-gen / pace / RV-19 cases | robot-coop-fix-2 clamp case | union (all cases) — Worker tests ALL OK |
+| dev/build/assemble.py | +10 modules (jendcard … jendrevw) | +jbalpr.js | union, LIVE order, jbalpr after its W8 predecessor (550 modules) |
+| dev/build/j77.js | ACC_ETQ → BAL.tbl.ACC_ETQ | accRkName → rkWordP | both |
+| dev/build/jbal2.js | coopTm +qPaintMs +hlBeatMs | +BAL.coopUi | both |
+| dev/build/jsgame.js | Nghe lén / Mua chuộc text (evidence clause, covDeedT, bribeTellX) | run → host intents sgOver / sgServ | LIVE text + W8 intents (intent bodies = LIVE bodies, checked) |
+| dev/build/jts.js | duoc lines via spPiece | go → play(i) + tsDenEnd | LIVE duoc text + W8 play(i) (tsDenEnd bodies = LIVE bodies) |
+| dev/build/jveil.js | BAL.tbl.VL; craft log/card name the material; kgPayNow when the game cannot open; vlk on vlnvp opts | vlCraftGame / vlCraftEnd (mgEnd 12) | W8 split + every LIVE change moved into it (kgPayNow via pay arg) |
+| dev/build/jcoopworld.js | tryEnd qPaint (cqp, N14-5) | tryEnd passive Q / soonEnd / stepQ | W8 tryEnd + LIVE qPaint line and function |
+Gates so far: assemble + build_site rc 0 (CDN reachable) · Worker npm test ALL OK · one-core-guard PASS (2328 = baseline, 1082 keys) · coop-keepgap 7/7 · coop-one-world PASS · **coop-thin-g swap0 31/31** (local Worker :8788 = branch Worker, THINMAX 13).
+Running: thin-g swap1, week-wait, then coop-e2e twin vs LIVE, Fold + iPad smoke, kit-std-scan.
+
+## T15 — act lost on a re-begin within ~1 s (review/e2-coop-t15 63bdde3b, off LIVE c3f55244)
+Root cause: begin() (COOP "start", fired again on a page that is still playing after a socket drop + rejoin) runs fromCanon(C) then snapLoad(); the rolling copy is written only ~1 s after a render (snapSoon) → an act inside that window is gone. Fix: snapFlush() at the top of begin() (same guards as CW.snap: live week of this room, not dead / inLife / ctx) = clearTimeout(svT) + snapSave(true) (local copy + seat push now).
+Family (law 11) — every reader of the rolling copy and every deferred writer:
+| path | before | after |
+|---|---|---|
+| begin() → snapLoad (re-begin, page kept) | reads copy ≤1 s stale → act lost | flushed first ✔ |
+| reload / new build (pagehide) | snapSave(true) | unchanged ✔ |
+| tab hidden (visibilitychange) | snapSave(true) | unchanged ✔ |
+| COOP "room" wake from another device (newer copy written by another device) | takes the other device's copy (by design: that device played on) | unchanged |
+| endMark (life ended) | clears svT on purpose | unchanged |
+| server seat push throttle seatT (3 s) | a device switch inside 3 s could miss the act | flush pushes now (snapSave(true)) ✔ |
+Test dev/test/coop-t15-flush.js (real room, local Worker; each seat: Danh +7 and one khắc + render, re-begin after DT): LIVE c3f55244 **FAIL 2** (R1 150 ms guest + host lost; R2 1600 ms control kept) → fix **ALL PASS 11**. one-core-guard PASS · coop-one-world PASS. No UI / size hunk.
