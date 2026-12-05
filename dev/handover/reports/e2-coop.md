@@ -100,3 +100,25 @@ coop-t15-flush ALL PASS 11; one-core PASS; one-world PASS; e2e twin: see RV READ
 | N14i | — | — | after bundle LIVE | — | — | retire old guest paths | later |
 | T18 | review/e2-coop-t18 (worktree only) | LIVE d0edf060 | — | no | — | guest life churn (endmark 2→5→6, «date life turn 1>0», new placeFriend per turn) seen 3× in ~15 coop-emo-seat runs on c28acc3f base; NOT reproduced in 10 runs with an over()/die() death hook (4 mine + RV's 6) nor a 4-min probe | close as not reproducible on LIVE (foreman rule) unless it recurs |
 T18 code lead (for whoever reopens it): jcoopworld.js:156 toCanon marks the FRIEND dead («Mất trong cung») when this seat's stand-in of her is !alive; fromCanon jcoopworld.js:917 then calls die() on her phone. A stand-in killed by this seat's own world roll (level 0: each phone rolls its NPCs) would kill the real friend every merge.
+
+## N14h fix round — RV-E2-88 F5 (review/e2-coop-n14h 39818c91, off 942200e3)
+F5 (reviewer): level-13 week stall, host pend, Q3 unpainted, #modal hidden, trace «endHold Q3» once then no qPaint for 90 s.
+Family scan (law 11) — every place a step waits on an EMPTY Q, and who paints a card left there:
+| wait / press | file | before (942200e3) | after (39818c91) |
+|---|---|---|---|
+| host week end held (CW.pend) | jcoopworld tryEnd → qPaint (last line) | painted only if tryEnd reached its last line; the 2.5 s beat only called soonEnd | beat paints directly every 2.5 s ✔ |
+| held buổi step (CW.pendBuoi) | same | same | same ✔ |
+| wanted step (CW.wantB) | same | same | same ✔ |
+| night go / ready (CW.ngoW / CW.nrdy) | nCheck | no paint | beat paints ✔ |
+| level ≥5 host READY press | jcoopthine hReady | returned on Q.length: press lost, nothing shown | paints the card ✔ (942200e3 FAIL → PASS) |
+| level ≥5 guest READY press | jcoopthine gReady | same | same ✔ |
+| level 0 buổi tick | jptime ptTick (N14-4) | paints | unchanged |
+| gate that holds qPaint (scene / dialog / mini game) | qPaint | silent | trace «qPaint gate kscn|dlg|mg Q<n>» once per change |
+Test dev/test/coop-n14h-qpaint.js (level 13, local Worker): 942200e3 FAIL 3 (host + guest READY press; one guest-busy setup red) → 39818c91 ALL PASS 12.
+NOTE (honest): the reviewer's exact stall (host pend + gate) did not reproduce synthetically — on 942200e3 a gate lifted after 4 s was already repainted by tryEnd; the ready-press gap is the reproduced member; the beat paint + gate trace close the rest and name the gate if it ever recurs.
+coop-week-wait.js now asks for level 0 itself (legacy path test until N14i). Verification queue (e2e ×5 at L13, week-wait, thin-g ×2, qpaint, Fold/iPad) running.
+
+### HANDOVER (E2-COOP-1, context ~38 % of 1M at 21:30Z; roll point 46 %)
+- Waiting: RV-E2-87 on T16 efd5e19c; RV-E2-88 on the W8 01f42970 (PASS) + N14h pair → N14h now 39818c91 (F5 fix), RV READY after q10 (/home/user/wt/logs/q10.out).
+- Local setup (container restarts kill them): wrangler at /home/user/wt/wr/node_modules/.bin/wrangler; `cd /home/user/wt/n14h/coop/worker && wrangler dev --port 8788 --ip 127.0.0.1 --inspector-port 9331`; LIVE worker from /home/user/wt/live/coop/worker on 8789 (--inspector-port 9330).
+- T18 closed (not reproducible); N14i after the bundle is LIVE (rule: room frozen while held).
