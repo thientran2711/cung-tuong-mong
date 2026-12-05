@@ -105,7 +105,8 @@ function kstgFigs(dl,mb){try{const m=typeof Q!=="undefined"&&Q&&Q[0]||null;let w
  /* §102.7 ONE FIGURE (owner OD 26/11 ~18:55Z «Mình chỉ cần một người đứng ở đó lúc đó là được rồi. 2 người xuất hiện chỉ khi nào mà đó là cuộc hội thoại giữa 2 người»):
     only a DIALOGUE (§102.2, kstgTalkWants) has two figures; any other stage keeps ONE — the speaker when there is one (her figure never walks in), else her.
     A thẻ gỗ place card (§102.3, kind "pick") has no figure at all: the place painting + its signpost. */
- const two=kstgTalkWants(dl),pk=kstgPickWants(),sp2=mb.querySelector(":scope>.kstg-sp"),me2=mb.querySelector(":scope>.kstg-me");
+ /* r12 fix round 2 (MAIN 226 FAIL 76171783; owner OD 02/12 ~13:10Z verbatim «có cái hình nền này rồi mình sẽ không có hiện cái hình nhân vật nữa, bởi vì nhìn nó rất là rối», law 11): a talk stage whose ground carries a SCENE PICTURE (the event picture, kstgPic) shows NO figure — the two speech boxes alone (kstalk stays; the boxes carry the names); figures stand only on a plain / place-painting backdrop */
+ const two=kstgTalkWants(dl)&&!kstgPic(dl),pk=kstgPickWants(),sp2=mb.querySelector(":scope>.kstg-sp"),me2=mb.querySelector(":scope>.kstg-me");
  /* §102.7 NO FIGURE ON AN EVENT STAGE (owner OD 26/11 ~22:07Z, verbatim: "những cái khung sự kiện thế này là mình bỏ cái hình nhân vật luôn, mình chỉ để cái nền của sự kiện cho nó đẹp thôi, rồi sau đó hiện mấy cái lá bài và cái khung thông tin ở trên"; CANON OVERWRITE of «one figure»):
     a Bàn bài / thẻ gỗ event stage = the event background + the cards + the info box; figures stand only in a DIALOGUE (§102.2, two people talking). */
  if(!two){if(sp2)sp2.remove();if(me2)me2.remove()}
