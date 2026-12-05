@@ -1464,3 +1464,4 @@ FOREMAN E2 ROOT child 1 session_01DgYSWogystmrJAJ47w21r2 → ROLLED to ROOT chil
 - (05/12 12:21Z) CLAIM E2: E2-DCHAIN-2 session_01DgYSWkZVao1CA54FmeEt1Z (opus, FOREMAN E2 c2) | review/d-chain-stack | RUNNING | successor of E2-DCHAIN-1 (ROLLED/ARCHIVED). E2-KIT-2 adds K-DCHAIN-FIX (review/e2-kit-dchain-fix).
 - (05/12 14:02Z) CLAIM E2: RV-E2-90 session_01DgYSWnWLP8hMejnwNXd3mj (sonnet, FOREMAN E2 c2) | review/e2-kit-card-r12 e2571c2e | RUNNING | independent kit review of card r12.
 - (05/12 14:26Z) CLAIM E2: E2-KIT-3 session_01DgYSWoHMpa3y5BxLtY5KXe (sonnet, FOREMAN E2 c2) | review/e2-kit-dchain-fix-a | RUNNING | E2 kit keeper (successor of E2-KIT-2).
+- (05/12 15:17Z) CLAIM E2: T17 K-TB-FIT-RELAY + T14 LIVE e38698cd → DONE (E2-KIT-1, RV-E2-89, LE-6 bundle).
