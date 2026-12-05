@@ -64,3 +64,23 @@ Test dev/test/coop-t14-ring.js (real room, local Worker, each seat: ring open + 
 same() with no merged-week snapshot now calls the host's HL.check and, when it sent something, waits (≤15 s) until the guest's HL.stat applied/miss moves, then compares. Runs: T16 ×3 = 25/25 ×3 (the sync branch logged «0 to send» each time = the race did not fire in these runs) vs LIVE ×3 = 25/25, 23/25, 23/25 (LIVE reds = week-3 servant stall = T14, plus the after-rejoin diff that follows it). Honest note: the race itself (B saw 2–3 in 20) was not reproduced in 6 runs; the fix is the mechanism B named.
 
 ## T17 — KIT REQUEST filed (K-TB-FIT-RELAY, dev/kit/KIT_REQUESTS.md 24807d31); co-op seat stopped on it (kit part, law 9).
+
+## T15 fix round — RV-E2-87 FAIL (review/e2-coop-t15 22b1c727, off review/e2-coop-t15-rv87 7c747942)
+F1 cause: begin() ran snapFlush → snapSave(true) → seatPush with the page's CW.ssv BEFORE begin set CW.ssv from the room (msv). After a lost seatok the
+push carried ssv-1 → the Worker answered «seatold» after begin had cleared CW.seatOld → seatOld stuck true → the server seat copy froze for the week.
+Fix: snapFlush writes the LOCAL copy only (snapSave(now,localOnly)); snapLoad picks it (same device) and sets CW.ssv = max(local, msv); the first
+snapSoon after begin (render wrapper) pushes with the right version. snapLoad also clears seatBusy/seatPend/seatBase (a seatok lost with the old
+socket never comes: before, the next push waited up to 10 s; seen in rv87 «a later act reaches the server seat copy» red).
+Corrected family table (F2: the seatT/device-switch row claimed a cover begin() does not give):
+| path | before T15 | T15 63bdde3b | fix round 22b1c727 |
+|---|---|---|---|
+| begin() → snapLoad (re-begin, same page) | copy ≤1 s stale → act lost | local flush + server push ✔ act kept | local flush ✔ act kept |
+| seat version on re-begin after a lost seatok | ssv from room msv ✔ | push with stale ssv → «seatold» → seatOld stuck ✘ | no push in flush; ssv = max(local, msv) before the first push ✔ |
+| seat push state after a socket drop (seatBusy/seatPend) | stale busy → next push waits ≤10 s | same | cleared in snapLoad ✔ |
+| device switch / cleared storage inside the 1 s window | act only on the old device | NOT covered (the push before begin was refused anyway after a lost seatok) | NOT covered — by design: a seat copy reaches the server only via seatPush after begin; the act is on the old device's local copy (law 6 open edge, same as LIVE) |
+| reload / pagehide, tab hidden | snapSave(true) | unchanged | unchanged ✔ |
+| COOP "room" wake from another device | takes newer copy | unchanged | unchanged |
+| endMark (life ended) | clears svT | unchanged | unchanged (a life turn around the act ends that life's act: rv87 try voided) |
+Tests (local Worker :8789): rv87-seatold (reviewer's, kept; 2 hardening edits: read her person before clear(); a try with a life turn «endmark»
+around the act is voided and retried) final ×6 ALL PASS 13 (earlier 16 runs: 2 act-kept reds — one traced to a life turn, one untraced, same shape);
+coop-t15-flush ALL PASS 11; one-core PASS; one-world PASS; e2e twin: see RV READY line.
