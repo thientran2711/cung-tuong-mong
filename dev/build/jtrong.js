@@ -117,7 +117,7 @@ let TR_DEED=null;
 /* a month: no thỉnh an at all → a strict Thái hậu takes offence; above her ceiling she cools off a little */
 (function(){const m0=monthTick;monthTick=function(){let ev="";try{if(S&&!S.dead&&!S.thDead&&!S.out&&!S.confined&&!(typeof isSrv==="function"&&isSrv())&&S.turn>=1){const A=thArch();
   const c=trGreetLog(S,"th").filter(w=>w>=wk()-3).length;let d=0,why="";if(!c&&A.neg){d=A.neg;why="Cả tháng ngươi không sang thỉnh an"}else if(S.th>A.cap+10){d=1;why="Thái hậu nguôi dần lòng thiên vị"}
-  if(d){apply({th:-d});ev=`<span class="r">${why}: Thái hậu quý ngươi -${d}.</span> `;log(ev)}}}catch(e){console.error(e)}return m0.apply(this,arguments)}})();
+  if(d){const gTr=spGot({th:-d});/* D-RESULT-MEASURE-2: landed */ev=`<span class="r">${why}: Thái hậu quý ngươi ${affTxt(gTr.th)}.</span> `;log(ev)}}}catch(e){console.error(e)}return m0.apply(this,arguments)}})();
 /* servant road "Hành lễ thỉnh an" + snow-day thỉnh an read the same rule */
 function trSrvGreet(v){try{return Math.max(0,Math.round(BAL.trong.srvBase*trongMul(v,DEED.greetHH)))}catch(e){return 2}}
 function trSnowGreet(){try{return Math.max(1,trGreet(S,"th",{base:5,tags:DEED.snow,noRep:1}).gain)}catch(e){return 5}}

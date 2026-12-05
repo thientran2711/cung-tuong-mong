@@ -98,9 +98,9 @@ function frameDef(p,a){const T=BAL.truth;const base=T.clearBase+eyes(p)*T.clearM
  if(evG(p,a)>0)C.push({o:base+T.evB*2+10,how:`${W} trình chứng cứ về ${a.name}`});
  const D=C.sort((x,y)=>y.o-x.o)[0];return {o:cl(Math.round(D.o),T.clearMin,T.clearMax),how:D.how}}
 /* the framer exposed: same for everyone */
-function frameExpose(a,p,how){const T=BAL.truth;ap(a,{danh:-T.fDanh});if(typeof ducAdd==="function")ducAdd(a,-T.fDuc,"vu khống người khác");else ap(a,{duc:-T.fDuc});
+function frameExpose(a,p,how){const T=BAL.truth;const gXd=spGot("danh",()=>ap(a,{danh:-T.fDanh}),a);const gXu=spGot("duc",()=>{if(typeof ducAdd==="function")ducAdd(a,-T.fDuc,"vu khống người khác");else ap(a,{duc:-T.fDuc})},a);
  relAdd(a,p,BAL.eff.jtruth.frameExpose);evA(p,a,BAL.eff.jtruth.evFrameExpose);punish(a,`vu khống ${p===S?"ngươi":p.name}`,2);
- const A=a===S?"Ngươi":a.name,P=p===S?"Ngươi":p.name;return `${P} minh oan được: ${how}. ${A} bị lộ là kẻ vu khống: Danh -${T.fDanh}, Đức -${T.fDuc}, bị phạt. `}
+ const A=a===S?"Ngươi":a.name,P=p===S?"Ngươi":p.name;return `${P} minh oan được: ${how}. ${A} bị lộ là kẻ vu khống: Danh ${affTxt(gXd)}, Đức ${affTxt(gXu)}, bị phạt. `}
 let FRAME_LAST="";try{lifeStore("FRAME_LAST",()=>{FRAME_LAST=""})}catch(e){}/* per life (review/newlife-reset-r1): the last framing sentence names people of that life */
 (function(){const f0=framed;framed=function(p,why){FRAME_LAST="";const a=ACTX.a&&ACTX.a!==p?ACTX.a:null;if(!a||!p||window.__truthAuto)return f0.apply(this,arguments);
  if(p===S&&!window.__truthAuto){pushDil(mkP("vuoan",{a:key(a),why}),"Bị vu oan");return -1}
@@ -115,11 +115,11 @@ PEND.vuoan=pp=>{const a=byKey(pp.a);if(!a||!S)return null;const T=BAL.truth;cons
  const clear=how=>{try{window.__framesMe=(window.__framesMe||0)+1;window.__framesMeClear=(window.__framesMeClear||0)+1}catch(e){}const t=frameExpose(a,S,how);
   Q.push({t:"Minh oan",who:pMe(),h:`<p>${t}</p>`});log(t)};
  const guilty=light=>{try{window.__framesMe=(window.__framesMe||0)+1}catch(e){}S.framedBy=pp.a;
-  if(light){apply({danh:BAL.eff.jtruth.danhGuilty});const t=`Ngươi nhận tội, xin khoan hồng: Danh ${balSg(BAL.eff.jtruth.danhGuilty)}. Kẻ vu oan vẫn chưa lộ mặt.`;log(t);Q.push({t:"Nhận tội",who:pMe(),h:`<p>${t}</p>`});return}
-  const A0=ACTX.a;ACTX.a=a;let d=0;window.__truthAuto=1;try{d=framed(S,why)}finally{window.__truthAuto=0;ACTX.a=A0}
-  const t=`Không minh oan được: ngươi mang tội ${why.replace(/^bị (vu )?/,"")}. Danh -${d}, ${sgStat(-BAL.eff.j8.framedSung)}, bị phạt.`;log(t);
+  if(light){const gRm40=spGot({danh:BAL.eff.jtruth.danhGuilty});const t=`Ngươi nhận tội, xin khoan hồng: Danh ${affTxt(gRm40.danh)}. Kẻ vu oan vẫn chưa lộ mặt.`;log(t);Q.push({t:"Nhận tội",who:pMe(),h:`<p>${t}</p>`});return}
+  const A0=ACTX.a;ACTX.a=a;let d=0;window.__truthAuto=1;try{d=spGot("danh",()=>framed(S,why))}finally{window.__truthAuto=0;ACTX.a=A0}
+  const t=`Không minh oan được: ngươi mang tội ${why.replace(/^bị (vu )?/,"")}. Danh ${affTxt(d)}, ${sgStat(-BAL.eff.j8.framedSung)}, bị phạt.`;log(t);
   /* one fact per line (law 3 / owner OD:L83, review/story-truth-fix; «bị vu X» → «tội X», not «tội vu X»): the card lists the charge, then each loss on its own line; the Sổ ghi line stays one line */
-  Q.push({t:"Mang tội",who:pMe(),h:[`Không minh oan được: ngươi mang tội ${why.replace(/^bị (vu )?/,"")}.`,`Danh -${d}.`,`${sgStat(-BAL.eff.j8.framedSung)}.`,"Bị phạt."].map(x=>`<p class="r">${x}</p>`).join("")});};
+  Q.push({t:"Mang tội",who:pMe(),h:[`Không minh oan được: ngươi mang tội ${why.replace(/^bị (vu )?/,"")}.`,`Danh ${affTxt(d)}.`,`${sgStat(-BAL.eff.j8.framedSung)}.`,"Bị phạt."].map(x=>`<p class="r">${x}</p>`).join("")});};
  const go=(o,how)=>()=>{if(roll(clamp(o)))clear(how);else guilty(false)};
  const H="minh oan được thì kẻ vu oan bị lộ, bị phạt; hỏng thì ngươi mang tội: mất Danh, Sủng, bị phạt",RK="có rủi ro";
  const O=[];

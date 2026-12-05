@@ -47,6 +47,8 @@ const TUAN=["thượng tuần","trung tuần","hạ tuần"];
 const MAIDS=NM_MAID;
 const PRINCE=NM_PX;
 const PRINCESS=NM_PRINCESS;
+/* D-RESULT-MEASURE r4 (probe miss: j67 res67 printed «Thái hậu → ta: thiện cảm +2 đến +3», the fmt face, after the tap): the keys a result line MEASURES on a person (before/after the write), not only the six; every other key stays on fmt. One list for the whole r6k/r7k family (law 11). */
+const SPMK=["sung","danh","duc","tamco","sac","tai","suc","th","hh","bac"];
 const NAMES={sung:"Sủng",danh:"Danh",bac:"Bạc",suc:"Sức",mat:"Tai mắt",th:"Thái hậu → ta: thiện cảm",hh:"Hoàng hậu → ta: thiện cảm",sac:"Sắc",tai:"Tài",tamco:"Tâm cơ",duc:"Đức",maid:"Thiện cảm của cung nữ"};
 const ETRAITS={
  danghi:["Đa nghi","Mưu kế dễ bị lộ hơn, nhưng lời vu cáo khó gỡ hơn."],

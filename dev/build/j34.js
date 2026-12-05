@@ -31,7 +31,7 @@ function npcContestAct(p){const c=ct();const R2=c.c.map(byKey).filter(x=>x&&x!==
 function sabO(a,t){const X=BAL.odb.j34.sab;return oddsCl(Math.min(X.base+(a.tamco||0)/X.tc-(t===S&&S.maid&&S.maid.loyal>=BAL.loy.trust?X.maid:0),X.cap))}
 function sabotage(a,t){const c=ct();const o=sabO(a,t);persCount(a,"contest:scheme");
  if(roll(o)){const cut=c.cut=c.cut||{};cut[key(t)]=(cut[key(t)]||0)+BAL.eff.j34.sabCut;const m=t===S?`Đàn của ngươi bị cắt dây trước buổi diễn (vòng sau -${BAL.eff.j34.sabCut}).`:`${a===S?"Ngươi":a.name} phá ${t.name}: vòng sau nàng -${BAL.eff.j34.sabCut}.`;if(t===S||a===S)log(m);return m}
- if(roll(BAL.rk.caught)){c.dq.push(key(a));ap(a,{danh:BAL.eff.j34.danhSabotage,sung:BAL.eff.j34.sungSabotage});const m=lwOf(a,`${a===S?"Ngươi":a.name} ra tay với ${NM(t)} bị bắt quả tang: bị loại khỏi cuộc tranh ghế, Danh ${balSg(BAL.eff.j34.danhSabotage)}, ${sgOf(a,BAL.eff.j34.sungSabotage)}.`);log(m);return m}return `${a===S?"Ngươi":a.name} định ra tay nhưng không thành.`}
+ if(roll(BAL.rk.caught)){c.dq.push(key(a));const gSb=spGot("danh",()=>ap(a,{danh:BAL.eff.j34.danhSabotage,sung:BAL.eff.j34.sungSabotage}),a);const m=lwOf(a,`${a===S?"Ngươi":a.name} ra tay với ${NM(t)} bị bắt quả tang: bị loại khỏi cuộc tranh ghế, Danh ${affTxt(gSb)}, ${sgOf(a,BAL.eff.j34.sungSabotage)}.`);log(m);return m}return `${a===S?"Ngươi":a.name} định ra tay nhưng không thành.`}
 function myBetween(){if(quiet)return;j34BetweenCard()}
 /* save-unseen-lists r4 (LAW 11 / 6c): the three contest cards (made at the turn of the tuần) are BUILT by registered generators from the contest
    on S (S.contest: rounds, scores) — written into the sổ and made again on load; the round counter moves before, once */

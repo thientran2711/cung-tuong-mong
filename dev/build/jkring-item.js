@@ -174,8 +174,8 @@ function kriSnap(v){const s={};try{for(const k in NAMES)if(typeof S[k]==="number
    the receiver (who). Same rule as the act result card (j63 kaResultRows: the queen's person row skips "hh"). */
 function kriSame(v){const k=new Set();try{if(!v)return k;if(typeof queenP==="function"&&queenP()===v)k.add("hh");if(typeof emoByKey==="function"&&emoByKey("th")===v)k.add("th")}catch(e){}return k}
 function kriDiffRows(a,v,who){const b=kriSnap(v),D=[],M=[];try{const one=a.__aff!=null&&b.__aff!=null?kriSame(v):new Set();let dSame=0;
- for(const k in a){if(k.startsWith("__"))continue;const d=Math.round((b[k]||0)-(a[k]||0));if(!d)continue;if(one.has(k)){dSame=dSame||d;continue}(d>0?D:M).push(`${NAMES[k]||k} ${d>0?"+":""}${d}`)}
- if(a.__aff!=null&&b.__aff!=null){const d=Math.round(b.__aff-a.__aff)||dSame;if(d)(d>0?D:M).push(`${kriE(who||"Người nhận")} → ta: thiện cảm ${d>0?"+":""}${d}`)}
+ for(const k in a){if(k.startsWith("__"))continue;const d=Math.round((b[k]||0)-(a[k]||0));if(!d)continue;if(one.has(k)){dSame=dSame||d;continue}(d>0?D:M).push(`${NAMES[k]||k} ${affTxt(d)}`)}
+ if(a.__aff!=null&&b.__aff!=null){const d=Math.round(b.__aff-a.__aff)||dSame;if(d)(d>0?D:M).push(`${kriE(who||"Người nhận")} → ta: thiện cảm ${affTxt(d)}`)}
  const nm=e=>{try{return typeof giftName==="function"?giftName(e):(IT[e.k]||{}).n||e.k}catch(x){return e.k}};
  /* KIT §54.2 kitInvDelta = the ONE item delta (the act result card reads the same); a piece sent back in this step (HOME AGAIN) is neither row */
  const DL=typeof kitInvDelta==="function"?kitInvDelta(a.__inv,b.__inv):{gone:a.__inv.filter(e=>!b.__inv.includes(e)),add:b.__inv.filter(e=>!a.__inv.includes(e))};

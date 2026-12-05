@@ -70,7 +70,7 @@ let DEED85=null;
 function withDeed(n,f){const o=DEED85;DEED85=n;try{return f()}finally{DEED85=o}}
 function deedRec(p,d,why){if(!p||!d)return;vNorm(p);p.dlog.push({w:(typeof wk==="function"?wk():0),n:why||"",d});if(p.dlog.length>16)p.dlog.shift()}
 function ducLow(s){return String(s||"").replace(/<[^>]+>/g,"").replace(/^./,c=>c.toLowerCase())}
-(function(){const a0=apply;apply=function(o){const d=o&&o.duc,b=S?S.duc:0;const r=a0.apply(this,arguments);try{if(d&&S){const dd=S.duc-b;if(dd&&DEED85){deedRec(S,dd,DEED85);if(!quiet)log(`<span class="${dd>0?"g":"r"}">Đức ${dd>0?"+":""}${dd} vì ${ducLow(DEED85)}.</span>`)}}}catch(e){}return r}})();
+(function(){const a0=apply;apply=function(o){const d=o&&o.duc,b=S?S.duc:0;const r=a0.apply(this,arguments);try{if(d&&S){const dd=S.duc-b;if(dd&&DEED85){deedRec(S,dd,DEED85);if(!quiet)log(`<span class="${dd>0?"g":"r"}">Đức ${affTxt(dd)} vì ${ducLow(DEED85)}.</span>`)}}}catch(e){}return r}})();
 (function(){const a0=ap;ap=function(p,o){const d=o&&o.duc;if(p===S||!d||!p)return a0.apply(this,arguments);const b=p.duc||0;const r=a0.apply(this,arguments);try{const dd=(p.duc||0)-b;if(dd)deedRec(p,dd,DEED85||"việc khuất tất")}catch(e){}return r}})();
 function ducAdd(p,n,why){if(!p||!n)return 0;return withDeed(why||"việc vừa làm",()=>{if(p===S){apply({duc:n})}else ap(p,{duc:n});return n})}
 /* every rulebook act (also when another module calls ACT[k].f directly) names itself */
@@ -105,7 +105,7 @@ function vOddsFor(a,p){p=p||S;let b=0;if(!a||a.o==null||a.o>=100)return 0;if(DUN
 (function(){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);try{const sl=virtueBonus(S,"ngon").slip,od1=virtueBonus(S,"ngon").odds;(A||[]).forEach(a=>{if(a.o!=null&&a.o<100)a.o=oddsCl(a.o+od1+(DUNGRX.test(a.n||"")?virtueBonus(S,"dung").odds:0));if(sl&&a.l)for(const k in a.l){if(a.l[k]<0)a.l[k]=Math.min(0,a.l[k]+sl)}})}catch(e){}return A}})();
 /* ---- learning (her): arts keep j23's three roads; the courses have two ---- */
 (function(){const a0=addArt;addArt=function(k,g){if((k==="theu"||k==="nau")&&virtueBonus(S,"cong").prog)g+=1;vNorm(S);const l0=S.arts[k];const r=a0.call(this,k,g);
- for(let l=l0+1;l<=S.arts[k];l++){const b=k==="theu"?ARTB85.theu:null;if(b&&b[l]){apply(b[l]);log(`${ARTS.find(a=>a.k===k).n} bậc ${l}: ${fmt(b[l])}.`)}}return r}})();
+ for(let l=l0+1;l<=S.arts[k];l++){const b=k==="theu"?ARTB85.theu:null;if(b&&b[l]){const g=spGot(b[l]);log(`${ARTS.find(a=>a.k===k).n} bậc ${l}: ${spGotSay(g)}.`)}}return r}})();
 /* Tứ đức teacher fee = the palace teacher fee: 8% of the learner's bổng (coordinator s7 decision c; jrcp tchFeeOf); was a flat 5+5×bậc */
 function virCost(l,p){return typeof tchFeeOf==="function"?tchFeeOf(p||S):artFee(l)}
 function addVir(p,k,g){vNorm(p);const V=VIR.find(x=>x.k===k);if(!V)return;
@@ -151,7 +151,7 @@ function v85Month(){if(!S||S.dead)return"";let ev="";const season=S.turn%3===0;
   if(season){if(A.thi>=2)add("danh",E.thiDanhSeason);if(A.hoa>=2)add("danh",A.hoa>=4?E.hoaDanhSeason4:E.hoaDanhSeason)}
   if(A.y>=5)kidsOf(p).forEach(k=>{if(k.hp!=null)k.hp=Math.min(100,k.hp+BAL.eff.j85.hpV85Month)});
   if(A.cam>=5&&(p.sung||0)>=BAL.virx.camSung&&S.emp&&S.emp.mood>0&&roll(BAL.odb.j85.rlV85Month))S.emp.mood--;
-  if(Object.keys(f).length){if(me){apply(f);ev+=`Tài nghệ trong tháng: ${fmt(f)}. `}else ap(p,f)}
+  if(Object.keys(f).length){if(me){const r6k=SPMK.filter(k=>(f)&&(f)[k]),r6b=r6k.map(k=>+S[k]||0);apply(f);const r6t=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((f)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ");ev+=`Tài nghệ trong tháng: ${r6t}. `}else ap(p,f)}
   /* Đức: Hạnh bậc 3 keeps it rising; it moves Thái hậu / Hoàng hậu and the servants' Lòng */
   if(virtueBonus(p,"hanh").month&&ducOf(p)<BAL.virx.hanhCap)withDeed("giữ đức hạnh (Hạnh bậc 3)",()=>me?apply({duc:BAL.rl.j85.hanhDucMonth}):ap(p,{duc:BAL.rl.j85.hanhDucMonth}));
   const d=ducOf(p),q=queenP(),tf=d>=BAL.ducLv.up?BAL.rl.j85.ducTf:d<BAL.ducLv.down?-BAL.rl.j85.ducTf:0;
@@ -198,6 +198,6 @@ artTabHTML=function(){vNormAll();const t2=whyTime(BAL.artLes.k),tv2=whyTime(BAL.
 /* ---- performing arts only when she shows off (talk, night prep): Thêu/Nấu are crafts, not a show ---- */
 bestArt=function(){let b={k:null,n:"giọng hát",l:0,w:0};for(const a of ARTS){if(a.k==="theu"||a.k==="nau")continue;const l=S.arts[a.k]||0,w=artW(a.k,l);if(w>b.w)b={k:a.k,n:a.n,l,w}}return b};
 /* ---- a hidden villain keeps her Danh until a scheme is caught: then Danh BAL.eff.j85.caughtDanh and the victim sees her true Đức ---- */
-(function(){const c0=caught;caught=function(a,t){const r=c0.apply(this,arguments);try{if(r&&a&&a!==S){ap(a,{danh:BAL.eff.j85.caughtDanh});if(t===S||evG(S,a)>0){S.kduc=S.kduc||{};if(!S.kduc[a.id])try{kitKnow({key:"duc:"+a.id,text:`Ngươi đã thấy rõ đức của ${typeof knowWho==="function"?knowWho(a):a.name}.`})}catch(e){}S.kduc[a.id]=1}}else if(r&&a===S)apply({danh:BAL.eff.j85.caughtDanh})}catch(e){}return r?r.replace(/\. $/,`; Danh ${a===S?"ngươi":a.name} ${balSg(BAL.eff.j85.caughtDanh)}. `):r}})();
+(function(){const c0=caught;caught=function(a,t){const r=c0.apply(this,arguments);let gCd=null;/* D-RESULT-MEASURE r4: landed */try{if(r&&a&&a!==S){gCd=spGot({danh:BAL.eff.j85.caughtDanh},null,a).danh;if(t===S||evG(S,a)>0){S.kduc=S.kduc||{};if(!S.kduc[a.id])try{kitKnow({key:"duc:"+a.id,text:`Ngươi đã thấy rõ đức của ${typeof knowWho==="function"?knowWho(a):a.name}.`})}catch(e){}S.kduc[a.id]=1}}else if(r&&a===S)gCd=spGot({danh:BAL.eff.j85.caughtDanh}).danh}catch(e){}return r?r.replace(/\. $/,`; Danh ${a===S?"ngươi":a.name} ${gCd!=null?affTxt(gCd):balSg(BAL.eff.j85.caughtDanh)}. `):r}})();
 /* taintItem (j8) is called straight from the NPC minds: name it */
 (function(){if(typeof taintItem!=="function")return;const t0=taintItem;taintItem=function(p,ix,tk){return withDeed("lén bỏ thứ hại người vào đồ",()=>t0.apply(this,arguments))}})();

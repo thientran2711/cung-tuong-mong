@@ -88,17 +88,17 @@ function toilTasteNote(){try{const L=[];
 
 /* an unknown taste surprises her once per host per day (a toilReact popup) and she learns it — the same reaction system */
 function toilTasteSurprise(host,v){try{if(!toilOn(S)||toilTasteKnown(host))return;S.toilSeen=S.toilSeen&&S.toilSeen.wk===toilWk()?S.toilSeen:{wk:toilWk(),h:{}};const sk="t"+toilTasteKey(host);if(S.toilSeen.h[sk])return;
-  const n=toilTasteN(S,host);if(!n)return;S.toilSeen.h[sk]=1;const s0=S.logSeq||0;toilBack(host,n);const like=toilTasteOf(host);const who=toilWho(host);
+  const n=toilTasteN(S,host);if(!n)return;S.toilSeen.h[sk]=1;const s0=S.logSeq||0;const gT=toilBackGot(host,n);/* D-RESULT-MEASURE r4: landed */const like=toilTasteOf(host);const who=toilWho(host);
   const k=host==="th"?(n>0?"th-praise":"th-scold"):host==="emp"?(n>0?"emp-like":"emp-dislike"):host&&host.queen?(n>0?"hh-praise":"hh-scold"):(n>0?"rival-praise":"rival-tease");
   const pic=host==="th"?pTH():host==="emp"?pEmp():pv(host);const nm=host==="emp"?"Sủng":`${who} thiện cảm`;
-  toilReact({k,who:pic,host,v,s0,n,name:who,line:`son phấn ${TOIL_TONE[toilToneOf((toilToday(S)||{}).col)]}, ${who} ${n>0?"ưa":"không ưa"}: ${host==="emp"?`Sủng ${n>0?"+":"-"}${Math.abs(Math.sign(n))}`:`${nm} ${n>0?"+":""}${n}`}`,ctx:{mk:toilMk(toilToday(S)),tone:n>0?"like":"dis"}});
+  toilReact({k,who:pic,host,v,s0,n,name:who,line:`son phấn ${TOIL_TONE[toilToneOf((toilToday(S)||{}).col)]}, ${who} ${n>0?"ưa":"không ưa"}: ${nm} ${affTxt(gT)}`,ctx:{mk:toilMk(toilToday(S)),tone:n>0?"like":"dis"}});
   toilTasteLearn(host)}catch(e){console.error("mkt surprise",e)}}
 /* makeup-lux: an unknown liked LEVEL surprises her the same way (its own seen key "l…"), then she knows it */
 function toilLvTasteSurprise(host,v){try{if(!toilOn(S)||toilLvTasteKnown(host))return;S.toilSeen=S.toilSeen&&S.toilSeen.wk===toilWk()?S.toilSeen:{wk:toilWk(),h:{}};const sk="l"+toilTasteKey(host);if(S.toilSeen.h[sk])return;
-  const n=toilLvTasteN(S,host);if(!n)return;S.toilSeen.h[sk]=1;const s0=S.logSeq||0;toilBack(host,n);const who=toilWho(host);const mk=toilMk(toilToday(S));
+  const n=toilLvTasteN(S,host);if(!n)return;S.toilSeen.h[sk]=1;const s0=S.logSeq||0;const gT=toilBackGot(host,n);/* D-RESULT-MEASURE r4: landed */const who=toilWho(host);const mk=toilMk(toilToday(S));
   const k=host==="th"?(n>0?"th-praise":"th-scold"):host==="emp"?(n>0?"emp-like":"emp-dislike"):host&&host.queen?(n>0?"hh-praise":"hh-scold"):(n>0?"rival-praise":"rival-tease");
   const pic=host==="th"?pTH():host==="emp"?pEmp():pv(host);const nm=host==="emp"?"Sủng":`${who} thiện cảm`;
-  toilReact({k,who:pic,host,v,s0,n,name:who,line:`dung nhan ${toilMkW(mk)}, ${who} ${n>0?"ưa":"không ưa"}: ${host==="emp"?`Sủng ${n>0?"+":"-"}${Math.abs(Math.sign(n))}`:`${nm} ${n>0?"+":""}${n}`}`,ctx:{mk}});
+  toilReact({k,who:pic,host,v,s0,n,name:who,line:`dung nhan ${toilMkW(mk)}, ${who} ${n>0?"ưa":"không ưa"}: ${nm} ${affTxt(gT)}`,ctx:{mk}});
   toilLvTasteLearn(host)}catch(e){console.error("mkt lv surprise",e)}}
 /* the meeting cards (thỉnh an Thái hậu / Hoàng hậu, Hoàng thượng, a consort met in person): after the card's own effect, the unknown taste (once per host per day) */
 (function(){if(typeof talkOpts!=="function")return;const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);try{if(!p||!toilOn(S)||!(p.kind==="th"||p.kind==="hh"||p.kind==="emp"||(p.kind==="rival"&&p.ref)))return A;

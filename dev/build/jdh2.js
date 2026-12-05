@@ -69,14 +69,14 @@ window.dhHieuOK=dhHieuOK;window.dhHieuNeed=dhHieuNeed;
 function giveItems(p,hieu,quiet){p.inv=p.inv||[];const got=[];for(const k of DK){if(findAll(pk(p),k).length)continue;const e=mk(p,k,hieu);invAdd(p,e);lgr(e,"emp",pk(p),quiet?"cấp lại sổ cũ":"ban");got.push(e)}return got}
 /* the ONE grant: p gets a free hiệu (or `h`), the book and the seal; Danh +hieu.danhG; returns the hiệu ("" if none left) */
 function dhHieuGrant(p,why,o){o=o||{};if(!p||!alive(p)||p.hieu||(p.dhConf&&p.dhConf.hieu))return"";const f=freeHieu();if(!f.length)return"";const h=pick(f);
- p.hieu=h;const it=giveItems(p,h);const d=H().danhG;if(d)ap(p,{danh:d});
+ p.hieu=h;const it=giveItems(p,h);const d=H().danhG;const gHd=d?spGot({danh:d},null,p).danh:0;/* D-RESULT-MEASURE r3: ap(p) as before, landed */
  if(o.quiet)return h;/* the caller (bestow, the full seat) reports it in its own notice */
- if(p===S)dhHieuNotice(h,it,why);else{const t=`${p.name} được Hoàng thượng ban hiệu «${h}».`;try{newsAdd(p,"hieu",t)}catch(e){}}return h}
+ if(p===S)dhHieuNotice(h,it,why,gHd);else{const t=`${p.name} được Hoàng thượng ban hiệu «${h}».`;try{newsAdd(p,"hieu",t)}catch(e){}}return h}
 window.dhHieuGrant=dhHieuGrant;
 function itTag(e){try{if(typeof kitItemTag==="function"&&typeof kitItemInfo==="function")return kitItemTag(kitItemInfo(e)).replace('class="kiev"','class="kiev kiev-own kiev-txt"')}catch(x){}return""}
 const WHYW={son:"mừng hoàng tử ra đời",promo:"nhân dịp tấn phong",contest:"vì tài nghệ hơn người",month:"vì ân sủng, thanh danh đều đủ",seat:"thay cho ghế chưa trống"};
 /* E-TITLES3 F1 (law 11): the decree panel goes through the ONE title gate (jdh dhNoteGate "hieu:<why>", BAL.dh.note.per a buổi); the log line now */
-function dhHieuNotice(h,it,why){const d=H().danhG;log(`Hoàng thượng ban hiệu ${h}: từ nay gọi là ${rkNm(S)}. Danh +${d}.`);
+function dhHieuNotice(h,it,why,g){const d=H().danhG;log(`Hoàng thượng ban hiệu ${h}: từ nay gọi là ${rkNm(S)}. Danh ${affTxt(g!=null?g:d)}.`);
  if(typeof window.dhNoteGate==="function")window.dhNoteGate("hieu:"+(why||"month"));else dhHieuPanel(h,it,why)}
 window.DH_NOTE=window.DH_NOTE||{};window.DH_NOTE.hieu=function(why){const h=S&&S.hieu;if(!h)return false;/* taken back while waiting → no panel */
  const it=(S.inv||[]).filter(e=>e&&e.from==="emp"&&e.hieu===h&&DK.includes(e.k));dhHieuPanel(h,it,why);return true};
@@ -162,8 +162,8 @@ function lostTick(){for(const p of people()){if(!alive(p))continue;if(p!==S&&!np
   let hit=null;const o=npcWhy("dhTake",{p},()=>{hit=E.find(()=>roll(I().lose))||null;return !!hit});if(o&&hit)window.dhLose(p,hit,o)}}
 /* a case closed and the piece not back with its owner → Danh −lostDanh once (the piece still sits somewhere: conservation) */
 function lostPenalty(){for(const c of S.lost||[]){if(!c||!c.dh||c.st!=="done"||c.dhPen)continue;const o=byK(c.own);c.dhPen=1;if(!o||!alive(o))continue;
- const back=slots(o).some(e=>isDh(e)&&e.dhid===c.e.dhid);if(back)continue;const d=I().lostDanh;ap(o,{danh:-d});
- if(o===S)log(`<span class="r">${itm(c.k).n} ngự ban thất lạc không tìm lại được: bị trách giữ gìn không cẩn thận. Danh -${d}.</span>`);
+ const back=slots(o).some(e=>isDh(e)&&e.dhid===c.e.dhid);if(back)continue;const d=I().lostDanh;const gLd=spGot({danh:-d},null,o).danh;/* D-RESULT-MEASURE r3 */
+ if(o===S)log(`<span class="r">${itm(c.k).n} ngự ban thất lạc không tìm lại được: bị trách giữ gìn không cẩn thận. Danh ${affTxt(gLd)}.</span>`);
  else{const t=`${o.name} làm mất ${itm(c.k).n} ngự ban, bị trách.`;try{newsAdd(o,"lo",t)}catch(e){}}}}
 /* ---------- 6. CENSUS: one book + one seal for every hiệu (held or confiscated), never two, never none ---------- */
 function census(){/* never two: one piece per owner and kind, wherever they sit (a copied entry, an old duplicate) */

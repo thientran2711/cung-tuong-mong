@@ -173,8 +173,8 @@ for(const k of ["poison","slowpoison"])if(ACT[k])(function(k){const f=ACT[k].f;c
   return asked?"Có kẻ toan hạ độc ngươi. ":f.apply(self,args)};g.__cd=1;ACT[k].f=g})(k);
 /* HỘ MỆNH «Miễn tử kim bài»: a death sentence. The FREE first-year mercy (j8: BAL.crime[tier].first, S.turn < BAL.eff.j8.mercyTurn, no mercy
    used) comes first and the card stays (RV-E2-8 item 5); otherwise the card is the crisis option: saved = the mercy road (the same BAL.eff.j8 numbers) */
-function cdMercy(P,W,c){const E=BAL.eff.j8;ap(P,{danh:E.danhDeathSentence,sung:E.sungDeathSentence});const r0=rkOf(P);if(r0>0&&!punTwice(P)){seatPut(P,punDown(P));punMark(P,r0)}P.confined=Math.max(P.confined||0,E.mercyConfine);
- log(`<span class="r">${P===S?"Ngươi":P.name}: ${String(W).replace(/^Bị /,"suýt bị ")}.</span> <span class="g">Dâng lá «${CDC[c.id].n}», được tha chết:</span> giáng một bậc, cấm túc ${E.mercyConfine} tháng, Danh ${balSg(E.danhDeathSentence)}, ${sgOf(P,E.sungDeathSentence)}.`);
+function cdMercy(P,W,c){const E=BAL.eff.j8;const gC=spGot({danh:E.danhDeathSentence,sung:E.sungDeathSentence},null,P);const r0=rkOf(P);if(r0>0&&!punTwice(P)){seatPut(P,punDown(P));punMark(P,r0)}P.confined=Math.max(P.confined||0,E.mercyConfine);
+ log(`<span class="r">${P===S?"Ngươi":P.name}: ${String(W).replace(/^Bị /,"suýt bị ")}.</span> <span class="g">Dâng lá «${CDC[c.id].n}», được tha chết:</span> giáng một bậc, cấm túc ${E.mercyConfine} tháng, Danh ${affTxt(gC.danh)}, ${sgOf(P,E.sungDeathSentence)}.`);
  if(P===S)try{punNote({kind:rkOf(S)<r0?"giang":"camtuc",why:W,from:r0,to:S.rank,m:E.mercyConfine})}catch(e){}}
 function cdFreeMercy(P,tier){const CR=(BAL.crime&&BAL.crime[tier])||BAL.crime.thuong;return !!(CR&&CR.first&&S.turn<BAL.eff.j8.mercyTurn&&!P.mercy)}
 (function(){const o=deathSentence;deathSentence=function(p,why,tier){const self=this,args=arguments;let P=p,W=why,TI=tier;if(typeof p==="string"){W=p;TI=why;P=S}

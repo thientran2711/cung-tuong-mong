@@ -131,10 +131,10 @@ function pl67Open(){const P=pl67();if(!P||!S||S.dead||Q.length)return false;cons
 window.pl67Open=pl67Open;
 function pl67Lapse(){const P=pl67();if(!P||S.dead)return;const A=th67(P.t);const b=beatDef67(A,P.b);const O=opts67(A,b);
  const free=O.map((o,i)=>[o,i]).filter(([o])=>!o.alt67&&!Object.values(o.c||{}).some(v=>v<0)&&!(o.need||[]).length);
- const pick=free.find(([o])=>o.o==null)||free[0];S.pl67=null;apply({danh:-BAL.dl67Pen});
- log(`<span class="r">Quá hạn lo liệu «${P.n}»: việc hỏng.</span> Danh -${BAL.dl67Pen}.`);
+ const pick=free.find(([o])=>o.o==null)||free[0];S.pl67=null;const g67=spGot({danh:-BAL.dl67Pen});
+ log(`<span class="r">Quá hạn lo liệu «${P.n}»: việc hỏng.</span> Danh ${affTxt(g67.danh)}.`);
  if(pick)res67(P.t,P.b,pick[1],100);else res67(P.t,P.b,P.i,0);
- card67("info","Quá hạn lo liệu",[["Việc",P.n],["Hạn",`đã qua (${dlT67(P.due-P.t0)})`,"r"],["Kết cục",pick?`như chọn «${plain(fill67(pick[0].n,A))}»`:"việc hỏng","r"],["Thể diện",`Danh -${BAL.dl67Pen}`,"r"]],who67(b.w,A))}
+ card67("info","Quá hạn lo liệu",[["Việc",P.n],["Hạn",`đã qua (${dlT67(P.due-P.t0)})`,"r"],["Kết cục",pick?`như chọn «${plain(fill67(pick[0].n,A))}»`:"việc hỏng","r"],["Thể diện",`Danh ${affTxt(g67.danh)}`,"r"]],who67(b.w,A))}
 (function(){const r0=res67;res67=function(tk){const r=r0.apply(this,arguments);try{pl67()}catch(e){}return r}})();
 (function(){const n0=nextBuoi;nextBuoi=function(){const r=n0.apply(this,arguments);try{const P=pl67();if(P&&absB67()>=P.due)pl67Lapse()}catch(e){console.error("jstory lapse",e)}return r}})();
 /* ---------- labels on every story dialog ---------- */

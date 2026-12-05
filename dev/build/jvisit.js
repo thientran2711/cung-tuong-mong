@@ -85,13 +85,13 @@ PEND.vnight=function(p){const d=PEND.night1({q:(p&&p.q)||B().q,vp:0});if(!d)retu
 /* the visit's extras, once, right after the night itself (nightFx) */
 (function(){const n0=nightFx;nightFx=function(s){const vis=S&&S.visNight!=null&&day()-S.visNight<=1;const r=n0.apply(this,arguments);
  if(vis)try{S.visNight=null;visAfter()}catch(e){console.error("visit after",e)}return r}})();
-function visAfter(){const V=B();const L=[sgStat(V.sung),`Danh +${V.danh}`];apply({sung:V.sung,danh:V.danh});ghenAll(V.ghen,"Hoàng thượng ngự giá đến cung ngươi");const P=[`Hậu cung hay tin ngài nghỉ lại cung ngươi: phi tần ghen +${ghenN(V.ghen)}.`];
+function visAfter(){const V=B();const L=[sgStat(V.sung),""];const gVs=spGot({sung:V.sung,danh:V.danh});L[1]=`Danh ${affTxt(gVs.danh)}`;ghenAll(V.ghen,"Hoàng thượng ngự giá đến cung ngươi");const P=[`Hậu cung hay tin ngài nghỉ lại cung ngươi: phi tần ghen +${ghenN(V.ghen)}.`];
  const lost=S.visLost!=null?(rivals||[]).find(x=>x&&x.id===S.visLost&&x.alive):null;S.visLost=null;
  if(lost){ghenUp(lost,V.lostGhen,"mất đêm thẻ bài vì Hoàng thượng ngự giá đến cung ngươi",S);const d=affGot(lost,S,()=>relAdd(S,lost,-V.lostRel));P.push(`${lost.name} mất đêm thẻ bài đã lật: ghen +${V.lostGhen}, quý ngươi ${affTxt(d)}.`)}
  if(S.visQ){S.visQ=0;const dq=affGot(queenP(),S,()=>apply({hh:-V.hh}));P.push(`Hoàng hậu phật ý: quý ngươi ${affTxt(dq)}.`)}
  const T=thDispl();/* NPC-PURPOSE G3: the news reaches her through someone — the one who lost the night or another who resents the player (npcTell); nobody → she does not hear */
   const tl=T.p?npcTell(S,{from:(lost?[lost]:[]).concat(liveRivals(true).filter(x=>x!==lost)),to:S.thO||{}}):null;
-  if(tl&&roll(T.p)){apply({th:-T.loss});P.push(`Thái hậu nghe ${npwNm(tl.who)} kể, phật ý vì ngài bỏ lệ Kính sự phòng: Thái hậu quý ngươi -${T.loss}.`);try{trongLearn("th",DEED.empvisit,"Ngự giá lâm cung")}catch(e){}}
+  if(tl&&roll(T.p)){const gTl=spGot({th:-T.loss}).th;/* RV-MAIN-1 F1 */P.push(`Thái hậu nghe ${npwNm(tl.who)} kể, phật ý vì ngài bỏ lệ Kính sự phòng: Thái hậu quý ngươi ${affTxt(gTl)}.`);try{trongLearn("th",DEED.empvisit,"Ngự giá lâm cung")}catch(e){}}
  else if(tl)P.push(`Thái hậu nghe ${npwNm(tl.who)} kể, không nói gì.`);
  log(`Ngự giá lâm cung: ${L.join(" · ")}. ${P.join(" ")}`);
  /* review r1: no second card. The night's own closing card (jne kitNightEnd, KIT §62 + §81 kit button) already shows the whole night

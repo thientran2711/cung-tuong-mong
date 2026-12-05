@@ -51,7 +51,7 @@ function p3Settle(v){v.lcSettle=1;return `${v.name} thôi cầu xin, ở lại l
 function coldFacActs(p){const me=p===S,L=BAL.ag.par3.cold.lt,F=BAL.ag.par3.fac,odP=b=>odA(p,b),f=facOf(p),A=[],say=r=>{r=r||"Thư gửi đi rồi, chưa có hồi âm. ";if(me)log(r);return r};
  let mds=[];try{mds=(me?(S.staff||[]).concat(S.maid&&!(S.staff||[]).includes(S.maid)?[S.maid]:[]):(p.staff||[])).filter(m=>m&&m.role!=="eunuch"&&(m===S.maid||m.role==="maid")).filter(m=>m&&m.alive!==false&&!m.coop&&(m.loyal||0)>=BAL.loy.trust).sort((a,b)=>(b.loyal||0)-(a.loyal||0))}catch(e){}
  const m=mds[0],R=[{w:"thái giám đưa cơm",c:{bac:-L.bac},o:odP(L.euO)}];
- if(m)R.push({w:m.name,c:{},o:odP(L.maidO+(m.loyal||0)/L.loyD),fail:()=>{m.loyal=cl((m.loyal||0)-L.maidLoy,0,100);return say(`${m.name} bị lính gác bắt được thư, bị tra hỏi một trận. Thiện cảm ${balSg(-L.maidLoy)}.`)},fx:` · bị bắt: ${m.name} thiện cảm ${spSeeSay(balSg,"rel",-L.maidLoy)}`});
+ if(m)R.push({w:m.name,c:{},o:odP(L.maidO+(m.loyal||0)/L.loyD),fail:()=>{const gL=spGot("loyal",()=>{m.loyal=cl((m.loyal||0)-L.maidLoy,0,100)},m);return say(`${m.name} bị lính gác bắt được thư, bị tra hỏi một trận. Thiện cảm ${affTxt(gL)}.`)},fx:` · bị bắt: ${m.name} thiện cảm ${spSeeSay(balSg,"rel",-L.maidLoy)}`});
  const card=(n,t,x,ag,go)=>R.map(r=>({n:`${n} (nhờ ${r.w})`,t,c:{...r.c},o:r.o,k:2,w:{},l:{},ag,x:x+(r.fx||""),go:()=>say(go()),fail:r.fail}));
  if(f){A.push(...card(`Gửi thư xin rời ${f.name}`,"Viết thư báo với phe rằng ngươi không muốn liên lụy ai nữa.",`rời phe, không dính bè phái: ${spPieceOf(p,"Danh","danh",BAL.rcv.prop.danh)} · đồng đảng quý ${me?"ngươi":p.name} ${balSg(-F.leave.rel)}`,F.gLeave,
    ()=>leaveFacSelf(p)));
@@ -61,7 +61,7 @@ function coldFacActs(p){const me=p===S,L=BAL.ag.par3.cold.lt,F=BAL.ag.par3.fac,o
   if(o)A.push(...card(`Gửi thư xin vào ${o.g.name}`,`Xin ${o.l===S?"ngươi":o.l.name} cho đứng cùng phe, để có người bên ngoài nói giúp.`,(x=>o.l!==S&&p===S&&typeof rcvSabAdd==="function"?rcvSabAdd(x,o.l):x)(`${o.l===S?"ngươi":o.l.name} tự quyết (${rcvWord(o.l,p)}) · vào phe thì nhờ phe vận động được`)/* EV-FACE-RESCAN-3 */,F.gJoin,()=>rcvAsk("facJoin",p,o.l,o.g.id)))}
  return A}
 function coldMonth(){let ev="";
- if(S.out){apply({bac:2});const w=SEASON[S.month-1]==="Đông";apply({suc:w?-12:-6});if(w&&roll(BAL.odb.j14.rlColdMonth)){apply({suc:BAL.eff.j14.sucColdMonth});ev+=`<span class="r">Đêm đông giá buốt, lãnh cung không than sưởi.</span> Sức ${balSg(BAL.eff.j14.sucColdMonth)}. `}
+ if(S.out){apply({bac:2});const w=SEASON[S.month-1]==="Đông";apply({suc:w?-12:-6});if(w&&roll(BAL.odb.j14.rlColdMonth)){const gCd=spGot({suc:BAL.eff.j14.sucColdMonth});ev+=`<span class="r">Đêm đông giá buốt, lãnh cung không than sưởi.</span> Sức ${affTxt(gCd.suc)}. `}
   if(illOf(S)&&S.ill.k==="tambenh"&&S.ill.st>=3&&roll(BAL.odb.j14.rlColdMonth_2)){over("Lãnh cung","Ngươi u uất thành điên dại, sống nốt quãng đời trong lãnh cung.","Phát điên trong lãnh cung",true);return ev}
   if(!S.thDead&&S.th>=netTh("th","than2")&&!(window.agDOn&&agDOn())&&roll(BAL.odb.j14.rlColdMonth_3)){restore(false,"Thái hậu mở lòng từ bi");return ev}
   if((S.month===1||S.month===8)&&roll(BAL.odb.j14.rlColdMonth_4)){restore(false,S.month===1?"Đại xá đầu năm":"Đại xá nhân tiết Vạn thọ");return ev}

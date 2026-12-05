@@ -150,7 +150,7 @@ function rcpCare(r){const B=BAL.ag.why.g2rcp;if(r==="emp")return B.emp;if(r==="t
 function rcpAccuser(r,a){const q=queenP();if(q&&q!==a&&q!==r)return q;const L=liveRivals(true).filter(v=>v!==a&&v!==r&&v.alive&&!v.out);if(!L.length)return null;
  return L.sort((x,y)=>hostility(y,a)-hostility(x,a))[0]}
 function rcpAllergy(a,r,w,al){const who=rcpWho(r),by=a===S?"ta":`${rkName(a)} ${a.name}`;let t=`<span class="r">${who} dùng ${w.n} của ${by} thì nổi mẩn, khó thở: ${who} kiêng ${RCP_ALN[al]}.</span>`;
- if(r&&typeof r==="object"){ap(r,{suc:-BAL.rcp.alSuc});t+=lwOf(r,` ${r.name} Sức -${BAL.rcp.alSuc}.`);rcpRash(r,al,a)}
+ if(r&&typeof r==="object"){const gAl=spGot({suc:-BAL.rcp.alSuc},null,r);t+=lwOf(r,` ${r.name} Sức ${affTxt(gAl.suc)}.`);rcpRash(r,al,a)}
  if(a===S){const knew=rcpKn(r,"a");const L=rcpLearn(r,"a","phát bệnh trước mắt");if(L)t+=" "+L;
   const p=(r==="emp"||r==="th"?BAL.rcp.accP:oddsCl(Math.min(25+Math.round(hostility(r,S)/2),90)))+(knew?BAL.rcp.accKnew:0);
   {const acc=r&&typeof r==="object"?r:rcpAccuser(r,S);if((acc?npcWhy("rcpAcc",{p:acc,a:S,v:r},()=>roll(oddsCl(p))):roll(oddsCl(p))))pushDil(mkP("rcpacc",{t:rcpPK(r)==="emp"||rcpPK(r)==="th"?r:"v"+r.id,acc:acc?key(acc):null,wn:w.n,al,knew:knew?1:0}),"Bị tố mưu hại")}/* npc-purpose G2c: the accuser = the one harmed, or one with a grudge (Hoàng hậu keeps order) */
@@ -163,8 +163,8 @@ function rcpRash(p,al,by){try{if(typeof rashGive==="function")return rashGive(p,
 /* HER allergy (two-way): a gifted work holding her allergen makes HER ill the same way (Sức -alSuc, rash); she learns it; like an NPC
    receiver, she may hold evidence against the giver (same roll as rcpAllergy's NPC branch). Hooked on every way a gift reaches her chest. */
 function rcpMeAl(w){try{const P=rcpProf(S);return P&&P.a&&rcpAlOf(w).includes(P.a)?P.a:null}catch(e){return null}}
-function rcpAllergyMe(f,w,al){const by=f?`${rkName(f)} ${f.name}`:"";ap(S,{suc:-BAL.rcp.alSuc});
- let t=`<span class="r">Ta dùng ${w.n}${by?" của "+by:""} thì nổi mẩn, khó thở: ta kiêng ${RCP_ALN[al]}.</span> Sức -${BAL.rcp.alSuc}.`;
+function rcpAllergyMe(f,w,al){const by=f?`${rkName(f)} ${f.name}`:"";const gAm=spGot({suc:-BAL.rcp.alSuc},null,S);
+ let t=`<span class="r">Ta dùng ${w.n}${by?" của "+by:""} thì nổi mẩn, khó thở: ta kiêng ${RCP_ALN[al]}.</span> Sức ${affTxt(gAm.suc)}.`;
  rcpRash(S,al,f);const L=rcpLearn(S,"a","phát bệnh trước mắt");if(L)t+=" "+L;
  if(f&&typeof f==="object"&&f!==S){let h=0;try{h=hostility(S,f)||0}catch(e){}if(roll(oddsCl(Math.min(BAL.rcp.alEv+Math.round(h/2),90)))){evA(S,f,BAL.eff.jrcp.evRcpAllergy);t+=` Ta nắm ${BAL.eff.jrcp.evRcpAllergy} chứng cứ của ${f.name}.`}}
  return t}

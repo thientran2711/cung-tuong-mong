@@ -322,7 +322,7 @@ function nbSet70(p,a,t,M){try{if(!p||!p.nb||!a||!t||!M||M.k==="joint"||p.foil||p
 function nbLend70(fn,self,args){const a=args&&args[0],N=nbOf70(a);if(!N)return fn.apply(self,args);a.bac=(a.bac||0)+N.pr;try{return fn.apply(self,args)}finally{a.bac-=N.pr}}
 let NB_RUN70=null;/* the actor whose twin act is running now (nbRun70): her / its mark is already taken off */
 function nbRun70(f0,self,args){const a=args[0],N=nbOf70(a);nbOff70(a);const rk=a===S?S.rank:a.rank;/* the rank she / it holds when the act starts (the face's; the act can demote) */const b1=(a.bac||0)+N.pr;a.bac=b1;const w0=NB_RUN70;NB_RUN70=a;let r;try{r=f0.apply(self,args)}finally{NB_RUN70=w0;const d=(a.bac||0)-b1,paid=Math.min(N.pr,Math.max(0,-d));a.bac=b1+d+paid-N.pr;
-  if(paid>0){const s=twinSuc(paid,rk,N.t);if(a===S){apply({suc:-s});log(`Không dùng bạc: ngươi bỏ sức thay ${paid} bạc (Sức -${s}).`)}else ap(a,{suc:-s})}}return r}
+  if(paid>0){const s=twinSuc(paid,rk,N.t);if(a===S){const gS=spGot({suc:-s});log(`Không dùng bạc: ngươi bỏ sức thay ${paid} bạc (Sức ${affTxt(gS.suc)}).`)}else ap(a,{suc:-s})}}return r}
 /* every act a plot strikes with (OWN70 + every M70 act: bribe / huydung … too, law 11), wrapped once */
 function nbWire70(){try{const K=new Set(Object.keys(OWN70));for(const m in M70)if(M70[m]&&M70[m].k)K.add(M70[m].k);for(const k of K){const A=ACT[k];if(!A||A.__nb70)continue;const o0=A.ok,f0=A.f;
    A.ok=function(a){return nbOf70(a)?nbLend70(o0,this,arguments):o0.apply(this,arguments)};A.f=function(a){return nbOf70(a)?nbRun70(f0,this,arguments):f0.apply(this,arguments)};A.__nb70=1}
@@ -424,7 +424,7 @@ function ordMonth70(){const L=ords70();for(const o of L.slice()){const O=ORD70[o
   if(O.lo)s.loyal=cl((s.loyal||0)+O.lo,0,100);
   if(o.k==="theodoi"){const v=RV(o.tgt);if(!v||!v.alive||v.out){L.splice(L.indexOf(o),1);continue}
    if(traitor70(s)){if(s.spyFor===key(v)&&roll(BAL.odb.j70.rlOrdMonth70))log(`${s.name} theo dõi ${title70(v)} nhưng chẳng mang về tin gì.`);continue}
-   if(roll(BAL.def70.caught)){const dO=oanGot(v,S,()=>oanAdd(v,S,BAL.eff.j70.ordMonth70));s.loyal=cl((s.loyal||0)-BAL.eff.j70.loyalOrdMonth70,0,100);log(`${R70("Bị lộ:")} ${s.name} bám theo ${title70(v)} bị người bên ấy bắt gặp. ${v.name} oán ngươi ${affTxt(dO)}, thiện cảm ${s.name} -${balAb(BAL.eff.j70.loyalOrdMonth70)}.`)}
+   if(roll(BAL.def70.caught)){const dO=oanGot(v,S,()=>oanAdd(v,S,BAL.eff.j70.ordMonth70));const gLo7=spGot("loyal",()=>{s.loyal=cl((s.loyal||0)-BAL.eff.j70.loyalOrdMonth70,0,100)},s);log(`${R70("Bị lộ:")} ${s.name} bám theo ${title70(v)} bị người bên ấy bắt gặp. ${v.name} oán ngươi ${affTxt(dO)}, thiện cảm ${s.name} ${affTxt(gLo7)}.`)}
    else if(roll(BAL.def70.ev)){if(!chSearch(S,s,()=>evA(S,v,BAL.eff.j70.evOrdMonth70))){if(chMissed())log(`${s.name} theo dõi ${title70(v)}. ${chMissTxt(v)}`);continue}noteAdd(v.id,`${s.name} theo dõi, lấy được ${balAb(BAL.eff.j70.evOrdMonth70)} chứng cứ (nay ${evG(S,v)})`);log(`${s.name} theo dõi ${title70(v)}: thêm ${balAb(BAL.eff.j70.evOrdMonth70)} chứng cứ (nay ${evG(S,v)}).`)}}}}
 /* the same monthly price / lòng / watcher evidence for an NPC consort's orders (she pays bạc, the servant's lòng moves, a watcher may be caught or bring evidence) */
 function ordMonth70npc(p){const L=ords70Of(p);for(const o of L.slice()){const O=ORD70[o.k],s=sv70(o.sid,p);if(!O||!s)continue;
@@ -584,8 +584,8 @@ A("huydung","Hủy dung",{c:{bac:-BAL.actBac.huydung,get duc(){return -BAL.actDu
  ap(a,{bac:-BAL.actBac.huydung});if(typeof ducAdd==="function")ducAdd(a,-BAL.actDuc.huydung,"hủy dung");else ap(a,{duc:-BAL.actDuc.huydung});a.schemes=(a.schemes||0)+1;const how=window.__j70hd||"phan";
  const c=caught(a,t,how==="phan"||how==="son","hủy dung "+NM(t)+(how==="canh"?" bằng bát canh nóng":how==="meo"?" bằng cách dụ mèo dữ":" bằng phấn trộn độc"));if(c)return c;
  if(!aRoll(odA(a,38+(a.tamco||0)/5+eyes(a)*4),a)){if(how!=="canh"||roll(BAL.odb.j70.rlF))evA(t,a,BAL.eff.j70.evF);return `${NMc(a)} định hủy dung ${NM(t)} nhưng không thành, ${how==="canh"?"bát canh chỉ đổ ra sàn":"bị lộ dấu vết"}. `}
- const W=HDR70[how]||HDR70.phan;let x=Math.random(),sev=1;if(x>W[0])sev=2;if(x>W[0]+W[1])sev=3;const L=scar70(t,sev,a,how);if(how==="phan"&&roll(BAL.odb.j70.rlF_2))evA(t,a,BAL.eff.j70.evF_2);
- return lwOf(t,`<span class="r">${NMc(t)} bị hủy dung (${L.n}): ${lwOther(`Sắc -${L.d}`)} khi còn sẹo, ${sgOf(t,-L.sung)}, Danh -${L.danh}.</span> ${how==="canh"?"Ai cũng bảo là lỡ tay.":how==="meo"?"Con mèo dữ không biết từ đâu ra.":"Phấn son có độc."} `)}});
+ const W=HDR70[how]||HDR70.phan;let x=Math.random(),sev=1;if(x>W[0])sev=2;if(x>W[0]+W[1])sev=3;let L;const g70=spGot("danh",()=>{L=scar70(t,sev,a,how)},t);if(how==="phan"&&roll(BAL.odb.j70.rlF_2))evA(t,a,BAL.eff.j70.evF_2);
+ return lwOf(t,`<span class="r">${NMc(t)} bị hủy dung (${L.n}): ${lwOther(`Sắc -${L.d}`)} khi còn sẹo, ${sgOf(t,-L.sung)}, Danh ${affTxt(g70)}.</span> ${how==="canh"?"Ai cũng bảo là lỡ tay.":how==="meo"?"Con mèo dữ không biết từ đâu ra.":"Phấn son có độc."} `)}});
 try{if(!BANDS[2][2].includes("huydung"))BANDS[2][2].push("huydung")}catch(e){}
 /* two-way law (owner 16/11 s21): the player has the same act in her Sát hại group (was NPC-only) */
 try{const G=RVGRP.find(x=>x[0]==="Sát hại");if(G&&!G[1].includes("huydung"))G[1].push("huydung")}catch(e){}
@@ -626,8 +626,8 @@ window.scarNpcCure=scarNpcCure;window.scarNpcTr=scarNpcTr;
 /* recovery, the same weekly rule for everyone */
 function heal70(p){const s=p.scar;if(!s)return;let st=1;const me=p===S;/* F-LAW1-ROLLS (law 1, one rule): a thái y tâm phúc (her S.doctor, an NPC's cx2:doctor) and Y thuật ≥ yCareT add a step for EVERYONE; the NPC's old free weekly +1 roll is now HER «Sang Thái y viện xin thuốc» road (same Sức, s.tr = BAL.fcond.trW) */if(!me&&!(s.tr>0)&&npcWhy("j70Face",{p},()=>roll(BAL.odb.j70.rlJ70Face)))scarNpcTr(p);if(p.doctor)st++;if(p.arts&&p.arts.y>=yCareT())st++;if(s.tr>0){st++;s.tr--}s.pg+=st;
  if(!me&&!s.cure&&npcWhy("j70Face",{p,cure:1},()=>roll(BAL.odb.j70.rlJ70Face_2)))scarNpcCure(p);
- if(s.pg>=s.need){const L=SCAR70[s.sev];const perm=s.cure?0:L.perm;if(perm)p.sac=Math.max(5,(p.sac||0)-perm);p.scar=null;
-  if(me)log(perm?`Vết thương trên mặt ngươi đã lành, nhưng để lại sẹo: Sắc -${perm} mãi mãi.`:`Vết thương trên mặt ngươi đã lành hẳn, nhan sắc như xưa.`);else if(knows(p))log(`${title70(p)} đã lành vết thương trên mặt${perm?`, còn sẹo (Sắc -${perm})`:""}.`)}}
+ if(s.pg>=s.need){const L=SCAR70[s.sev];const perm=s.cure?0:L.perm;const gPm=perm?spGot("sac",()=>{p.sac=Math.max(5,(p.sac||0)-perm)},p):0;/* D-RESULT-MEASURE r3 */p.scar=null;
+  if(me)log(perm?`Vết thương trên mặt ngươi đã lành, nhưng để lại sẹo: Sắc ${affTxt(gPm)} mãi mãi.`:`Vết thương trên mặt ngươi đã lành hẳn, nhan sắc như xưa.`);else if(knows(p))log(`${title70(p)} đã lành vết thương trên mặt${perm?`, còn sẹo (Sắc ${affTxt(gPm)})`:""}.`)}}
 (function(){const e0=endTurn;endTurn=function(){const w0=S&&!S.dead?wk():null;const r=e0.apply(this,arguments);try{if(S&&!S.dead&&w0!=null&&wk()!==w0&&!window.__j70off){heal70(S);for(const v of rivals)if(v.alive&&v.scar)heal70(v);
   if(S.scar&&!Q.some(m=>m.pid==="j70scar")&&(typeof evCooldown!=="function"||evCooldown("j70scar",4))&&!busy70()){const d=mkP("j70scar",{});if(d){Q.push({t:"Chữa vết thương",h:d.t,opts:d.o,who:null,pid:d.pid,pp:d.pp,kit:{kind:"choice",title:"Chữa vết thương",facts:pfacts70(d.t)}});mark70();if($("modal").hidden)showModal()}}}}catch(x){console.error(x)}return r}})();
 PEND.j70scar=pp=>{const s=S&&S.scar;if(!s)return null;const sc=scarOf(S);const o=[];

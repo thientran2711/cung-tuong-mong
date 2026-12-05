@@ -51,8 +51,8 @@ function nhRes(s,k,he,t,c0){const c=c0||(t?`chương «${t}»`:"chương này");
  if(s>0)return k>0?`nhờ ngươi giúp một tay, ${he} qua được ${c}.`:k<0?`ngươi đã ra tay giúp, nhưng ${he} vẫn vấp ở ${c}.`:`có ngươi giúp, ${he} giữ được thế ở ${c}, không thắng không thua.`;
  return k<0?`vì ngươi bán đứng, ${he} thua ở ${c}.`:k>0?`dù ngươi bán đứng, ${he} vẫn vượt qua ${c}.`:`vì ngươi bán đứng, ${he} chỉ gỡ được nửa phần ở ${c}.`}
 function nhFin(N,nm){const F=nhB().fin,i=nhTier(),d=nhAt(F.danh,i),rl=nhAt(F.rel,i),ow=F.owe||0;
- apply({danh:d});let a=null;try{a=N.hpa?q72A(N.hpa[0],N.hpa[1]):null}catch(e){}if(a){if(rl)q72Rel(a,rl);if(ow)q72DebtAdd(a,ow)}
- return[`Phụ tuyến · «${nrTitle(N.r)}»`,`${nm} đi trọn tuyến và nhớ công ngươi: Danh +${d}${a?`, thân thiết với ngươi hơn${ow?`, nợ ngươi ${ow>1?ow+" ân":"một ân"}`:""}`:""}.`,"g"]}
+ const gD=spGot({danh:d}).danh;/* RV-MAIN-1 F1: the landed Danh (apply paces the rise) */let a=null;try{a=N.hpa?q72A(N.hpa[0],N.hpa[1]):null}catch(e){}if(a){if(rl)q72Rel(a,rl);if(ow)q72DebtAdd(a,ow)}
+ return[`Phụ tuyến · «${nrTitle(N.r)}»`,`${nm} đi trọn tuyến và nhớ công ngươi: Danh ${affTxt(gD)}${a?`, thân thiết với ngươi hơn${ow?`, nợ ngươi ${ow>1?ow+" ân":"một ân"}`:""}`:""}.`,"g"]}
 function nhAfter(p,r,nm){try{if(!r||!p||!p.nr||nhOff())return r;const N=p.nr,H=nhHp(N);if(!H.length)return r;const he=nrHe(p);
  const e=H.find(x=>x[0]===r.n);
  if(e&&N.hpr!==r.n){N.hpr=r.n;r.rc=(r.rc||"")+" "+nhCap(nhRes(e[1],r.k,he,""));r.hp=e[1];

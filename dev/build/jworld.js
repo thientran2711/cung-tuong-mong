@@ -231,7 +231,7 @@ function feastOff(){return worldAny(w=>EVD[w.k]&&EVD[w.k].feast)}
 {const f0=festToday;festToday=function(){const f=f0.apply(this,arguments);try{if(f&&S&&B().on&&feastOff())return null}catch(e){}return f}}
 if(typeof festival==="function"){const f0=festival;festival=function(title){try{if(S&&B().on&&feastOff()){log(`${title}: năm nay bãi yến vì ${wName(worldWin().find(w=>EVD[w.k].feast))}.`);return""}}catch(e){}return f0.apply(this,arguments)}}
 {const s0=stipend;stipend=function(p){let line=s0.apply(this,arguments);try{if(p&&!p.out&&S&&B().on&&worldAny(w=>EVD[w.k]&&EVD[w.k].pay)){const W=worldWin().filter(w=>EVD[w.k]&&EVD[w.k].pay);const c=Math.max(...W.map(w=>(B()[w.k]||{}).payCut||0));const n=Math.round((BAL.pay[Math.min(7,rkOf(p))]||0)*c);
-   if(n>0){ap(p,{bac:-n});if(p===S)line=(line||"")+` ${wName(W.find(w=>(B()[w.k]||{}).payCut===c))}, cung giảm bổng: Bạc -${n}.`}}}catch(e){}return line}}
+   if(n>0){const gPc=spGot({bac:-n},null,p).bac;/* RV-MAIN-1 F1 */if(p===S)line=(line||"")+` ${wName(W.find(w=>(B()[w.k]||{}).payCut===c))}, cung giảm bổng: Bạc ${affTxt(gPc)}.`}}}catch(e){}return line}}
 if(typeof wdTang==="function"){const t0=wdTang;wdTang=function(){try{if(S&&B().on&&worldWin("tang"))return true}catch(e){}return t0.apply(this,arguments)}}
 /* j92 starts its own quốc tang at month end (S.wdTang = turn+3): the window is the one record. Its card stays (it is the announcement). */
 if(typeof wdMonth==="function"){const m0=wdMonth;wdMonth=function(pre){const had=!!worldWin("tang");const q0=Q.length;const r=m0.apply(this,arguments);
