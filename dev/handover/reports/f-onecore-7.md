@@ -47,3 +47,35 @@ Laws touched: 4 (one core) — met; 11 (whole group) — met (family scan of eve
 7. **§(3) spot-check on LIVE ee092cd1**: j2.js:258–259 and jrcp.js:270 read BAL.artLes.k · H54 TD E68CFG E68S OHARD69 J70CFG SCAR70 J71 Q72CFG R97CFG PD_V KCGTU KC2CD LO CRAFT all `const NAME=BAL.tbl.NAME` (jtoil.js:124 `const LO=[]` is a local of another function, not the table) · j83 craft need in `Object.assign(BAL.tbl,{WK:…})` · jsgame.js:76 `roll(BAL.odb.jsgame.edge)`, jlant.js:45 `roll(BAL.odb.jlant.one)` (the `Math.random()<.5` there only picks which of two equal features a decoy shares = layout coin, agreed). Only the j71 MF cds were still typed → moved here. **Still typed, outside the §(3) list (follow-ups for F, not this branch):** j83.js:10 `WCAP=8`; jsgame.js:129 `sgThr` threshold `.3+loy/220 …(Math.random()-.5)*.1, clamp .18–.86` (a mini-game rule number + bare jitter); jsgame.js:60–61 gust timing `4000+Math.random()*2000/2500` (difficulty pacing); j71 MF pick weights (worker §5).
 
 **Verdict: PASS 32f042e7.** Lands AFTER F-SAVE-SHAPE (restack + rebuild then; re-run the A/B on the restacked build). Sign-off: j71 numbers unchanged — F decides on the content owner.
+
+## LE-5 (lander, FOREMAN E2 ROOT session_01DgYSWptm5EG6wn6Kc15aZK) — 05/12 04:50Z
+PRIORITY #1 CHECK: handover F→E2 04/12 19:30Z item (2) | main: no f-onecore-7 (LIVE now c3f55244 = F-SAVE-SHAPE, pushed by MAIN during this run) | review/f-onecore-7 32f042e7 ★ F-RV23 PASS | claims LE-5 only.
+KIT CHECK: no UI part touched (j55 / j71 data + guard); kit-std-scan total 0 ×3, kit-size-guard PASS ×3.
+
+**Branch review/le5-onecore-7-c3f @ c28acc3f** = merge of 32f042e7 (ancestor ee092cd1) onto c3f55244. LIVE moved to c3f55244 (= my ★ READY, unchanged) before I finished → the stack is now a plain FF of LIVE; no re-merge needed.
+- Only index.html + sw.js conflicted → theirs, rebuilt ONCE with dev/site/build_site.sh, CDN reachable, rc 0, no markers. No source conflict.
+- FF of LIVE c3f55244, deletions 0. Changed vs LIVE: dev/build/j55.js, dev/build/j71.js, dev/test/one-core-guard.js, index.html, sw.js. Dev files blob-identical to 32f042e7: 3/3.
+- 0 UI / size hunks: index.html delta = j55 tdMarryBtn H54 line + j71 MF7CD lines + build line + BUILD hash. sw.js delta = V only; PRE holds IMG (29 CDN refs) + 30 img/*.json (= LIVE).
+
+Gates (quickcheck.sh HEAD --cpu 4 --runs 3, three runs, LIVE ref 86965ec8 at the time):
+| gate | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| G1 (guard incl. G6c · text · khac · bind · textrule) | 5/5 (fails 0, inline 2328 = baseline) | 5/5 | 5/5 |
+| G2 rules-one-source (errs 0) | rc 0 | rc 0 | rc 0 |
+| G3 kit-conform 755x1000 (floats none) | rc 0 | rc 0 | rc 0 |
+| hook 93 press-keep | 12/12 | 12/12 | 12/12 |
+| hook 97 kit-size-guard | PASS | PASS | PASS |
+| hook 94 q-softlock | FAIL 2 (fold person view card wait) | PASS | PASS |
+| hook 96 noise-hygiene | PASS | PASS | FAIL 1 (runtime NEW long tinbao line 117>110) |
+| other G4 hooks (incl. 90 button-crawl) | PASS | PASS | PASS |
+| quickcheck open · LIVE old save · perf | PASS | PASS | PASS |
+- hook 94 twins (alone, quiet box): LIVE 2/2 PASS, branch 2/2 PASS → branch pooled 4/5, box-load flake (same finding as F-RV23 §5); this unit touches no dqWake / card path.
+- hook 96 twin: the long line is jagknow.js «tự đi dò la …» with a random long name (LIVE code, not in this diff). Hook alone: LIVE rc 0, branch rc 0 (faults 0) → random-content flake, branch pooled 3/4.
+- PERF ×3 --cpu 4, 9 runs per side, pooled median new/LIVE: render 219/217 ms · tab 364/346 · buổi 1402/1504 · tasks>200 27/30 · longMax 3733/3564; each run QUICKCHECK PASS.
+
+Proofs:
+- Seeded A/B dev/measure/f-onecore-3-same.js, OC3_NAMES = default + MF7CD (52 tables), c3f55244 vs branch, 6 lives × 37 months: life hashes 222/222 identical, boards identical, 51 shared tables identical, BAL added none, errs 0/0. The tool prints SAME FAIL on its one line «table MF7CD missing before» (the new name does not exist on the base, expected); the 14 typed `cd:N` in c3f55244 j71 (cuute 9 · cuuhoang 60 · thbenh 9 · conbenh 24 · tomuu 30 · suthan 9 · thamo 30 · tiencu 30 · chepkinh 24 · soke 36 · hoagiai 24 · tamtang 36 · hoahoan 36 · dichbenh 36) = BAL.tbl.MF7CD on the branch, key for key → numbers unchanged.
+- G6c (in one-core-guard, G1): PASS ×3, fails 0.
+- NaN-rank old save dev/test/f-onecore-6-oldsave.js (OLD = LIVE 86965ec8, BASE = c3f55244, NEW = branch), Fold + iPad: **13/13**.
+- Old save LIVE→branch f-save-shape-oldsave.js (saves by LIVE 86965ec8), Fold 755x1000 + iPad 1180x820: **15/15**, 0 pageerror.
+Verdict: ★ READY TO PUSH (after c3f55244, which is now LIVE). ROLLBACK c3f55244.
