@@ -145,11 +145,11 @@ function kstgPlace(dl){try{if(!dl||!dl.classList.contains("kstage"))return;const
  const sp=mb.querySelector(":scope>.kstg-sp"),me=mb.querySelector(":scope>.kstg-me");let faceBot=T0,midL=K.pad,midR=W-K.pad;
  const two=tk&&!dl.classList.contains("kspick")&&typeof kitTalk!=="undefined"&&kitTalk.half;/* r11 TWO-BOX OLD LAYOUT: in a talk she (the right person) stands HALF BODY at the bottom-right (kitTalk.half; the stage clips the legs) */
  const put=(el,side)=>{if(!el)return;const im=el.querySelector("img");const nw=im&&im.naturalWidth||420,nh=im&&im.naturalHeight||1000,ob=kstgOb(im)||{l:.08,r:.92,t:.02,b:1};
-  const hb=side>0&&two?kitTalk.half(fh,H):null,fh0=fh,fy0=fy;if(hb){fh=hb.fh;fy=hb.top}
+  const hb=side>0&&two&&!ip?kitTalk.half(fh,H):null,fh0=fh,fy0=fy;if(hb){fh=hb.fh;fy=hb.top}
   const fw=Math.round(fh*nw/nh);/* the painted part sits fully inside the layer; speaker hugs the left edge, she the right */
   let fx=side<0?Math.round(K.pad-ob.l*fw):Math.round(W-K.pad-ob.r*fw);el.style.setProperty("--fx",fx+"px");el.style.setProperty("--fy",fy+"px");el.style.setProperty("--fw",fw+"px");el.style.setProperty("--fh",fh+"px");
   const top=fy+ob.t*fh;el.style.setProperty("--tagy",Math.max(T0+16-fy,Math.round(ob.t*fh-2))+"px");faceBot=Math.max(faceBot,Math.round(top+K.faceK*fh*(ob.b-ob.t)));
-  if(side<0)midL=Math.max(midL,Math.round(fx+ob.r*fw)+6);else midR=Math.min(midR,Math.round(fx+ob.l*fw)-6);el.__kstTop=Math.round(top);if(hb){fh=fh0;fy=fy0}};
+  if(side<0)midL=Math.max(midL,Math.round(fx+ob.r*fw)+6);else midR=Math.min(midR,Math.round(fx+ob.l*fw)-6);el.__kstTop=Math.round(top);/* OD 2977: the dealt hand never lies over her half body — it fades out above the cards */if(hb&&typeof kitTalk.handFade==="function")kitTalk.handFade(el,handTop-fy);if(hb){fh=fh0;fy=fy0}};
  const pm=mb.querySelector(".kpmain");const fm=document.documentElement.dataset.kstfold||K.fold;
  try{const nm=e=>((e&&e.textContent)||"").replace(/\s+/g," ").trim();const tags=[sp,me].map(f=>nm(f&&f.querySelector(".kt3"))).filter(Boolean);if(pm)pm.querySelectorAll(":scope>.faces>figure").forEach(f=>{const t=nm(f.querySelector("figcaption"))||nm(f);f.classList.toggle("kstg-dup",!!t&&tags.some(x=>x===t||x.replace(/\s/g,"")===t.replace(/\s/g,"")))})}catch(e){}
  const box=(bx,by,bw,bh)=>{pm.style.setProperty("--bx",bx+"px");pm.style.setProperty("--by",by+"px");pm.style.setProperty("--bw",bw+"px");pm.style.setProperty("--bh",bh+"px");dl.__kstBox={bx,by,bw,bh}};
