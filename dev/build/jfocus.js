@@ -52,7 +52,9 @@ function coreOf(src,line){/* → {word,ton:[],g:[],r:[],one} from the act's sour
  if(CORE.size>800)CORE.clear();CORE.set(key,out);return out}
 function kitActCore(a){if(!a)return {word:"",ton:[],g:[],r:[],one:true,proof:null};const arr=v=>v==null||v===""?[]:Array.isArray(v)?v.map(x=>plain(x&&typeof x==="object"&&x.t!=null?x.t:x)).filter(Boolean):String(v).split(/\s*·\s*/).map(plain).filter(Boolean);
  const src=a.src||(typeof a.info==="string"&&/^\s*<button[\s>]/i.test(a.info)?a.info:null),C=coreOf(src,a.line)||{};
- const ton0=arr(a.ton);const ton=C.ton&&C.ton.length?C.ton:ton0;/* exact Tốn = the card's own Tốn row; a host's ton only when the act has no source card */
+ const ton0=arr(a.ton);let ton=C.ton&&C.ton.length?C.ton:ton0;
+ /* K-PLAQUE-NOTE (PROGRESS_word-clear, LIVE PASS kit-plaque-toncut; lost in the lc51-b union): a locked way keeps its price + «(chưa làm được: <why>)» — the card's own Tốn row has no such note, so the host's note rides on the card's Tốn (never a second Tốn reading, only the why) */
+ {const hn=(String(Array.isArray(a.ton)?a.ton.join(" · "):a.ton==null?"":a.ton).match(/\(chưa làm được:[^)]*\)/)||[])[0];if(hn&&ton.length&&ton!==ton0&&!ton.join(" ").includes(hn)){ton=ton.slice();ton[ton.length-1]+=" "+hn}}/* exact Tốn = the card's own Tốn row; a host's ton only when the act has no source card */
  /* LC51-B union (law 14): the act's SOURCE card rows (core) win at rest — plaque = card (B-RV-4); a host's a.duoc / a.mat (§98.20b kitFaceOf {t,c} arrays) only when the act has no source rows */const hc=!!(C.g&&C.g.length||C.r&&C.r.length),hx=!hc&&(a.duoc!=null||a.mat!=null);return {word:a.word||C.word||"",ton,g:hx?arr(a.duoc):(C.g||[]),r:hx?arr(a.mat):(C.r||[]),one:hx?!a.word:C.one!==false,ga:hx?0:(C.ga|0),proof:a.proof&&(a.proof.m||a.proof.none)?{n:a.proof.n|0,m:a.proof.m|0,w:a.proof.w|0,wm:a.proof.wm|0,none:!!a.proof.none,seen:!!a.proof.seen}:null}}
 window.kitActCore=kitActCore;
 /* the act's long story («!»): a.info only when it is text, not the source card (the card's rows are on the plaque itself now) */
