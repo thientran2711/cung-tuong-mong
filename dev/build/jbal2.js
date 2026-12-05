@@ -160,6 +160,9 @@ Object.assign(BAL,{coopUi:{batch:4,gapMs:900}});
 /* review/coop-cyhold: the longest the host's week draw waits for the friend's Kỳ nguyệt sự answer (jcoopworld cyHold); after it the draw runs
    with the «no answer» outcome (as when her week end frees it), her card stays open for her (never answered for her) */
 BAL.coop=Object.assign({},BAL.coop||{},{cyWaitMs:90000});
+/* N14 part H (E2-COOP-1, MAIN 226 GO): the co-op thin-guest level every room asks for and the highest the Worker grants — ONE number for
+   the game (jcoopthin TH.CAP + want() default) and the Worker (coop/worker/src/ranges.gen.js THINMAX, generated from this line). */
+BAL.coop=Object.assign({},BAL.coop||{},{thinMax:13});
 /* BAL.linkRange now lives in jbalpr.js (ONE source with the person ranges; the co-op Worker table is generated from it) */
 /* ITEM DETAIL (KIT §70, review/item-info): allow = show "hạn mức phẩm ta N" (her rank's luxury allowance) on the Xa xỉ row of every item detail,
    and mark "quá hạn mức" when wearing the piece would take her over it (coordinator 15/11 design "xa xỉ value vs her rank allowance", after the

@@ -22,11 +22,11 @@
 (function(){try{
 const CW=window.COOPW;if(!CW||!CW.X||typeof COOP!=="object")return;
 const X=CW.X,J=X.J,LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}}};
-const TH=CW.thin={CAP:13/* G (L13) the week end + her personal month on the host for both seats (jcoopthing.js), F6b (L12) the remaining mini-game ends as score intents (jcoopthinf6b.js), F6a (L11) her deck cards (one hand, dealt on the host), quest steps and other acts as intents (jcoopthinf.js), F5 her mini-game score ends as intents (jcoopthinf.js), F4 her pets / garden / kitchen / study as intents (jcoopthinf.js), F3 her bag / shop / wear / gifts as intents (jcoopthinf.js), F2 her places / goTo / visits as intents (jcoopthinf.js), F1 her acts as intents (jcoopthinf.js),  E buổi + night gate on the host (jcoopthine.js), B life + rebirth on the host (jcoopthinb.js), C world read-only on the guest (jcoopthinc.js), D remote dialogs (section 6) */,lvl:0,REG:[],bridge:[],rlog:[],view:null,hv:0,dn:0,dr:null,ctxN:0};
+const TH=CW.thin={CAP:BAL.coop.thinMax/* G (L13) the week end + her personal month on the host for both seats (jcoopthing.js), F6b (L12) the remaining mini-game ends as score intents (jcoopthinf6b.js), F6a (L11) her deck cards (one hand, dealt on the host), quest steps and other acts as intents (jcoopthinf.js), F5 her mini-game score ends as intents (jcoopthinf.js), F4 her pets / garden / kitchen / study as intents (jcoopthinf.js), F3 her bag / shop / wear / gifts as intents (jcoopthinf.js), F2 her places / goTo / visits as intents (jcoopthinf.js), F1 her acts as intents (jcoopthinf.js),  E buổi + night gate on the host (jcoopthine.js), B life + rebirth on the host (jcoopthinb.js), C world read-only on the guest (jcoopthinc.js), D remote dialogs (section 6) */,lvl:0,REG:[],bridge:[],rlog:[],view:null,hv:0,dn:0,dr:null,ctxN:0};
 const host=()=>CW.seat==="a";
 const D={};   /* part D (remote dialogs), filled in section 6 */
 TH.on=n=>!!(CW.on&&!CW.hold&&TH.lvl>=(n||1));
-function want(){let v=null;try{const q=new URLSearchParams(location.search).get("thin");if(q!=null)v=q}catch(e){}if(v==null)v=LS.get("ctm-thin");return Math.max(0,Math.min(TH.CAP,(+v)|0))}
+function want(){let v=null;try{const q=new URLSearchParams(location.search).get("thin");if(q!=null)v=q}catch(e){}if(v==null)v=LS.get("ctm-thin");if(v==null||v==="")return TH.CAP/* N14 part H: level BAL.coop.thinMax is the default (?thin= / ctm-thin stay as test overrides) */;return Math.max(0,Math.min(TH.CAP,(+v)|0))}
 TH.want=want;
 
 /* ---------- 1. room level + capability check ---------- */
