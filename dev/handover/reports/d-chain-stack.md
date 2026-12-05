@@ -44,7 +44,6 @@ Not started beyond the survey: a trial merge only, aborted, nothing pushed. I st
 ### Tool notes
 - The raw `<wt>/dev/index.html` has no charset: probe and A/B hang on it. Use `git show <sha>:index.html` into a folder, or the built repo root.
 - At most 2 A/B processes in parallel (OOM). Use background jobs with timeout 7200000, not setsid.
-<<<<<<< HEAD
 
 ## E2-DCHAIN-1 (session_01DgYSWnoAB8VQFjLXcc95fD, depth 3, START_CTX ~5 %, opus) — UNIT 1 / UNIT 2
 PRIORITY #1 CHECK: OD 'MULTI-STEP|multi-step chain' 5 (law 2 owner 30/11 ~08:05Z) + OD 30/11 ~08:05Z (1) «door Chứng cứ (Giao dịch L2 Mua/Bán/Đổi · Uy hiếp · Tố giác) APPROVED, depth ≤2» | main LIVE d0edf060: MULTI-STEP folds in j2 j42 j95s jev3 jgift jky jpoison jptime jsangnay jselxday jtq14 jts jveil (reused: jts F-LAW2-GIFT / F-LAW2-CHAIN kept over the stack's own fold) | review/* d-focus-gm-b eb3531d6 ⊃ d-chain-r2 5c501874 ⊃ 4a3dc3f2 ⊃ d-evid-door 97ec6aeb; lc51-b b559d43b (B-RV-7 PASS); ev-talk-2 b1fa99df; kit-flip-move-r4 c2b6dcfa / r11 d972805e | claims none (MAIN seat D-RESULT-MEASURE-4 stopped at survey).
@@ -244,5 +243,3 @@ URL gates over file:// (no server, no wrapper; test code from stack-a), on 2dd58
 | d-focus-gm | FAIL 7/148 (✓ runs another member than the face on «Hãm hại · nhẹ»; plaque khắc missing; P9 Được/Mất) | FAIL 10–11/144 | cannot run (no stack features) | stack, not from this fix — OPEN |
 | d-chain | FAIL 2/35 (Lời cảnh báo → Làm lành not in ≤2 taps) | FAIL 2/35 (same) | cannot run | stack — OPEN |
 | d-chain-plot-scan | FAIL 16 (poison/rumor door plaque Được/Mất ≠ real outcome 8/64 each) | FAIL 26 | cannot run | stack — OPEN |
-=======
->>>>>>> 7ddd53253 (RV-E2-87: T15 re-review PASS 22b1c727)

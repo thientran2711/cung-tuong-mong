@@ -84,7 +84,6 @@ Corrected family table (F2: the seatT/device-switch row claimed a cover begin() 
 Tests (local Worker :8789): rv87-seatold (reviewer's, kept; 2 hardening edits: read her person before clear(); a try with a life turn «endmark»
 around the act is voided and retried) final ×6 ALL PASS 13 (earlier 16 runs: 2 act-kept reds — one traced to a life turn, one untraced, same shape);
 coop-t15-flush ALL PASS 11; one-core PASS; one-world PASS; e2e twin: see RV READY line.
-<<<<<<< HEAD
 
 ## N14 part H split (FOREMAN E2 c2 ruling 05/12 ~11:57Z)
 - **N14h** = review/e2-coop-n14h off W8 78efd87f, step 1 only: BAL.coop.thinMax 13 (jbal2.js) = jcoopthin TH.CAP + want() default (no ?thin= / ctm-thin → 13; the flags stay as test overrides) + Worker THINMAX generated from the same key (gen_coop_ranges.js → ranges.gen.js `export const THINMAX`, index.js imports it; range.test --check covers it). Law 4: one number. Needs a Worker deploy (MAIN go-live). Rides the co-op bundle (T15 + T16 + W8 + N14h) → RV-E2-88.
@@ -101,5 +100,3 @@ coop-t15-flush ALL PASS 11; one-core PASS; one-world PASS; e2e twin: see RV READ
 | N14i | — | — | after bundle LIVE | — | — | retire old guest paths | later |
 | T18 | review/e2-coop-t18 (worktree only) | LIVE d0edf060 | — | no | — | guest life churn (endmark 2→5→6, «date life turn 1>0», new placeFriend per turn) seen 3× in ~15 coop-emo-seat runs on c28acc3f base; NOT reproduced in 10 runs with an over()/die() death hook (4 mine + RV's 6) nor a 4-min probe | close as not reproducible on LIVE (foreman rule) unless it recurs |
 T18 code lead (for whoever reopens it): jcoopworld.js:156 toCanon marks the FRIEND dead («Mất trong cung») when this seat's stand-in of her is !alive; fromCanon jcoopworld.js:917 then calls die() on her phone. A stand-in killed by this seat's own world roll (level 0: each phone rolls its NPCs) would kill the real friend every merge.
-=======
->>>>>>> 7ddd53253 (RV-E2-87: T15 re-review PASS 22b1c727)

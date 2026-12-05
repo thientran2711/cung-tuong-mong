@@ -286,7 +286,6 @@ KIT SIZE GUARD PASS (no NEW size fault; LIVE baseline faults still listed: 309 f
 KIT SIZE GUARD PASS (no NEW size fault; LIVE baseline faults still listed: 300 figure(s), 6 typed) · figures 300 (unmeasured 0) · groups 11 · static 6
 ALLDONE
 ```
-<<<<<<< HEAD
 
 ## HANDOVER E2-KIT-1 (05/12 ~11:40Z, context near my roll point — a successor kit-keeper seat must be opened by FOREMAN E2)
 Done: K-TB-FIT-RELAY ec24e0e3 RV READY (see above). Pending for the successor: (1) K-CARD-R12 per FOREMAN E2's message (review/kit-flip-move-r11 d972805e restacked on LIVE d0edf060 → review/e2-kit-card-r12; G1 KIT_TALK typed numbers → BAL; sếp re-LOOK note OD 2977; hook 97 ×3 + shots Fold/iPad + report reports/e2-kit-card-r12.md); (2) SIZE OK for W8 / E2-DCHAIN-1 hunks on request.
@@ -329,5 +328,3 @@ Proofs (built branch e38698cd, local http servers; LIVE d0edf060):
 - OLD-SAVE (saves made by LIVE d0edf060, Fold 755x1000 + iPad 1180x820, 3 buổi): f-save-shape-oldsave 15/15, f-origin-null-oldsave 15/15; 0 pageerror.
 - Screenshots (scratch only) Fold 755x1000 + iPad 1180x820 of the top bar with the lit «!» box, looked at: Fold box between «sương sớm» and the seal, iPad box left of «Buổi sáng», clear of every word and picture on both. The rebirth roulette #kroul covers the bar at life start, so it was hidden with a CSS rule for the shot.
 Verdict: ★ READY TO PUSH (E2 bundle T17 + T14). ROLLBACK d0edf060.
-=======
->>>>>>> 7ddd53253 (RV-E2-87: T15 re-review PASS 22b1c727)
