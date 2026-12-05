@@ -1,17 +1,25 @@
-/* topbar-box-relay-perf (K-TB-FIT-RELAY, T17): boxPaint calls (= reads of #kntbox's rect, one per paint that reaches the spot check) + main-thread ms (CDP TaskDuration) for the same busy script,
-   LIVE vs branch. Script: life started, one sticky notice, 40 x (weather word change + render + 2 frames), then 20 forced text re-lays. usage: node dev/measure/topbar-box-relay-perf.js <url> [WxH] [runs] */
-const {chromium}=require('playwright');const [,,URL,SZ='412x1058',RUNS='6']=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
-(async()=>{const b=await chromium.launch();const [W,H]=SZ.split('x').map(Number);const res=[];
- for(let k=0;k<+RUNS;k++){const ctx=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:W<1100,serviceWorkers:'block'});const p=await ctx.newPage();
-  await p.goto(URL+'?khost=0',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&window.__ctmBuilt===1,null,{timeout:120000});
-  await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0});await sleep(4000);
-  await p.evaluate(async()=>{Q.length=0;kitNotice({id:'pf',kind:'tin',line:'t',text:'t',sticky:true});render();await document.fonts.ready});await sleep(1500);
-  const cdp=await ctx.newCDPSession(p);await cdp.send('Performance.enable');const m0=(await cdp.send('Performance.getMetrics')).metrics.find(x=>x.name==='TaskDuration').value;
-  const calls=await p.evaluate(async()=>{let n=0;const o=Element.prototype.getBoundingClientRect;Element.prototype.getBoundingClientRect=function(){if(this.id==='kntbox')n++;return o.call(this)};
-   const f=()=>new Promise(r=>requestAnimationFrame(r));const keys=Object.keys(WX_BUOI);
-   for(let i=0;i<40;i++){S.buoi=i%4;S.wx.b=keys[i%keys.length];S.wx.n=WX_BUOI[S.wx.b][S.buoi][0];render();await f();await f()}
-   const tw=document.createTreeWalker(document.querySelector('header.hud'),NodeFilter.SHOW_TEXT);const nd=[];let t;while((t=tw.nextNode()))if(t.nodeValue.trim()&&!t.parentElement.closest('#kntbox'))nd.push(t);
-   for(let i=0;i<20;i++){const x=nd[i%nd.length];x.nodeValue=x.nodeValue+'.';await f();await f()}
-   Element.prototype.getBoundingClientRect=o;return n});
-  const m1=(await cdp.send('Performance.getMetrics')).metrics.find(x=>x.name==='TaskDuration').value;res.push([calls,Math.round((m1-m0)*1000)]);await ctx.close()}
- await b.close();console.log(SZ,'calls',res.map(r=>r[0]).join(','),'· main-thread ms',res.map(r=>r[1]).join(','),'· mean calls',(res.reduce((a,r)=>a+r[0],0)/res.length).toFixed(1),'· mean ms',(res.reduce((a,r)=>a+r[1],0)/res.length).toFixed(0))})();
+/* topbar-box-relay-perf (K-TB-FIT-RELAY, T17; r2 for RV-E2-89 F1): counts real boxPaint CALLS, per animation frame, plus main-thread ms (CDP TaskDuration), for the same busy script,
+   LIVE vs branch, ALTERNATING runs (A,B,A,B...). boxPaint is counted by rewriting the page text on the way in (the same one-line rewrite on BOTH builds: `function boxPaint(){boxWant=0;` gets a push of the
+   current frame number first) — the build under test is not changed. The r5 text says «one paint per change», NOT one per frame: LIVE itself paints up to 3x in a frame (render-time attach + frame-late + font/resize), so the gate is RELATIVE and uses PHASE A only (the weather/render script, where both builds must behave the same): FAIL (exit 1) if the branch's max paints per frame or its mean calls exceed LIVE's (+10 % on calls). Phase B (forced text writes) is a route r5 ignored: its extra paints are the new behaviour, reported, not gated.
+   Script: life, one sticky notice, 40 x (weather word change + render + 2 frames), then 20 forced text re-lays.   usage: node dev/measure/topbar-box-relay-perf.js <urlA-LIVE> <urlB-branch> [WxH] [runs] */
+const {chromium}=require('playwright');const [,,UA,UB,SZ='412x1058',RUNS='6']=process.argv;const sleep=t=>new Promise(r=>setTimeout(r,t));
+const REPL="function boxPaint(){(window.__kp=window.__kp||[]).push(window.__fr|0);(window.__kc=window.__kc||[]).push(((new Error).stack.split(String.fromCharCode(10))[2]||'').replace(/^.*?at /,'').slice(0,50));boxWant=0;";
+const NEEDLE='function boxPaint(){boxWant=0;';
+async function one(b,URL,W,H){const ctx=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:W<1100,serviceWorkers:'block'});const p=await ctx.newPage();
+ await p.route(u=>u.pathname.endsWith('/')||u.pathname.endsWith('index.html'),async r=>{const res=await r.fetch();let t=await res.text();if(t.split(NEEDLE).length!==2)throw new Error('boxPaint needle count '+(t.split(NEEDLE).length-1));t=t.replace(NEEDLE,()=>REPL);r.fulfill({response:res,body:t})});
+ await p.addInitScript(()=>{window.__fr=0;const t=()=>{window.__fr++;requestAnimationFrame(t)};requestAnimationFrame(t)});
+ await p.goto(URL+'?khost=0',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&window.__ctmBuilt===1,null,{timeout:120000});
+ await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0});await sleep(4000);
+ await p.evaluate(async()=>{Q.length=0;kitNotice({id:'pf',kind:'tin',line:'t',text:'t',sticky:true});render();await document.fonts.ready});await sleep(1500);
+ const cdp=await ctx.newCDPSession(p);await cdp.send('Performance.enable');const m0=(await cdp.send('Performance.getMetrics')).metrics.find(x=>x.name==='TaskDuration').value;
+ const r=await p.evaluate(async()=>{window.__kp=[];const f=()=>new Promise(r=>requestAnimationFrame(r));const keys=Object.keys(WX_BUOI);
+  for(let i=0;i<40;i++){S.buoi=i%4;S.wx.b=keys[i%keys.length];S.wx.n=WX_BUOI[S.wx.b][S.buoi][0];render();await f();await f()}
+  window.__mk=window.__fr;const tw=document.createTreeWalker(document.querySelector('header.hud'),NodeFilter.SHOW_TEXT);const nd=[];let t;while((t=tw.nextNode()))if(t.nodeValue.trim()&&!t.parentElement.closest('#kntbox'))nd.push(t);
+  for(let i=0;i<20;i++){const x=nd[i%nd.length];x.nodeValue=x.nodeValue+'.';await f();await f()}
+  const c={};for(const k of window.__kp)c[k]=(c[k]||0)+1;const pa=window.__kp.filter(k=>k<window.__mk),pb=window.__kp.length-pa.length;const ca={};for(const k of pa)ca[k]=(ca[k]||0)+1;const cc={};(window.__kc||[]).forEach((x,i)=>{if(c[window.__kp[i]]>1)cc[x]=(cc[x]||0)+1});return{callers:Object.entries(cc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[1]+'x '+e[0]).join(' ; '),calls:window.__kp.length,callsA:pa.length,callsB:pb,maxA:Math.max(0,...Object.values(ca)),maxPerFrame:Math.max(0,...Object.values(c)),framesOver1:Object.values(c).filter(v=>v>1).length}});
+ const m1=(await cdp.send('Performance.getMetrics')).metrics.find(x=>x.name==='TaskDuration').value;await ctx.close();return Object.assign(r,{ms:Math.round((m1-m0)*1000)})}
+(async()=>{const b=await chromium.launch();const [W,H]=SZ.split('x').map(Number);const A=[],B=[];
+ for(let k=0;k<+RUNS;k++){A.push(await one(b,UA,W,H));B.push(await one(b,UB,W,H));console.log('pair',k+1,'LIVE',JSON.stringify(A[k]),'| BRANCH',JSON.stringify(B[k]))}
+ await b.close();const mean=(L,key)=>(L.reduce((a,x)=>a+x[key],0)/L.length).toFixed(1);
+ console.log(SZ,'LIVE   mean calls',mean(A,'calls'),'max/frame',Math.max(...A.map(x=>x.maxPerFrame)),'mean ms',mean(A,'ms'));console.log(SZ,'BRANCH mean calls',mean(B,'calls'),'max/frame',Math.max(...B.map(x=>x.maxPerFrame)),'mean ms',mean(B,'ms'));
+ console.log(SZ,'phase A (weather/render, same behaviour both builds): LIVE mean calls',mean(A,'callsA'),'max/frame',Math.max(...A.map(x=>x.maxA)),'| BRANCH',mean(B,'callsA'),'max/frame',Math.max(...B.map(x=>x.maxA)));console.log(SZ,'phase B (20 forced text writes, a route r5 ignores): LIVE mean calls',mean(A,'callsB'),'| BRANCH',mean(B,'callsB'));const bad=Math.max(...B.map(x=>x.maxA))>Math.max(...A.map(x=>x.maxA))||+mean(B,'callsA')>+mean(A,'callsA')*1.1;console.log('BRANCH callers in frames with >1 paint:',B[0].callers,'| LIVE:',A[0].callers);console.log(bad?'FAIL: branch paints more often per frame / in total than LIVE':'PASS: branch max paints per frame <= LIVE and mean calls <= LIVE +10 %');process.exit(bad?1:0)})();
