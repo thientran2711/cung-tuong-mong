@@ -5,8 +5,9 @@
      T1 a speech box ∩ the painted box of a standing figure = 0 (the visible part, clipped to the host)         («a box never covers a figure»)
      T2 box R top − box L bottom ∈ [0, KIT_TALK.gap + 2]                                                      («ngay dưới luôn»)
      T3 box L lies right of the LEFT figure and its top is in the top quarter of the host                      (left person full body left + her box top-right)
-     T4 the RIGHT figure is HALF BODY: its picture runs past the host bottom (legs clipped) and its head is lower than the left figure's head
+     T4 Fold: the RIGHT figure is the SAME scale as the left one (a bust, lower part faded); iPad: both full body
      T5 the LEFT figure is FULL BODY: its painted bottom is inside the host
+     T8 (Fold) the RIGHT person's head top is level with box R's top (|Δ| ≤ KIT_TALK.gap+2): she stands directly under box L, no empty gap (RV-E2-90 F1)
      T6 box R lies left of the RIGHT figure (box R right ≤ right figure painted left + 2)
    usage: node dev/test/kit-talk-two.js <index.html> [out.json]   (SHOTS=<dir outside git>, DSF=2, SCAN_ONLY=1 = counts only) */
 const {chromium}=require('./lib/dlgs-off').pw('off');const fs=require('fs');const [,,SRC,OUT]=process.argv;const SZ=process.env.SZ?JSON.parse(process.env.SZ):[[755,1000],[1180,820]];
@@ -30,13 +31,14 @@ const MEAS=()=>{const H=document.querySelector('#modal:not([hidden]) .dlg.kstage
   const tapThrough=async(get)=>{for(let k=0;k<30;k++){const st=await p.evaluate(get);if(!st)break;await p.touchscreen.tap(st[0],st[1]);await p.waitForTimeout(380)}};
   const judge=async(name)=>{await p.waitForFunction(()=>[...document.images].filter(i=>i.getClientRects().length).every(i=>i.complete),null,{timeout:5000}).catch(()=>{});await p.waitForTimeout(700);
    if(process.env.DBG)console.log('DBG',name,await p.evaluate(()=>{const mb=document.querySelector('#modal .dlg #mb');return mb?[...mb.querySelectorAll(':scope>.kstg-fig')].map(e=>e.className+' '+(e.querySelector('img')?String(e.querySelector('img').src).slice(-30):'noimg')).join(' || ')+' S:'+String(figFor(S)).slice(-30):'nomb'}));
-   const m=await p.evaluate(MEAS);const o={name,dev,bad:[],T1:0,T2:0,T3:0,T4:0,T5:0,T6:0,T7:0};if(!m){o.bad.push('no host');o.T1=1;ALL.push(o);return}
+   const m=await p.evaluate(MEAS);const o={name,dev,bad:[],T1:0,T2:0,T3:0,T4:0,T5:0,T6:0,T7:0,T8:0};if(!m){o.bad.push('no host');o.T1=1;ALL.push(o);return}
    const L=m.bx.find(x=>x.k==='L'),Rb=m.bx.find(x=>x.k==='R'),[fl,fr]=m.figs;o.box={L:L&&[L.l,L.t,L.r,L.b].map(Math.round),R:Rb&&[Rb.l,Rb.t,Rb.r,Rb.b].map(Math.round)};
    if(!L||!Rb){o.bad.push('both boxes not shown '+m.bx.map(x=>x.k));o.T2=1}
    for(const x of m.bx)for(const [i,f] of [fl,fr].entries()){if(!f)continue;const v=f.vis,w=Math.min(x.r,v.r)-Math.max(x.l,v.l),h=Math.min(x.b,v.b)-Math.max(x.t,v.t);if(w>4&&h>4){o.T1++;o.bad.push(`T1 box ${x.k} over figure ${i?'R':'L'} by ${Math.round(w)}x${Math.round(h)}`)}}
    if(L&&Rb){const d=Rb.t-L.b;o.gapLR=Math.round(d);if(d<-1||d>m.gap+2){o.T2=1;o.bad.push(`T2 box R top − box L bottom = ${Math.round(d)} (want 0…${m.gap+2})`)}}
    if(L&&fl&&(L.l<fl.r-2||L.t>m.R.t+(m.R.b-m.R.t)*.25)){o.T3=1;o.bad.push(`T3 box L ${Math.round(L.l)},${Math.round(L.t)} vs left fig right ${Math.round(fl.r)}`)}
-   if(dev==='fold'){if(!fr||fr.b<m.R.b+20||(fl&&fr.t<=fl.t)){o.T4=1;o.bad.push(`T4 right figure not half body (bottom ${fr&&Math.round(fr.b)} host ${Math.round(m.R.b)}, head ${fr&&Math.round(fr.t)} vs ${fl&&Math.round(fl.t)})`)}}
+   if(dev==='fold'){/* T4 (r12 fix, RV-E2-90 F1): Fold = the right person is the SAME-SCALE figure (a bust: her lower part fades, her head stands under box L) — one scale in one frame */const hl=fl&&fl.b-fl.t,hr=fr&&fr.b-fr.t;if(!fr||!hl||Math.abs(hr/hl-1)>.06){o.T4=1;o.bad.push(`T4 Fold right figure not at the left one's scale (${hr&&Math.round(hr)} vs ${hl&&Math.round(hl)})`)}}
+   if(dev==='fold'&&L&&Rb&&fr){const hg=fr.t-Rb.t;o.headGap=Math.round(hg);/* T8 (RV-E2-90 F1, OD 03/12 ruling 2 Fold): the right person stands directly under box L = her head top level with box R's top (no empty gap) */if(Math.abs(hg)>m.gap+2){o.T8=1;o.bad.push(`T8 right head top − box R top = ${Math.round(hg)} (want ±${m.gap+2})`)}}
    else{/* OD 03/12 ~03:05Z: iPad = BOTH people FULL BODY, one each side, the same scale (the layout she approved) */const hl=fl&&fl.b-fl.t,hr=fr&&fr.b-fr.t;if(!fr||fr.b>m.R.b+2||!hl||Math.abs(hr/hl-1)>.06||Math.abs(fr.t-fl.t)>.06*hl){o.T4=1;o.bad.push(`T4 iPad right figure not full body at the left one's scale (bottom ${fr&&Math.round(fr.b)} host ${Math.round(m.R.b)}, h ${hr&&Math.round(hr)} vs ${hl&&Math.round(hl)}, head ${fr&&Math.round(fr.t)} vs ${fl&&Math.round(fl.t)})`)}}
    /* T7 OD 2977 (sếp re-LOOK r11): a DEALT hand never lies over the right person's chest — Fold: her half body fades out above the cards (mask on, its end at/above the card tops); iPad: the cards miss her painted box */
    if(m.hand&&fr){const h=m.hand;if(dev==='fold'){if(!h.mask||h.fadeEnd>h.top+6){o.T7=1;o.bad.push(`T7 Fold dealt hand over her chest (mask ${h.mask}, fade ends ${Math.round(h.fadeEnd)} vs cards top ${Math.round(h.top)})`)}}else if(h.cards.some(c=>Math.min(c.r,fr.r)-Math.max(c.l,fr.l)>4&&Math.min(c.b,fr.b)-Math.max(c.t,fr.t)>4)){o.T7=1;o.bad.push('T7 iPad dealt hand over her figure')}}
@@ -59,7 +61,7 @@ const MEAS=()=>{const H=document.querySelector('#modal:not([hidden]) .dlg.kstage
   await tapThrough(()=>{const L=document.querySelector('.kscn');if(!L||!L.__ktalk&&!L.querySelector('.ktalk'))return null;const T=L.__ktalk||null;const sb=[...L.querySelectorAll('.ktalk-sb')].filter(x=>!x.hidden);if(sb.length>=2&&(!T||T.ended))return null;const r=L.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height*.12]});await judge('dlgs-scene');
   await reset();if(errs.length)ALL.push({name:'pageerrors',dev,bad:errs,T1:errs.length});
   await ctx.close()}
- await b.close();const T={};for(const o of ALL){const t=T[o.dev]||(T[o.dev]={hosts:0,T1:0,T2:0,T3:0,T4:0,T5:0,T6:0,T7:0});t.hosts++;for(const k of ['T1','T2','T3','T4','T5','T6','T7'])t[k]+=o[k]?1:0}
+ await b.close();const T={};for(const o of ALL){const t=T[o.dev]||(T[o.dev]={hosts:0,T1:0,T2:0,T3:0,T4:0,T5:0,T6:0,T7:0,T8:0});t.hosts++;for(const k of ['T1','T2','T3','T4','T5','T6','T7','T8'])t[k]+=o[k]?1:0}
  for(const o of ALL){console.log(o.dev.padEnd(5),o.name.padEnd(14),'gap',o.gapLR,'rw',o.rw,JSON.stringify(o.box||''));for(const x of o.bad)console.log('   ',x)}
  for(const [k,t] of Object.entries(T))console.log('SUMMARY',k,JSON.stringify(t));if(OUT)fs.writeFileSync(OUT,JSON.stringify(ALL,null,1));
- const fail=!ALL.length||Object.values(T).some(t=>t.T1||t.T2||t.T3||t.T4||t.T5||t.T6||t.T7);console.log(fail?'FAIL':'ALL PASS');process.exit(fail&&!process.env.SCAN_ONLY?1:0)})();
+ const fail=!ALL.length||Object.values(T).some(t=>t.T1||t.T2||t.T3||t.T4||t.T5||t.T6||t.T7||t.T8);console.log(fail?'FAIL':'ALL PASS');process.exit(fail&&!process.env.SCAN_ONLY?1:0)})();

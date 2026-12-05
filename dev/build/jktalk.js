@@ -67,7 +67,7 @@ const kitTalk={open(host,o){o=o||{};const lines=(o.lines||[]).filter(l=>l&&Strin
   /* r11 TWO-BOX OLD LAYOUT (box.two, from kitTalk.two): the LEFT person's box TOP-RIGHT (right of the full-body left figure, above the right figure's head); the RIGHT
      person's box DIRECTLY UNDER it (top = left box bottom + gap), left of the half-body right figure — no gap, never over a figure (owner OD 02/12 ~13:10Z) */
   T.fit2=()=>{const b=T.box,t=b.two,g=KIT_TALK.gap,mn=KIT_TALK.minH;B.l.style.maxHeight=Math.max(mn,Math.round(t.lBot-b.y))+"px";
-   const rt=B.l.hidden?b.y:B.l.offsetTop+B.l.offsetHeight+g;B.r.style.top=Math.round(rt)+"px";B.r.style.maxHeight=Math.max(mn,Math.round(b.y+b.h-rt))+"px"};
+   const rt=B.l.hidden?b.y:B.l.offsetTop+B.l.offsetHeight+g;B.r.style.top=Math.round(rt)+"px";B.r.style.maxHeight=Math.max(mn,Math.round(b.y+b.h-rt))+"px";if(!B.l.hidden){host.__ktRt=rt;kitTalk.lift(host,rt)}};
   T.fit=()=>{const b=T.box;if(!b)return;if(b.two)return T.fit2();const g=KIT_TALK.gap,H=Math.max(112,b.h),mn=KIT_TALK.minH;const nat=x=>{if(x.hidden)return 0;const m=x.style.maxHeight;x.style.maxHeight="none";const h=x.offsetHeight;x.style.maxHeight=m;return h};
    const nl=nat(B.l),nr=nat(B.r);if(nl+nr+g<=H){B.l.style.maxHeight=B.r.style.maxHeight=H+"px";return}
    const cur=T.i>=0&&lines[T.i]&&lines[T.i].side==="r"?"r":"l",a=cur==="r"?B.r:B.l,o2=cur==="r"?B.l:B.r,na=cur==="r"?nr:nl,no=cur==="r"?nl:nr;
@@ -125,10 +125,19 @@ kitTalk.two=function(c){const p=KIT_TALK.pad,g=KIT_TALK.gap,ip=ktalkIp(),x=Math.
  return{x,y:Math.round(c.y0),w:lw,h:Math.max(KIT_TALK.minH*2,Math.round(c.y1-c.y0)),two:{lx:x,lw,lBot:Math.round((!ip&&c.rt!=null?c.rt:c.y1)-g),rx:x,rw:Math.min(rw,lw)}}};
 /* the half-body place of the RIGHT figure (r11): fh = the full-figure height → {fh, top} of her picture in a layer of height H */
 kitTalk.half=function(fh,H){const ip=ktalkIp(),K=KIT_TALK.half;if(ip)return{fh,top:Math.round(H-fh)};/* iPad: FULL BODY (OD 03/12 ~03:05Z) */return{fh,top:Math.round(H-fh*K.show)}/* Fold: the same scale, only the top `show` share stands above the layer bottom */};
+/* RV-E2-90 F1 (OD 03/12 ~03:05Z ruling 2, Fold, EVERY host — law 11): the RIGHT person stands DIRECTLY UNDER box L: her head top = box L's bottom + gap (= box R's top), so there is no empty gap between the speech boxes and her head
+   (the §102 stage included: her `.kstg-me` --fy follows). Only her top moves (same scale; the lower part fades — a bust); iPad keeps both people full body. The head top she had before the lift (`__rt0`) stays the cap kitTalk.room gives box L. */
+kitTalk.lift=function(L,rt,hy){try{if(ktalkIp()||!L)return;const bust=(f,fh)=>{/* raised, she is a BUST: the lower part fades out (the same soft mask as the dealt-hand fade) instead of standing with her feet in the air — the crop the layer bottom gave her before */const cut=Math.round(fh*KIT_TALK.half.show);f.__bst=cut;f.style.setProperty("--bst",cut+"px");f.classList.add("ktk-bust")};
+  const f=L.figs&&L.figs[1];if(f){if(!f.offsetWidth||!f.offsetHeight)return;const ob=f.ob||{t:0};if(f.__rt0==null)f.__rt0=f.offsetTop+ob.t*f.offsetHeight;
+   const top=Math.round(rt-ob.t*f.offsetHeight);if(Math.abs(top-f.offsetTop)>1)f.style.top=top+"px";bust(f,f.offsetHeight);return}
+  /* the §102 stage: her figure is the `.kstg-me` of the stage layer (CSS vars --fy / --fh, kstgPlace); the hand's fade follows her new top */
+  const me=L.querySelector?L.querySelector(":scope>#mb>.kstg-me"):null;if(!me)return;const fh=parseFloat(me.style.getPropertyValue("--fh")),im=me.querySelector("img");if(!(fh>0))return;
+  const ob=(typeof kstgOb==="function"&&im&&kstgOb(im))||{t:.02},fy=Math.round(rt-ob.t*fh);me.style.setProperty("--fy",fy+"px");bust(me,fh);
+  if(hy==null){const g=L.querySelector(".opts.khand"),c=L.__kstC;if(g&&c)hy=c.H-4-(g.offsetHeight||parseFloat(getComputedStyle(g).getPropertyValue("--khH"))||0)}/* the same expression kstgPlace uses for the dealt hand's top */if(hy!=null)kitTalk.handFade(me,hy-fy)}catch(e){}};
 /* OD 2977 (sếp re-LOOK r11, Fold: the dealt hand lay over the RIGHT person's chest): while the Bàn bài hand is dealt her half body fades out just ABOVE the cards
    (KIT_TALK.hFade px) — kitTalk.handFade(el, y) with y = the hand's top in the figure's own box (px from the figure's top); y == null clears it; the fade shows only while the hand is dealt (.ktalk-ask on the stage / .kscn-held on the scene). ONE call for every host
    (the §102 stage talk kstgPlace, the held scene kitTalk.hold). */
-kitTalk.handFade=function(el,y){try{if(!el)return;if(y==null||!(y>0)){el.classList.remove("ktk-hmask0");el.style.removeProperty("--fmb");return}el.style.setProperty("--fmb",Math.round(y)+"px");el.classList.add("ktk-hmask0")}catch(e){}};
+kitTalk.handFade=function(el,y){try{if(!el)return;if(y==null||!(y>0)){el.classList.remove("ktk-hmask0");el.style.removeProperty("--fmb");return}el.style.setProperty("--fmb",Math.round(el.__bst?Math.min(y,el.__bst):y)+"px");el.classList.add("ktk-hmask0")}catch(e){}};
 /* the two figures of a scene hug the layer edges (painted left of the left person at pad, painted right of the right person at W − pad), as on the §102 stage —
    the boxes get the whole room between them (a centred cx left a 110 px slit on Fold) */
 kitTalk.hug=function(L){try{const W=(L.g&&L.g.w)||L.clientWidth,p=KIT_TALK.pad;(L.figs||[]).slice(0,2).forEach((f,i)=>{const ob=f.ob||{l:.1,r:.9},fw=f.offsetWidth;if(!fw)return;
@@ -136,7 +145,7 @@ kitTalk.hug=function(L){try{const W=(L.g&&L.g.w)||L.clientWidth,p=KIT_TALK.pad;(
 kitTalk.room=function(L){const g=L.g||{w:L.clientWidth,H:L.clientHeight},W=g.w,H=g.H;let l=0,r=W,rt=null;kitTalk.hug(L);
  /* the figures' LAYOUT place (offset box, layer px), never their entrance transform (a figure still walking in measured 50 px off) */
  (L.figs||[]).forEach((f,i)=>{const fx=f.offsetLeft,fy=f.offsetTop,fw=f.offsetWidth,fh=f.offsetHeight,ob=f.ob||{l:.1,r:.9,t:0,b:1};
-  if(i===0)l=Math.max(l,fx+ob.r*fw);else{r=Math.min(r,fx+ob.l*fw);const t=fy+ob.t*fh;rt=rt==null?t:Math.min(rt,t)}});
+  if(i===0)l=Math.max(l,fx+ob.r*fw);else{r=Math.min(r,fx+ob.l*fw);const t=(f.__rt0!=null?f.__rt0:fy+ob.t*fh);rt=rt==null?t:Math.min(rt,t)}});
  const p=KIT_TALK.pad;return kitTalk.two({W,y0:p,y1:H-p,l,r,rt})};
 /* a figure that arrives late (picture decoded after the talk opened) changes its painted box: the two boxes re-lay on the new geometry (r11, Fold scene probe) */
 kitTalk.track=function(L,T){try{(L.figs||[]).forEach(f=>{if(f.complete&&f.naturalWidth)return;f.addEventListener("load",()=>setTimeout(()=>{try{if(!T.dead&&T.el.isConnected&&T.box&&T.box.two&&!T.box.held)T.place(kitTalk.room(L))}catch(e){}},160),{once:true})})}catch(e){}};
@@ -200,6 +209,7 @@ html body.ktalk-held #modal#modal#modal#modal#modal#modal.kstg .dlg.kstage>.kstg
 html body.ktalk-held #modal#modal#modal#modal#modal#modal:not(.kstg){background:transparent!important}
 html body.ktalk-held #modal#modal#modal#modal#modal#modal:not(.kstg) .dlg{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
 html body.ktalk-held #modal#modal#modal#modal#modal#modal:not(.kstg) .dlg::before,html body.ktalk-held #modal#modal#modal#modal#modal#modal:not(.kstg) .dlg::after{display:none!important}
+.ktk-bust{-webkit-mask-image:linear-gradient(#000 calc(var(--bst) - ${KIT_TALK.hFade}px),transparent var(--bst));mask-image:linear-gradient(#000 calc(var(--bst) - ${KIT_TALK.hFade}px),transparent var(--bst))}
 .ktalk-ask .ktk-hmask0,.kscn-held .ktk-hmask0{-webkit-mask-image:linear-gradient(#000 calc(var(--fmb) - ${KIT_TALK.hFade}px),transparent var(--fmb));mask-image:linear-gradient(#000 calc(var(--fmb) - ${KIT_TALK.hFade}px),transparent var(--fmb))}
 .kscn.kscn-held{z-index:41!important}/* under #modal (z 42): the card deals OVER the held scene */
 @media (prefers-reduced-motion:reduce){.ktalk-sb.ktmore::after{animation:none}}`;document.head.appendChild(st)}catch(e){}})();
