@@ -321,11 +321,11 @@ function kitLuxChip(x){return `<span class="kchip n kluxc">Xa xỉ <b>${x.sc}</b
 function luxMonth(p){try{if(!p||p.out||p.alive===false)return"";const x=luxOf(p,{noMk:1});/* month tick = clothes only (makeup-lux: xa xỉ of the face counts at events) */let r="";const me=p===S;
  if(x.lv>=2){const n=x.lv===3?3:1;liveRivals(true).forEach(v=>{if(v===p)return;const m=tv(LUX_TR,v)||1;ghenUp(v,Math.max(1,Math.round(n*m*(me?1:.5))),`thấy ${me?"ngươi":p.name} dùng đồ xa xỉ`,p)});
   if(me&&x.lv===3)r+="Hậu cung xì xào ngươi ăn mặc quá xa xỉ, nhiều người ghen. "}
- if(x.lv===3&&roll(cl(50-(p.duc|0)/2,10,50))){if(me){apply({th:BAL.eff.jinv.thLuxMonth});r+=`Thái hậu chê ngươi phô trương. Thái hậu ${balSg(BAL.eff.jinv.thLuxMonth)}. `}else ap(p,{danh:-2})}
+ if(x.lv===3&&roll(cl(50-(p.duc|0)/2,10,50))){if(me){const gLx=spGot({th:BAL.eff.jinv.thLuxMonth});r+=`Thái hậu chê ngươi phô trương. Thái hậu ${affTxt(gLx.th)}. `}else ap(p,{danh:-2})}
  const gz=x.lv===3?npwPick(liveRivals(true).filter(v=>v!==p),v=>hostility(v,p)-BAL.ag.why.g2lux.gos):null;/* npc-purpose G2c: the gossip = one who saw the dress at thỉnh an and bears her a grudge */
- if(gz&&roll(BAL.odb.jinv.rlLuxMonth)){if(me){apply({danh:BAL.eff.jinv.danhLuxMonth});r+=`${npwNm(gz)} vốn có hiềm khích, đem chuyện ngươi phung phí đồn khắp cung. Danh ${balSg(BAL.eff.jinv.danhLuxMonth)}. `}else ap(p,{danh:-1})}
+ if(gz&&roll(BAL.odb.jinv.rlLuxMonth)){if(me){const gRm28=spGot({danh:BAL.eff.jinv.danhLuxMonth});r+=`${npwNm(gz)} vốn có hiềm khích, đem chuyện ngươi phung phí đồn khắp cung. Danh ${affTxt(gRm28.danh)}. `}else ap(p,{danh:-1})}
  const pz=x.lv===0&&rkOf(p)>=3?npwPick(liveRivals(true).filter(v=>v!==p),v=>aff(v,p)-BAL.ag.why.g2lux.praise):null;/* npc-purpose G2c: praise comes from one who likes her */
- if(pz&&roll(BAL.odb.jinv.rlLuxMonth_2)){if(me){apply({duc:BAL.eff.jinv.ducLuxMonth});r+=`${npwNm(pz)} khen ngươi ăn mặc giản dị, có đức. Đức ${balSg(BAL.eff.jinv.ducLuxMonth)}. `}else ap(p,{duc:1})}
+ if(pz&&roll(BAL.odb.jinv.rlLuxMonth_2)){if(me){const gRm29=spGot({duc:BAL.eff.jinv.ducLuxMonth});r+=`${npwNm(pz)} khen ngươi ăn mặc giản dị, có đức. Đức ${affTxt(gRm29.duc)}. `}else ap(p,{duc:1})}
  return r}catch(e){return""}}
 if(typeof itemMonth==="function"){const im0=itemMonth;itemMonth=function(p){let r=im0.apply(this,arguments)||"";r+=luxMonth(p);return r}}
 if(typeof wearBonus==="function")wearBonus=function(p){const b={sac:0,danh:0};if(!p||!p.inv)return b;const r=rkOf(p);
@@ -346,7 +346,7 @@ function veilSrc(p){try{if(window.KIT_VEIL&&KIT_VEIL.src)return KIT_VEIL.src(KIT
 function veilGrade(p){try{const t=window.KIT_VEIL?KIT_VEIL.tierOf(p):"silk";const n=+String(t).replace(/\D/g,"");return !n?0:n<=2?0:n<=4?1:n<=6?2:n===7?3:4}catch(e){return 0}}
 function veilSet(p,on){if(!p)return;p.scar=p.scar||{sev:0};p.scar.veil=on?1:0}
 (function(){const wb0=wearBonus;wearBonus=function(p){const b=wb0.apply(this,arguments);if(veilOn(p)&&veilNeed(p))b.sac=(b.sac||0)+BAL.itFx.veil.sac;return b}})();
-(function(){const im1=itemMonth;itemMonth=function(p){let r=im1.apply(this,arguments)||"";try{if(veilOn(p)&&!veilNeed(p)&&roll(BAL.odb.jinv.rlTop)){if(p===S){apply({danh:BAL.rl.jinv.danhTop});r+=`Có kẻ xì xào ngươi che mặt để giấu điều gì. Danh ${balSg(BAL.rl.jinv.danhTop)}. `}else ap(p,{danh:-1})}}catch(e){}return r}})();
+(function(){const im1=itemMonth;itemMonth=function(p){let r=im1.apply(this,arguments)||"";try{if(veilOn(p)&&!veilNeed(p)&&roll(BAL.odb.jinv.rlTop)){if(p===S){const gRm30=spGot({danh:BAL.rl.jinv.danhTop});r+=`Có kẻ xì xào ngươi che mặt để giấu điều gì. Danh ${affTxt(gRm30.danh)}. `}else ap(p,{danh:-1})}}catch(e){}return r}})();
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-keqveil]");if(!b)return;e.stopPropagation();if(b.disabled)return;veilSet(S,b.dataset.keqveil==="on");try{closeModal()}catch(x){}try{render()}catch(x){}},true);
 /* Y phục slot shows the GARMENT, not the fabric roll (owner 11/15): the j92 wardrobe paintings img/wd512/wd-<tier>-y-NN.webp
    (10 per tier, NN 01-04 Thường · 05-07 Tinh phẩm · 08-09 Trân phẩm · 10 Tuyệt phẩm). j92 has no fabric→outfit table, so the outfit is
@@ -607,7 +607,7 @@ function kitShopNvp(){const c=S.court&&S.court.ped;let nm=c&&c.name?c.name:"";
  const items=(S.shop||[]).filter((k,i,a)=>IT[k]&&a.indexOf(k)===i).map(k=>{const it=itm(k);const a=typeof itemArt==="function"?itemArt(k):null;
   return{k,cat:kitShopCat(k),src:kitItemSrc(k,""),src512:a&&a.src512||"",name:it.n,sub:`${it.kd} · ${KIT_GRADE[a?a.grade|0:0].n}`,grade:a?a.grade|0:0,lux:it.sl||it.dr?luxVal(k):0,price:it.pr||0,
    eff:kitShopEff(k),rows:kitItemRows(k),stock:5,have:()=>invCount(S,e=>e.k===k&&!e.h),
-   onBuy:(x,q)=>{apply({bac:-x.price*q});for(let i=0;i<q;i++)invAdd(S,{k});log(`Mua ${it.n}${q>1?` ×${q}`:""}. Bạc -${x.price*q}`)}}});
+   onBuy:(x,q)=>{const gPq=spGot({bac:-x.price*q}).bac;/* RV-MAIN-1 F1 */for(let i=0;i<q;i++)invAdd(S,{k});log(`Mua ${it.n}${q>1?` ×${q}`:""}. Bạc ${affTxt(gPq)}`)}}});
  return kitShop({key:"nvp",title:nm&&nm!=="???"?`Nhờ thái giám ${nm} mua đồ`:"Nhờ thái giám mua đồ"/* goal-links r2: his shop header names him (owner: named in the goal, «Cách làm» and his shop) */,carry:9,
   info:"",
   stage:[kitSeller(c,{__fig:"img/fig-eunuch-ndp-tray.webp",__cap:nm,__role:"Thái giám Nội vụ phủ",age:28,sex:"m"})],items,money:()=>S.bac,

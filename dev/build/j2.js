@@ -253,8 +253,8 @@ function talk(oi){if(popIdx==null||!S.visit||S.visit.talked===true||S.dead||Q.le
  popMsg=ok===false&&window.__oddsSoft?`${a.n}: ${window.__oddsSoft}`:`${a.n}: ${ok?'<span class="g">thành</span>':'<span class="r">hỏng</span>'}. ${lit?kGL("",lit):""}${fmt(ok?a.w:a.l)}`;render()}
 
 /* arts */
-function addArt(k,g){const a=ARTS.find(x=>x.k===k);if(!a)return;crsPush(S.arts,S.artp,k,g,l=>{const f={[a.st]:BAL.art.stUp};if(BAL.art.danh[l])f.danh=BAL.art.danh[l];apply(f);
-   log(`<span class="g">${a.n} lên bậc ${l} · ${artNm(l)}.</span> ${fmt(f)}${l===3?` ${typeof placeW==="function"&&placeW("fame3")||"Cả cung nghe danh."}`:l===5?" Tiếng tăm vang khắp kinh thành.":""}`)})}
+function addArt(k,g){const a=ARTS.find(x=>x.k===k);if(!a)return;crsPush(S.arts,S.artp,k,g,l=>{const f={[a.st]:BAL.art.stUp};if(BAL.art.danh[l])f.danh=BAL.art.danh[l];const r6k=SPMK.filter(k=>(f)&&(f)[k]),r6b=r6k.map(k=>+S[k]||0);apply(f);const r6t=[spGotSay(Object.fromEntries(r6k.map((k,i)=>[k,Math.round((+S[k]||0)-r6b[i])]))),fmt(Object.fromEntries(Object.entries((f)||{}).filter(([k])=>!r6k.includes(k))))].filter(Boolean).join(" · ");
+   log(`<span class="g">${a.n} lên bậc ${l} · ${artNm(l)}.</span> ${r6t}${l===3?` ${typeof placeW==="function"&&placeW("fame3")||"Cả cung nghe danh."}`:l===5?" Tiếng tăm vang khắp kinh thành.":""}`)})}
 function lesson(k){const l=S.arts[k],cost=typeof tchFee==="function"?tchFee(k):artFee(l);if(!can(BAL.artLes.k)||artPts(S,k)>=100||S.bac<cost||S.dead||Q.length||S.mg)return;const open=()=>{render();S.mg={k,l};save();resumeMG()};/* KIT §13.9: charge on «Sẵn sàng» */
   const pay={suc:-BAL.artLes.tch,bac:-cost};/* one typed Sức cost for both paths (one-core: no second copy) */if(typeof kgDefer==="function")kgDefer({...pay,khac:BAL.artLes.k},open);else{apply(pay);spend(BAL.artLes.k);open()}}
 function resumeMG(){const m=S.mg;if(!m)return;const a=ARTS.find(x=>x.k===m.k);openMG(m.k,m.l,g=>{S.mg=null;log(`Học ${a.n}. Tiến bộ +${g}.`);addArt(m.k,g);render()})}

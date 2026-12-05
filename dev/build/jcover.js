@@ -106,7 +106,7 @@ function covStageSwap(o,w){try{if(o!==S||!S.visit||!Array.isArray(S.visit.people
 function covWho(p){return p===S?"ngươi":p&&p.rel!=null?NM(p):(p&&p.name)||"người ấy"}
 /* the attempt on a witness's life: the person really dies (consort: jmort kill → npcRetire, ledger; a servant: asOut «dead»); her: a heavy Sức blow */
 function covKill(a,id){const w=covPerson(id);if(!w)return"";const why=`bị thủ tiêu để bịt miệng`;
- if(w===S){const n=covB().wit.nang.hit;apply({suc:-n});if(S.suc<=0&&!(typeof kietSave==="function"&&kietSave())){/* d-ps-oan: «Sắp kiệt sức» first (jsign, tuantang-warn r2 Q3), like every Sức-0 death */die(`Bị ${a.name} sai người thủ tiêu`);return""}return `Người của ${a.name} ra tay hạ sát ngươi, ngươi thoát chết trong gang tấc. Sức -${n}.`}
+ if(w===S){const n=covB().wit.nang.hit;const gWh=spGot({suc:-n});if(S.suc<=0&&!(typeof kietSave==="function"&&kietSave())){/* d-ps-oan: «Sắp kiệt sức» first (jsign, tuantang-warn r2 Q3), like every Sức-0 death */die(`Bị ${a.name} sai người thủ tiêu`);return""}return `Người của ${a.name} ra tay hạ sát ngươi, ngươi thoát chết trong gang tấc. Sức ${affTxt(gWh.suc)}.`}
  if(w.rel!=null&&rivals.includes(w)){/* the jmort kill road (its IIFE keeps kill private): retire the face, the death ledger «plot», the seat */
   try{if(typeof npcRetire==="function")npcRetire(w)}catch(e){}w.alive=false;if(w.queen){w.queen=false;if(S.vacSince==null)S.vacSince=S.turn}
   /* NOTICE-FIX-W (notice-seq row 2, law 6a): the death mark + the cause AS THE WORLD SEES IT (how she was found; the killer is never named) — was no mark, no cause, no line */

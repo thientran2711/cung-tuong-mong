@@ -54,9 +54,9 @@ function dbDo(o,s,road,paid){const c=dbCost(s);const fav=road==="fav";/* D41: tw
  const fv=fav&&typeof spFav==="function"?spFav(o,s):null;if(!paid&&(fav?!fv||!fv.ok:(o.bac||0)<c))return null;if(!dbNeed(o,s).every(x=>x.ok))return null;
  if(!paid&&fav)spPayFav(o,fv);/* review ag-all-2 r2 A5: the lót tay bạc only when Nội vụ phủ approves (OD 17/11 ~17:10Z (1)); she must hold it (the gate above / tsNeedBac) */const ok=aRoll(dbOdds(o,s),o);if(ok&&!fav)ap(o,{bac:-Math.min(c,Math.max(0,o.bac||0))});const nm=s.name;const r0=srk(s);
  const others=(o.staff||[]).filter(x=>x!==s);
- if(ok){s.rk=srk(s)+1;s.mp=0;s.loyal=cl(s.loyal+BAL.dbGain,0,100);others.forEach(x=>x.loyal=cl(x.loyal-BAL.dbEnvy,0,100));
-  if(o===S)log(`Ngươi đề bạt ${nm} lên ${srkName(s)}${fav&&fv?` (${fv.how})`:""}: thiện cảm +${BAL.dbGain}; kẻ hầu khác ghen tị (thiện cảm -${BAL.dbEnvy}).`);try{if(typeof spAfter==="function")spAfter(o,s,r0)}catch(e){console.error(e)}return true}
- s.loyal=cl(s.loyal-BAL.dbFail,0,100);if(o===S)log(`Nội vụ phủ chưa duyệt việc đề bạt ${nm}: ${fav?"lời xin đã mất":"Nội vụ phủ không nhận bạc"}, ${nm} hơi thất vọng (thiện cảm -${BAL.dbFail}).`);return false}
+ if(ok){s.rk=srk(s)+1;s.mp=0;const gDb=spGot("loyal",()=>{s.loyal=cl(s.loyal+BAL.dbGain,0,100)},s);const gEn=others.map(x=>spGot("loyal",()=>{x.loyal=cl(x.loyal-BAL.dbEnvy,0,100)},x));/* D-RESULT-MEASURE-2: landed loyalty (0..100) */
+  if(o===S)log(`Ngươi đề bạt ${nm} lên ${srkName(s)}${fav&&fv?` (${fv.how})`:""}: thiện cảm ${affTxt(gDb)}${gEn.length?`; kẻ hầu khác ghen tị (thiện cảm ${rgSay(Math.min(...gEn),Math.max(...gEn))})`:""}.`);try{if(typeof spAfter==="function")spAfter(o,s,r0)}catch(e){console.error(e)}return true}
+ const gDf=spGot("loyal",()=>{s.loyal=cl(s.loyal-BAL.dbFail,0,100)},s);if(o===S)log(`Nội vụ phủ chưa duyệt việc đề bạt ${nm}: ${fav?"lời xin đã mất":"Nội vụ phủ không nhận bạc"}, ${nm} hơi thất vọng (thiện cảm ${affTxt(gDf)}).`);return false}
 (function(){if(typeof servJudgeBtns!=="function")return;const j0=servJudgeBtns;servJudgeBtns=function(s){const B=j0.apply(this,arguments);try{if(ownerOf(s)!==S)return B;
  const mx=srkMax(S,s),nx=SRK[s.role][srk(s)+1];if(!nx)return B;const c=dbCost(s);const N=dbNeed(S,s);const t2=whyTime(BAL.btn.dbsv.k);
  const un=N.filter(x=>!x.ok).map(x=>x.t);const fv=typeof spFav==="function"?spFav(S,s):null;const why=t2||(un.length?un[0]:"")||(S.bac<c&&!(fv&&fv.ok)?`thiếu bạc (cần ${c})${fv?` hoặc ${fv.lbl} ${fv.n}`:""}`:"");
@@ -220,11 +220,12 @@ function aaThieuLe0(p){try{if(!p||p.out)return false;if(p.rankSet!=null&&p.rankS
  return p.rankSet!=null||(p.inv||[]).some(e=>!e.h&&IT[e.k]&&itm(e.k).sl)}catch(e){return false}}
 function aaHostStrict(host){try{if(host==="th"){const t=traitsOf({kind:"th"});return t.includes("Kín đáo")||t.includes("Kiêu ngạo")}if(host&&host.queen)return traitsOf(host).some(t=>t==="Kiêu ngạo"||t==="Nóng nảy")}catch(e){}return false}
 function aaThieuLeFx(host){const B=BAL.thieuLe,m=aaHostStrict(host)?B.strict:1;return{danh:B.danh,duc:B.duc,aff:Math.round(B.aff*m)}}
-function aaThieuLeTxt(host,f0){const f=f0||aaThieuLeFx(host);const who=host==="th"?"Thái hậu":host==="emp"?"Hoàng thượng":host&&host.queen?"Hoàng hậu":"chủ nhà";
- return `thiếu lễ (y phục dưới phẩm): Danh ${f.danh}, Đức ${f.duc}, ${host==="emp"?`Sủng ${f.aff>0?"+":""}${Math.round(f.aff/3)||-1}`:`${who} thiện cảm ${affSg(host,S,f.aff)}`}`}
-function aaThieuLeApply(host,f0){if(!f0&&!aaThieuLe(S))return;const f=f0||aaThieuLeFx(host);apply({danh:f.danh,duc:f.duc});
- if(host==="th")apply({th:f.aff});else if(host==="emp")apply({sung:Math.round(f.aff/3)||-1});else if(host&&host!==S)affAdd(host,S,f.aff);
- log(`<span class="r">Thiếu lễ: y phục của ngươi dưới phẩm ${(meRankN()||"")}. ${aaThieuLeTxt(host).replace(/^thiếu lễ \(y phục dưới phẩm\): /,"")}.</span>`)}
+function aaThieuLeTxt(host,f0,g){const f=f0||aaThieuLeFx(host);const who=host==="th"?"Thái hậu":host==="emp"?"Hoàng thượng":host&&host.queen?"Hoàng hậu":"chủ nhà";/* D-RESULT-MEASURE r4: g = the landed change (aaThieuLeApply), printed after the tap; no g = the card face */
+ if(g)return `thiếu lễ (y phục dưới phẩm): Danh ${affTxt(g.danh)}, Đức ${affTxt(g.duc)}${g.aff!=null?`, ${host==="emp"?"Sủng":`${who} thiện cảm`} ${affTxt(g.aff)}`:""}`;
+ return `thiếu lễ (y phục dưới phẩm): Danh ${balSg(f.danh)}, Đức ${balSg(f.duc)}, ${host==="emp"?`Sủng ${balSg(Math.round(f.aff/3)||-1)}`:`${who} thiện cảm ${affSg(host,S,f.aff)}`}`}
+function aaThieuLeApply(host,f0){if(!f0&&!aaThieuLe(S))return;const f=f0||aaThieuLeFx(host);const g=spGot({danh:f.danh,duc:f.duc});/* D-RESULT-MEASURE r4: landed */
+ if(host==="th")g.aff=spGot({th:f.aff}).th;else if(host==="emp")g.aff=spGot({sung:Math.round(f.aff/3)||-1}).sung;else if(host&&host!==S)g.aff=affGot(host,S,()=>affAdd(host,S,f.aff));
+ log(`<span class="r">Thiếu lễ: y phục của ngươi dưới phẩm ${(meRankN()||"")}. ${aaThieuLeTxt(host,f,g).replace(/^thiếu lễ \(y phục dưới phẩm\): /,"")}.</span>`);return g}
 (function(){const t0=talkOpts;talkOpts=function(p){const A=t0.apply(this,arguments);try{if(!p)return A;const host=p.kind==="th"?"th":p.kind==="emp"?"emp":p.kind==="hh"?p.ref:null;if(!host)return A;const LA=leAttire(S,"thỉnh an",host);if(!LA.delta.danh&&!LA.delta.duc&&!LA.delta.aff)return A;
  return A.map(a=>{if(!a||(p.kind!=="emp"&&!/^Thỉnh an/.test(a.n)))return a;const w0=a.why,go0=a.go,run0=a.run;const FX=aaThieuLeFx(host);const add=aaThieuLeTxt(host,FX);
   const o=Object.assign({},a,{risk:[a.risk,add].filter(Boolean).join(" · "),why:()=>{const F=w0?w0():[];F.push([aaThieuLeWhy(host),0]);return F}});
@@ -263,13 +264,16 @@ aaThieuLeFx=function(host){const r=leAttire(S,"",host);return r.delta};
 function aaThieuLe(p){return aaThieuLe0(p)}
 
 /* the card / log words follow leAttire's verdict (thiếu lễ, or a frugal host pleased, or a frugal host frowning at luxury) */
-aaThieuLeTxt=function(host,f0){const L=leAttire(S,"",host),f=f0||L.delta;const who=host==="th"?"Thái hậu":host==="emp"?"Hoàng thượng":host&&host.queen?"Hoàng hậu":"chủ nhà";
+aaThieuLeTxt=function(host,f0,g){const L=leAttire(S,"",host),f=f0||L.delta;const who=host==="th"?"Thái hậu":host==="emp"?"Hoàng thượng":host&&host.queen?"Hoàng hậu":"chủ nhà";
  const head=f.aff>0?`giản dị hợp ý ${who}`:L.state==="plain"?`thiếu lễ (${L.why[0]||"y phục dưới phẩm"})`:`${L.why[0]||"y phục"}, ${who} không vừa mắt`;
- const parts=[f.danh?`Danh ${f.danh>0?"+":""}${f.danh}`:"",f.duc?`Đức ${f.duc>0?"+":""}${f.duc}`:"",f.aff?(host==="emp"?`Sủng ${f.aff>0?"+1":Math.round(f.aff/3)||-1}`:`${who} thiện cảm ${affSg(host,S,f.aff)}`):""].filter(Boolean);
+ const parts=aaThieuLeParts(host,f,g,who);
  return `${head}: ${parts.join(", ")}`};
-aaThieuLeApply=function(host,f0){const L=leAttire(S,"",host),f=f0||L.delta;if(!f.danh&&!f.duc&&!f.aff)return;apply({danh:f.danh,duc:f.duc});
- if(host==="th")apply({th:f.aff});else if(host==="emp")apply({sung:f.aff>0?1:(Math.round(f.aff/3)||-1)});else if(host&&host!==S)affAdd(host,S,f.aff);
- const t=aaThieuLeTxt(host,f);log(`${f.aff>0?"":'<span class="r">'}${t[0].toUpperCase()+t.slice(1)}.${f.aff>0?"":"</span>"}`)};
+/* D-RESULT-MEASURE r4 (RV-D-49 pre-check): the ONE piece builder of the thiếu lễ line (jaudit + jtoil): g = the landed change after the tap (aaThieuLeApply), else the card face */
+function aaThieuLeParts(host,f,g,who){if(g)return [f.danh?`Danh ${affTxt(g.danh)}`:"",f.duc?`Đức ${affTxt(g.duc)}`:"",f.aff&&g.aff!=null?`${host==="emp"?"Sủng":`${who} thiện cảm`} ${affTxt(g.aff)}`:""].filter(Boolean);
+ return [f.danh?`Danh ${balSg(f.danh)}`:"",f.duc?`Đức ${balSg(f.duc)}`:"",f.aff?(host==="emp"?`Sủng ${balSg(f.aff>0?1:Math.round(f.aff/3)||-1)}`:`${who} thiện cảm ${affSg(host,S,f.aff)}`):""].filter(Boolean)}
+aaThieuLeApply=function(host,f0){const L=leAttire(S,"",host),f=f0||L.delta;if(!f.danh&&!f.duc&&!f.aff)return;const g=spGot({danh:f.danh,duc:f.duc});/* D-RESULT-MEASURE r4: the landed change (same apply calls) */
+ if(host==="th")g.aff=spGot({th:f.aff}).th;else if(host==="emp")g.aff=spGot({sung:f.aff>0?1:(Math.round(f.aff/3)||-1)}).sung;else if(host&&host!==S)g.aff=affGot(host,S,()=>affAdd(host,S,f.aff));
+ const t=aaThieuLeTxt(host,f,g);log(`${f.aff>0?"":'<span class="r">'}${t[0].toUpperCase()+t.slice(1)}.${f.aff>0?"":"</span>"}`);return g};
 
 /* 18. ONE odds pipeline (coordinator 11/15): the six acts that skipped odA now go through it, so Sức < 30, Quẻ tuần and the
    sent-servant penalty apply to the roll, and the card (ACT.o + sentPenNow) shows the same number.

@@ -52,7 +52,7 @@ function ssSewTxt(k){try{const g=typeof wdFabOf==="function"?wdFabOf(k):null;con
 /* 4. ban cho kẻ hầu: the allotment lines only */
 function ssBanOk(k){const f=ssFam(k);return !!f&&k!=="tramoc"&&k!=="vaitho"}
 function ssBan(p,ix){const e=p.inv&&p.inv[ix];if(!e||e.h||e.w||!ssBanOk(e.k))return"";const m=p===S?S.maid:p.maid;if(!m)return"";
- p.inv.splice(ix,1);m.inv=m.inv||[];m.inv.push(Object.assign({},e,{from:"ban",giver:p.name||""}));ap(p,{maid:BAL.stip.ban.maid});
- return `${p===S?"Ngươi":p.name} ban ${itm(e.k).n} cho ${m.name}. Thiện cảm của cung nữ ${balSg(BAL.stip.ban.maid)}. `}
+ p.inv.splice(ix,1);m.inv=m.inv||[];m.inv.push(Object.assign({},e,{from:"ban",giver:p.name||""}));const gL=spGot("loyal",()=>ap(p,{maid:BAL.stip.ban.maid}),m);/* D-RESULT-MEASURE-2: ap as before, the maid's landed loyalty */
+ return `${p===S?"Ngươi":p.name} ban ${itm(e.k).n} cho ${m.name}. Thiện cảm của cung nữ ${affTxt(gL)}. `}
 (function(){if(typeof itemAct!=="function")return;const i0=itemAct;itemAct=function(a,ix){if(a==="ban"){if(S.dead||Q.length)return;const r=ssBan(S,ix);if(r){log(r);render()}return}return i0.apply(this,arguments)}})();
 window.ssBan=ssBan;window.ssFam=ssFam;

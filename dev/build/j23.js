@@ -9,7 +9,7 @@ const ARTMS={
  y:["Sắc {n:art.stUp}","Nhận ra độc, xạ hương trong đồ","Bệnh tật nhẹ hơn; Sức hồi tốt hơn","Tự bào chế thuốc an thai, chữa bệnh cho con","Danh {n:art.danh.5}; các con ít bệnh"]};
 for(const k in ARTMS)sgRuleArr(ARTMS[k]);/* r2 sg-card: Sủng tokens read from BAL when shown (typed-stat-bal: every stat amount too; j85 replaces these lines by ARTFX at load) */
 /* grade bonuses beyond the base +2 (applied once when the grade is reached) */
-(function(){const a0=addArt;addArt=function(k,g){const l0=S.arts[k];a0.apply(this,arguments);for(let l=l0+1;l<=S.arts[k];l++){const b=k==="theu"?null:BAL.artB[k];/* BAL.artB (jbal2); Thêu: j85 addArt applies it */if(b&&b[l]){apply(b[l]);log(`${ARTS.find(a=>a.k===k).n} bậc ${l}: ${fmt(b[l])}.`)}}}})();
+(function(){const a0=addArt;addArt=function(k,g){const l0=S.arts[k];a0.apply(this,arguments);for(let l=l0+1;l<=S.arts[k];l++){const b=k==="theu"?null:BAL.artB[k];/* BAL.artB (jbal2); Thêu: j85 addArt applies it */if(b&&b[l]){const g=spGot(b[l]);log(`${ARTS.find(a=>a.k===k).n} bậc ${l}: ${spGotSay(g)}.`)}}}})();
 function artMonth(){if(!S||S.out)return;if(S.arts.cam>=1)S.suc=cl(S.suc+BAL.eff.j23.camSucMonth,0,sucCap(S));if(S.arts.cam>=4)S.kids.filter(k=>k.alive).forEach(k=>k.tal=cl(k.tal+BAL.eff.j23.talArtMonth,0,100))}
 (function(){const m0=monthTick;monthTick=function(){const ev=m0.apply(this,arguments);try{if(!S.dead)artMonth()}catch(e){}return ev}})();
 /* three roads */

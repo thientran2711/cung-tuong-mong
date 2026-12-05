@@ -30,7 +30,7 @@ function dcAsk(k,o){try{S.coopAsk=Array.isArray(S.coopAsk)?S.coopAsk:[];const a=
  a.w=(COOP.state&&COOP.state.week)||0;S.coopAsk.push(a);/* sent at once too, so a host that has not ended this week applies it this week (jcoopask live relay) */
  setTimeout(()=>{try{if(COOP.state.status==="open")COOP.send({t:"act",k:"ctm-ask",mode:"ask",id:"ask:"+a.id,L:[JSON.parse(JSON.stringify(a))]})}catch(e){}},0)}catch(e){console.error("dcAsk",e)}}
 /* a thiện cảm change as the kit words it (jaudit pvQuy, KIT_REL) */
-function dcRelW(v,n){try{if(typeof pvQuy==="function")return pvQuy(v,n)}catch(e){}return `thiện cảm ${n>0?"+":""}${n}`}
+function dcRelW(v,n){try{if(typeof pvQuy==="function")return pvQuy(v,n)}catch(e){}return `thiện cảm ${balSg(n)}`}
 /* the tuần clock of a loan («qua tuần sau trả»): S.turn counts MONTHS (j3 monthTick), S.tuan the tuần in it (0..2); before r4 the due
    date was S.turn, so a loan stayed out a whole month. r3 review: LINEAR (= j8 wk(), 3 tuần a month) so a count of tuần can be added.
    S.turn is each seat's OWN life clock (co-op never syncs it): a loan handed to the other seat carries the room week (cw) and the receiver

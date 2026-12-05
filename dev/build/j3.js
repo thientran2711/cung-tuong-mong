@@ -149,7 +149,7 @@ function chooseM(i){const m=Q[0];if(!m||!m.opts)return;const c=m.opts[i];if(!c){
   if(c.nav){window.__kNav=(window.__kNav||0)+1;try{if(c.go)c.go()}catch(e){console.error("nav option",e)}setTimeout(()=>{window.__kNav=Math.max(0,(window.__kNav||1)-1)},0);showModal();render();return}
   const b0=snapReal(),s0=S.logSeq||0;
   /* ODDS CAP: a formerly-sure CHANCE option (cap = its khắc) rolls at the cap; a failure is the one soft failure (j63 oddsSoft), its go never runs */
-  if(c.cap!=null&&!roll(BAL.odds.hi)){if(c.cap&&can(c.cap))spend(c.cap);oddsSoft("",c.fx)}else{apply(c.fx||{});if(c.go)c.go()}try{logChoice(m,c,b0,s0)}catch(e){console.error(e)}showModal();if(Q.length&&!S.dead&&window.renderSoon)renderSoon();else render()}/* a card follows (result, next event): the board under it at the end of this task (jrbatch renderSoon) */
+  if(c.cap!=null&&!roll(BAL.odds.hi)){if(c.cap&&can(c.cap))spend(c.cap);oddsSoft("",c.fx)}else{SP_FXGOT={fx:c.fx,got:spGot(c.fx||{})};/* D-RESULT-MEASURE-2: apply(c.fx) as before, its landed change kept for go() (jstatpace) */if(c.go)c.go()}try{logChoice(m,c,b0,s0)}catch(e){console.error(e)}showModal();if(Q.length&&!S.dead&&window.renderSoon)renderSoon();else render()}/* a card follows (result, next event): the board under it at the end of this task (jrbatch renderSoon) */
 /* flight-choose-guard (arm B co-op H77P host «Cannot read properties of undefined (reading 'off')»): a pick whose index is not on the
    card in front (a stale / relayed / scripted index, a findIndex −1) is refused, the card stays; logged with its caller for the robots. */
 function chooseBad(i,m){try{(window.__badPick=window.__badPick||[]).push({i,t:m&&m.t||"",pid:m&&m.pid||"",n:m&&m.opts?m.opts.length:0,st:String(new Error().stack||"").split("\n").slice(2,7).join(" < ")});console.warn("chooseM: no option",i,"on",m&&(m.pid||m.t))}catch(e){}}
@@ -167,7 +167,7 @@ function logChoice(m,c,b0,s0){const n=Math.max(0,Math.min((S.logSeq||0)-s0,S.log
 function heirMonth(){if(S.heir&&S.heir.k.alive)return"";S.heir=null;
   const c=allKids().filter(([k])=>k.alive&&k.sex==="m"&&k.age>=6);if(!c.length||!roll(BAL.odb.j3.rlHeirMonth))return"";
   const w=c.map(([k,v])=>5+momRank(v)*10+k.tal/2+k.fond/2+(v?0:Math.max(0,S.th)/2));let r=Math.random()*w.reduce((a,b)=>a+b),i=0;while(r>w[i]&&i<w.length-1){r-=w[i];i++}
-  const [k,v]=c[i];setHeir(k,v);fx("gold");return v?`Hoàng thượng lập ${k.name}, con của ${v.name}, làm Thái tử. `:`<b class="g">Hoàng thượng lập ${k.name}, con của ngươi, làm Thái tử.</b> Danh ${balSg(BAL.kid.heirDanh)}. `}
+  const [k,v]=c[i];const gHd=spGot("danh",()=>setHeir(k,v));fx("gold");return v?`Hoàng thượng lập ${k.name}, con của ${v.name}, làm Thái tử. `:`<b class="g">Hoàng thượng lập ${k.name}, con của ngươi, làm Thái tử.</b> Danh ${affTxt(gHd)}. `}
 
 /* promotion */
 /* Emperor mood, festivals, dilemmas */
@@ -232,7 +232,7 @@ function monthTick(){let ev="";
   const wasQ=S.rank>=7;ev+=promote();if(!wasQ&&S.rank>=7)S.justCrowned=1;
   S.month++;S.tuan=0;
   if(S.month>12){S.month=1;S.year++;S.age++;S.emp.age++;if(typeof ageYear==="function")ageYear();allKids().forEach(([k])=>{if(k.alive)k.age++});
-    if(S.heir&&!S.heir.v&&S.heir.k.alive){apply({danh:BAL.eff.j3.danhMonthTick});ev+=`Ngươi là mẹ Thái tử, danh vọng thêm cao. Danh ${balSg(BAL.eff.j3.danhMonthTick)}. `}
+    if(S.heir&&!S.heir.v&&S.heir.k.alive){const gRm1=spGot({danh:BAL.eff.j3.danhMonthTick});ev+=`Ngươi là mẹ Thái tử, danh vọng thêm cao. Danh ${affTxt(gRm1.danh)}. `}
     if(S.age>BAL.age.sacFrom){S.sac=Math.max(BAL.age.sacMin,S.sac-BAL.age.sacLoss);ev+=`Năm mới, ngươi ${S.age} tuổi; nhan sắc phai dần (Sắc ${S.sac}). `}}
   /* owner OD 26/11 ~21:30Z «Đời tôi chỉ kết thúc khi hoàng thượng đưa ra quyết định, hoặc đời ổng kết thế nào hoặc tôi quyết định thôi» + ~21:40Z «Giữ bệnh, độc, ám sát»: the age-40 «Tuổi xuân qua đi» end is removed (no age-based end for her; old saves: no forced end). Illness / poison / assassination stay. */
   if(typeof mortEmpDue==="function"?mortEmpDue():S.year>12&&roll((S.year-12)*1.5+Math.max(0,S.emp.age-50)*.5)){/* NOTICE-FIX-W row 9: the death as a sequence (jnotefix empDieSeq: tin dữ → quốc tang → her fate); false = the old one-step road */if(typeof empDieSeq==='function'&&empDieSeq(ev))return "";emperorDies(ev);return ev}

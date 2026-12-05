@@ -244,10 +244,10 @@ if(typeof leAttire==="function"){const la0=leAttire;
   try{const t=toilFx(p,host,toilFOf(host),r.state);if(t){r.delta={danh:(r.delta.danh||0)+t.danh,duc:(r.delta.duc||0)+t.duc,aff:(r.delta.aff||0)+t.aff};r.toil=t;r.why=r.why.concat(t.why.map(w=>w[0]))}}catch(e){console.error("toil leAttire",e)}
   return r};window.leAttire=leAttire;
  /* card + log words: base reason (thiếu lễ…) and the look, then the real numbers */
- const tx0=aaThieuLeTxt;aaThieuLeTxt=function(host,f0){const L=leAttire(S,"",host);if(!L.toil)return tx0.apply(this,arguments);const f=f0||L.delta;const who=toilWho(host);
+ const tx0=aaThieuLeTxt;aaThieuLeTxt=function(host,f0,g){const L=leAttire(S,"",host);if(!L.toil)return tx0.apply(this,arguments);const f=f0||L.delta;const who=toilWho(host);
   const head=[];const base=L.why.filter(w=>!L.toil.why.some(x=>x[0]===w));if(L.state==="plain")head.push(`thiếu lễ (${base[0]||"y phục dưới phẩm"})`);else if(base.length)head.push(base[0]);
   head.push(...L.toil.why.map(w=>w[0]));const hk=TOIL_HK[L.toil.hk];
-  const parts=[f.danh?`Danh ${f.danh>0?"+":""}${f.danh}`:"",f.duc?`Đức ${f.duc>0?"+":""}${f.duc}`:"",f.aff?(host==="emp"?`Sủng ${f.aff>0?"+1":Math.round(f.aff/3)||-1}`:`${who} thiện cảm ${affSg(host,S,f.aff)}`):""].filter(Boolean);
+  const parts=aaThieuLeParts(host,f,g,who);/* D-RESULT-MEASURE r4: the one jaudit builder (g = landed after the tap) */
   return `${head.join(", ")}${hk?` (${who} ${hk})`:""}: ${parts.join(", ")}`};
  const ap0=aaThieuLeApply;aaThieuLeApply=function(host,f0){const r=ap0.apply(this,arguments);try{toilMark(host)}catch(e){}return r}}
 
@@ -257,7 +257,7 @@ if(typeof leAttire==="function"){const la0=leAttire;
   if(p.kind==="th"||p.kind==="hh"||p.kind==="emp"){const host=p.kind==="th"?"th":p.kind==="emp"?"emp":p.ref;const L=leAttire(S,"",host);
    return A.map(a=>{if(!a||!L.toil||typeof a.why!=="function"||(p.kind!=="emp"&&!/^Thỉnh an/.test(a.n)))return a;const w0=a.why;
     const o=Object.assign({},a,{why:()=>{const F=w0().filter(x=>!/^(Y phục dưới phẩm: thiếu lễ|Y phục giản dị hợp ý)/.test(x[0]));const hk=TOIL_HK[L.toil.hk];
-     L.toil.why.forEach(([t,n])=>F.push([`${t[0].toUpperCase()+t.slice(1)}: ${toilWho(host)}${hk?" "+hk:""} ${n>0?"ưng ý":"phật ý"} (thiện cảm ${n>0?"+":""}${n}; không đổi cơ may)`,0]));return F}});
+     L.toil.why.forEach(([t,n])=>F.push([`${t[0].toUpperCase()+t.slice(1)}: ${toilWho(host)}${hk?" "+hk:""} ${n>0?"ưng ý":"phật ý"} (thiện cảm ${balSg(n)}; không đổi cơ may)`,0]));return F}});
     /* everyone at Thỉnh an Hoàng hậu sees her: a showy dress / a perfect face makes the jealous ones jealous */
     if(p.kind==="hh"){const g=toilCrowd(false);if(g.n){o.risk=[o.risk,`phi tần thấy ta ${g.why}: ghen +${g.n}`].filter(Boolean).join(" · ");const r0=o.run,g0=o.go;
      if(r0)o.run=function(){toilCrowd(true);return r0.apply(this,arguments)};else o.go=function(){toilCrowd(true);return g0?g0.apply(this,arguments):undefined}}}
@@ -720,6 +720,8 @@ function toilReact(r){if(r&&r.k==="rival-tease"&&r.host&&typeof r.host==="object
 function toilBackW(host,n){if(!n)return"";const sg=n>0?"+":"−";let a=Math.abs(n);/* a rise shows what it REALLY adds now (stat-pace spSee, as j1 fmt) */
  try{if(typeof spSee==="function"&&host!=="emp")a=Math.abs(+spSee(host==="th"?"th":"rel",n,host==="th"?null:host))||a}catch(e){}if(host==="th")return `Thái hậu: thiện cảm ${sg}${a}`;
  if(host==="emp")return `Sủng ${sg}${BAL.eff.jtoil.empSung}`;return `${host&&typeof host==="object"?host.n:"nàng ta"}: thiện cảm ${sg}${a}`}
+/* D-RESULT-MEASURE r4: toilBack for her, returning the landed change (Thái hậu → th, Hoàng thượng → Sủng, a host → her liking) */
+function toilBackGot(host,n){if(!n)return 0;if(host==="th")return spGot("th",()=>toilBack(host,n));if(host==="emp")return spGot("sung",()=>toilBack(host,n));if(host&&typeof host==="object"&&host!==S)return affGot(host,S,()=>toilBack(host,n));toilBack(host,n);return 0}
 function toilBack(host,n,p){if(!n)return;if(p&&p!==S){if(host==="th")spAdd(p,"th",n);else if(host==="emp")ap(p,{sung:n>0?BAL.eff.jtoil.empSung:-BAL.eff.jtoil.empSung});else if(host&&host!==p)affAdd(host,p,n);return}
  if(host==="th")apply({th:n});else if(host==="emp")apply({sung:n>0?BAL.eff.jtoil.empSung:-BAL.eff.jtoil.empSung});else if(host&&host!==S)affAdd(host,S,n)}
 /* the answer to a reaction to one's look (Xin lỗi / Cười trừ / Đáp lại / Đáp trả gay gắt): ONE function for her (the dialog below) and for an NPC (jagtoil, G11).
@@ -762,7 +764,7 @@ const toilPopCard=rcpReg("toilPop",(r,more)=>{if(!r||!S)return null;r=Object.ass
 (function(){const ap1=aaThieuLeApply;aaThieuLeApply=function(host,f0){const L=leAttire(S,"",host);const s0=S.logSeq||0;const r=ap1.apply(this,arguments);try{const t=L.toil;const f=f0||L.delta;const n=f.aff||0;
   if(t&&n){const k=host==="th"?(n>0?"th-praise":"th-scold"):host==="emp"?(n>0?"emp-like":"emp-dislike"):host&&host.queen?(n>0?"hh-praise":"hh-scold"):null;
    if(k){const who=host==="th"?pTH():host==="emp"?pEmp():pv(host);const nm=host==="emp"?"Sủng":`${toilWho(host)} thiện cảm`;
-    toilReact({k,who,host,n,s0,name:toilWho(host),line:`${t.why.map(w=>w[0]).join(", ")}: ${host==="emp"?`Sủng ${balSg(n>0?BAL.eff.jtoil.empSung:-BAL.eff.jtoil.empSung)}`:`${nm} ${n>0?"+":""}${n}`}${f.danh?`, Danh ${f.danh}`:""}`,ctx:{mk:t.mk,dress:t.dress}})}}}catch(e){console.error(e)}return r}})();
+    toilReact({k,who,host,n,s0,name:toilWho(host),line:`${t.why.map(w=>w[0]).join(", ")}: ${nm} ${affTxt(r&&r.aff!=null?r.aff:0)}${f.danh?`, Danh ${affTxt(r?r.danh:0)}`:""}`/* D-RESULT-MEASURE r4: r = the landed change aaThieuLeApply returns */,ctx:{mk:t.mk,dress:t.dress}})}}}catch(e){console.error(e)}return r}})();
 (function(){const r0=toilRival;toilRival=function(v,doIt){const s0=S&&S.logSeq||0;const e=r0.apply(this,arguments);try{if(doIt&&e){const L=toilLook();const k=(L.dv==="diem"||L.mk==="vung")&&!e.aff&&!e.g?"rival-tease":e.g?"rival-jealous":e.aff>0?"rival-praise":"rival-jealous";
   toilReact({k,who:pv(v),host:v,v,s0,n:e.g?-e.g:(e.aff||-BAL.toil.teaseN),name:v.name,line:e.txt,ctx:{mk:L.mk,dress:L.dv}})}}catch(x){}return e}})();
 (function(){const c0=toilCrowd;toilCrowd=function(doIt){const s0=S&&S.logSeq||0;const R0=doIt?liveRivals(false).filter(v=>!v.queen&&!v.out).map(v=>[v,v.ghen||0]):[];const e=c0.apply(this,arguments);try{if(doIt&&e&&e.n){
