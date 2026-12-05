@@ -1457,3 +1457,4 @@ FOREMAN E2 ROOT session_01DgYSWptm5EG6wn6Kc15aZK → ROLLED to ROOT child 1 sess
 - (05/12 08:42Z) CLAIM E2: RV-E2-87 session_01DgYSWqCvU4vFS3o8ZMjhsj (opus, FOREMAN E2 c1) | review/e2-coop-t15 1683d61e + review/e2-coop-t16 7783314a + review/e2-coop-t14 (when RV READY) | RUNNING | independent co-op review.
 FOREMAN E2 ROOT child 1 session_01DgYSWogystmrJAJ47w21r2 → ROLLED to ROOT child 2 session_01DgYSWnTHLb9wwoGds6DJUh | 05/12 09:25Z
 - (05/12 09:24Z) FOREMAN E2 = ROOT child 2 session_01DgYSWnTHLb9wwoGds6DJUh | E2 lane (co-op T14–T16, W8, N14h, T17 kit) | RUNNING | took over from child 1.
+- (05/12 10:09Z) CLAIM E2: LE-6 session_01DgYSWpuRmDQhyNfysw22uB (opus, FOREMAN E2 c2) | review/le6-kit-tb-relay | RUNNING | land K-TB-FIT-RELAY T17 alone. RV-E2-89 DONE (PASS ec24e0e3), archived.
