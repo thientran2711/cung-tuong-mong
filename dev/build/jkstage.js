@@ -140,7 +140,7 @@ function kstgPlace(dl){try{if(!dl||!dl.classList.contains("kstage"))return;const
  /* MAIN 219 LOOK 07:55Z (a)[3] (law 10): the centred plaque never runs under the seal — its widest = the stage width minus the seal's band on BOTH sides (it stays centred) */
  if(hd){const sw=sl&&sl.getClientRects().length?sl.offsetWidth:0;hd.style.setProperty("max-width",Math.max(160,W-2*(K.pad+sw+K.sealGap))+"px","important")}
  const T0=(hd&&hd.getClientRects().length?hd.offsetTop+hd.offsetHeight:K.pad)+6;
- const tk=kstgTalkOn(dl,g),hH=tk&&dl.classList.contains("kspick")?0:(/* §95.6: a talk keeps the hand's room (its cards deal under the log) */g.offsetHeight||parseFloat(getComputedStyle(g).getPropertyValue("--khH"))||0),handTop=H-4-hH;
+ const tk=kstgTalkOn(dl,g),hH=tk&&(ip||dl.classList.contains("kspick"))?0:(/* §95.6: a talk keeps the hand's room (its cards deal under the log) */g.offsetHeight||parseFloat(getComputedStyle(g).getPropertyValue("--khH"))||0),handTop=H-4-hH;
  const figBot=Math.min(H-4,handTop+Math.round(hH*K.feetIn));let fh=Math.max(120,Math.round((figBot-T0)*K.fig[ip])),fy=figBot-fh;
  const sp=mb.querySelector(":scope>.kstg-sp"),me=mb.querySelector(":scope>.kstg-me");let faceBot=T0,midL=K.pad,midR=W-K.pad;
  const two=tk&&!dl.classList.contains("kspick")&&typeof kitTalk!=="undefined"&&kitTalk.half;/* r11 TWO-BOX OLD LAYOUT: in a talk she (the right person) stands HALF BODY at the bottom-right (kitTalk.half; the stage clips the legs) */

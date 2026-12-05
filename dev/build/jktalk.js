@@ -24,7 +24,7 @@
 Object.assign(BAL.tbl,{KIT_TALK:{bw:[.94,.86]/* box width share of the room [one page, two pages] */,gap:10,minH:64/* the least a dimmed box keeps when the speaker needs the room (its label + a line) */,pad:10,midMin:340/* iPad: the boxes go BETWEEN the figures when that gap is this wide */,faceK:.24/* face = the top share of a painted figure the boxes keep clear of (one page) */,holdMax:180000/* a held scene never outlives 3 min without its card */,dim:.68/* opacity of the box of the one NOT speaking (still readable) */,fade:200,
  /* r11 TWO-BOX OLD LAYOUT (owner OD 02/12 ~13:10Z + OD:L2289): the RIGHT person = HALF BODY at the bottom-right — her picture is k × the full-figure height and only
     the top `show` share of it stands above the layer bottom (the layer clips the legs); [one page, two pages] */
- half:{k:[1.18],show:[.56]}/* Fold only: iPad keeps both people FULL BODY */,hFade:56/* OD 2977: px of soft fade just above the dealt hand — her half body ends there, a card never lies over her chest */,maxW:[9999,760]/* box L widest [one page, two pages] (iPad: a short line never runs the whole stage) */}});
+ half:{show:.72}/* Fold only: the right person is the SAME-SCALE figure cropped at the layer bottom — this share of her stands above it (KIT_SIZE guard: two people in one frame = one scale); iPad keeps both people FULL BODY */,hFade:56/* OD 2977: px of soft fade just above the dealt hand — her half body ends there, a card never lies over her chest */,maxW:[9999,760]/* box L widest [one page, two pages] (iPad: a short line never runs the whole stage) */}});
 const KIT_TALK=BAL.tbl.KIT_TALK;
 function ktalkIp(){try{return kitView().pages===2?1:0}catch(e){return document.documentElement.classList.contains("kv2")?1:0}}
 function ktalkStill(){try{return typeof kitHandStill==="function"?kitHandStill():(typeof kscnCalm==="function"&&kscnCalm())}catch(e){return false}}
@@ -124,7 +124,7 @@ kitTalk.two=function(c){const p=KIT_TALK.pad,g=KIT_TALK.gap,ip=ktalkIp(),x=Math.
  lw=ip?Math.min(rw,KIT_TALK.maxW[1]):Math.max(160,Math.min(KIT_TALK.maxW[0],Math.round(c.W-p-x)));
  return{x,y:Math.round(c.y0),w:lw,h:Math.max(KIT_TALK.minH*2,Math.round(c.y1-c.y0)),two:{lx:x,lw,lBot:Math.round((!ip&&c.rt!=null?c.rt:c.y1)-g),rx:x,rw:Math.min(rw,lw)}}};
 /* the half-body place of the RIGHT figure (r11): fh = the full-figure height → {fh, top} of her picture in a layer of height H */
-kitTalk.half=function(fh,H){const ip=ktalkIp(),K=KIT_TALK.half;if(ip)return{fh,top:Math.round(H-fh)};/* iPad: FULL BODY (OD 03/12 ~03:05Z) */const h=Math.round(fh*K.k[0]);return{fh:h,top:Math.round(H-h*K.show[0])}};
+kitTalk.half=function(fh,H){const ip=ktalkIp(),K=KIT_TALK.half;if(ip)return{fh,top:Math.round(H-fh)};/* iPad: FULL BODY (OD 03/12 ~03:05Z) */return{fh,top:Math.round(H-fh*K.show)}/* Fold: the same scale, only the top `show` share stands above the layer bottom */};
 /* OD 2977 (sếp re-LOOK r11, Fold: the dealt hand lay over the RIGHT person's chest): while the Bàn bài hand is dealt her half body fades out just ABOVE the cards
    (KIT_TALK.hFade px) — kitTalk.handFade(el, y) with y = the hand's top in the figure's own box (px from the figure's top); y == null clears it; the fade shows only while the hand is dealt (.ktalk-ask on the stage / .kscn-held on the scene). ONE call for every host
    (the §102 stage talk kstgPlace, the held scene kitTalk.hold). */
