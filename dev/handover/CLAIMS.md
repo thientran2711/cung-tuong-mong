@@ -1471,3 +1471,4 @@ FOREMAN E2 ROOT child 2 session_01DgYSWnTHLb9wwoGds6DJUh → ROLLED to ROOT chil
 FOREMAN E2 ROOT child 3 session_01DgYSWknG2uoSazPAomDQ6P | E2 lane (8 seats) | RUNNING | 05/12 19:08Z
 - (05/12 20:45Z) CLAIM E2: RV-E2-92 session_01DgYSWnyggvP3X3tryLK82i (sonnet, FOREMAN E2 c3) | review/e2-kit-card-r12 3377e6a9 | RUNNING | independent re-review of card r12 round 2 (OD:2976).
 FOREMAN E2 ROOT child 3 session_01DgYSWknG2uoSazPAomDQ6P → ROLLED to ROOT child 4 session_01DgYSWkUWwvR6AFVqNqvBSS | 05/12 21:40Z
+FOREMAN E2 ROOT child 4 session_01DgYSWkUWwvR6AFVqNqvBSS | E2 lane (8 seats) | RUNNING | 05/12 21:50Z
