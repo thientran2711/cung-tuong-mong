@@ -80,3 +80,6 @@ Tên thẻ bài nay luôn đứng trên vạch kẻ dưới tên, dòng cuối k
 Thanh trên cùng nay đi theo đúng buổi và số khắc của ba ngày tuyển tú, không còn đứng mãi ở Buổi sáng; cung nữ mới vào chưa qua tuyển chọn thì chưa ghi là người hầu của ai; số kiếp ghi trong sổ nên hai máy nối sổ mây cùng đọc một kiếp.
 
 Cung nữ chưa được chia về cung nào thì chưa hiện nút «Về phòng» nữa, không còn nút bấm mà chẳng đi đâu.
+Ngự hoa viên nay có bản đồ riêng từng khu: thấy ai đang ở đâu, làm gì, chạm vào khu để đến gặp họ.
+Thẻ việc ở các cửa (Dò la, Hãm hại, Chứng cứ…): giá phải trả hiện đúng ở dòng Tốn (Đức, Bạc, Chứng cứ, Ân tình, món đồ), không còn hiện nhầm thành «Được»; hỏng thì mất gì, hay vẫn được gì, luôn ghi rõ ở dòng Bại.
+Chứng cứ nay chỉ còn ba mức Nhẹ · Vừa · Nặng: chứng cùng mức cộng chung, đủ là tố; mức Vừa, Nặng cần thêm nhân chứng, việc có chết người mới thành tử tội; mỗi dòng chứng cứ ghi rõ mức, có dòng tổng mỗi mức. Một cửa «Chứng cứ»: Giao dịch (Mua · Bán · Đổi) · Uy hiếp · Tố giác. «Vu oan» và «Minh oan» chỉ một lần bấm.

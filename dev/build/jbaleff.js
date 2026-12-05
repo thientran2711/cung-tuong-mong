@@ -150,3 +150,15 @@ Object.assign(BAL.eff.j92,{wdNtSev:2,warnMat:6,warnWatch:15,clearSpend:25,clearT
 Object.assign(BAL.eff.j92,{wdNtFind:50,wdNtFindMat:5,wdFindDue:[3,4],wdAccuseSev:2,wdFrameDue:[1,2],wdGuessWit:35,wdFrameItemPr:30,wdMindMalice:50,vpW:{ghen:70,base:.4,host:100,ghenDiv:150},sellLoy:{dflt:50,base:40,div:3}});
 /* RV-E2-74 (law 4 / law 11, values = the typed ones): wdSeenWk = tuần an NPC observer keeps a seen outfit fault as a cause to «hặc» (wdCause); wdAccuseSevVp = punishment level of a «hặc vượt phẩm» that lands (NHẸ = 0, owner OD 26/11 ~05:55Z). */
 Object.assign(BAL.eff.j92,{wdSeenWk:12,wdAccuseSevVp:0});
+/* D-BACK «Đòi lại chứng cứ» (owner OD 29/11 ~20:46Z + MAIN ruling, jdback.js): ONE door on a person who holds evidence about the doer, three tiers.
+   Cost and result rise together (law 2). Odds base + modifiers; trait tables = the holder's nết (pool names, BAL net). */
+BAL.dback={
+ doi:{o:45,affDiv:3,piece:10/* she gives back one of HER pieces on the holder: a fairer trade */,n:1/* pieces she gets back */,failAff:-3/* refused: the holder's regard */,
+  tr:{"Rộng lượng":12,"Thực dụng":10,"Trọng nghĩa":6,"Thật thà":4,"Thù dai":-15,"Kiêu ngạo":-8,"Xảo quyệt":-6}},
+ mua:{o:40,bac:20/* bạc per piece bought back */,n:2/* at most this many pieces of the top charge */,hostDiv:4,
+  tr:{"Ham lợi":22,"Thực dụng":10,"Vì mình":8,"Trọng nghĩa":-15,"Thanh liêm":-15,"Thù dai":-10},
+  knowWk:8/* refused: for this many tuần the holder knows the doer fears it */,knowW:2/* … and weighs using it against her ×this */},
+ trom:{o:30,tcDiv:4,out:15/* the holder is out of her palace this buổi */,loyal:-8/* the caught maid's lòng */,oan:8/* the holder's grudge when the maid is caught */,ev:1/* new pieces the holder gets on a catch */},
+ npcW:{doi:2,mua:2,trom:1}/* NPC mind weights (two-way, law 1), × pieces held, ×2 when the holder can already accuse */,
+ askOan:4/* an NPC turned down by her (Đổi chác / Mua lại asked of her): that NPC's grudge */
+};

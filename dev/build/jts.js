@@ -215,11 +215,24 @@ PEND.tsmend=p=>{const v=RV(p.v);if(!v||v.alive===false||v.out)return null;const 
 const tsMendTier={"Tạ lỗi":"nhẹ","Nhún nhường":"nhẹ","Thỉnh an":"vừa"};
 /* NHẸ pick by the matter (both roads stay real faces): she humbles herself before a person who outranks her (Nhún nhường), else she apologises (Tạ lỗi) */
 function tsMendNhe(v,L){const f=re=>L.find(c=>re.test(String(c.n||"")));return (rkOf(v)>S.rank?f(/^Nhún nhường/):null)||f(/^Tạ lỗi/)||L[0]}
+/* E2-DCHAIN-1: helpers of the stack's D-CHAIN «Nhờ bề trên che chở» fold (tsOptHelp below), kept from d-chain-r2 (LIVE folded «Làm lành» / «Biếu quà» its own way, F-LAW2-*) */
+function tsLvOf(od){return od==null||od>=100?99:oddsLv(oddsCl(Math.round(od)))}
+function tsBest(C){let b=null;for(const c of C){if(!b){b=c;continue}const d=tsLvOf(c.od)-tsLvOf(b.od);if(d>0||(d===0&&c.load<b.load))b=c}return b}
+/* the face line: the picked road's own line; «ra một trong» joins its «kèm:» piece (one kèm per line).
+   D-CHAIN-2 (RV-D-3 #3, law 3): the road's NAME is never a piece of the line — an unlabelled first piece is read by the kit as a gain («Được: Lễ / bạc»,
+   broken over two lines on Fold); it goes in the card's title instead (tsRoadN), kept on one line (no-break spaces). nm is kept in the signature. */
+function tsXKem(nm,x,k){x=String(x||"").replace(/^(\s*·\s*)+/,"");if(k)x=/ · kèm: /.test(x)||/^kèm: /.test(x)?x.replace(/(^|· )kèm: /,"$1kèm: "+k+" · "):(x?x+" · ":"")+"kèm: "+k;return x}
+/* the title of a merged button that names the road the game picked: «<goal> — <road>», the road never split over two lines */
+function tsRoadN(n,nm){return nm?`${n} — ${String(nm).replace(/ /g,"\u00a0")}`:n}
 /* the patrons (Xin Hoàng hậu che chở / Xin Thái hậu đỡ lời: the same talkOpts options, odds and gates) */
 function tsHelpL(){const A=[];try{if(typeof qOn==="function"&&qOn()&&rivals[0]&&rivals[0]!==S){const h=tsTalkL({kind:"hh",ref:rivals[0]}).find(a=>a.n==="Xin Hoàng hậu che chở");if(h)A.push(h)}}catch(e){}
  try{if(!S.thDead){const t=tsTalkL({kind:"th"}).find(a=>a.n==="Xin Thái hậu đỡ lời");if(t)A.push(t)}}catch(e){}return A}
-function tsOptHelp(){if(tsSrv())return null;const L=tsHelpL();if(!L.length)return null;
- return tsOpt({n:"Nhờ bề trên che chở",need:[{t:L.filter(a=>!a.lock).length?"có người để nhờ":L.map(a=>a.t).join("; "),ok:L.some(a=>!a.lock)}],duoc:[L.map(a=>a.n).join(", ")],later:1,go:()=>{tsOpener();/* an opener: the act it opens shows its own result */tsDil(mkP("tshelp",{}),"Nhờ bề trên che chở")}})}
+/* D-CHAIN (law 2 + 11): «Nhờ bề trên che chở» opened a 2nd card (Xin Hoàng hậu che chở · Xin Thái hậu đỡ lời) → ONE tap: the road with her best odds
+   word now (tie → the first), its own option card (tsTalkOpt: odds, khắc, gates); the face names it, its own result names it. PEND.tshelp stays for a saved card. */
+function tsOptHelp(){if(tsSrv())return null;const L=tsHelpL();if(!L.length)return null;const n="Nhờ bề trên che chở";
+ const W=L.filter(a=>!a.lock&&canPay(a)&&can(talkK(a))).map(a=>({n:a.n,o:tsTalkOpt(a),od:a.run||a.o==null?100:a.o,load:0})).filter(w=>w.o&&!w.o.tsDis);
+ if(!W.length)return tsOpt({n,need:[{t:L.map(a=>a.t?`${a.n}: ${a.t}`:a.n).join("; ")||"chưa có người để nhờ",ok:false}],duoc:["bề trên che chở: kẻ muốn hại ngươi phải dè chừng"]});/* D-CHAIN-3 (RV-D-5 #2, law 3 + 11): the locked face says the REAL gain (the same words as PEND.tshelp); the road names sit in the need with their reasons, never as a gain (like tsOptMend's locked face) */
+ const b=tsBest(W);const k=L.length>1?`ra một trong: ${L.map(a=>a.n).join(", ")} (lần này: ${b.n})`:"";return Object.assign({},b.o,{n:tsRoadN(n,b.n),x:tsXKem(b.n,b.o.x,k),tsWay:b.n,tsLater:false})}
 PEND.tshelp=()=>{const L=tsHelpL();if(!L.length)return null;return{t:`<p>Nhờ bề trên đứng ra che chở, kẻ muốn hại ngươi phải dè chừng.</p>`,o:L.map(a=>tsTalkOpt(a)).concat([{n:"Thôi",fx:{}}])}};
 /* Phòng bị: the servants' standing orders (j70, the same dialog as the Kẻ hầu tab) */
 function tsOptDef(){if(typeof def70m!=="function"||typeof j70On!=="function"||!j70On())return null;
@@ -339,7 +352,9 @@ function tsDangerOmen(){const s=tsS();const D=tsDangerOf(S,true);const st=TS_DW.
 /* save-unseen-lists r4 (LAW 11 / 6c): the card is BUILT by a registered generator (j3 rcpReg) from the warned-of rival only — the step mark (s.dStep)
    is set before it — so it is written into the sổ as {rk,ra} and made again on load (before: a code card a step write left out = lost on reload) */
 const tsWarnCard=rcpReg("tsWarn",xv=>{if(!xv||!S.maid)return null;const D=tsDangerOf(S,true);return tsPanel({t:"Lời cảnh báo",who:pMaid(),h:`<p>${S.maid.name} khẽ thưa: ${kLine("ts:warn",kTP("ts:warn")||TS_WARN,{sp:{srv:"f"},ls:S,t:kToneSt(S.maid,S.maid&&S.maid.name)}).replace(/\{V\}/g,xv.name)}</p>${tsRows([["Nguy hiểm chung",`${D.n} · ${tsDWord(D.n)}`,"r"]])}`,
-  opts:[tsOptMend(xv),tsOptGuard(),tsOptGifts(D),tsOpt({n:"Ghi nhớ, cứ như thường",duoc:[`Sức +${BAL.cv.rest}`],kem:["kẻ muốn hại vẫn rình"],go:()=>apply({suc:BAL.cv.rest})})].filter(Boolean)})});
+  /* D-CHAIN CA-D1: ONE flat set NHẸ «Ghi nhớ, cứ như thường» · VỪA «Làm lành» (one tap, the game picks the road) · NẶNG «Đóng cửa giữ mình»;
+     «Biếu quà làm lành» left this card: its road for this person is a variant of «Làm lành» (the many-person gift stays in the Nguy hiểm chung panel) */
+  opts:[tsOpt({n:"Ghi nhớ, cứ như thường",duoc:[`Sức +${BAL.cv.rest}`],kem:["kẻ muốn hại vẫn rình"],go:()=>apply({suc:BAL.cv.rest})}),tsOptMend(xv),tsOptGuard()].filter(Boolean)})});
 
 /* =============== Ý 5 · NGƯỠNG XÉT PHẨM HIỆN TRƯỚC (promoReqP j8: cùng điều kiện cho mọi phi tần) =============== */
 function tsPromoRows(){const L=promoReqP(S);return L.map(([ok,t])=>[ok?"Đủ":"Thiếu",t,ok?"g":"r"])}

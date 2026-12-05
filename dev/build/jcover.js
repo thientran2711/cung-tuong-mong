@@ -48,6 +48,8 @@ function covDeedT(k,pre,own){const x=covDeedX(k,own);return x?(pre==null?", ":pr
 function covThreatT(s,pre){try{if(s&&s.lover&&typeof p3CnvOn==="function"&&p3CnvOn(s)&&typeof ownerOf==="function"&&ownerOf(s))return""}catch(e){}return covDeedT("sthreat",pre)}
 /* a deed undone (the act did not run: jtruth runAct / bribeServ / threatServ / plantServ / illBuy / newPlot70 wrappers) gives back the Đức its hook took */
 (function(){const u0=deedUndo;deedUndo=function(p,d){const r=u0.apply(this,arguments);try{if(p&&d&&d.dc){p.duc=(+p.duc||0)-d.dc;d.dc=0}}catch(e){}return r}})();
+/* D-CHAIN-3 (law 3 + 4): the ONE reader of the Đức this hook takes for deed kind k (0 when the road already takes it) — the j70 plot face shows it in its Tốn */
+function covDucOf(k){try{if(covOwnDuc(k))return 0;return covB().duc[covTier(k)]||0}catch(e){return 0}}window.covDucOf=covDucOf;
 /* ---- 1 + 5: the deed hook (outside jcharge's witness hook: the witnesses are already written) ---- */
 (function(){const s0=deedSync;deedSync=function(){COV.sync++;try{return s0.apply(this,arguments)}finally{COV.sync--}}})();
 (function(){const d0=deedAdd;deedAdd=function(p,k,t){const d=d0.apply(this,arguments);try{if(!d||!p||COV.sync||deedSyncGuest(p))return d;const B=covB(),x=covTier(k);
@@ -64,7 +66,7 @@ function covDanh(p,x,why){const n=covB().danh[x||"nhe"];if(!p||!n)return 0;try{w
 /* caught red-handed: the j85 «caught» Danh (her and every NPC, printed on the line) now reads the weight of the act being done (law 4: cover.danh;
    canon overwrite of the flat BAL.eff.j85.caughtDanh −5); a caught road outside an act = nhẹ */
 try{Object.defineProperty(BAL.eff.j85,"caughtDanh",{configurable:true,enumerable:true,get(){return covB().danh[COV.k?covTier(COV.k):"nhe"]}})}catch(e){}
-(function(){const p0=chPunishX;chPunishX=function(t,c,why,by,x,back){const r=p0.apply(this,arguments);try{const C=chC(c);if(t&&C&&!back&&!(x==="nhe"&&C.lite==="bong"))covDanh(t,x,why)}catch(e){}return r}})();
+(function(){const p0=chPunishX;chPunishX=function(t,c,why,by,x,back){const r=p0.apply(this,arguments);try{const C=chC(c);if(t&&C&&!back&&!(x==="nhe"&&chLite(t,c)==="bong"))covDanh(t,x,why)}catch(e){}return r}})();
 /* ---- 2: the exposure line (her result card row «Ẩn lộ», kit row j63) ---- */
 function covNames(ids){const L=(ids||[]).filter(id=>chWitP(id)).map(chWitNm).filter(Boolean);const n=covB().names;if(L.length<=n)return L.join(", ");return `${L.slice(0,n).join(", ")} và ${L.length-n} người khác`}
 function covLine(E){if(!E||!E.length)return"";const tr=E.some(e=>e.d&&e.d.w>0);const ids=[...new Set([].concat(...E.map(e=>e.sw||[])))];const nm=covNames(ids);

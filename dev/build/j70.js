@@ -197,7 +197,7 @@ function step70(p){const a=pa70(p),t=pt70(p),M=pm70(p);if(!M||!a||!t){p.end="gon
   if(t===S&&!p.kn){const al=liveRivals(true).filter(x=>x!==a&&aff(x,S)>=netTh(x,"than")&&!x.confined&&roll(Math.min(40,6+tc70(x)/5+(r70vis(p)))));if(al.length){const w=pick(al);/* an ally whose own people really saw the tell */p.kn=1;p.ally=w.id;p.kt.push(tellOf70(p,i));p.pend="warn";relAdd(S,w,BAL.eff.j70.step70)}}
   /* her first weeks: a murder plot never lands without one warning */
   if(t===S&&!p.kn&&M.band>=3&&p.pg>=p.need&&S.turn<4){p.kn=1;p.kt.push(tellOf70(p,i));p.pend="seen";p.forced=1}
-  if(p.pg>=p.need){p.st="wait";p.wt=0;if(a===S)p.pend="when"}return}
+  if(p.pg>=p.need){p.st="wait";p.wt=0;/* D-CHAIN CA-D3: her plot waits for its moment by itself (step70 wrapper below), no «Thời cơ ra tay» card */}return}
  if(p.st==="wait"){p.wt++;
   if(a===S){return}/* she chooses the moment herself */
   /* a seen warning not yet shown waits one week so she can answer it */
@@ -278,7 +278,7 @@ function push70(p,front){if(inQ70(p))return false;const st=p.pend;const d=mkP("j
  if(st!=="seen"&&st!=="warn"&&st!=="npc")p.pend=0;return true}
 /* one big beat per tuần; aftermath and her own decisions first */
 function show70(){const z=j70();if(!z)return;const L=z.pl.filter(p=>p.pend&&!inQ70(p));if(!L.length)return;
- const pr={aft:0,serv:1,seen:2,warn:2,when:3,ownfail:3,ownres:4,npc:5};L.sort((x,y)=>(pr[x.pend]||9)-(pr[y.pend]||9));
+ const pr={aft:0,serv:1,seen:2,warn:2,when:3,ownfail:3,began:3,ownres:4,owndrop:4,npc:5};L.sort((x,y)=>(pr[x.pend]||9)-(pr[y.pend]||9));
  const urgent=L[0].pend==="aft"||(L[0].forced);if(Q.length>2&&!urgent)return;if(busy70()&&!urgent)return;
  const p=L[0];if(p.pend==="npc"){if(typeof evCooldown==="function"&&!evCooldown("j70npc",3)){p.pend=0;return}}
  if(push70(p))mark70()}
@@ -300,10 +300,92 @@ function j70Wants(v,k){try{const h=window.ECON_HER;if(h&&v&&h.k===k&&h.t===v.id)
 window.j70Wants=j70Wants;
 (function(){const d0=doAct;doAct=function(i,k){const v=rivals[i];
   /* her own plot: a big act can be done at once (as before) or prepared as a chain */
-  try{if(j70Wants(v,k)){Q.push(start70(v,k));showModal();render();return}}catch(e){console.error(e)}
+  /* D-CHAIN CA-D3 (law 2 «NO MULTI-STEP CHAINS» + OD L2897): her tap on a harm act no longer opens the «Bày mưu» card (Ra tay ngay · 3 routes · 3 twins ·
+     Thôi) as a 2nd step: ONE tap, the game picks for her — a prepared route when it stands a better odds word at the moment of the deed than acting now
+     (and she can pay it and has a free plot), else the act now; the log / result names what she did (route + the moment's odds word). */
+  try{if(j70Wants(v,k)&&j70Auto(v,k)){render();return}}catch(e){console.error(e)}
+  if(j70Wants(v,k)){window.__j70inst=1;try{return d0.apply(this,arguments)}finally{window.__j70inst=0}}
   const r=d0.apply(this,arguments);
   try{if(j70On()&&k==="spy"&&v){const p=j70().pl.find(p=>!p.end&&p.a===v.id&&!p.kn);if(p&&roll(BAL.odb.j70.rlTop_2)){p.kn=1;p.dig=1;p.kt.push(tellOf70(p,p.pg));p.pend=p.t==="me"?"seen":"npc";noteAdd(v.id,`dò la ra: nàng đang bày mưu ${pm70(p).n.toLowerCase()} nhắm vào ${nm70(pt70(p))}`);log(`Dò la ra: ${v.name} đang bày mưu ${pm70(p).n.toLowerCase()} nhắm vào ${nm70(pt70(p))}.`)}}}catch(e){console.error(e)}
   return r}})();
+/* D-CHAIN CA-D3: the pick between «act now» and a prepared route (the «Bày mưu» card's own options, PEND.j70start: same costs, needs, odds, go).
+   D-CHAIN-3 (RV-D-5 #1, law 3 «before = after»): ONE pick per draw. The route cards come from ONE ladder call (PEND.j70start → j70Ladder, each card
+   keeps its own ladder entry c.j70x / odds c.o1 / khắc c.kh) — the road text, the odds word, the price and the plot that starts are all read from that
+   SAME card (before: text / odds from one ladder roll, price + go from a second roll inside mkP, matched only by tier). The pick is frozen per
+   (her, target, act, sig) in J70PC and served to EVERY reader — the face (door rows, Phi tần card, pop-up, hints) and the tap — so no draw re-rolls it. */
+const J70PC={};
+function j70Sig(v,k){try{const z=j70();return [wk(),S.bac,S.suc||0,S.duc||0,z.pl.filter(p=>p.a==="me"&&!p.end).length,canNew70("me",v.id)?1:0,v.id,k].join("|")}catch(e){return ""}}
+/* the pick may be read while a card is up (the door card draws its rows with that card in the queue): the frozen pick ignores the queue, the tap
+   (j70Wants, queue empty) then runs that same pick */
+function j70WantsP(v,k){const q=Q.length;if(!q)return j70Wants(v,k);const L=Q.splice(0,q);try{return j70Wants(v,k)}finally{Q.unshift(...L)}}
+function j70Pick(v,k){if(!v||!ACT[k]||window.__j70inst)return null;const key=v.id+"|"+k,sg=j70Sig(v,k);if(sg&&J70PC[key]&&J70PC[key].sg===sg)return J70PC[key].P;
+ const P=j70Pick0(v,k);if(sg&&P)J70PC[key]={sg,P};return P}
+function j70Pick0(v,k){const A=ACT[k];if(!A||!v||window.__j70inst||!j70WantsP(v,k))return null;const d=mkP("j70start",{v:v.id,k});const O=(d&&d.o)||[];if(!O.length)return null;
+ let o0=100;try{if(A.o)o0=oddsCl(actOdds(S,v,k))}catch(e){}const l0=A.o?oddsLv(o0):99;let best=null,bo=-1;
+ if(canNew70("me",v.id))for(const c of O){if(!c.j70x||!c.go)continue;if((c.need||[]).some(z=>z&&!z.ok))continue;const f=c.fx||{};if(f.bac&&S.bac+f.bac<0)continue;if(f.suc&&(S.suc||0)+f.suc<0)continue;
+  const lv=c.o1==null?99:oddsLv(oddsCl(c.o1));if(lv>bo||(lv===bo&&best&&best.c.twin&&!c.twin))(bo=lv,best={c,o1:c.o1,x:c.j70x,M:M70[c.j70x.m]})}
+ if(!best||bo<=l0)return {plot:false,o0};return Object.assign({plot:true,o0,k,v},best)}
+window.j70Pick=j70Pick;window.J70PC=J70PC;
+/* the act's own thành / hỏng words for target v (AOUT, the same pair the «Bày mưu» card prints) */
+function j70AO(v,k){const pv=J78.cardV;J78.cardV=v;try{const L=AOUT[k];return L?[L[0]||"",L[1]||""]:["",""]}catch(e){return["",""]}finally{J78.cardV=pv}}
+/* the harm Đức the plot really takes when it starts (jtruth newPlot70 → deedAdd «plot» → jcover deed hook, the same for her and every NPC, law 1) */
+function j70Duc(){try{return typeof covDucOf==="function"?covDucOf("plot"):0}catch(e){return 0}}
+/* how the route's Bạc is paid: «now» (on the card's own cost), «take» (a servant of the target takes it: paid at once when she takes it),
+   «win» (paid only once the deed lands: payW) */
+function j70PayK(P){const r=P.x.r;if(!r.bac||P.c.twin)return"";if(!payWin70(P.M,r))return"now";if(r.acc==="tsv"&&!((P.v&&P.v.staff)||[]).some(s=>s&&s.spyFor!=="me"))return""/* D-CHAIN-4: no servant of hers to approach (newPlot70 tsv) → nobody takes the bạc, none is paid */;return r.acc==="tsv"?"take":"win"}
+const j70Cl=s=>String(s||"").replace(/,\s*/g," ").replace(/;\s*/g," ").trim();/* one kit piece: no «, » / «; » inside (the kit and the door split there) */
+function j70RouteN(P){const r=P.x.r;return P.c.twin?twinN(r.n.toLowerCase()):r.n.toLowerCase()}
+function j70Moment(P){return OPP70[P.M.opp[0]].n}
+/* the road of a prepared plot in words (the result card «Bắt đầu bày mưu»): weeks · moment · when the route's Bạc is paid · act-now word · wary */
+function j70RoadTxt(P){const r=P.x.r,v=P.v,pk=j70PayK(P);
+ return `Bày mưu ${j70RouteN(P)}: chuẩn bị ${r.need} tuần, chờ ${j70Moment(P)}`+(pk==="win"?`; Bạc -${r.bac} trả khi mưu thành`:"")+
+  `; ra tay ngay chỉ ${word(P.o0)}; ${v.name} sinh nghi thì khó thành hơn, sa xuống ${KIT_ODDS[0]} thì đành bỏ mưu`}
+/* the Tốn of the plot face: the route's own price (card fx, or the Bạc a servant takes at once) + the harm Đức; the khắc is the act's own need row */
+function j70Ton(P){const f=Object.assign({},P.c.fx||{});const d=j70Duc();if(d)f.duc=(f.duc||0)+d;return f}
+/* D-CHAIN-5 (RV-D-9 #1, law 3): a «take» route's Bạc is paid only when the servant takes it (newPlot70 tsv; refused → nothing paid) — the Tốn piece says so
+   itself («Bạc -N khi người ấy nhận»), never a flat Bạc with its condition in Kèm (the hint face drops Kèm) */
+function j70TakeTxt(P){return j70PayK(P)==="take"?`Bạc -${P.x.r.bac} khi người ấy nhận`:""}
+/* the plot face Tốn pieces in ONE order for every reader (the act line, the focus plaque): khắc the tap spends · the paid price · the conditional take */
+function j70TonL(P){return [P.c.kh?`${P.c.kh} khắc`:"",j70Fm(j70Ton(P)),j70TakeTxt(P)].filter(Boolean)}
+/* the plot pick of an in-person / door member (talkOpts / doorRaw option a of person p), or null — the door, focus view and plaques read it */
+function j70PlotOf(p,a){try{const v=p&&p.kind==="rival"?p.ref:p&&p.ref;if(!v||v===S||!a||!a.act||a.lock||typeof a.k!=="string"||!OWN70[a.k])return null;const P=j70Pick(v,a.k);return P&&P.plot?P:null}catch(e){return null}}
+window.j70PlotOf=j70PlotOf;window.j70TonL=j70TonL;
+/* the face line of the act when the game will prepare a plot (kit labels: odds word · tốn · thành · hỏng · kèm). Kèm = TWO pieces (the pieces the
+   kit keeps on the card face): the road (route · weeks · moment) and the act-now word + the wary risk; a Bạc paid only on success is a red Thành
+   piece → the kit's Tốn «Bạc N (khi thành)» (KA_PAY_WIN). */
+const j70Fm=f=>Object.entries(f).filter(e=>e[1]).map(([k,n])=>fmt({[k]:n})).filter(Boolean).join(", ");/* one «tốn:» row: «, » between pieces (fmt joins with « · », which ends the label) */
+function j70FaceLine(P){const AO=j70AO(P.v,P.k);const r=P.x.r;const c=j70TonL(P).join(", ");/* D-CHAIN-4: the khắc the tap spends (c.kh) leads the Tốn, like an act-now line (optLine «tốn: N khắc, …») */const L=[word(oddsCl(P.o1))];if(c)L.push(`tốn: ${c}`);
+ L.push(`thành: ${AO[0]||ACT[P.k].n}`+(j70PayK(P)==="win"?`, <span class="r">Bạc -${r.bac}</span>`:""));if(AO[1])L.push(`hỏng: ${AO[1]}`);
+ L.push(`kèm: Bày mưu ${j70Cl(j70RouteN(P))}: chuẩn bị ${r.need} tuần chờ ${j70Cl(j70Moment(P).split(/,\s*/)[0])}; ra tay ngay chỉ ${word(P.o0)} – ${P.v.name} sinh nghi thì khó thành hơn – sa xuống ${KIT_ODDS[0]} thì đành bỏ mưu`);return L.join(" · ")}
+const J70F={v:null,plot:0};
+(function(){if(typeof actLineRaw!=="function")return;const a0=actLineRaw;actLineRaw=function(k,w,c){J70F.plot=0;try{const v=J70F.v||(typeof J78==="object"&&J78.cardV);
+  if(v&&v!==S&&OWN70[k]){const P=j70Pick(v,k);if(P&&P.plot){J70F.plot=1;return j70FaceLine(P)}}}catch(e){console.error("j70 face",e)}return a0.apply(this,arguments)}})();
+/* her act card (rvGroups: Phi tần card, pop-up, door rows read back from it) draws each act line for ONE target: tell the face who.
+   The pieces rvGroups appends after the act line for the ACT-NOW deed (the act's own Đức «a → b», the sent servant's wait / runner) are not the
+   plot's: on a plot face they are left out (the plot's Đức is in its Tốn; no servant is sent now). */
+(function(){if(typeof rvGroups!=="function")return;const g0=rvGroups;rvGroups=function(v,i){const pv=J70F.v;J70F.v=v;try{return g0.apply(this,arguments)}finally{J70F.v=pv;J70F.plot=0}}
+ if(typeof ducWarnTxt==="function"){const d0=ducWarnTxt;ducWarnTxt=function(){return J70F.plot&&J70F.v?"":d0.apply(this,arguments)}}
+ if(typeof ptHarmX==="function"){const h0=ptHarmX;ptHarmX=function(v,k){if(J70F.plot&&J70F.v===v){J70F.plot=0;return""}return h0.apply(this,arguments)}}})();
+/* the scheme mini-game (jsgame «Thời cơ»: act now, by her own hand) opens only when the road is «act now»; a prepared plot has no deed to play now.
+   A game she played runs the act now (never turned into a plot after the game). */
+(function(){if(typeof sgCan==="function"){const c0=sgCan;sgCan=function(i,k){try{const P=j70Pick(rivals[i],k);if(P&&P.plot)return false}catch(e){}return c0.apply(this,arguments)}}
+ if(typeof sgRun==="function"){const r0=sgRun;sgRun=function(){const p0=window.__j70inst;window.__j70inst=1;try{return r0.apply(this,arguments)}finally{window.__j70inst=p0}}}})();
+/* the tap: runs the frozen pick (the face she saw), then the named result card «Bắt đầu bày mưu» repeats what she REALLY paid (S before → after) */
+function j70Auto(v,k){const P=j70Pick(v,k);if(!P||!P.plot)return false;const z=j70(),n0=z.pl.length;const s0={bac:S.bac,suc:S.suc||0,duc:S.duc||0};
+ apply(P.c.fx||{});P.c.go();delete J70PC[v.id+"|"+k];
+ const paid={kh:P.c.kh,bac:S.bac-s0.bac,suc:(S.suc||0)-s0.suc,duc:(S.duc||0)-s0.duc};
+ const p=z.pl.slice(n0).find(q=>q&&q.a==="me");if(p&&!p.end&&p.pend!=="ownfail"){p.bg={fx:P.c.fx||{},paid,o1:P.o1,o0:P.o0,k,road:j70RoadTxt(P)};p.pend="began";if(push70(p,true)){mark70();try{if($("modal").hidden)showModal()}catch(e){}}}
+ try{if(P.o1!=null)log(`Mưu này chờ thời cơ mà ra tay: ${word(oddsCl(P.o1))} (ra tay ngay chỉ ${word(P.o0)}).`)}catch(e){}return true}
+/* D-CHAIN-4 (law 3): a «kèm ngay» side effect of the ACT-NOW deed in person (jtoil: how she takes your look, applied in the member's run) is not part
+   of a prepared plot (its tap runs j70Auto, never that run) — a plot face does not show it */
+(function(){if(typeof optLine!=="function")return;const o0=optLine;optLine=function(a){J70F.plot=0;const r=o0.apply(this,arguments);try{if(J70F.plot&&a&&a.kem)return o0.call(this,Object.assign({},a,{kem:""}))}catch(e){}return r}})();
+/* D-CHAIN-4 (law 3 «face = the road that runs», real taps): her act taken through the place pop-up / the door card («Hãm hại» → Hạ độc) runs by talk(oi)
+   (talk spends the talk khắc, pays the act-now price a.c, rolls the act-now odds), never doAct — so a row whose face was a PREPARED plot ran the act now
+   (real tap: face «Bày mưu … · Tốn 1 khắc · Đức 2» → «Hạ độc: … phát giác … Đức −14»). The tap now runs that same frozen pick (j70Auto: its khắc c.kh, its price). */
+(function(){if(typeof talk!=="function")return;const t0=talk;talk=function(oi){try{if(typeof oi==="number"&&popIdx!=null&&S&&S.visit&&!S.dead&&!Q.length&&S.visit.talked!==true&&!(S.visit.tk||{})[popIdx]){
+   const p=curPeople()[popIdx];const v=p&&p.kind==="rival"?p.ref:null;const a=v&&talkOpts(p)[oi];
+   if(a&&a.act&&!a.lock&&typeof a.k==="string"&&OWN70[a.k]&&!a.door){const P=j70Pick(v,a.k);if(P&&P.plot&&can(P.c.kh||0)){S.visit.tk=S.visit.tk||{};if(j70Auto(v,a.k)){S.visit.tk[popIdx]=1;render();return}}}}}catch(e){console.error("j70 talk",e)}
+  return t0.apply(this,arguments)}})();
 function start70(v,k){const d=mkP("j70start",{v:v.id,k});return{t:"Bày mưu",h:d.t,opts:d.o,who:d.who,pid:d.pid,pp:d.pp,kit:{kind:"choice",title:"Bày mưu",subject:v,facts:pfacts70(d.t)}}}
 /* E2-EV-TIER7 r2: a route's Tốn on the tier scale (j70c ton70, BAL.j70c.tier.pts) */
 function ton70Of(r){try{return typeof j70Tier==="function"?j70Tier(r).ton:0}catch(e){return 0}}
@@ -352,7 +434,7 @@ PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const 
    const dS=(()=>{try{return ((typeof actCSee==="function"?actCSee(M.k,actCAt(M.k,S,v)):{})||{}).duc||0}catch(e){return 0}})();/* EV-FACE-C-FIX (RV-D-26 F2, law 3): the act strikes later through runAct (j70 L215) and takes this Đức win or lose */
    const c=ch70(`Bày mưu: ${nb?twinN(r.n.toLowerCase()):r.n.toLowerCase()}`,{c:nb?{suc:-twinSuc(r.bac,null,x.i)}:r.bac&&!pw?{bac:-r.bac}:{}/* EV-FACE-SVT-FIX: dS left c (= the option fx, APPLIED at the pick by chooseM: Đức taken twice, at the pick and at the strike) → c.ton below */,need:pw?[{t:`cần ${r.bac} bạc`,ok:(S.bac||0)>=r.bac}]:undefined,wt:[G70(`chuẩn bị ${r.need} tuần, chờ ${OPP70[M.opp[0]].n}`),G70(o1!=null?`lúc ra tay: ${word(o1)}`:"dễ thành hơn")].concat(AO[0]?[G70(`thành: ${AO[0]}`)]:[]),k:(()=>{/* EV-FACE-RESCAN-4 (law 3): exec70 runs the act itself (runAct) → it pays its own jecon price then (actBac, the same function the tap pays); the «không dùng bạc» twin pays it in Sức of its tier instead (exec70 S.nb70 → nbRun70, the ngay twin flow) */const P=actBac(M.k,S,v);return P>0?[R70(nb?`Sức -${twinSuc(P,null,x.i)} khi ra tay${ECON_WIN.includes(M.k)?", chỉ khi mưu thành":""}`:`Bạc -${P} khi ra tay${ECON_WIN.includes(M.k)?", chỉ khi mưu thành":""}`)]:[]})().concat(AO[1]?[R70(`ra tay mà hỏng: ${AO[1]}`)]:[]).concat([R70(`dấu vết: ${r.tl[0].replace(/nạn nhân/g,v.name)}`),R70(`${v.name} có thể phát hiện: mưu khó thành hơn, có khi nàng nắm ${balAb(seeEv70())} chứng cứ`)]).concat(pw?[R70(`Bạc -${r.bac} chỉ khi ${r.win?"mưu thành":"người ấy nhận"}`)]:[]).concat(r.acc==="tsv"&&typeof tellMarks==="function"?[R70(`người ấy có thể không nhận mà kể với chủ: ${tellMarks(v,null,BAL.eff.j70.evNewPlot70)}`)]:[])/* EV-FACE-B-FIX (law 3 / 11): the refusal newPlot70 runs (evA + spyLearn) */});
    {const dT=typeof covDeedSee==="function"?covDeedSee("plot",dS):dS;if(dT)c.ton={duc:dT}}/* EV-FACE-SVT-FIX (RV-D-35 F2, OD L2677 Tốn exact; law 3 / 4): the plan's SURE Đức = the «plot» deed newPlot70 writes at the tap (jcover covDeedN) + the act's strike Đức (-c dS), one sum clamped at her Đức, in the Tốn row (kit §13.16 ton: display only, nothing charged at the pick) */
-   c.go=()=>{if(!canNew70("me",v.id)){log("Ngươi đang theo đuổi đủ mưu rồi.");return}spend(BAL.btn.plot70.k);const p=newPlot70(S,v,m,r.id,"own",nb?{nb:1}:undefined);if(p&&!p.end)log(`Ngươi bắt đầu bày mưu ${M.n.toLowerCase()} nhắm vào ${v.name}: ${r.n.toLowerCase()}.`);if(p&&p.pend==="ownfail"){push70(p,true)}};c.tier=x.i;if(nb)c.twin=1;return c};
+   c.go=()=>{if(!canNew70("me",v.id)){log("Ngươi đang theo đuổi đủ mưu rồi.");return}spend(c.kh)/* D-CHAIN-5 (RV-D-9 #1, law 3/4): ONE khắc = the khắc her act row shows (harmK) on every door path */;const p=newPlot70(S,v,m,r.id,"own",nb?{nb:1}:undefined);if(p&&!p.end)log(`Ngươi bắt đầu bày mưu ${M.n.toLowerCase()} nhắm vào ${v.name}: ${r.n.toLowerCase()}.`);if(p&&p.pend==="ownfail"){push70(p,true)}};c.tier=x.i;c.j70x=x;c.o1=o1;c.kh=typeof harmK==="function"?harmK(v,k):BAL.time.cost.harm/* the khắc her act row shows (its need list), law 3/4 */;if(nb)c.twin=1;return c};
  /* E2-EV-TIER7 r2 (law 2 ONE FLAT SET ≤3, «cost and result rise together by tier», «a bạc road always has another road of matching tier»;
     RV-E2-29 item 3): «<act> ngay» has NO tier by fiat — its tier follows its Tốn on the SAME BAL scale as the routes (BAL.j70c.tier.pts: no prep
     weeks, the act's Bạc band; cut → NHẸ · VỪA · NẶNG). The buttons stand in tier order (Tốn rising); ngay and a route of the SAME tier are
@@ -374,8 +456,33 @@ PEND.j70start=pp=>{const v=RV(pp.v),A=ACT[pp.k];if(!v||!A||!S)return null;const 
 /* W8: the one amount of «nàng phát giác mưu đang chờ» (the step70 rule below) and the Bày mưu line that prints it (one-core-bind: one reader) */
 function seeEv70(){return BAL.eff.j70.evTop}
 (function(){const s0=step70;step70=function(p){if(p.a==="me"&&p.st==="wait"&&!p.end&&!p.pend){const t=pt70(p);if(!alive70(t)){abandon70(p,"gone");return}p.wt++;if(t!==S&&roll(npcSee70(p))){p.g+=10;if(roll(BAL.odb.j70.rlTop_3))evA(t,S,seeEv70())}
-  if(!inQ70(p)&&(!p.hold||OPP70[p.hold].ok(p,t)||p.wt>=6)){p.hold=null;p.pend="when"}return}return s0.apply(this,arguments)}})();
+  /* D-CHAIN CA-D3: «Thời cơ ra tay» never asks — the plot fires itself at the first good moment (the same rule as every NPC plotter, law 1:
+     a non-night moment that is open now, else the night after J70CFG.waitMax weeks) and «Mưu đã xong» is the result card of that moment.
+     (PEND.j70 «when» stays registered only so a card saved before still opens.) */
+  /* D-CHAIN-2 (RV-D-3 #2): the wary target is no extra card any more — it is one of the outcomes of this same moment (exec70 wrapper below):
+     the deed runs at the lower odds word it now stands, or, if that sank to the lowest word, the plot is dropped; the result card names which. */
+  if(!inQ70(p)){const M=pm70(p);const o=M.opp.find(k=>k!=="night"&&OPP70[k].ok(p,t));if(o||p.wt>J70CFG.waitMax){p.hold=null;exec70(p,o||"night")}}return}return s0.apply(this,arguments)}})();
 
+/* D-CHAIN-2 (RV-D-3 #2, law 2 + law 1): a wary target (p.g>0) is a real outcome of the deed's moment, for everyone (her plots and every NPC plotter):
+   the odds word at the deed is read with the guard (the same err exec70 rolls with); sunk to the lowest word → the plot is dropped (named), else it runs
+   at that word and her result card says the guard cost her. A deed she ordered herself on an old saved «Thời cơ ra tay» card (__j70force) is never dropped. */
+function j70DeedOdds(p,opp){const a=pa70(p),t=pt70(p),M=pm70(p);if(!a||!t||!M)return null;const O=OPP70[opp]||OPP70.night;return oddsOf70(a,t,M.k,J70CFG.prep+O.b+(p.bonus||0)-p.g-(p.err||0))}
+(function(){const x0=exec70;exec70=function(p,opp){try{if(p&&p.g>0&&!p.foil&&!p.trap&&!window.__j70force){const o=j70DeedOdds(p,opp);if(o!=null&&oddsLv(oddsCl(o))<1){const a=pa70(p),t=pt70(p),M=pm70(p);
+    p.opp=opp;p.st="done";abandon70(p,"wary");const tx=`Mưu ${M.n.toLowerCase()} nhắm vào ${nm70(t)} đành bỏ: bên ${nm70(t)} đã sinh nghi, lúc ra tay chỉ còn ${word(oddsCl(o))}.`;
+    if(a===S){p.res=tx;p.pend="owndrop";log(`${R70("Bỏ mưu")} · ${tx}`)}else if(p.kn)log(`Tai mắt báo: ${a.name} thấy ${nm70(t)} đã đề phòng, đành bỏ mưu ${M.n.toLowerCase()}.`);return ""}}}catch(e){console.error("j70 wary",e)}
+  const g=p&&p.g>0&&pa70(p)===S?j70DeedOdds(p,opp):null;const r=x0.apply(this,arguments);
+  try{if(g!=null&&p.res)p.res=`${p.res} (Bên ${nm70(pt70(p))} đã sinh nghi: lúc ra tay chỉ còn ${word(oddsCl(g))}.)`}catch(e){}return r}})();
+(function(){const f0=optsWhen70;optsWhen70=function(p){const O=f0.apply(this,arguments);try{const ex=O[0];if(ex&&ex.go){const g=ex.go;ex.go=function(){window.__j70force=1;try{return g.apply(this,arguments)}finally{window.__j70force=0}}}}catch(e){}return O}})();
+T70.began="Bắt đầu bày mưu";T70.owndrop="Bỏ mưu";
+(function(){const b0=PEND.j70;PEND.j70=function(pp){const st=pp&&pp.s;
+  if(st==="owndrop")return b0.call(this,Object.assign({},pp,{s:"ownres"}))/* same body + options as «Mưu đã xong»; title «Bỏ mưu» (T70 by state) */;
+  if(st!=="began")return b0.apply(this,arguments);
+  const p=P70(pp.id);if(!p||!S||!p.bg)return null;const t=pt70(p),M=pm70(p),r=pr70(p),B=p.bg;if(!t||!M)return null;const AO=j70AO(t,B.k);const pd=B.paid;const c=pd?j70Fm({bac:pd.bac||0,suc:pd.suc||0,duc:pd.duc||0}):j70Fm(B.fx||{});/* D-CHAIN-3: what she REALLY paid at the tap (S before → after) */
+  const h=`<p>Ngươi bắt đầu bày mưu <b>${M.n.toLowerCase()}</b> nhắm vào ${t.name}${r?`: ${r.n.toLowerCase()}`:""}.</p>`+
+   `<p>Đã tốn: ${pd&&pd.kh!=null?pd.kh:BAL.time.cost.harm} khắc${c?`, ${c}`:""}.</p>`+
+   `<p>${B.road.replace(/^Bày mưu [^:]*: /,"").replace(/^./,x=>x.toUpperCase())}.</p>`+
+   `<p>Lúc ra tay: ${B.o1!=null?word(oddsCl(B.o1)):"chưa rõ"} · thành: ${AO[0]||M.n}${AO[1]?` · hỏng: ${AO[1]}`:""}.</p>`;
+  return{t:h,o:[{n:"Đã rõ",fx:{}}],who:who70(t),kit:{kind:"result",title:T70.began,subject:t,facts:pfacts70(h)}}}})();
 /* ---------- testing helpers (in page) ---------- */
 window.j70Force=function(m,rid,aId,tKey){const M=M70[m];if(!M||!S)return null;const a=aId==null?liveRivals(true).filter(v=>!v.plan)[0]:(aId==="me"?S:RV(aId));const t=tKey==null||tKey==="me"?S:RV(tKey);if(!a||!t)return null;
  const p=newPlot70(a,t,m,rid||null,"band");if(p&&a!==S&&!p.end)a.plan={k:M.k,t:key(t),due:1e9,err:0,j70:p.id};return p};
@@ -526,7 +633,8 @@ function thrOpts70(v){const o=[];const mat=eyes(S);
  const al=liveRivals(true).filter(x=>x!==v&&aff(x,S)>=netTh(x,"than")&&!x.confined).sort((a,b)=>aff(b,S)-aff(a,S))[0];
  if(al)o.push(ch70(`Nhờ ${title70(al)} để ý giúp`,{wt:[G70(`6 tuần: người của ${al.name} báo khi thấy mưu nhắm vào ngươi`)],k:[R70(`${al.name} thiện cảm ${affSg(al,S,BAL.eff.j70.ok_3)} (ngươi mắc nợ ân)`)],ok:()=>{j70().allyW={id:al.id,until:wk()+6};relAdd(S,al,BAL.eff.j70.ok_3);return `${al.name} hứa để mắt giúp ngươi.`}}));
  o.push(ch70(`Tránh mặt ${v.name}`,{c:{danh:-1},wt:[G70("6 tuần không ở chung chỗ: mưu tay đôi của nàng khó thành")],k:[R70("người ta bảo ngươi nhút nhát")],ok:()=>{const z=j70();z.avoid=z.avoid||{};z.avoid[v.id]=wk()+6;return `Ngươi tránh những chỗ ${v.name} hay lui tới.`}}));
- if(ACT.frame&&!(typeof sameHouse==="function"&&sameHouse(S,v)))o.push(Object.assign(ch70("Bày mưu hại nàng trước"/* WORD-CLEAR #5 */,{wt:[G70("mở mưu kế nhắm vào nàng (chọn cách ở bước sau)")],k:[R70("lộ thì nàng nắm chứng cứ về ngươi")]}),{go:()=>{Q.unshift(start70(v,"frame"))}}));
+ /* RV-E2-18 #2 (law 2 no chains, OD L2935): the old «Bày mưu hại nàng trước» → multi-week plot chain is folded into the ONE «Vu oan» door (jevdoor voDoorCard: Nhẹ · Vừa · Nặng, one tap) */
+ if(ACT.vonhe&&typeof voDoorCard==="function"&&!(typeof sameHouse==="function"&&sameHouse(S,v)))o.push(Object.assign(ch70("Vu oan nàng trước",{wt:[G70("nắm thêm chứng cứ về nàng (chọn mức Nhẹ, Vừa hay Nặng)")]/* E2-EVID-DOOR-4 (law 3/11): « · » split the gain and «nàng mang tội, ngươi nắm …» fell into the Mất row */,k:[R70("lộ: ngươi mang tội vu oan giá họa (tội vừa)")]}),{go:()=>{const c=voDoorCard(v);if(c)Q.unshift(c)}}));
  o.push(ch70("Để sau",{wt:[G70("giữ yên mọi bề, chẳng đắc tội thêm ai")],k:[R70("nàng vẫn rình rập")],ok:()=>"Ngươi tạm gác."}));return o}
 PEND.j70thr=pp=>{const v=RV(pp.v);if(!v||!S)return null;const b=bandVT(v,S);const mo=motNow70(v);
  return{t:(pp.h||"")+`<p class="past">${title70(v)}: ${mo.t}; mức nguy hiểm với ngươi: ${BANDS[b][1]}. Chứng cứ ngươi có về nàng: ${chLine(S,v)||"chưa có"} (mỗi tội cần đủ chứng riêng mới tố giác được).</p>`,o:thrOpts70(v),who:pp.m?pMaid():pv(v)}};
@@ -564,7 +672,7 @@ function stage70(p){const M=pm70(p);return p.st==="prep"?`đang chuẩn bị (${
 (function(){const b0=PEND.j70;PEND.j70=function(pp){const d=b0.apply(this,arguments);try{if(!d||typeof kitThreat!=="function")return d;const p=P70(pp.id);if(!p)return d;const a=pa70(p),t=pt70(p),M=pm70(p);const st=pp.s;const tl=p.kt.length?p.kt[p.kt.length-1]:tellOf70(p,0);
   if(st==="seen"||st==="warn"){d.kit={kind:"threat",title:T70[st],subject:st==="warn"&&RV(p.ally)?RV(p.ally):null,sections:[{facts:[st==="warn"?pfacts70(intro70(p,st))[0]:(p.forced&&S.maid?`${S.maid.name} tận mắt thấy và báo cho ngươi.`:"Tai mắt của ngươi tận mắt thấy."),thrLine70({who:a,how:st==="warn"?`mưu ${M.n.toLowerCase()}`:`mưu ${M.n.toLowerCase()}: người của nàng ${tl}${where70(p)&&tl.indexOf(where70(p))<0?` (ở ${where70(p)})`:""}`,when:stage70(p)})].concat([`Vì ${mot70(p)}.`,`Chứng cứ ngươi có về ${a.name}: ${evG(S,a)} (cần ${accNeed(a)} để tố giác).`])}]}}
   else if(st==="npc")d.kit={kind:"intel",title:T70[st],sections:[{facts:[thrLine70({who:a,how:`mưu ${M.n.toLowerCase()} nhắm vào ${t.name}: người của nàng ${tl}`,when:stage70(p)})]}]};
-  else if(st==="aft"||st==="ownres"||st==="ownfail"||st==="when"||st==="serv")d.kit={kind:st==="when"?"choice":"result",title:T70[st],subject:st==="aft"&&p.kn?a:(st==="serv"?null:t),facts:pfacts70(d.t)}}catch(e){console.error(e)}return d}})();
+  else if(st==="aft"||st==="ownres"||st==="owndrop"||st==="ownfail"||st==="when"||st==="serv")d.kit={kind:st==="when"?"choice":"result",title:T70[st],subject:st==="aft"&&p.kn?a:(st==="serv"?null:t),facts:pfacts70(d.t)}}catch(e){console.error(e)}return d}})();
 (function(){const b0=PEND.j70thr;PEND.j70thr=function(pp){const d=b0.apply(this,arguments);try{if(!d||typeof kitThreat!=="function")return d;const v=RV(pp.v);const b=bandVT(v,S);
   d.kit={kind:"threat",title:"Lời cảnh báo",subject:pp.m&&S.maid?null:null,sections:[{facts:(()=>{const F=pfacts70(pp.h||"").filter(f=>String(f).replace(/<[^>]*>/g,"").indexOf("biết "+v.name)<0);/* the maid's «thành: biết X có ý hại ngươi» row says what the one plain line below says */return F.slice(0,1).concat([thrLine70({who:v,how:b?`có thể hại ngươi mức ${BANDS[b][1]} (vì ${motNow70(v).t})`:`chưa tới mức ra tay (${/^vì /.test(motNow70(v).t)?"":"vì "}${motNow70(v).t})`,when:"chưa rõ lúc nào"})],F.slice(1),[`Chứng cứ ngươi có về ${v.name}: ${evG(S,v)} (cần ${accNeed(v)} để tố giác).`])})()}]}}catch(e){console.error(e)}return d}})();
 

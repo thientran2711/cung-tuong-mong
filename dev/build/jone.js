@@ -251,6 +251,7 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
    const m=m1||pick(r,L.map(x=>Object.assign({},x,{off:false})),sd);
    if(!m){d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được";return false}
    if(m1){d.lock=false;delete d.t}else{d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được"}const nm=txt(m.n);
+   d.mx=String(m.x||"");/* D-FOCUS-GM (law 3): the picked member's OWN kit line, unflattened — the focus plaque reads its Được / Mất from it (jdf dfOneFace); the card keeps its ways face */
    if(m.a){/* the option fields the kit line reads (optLine: odds · tốn · được · hỏng) = the picked member's own */for(const f of ["o","oi","inner","c","w","l","lx","act","pk","k","tgt","tonIt"/* ITEM-USE (b) F-RV7 2: the chest pieces a member pays (kit tonIt) */]/* ACT-MOVE-6 law 3: k / tgt too — an act member (placeHarms k:spy …) keeps its AOUT result line */)if(m.a[f]!=null)d[f]=m.a[f];{const lx=String(m.a.x||"");d.x=/(^|·\s*)(thành|hỏng|kèm|được|bại)\s*:/i.test(lx.replace(/<[^>]+>/g,""))?`${lx} · (${nm})`/* ACT-MOVE-6 law 3: a labelled member line stays label-first (never «tên: thành: …» nested); the topic goes to Ghi chú */:[nm,lx].filter(Boolean).join(": ")}}
    else{d.o=oddsM(m);const ln=txt(m.x).replace(/^(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững) · /,"");d.x=`${nm} · ${ln}`}
    {const F=L.filter(x=>!x.off);const X=costX(m,F.length?F:L);if(X.length)d.tonx=X}/* TALK-MERGE r2 (RV-214 r1 item 1, law 3, MAIN 212): no hidden cost on the ONE face */
@@ -277,7 +278,11 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
    /* K-TIER-RANGE / WORD-CLEAR-2 door face (law 3; btn-count-3011 §v2 ②.c: the door's «Được» held the tier odds «nhẹ Rất vững · vừa …», not the gain): the
       door's face = the RANGE over its open tiers (kitLineRange; sure — the door itself does not roll, its tiers do): Tốn lowest–highest, Được / Mất union,
       odds «khả năng từ X đến Y» in its own place (the note, read back by the plaque); a closed tier is named in the note */
-   const OK=R.filter(x=>!x.off&&x.x),shut=R.filter(x=>x.off).map(x=>x.t);const RL=(OK.length?OK:R.slice(0,1)).map(x=>x.x);
+   const OK=R.filter(x=>!x.off&&x.x),shut=R.filter(x=>x.off).map(x=>x.t);
+   /* D-FOCUS-GM-6 (RV-D-21 F1, laws 3 + 11): a tier with >=2 open ways already holds a kitLineRange line («1 đến 2 khắc · Bạc 0 đến 15»); fed back into
+      kitLineRange it read as a 0-cost variant and the door / plaque Tốn doubled («0 đến 2 khắc · Bạc 0 đến 40 · 1 đến 2 khắc · …»). The door range is taken
+      over the MEMBER lines of every open way of every open tier (never a pre-merged range line); a one-way tier gives its own line, as before */
+   const RL=[].concat(...(OK.length?OK:R.slice(0,1)).map(x=>{const F=(x.T||[]).filter(y=>!y.off&&String(y.x||"").trim());return F.length>1?F.map(y=>String(y.x)):[x.x]}));
    if(typeof kitLineRange==="function"){d.kline=kitLineRange(RL,{sure:1,note:shut.length?`${shut.join(", ")} chưa làm được`:""});d.x=d.kline}
    else d.x=R.map(x=>`${x.t} ${x.m&&!x.off?wordOf(oddsM(x.m))||txt(x.m.n):tierOffTxt(x,0)}`).join(" · ");d.one="tier";
    if(R.every(x=>x.off)){d.lock=true;d.t=R[0].off.why}continue}
