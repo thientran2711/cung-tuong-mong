@@ -62,7 +62,9 @@ const norm=s=>String(s||'').replace(/[\u2060\u00a0]/g,'').replace(/\s+/g,' ').tr
     ok(`${dev} ${L.v} «${x.n}» (door ${x.door}, picks «${x.mn}»): lifted Được / Mất = the picked member's own pieces (count + marks), not «không»`,(ED.length+EM.length)>0&&D.length===ED.length&&Mt.length===EM.length&&D.every((t,i)=>(t.match(/[+−-]+$/)||[''])[0]===(ED[i].match(/[+−-]+$/)||[''])[0]),JSON.stringify({D,ED,Mt,EM}).slice(0,700));
     /* D-FOCUS-GM-5 (e) (law 3): Mất holds only real outcomes — a plot HINT («Bày mưu … chuẩn bị N tuần …», «ra tay ngay chỉ …», «… thì đành bỏ mưu») stays on the card (its Kèm row), never a loss on the plaque */
     ok(`${dev} ${L.v} «${x.n}»: Mất holds no hint (plot road / act-now word)`,!Mt.some(t=>HINT.test(t)),JSON.stringify(Mt).slice(0,300));
-    ok(`${dev} ${L.v} «${x.n}»: Được / Mất are marks (no exact signed number)`,![...D,...Mt].some(t=>/(^|[\s(:])[+−-]\s?\d/.test(t)),JSON.stringify([...D,...Mt]).slice(0,300));
+    {/* E2-DCHAIN-2 (FOREMAN E2 ruling 05/12 option A): LIVE kit K-EVID-EXACT (KIT.md L1448, FOREMAN D 01/12, OD L2677 marks for STATS only, law 6c) keeps a proof COUNT exact on every face — a piece the kit's own proof reader kitEvN names is exempt (the same rule markTxt uses, no second copy) */
+    const EVX=await p.evaluate(a=>a.map(t=>typeof kitEvN==='function'&&!!kitEvN(t)),[...D,...Mt]);
+    ok(`${dev} ${L.v} «${x.n}»: Được / Mất are marks (no exact signed number; a proof count stays exact, K-EVID-EXACT)`,![...D,...Mt].some((t,i)=>!EVX[i]&&/(^|[\s(:])[+−-]\s?\d/.test(t)),JSON.stringify([...D,...Mt]).slice(0,300))}
     if(SHOT&&!shot&&/Hãm hại/.test(x.n)){await p.screenshot({path:`${SHOT}/gm-${dev}-lift.png`});shot=1}
     /* ✓ = a real tap on the plaque's «Chọn» button: the door runs the member the face named */
     if(!x.off&&ran<3){await p.waitForTimeout(700)/* the lift settles before the «Chọn» spot is read */;const gb=await p.evaluate(id=>{const g=document.querySelector(`.kpk-n.kpk-up[data-id="${id}"] .kpk-gob`)||document.querySelector('.kpk-gob');if(!g)return null;const r=g.getBoundingClientRect();return r.width?{x:r.x+r.width/2,y:r.y+r.height/2}:null},bb.id);
