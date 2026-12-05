@@ -21,7 +21,7 @@ function haloColor(){try{if(S&&S.out)return RCOL_COLD;if(j59srv())return kitServ
 window.haloColor=haloColor;
 /* scene name tags: title/role (small, on top) above the name, from the game's own ladders */
 function j59esc(t){return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function j59title(p){try{if(!p)return"";if(p===S)return j59srv()?SRK.maid[S.srv.rk||0]||"Cung nữ":rkOfFace("consort",S)[1];let k=p.kind;if(k==="srv"&&["emp","ty","hh"].includes(p.sk))k=p.sk;
+function j59title(p){try{if(!p)return"";/* act-card3 (MAIN 208 KIT GAP «kitNameTag(S.emp) draws an EMPTY plate»): the court's own records (not stage tokens) read their role too */if(S&&p===S.emp)return"Hoàng thượng";if(S&&p===S.thO)return"Thái hậu";if(p===S)return j59srv()?SRK.maid[S.srv.rk||0]||"Cung nữ":rkOfFace("consort",S)[1];let k=p.kind;if(k==="srv"&&["emp","ty","hh"].includes(p.sk))k=p.sk;
  if(k==="ksp")return"Tổng quản Kính sự phòng";if(k==="peddler")return"Thái giám Nội vụ phủ";if(k==="fallen"&&!p.ref)return"Phế phi";if(k==="min"&&p.ref)return(typeof TDOFF!=="undefined"&&TDOFF[p.ref.c])||p.ref.c||"Quan";
  if(k==="emp")return"Hoàng thượng";if(k==="th")return"Thái hậu";if(k==="hh")return"Hoàng hậu";
  if(k==="kid"){const c=p.ref||{};return c.sex==="m"?"Hoàng tử":"Công chúa"}
@@ -44,8 +44,8 @@ function j59col(p){try{if(p===S)return haloColor();const k=p&&p.kind;if(k==="emp
  return w.hcol||w.houseCol||J59C.slate}catch(e){return J59C.slate}}
 function j59tagHTML(p,name){let t=j59title(p);const kn=j59known(p),c=j59col(p);const T=x=>`<span class="j59t" style="--tc:${c};--rt:${typeof kitRankTone==="function"?kitRankTone(x,c):c}">${j59esc(x)}</span>`;
  name=String(name==null?"":name);if(t&&name!==t&&name.indexOf(t+" ")===0)name=name.slice(t.length+1);
- if(!kn)return T(t||"Người lạ")+`<span class="j59n" style="--tc:${c}">???</span>`;
- if(t&&t===name)return T(t).replace('class="j59t"','class="j59t j59only"');return(typeof kitTitlePlate==="function"?kitTitlePlate(kitTitleWorn(p),{id:false}):"")+(t?T(t):"")+`<span class="j59n${p===S?" kmy":""}" style="--tc:${c}">${j59esc(name)}</span>`}
+ if(!kn)return T(t||"Người lạ").replace('class="j59t"','class="j59t j59only"')/* act-card3 (OD 29/11 ~19:34Z): a stranger's plate = her role word alone, never a «???» name line */;
+ if(t&&(t===name||!name.trim()))return T(t).replace('class="j59t"','class="j59t j59only"')/* act-card3: no name to print = the title plate alone, never an empty name line */;return(typeof kitTitlePlate==="function"?kitTitlePlate(kitTitleWorn(p),{id:false}):"")+(t?T(t):"")+`<span class="j59n${p===S?" kmy":""}" style="--tc:${c}">${j59esc(name)}</span>`}
 /* strangers: grey full-body silhouette from the kit when the asset exists, else a grey blur of their own figure */
 const J59U={};function j59unkSrc(g){const u=`img/kit/unknown-fig-${g}.webp`;if(J59U[g]===undefined){J59U[g]=null;const im=new Image();im.onload=()=>{J59U[g]=u;j59sched()};im.onerror=()=>{J59U[g]=false};im.src=u}return J59U[g]}
 function j59unk(b,p,im){const s0=im.getAttribute("src")||"";const g0=kitSilG(p),g1=kitPhFigG(s0),g=/unknown-fig-k\./.test(s0)?"k":g0==="e"||g1==="e"||/unknown-fig-e\./.test(s0)?"e":g0==="m"||g1==="m"||/unknown-fig-m\./.test(s0)?"m":"f";const u=j59unkSrc(g);
@@ -427,5 +427,5 @@ setTimeout(()=>{try{const c0=countAt;countAt=function(k){try{if(S&&S.visit&&k===
 try{const st=document.getElementById("stage");if(st&&window.ResizeObserver)new ResizeObserver(j59sched).observe(st)}catch(e){}
 addEventListener("resize",j59sched);
 window.j59lay=j59lay;
-window.j59tagHTML=j59tagHTML;window.j59col=j59col;window.j59fac=j59fac;
+window.j59tagHTML=j59tagHTML;window.j59title=j59title;window.j59known=j59known;/* act-card3: kitNameTag (jkitsel) reads the title + knowledge here; before it fell back to «Tú nữ» for every stranger (RV-208 FAIL 2) */window.j59col=j59col;window.j59fac=j59fac;
 })();
