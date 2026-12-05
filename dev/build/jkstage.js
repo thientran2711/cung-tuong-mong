@@ -80,6 +80,9 @@ function kitEvBg(m){try{const ok=src=>{try{return typeof KIT_CDNHAVE!=="undefine
    right now (the same #scimg picture the home stage shows: SCIMG[placeOf(S.place).sc], season × buổi via scnSync); the flat kit colour is never shown */
 function kstgPlacePic(){try{if(typeof scnSync==="function")scnSync();const P=typeof placeOf==="function"&&S?placeOf(S.place):null;const f=P&&typeof SCIMG==="object"&&(SCIMG[P.sc]||SCIMG.rv);if(f)return "img/"+f+".webp"}catch(e){}
  try{const s=getComputedStyle(document.getElementById("scimg")).backgroundImage||"";const u=/url\(["']?([^"')]+)/.exec(s);if(u)return u[1]}catch(e){}return""}
+/* r12 fix round 3 (FOREMAN E2 c4 / MAIN 226, OD:2976): the EVENT picture of a stage = kitEvBg (published on the CDN) or the card's own art — NOT the place painting that kstgPic falls back to; a talk stage with an event picture draws NO figure, a talk stage whose event picture is missing (CDN miss, no art) stands on the place painting WITH both figures */
+function kstgEvPic(dl){try{const m=typeof Q!=="undefined"&&Q[0];const k=kitEvBg(m);if(k)return k;const im=dl&&dl.querySelector(".k3ev img,.kdlgart img,.kpiart img,.k3mpic img");const u=im&&(im.currentSrc||im.src)||"";return /\/ph-[^/]*$/.test(u)?""/* a kit PLACEHOLDER (ph-…, art not on the CDN yet) is no scene picture */:u}catch(e){return""}}
+window.kstgEvPic=kstgEvPic;
 function kstgPic(dl){try{const m=typeof Q!=="undefined"&&Q[0];const k=kitEvBg(m);if(k)return k;const im=dl.querySelector(".k3ev img,.kdlgart img,.kpiart img,.k3mpic img");return im&&(im.currentSrc||im.src)||kstgPlacePic()}catch(e){return kstgPlacePic()}}
 try{window.kitEvBg=kitEvBg;window.KIT_EVBG=KIT_EVBG;window.KIT_EVBG_PID=KIT_EVBG_PID}catch(e){}
 /* the two full figures of the stage (made once per dialog): the SPEAKER = the frame's speaker (Q item .who; else the frame's figure picture), with
@@ -105,8 +108,8 @@ function kstgFigs(dl,mb){try{const m=typeof Q!=="undefined"&&Q&&Q[0]||null;let w
  /* §102.7 ONE FIGURE (owner OD 26/11 ~18:55Z «Mình chỉ cần một người đứng ở đó lúc đó là được rồi. 2 người xuất hiện chỉ khi nào mà đó là cuộc hội thoại giữa 2 người»):
     only a DIALOGUE (§102.2, kstgTalkWants) has two figures; any other stage keeps ONE — the speaker when there is one (her figure never walks in), else her.
     A thẻ gỗ place card (§102.3, kind "pick") has no figure at all: the place painting + its signpost. */
- /* r12 fix round 2 (MAIN 226 FAIL 76171783; owner OD 02/12 ~13:10Z verbatim «có cái hình nền này rồi mình sẽ không có hiện cái hình nhân vật nữa, bởi vì nhìn nó rất là rối», law 11): a talk stage whose ground carries a SCENE PICTURE (the event picture, kstgPic) shows NO figure — the two speech boxes alone (kstalk stays; the boxes carry the names); figures stand only on a plain / place-painting backdrop */
- const two=kstgTalkWants(dl)&&!kstgPic(dl),pk=kstgPickWants(),sp2=mb.querySelector(":scope>.kstg-sp"),me2=mb.querySelector(":scope>.kstg-me");
+ /* r12 fix round 2 (MAIN 226 FAIL 76171783; owner OD 02/12 ~13:10Z verbatim «có cái hình nền này rồi mình sẽ không có hiện cái hình nhân vật nữa, bởi vì nhìn nó rất là rối», law 11): a talk stage whose ground carries an EVENT PICTURE (kstgEvPic: the CDN event picture or the card's own art, never the place painting) shows NO figure — the two speech boxes alone (kstalk stays; the boxes carry the names); figures stand only on a plain / place-painting backdrop */
+ const two=kstgTalkWants(dl)&&!kstgEvPic(dl),pk=kstgPickWants(),sp2=mb.querySelector(":scope>.kstg-sp"),me2=mb.querySelector(":scope>.kstg-me");
  /* §102.7 NO FIGURE ON AN EVENT STAGE (owner OD 26/11 ~22:07Z, verbatim: "những cái khung sự kiện thế này là mình bỏ cái hình nhân vật luôn, mình chỉ để cái nền của sự kiện cho nó đẹp thôi, rồi sau đó hiện mấy cái lá bài và cái khung thông tin ở trên"; CANON OVERWRITE of «one figure»):
     a Bàn bài / thẻ gỗ event stage = the event background + the cards + the info box; figures stand only in a DIALOGUE (§102.2, two people talking). */
  if(!two){if(sp2)sp2.remove();if(me2)me2.remove()}

@@ -9,6 +9,7 @@
      T5 the LEFT figure is FULL BODY: its painted bottom is inside the host
      T8 (Fold) the RIGHT person's head top is level with box R's top (|Δ| ≤ KIT_TALK.gap+2): she stands directly under box L, no empty gap (RV-E2-90 F1)
      T6 box R lies left of the RIGHT figure (box R right ≤ right figure painted left + 2)
+   FIXTURE stage-nopic (r12 fix round 3): the stage talk with its event picture absent from KIT_CDNHAVE draws BOTH figures (T9 + T1–T8 on them); NOFIGFORCE=1 = negative probe (hides the figures → FAIL).
    usage: node dev/test/kit-talk-two.js <index.html> [out.json]   (SHOTS=<dir outside git>, DSF=2, SCAN_ONLY=1 = counts only) */
 const {chromium}=require('./lib/dlgs-off').pw('off');const fs=require('fs');const [,,SRC,OUT]=process.argv;const SZ=process.env.SZ?JSON.parse(process.env.SZ):[[755,1000],[1180,820]];
 const MEAS=()=>{const H=document.querySelector('#modal:not([hidden]) .dlg.kstage.kstalk')||document.querySelector('.kscn');if(!H)return null;const R=H.getBoundingClientRect();
@@ -35,7 +36,8 @@ const MEAS=()=>{const H=document.querySelector('#modal:not([hidden]) .dlg.kstage
    const L=m.bx.find(x=>x.k==='L'),Rb=m.bx.find(x=>x.k==='R'),[fl,fr]=m.figs;o.box={L:L&&[L.l,L.t,L.r,L.b].map(Math.round),R:Rb&&[Rb.l,Rb.t,Rb.r,Rb.b].map(Math.round)};
    if(!L||!Rb){o.bad.push('both boxes not shown '+m.bx.map(x=>x.k));o.T2=1}
    /* r12 fix round 2 (MAIN 226, OD:2976): a talk STAGE whose ground carries a scene picture shows NO figure (kit-scene-nofig owns that rule); its two boxes are still measured (T2) */
-   if(m.stage&&!fl&&!fr){o.nofig=1;if(L&&Rb){const d=Rb.t-L.b;o.gapLR=Math.round(d);if(d<-1||d>m.gap+2){o.T2=1;o.bad.push(`T2 box R top − box L bottom = ${Math.round(d)} (want 0…${m.gap+2})`)}}if(process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await p.screenshot({path:process.env.SHOTS+'/'+dev+'-'+name+'.png'})}ALL.push(o);return}
+   {const dr=f=>!!f&&f.b-f.t>40&&f.r-f.l>20;if(process.env.DBG&&/nopic/.test(name))console.log('DBGF',dev,JSON.stringify([fl,fr]));if(/nopic/.test(name)&&(!dr(fl)||!dr(fr))){o.T4=1;o.bad.push(`T9 picture-less talk stage (event picture missing from KIT_CDNHAVE) must DRAW both figures — left ${dr(fl)} right ${dr(fr)}`)}}
+   if(m.stage&&!fl&&!fr&&!/nopic/.test(name)){o.nofig=1;if(L&&Rb){const d=Rb.t-L.b;o.gapLR=Math.round(d);if(d<-1||d>m.gap+2){o.T2=1;o.bad.push(`T2 box R top − box L bottom = ${Math.round(d)} (want 0…${m.gap+2})`)}}if(process.env.SHOTS){fs.mkdirSync(process.env.SHOTS,{recursive:true});await p.screenshot({path:process.env.SHOTS+'/'+dev+'-'+name+'.png'})}ALL.push(o);return}
    for(const x of m.bx)for(const [i,f] of [fl,fr].entries()){if(!f)continue;const v=f.vis,w=Math.min(x.r,v.r)-Math.max(x.l,v.l),h=Math.min(x.b,v.b)-Math.max(x.t,v.t);if(w>4&&h>4){o.T1++;o.bad.push(`T1 box ${x.k} over figure ${i?'R':'L'} by ${Math.round(w)}x${Math.round(h)}`)}}
    if(L&&Rb){const d=Rb.t-L.b;o.gapLR=Math.round(d);if(d<-1||d>m.gap+2){o.T2=1;o.bad.push(`T2 box R top − box L bottom = ${Math.round(d)} (want 0…${m.gap+2})`)}}
    if(L&&fl&&(L.l<fl.r-2||L.t>m.R.t+(m.R.b-m.R.t)*.25)){o.T3=1;o.bad.push(`T3 box L ${Math.round(L.l)},${Math.round(L.t)} vs left fig right ${Math.round(fl.r)}`)}
@@ -53,6 +55,9 @@ const MEAS=()=>{const H=document.querySelector('#modal:not([hidden]) .dlg.kstage
   /* (a) the stage talk card */
   await reset();await p.evaluate(()=>ktalkSample());await p.waitForTimeout(1500);
   await tapThrough(()=>{const d=document.querySelector('#modal:not([hidden]) .dlg.kstage');const K=d&&d.__kstK;if(!K||K.ended)return null;const r=d.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height*.5]});await judge('stage-loinho');
+  /* (a2) FIXTURE (FOREMAN E2 c4 / MAIN 226): a talk stage whose event picture is MISSING (CDN miss: key absent from KIT_CDNHAVE → kitEvBg "") draws BOTH figures again; NOFIGFORCE=1 hides them = the negative probe (must FAIL) */
+  await reset();await p.evaluate(()=>{window.__cdnSv=[...KIT_CDNHAVE];KIT_CDNHAVE.clear()});await p.evaluate(()=>ktalkSample());await p.waitForTimeout(1500);
+  await tapThrough(()=>{const d=document.querySelector('#modal:not([hidden]) .dlg.kstage');const K=d&&d.__kstK;if(!K||K.ended)return null;const r=d.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height*.5]});if(process.env.NOFIGFORCE)await p.evaluate(()=>document.querySelectorAll('.dlg.kstage .kstg-fig').forEach(e=>e.remove()));if(process.env.DBG)console.log('DBGNP',dev,await p.evaluate(()=>{const d=document.querySelector('#modal .dlg.kstage');return JSON.stringify({q0:Q[0]&&{pid:Q[0].pid,bg:Q[0].bg,t:String(Q[0].t||Q[0].title||'').slice(0,40)},ev:window.kstgEvPic&&kstgEvPic(d),evbg:kitEvBg(Q[0]),cdn:KIT_CDNHAVE.size,art:!![...d.querySelectorAll('.k3ev img,.kdlgart img,.kpiart img,.k3mpic img')].length,two:d.classList.contains('kstalk'),figs:d.querySelectorAll('.kstg-fig').length})}));await judge('stage-nopic');await p.evaluate(()=>{(window.__cdnSv||[]).forEach(x=>KIT_CDNHAVE.add(x))});
   /* (b) the scene talk, then held under its hand */
   await reset();await p.evaluate(()=>ktalkSceneSample());await p.waitForTimeout(2600);
   await tapThrough(()=>{const L=document.querySelector('.kscn');if(!L||!L.__ktalk||L.__ktalk.i>=L.__ktalk.lines.length-1&&L.__ktalk.ended)return null;const r=L.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height*.12]});await judge('scene-talk');
