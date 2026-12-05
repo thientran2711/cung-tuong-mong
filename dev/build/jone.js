@@ -140,22 +140,26 @@ function pick(r,L,seed){const ok=L.filter(m=>!m.off);if(!ok.length)return null;c
  /* E2-N1-RIVAL (OD L2897, owner 30/11 ~02:40Z «kết quả là do máy tự chọn theo cái nào tôi có lợi nhất lúc đó»): a HARM tier runs the variant MOST USEFUL TO HER
     now = the best odds word among the tier's open variants (never heavier than the tier: the caller passes that tier only), tie → seeded rotation (co-op agree) */
  /* START_CORE law 2 (repeated 30/11 ~07:00Z «ONE BUTTON, MANY REAL RESULTS … results read differently each time»): the pool = her best odds word and the
-    word just below it (the pick favours her real state, never a far worse way), and the seed moves with every logged deed (seedOf: S.logSeq), so the
+    word just below it (the pick favours her real state, never a far worse way), and the seed moves with every run of the door (seedOf: S.oneN, RV-E2-91), so the
     next tap of the same tier reads another real outcome; the face, painted with the same seed, names the one the tap runs */
  /* RV-E2-13: only the area-(a) flat doors (FLAT); «Dò la» P5 = the «Chứng cứ» side (D-EVID-DOOR) keeps its LIVE equal-chance pick */
- if((M[r.k]||{}).harm&&!FLAT.has(r.k))return ok[h%ok.length];
- if((M[r.k]||{}).harm){const B=pool(ok);return B[h%B.length]}
+ if((M[r.k]||{}).harm&&!FLAT.has(r.k))return hrw(ok,seed);
+ if((M[r.k]||{}).harm){const B=pool(ok);return hrw(B,seed)}
  /* FAVOUR: the members whose odds WORD is the best word she has (never worse than her best old way, as she reads it), then the pref
     (his liked topic she knows / his favourite art · her strongest), then equal chance among the rest (seeded): variety of real outcomes, same word */
  /* a sure way and a «Rất vững» way read the same top word to her: one band */const lv=m=>{const o=oddsM(m);return o>=100?KIT_ODDS.length-1:(typeof oddsLv==="function"?oddsLv(o):Math.floor(o*KIT_ODDS.length/100))};
  const top=Math.max(...ok.map(lv));const C=ok.filter(m=>lv(m)===top);const pm=Math.max(...C.map(m=>prefOf(r,m)));const P=C.filter(m=>prefOf(r,m)===pm);
- return P[h%P.length]}
+ return hrw(P,seed)}
+/* RV-E2-91 (law 3, OD L2897 «the face names the one the tap runs»): the seeded choice = the member with the highest hash(seed:id) (rendezvous) — `list[h % n]` jumped to
+   another way whenever ANY other member opened or closed between the face paint and the tap (a re-hung plaque showed «Quạt mực», the ✓ ran «Hắt nước»); now the
+   pick moves only with the seed (law 2: each run of the door, S.oneN) or when the picked way itself closes */
+function hrw(L,seed){let b=null,bh=-1;for(const m of L){const v=hash(seed+"|"+(m.id!=null?m.id:txt(m.n)));if(v>bh){bh=v;b=m}}return b}
 ONE.lv=m=>{const o=oddsM(m);return o>=100?KIT_ODDS.length-1:(typeof oddsLv==="function"?oddsLv(o):Math.floor(o*KIT_ODDS.length/100))};
-ONE.pick=pick;ONE.seedOf=(r,p,t)=>seedOf(r,who(p),t)/* E2-DCHAIN-2: the face / tap seed (turn:buổi:who:door:tier:logSeq), read by tests — never a second rule */;
+ONE.pick=pick;ONE.seedOf=(r,p,t)=>seedOf(r,who(p),t)/* E2-DCHAIN-2: the face / tap seed (turn:buổi:who:door:tier:door-run-count), read by tests — never a second rule */;
 /* the pool a FLAT harm tier draws from (law 2 «many real results» + OD L2897 favour her): her best odds word and the word just below; the face lists exactly these (r3) */
 function pool(ok){const lv=ONE.lv;if(!ok.length)return ok;const top=Math.max(...ok.map(lv));return ok.filter(m=>lv(m)>=top-1)}
 ONE.pool=(r,L)=>{const ok=L.filter(m=>!m.off);return (M[r.k]||{}).harm&&FLAT.has(r.k)?pool(ok):ok};
-function seedOf(r,who,tier){let t=0,b=0,q=0;try{t=S.turn||0;b=S.buoi||0;q=(M[r.k]||{}).harm&&FLAT.has(r.k)?(S.logSeq||0):0}catch(e){}return [t,b,who==null?"":who,r.k,tier||"",q].join(":")}/* q: E2-N1-RIVAL law 2 «differently each time» (harm rows only) */
+function seedOf(r,who,tier){let t=0,b=0,q=0;try{t=S.turn||0;b=S.buoi||0;q=(M[r.k]||{}).harm&&FLAT.has(r.k)?((S.oneN||{})[r.k]||0):0}catch(e){}return [t,b,who==null?"":who,r.k,tier||"",q].join(":")}/* q: E2-N1-RIVAL law 2 «differently each time» (harm rows only). RV-E2-91 (law 3, OD L2897 «the face names the one the tap runs»): q = how many times THIS door has run (runM), never S.logSeq — any logged deed between the face paint and the tap (a walk, a day card, a re-open) moved the seed and the tap ran another way than the face («Quạt mực» shown, «Hắt trà» ran); the next run of the door still reads another outcome */
 /* the why of a pick (~01:00Z: the result says what really happened and why it was the one) */
 function whyOf(r,m,L){const ok=L.filter(x=>!x.off);if((M[r.k]||{}).harm)return"";
  const p=prefOf(r,m);const md=(M[r.k]||{}).pref;
@@ -173,7 +177,7 @@ function members(pp,r){const out=[];let p=null;if(pp.kind!=null)pp.i=doorIdx(pp)
 ONE.members=members;
 function who(p){try{const v=p&&p.ref;return v&&v.id!=null?v.id:(p&&p.kind)||""}catch(e){return""}}
 /* run one member and say why it was the one (talk results: on the pop-up line; every result: Nhật ký) */
-function runM(r,m,L,tier){const why=whyOf(r,m,L);const s0=typeof popMsg==="string"?popMsg:"";ONE.last={k:r.k,n:txt(m.n),id:m.id,tier:tier||null,why};
+function runM(r,m,L,tier){try{S.oneN=S.oneN||{};S.oneN[r.k]=(S.oneN[r.k]||0)+1}catch(e){}/* RV-E2-91: the door run count (seedOf q) */const why=whyOf(r,m,L);const s0=typeof popMsg==="string"?popMsg:"";ONE.last={k:r.k,n:txt(m.n),id:m.id,tier:tier||null,why};
  (ONE.hist=ONE.hist||[]).push(ONE.last);if(ONE.hist.length>400)ONE.hist.shift();
  try{m.go()}finally{try{const head=`${r.n}${tier?" · "+tier:""}: ${txt(m.n)}${why?" — "+why:""}`;
   /* after the member's own result (the bubble shows the result first; the real member + why follow) */
@@ -251,7 +255,7 @@ function memo(k,f){k=k+"#"+stamp();if(MC.c.has(k))return MC.c.get(k);const r=f()
    const m=m1||pick(r,L.map(x=>Object.assign({},x,{off:false})),sd);
    if(!m){d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được";return false}
    if(m1){d.lock=false;delete d.t}else{d.lock=true;d.t=(L[0]&&L[0].why)||d.t||"chưa làm được"}const nm=txt(m.n);
-   d.mx=String(m.x||"");/* D-FOCUS-GM (law 3): the picked member's OWN kit line, unflattened — the focus plaque reads its Được / Mất from it (jdf dfOneFace); the card keeps its ways face */
+   d.mx=String(m.x||"");d.pn=nm;/* RV-E2-91: the picked way's name — the ways face (ONE.face) always lists it with its own Tốn *//* D-FOCUS-GM (law 3): the picked member's OWN kit line, unflattened — the focus plaque reads its Được / Mất from it (jdf dfOneFace); the card keeps its ways face */
    if(m.a){/* the option fields the kit line reads (optLine: odds · tốn · được · hỏng) = the picked member's own */for(const f of ["o","oi","inner","c","w","l","lx","act","pk","k","tgt","tonIt"/* ITEM-USE (b) F-RV7 2: the chest pieces a member pays (kit tonIt) */]/* ACT-MOVE-6 law 3: k / tgt too — an act member (placeHarms k:spy …) keeps its AOUT result line */)if(m.a[f]!=null)d[f]=m.a[f];{const lx=String(m.a.x||"");d.x=/(^|·\s*)(thành|hỏng|kèm|được|bại)\s*:/i.test(lx.replace(/<[^>]+>/g,""))?`${lx} · (${nm})`/* ACT-MOVE-6 law 3: a labelled member line stays label-first (never «tên: thành: …» nested); the topic goes to Ghi chú */:[nm,lx].filter(Boolean).join(": ")}}
    else{d.o=oddsM(m);const ln=txt(m.x).replace(/^(Mong manh|Hiểm|Khó lường|Tùy duyên|Có cơ|Vững|Rất vững) · /,"");d.x=`${nm} · ${ln}`}
    {const F=L.filter(x=>!x.off);const X=costX(m,F.length?F:L);if(X.length)d.tonx=X}/* TALK-MERGE r2 (RV-214 r1 item 1, law 3, MAIN 212): no hidden cost on the ONE face */
@@ -338,7 +342,7 @@ if(typeof haOpts0==="function"){const h0=haOpts0;haOpts0=function(v){const O=h0.
    if(!G.has(key)){G.set(key,[]);out.push(key)}G.get(key).push(o)}
   return out.map(x=>{if(typeof x!=="string")return x;const L=G.get(x);if(L.length===1)return L[0];const r=DOOR.byK(L[0].door.k)||{k:L[0].door.k};
    /* E2-N1-RIVAL (OD L2897 «NPCs pick the variant best for THEM», law 1 + law 2 «differently each time»): inside the door + tier the NPC runs one of her two most useful variants (u), seeded */
-   const u=Math.max(...L.map(y=>y.u||0));const BU=L.slice().sort((x,y)=>(y.u||0)-(x.u||0)).slice(0,2)/* law 2 «differently each time»: her two most useful, the seed moves with S.logSeq */;const m=BU[hash(seedOf(r,(v&&v.id)+">"+(L[0].t&&L[0].t.id),L[0].door.tier))%BU.length];
+   const u=Math.max(...L.map(y=>y.u||0));const BU=L.slice().sort((x,y)=>(y.u||0)-(x.u||0)).slice(0,2)/* law 2 «differently each time»: her two most useful, the seed moves with each run of the door (S.oneN) */;const m=hrw(BU,seedOf(r,(v&&v.id)+">"+(L[0].t&&L[0].t.id),L[0].door.tier))/* RV-E2-91: rendezvous, not h % n */;
    ONE.npc=(ONE.npc||0)+1;return Object.assign({},m,{u,oneOf:L.map(y=>y.ak)})})}catch(e){console.error("jone npc",e);return O}}}
 })();
 
@@ -383,6 +387,10 @@ if(typeof haOpts0==="function"){const h0=haOpts0;haOpts0=function(v){const O=h0.
     let ton=X.ton.map(x=>typeof markTxt==="function"?pl(markTxt(x,"ton")):x);if(ton.some(x=>KH.test(x)&&!/^0\s/.test(x)))ton=ton.filter(x=>!/^0\s*khắc$/.test(x));ton=ton.filter(x=>!/^không( tốn gì)?$/.test(x));/* a «0 khắc» beside the way's real khắc (in-person act lines) is not a second price */if(wf)wf.split(" · ").forEach(x=>ton.push(`${pl(markTxt(x,"ton"))} khi thành`));
     const kem=wf?X.kem.filter(x=>!wf.split(" · ").some(y=>x.split(" ")[0]===y.split(" ")[0])):X.kem;
     return {t,nm,lab:`${t?TIER[t]+" ":""}${nm}`,low:`${t?t+" ":""}${nm}`,odds:X.odds,ton,gain:X.gain,kem,fail:X.fail,off:o.off?pl(o.off.why||"chưa làm được"):"",oneOf:X.more.filter(x=>/^ra một trong/.test(x))}});
+   /* RV-E2-91 (law 3 + MAIN 212 «no hidden cost», d-focus-gm «Hãm hại · nhẹ»): on a ONE door the tap runs the PICKED way (d.pn, its own line d.mx) — the door card rows
+      need not hold it, and the lifted plaque named only the other ways' prices («Hắt nước: … · Đẩy xuống hồ sen: …») while the ✓ took «2 khắc, Đức 4»: the pick
+      stands first with its own exact Tốn */
+   if(d.one==="one"&&d.pn&&d.mx&&!W.some(w=>w.nm===pl(d.pn))){const X=parts(d.mx);const ton=X.ton.map(x=>typeof markTxt==="function"?pl(markTxt(x,"ton")):x).filter(x=>!/^không( tốn gì)?$/.test(x));W.unshift({t:"",nm:pl(d.pn),lab:pl(d.pn),low:pl(d.pn),odds:X.odds,ton,gain:X.gain,kem:X.kem,fail:X.fail,off:"",oneOf:[]})}
    /* the old face stays when no way costs more than khắc and none loses anything */
    if(!W.some(w=>w.ton.some(x=>!KH.test(x))||w.kem.length||w.fail.length))return null;
    const it=(h,c)=>({h,c});

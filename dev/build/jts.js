@@ -198,9 +198,15 @@ function tsMendL(v){const p=v&&v.queen&&rivals[0]===v?{kind:"hh",ref:v}:{kind:"r
 /* the opener's Được names the flat set the card opens (F-LAW2-GIFT): Nhẹ Tạ lỗi / Nhún nhường · Vừa Thỉnh an · Nặng Biếu quà làm lành */
 function tsMendFace(L){const n=L.filter(a=>tsMendTier[a.n]==="nhẹ").map(a=>a.n),t=L.some(a=>a.n==="Thỉnh an");
  return [n.length?`nhẹ: ${n.join(" hay ")}`:"",t?"vừa: Thỉnh an":"","nặng: Biếu quà làm lành"].filter(Boolean).join(" · ")}
-function tsOptMend(v){if(!v)return null;const L=tsMendL(v),G=BAL.tsGift;const can0=L.length>0||S.bac>=G.bac;
- return tsOpt({n:`Làm lành với ${tsNm(v)}`,need:can0?[]:[{t:`Bạc ${G.bac} để biếu quà (có ${S.bac})`,ok:false}],duoc:[tsMendFace(L)],kem:[`${tsOanTxt(v)} · ghen ${v.ghen||0}`],
-  later:1,go:()=>{tsOpener();/* an opener: the act it opens shows its own result */tsDil(mkP("tsmend",{v:v.id}),`Làm lành với ${tsNm(v)}`)}})}
+function tsOptMend(v){if(!v)return null;const L=tsMendL(v),G=BAL.tsGift;const n=`Làm lành với ${tsNm(v)}`;
+ /* RV-E2-91 (law 2 «one button + at most ONE level», D-CHAIN CA-D1 «Làm lành = one tap, the game picks the road»): the warn card / the Nguy hiểm chung panel is
+    already the level — «Làm lành» opened a 2nd card (PEND.tsmend Nhẹ · Vừa · Nặng). It now runs in ONE tap the lightest road that works, from LIVE's own tsmend rows
+    (F-LAW2-GIFT fold: Tạ lỗi / Nhún nhường · Thỉnh an · Biếu quà làm lành — same rows, same go); the face names it in the title (law 3) */
+ let P=null;try{P=PEND.tsmend({v:v.id})}catch(e){}const bare=r=>String(r&&r.n||"").replace(/<[^>]+>/g,"").replace(/ · (nhẹ|vừa|nặng)$/,"");
+ const R=((P&&P.o)||[]).filter(r=>r&&!/^Thôi$/.test(bare(r)));const ok=R.filter(r=>!r.tsDis&&!r.off&&typeof r.go==="function");
+ if(!ok.length){const nd=(R[0]&&R[0].need&&R[0].need.length)?R[0].need:[{t:`Bạc ${G.bac} để biếu quà (có ${S.bac})`,ok:false}];return tsOpt({n,need:nd.map(x=>Object.assign({},x,{ok:false})),duoc:[tsMendFace(L)],kem:[`${tsOanTxt(v)} · ghen ${v.ghen||0}`]})}
+ const b=ok[0],bn=bare(b);/* the road is named in the title («Làm lành với … — <road>»); its line = that road's own line (a «ra một trong» note would file under Mất on a plaque) */
+ return Object.assign({},b,{n:tsRoadN(n,bn),tsWay:bn,tsWays:R.map(bare),tsLater:false,later:false})}
 PEND.tsmend=p=>{const v=RV(p.v);if(!v||v.alive===false||v.out)return null;const G=BAL.tsGift;
  /* Tạ lỗi / Nhún nhường are gạt đi while her oán is at or above her own forgiving line (jnet netForgive, the same check the act runs): said on the card */
  const fg=netForgive(v,S),th=netTh(v,"nguoi");
