@@ -27,7 +27,7 @@ const host=()=>CW.seat==="a";
 const lvl3=()=>{try{return typeof thinW==="function"&&thinW()}catch(e){return false}};
 const live=()=>!!(CW.on&&CW.seat&&S&&!lvl3());
 const pidOf=seat=>seat==="a"?901:902;
-const NOADD=new Set(["mood","rank","buoi","tuan","month","year","turn","age","era","face","hue","fid","fc","fk","id","sid","rid","week","life","step","done","pal","used","lastPromo","vacSince","pregWk","preg","srk","pid","v","seatBan","until","at","wx"]);
+const NOADD=new Set(["mood","rank","buoi","tuan","month","year","turn","age","era","face","hue","fid","fc","fk","id","sid","rid","week","life","step","done","pal","used","lastPromo","vacSince","pregWk","preg","srk","pid","v","seatBan","until","at","wx",/* B-COOP-N14-4: pace stamps + carries (same list as merge.js) */"gLw","pLw","gUc","pUc","gcc","pcc","agw","agc","occ","gen"/* RV-19: jmort successor generation, relayed live */]);const NOADDM=new Set(["agw","agc","occ"]);/* entries of these maps take the map's rule */
 /* world housing (jpal palFix: who heads which house, who lives in whose side hall) is DERIVED from the world; at level < 3 the HOST alone
    authors it: the guest's own palFix (deser / render / month) leaves every world person's housing as it was (her own S housing is hers), her
    week end carries the room base's housing (so m3 never adds two seats' resHead ids: R#11.resHead A=2 B=3 → 4 = a third consort), and the
@@ -56,19 +56,33 @@ function canon(){const d=ser(),pid=pidOf(CW.seat);const W={S:{},R:[]};for(const 
 function eq(a,b){return a===b||JSON.stringify(a)===JSON.stringify(b)}
 /* ops: ["s",path,value] set · ["d",path] delete · ["a",path,elem] add an id element · ["r",path,"i5"|"s7"] remove an id element.
    path steps: "S" | "R" | key | ["i",id] / ["s",sid] (array element by id / sid) */
-function diff(b,n){const ops=[];let skip=0;
- const walk=(bv,nv,path,key)=>{if(eq(bv,nv))return;if(typeof key==="string"&&key.slice(0,2)==="__")return;
+/* T13 (coop-emo-seat «start: same world» R#n.emo.4 = the week stamp m.w, host 3 | guest 0; law 6 one world + law 11 whole family):
+   a value the week merge takes from the HOST ONLY never counts a number twice (the guest's toCanon puts the room base's copy back before
+   the merge: HOST_ONLY world keys, jcoopworld toCanon; every world person's feeling group EMO_G, jcoopone CW.emoHost), so it is sent WHOLE,
+   its numbers included. Before: the diff walked into it like any record and kept every number except NOADD for the merge — a new feeling
+   reached her as {k, v, why, t, e, c} with the OLD week stamp w (and a stacked feeling with its old w), so for the rest of the week her
+   seat read a feeling stamped at another week (jemo / jevb / jmoodknow read e.w === this week: mistress mood, the cause box, migrations).
+   The person positions here are exactly emoHost's: R[id], R[id].staff[sid], R[id].kids, S.emp, S.thO, S.court[c], S.men[i]. */
+const HOK=new Set(X.HOST_ONLY||[]);
+const EMOG=()=>new Set(CW.emoG||["emo","mk","emoH","mck"]);
+function emoAt(path){const n=path.length;/* path = the person's own path (the feeling key comes next) */
+ if(path[0]==="R")return n===2&&Array.isArray(path[1])||n===4&&(path[2]==="staff"||path[2]==="kids")&&Array.isArray(path[3]);
+ if(path[0]==="S")return n===2&&(path[1]==="emp"||path[1]==="thO")||n===3&&path[1]==="court"&&typeof path[2]==="string"||n===3&&path[1]==="men"&&Array.isArray(path[2]);
+ return false}
+HL.emoAt=emoAt;
+function diff(b,n){const ops=[];let skip=0;const EG=EMOG();
+ const walk=(bv,nv,path,key,ho)=>{if(eq(bv,nv))return;if(typeof key==="string"&&key.slice(0,2)==="__")return;
   if(nv===undefined){ops.push(["d",path]);return}
-  if(isNum(bv)&&isNum(nv)&&!NOADD.has(key)&&!HSET.has(key)){skip++;return}
-  if(plain(bv)&&plain(nv)){for(const k of new Set(Object.keys(bv).concat(Object.keys(nv))))walk(bv[k],nv[k],path.concat([k]),k);return}
+  if(isNum(bv)&&isNum(nv)&&!ho&&!NOADD.has(key)&&!HSET.has(key)){skip++;return}
+  if(plain(bv)&&plain(nv)){for(const k of new Set(Object.keys(bv).concat(Object.keys(nv))))walk(bv[k],nv[k],path.concat([k]),NOADDM.has(key)?key:k,ho||EG.has(k)&&emoAt(path));return}
   if(idArr(bv)&&idArr(nv)){const bm=new Map(bv.map(e=>[idOf(e),e])),nm=new Map(nv.map(e=>[idOf(e),e]));
-   for(const [i,e] of nm){const st=[i[0],i[0]==="i"?e.id:e.sid];if(bm.has(i))walk(bm.get(i),e,path.concat([st]),key);else ops.push(["a",path,e])}
+   for(const [i,e] of nm){const st=[i[0],i[0]==="i"?e.id:e.sid];if(bm.has(i))walk(bm.get(i),e,path.concat([st]),key,ho);else ops.push(["a",path,e])}
    for(const [i] of bm)if(!nm.has(i))ops.push(["r",path,i]);return}
   ops.push(["s",path,nv===undefined?null:nv])};
- for(const k of new Set(Object.keys(b.S).concat(Object.keys(n.S))))walk(b.S[k],n.S[k],["S",k],k);
+ for(const k of new Set(Object.keys(b.S).concat(Object.keys(n.S))))walk(b.S[k],n.S[k],["S",k],k,HOK.has(k));
  for(const id of new Set(Object.keys(b.R).concat(Object.keys(n.R)))){const bv=b.R[id],nv=n.R[id];
   if(!bv&&nv){ops.push(["a",["R"],nv]);continue}if(bv&&!nv){ops.push(["r",["R"],"i"+id]);continue}
-  for(const k of new Set(Object.keys(bv).concat(Object.keys(nv))))walk(bv[k],nv[k],["R",["i",bv.id],k],k)}
+  for(const k of new Set(Object.keys(bv).concat(Object.keys(nv))))walk(bv[k],nv[k],["R",["i",bv.id],k],k,EG.has(k))}
  HL.stat.skipNum+=skip;return ops}
 HL.diff=diff;HL.canon=canon;
 
@@ -182,8 +196,13 @@ if(typeof f88Take==="function"){const t0=f88Take;f88Take=function(who,k){try{if(
 function gSnap(){const M=new Map();try{for(const p of worldPeople())if(p&&!mine(p))M.set(p,p.fid==null?null:p.fid)}catch(e){}return M}
 function gBack(M,n0){let n=0;try{const U=typeof figUsed==="function"?figUsed():null;const add=new Set();for(const [p,f] of M){const now=p.fid==null?null:p.fid;if(now!==f){if(now)add.add(now);if(f==null)delete p.fid;else p.fid=f;n++}}
   if(U&&add.size&&U.length>n0){const keep=U.slice(0,n0),tail=U.slice(n0).filter(x=>!add.has(x));U.length=0;keep.concat(tail).forEach(x=>U.push(x))}}catch(e){}if(n)HL.stat.gBack=(HL.stat.gBack||0)+n;return n}
+/* B-COOP-N14-5 T5 (coop-e2e LIVE a98f9b96 3 of 5 runs «after week N: the same world», R#n.emoH: the host's live list two causes ahead of the
+   guest's = the room base): a HOST act on a world person (a visitor card «Tiếp đón nồng hậu» / «Tiếp rồi đem chuyện đi kể…» → relAdd/affAdd →
+   emoSet) wrote the world but set off no check — only faces, nets, houses, asks and the week end did — so the friend read the old feelings until
+   some other trigger (laws 6 one world, 11 whole family: every host world write). Every host render (each step ends in one) now books ONE check
+   (the 250 ms timer of soon(); a pending one is never pushed back, so a busy screen cannot starve it); check sends only what changed. */
 if(typeof render==="function"){const r0=render;render=function(){const g=live()&&!host();let M=null,n0=0;if(g)try{M=gSnap();n0=typeof figUsed==="function"?figUsed().length:0}catch(e){M=null}
-  const r=r0.apply(this,arguments);try{if(live()&&host()){if(fidScan())soon("pick");whenReady()}else if(g&&M)gBack(M,n0)}catch(e){}return r};window.render=render}
+  const r=r0.apply(this,arguments);try{if(live()&&host()){if(fidScan())soon("pick");else if(!tmr)soon("step");whenReady()}else if(g&&M)gBack(M,n0)}catch(e){}return r};window.render=render}
 
 /* ---------- the guest never stores a world person's face ---------- */
 function mine(who){try{if(!S||who===S||who===S.maid)return true;if((S.staff||[]).includes(who))return true;
@@ -295,6 +314,11 @@ function nmText(x){try{if(typeof nmRewrite!=="function"||!x[2])return;const b=ty
 /* after her next merged week: her P came back from her own end (which may have left with the old texts) */
 function nmAgain(){if(!live()||host())return;const w=COOP.state.week||0;HL.nm=HL.nm.filter(x=>w-x.w<=2);const q=quiet;quiet=true;CW.inFC=(CW.inFC||0)+1;try{for(const x of HL.nm)nmText([x.o,x.n,x.r])}finally{quiet=q;CW.inFC--}}
 HL.apply=apply;
+/* B-COOP-N14-5 T5 r2 (fx1: the host's buổi end right after the merged week — bend → NPC lives: ky.got, dlog, emoH… — wrote the world with
+   no render after it while a card was up, so no check ran inside the 8 s the seats are compared): a slow BEAT on the host books one check
+   every BAL.coopTm.hlBeatMs while the room is live (check sends only what changed; ~10 ms). Any host world write reaches her within one beat,
+   whatever wrote it (law 11: no trigger list to keep complete). */
+setInterval(()=>{try{if(CW.on&&live()&&host()&&!tmr)soon("beat")}catch(e){}},BAL.coopTm.hlBeatMs);
 COOP.on("act",m=>{if(!m||m.k!==K||!CW.on||m.from===CW.seat)return;try{if(m.rsv){rsvTake(m.rsv);if(!m.ask)return}if(m.ask){if(host()&&CW.base)baseFrom(CW.base,"ask");return}apply(m)}catch(e){console.error("hl apply",e)}});
 /* the guest (re)opened the room (reload / rejoin / first join): she was rebuilt from the room's C; she asks for the host's writes since.
    A FIRST join has no world of hers at "start" (she waits for the host's world, then picks her person: "state" -> newLife): the host's

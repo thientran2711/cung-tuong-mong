@@ -2,14 +2,14 @@
    For each kind of group a, every caller path used by mg-ready-guide (playArt / startContest), press «Sẵn sàng», and also «Hướng dẫn»:
    the play area (the kit game box minus the rules block .kgr, the kit chips/clock/progress, the guided-round bar) holds NO visible text node
    except pure numbers/score/clock. Prints the scan table kind | words. --scan = print only, never fail. */
-const {chromium}=require('playwright');const path=require('path');
+const {chromium}=require('playwright');const KG=require('./lib/kit-guide');/* K-MG-GUIDE: the kit guiding line is allowed (lib/kit-guide.js) */const path=require('path');
 const A=process.argv.slice(2);const scan=A.includes('--scan');const pos=A.filter(a=>!a.startsWith('--'));
 const URL0=pos[0]||'dev/index.html';const URL=/^(https?|file):/.test(URL0)?URL0:'file://'+path.resolve(URL0);
 const [VW,VH]=(pos[1]||'755x1000').split('x').map(Number);
 const KINDS=['dan','hat','co','dauho','ban','ve','hoa','theu','kim','mua','huong','doden','den','tat','ne'];
 const GW=60,longW=a=>(a||[]).some(t=>t.replace(/\s+«.*$/,'').length>GW);const res=[];const ok=(c,m,x)=>{res.push(!!c);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x):''))};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:VW,height:VH}});await require('./lib/veil').guard(p);const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.addInitScript(()=>{window.__ct=null;const ok=t=>/^[^\p{L}]*$/u.test(t)||/^Gió (lặng|(ngược|xuôi) (nhẹ|vừa|mạnh))$/.test(t);/* owner 21/11: guide words that are needed stay (Đầu hồ wind line, dauho-lv5) */
+ await p.addInitScript(KG.SRC);await p.addInitScript(()=>{window.__ct=null;const ok=t=>/^[^\p{L}]*$/u.test(t)||/^Gió (lặng|(ngược|xuôi) (nhẹ|vừa|mạnh))$/.test(t)||(window.__kitGuideNow&&window.__kitGuideNow());/* owner 21/11: guide words that are needed stay (Đầu hồ wind line, dauho-lv5) */
   for(const f of['fillText','strokeText']){const o=CanvasRenderingContext2D.prototype[f];CanvasRenderingContext2D.prototype[f]=function(t){if(window.__ct&&!ok(String(t).trim()))window.__ct.add(String(t).trim());return o.apply(this,arguments)}}});
  await p.goto(URL,{waitUntil:'domcontentloaded'});await p.waitForTimeout(2500);
  await p.evaluate(()=>{localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0;Q.length=0;

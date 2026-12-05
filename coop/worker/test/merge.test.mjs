@@ -20,4 +20,31 @@ assert.equal(merge3({emp:{mood:1}},{emp:{mood:3}},{emp:{mood:0}}).emp.mood,3); /
   assert.deepEqual(merge3({ S: { kidUsed: [1, 2] } }, { S: { kidUsed: [1, 2, 3] } }, { S: { kidUsed: [1, 2, 4] } }).S.kidUsed, [1, 2, 3, 4]);
   assert.deepEqual(merge3({ S: { nmOrd: ["a"] } }, { S: { nmOrd: ["a", "b"] } }, { S: { nmOrd: ["a", "c"] } }).S.nmOrd, ["a", "b"]); // other lists: host whole, unchanged
 }
+/* B-COOP-N14-4 (MAIN 224, F-RV20): the host replaced a court official this week (jmort: same object, .gen + 1, af = {}) → the guest's own row on
+   the dead man (af[902]) and her number on him never land on the successor; a person NOT replaced still takes her row (control) */
+{ const b0 = { W: { S: { court: { tq: { name: "Old", af: {}, kh: 5 }, ty: { name: "Doc", af: {}, kh: 5 } } } } };
+  const a0 = { W: { S: { court: { tq: { name: "New", af: {}, gen: 1, kh: 0 }, ty: { name: "Doc", af: {}, kh: 6 } } } } };
+  const g0 = { W: { S: { court: { tq: { name: "Old", af: { 902: -8 }, kh: 7 }, ty: { name: "Doc", af: { 902: -3 }, kh: 7 } } } } };
+  const M = merge3(b0, a0, g0).W.S.court;
+  assert.deepEqual(M.tq, a0.W.S.court.tq);              // replaced: the host's new man whole (no af[902], no +2 on kh)
+  assert.deepEqual(M.ty.af, { 902: -3 }); assert.equal(M.ty.kh, 8); // not replaced: her row + her delta land (control)
+  const b1 = { W: { S: { court: { tq: { name: "New", af: {}, gen: 1 } } } } };   // a later week: gen equal on all three → normal merge
+  assert.deepEqual(merge3(b1, { W: { S: { court: { tq: { name: "New", af: {}, gen: 1, kh: 1 } } } } }, { W: { S: { court: { tq: { name: "New", af: { 902: 2 }, gen: 1 } } } } }).W.S.court.tq.af, { 902: 2 });
+}
+/* B-COOP-N14-4 (pace side-state): stamps and carries of the jealousy / dislike / oán pace are states — both seats moved: the host's value, never a sum */
+{ const b0 = { R: [{ id: 1, gLw: 10, gUc: 0.2, pLw: 3, pUc: 0.1, gcc: 0.3, pcc: 0.4, agw: { 901: 10 }, agc: { 901: 0.2 }, occ: { 901: 0.1 }, suc: 50 }] };
+  const a0 = { R: [{ id: 1, gLw: 14, gUc: 0.5, pLw: 5, pUc: 0.6, gcc: 0.5, pcc: 0.6, agw: { 901: 14 }, agc: { 901: 0.5 }, occ: { 901: 0.4 }, suc: 54 }] };
+  const g0 = { R: [{ id: 1, gLw: 13, gUc: 0.7, pLw: 4, pUc: 0.9, gcc: 0.9, pcc: 0.8, agw: { 901: 13, 902: 12 }, agc: { 901: 0.9 }, occ: { 901: 0.8 }, suc: 44 }] };
+  const r = merge3(b0, a0, g0).R[0];
+  for (const k of ["gLw", "gUc", "pLw", "pUc", "gcc", "pcc"]) assert.equal(r[k], a0.R[0][k], k);
+  assert.deepEqual(r.agw, { 901: 14, 902: 12 }); assert.deepEqual(r.agc, { 901: 0.5 }); assert.deepEqual(r.occ, { 901: 0.4 });
+  assert.equal(r.suc, 48); // an amount still adds (control)
+  assert.equal(merge3(b0, b0, g0).R[0].gLw, 13); // only the guest moved: hers lands
+}
+/* RV-19 ticket: the guest already sees the successor (gen relayed live, = host) and acts on HIM this week → her act lands on the successor */
+{ const b0 = { W: { S: { court: { tq: { name: "Old", af: { 902: -8 }, kh: 5, gen: 1 } } } } };
+  const a0 = { W: { S: { court: { tq: { name: "New", af: {}, kh: 0, gen: 2 } } } } };
+  const g0 = { W: { S: { court: { tq: { name: "New", af: { 902: 4 }, kh: 0, gen: 2 } } } } };
+  const t = merge3(b0, a0, g0).W.S.court.tq; assert.equal(t.name, "New"); assert.equal(t.gen, 2); assert.deepEqual(t.af, { 902: 4 });
+}
 console.log("merge ok");
