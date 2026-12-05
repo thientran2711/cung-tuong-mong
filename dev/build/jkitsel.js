@@ -77,13 +77,13 @@ const kitScene={
     L.figs.forEach((f,i)=>f.animate([{transform:"translateX(-60px)",opacity:0},{transform:"none",opacity:1}],{duration:520,delay:D+180+i*150,easing:"cubic-bezier(.2,.8,.3,1)",fill:"both"}));
     L.boxes.forEach((b,i)=>b.animate([{transform:"translateX(40px)",opacity:0},{transform:"none",opacity:1}],{duration:360,delay:D+620+i*260,easing:"ease-out",fill:"both"}));return D},
    close:cb=>kitScene.close(false,cb)};kitScene.cur=S0;return S0},
- async fig(L,src,{cx,top=0,fh,z=2}={}){if(src&&typeof src==="object"){try{src=figFor(src)}catch(e){src=""}}const im=new Image();im.className="kscn-fig";im.crossOrigin="anonymous";im.alt="";im.src=src;
+ async fig(L,src,{cx,top=0,fh,z=2}={}){if(src&&typeof src==="object"){const p0=src;try{src=figFor(p0)}catch(e){src=""}if(!src&&typeof p0.src==="string"&&p0.src)src=p0.src;/* r11 keeper 23: a {src,n} figure (jdlgs dlgsPer — every dialogue scene) is its own picture; before, figFor({src}) gave "" and EVERY dialogue scene stood on silhouettes (LIVE 6c72039e) */if(!src){try{src=typeof kitFigOf==="function"?kitFigOf(p0)||"":""}catch(e){src=""}}/* r5 (B-RV-9 REVIEW 6, law 9): a person whose looks have no own figure (figFor "" — seen for HER in some lives) takes the kit figure fallback (kitFigOf: the kit silhouette), never an empty src (an empty <img> drew a thin outlined frame and no head was kept clear) */}const im=new Image();im.className="kscn-fig";im.crossOrigin="anonymous";im.alt="";im.src=src;
   /* WHITE-VEIL-2 (KIT §97.4, owner 29/11 «màn hình trắng»): the scene NEVER waits for its figure. It stands AT ONCE on its kit ground (silhouette ratio, kitFigLate), the
      picture fades in when decoded; on load it is re-laid with its own ratio + painted box before it shows (a figure moved meanwhile, e.g. selxMove, keeps its height + centre) */
   const E=KIT_SCN.edge,w=L.g.w;let mine="";
   const lay=G=>{const fw=fh*G.ar;im.ob=G.ob;let x=cx-fw/2;const l=x+G.ob.l*fw,r=x+G.ob.r*fw;if(l<E)x+=E-l;else if(r>w-E)x-=r-(w-E);
    let y=top;const tt=y+G.ob.t*fh;if(tt<E&&top<=E)y+=E-tt;im.style.height=fh+"px";im.style.width=fw+"px";im.style.top=y+"px";im.style.left=x+"px";im.style.zIndex=z;mine=[im.style.left,im.style.top,im.style.height].join()};
-  const G0=typeof kitFigLate==="function"?kitFigLate(im,G=>{if(!im.isConnected)return;if([im.style.left,im.style.top,im.style.height].join()===mine)return lay(G);
+  const G0=typeof kitFigLate==="function"?kitFigLate(im,G=>{if(!im.isConnected)return;/* r5 (B-RV-9 REVIEW 6, §101.10b): a figure that arrives late moves its head band — a turned card already up is placed again clear of it */setTimeout(()=>{try{if(typeof kitHandReplate==="function")kitHandReplate()}catch(e){}},0);if([im.style.left,im.style.top,im.style.height].join()===mine)return lay(G);
    const h=parseFloat(im.style.height)||fh,w0=parseFloat(im.style.width)||0,c=(parseFloat(im.style.left)||0)+w0/2,nw=h*G.ar;im.ob=G.ob;im.style.width=nw+"px";im.style.left=(c-nw/2)+"px"}):{ar:im.naturalWidth?im.naturalWidth/Math.max(1,im.naturalHeight):730/1350,ob:{l:0,r:1,t:0,b:1}};
   lay(G0);L.appendChild(im);L.figs.push(im);return im},
  /* A1 geometry: {msgr: person|src|null, me: person|src, story:[nodes], storyTitle, choice:[nodes] (one .opts), choiceTitle, kind, seal} */
@@ -130,7 +130,7 @@ kitScene.focus=function(L,o){if(!L||!L.figs)return;o=o||{};const i=o.fig||0,f=L.
  const K=(window.BAL&&BAL.kdlg)||{},sc=K.focusScale||1.5,g=L.g,r=f.getBoundingClientRect(),lr=L.getBoundingClientRect();const cx=(r.left+r.width/2)-lr.left,tx=(o.cx!=null?o.cx:g.w*.32)-cx;
  f.classList.add("kscn-fbig");f.style.transformOrigin="50% 18%";f.style.transform=`translateX(${Math.round(tx)}px) scale(${sc})`;const bg=L.querySelector(".kscn-bg");if(bg)bg.style.filter=`blur(${K.focusBlur||14}px) brightness(.8)`;L.__kfi=i};
 kitScene.unfocus=function(L){if(!L||!L.figs)return;L.figs.forEach(g=>{try{g.getAnimations().forEach(x=>x.cancel())}catch(e){}});L.classList.remove("kscn-focus");L.figs.forEach(g=>{g.classList.remove("kscn-fhide","kscn-fbig");g.style.transform="";g.style.transformOrigin=""});const bg=L.querySelector(".kscn-bg");if(bg)bg.style.filter="";L.__kfi=null};
-const kitDialogue={play(Sc,o){o=o||{};const L=Sc.L,lines=(o.lines||[]).slice();let i=-1,cur=null,box=null,lineEl=null,ended=false;
+const kitDialogue={play(Sc,o){o=o||{};if(o.log&&typeof kitTalk!=="undefined")return kitDialogue.log(Sc,o);const L=Sc.L,lines=(o.lines||[]).slice();let i=-1,cur=null,box=null,lineEl=null,ended=false;
   const pos=(ln,n)=>typeof o.box==="function"?o.box(ln,n):(o.box||{x:Math.round(L.g.w*.46),y:L.g.H-190,w:Math.round(L.g.w*.5)});
   const mk=ln=>{if(box){box.remove();L.boxes=L.boxes.filter(b=>b!==box)}lineEl=document.createElement("div");lineEl.className="kdv-line";const hint=document.createElement("div");hint.className="kdv-next";hint.textContent="Chạm để tiếp ▸";
    box=Sc.box(ln.who||"",[lineEl,hint],pos(ln,i),{y:36});box.classList.add("kdv-box");return box};
@@ -139,6 +139,17 @@ const kitDialogue={play(Sc,o){o=o||{};const L=Sc.L,lines=(o.lines||[]).slice();l
   const tap=e=>{if(ended)return;if(e&&e.type==="keydown"&&!/^(Enter| )$/.test(e.key))return;if(e&&e.target&&e.target.closest&&e.target.closest(".kmend,button"))return;if(cur&&!cur.done)cur.finish();else next()};
   const stop=fin=>{if(ended)return;ended=true;L.removeEventListener("click",tap);document.removeEventListener("keydown",tap);if(cur)cur.stop();kitScene.light(L,null);kitScene.unfocus(L);if(box){box.remove();L.boxes=L.boxes.filter(b=>b!==box)}if(fin)try{o.onDone&&o.onDone()}catch(e){console.error(e)}};
   L.addEventListener("click",tap);document.addEventListener("keydown",tap);next();return{skip:()=>tap(),stop:()=>stop(false),get index(){return i}}}};
+/* §95.6 TWO-BOX MODE (owner OD 30/11 ~12:55Z + ~14:45Z): kitDialogue.play(Sc,{log:true,lines,box,onLine,onDone}) = the same scene with the KIT §95.6 kitTalk layout:
+   fig 0 (left) → TOP box, fig 1 (her / the second person, right) → BOTTOM box, fig null → narration; the speaker + own box lit (kitScene.light); «Xem thêm» = the whole log;
+   after the last line is typed the NEXT tap ends (onDone) — the caller then shows its choices in the same scene. box = the log column {x,y,w,h} (default: the
+   scene width under the faces). Returns {skip(),stop(),index}. */
+kitDialogue.log=function(Sc,o){const L=Sc.L,g=L.g||{w:L.clientWidth,H:L.clientHeight},src=(o.lines||[]);let ended=false,T=null;
+ const lines=src.map(l=>({side:l.fig===0?"l":l.fig===1?"r":l.fig==null?"n":(l.fig>1?"l":"r"),who:l.who||"",text:l.text,fig:l.fig}));
+ const b0=typeof o.box==="function"?o.box(null,0):o.box,box=b0&&b0.h?b0:kitTalk.room(L);/* r11: no log column given = the ONE two-box layout (kitTalk.two) *//* a speech-box place (no height) is not a log column: the log takes the scene under the faces */
+ const stop=fin=>{if(ended)return;ended=true;L.removeEventListener("click",tap);try{T&&T.destroy()}catch(e){}kitScene.light(L,null);if(fin)try{o.onDone&&o.onDone()}catch(e){console.error(e)}};
+ const tap=e=>{if(ended)return;if(e&&e.target&&e.target.closest&&e.target.closest(".kmend,button,.ktalk-full"))return;if(T&&T.fullOn)return;if(T&&T.ended)return stop(true);T&&T.tap()};
+ T=kitTalk.open(L,{lines,box,light:s=>{const k=s==="l"?lines[Math.max(0,T?T.i:0)].fig:s==="r"?1:null;kitScene.light(L,s==null?null:(k==null?(s==="l"?0:1):k))},onLine:(i,ln)=>{try{o.onLine&&o.onLine(i,src[i])}catch(e){}}});if(!(b0&&b0.h)&&typeof kitTalk.track==="function")kitTalk.track(L,T);
+ L.addEventListener("click",tap);return{skip:()=>tap(),stop:()=>stop(false),get index(){return T?T.i:-1},talk:T}};
 window.kitTypeLine=kitTypeLine;window.kitDialogue=kitDialogue;
 (function(){const st=document.createElement("style");st.id="kdv-css";st.textContent=`
 .kdw{visibility:hidden}.kdw.on{visibility:visible}

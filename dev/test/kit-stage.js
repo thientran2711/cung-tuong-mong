@@ -1,7 +1,7 @@
 /* kit-stage.js — KIT §102 kitStage «sân khấu không khung» + §102.2 dialogue (KK33, owner 25/11 ~21:50Z / ~21:55Z / ~22:00Z). Fold 755x1000 + iPad 1180x820, real c2a «Tân quân lập uy · Chương 2».
    CARDS: the frame is a stage (no panel: no border / shadow on the dialog), both figures inside the layer, no face under the story box or the plate,
    on one page the story box never over the upper half of a painted figure (KIT_STAGE.bodyK), the hand inside the layer, card faces = picture + name (no odds), the figures visible after the entrance.
-   DIALOGUE (Q item talk:1): one line at a time in the bubble, a real tap on the stage = the next line, after the last line thẻ gỗ (all at once, ≤ 7, no pages) beside her,
+   DIALOGUE (Q item talk:1, KIT §95.6, OD 30/11 ~12:55Z + ~14:45Z): TWO speech boxes (top = left person, bottom = right person), a real tap on the stage = the next line in its speaker's box, «Xem thêm» = whole log, after the last line the Bàn bài hand deals,
    real tap = lift + ✓ / ✕; ✓ chooses the frame's card (the frame leaves Q[0]).
    usage: node dev/test/kit-stage.js <index.html> [outdir]   Exit 1 on a FAIL. Shots never go in git. */
 const {chromium}=(require('./lib/bigpage'),require('playwright'));const fs=require('fs');const [,,SRC,OUT]=process.argv;const SZ=process.env.SZ?JSON.parse(process.env.SZ):[[755,1000],[1180,820]];
@@ -32,14 +32,25 @@ const {chromium}=(require('./lib/bigpage'),require('playwright'));const fs=requi
   chk('plate shown, never over a face',pf===false,'plate '+pf);
   /* ---- DIALOGUE ---- */
   chk('c2a fired (talk)',await fire(true));await p.waitForTimeout(3200);
-  const st=()=>p.evaluate(()=>{const dl=document.querySelector('#modal .dlg');const T=dl&&dl.__kstT;const on=[...document.querySelectorAll('#modal .kpmain .kfact.kson')].filter(e=>e.getClientRects().length).length;return {talk:dl&&dl.classList.contains('kstalk'),i:T&&T.i,asked:T&&T.asked,on,plaques:document.querySelectorAll('.kpk .kpk-n').length,q0:Q[0]&&Q[0].__ks}});
-  let s0=await st();chk('dialogue mode + one line shown',s0.talk&&s0.on===1,JSON.stringify(s0));await shot('talk-line1');
+  /* §95.6 (owner OD 30/11 ~12:55Z + point (2) ~14:45Z, canon overwrite): TWO speech boxes (top = left person, bottom = right person), a new line types in its speaker's own box
+     (only the current line), speaker + box lit, «Xem thêm» = the whole log; after the last line the §101 hand (Bàn bài) deals */
+  const st=()=>p.evaluate(()=>{const dl=document.querySelector('#modal .dlg');const T=dl&&dl.__kstT;const K=dl&&dl.__kstK;const L=dl&&dl.querySelector(':scope>.ktalk');const g=dl&&dl.querySelector('.opts.khand');
+   const bx=L?[...L.querySelectorAll(':scope>.ktalk-sb')].filter(e=>!e.hidden).map(e=>({s:e.classList.contains('ktk-r')?'r':'l',off:e.classList.contains('ktoff'),t:(e.querySelector('.ktalk-tx')||{}).textContent||'',y:Math.round(e.getBoundingClientRect().top)})):[];
+   return {talk:dl&&dl.classList.contains('kstalk'),i:T&&T.i,asked:T&&T.asked,boxes:bx,n:L?L.querySelectorAll(':scope>.ktalk-sb').length:0,lines:K?K.lines.length:0,more:!!(L&&[...L.querySelectorAll('.ktalk-xt')].some(e=>!e.hidden)),hand:g?getComputedStyle(g).visibility:'',cards:g?g.querySelectorAll(':scope>button.kopt').length:0,plaques:document.querySelectorAll('.kpk .kpk-n').length,box:!!(dl&&[...dl.querySelectorAll('.kpmain')].some(e=>e.getClientRects().length)),q0:Q[0]&&Q[0].__ks}});
+  let s0=await st();chk('dialogue mode: exactly TWO speech boxes, the first line in one, hand held, no story box',s0.talk&&s0.n===2&&s0.boxes.length===1&&s0.hand==='hidden'&&!s0.box,JSON.stringify(s0).slice(0,300));await shot('talk-line1');
   const mid=await p.evaluate(()=>{const r=document.querySelector('#modal .dlg').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.45]});
-  await tapXY(mid);let s1=await st();chk('tap = next line',s1.i===1&&s1.on===1,JSON.stringify(s1));
-  for(let k=0;k<12&&!(await st()).plaques;k++)await tapXY(mid);await p.waitForTimeout(1200);let s2=await st();await shot('talk-plaques');
-  chk('answers = thẻ gỗ after the last line, all at once (no pages)',s2.plaques>0&&s2.plaques<=7,JSON.stringify(s2));
-  const pl=await p.evaluate(()=>{const r=document.querySelector('.kpk .kpk-n .kpk-b').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});await tapXY(pl);
-  const ok=await p.evaluate(()=>{const e=document.querySelector('.kpk .khconf:not([hidden])>.khok'),x=document.querySelector('.kpk .khconf:not([hidden])>.khx');if(!e||x)return null;/* KK53: ONE «Chọn», no ✕ */const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});await shot('talk-lift');
-  chk('plaque tap = lift + ONE «Chọn»',!!ok);await tapXY(pl);await p.waitForTimeout(500);chk('lifted plaque body tap again chooses the frame card (two-tap)',(await st()).q0!=='c2a');
+  const i0=s0.i;for(let k=0;k<3&&(await st()).i===i0;k++)await tapXY(mid);let s1=await st();chk('tap = next line (still exactly two boxes, one lit)',s1.i===i0+1&&s1.n===2&&s1.boxes.filter(b=>!b.off).length===1,JSON.stringify(s1).slice(0,300));
+  /* keeper FIX 15:55Z (5): every speaker label = the KIT 48.6 rank + name entry (.knr from kitNameRank), never a bare text label */
+  const lab=()=>p.evaluate(()=>[...document.querySelectorAll('#modal .ktalk-who:not([hidden])')].map(w=>({kit:!!w.querySelector(':scope>.knr .knr-n,:scope>.knr .knr-only'),t:(w.innerText||'').replace(/\s+/g,' ').trim()})));
+  {const L1=await lab();chk('speaker label = KIT rank + name entry (.knr)',L1.length>0&&L1.every(x=>x.kit&&x.t),JSON.stringify(L1))}
+  {const ft=await p.evaluate(()=>{const dl=document.querySelector('#modal .dlg.kstalk');if(!dl)return['no talk'];const out=[];[['kstg-sp','ktk-l'],['kstg-me','ktk-r']].forEach(([f,b])=>{const tg=dl.querySelector('.'+f+'>.kt3'),bx=dl.querySelector('.ktalk>.ktalk-sb.'+b);const tv=!!(tg&&tg.getClientRects().length&&getComputedStyle(tg).visibility!=='hidden'),lb=!!(bx&&!bx.hidden&&bx.querySelector(':scope>.ktalk-who:not([hidden])'));if(tv&&lb)out.push(f+': tag AND box label');if(tg&&!tv&&!lb)out.push(f+': no name at all')});return out});chk('two-box talk: each name ONCE (tag until its box names the person, never both; OD L2849)',ft.length===0,JSON.stringify(ft))}
+  for(let k=0;k<16&&!(await st()).asked;k++)await tapXY(mid);await p.waitForTimeout(1400);let s2=await st();await shot('talk-hand');
+  const two=s2.boxes.length===2?s2.boxes.find(b=>b.s==='l').y<s2.boxes.find(b=>b.s==='r').y:s2.boxes.length===1;
+  chk('after the last line: two boxes (left person TOP, right person BOTTOM) + the Bàn bài hand dealt (no thẻ gỗ)',s2.asked&&s2.n===2&&two&&s2.hand==='visible'&&s2.cards>1&&s2.plaques===0,JSON.stringify(s2).slice(0,300));
+  if(s2.lines>1){const xt=await p.evaluate(()=>{const e=[...document.querySelectorAll('#modal .ktalk .ktalk-xt')].find(x=>!x.hidden);if(!e)return null;const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});
+   chk('«Xem thêm» shown',!!xt);if(xt){await tapXY(xt);const fl=await p.evaluate(()=>{const f=document.querySelector('#modal .ktalk-full');return f?f.querySelectorAll('.ktalk-b').length:-1});await shot('talk-full');chk('«Xem thêm» = the whole log (every line said)',fl===s2.lines,'log '+fl+' / '+s2.lines);{const L2=await p.evaluate(()=>[...document.querySelectorAll('#modal .ktalk-full .ktalk-who')].map(w=>!!w.querySelector('.kname,.knr')));chk('log labels = KIT rank + name entry',L2.length>0&&L2.every(Boolean),JSON.stringify(L2))}
+    await p.evaluate(()=>{const x=document.querySelector('#modal .ktalk-full .kit-x');if(x)x.click()});await p.waitForTimeout(300);chk('log closes with the kit ✕',await p.evaluate(()=>!document.querySelector('#modal .ktalk-full')))}}
+  const c2=await p.evaluate(()=>{const r=document.querySelectorAll('#modal .opts.khand>button.kopt')[0].getBoundingClientRect();return [r.left+r.width/2,r.top+r.height*.4]});await tapXY(c2);await p.waitForTimeout(500);
+  const pz=await p.evaluate(()=>!!document.querySelector('#modal .dlg>.khplate:not([hidden])'));await shot('talk-lift');chk('card tap = the card lifts (its details plate)',pz);
   chk('no page errors',!errs.length,errs.slice(0,3).join(' | '));await ctx.close()}
  await b.close();log(fails?`KIT-STAGE FAIL ${fails}`:'KIT-STAGE PASS');process.exit(fails?1:0)})();
