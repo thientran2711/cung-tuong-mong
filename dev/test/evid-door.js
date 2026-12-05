@@ -71,8 +71,11 @@ const {chromium}=require('playwright');const [,,URL,W='755',H='1000',DIR]=proces
     ok(seen.includes("vovua")&&seen.includes("vonang"),`#1 an NPC mind run at band nặng / sát hại lands Vu oan Vừa / Nặng [${seen.join(",")}]`)}
    reset();{const L=VO_ALIAS||[];ok(!OWN70.frame&&!OWN70.plant&&!OWN70.giahoa&&!j70Wants(v,"frame"),`#2 j70: OWN70 has no old framing key, «Bày mưu» never opens for frame`);
     const c=start70(v,"frame");ok(c&&c.pid==="door"&&c.pp&&c.pp.k==="P16",`#2 start70(v,"frame") (any old caller) → the ONE «Vu oan» door P16 [${c&&c.pid}]`);
-    const O=thrOpts70(v);const tx=O.map(o=>o.n||"");ok(!tx.some(n=>/Bày mưu/.test(n))&&tx.includes("Vu oan nàng trước"),`#2 threat card «Lời cảnh báo»: «Bày mưu hại nàng trước» → «Vu oan nàng trước» [${tx.join(" | ")}]`);
-    const r=O.find(o=>o.n==="Vu oan nàng trước");Q.length=0;try{r.go()}catch(e){}const q=Q[0];ok(q&&q.pid==="door"&&q.pp.k==="P16"&&(q.opts||[]).filter(o=>o.n!=="Thôi").length<=3,`#2 the row opens P16: one level (≤3 rows Nhẹ · Vừa · Nặng), one tap [${q&&(q.opts||[]).map(o=>o.n).join(" | ")}]`);Q.length=0;
+    /* E2-DCHAIN-1 restack on LIVE d0edf060: LIVE's jev3 (E2 tier pass, law 2 ONE FLAT SET) re-tiers the threat card into Nhẹ «Giữ mình» · Vừa «Xin Thái hậu che chở» ·
+       Nặng «Ra đòn trước» (accuse, else spy); the stack's «Vu oan nàng trước» row is not one of them (Vu oan stays the P16 door on the person). What this
+       check guards stays: no «Bày mưu» plot chain on the card, ≤3 rows, every row one tap (no row opens a plot card) */
+    const O=thrOpts70(v);const tx=O.map(o=>o.n||"");ok(!tx.some(n=>/Bày mưu/.test(n))&&O.length<=3,`#2 threat card «Lời cảnh báo»: no «Bày mưu» chain, ≤3 rows (LIVE flat set) [${tx.join(" | ")}]`);
+    {let bad=[];for(const r of O){Q.length=0;try{r.go&&r.go()}catch(e){}const q=Q[0];if(q&&(q.pid==="plot70"||/Bày mưu/.test(String(q.t||""))))bad.push(r.n)}Q.length=0;ok(!bad.length,`#2 no threat row opens a plot card [${bad.join(" | ")}]`)}
     ok(!(SG&&SG.K&&(SG.K.frame||SG.K.plant||SG.K.giahoa)),`#2 jsgame: no scheme mini-game on the old keys`);
     ok(["BIG","CRIME","ACAUGHT","DIRTY","EMO_HARM","RT_HARM","MIND_MENU","ORD70.canh","ORD70.giuchung"].every(n=>L.includes(n))&&ORD70.giuchung.acts.includes("vovua")&&BIG.includes("vonang"),`#2 law 11: tables keyed by the old act read vo* (her defence orders, BIG, crime, memory) [${L.join(",")}]`)}
    reset();{/* the redirect itself, measured with a spy on the vo* acts (the act's own roll / caught are tested above); a doer from another palace who stands with v */

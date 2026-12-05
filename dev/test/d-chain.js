@@ -33,18 +33,25 @@ const clear=p=>(STAGE+=' > clear',p).evaluate(()=>{for(const id of ['kroul','klo
   const i=m.opts.findIndex(o=>/^Làm lành/.test(o.n));const o=m.opts[i];const q0=Q.length;const L0=S.logSeq||0;Q.splice(0,Q.length,m);chooseM(i);
   return{names,dis:!!o.tsDis,way:o.tsWay,n:o.n,x:o.x,later:!!o.tsLater,q:Q.map(x=>x.t),log:S.logs.slice(0,Math.max(0,(S.logSeq||0)-L0)).map(x=>String(x).replace(/<[^>]+>/g,'')).join(' | ').slice(0,300)}});
  ok('warn: ≤3 flat, order Ghi nhớ · Làm lành · Đóng cửa, no gift twin',w.names.length<=3&&/^Ghi nhớ/.test(w.names[0])&&/^Làm lành/.test(w.names[1])&&/Đóng cửa|Nép mình/.test(w.names[2])&&!w.names.some(n=>/^Biếu quà/.test(n)),JSON.stringify(w.names));
- ok('warn: Làm lành = one tap (no opener, no 2nd card), card gone',!w.later&&!w.q.some(t=>/Làm lành|Biếu quà|Lời cảnh báo/.test(t)),JSON.stringify(w.q)+' way='+w.way);
- ok('warn: title names the road, the line never starts with it (no «Được: Lễ bạc»), result logged',!!w.way&&w.n.replace(/\u00a0/g,' ').indexOf(w.way)>=0&&w.x.split(' · ')[0]!==w.way&&w.log.replace(/\u00a0/g,' ').indexOf(w.way)>=0,w.n+' || '+w.x.slice(0,160)+' || '+w.log);
- /* mend picks */
- const m=await p.evaluate(()=>{const v=liveRivals(true).filter(x=>x.alive&&!x.out)[1]||liveRivals(true)[0];oanAdd(v,S,95);const out={};S.bac=500;out.bac=tsOptMend(v).tsWay;
-  S.bac=0;const inv0=S.inv.slice();const ml0=tsMendL;tsMendL=()=>[];S.inv=S.inv.filter(e=>!tsGiftPieces(S,v,null).some(x=>x.w.ok&&x.e===e));out.none=tsOptMend(v);out.none={dis:!!out.none.tsDis,need:(out.none.need||[]).map(x=>x.t).join(';')};
-  S.inv.push({k:Object.keys(IT).find(k=>IT[k]&&IT[k].pr>=40&&!IT[k].il)||Object.keys(IT)[0]});const pc=tsGiftPieces(S,v,null).filter(x=>x.w.ok);out.pieceOk=pc.length;out.piece=tsOptMend(v).tsWay;tsMendL=ml0;S.inv=inv0;S.bac=500;return out});
- ok('mend: bạc → Lễ bạc',m.bac==='Lễ bạc'||/^(Tạ lỗi|Nhún nhường|Thỉnh an)$/.test(m.bac),m.bac);
+ /* E2-DCHAIN-1 restack on LIVE d0edf060: LIVE folded «Làm lành» its own way (F-LAW2-GIFT / F-LAW2-CHAIN, tests f-law2-gift.js + f-law2-chain.js): ONE button
+    + ONE level (law 2 «one goal = one button + at most one level of Nhẹ/Vừa/Nặng») = PEND.tsmend Nhẹ Tạ lỗi/Nhún nhường · Vừa Thỉnh an · Nặng Biếu quà làm lành,
+    each row one tap. The stack's own one-tap «Làm lành» (D-CHAIN CA-D1) is not kept (brief: reuse LIVE's fold pattern). Checked here: one level, ≤3 rows,
+    one tier word each, no row opens another choice card. */
+ const wl=await p.evaluate(()=>{const v=liveRivals(true).filter(x=>x.alive&&!x.out)[0];Q.length=0;const d=mkP("tsmend",{v:v.id});const O=(d&&d.o||[]).filter(o=>!/^Thôi$/.test(o.n));
+  const tw=O.map(o=>(/ · (nhẹ|vừa|nặng)$/.exec(String(o.n).replace(/<[^>]+>/g,""))||[])[1]||"");const deep=[];
+  for(const o of O){if(o.off||o.tsDis||typeof o.go!=="function")continue;const s0=JSON.stringify({b:S.bac,i:(S.inv||[]).length});Q.length=0;try{o.go()}catch(e){}if(Q.some(x=>x&&Array.isArray(x.opts)&&x.opts.filter(y=>y&&!/^(Thôi|Để sau)$/.test(y.n)).length>=2))deep.push(o.n);Q.length=0}
+  return{n:O.map(o=>o.n),tw,deep,later:w0later()};function w0later(){try{return !!tsOptMend(v).tsLater||!!tsOptMend(v).later}catch(e){return null}}});
+ ok('warn: Làm lành = ONE level (LIVE F-LAW2 fold): ≤3 rows, one tier word each, distinct tiers, no row opens a 2nd choice card',wl.n.length>0&&wl.n.length<=3&&wl.tw.every(Boolean)&&new Set(wl.tw).size===wl.tw.length&&!wl.deep.length,JSON.stringify(wl));
+ /* mend picks (LIVE F-LAW2-CHAIN: the Nặng «Biếu quà làm lành» row = tsGiftOne, the road tsGiftPick names, the SAME pick as the NPC's) */
+ const m=await p.evaluate(()=>{const v=liveRivals(true).filter(x=>x.alive&&!x.out)[1]||liveRivals(true)[0];oanAdd(v,S,95);const out={};const inv0=S.inv.slice();
+  S.bac=500;out.bac=(tsGiftOne([v])||{}).tsg;S.bac=0;S.inv=S.inv.filter(e=>e&&e.h);const n=tsGiftOne([v]);out.none={dis:!!(n&&(n.tsDis||(n.need||[]).some(x=>x&&x.ok===false))),need:(n&&n.need||[]).map(x=>x.t).join(';')};
+  S.inv.push({k:Object.keys(IT).find(k=>IT[k]&&IT[k].pr>=40&&!IT[k].il&&!IT[k].vl&&!IT[k].keep)||Object.keys(IT)[0]});out.pieceOk=tsGiftPieces(S,v,null).filter(x=>x.w.ok).length;out.piece=(tsGiftOne([v])||{}).tsg;S.inv=inv0;S.bac=500;return out});
+ ok('mend: bạc → Lễ bạc (or a piece cheaper than the share)',m.bac==='bac'||m.bac==='piece',m.bac);
  ok('mend: nothing to give → locked with its reason',m.none.dis&&/Bạc/.test(m.none.need),m.none.need);
- ok('mend: no bạc + a piece worth it → that piece',!m.pieceOk||/^Biếu /.test(m.piece||''),`pieces ${m.pieceOk} → ${m.piece}`);
+ ok('mend: no bạc + a piece worth it → that piece',!m.pieceOk||m.piece==='piece',`pieces ${m.pieceOk} → ${m.piece}`);
  /* panel */
  const pn=await p.evaluate(()=>{Q.length=0;const v=liveRivals(true).filter(x=>x.alive&&!x.out)[0];S.dKnown=S.dKnown||{};S.dKnown[v.id]=1;tsDangerPanel();const m=Q[0];const r=(m&&m.opts||[]).map(o=>({n:o.n,later:!!o.tsLater}));Q.length=0;return r});
- ok('panel: Làm lành / Biếu quà / Nhờ bề trên are one tap',pn.filter(o=>/^(Làm lành|Biếu quà|Nhờ bề trên)/.test(o.n)).every(o=>!o.later),JSON.stringify(pn));
+ ok('panel: Biếu quà / Nhờ bề trên are one tap (Làm lành = one button + one tier level, LIVE F-LAW2 fold)',pn.filter(o=>/^(Biếu quà|Nhờ bề trên)/.test(o.n)).every(o=>!o.later),JSON.stringify(pn));
  /* ksp */
  await clear(p);
  const k=await p.evaluate(()=>{Q.length=0;used=0;const d0=S.danh,t0=S.turn;S.neMorn={d:wk()-1,tier:'warm'};window.__neMorn.after();const t1=S.turn,nm=S.neMorn;const n=(typeof kitNoticeList==='function'?kitNoticeList():[]).filter(x=>/^neMorn:/.test(x.id||''));

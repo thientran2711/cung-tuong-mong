@@ -95,7 +95,7 @@ const {chromium}=require('playwright');const path=require('path');
     w.inv=INV0.filter(e=>e.k!=="hacdinh"&&e.k!=="xahuong");oan=()=>C[1];let pk=null;pgGive=(a,t,i,k)=>{pk=k;return""};ACT.pgift.f(w,u);out.C.npcNoNang=pk;if(!pk||T[pk]!==1)out.f.push(`C NPC with no nặng poison: ${pk} not the nearest lower tier`)}
    finally{oan=oan0;pgGive=g0;w.inv=sv}}
   /* (D) tsmend flat set */
-  const q=rivals[0]&&rivals[0].queen?rivals[0]:null;const nq=V.find(x=>!x.queen&&x!==q);const faces={};
+  const q=rivals[0]&&rivals[0].queen?rivals[0]:null;const nq=V.find(x=>!x.queen&&x!==q&&x.alive!==false&&!x.out);/* E2-DCHAIN-1: a rival still alive at (D) — case (C)'s poisoned gift can kill V[0] under another RNG order */const faces={};
   for(const [tv,tag] of [[nq,"rival"],[q,"queen"]].filter(x=>x[0]))for(const rk of [0,7]){setup(300,false);const r0=S.rank;S.rank=rk;S.buoi=0;oanAdd(tv,S,20);
    const d=mkP("tsmend",{v:tv.id});S.rank=r0;if(!d){out.f.push(`D ${tag}: no card`);continue}const O=d.o.filter(o=>o&&!/^Thôi$/.test(pl(o.n)));const T={};
    for(const o of O){const m=pl(o.n).match(/ · (nhẹ|vừa|nặng)$/)||(o.tier!=null?[0,["nhẹ","vừa","nặng"][o.tier]]:null);if(!m){out.f.push(`D ${tag}: «${pl(o.n)}» has no tier word`);continue}T[m[1]]=(T[m[1]]||0)+1;faces[pl(o.n).replace(/ · (nhẹ|vừa|nặng)$/,"")]=1}
