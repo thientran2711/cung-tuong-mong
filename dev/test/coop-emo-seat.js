@@ -8,6 +8,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const DCL={waitUntil:'domcontentloaded'};
 async function mk(b,name,vp){const ctx=await b.newContext({viewport:{width:vp[0],height:vp[1]},deviceScaleFactor:vp[2],hasTouch:true,isMobile:vp[0]<1100,reducedMotion:'reduce'});
   await serve(ctx);await ctx.addInitScript(u=>{window.COOP_URL=u},WURL);
+  /* negative control (T16 fix): T16_NOBEAT=1 drops the host hl beat timer → hlSync must FAIL «the host hl beat ran by itself» */
+  if(process.env.T16_NOBEAT)await ctx.addInitScript(()=>{const si=window.setInterval;window.setInterval=function(f,ms){try{if(typeof f==='function'&&/soon\("beat"\)/.test(String(f)))return 0}catch(e){}return si.apply(this,arguments)}});
   const o={ctx,name,errs:[],asleep:false};
   /* o.asleep (case W): the device sleeps like a locked phone: frames dropped both ways, the socket never closed by the server side,
      and new sockets fail until it wakes (coop-sleep.js pattern) */
@@ -95,11 +97,26 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
  /* T16 (E2-COOP-1, test-only): with no merged-week snapshot the LIVE views are compared; the host's in-week writes reach the guest only by
     its next hl send (jcoophl check on its triggers) → compare too early = a race (whole emo missing / date one step apart, same on LIVE).
     The host checks now; when it sent something, wait for the guest to apply it (HL.stat applied/miss moves), then compare. */
- async function hlSync(){const st=()=>B.p.evaluate(()=>{const s=COOPW.hl&&COOPW.hl.stat;return s?(s.applied|0)+'/'+(s.miss|0):''});const g0=await st();
-  const sent=await A.p.evaluate(()=>{const H=COOPW.hl;if(!H||!H.check)return -1;const n=H.stat.sent;H.check('t16');return H.stat.sent-n});
-  if(sent<=0)return sent<0?'n/a':'0 to send';const t0=Date.now();while(Date.now()-t0<15000){if(await st()!==g0){await sleep(300);return 'sent '+sent+', applied'}await sleep(200)}return 'sent '+sent+', NOT applied in 15 s'}
+ /* RV-E2-87 T16 fix: wait for the GAME's own host beat (jcoophl setInterval, BAL.coopTm.hlBeatMs → soon("beat") → check) — the test never calls
+    check itself (a broken beat must FAIL here). Proof of a beat = the host's HL.stat.checks moves while the test only waits; then, if that check
+    sent anything, the guest's HL.stat applied/miss must move within 15 s. No beat within 3 beat periods → FAIL. */
+ async function hlSync(tag){const st=()=>B.p.evaluate(()=>{const s=COOPW.hl&&COOPW.hl.stat;return s?(s.applied|0)+'/'+(s.miss|0):''});const g0=await st();
+  const H=()=>A.p.evaluate(()=>{const H=COOPW.hl;return H&&H.stat?{c:H.stat.checks|0,s:H.stat.sent|0,ms:BAL.coopTm.hlBeatMs|0}:null});const h0=await H();
+  if(!h0){ok(false,tag+': host hl relay present (COOPW.hl.stat)');return 'n/a'}
+  let h1=h0;const t0=Date.now();while(Date.now()-t0<3*h0.ms+1000){await sleep(200);h1=await H();if(h1&&h1.c>h0.c)break}
+  const beat=!!(h1&&h1.c>h0.c);ok(beat,tag+': the host hl beat ran by itself within 3 beats ('+(3*h0.ms)+' ms)',{h0,h1});if(!beat)return 'NO BEAT';
+  const sent=h1.s-h0.s;if(sent<=0)return 'beat, 0 to send';const t1=Date.now();while(Date.now()-t1<15000){if(await st()!==g0){await sleep(300);return 'beat sent '+sent+', applied'}await sleep(200)}return 'beat sent '+sent+', NOT applied in 15 s'}
  async function same(tag){for(let i=0;i<3;i++){await clear(A);await clear(B);await sleep(300)}const w=(await D(A)).w;const sa=await SNAP(A),sb=await SNAP(B);
-  if(!sa[w]||!sb[w]){const hs=await hlSync();const a=await WORLD(A),c=await WORLD(B);const d=diff(a,c,'',[]);ok(d.length===0,tag+': (no merged-week snapshot on '+(!sa[w]?'A':'B')+') both seats read the same world now (after host hl '+hs+')',d.slice(0,12));return a}
+  if(!sa[w]||!sb[w]){const hs=await hlSync(tag);let a=await WORLD(A),c=await WORLD(B),d=diff(a,c,'',[]);
+   /* a host send made BEFORE the beat may still be on its way: after the beat, re-read both seats up to 15 s (no test-made check) */
+   {const t2=Date.now();while(d.length&&hs!=='NO BEAT'&&Date.now()-t2<15000){await sleep(1000);a=await WORLD(A);c=await WORLD(B);d=diff(a,c,'',[])}}
+   /* RV-E2-87 T16 (run fixc4: «.R.1.bac 320 | 330» with the beat sending nothing): between merges a seat's OWN play moves the live view
+      (the next merge carries it — coop-e2e's «moved after the merge by one seat's own play» info), so the live view is not a sync proof.
+      The proof without a merged-week snapshot = the room's canonical world both seats were built from (COOPW.base) is the same; the live
+      view stays an info line. */
+   const BASE=o=>o.p.evaluate(()=>{const b=COOPW.base;return b&&b.W?{w:b.week,W:JSON.stringify(b.W)}:null});const ba=await BASE(A),bb=await BASE(B);
+   ok(!!(ba&&bb&&ba.w===bb.w&&ba.W===bb.W),tag+': (no merged-week snapshot on '+(!sa[w]?'A':'B')+') both seats hold the same room world (COOPW.base, week '+(ba&&ba.w)+'; host hl '+hs+')',{wA:ba&&ba.w,wB:bb&&bb.w,lenA:ba&&ba.W.length,lenB:bb&&bb.W.length});
+   console.log('     (info) live view differs on',d.length,'paths:',d.slice(0,6).join(' ; '));return a}
   const d=diff(sa[w],sb[w],'',[]);ok(d.length===0,tag+': at the merged week '+w+' both seats read the same world ('+Object.keys(sa[w].R).length+' NPCs, date '+sa[w].date+')',d.slice(0,12));
   const live=diff(await WORLD(A),await WORLD(B),'',[]);console.log('     (info) live view now differs on',live.length,'paths:',live.slice(0,6).join(' ; '));return sa[w]}
  await hook(A);await hook(B);await toDay();
@@ -107,12 +124,23 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
  /* week 1: HER OWN ACT on an NPC sets that NPC's feeling (review/coop-emo-seat r2): on the guest it is recorded (S.coopEmo), the server merge keeps
     the host's feelings, and at the merged week BOTH seats replay it the same; the host marks it taken (S.emoDone), the guest then drops it */
  const WHY='thử lòng: được hảo hữu đối đãi chu đáo';
+ /* RV-E2-87 T16 (run-2 red «merged week 1 act feeling n:0» on both seats): the guest's LIFE turned around her act (COOPW trace «endmark N»,
+    «date life turn», a new placeFriend on the host) — a new life's blob starts with an empty S.coopEmo, so the act of the ended life is rightly
+    gone (and the week waits on the new life). Harness fault (setup churn), not the relay: make the act only once her life has been still for 6 s
+    (no endmark in the trace), and say so if it turns after the act. */
+ {const mk='t16-still-'+Date.now();await B.p.evaluate(k=>COOPW.tr.push(k),mk);let still=false;const t0=Date.now();
+  while(Date.now()-t0<60000){await sleep(6000);const turned=await B.p.evaluate(k=>{const i=COOPW.tr.indexOf(k);return i<0||COOPW.tr.slice(i).some(x=>/^endmark/.test(x))},mk);
+   if(!turned){still=true;break}await clear(A);await clear(B);await B.p.evaluate(k=>COOPW.tr.push(k),mk)}
+  ok(still,'guest: her life is still (no endmark for 6 s) before her act',{});}
+ const actMk='t16-act-'+Date.now();await B.p.evaluate(k=>COOPW.tr.push(k),actMk);
  const tgt=await B.p.evaluate(why=>{const v=rivals.find(x=>x&&!x.coop&&x.alive&&!sameHouse(S,x));if(!v)return null;
    ACT.__emoT={f:(a,t)=>{emoSet(t,'vui',40,why);return ''}};runAct(S,v,'__emoT');delete ACT.__emoT;try{render()}catch(e){}/* T13: a real tap ends in render() → the seat copy (jcoopworld snapSoon, 1 s) holds the act; a bare runAct left it out, and a mid-week re-begin (reconnect: snapLoad + restore) dropped her act (2/10 fix, 1/10 LIVE) */return {id:v.id,q:(S.coopEmo||[]).length,seat:{pend:!!COOPW.pend,sent:COOPW.sent,week:COOP.state.week||0,bend:!!COOPW.bend}}},WHY);/* T13: her seat at the act (a week end already out = the act rides no blob) */
  ok(tgt&&tgt.q===1,'guest: her own act on an NPC recorded once in her queue',tgt);await sleep(1500);/* the seat copy is written 1 s after the render (snapSoon), as after a real tap */
- ok(await nextWeek(w0),'week 1 merged on both');const W1=await same('after week 1');
+ const preE=await B.p.evaluate(()=>({q:(S.coopEmo||[]).map(e=>e.id),sent:COOPW.sent,pend:COOPW.pend,tr:COOPW.tr.slice(-12)}));ok(await nextWeek(w0),'week 1 merged on both');const W1=await same('after week 1');
  if(tgt){const cz=o=>o.p.evaluate(([id,why])=>{const v=rivals.find(x=>x&&String(x.id)===String(id));const m=(v&&v.mk||[]).filter(c=>c.why===why);return {n:m.length,s:m.map(c=>c.s),done:S.emoDone||0,q:(S.coopEmo||[]).length}},[tgt.id,WHY]);
   const ca=await cz(A),cb=await cz(B);ok(ca.n===1&&cb.n===1&&JSON.stringify(ca.s)===JSON.stringify(cb.s)&&ca.done>0,'merged week 1: her act\'s feeling is on that NPC once, the same on both seats; the host marked it taken',[ca,cb]);
+  if(!(ca.n===1&&cb.n===1&&ca.done>0)&&await B.p.evaluate(k=>{const i=COOPW.tr.indexOf(k);return i>=0&&COOPW.tr.slice(i).some(x=>/^endmark/.test(x))},actMk))console.log('     (cause) the guest\'s life turned after her act (endmark): the act belongs to an ended life');
+  if(!(ca.n===1&&cb.n===1&&ca.done>0)){const tr=o=>o.p.evaluate(()=>COOPW.tr.slice(-30));console.log('     (debug) guest before week 1 end',JSON.stringify(preE));console.log('     (debug) guest tr',JSON.stringify(await tr(B)));console.log('     (debug) host tr',JSON.stringify(await tr(A)))}
   W1.__tgt=tgt}
  const E1=Object.values(W1.R||{});ok(E1.length>0&&E1.every(o=>Array.isArray(o.emo)&&Array.isArray(o.emoMul)),'emotion + act weights read on every NPC (not an error string)',E1.map(o=>[o.name,o.emo,o.emoMul]).slice(0,4));ok(typeof W1.feel==='string'&&W1.feel.length>10,'BAL.feel read on both seats',W1.feel);
  /* week 2: the guest leaves mid-week and comes back by the link */
