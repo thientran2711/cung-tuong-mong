@@ -17,16 +17,16 @@ const GAP=()=>{const H=document.querySelector('header.hud'),b=document.getElemen
   const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));await p.goto(URL+(URL.includes('?')?'&':'?')+'khost=0',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof start==='function'&&window.__ctmBuilt===1,null,{timeout:120000});
   await p.evaluate(()=>{const kl=document.getElementById('kload');if(kl)kl.remove();localStorage.clear();SLOT=3;document.getElementById('title').hidden=true;window.__nlInner=1;start();window.__nlInner=0});
   await sleep(4000);await p.evaluate(async()=>{Q.length=0;['modal','dawn','klife'].forEach(i=>{const e=document.getElementById(i);if(e)e.hidden=true});kitNotice({id:'tbgap',kind:'tin',line:'Có tin thử',text:'Có tin thử',sticky:true});render();await document.fonts.ready});await sleep(1500);
-  const out=await p.evaluate(async gs=>{const G=eval('('+gs+')');const f=()=>new Promise(r=>requestAnimationFrame(r));const f5=async()=>{for(let i=0;i<5;i++)await f()};const R=[];
-   const H=document.querySelector('header.hud');await f5();R.push(Object.assign({route:'base'},G()));
+  const out=await p.evaluate(async gs=>{const G=eval('('+gs+')');const f=()=>new Promise(r=>requestAnimationFrame(r));const f5=async()=>{for(let i=0;i<5;i++)await f()};const R=[];const chk=async(route)=>{const x=Object.assign({route},G());if(!x.nobox&&x.gap<x.edge-.5){for(let i=0;i<40;i++)await f();const y=G();x.late=y.nobox?'nobox':y.gap}R.push(x)};
+   const H=document.querySelector('header.hud');await f5();await chk('base');
    /* text route: every existing visible text node of the bar gets a longer word in place (characterData only) */
    const nodes=[];const tw=document.createTreeWalker(H,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){if(n.nodeValue.trim()&&!n.parentElement.closest('#kntbox')&&n.parentElement.getClientRects().length)nodes.push([n,n.nodeValue])}
-   for(const [nd,v] of nodes){nd.nodeValue=v+' · hoa đào bay dưới trăng';await f5();R.push(Object.assign({route:'text «'+v.trim().slice(0,14)+'»'},G()));nd.nodeValue=v;await f5()}
+   for(const [nd,v] of nodes){nd.nodeValue=v+' · hoa đào bay dưới trăng';await f5();await chk('text «'+v.trim().slice(0,14)+'»');nd.nodeValue=v;await f5()}
    /* css route: a style rule (no attribute write on the bar) widens every word of the bar, then a rule that moves it */
    const st=document.createElement('style');document.head.appendChild(st);
-   for(const css of ['header.hud *{letter-spacing:.35em !important}','header.hud *{word-spacing:1.2em !important;padding-right:14px !important}','header.hud *{font-size:1.12em !important}']){st.textContent=css;await f5();R.push(Object.assign({route:'css '+css.slice(11,40)},G()));st.textContent='';await f5()}
+   for(const css of ['header.hud *{letter-spacing:.35em !important}','header.hud *{word-spacing:1.2em !important;padding-right:14px !important}','header.hud *{font-size:1.12em !important}']){st.textContent=css;await f5();await chk('css '+css.slice(11,40));st.textContent='';await f5()}
    return R},GAP.toString());
   const f=out.filter(x=>!x.nobox&&x.gap<x.edge-.5),nb=out.filter(x=>x.nobox);bad+=f.length+nb.length+errs.length;
-  console.log(sz,`cases ${out.length} · min gap ${Math.min(...out.filter(x=>!x.nobox).map(x=>x.gap))} px (kit ${out[0].edge}) · under the gap ${f.length} · no box ${nb.length} · pageerror ${errs.length}`+(f.length?' · e.g. '+f.slice(0,4).map(x=>`${x.route} ${x.gap}px to «${x.who}»`).join(' | '):''));
+  console.log(sz,`cases ${out.length} · min gap ${Math.min(...out.filter(x=>!x.nobox).map(x=>x.gap))} px (kit ${out[0].edge}) · under the gap ${f.length} · no box ${nb.length} · pageerror ${errs.length}`+(f.length?' · e.g. '+f.slice(0,4).map(x=>`${x.route} ${x.gap}px (40 frames later: ${x.late}) to «${x.who}»`).join(' | '):''));
   await ctx.close()}
  await b.close();console.log(bad?`FAIL: ${bad}`:'PASS: the «!» box keeps the kit gap after every late re-lay route of the top bar');process.exit(bad?1:0)})();

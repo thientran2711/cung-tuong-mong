@@ -266,7 +266,7 @@ try{const r1=render;render=function(){const r=r1.apply(this,arguments);try{paint
    (one observer on the bar, coalesced to one frame; the box's own moves are ignored), so it never stays over a word that grew under it */
 /* r2/r3: a LAYOUT change of the bar (class / hidden; r4: one frame-late re-check after every render (boxLate) instead of every style write or a ResizeObserver — the k3 bar re-flows a word to the next row after render, Fold «trời quang», «mai nở trong tuyết» once the
    web font lands) also re-checks the box; the box's own moves are still ignored */
-let boxMo=null,boxMoEl=null,boxMoF=0,boxRo=null,boxRoSkip=0;function boxWatch(){try{const h=document.querySelector("header.hud");if(!h||h===boxMoEl)return;if(boxMo)boxMo.disconnect();boxMoEl=h;
+let boxMo=null,boxMoEl=null,boxMoF=0,boxRo=null;function boxWatch(){try{const h=document.querySelector("header.hud");if(!h||h===boxMoEl)return;if(boxMo)boxMo.disconnect();boxMoEl=h;
  boxMo=new MutationObserver(L=>{const b=$("kntbox");
   /* r5: an attribute counts only when its value really changed since before this batch (the FIRST old value per element + name vs now): kitHdFit's
      classList.add of a class already there, kitTcFit's zoom "" → same zoom, wrote records with no change and each one re-ran the paint */
@@ -277,12 +277,12 @@ let boxMo=null,boxMoEl=null,boxMoF=0,boxRo=null,boxRoSkip=0;function boxWatch(){
   if(!ch)for(const [e,o] of A){for(const k in o)if(e.getAttribute(k)!==o[k]){ch=1;break}if(ch)break}
   if(!ch)return;boxWant=1;boxLate()});boxMo.observe(h,{childList:true,subtree:true,attributes:true,attributeOldValue:true,attributeFilter:["class","hidden","style"],characterData:true,characterDataOldValue:true});
  /* K-TB-FIT-RELAY (T17): the two re-lay routes the attribute watch never saw — a TEXT write into an existing node (characterData; the record's target is the text node, so the box's own subtree is skipped by the same check) and a CSS-ONLY re-lay (media / size change, no attribute write): a ResizeObserver on the bar and its drawn parts only raises the same wish (boxWant) + the same frame-late paint, so boxPaint stays ≤1 per frame and runs only when the bar's layout signature really changed (r4's storm ran a full re-search per callback; here a callback costs one flag + one rAF) */
- try{if(boxRo)boxRo.disconnect();boxRo=typeof ResizeObserver==="function"?new ResizeObserver(()=>{if(boxRoSkip){boxRoSkip=0;return}boxDirty=1;boxWant=1;boxLate()}):null;boxRoSet=new WeakSet;boxRoSync(h)}catch(e){}
+ try{if(boxRo)boxRo.disconnect();boxRo=typeof ResizeObserver==="function"?new ResizeObserver(en=>{let ch=0;for(const x of en){const k=Math.round(x.contentRect.width*10)+"x"+Math.round(x.contentRect.height*10),o=boxRoSz.get(x.target);boxRoSz.set(x.target,k);if(o!==undefined&&o!==k)ch=1}/* the first callback of a newly watched part only records its size */if(ch){boxDirty=1;boxWant=1;boxLate()}}):null;boxRoSet=new WeakSet;boxRoSz=new WeakMap;boxRoSync(h)}catch(e){}
  /* r5: a picture of the bar that arrives later (portrait, seal) re-lays the bar with no DOM change — ask for the same frame-late re-check */
  h.addEventListener("load",()=>{boxWant=1;boxLate()},true);
 }catch(e){}}
-/* the bar's parts the ResizeObserver watches (the bar itself + every id / button / seal / weather / clock part); a part that arrives later is added at every render (observe() on a new part fires ONE first callback, which is skipped) */
-let boxRoSet=null;function boxRoSync(h){if(!boxRo||!h)return;let n=0;for(const e of [h,...h.querySelectorAll("[id],button,.kseal,.k3wx,.k3tt")]){if(e.id==="kntbox"||boxRoSet.has(e))continue;boxRoSet.add(e);boxRo.observe(e);n++}if(n)boxRoSkip=1}
+/* the bar's parts the ResizeObserver watches (the bar itself + every id / button / seal / weather / clock part); a part that arrives later is added at every render (its first callback only records its size) */
+let boxRoSet=null,boxRoSz=null;function boxRoSync(h){if(!boxRo||!h)return;for(const e of [h,...h.querySelectorAll("[id],button,.kseal,.k3wx,.k3tt")]){if(e.id==="kntbox"||boxRoSet.has(e))continue;boxRoSet.add(e);boxRo.observe(e)}}
 /* r4 (QC-2b: a ResizeObserver on the bar stormed in ~44 % of runs — 33–41 calls, each a full re-search): no ResizeObserver. A word that re-flows AFTER
    render (the k3 bar lays out late) is caught by ONE frame-late re-check per render, shared with the observer's frame (the layout signature decides) */
 /* r5: the frame-late re-check paints only when a change was seen after the last paint (boxWant) */
