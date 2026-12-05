@@ -187,14 +187,14 @@ function costText(C){const L=[];if(C.kh)L.push(`${C.kh} khắc`);if(C.suc)L.push
 /* run one option for finder F (her or an NPC): costs, gains, the special, the risk roll; returns the result words */
 function runOpt(c,i,tw){const F=c.F,E=c.E,O=E.o?E.o[i]:E.plain,G=sc(O.g,c.b),C=sc(O.c||{},c.b),g=gm(c),out=[];c.oi=i;c.tw=tw?1:0;if(tw)kyTw(C,c,i);
  if(C.kh&&F===S)spend(C.kh);
- if(F!==S){const x={};if(C.suc)x.suc=-C.suc;if(C.bac)x.bac=-C.bac;ap(F,x)}
+ let gC=null;if(F!==S){const x={};if(C.suc)x.suc=-C.suc;if(C.bac)x.bac=-C.bac;gC=spGot(x,null,F)/* RV-MAIN-1 F1: an NPC finder's landed cost; hers is the card fx (Tốn) */}
  if(C.danh)ap(F,{danh:-C.danh});
  if(C.oan){const t=third(c);if(t){oanAdd(t,F,C.oan);out.push(`${nm(t)} để bụng oán ${nm(F)}`)}}
  if(C.relM&&F===S){try{S.tin=cl((S.tin||0)-C.relM,0,100);out.push(`chủ nhân tin ngươi -${C.relM}`)}catch(e){}}
- if(C.seen){if(!roll(seenOd(c))){ap(F,{danh:-KB().seenDanh});out.push(lwOf(F,`có người trông thấy, Danh -${KB().seenDanh}`))}}
+ if(C.seen){if(!roll(seenOd(c))){const gSd=spGot({danh:-KB().seenDanh},null,F).danh;/* RV-MAIN-1 F1 */out.push(lwOf(F,`có người trông thấy, Danh ${affTxt(gSd)}`))}}
  const st={};for(const k of ["danh","sung","duc","tamco","th"])if(G[k])st[k]=Math.round(G[k]*(k==="danh"?g:1));if(G.sucR)st.suc=Math.round(KB().sucRest*G.sucR/(KB().V[c.b]||1));
- const st0={};for(const k in st)st0[k]=F[k]||0;if(Object.keys(st).length)ap(F,st);for(const k in st)if(k!=="suc")st[k]=Math.max(0,Math.round((F[k]||0)-st0[k]));/* stat-pace: the result says what was REALLY added (jstatpace) */
- {const NM={danh:"Danh",sung:"Sủng",duc:"Đức",tamco:"Tâm cơ",th:"Thái hậu thiện cảm",suc:"Sức"};for(const k in st)if(st[k])out.push(`${NM[k]} +${st[k]}`);if(C.suc)out.push(`Sức -${C.suc}`);if(C.bac)out.push(`Bạc -${C.bac}`)}
+ const st0={};for(const k in st)st0[k]=F[k]||0;if(Object.keys(st).length)ap(F,st);for(const k in st)st[k]=Math.max(0,Math.round((F[k]||0)-st0[k]));/* RV-MAIN-1 F1: Sức measured too *//* stat-pace: the result says what was REALLY added (jstatpace) */
+ {const NM={danh:"Danh",sung:"Sủng",duc:"Đức",tamco:"Tâm cơ",th:"Thái hậu thiện cảm",suc:"Sức"};for(const k in st)if(st[k])out.push(`${NM[k]} +${st[k]}`);if(C.suc)out.push(gC?`Sức ${affTxt(gC.suc)}`:`Sức -${C.suc}`);if(C.bac)out.push(gC?`Bạc ${affTxt(gC.bac)}`:`Bạc -${C.bac}`)}
  if(G.rel){const rw=Math.round(G.rel*g),r=c.W&&c.W.ref,fun=c.W&&c.W.kind!=="th"&&c.W.kind!=="emp"&&r&&(r===S||rivals.includes(r))&&r!==F;let rs=rw;if(fun)rs=affGot(r,F,()=>relTo(F,c.W,rw))/* PVQUY-POST: the real rise through relAdd */;else{const v0=jkyAfV(F,c.W);relTo(F,c.W,rw);rs=v0==null?0:Math.round(jkyAfV(F,c.W)-v0)/* PVQUY-POST-2: the raw row relTo really moved (0 = no one holds it) */}if(c.W&&c.W.kind!=="th"&&c.W.kind!=="emp"&&rs>0)out.push(`${wName(c.W)||"người ấy"} thiện cảm ${affTxt(rs)}`)}
  const ak=O.a||null;if(G.art&&ak){try{addArtP(F,ak,G.art);out.push(`${ART_N(ak)} tiến bộ ${G.art} phần`)}catch(e){kerr("art",e)}}
  if(O.s)try{const r=SPEC[O.s](c,O);if(r)out.push(r)}catch(e){kerr("spec "+O.s,e)}
@@ -237,7 +237,7 @@ const SPEC=KY.SPEC={
  ev:c=>{const F=c.F;if(c.X.pl){const n=evA(F,c.X.pl.a,KB().evStep);return `chứng cứ về ${nm(c.X.pl.a)} +${n||KB().evStep}`}
   if(c.X.lc){const L=c.X.lc;const x=kyLc(L);if(x)lostReturn(x,"kyngo");{const lc=kyLive(L)||L;lc.cev=(lc.cev||0)+KB().evStep}return x?`${loNm(L.k)} về lại rương, thêm một manh mối`:"thêm một manh mối"}return""},
  spy:c=>{const s=c.W.ref;s.spyFor=key(c.F);try{if(typeof svTouch==="function"){const x=svTouch(c.F,s,"tm");if(x&&(c.F===S||ownerOf(s)===S))log(x)}}catch(e){}/* servant-trust (jsvt) */return `${s.name} thành tai mắt của ${nm(c.F)} trong cung ${nm(c.W.own)}`},
- cure:c=>{const F=c.F;const i=typeof illOf==="function"?illOf(F):null;if(i){F.ill=null;return "bệnh cũ dứt hẳn"}ap(F,{suc:Math.round(KB().sucRest)});return lwOf(F,`bồi bổ, Sức +${Math.round(KB().sucRest)}`)},
+ cure:c=>{const F=c.F;const i=typeof illOf==="function"?illOf(F):null;if(i){F.ill=null;return "bệnh cũ dứt hẳn"}const gSr=spGot({suc:Math.round(KB().sucRest)},null,F).suc;/* RV-MAIN-1 F1 */return lwOf(F,`bồi bổ, Sức ${affTxt(gSr)}`)},
  rk:c=>{try{if(S.srv&&!S.srv.risen){const old=S.srv.rk||0;S.srv.rk=Math.max(old,Math.min(BAL.srvRk.nq,old+KB().rkStep));if(S.srv.rk>old)return `được thăng ${SRK.maid[S.srv.rk]}`}}catch(e){}return""}
 };
 /* ---------- her card ---------- */

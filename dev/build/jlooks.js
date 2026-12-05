@@ -156,7 +156,7 @@ function lkCry(p,long){if(!lkLive(p)||p.coop)return"";const B=lkB().cry;return r
  window[fn]=function(p){const r=f0.apply(this,arguments);try{if(p&&p.stain)p.stain=null}catch(e){}return r}}})();
 /* ---------- harm acts as MINIGAMES (jslap engine: her aim = the bar, an NPC's throw on her = the dodge card) ---------- */
 const LK_ACT={nuoc:{n:"Hắt nước",art:"Hắt",verb:"hắt nước vào {t}",x:"áo nàng ướt, phấn son lem, tóc ướt; Sắc giảm tới khi thay áo, điểm trang lại",give:(t,lv,a)=>[lkGive(t,"uot",lv,a)&&lkWord("uot",lv),lkGive(t,"smu",lv,a)&&lkWord("smu",lv),lkGive(t,"tocam",lv,a)&&lkWord("tocam",lv)]},
- tea:{n:"Hắt trà",art:"Hắt",verb:"hắt trà vào {t}",x:"áo nàng loang vết trà, phấn son lem; trà nóng làm rát da",give:(t,lv,a)=>{const L=[lkGive(t,"tra",lv,a)&&lkWord("tra",lv),lkGive(t,"smu",lv,a)&&lkWord("smu",lv)];if(lv>=3){ap(t,{suc:-lkB().act.tea.hotSuc});L.push(lwOf(t,`trà nóng rát da, Sức −${lkB().act.tea.hotSuc}`))}return L}},
+ tea:{n:"Hắt trà",art:"Hắt",verb:"hắt trà vào {t}",x:"áo nàng loang vết trà, phấn son lem; trà nóng làm rát da",give:(t,lv,a)=>{const L=[lkGive(t,"tra",lv,a)&&lkWord("tra",lv),lkGive(t,"smu",lv,a)&&lkWord("smu",lv)];if(lv>=3){const gHs=spGot({suc:-lkB().act.tea.hotSuc},null,t).suc;/* RV-MAIN-1 F1 (sibling of :122) */L.push(lwOf(t,`trà nóng rát da, Sức ${affTxt(gHs)}`))}return L}},
  ink:{n:"Quạt mực",art:"Quạt",verb:"quạt mực lên mặt {t}",x:"mặt nàng lem mực; Sắc giảm tới khi rửa mặt điểm trang lại",give:(t,lv,a)=>[lkGive(t,"muc",lv,a)&&lkWord("muc",lv)]}};
 const LKG={next:0,busy:0,npcDone:0};
 function lkCanHarm(t){return !!t&&lkLive(t)&&!lkProtected(t)}

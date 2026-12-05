@@ -103,7 +103,7 @@ if(typeof kitShop==="function"){const ks0=kitShop;kitShop=function(o){try{const 
   if(R&&Array.isArray(o.items)&&!o.items.some(x=>x.k===R.k)&&IT[R.k]){const k=R.k,it=itm(k);const a=typeof itemArt==="function"?itemArt(k):null;
    o.items.unshift({k,src:kitItemSrc(k,""),src512:a&&a.src512||"",name:it.n,sub:`Hàng hiếm tuần này · ${it.kd||""}`,grade:a?a.grade|0:0,lux:it.sl||it.dr?luxVal(k):0,price:it.pr||0,mark:["hàng hiếm","g"],/* kitItem corner tag on the tile (KIT §28.13) */
     eff:kitShopEff(k),rows:kitItemRows(k),stock:1,have:()=>invCount(S,e=>e.k===k&&!e.h),
-    onBuy:(x,q)=>{if(!S.adRare||S.adRare.sold)return;apply({bac:-x.price});invAdd(S,{k});S.adRare.sold=1;x.stock=0;x.why="Đã mua; tuần sau có món khác";log(`Mua ${it.n} (hàng hiếm). Bạc -${x.price}`)}})}}catch(e){console.error("jact rare",e)}
+    onBuy:(x,q)=>{if(!S.adRare||S.adRare.sold)return;const gPr=spGot({bac:-x.price}).bac;/* RV-MAIN-1 F1 */invAdd(S,{k});S.adRare.sold=1;x.stock=0;x.why="Đã mua; tuần sau có món khác";log(`Mua ${it.n} (hàng hiếm). Bạc ${affTxt(gPr)}`)}})}}catch(e){console.error("jact rare",e)}
  return ks0.apply(this,arguments)}}
 /* ---------- 6. place icons (kit icon set) + happening mark ---------- */
 /* KIT §78 PLACE GLYPHS = PAINTED PLACE PICTURES ONLY (map-r8 26/11, MAIN 163 ruling + RV-163B: a stat glyph «danh / duc / sung / suc / bac» never stands for a place — it reads as a stat):

@@ -524,8 +524,8 @@ function n2SlX(o){const G=BAL.tw.g.pillow;return `${word(o)} · thành: nàng S�
 /* the hidden risk of a night while the pregnancy is not announced (OD ~13:35Z, law 6): động thai (BAL.pillow.hid.mis) or Kính sự phòng /
    thái y notice → whoever holds the palace's ear (the Hoàng hậu, else her worst foe) holds the «khi quân giấu thai» pieces (jpregroads pgKqFound) */
 function nightHid(p,noSee){const H=BAL.pillow.hid;if(!p||!p.preg||p.fake||!p.hidden)return "";const me=p===S;
- if(roll(H.mis)){const pre=me&&typeof pregLostPre==="function"?pregLostPre(p):"";p.preg=0;p.hidden=false;p.misN=(p.misN||0)+1;if(me)apply({suc:-BAL.pgRisk.misSuc});else ap(p,{suc:-BAL.pgRisk.misSuc});
-  const t=me?`${pre}<span class="r">Đêm thị tẩm làm động thai, ngươi sảy mất đứa bé.</span> Sức -${BAL.pgRisk.misSuc}.`:`${p.name} thị tẩm lúc còn giấu thai, động thai sảy mất đứa bé.`;if(me||eyes(S)>=2)log(t);return t}
+ if(roll(H.mis)){const pre=me&&typeof pregLostPre==="function"?pregLostPre(p):"";p.preg=0;p.hidden=false;p.misN=(p.misN||0)+1;const gMs8=spGot({suc:-BAL.pgRisk.misSuc},null,me?undefined:p).suc;/* RV-MAIN-1 F1 */
+  const t=me?`${pre}<span class="r">Đêm thị tẩm làm động thai, ngươi sảy mất đứa bé.</span> Sức ${affTxt(gMs8)}.`:`${p.name} thị tẩm lúc còn giấu thai, động thai sảy mất đứa bé.`;if(me||eyes(S)>=2)log(t);return t}
  if(noSee||(me&&S.pregUnk)||!roll(H.see)||typeof pgKqFound!=="function")return "";
  const q=typeof queenP==="function"?queenP():null;let f=q&&q!==p?q:null;
  if(!f)f=(me?liveRivals(true):[S].concat(liveRivals(true))).filter(x=>x&&x!==p&&(x===S?!S.dead:x.alive&&!x.out)).sort((a,b)=>rel(a,p)-rel(b,p))[0]||null;
@@ -599,7 +599,7 @@ function pregMonthP(p){if(!p.preg)return"";p.preg++;const me=p===S;
   return""}
  let ev="";if(p.preg===BAL.preT.hideM+1&&p.hidden){/* PREG-CARD law 4: the belly shows when the month count passes BAL.preT.hideM */p.hidden=false;if(me)ghenAll(BAL.ghen.preg,"ngươi mang long thai");ev+=me?"Bụng đã lộ, cả cung biết ngươi có thai. ":`${p.name} có thai đã lộ (${pregTxt(p,false)}). `}
  if(p.preg<=pregTermM()){let risk=(p.preg<=3||p.preg>=7?6:2)*(typeof BAL==="object"&&BAL.mort&&BAL.mort.on?BAL.mort.birth.misX:1)+(p.suc<BAL.pgRisk.lowSucAt?BAL.pgRisk.lowSuc:0);{const ax=p.anthai?BAL.gthai.anX:1,cx=typeof pgCareX==="function"?pgCareX(p):1;risk*=cx>1?ax*cx:Math.min(ax,cx)}/* E2-N3-THAI-3 (RV-E2-9 FAIL 1): an thai (BAL.gthai.anX) and an honest ngự y (BAL.pgRd.care riskX) do not multiply — the stronger counts; a bought one (badX) still worsens */
-  if(roll(risk)){p.preg=0;p.hidden=false;ap(p,{suc:-BAL.pgRisk.misSuc});p.misN=(p.misN||0)+1;ev+=me?`${pregLostPre(p)}<span class="r">Ngươi động thai, sảy mất đứa bé.</span> Sức -${BAL.pgRisk.misSuc}. `:`${p.name} động thai, sảy mất đứa bé. `}return ev}
+  if(roll(risk)){p.preg=0;p.hidden=false;const gMs8b=spGot({suc:-BAL.pgRisk.misSuc},null,p).suc;/* RV-MAIN-1 F1 */p.misN=(p.misN||0)+1;ev+=me?`${pregLostPre(p)}<span class="r">Ngươi động thai, sảy mất đứa bé.</span> Sức ${affTxt(gMs8b)}. `:`${p.name} động thai, sảy mất đứa bé. `}return ev}
  p.preg=0;p.hidden=false;return ev+birthP(p,false)}
 /* childbirth risk: 1 base, +3 if Sức<40, +0.5 per year over 30; physician -2, Y thuật 2+ -1.5, an thai -1; floor 0.5 */
 function birthP(p,fake){const me=p===S;

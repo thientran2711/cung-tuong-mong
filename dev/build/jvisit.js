@@ -91,7 +91,7 @@ function visAfter(){const V=B();const L=[sgStat(V.sung),""];const gVs=spGot({sun
  if(S.visQ){S.visQ=0;const dq=affGot(queenP(),S,()=>apply({hh:-V.hh}));P.push(`Hoàng hậu phật ý: quý ngươi ${affTxt(dq)}.`)}
  const T=thDispl();/* NPC-PURPOSE G3: the news reaches her through someone — the one who lost the night or another who resents the player (npcTell); nobody → she does not hear */
   const tl=T.p?npcTell(S,{from:(lost?[lost]:[]).concat(liveRivals(true).filter(x=>x!==lost)),to:S.thO||{}}):null;
-  if(tl&&roll(T.p)){apply({th:-T.loss});P.push(`Thái hậu nghe ${npwNm(tl.who)} kể, phật ý vì ngài bỏ lệ Kính sự phòng: Thái hậu quý ngươi -${T.loss}.`);try{trongLearn("th",DEED.empvisit,"Ngự giá lâm cung")}catch(e){}}
+  if(tl&&roll(T.p)){const gTl=spGot({th:-T.loss}).th;/* RV-MAIN-1 F1 */P.push(`Thái hậu nghe ${npwNm(tl.who)} kể, phật ý vì ngài bỏ lệ Kính sự phòng: Thái hậu quý ngươi ${affTxt(gTl)}.`);try{trongLearn("th",DEED.empvisit,"Ngự giá lâm cung")}catch(e){}}
  else if(tl)P.push(`Thái hậu nghe ${npwNm(tl.who)} kể, không nói gì.`);
  log(`Ngự giá lâm cung: ${L.join(" · ")}. ${P.join(" ")}`);
  /* review r1: no second card. The night's own closing card (jne kitNightEnd, KIT §62 + §81 kit button) already shows the whole night

@@ -607,7 +607,7 @@ function kitShopNvp(){const c=S.court&&S.court.ped;let nm=c&&c.name?c.name:"";
  const items=(S.shop||[]).filter((k,i,a)=>IT[k]&&a.indexOf(k)===i).map(k=>{const it=itm(k);const a=typeof itemArt==="function"?itemArt(k):null;
   return{k,cat:kitShopCat(k),src:kitItemSrc(k,""),src512:a&&a.src512||"",name:it.n,sub:`${it.kd} · ${KIT_GRADE[a?a.grade|0:0].n}`,grade:a?a.grade|0:0,lux:it.sl||it.dr?luxVal(k):0,price:it.pr||0,
    eff:kitShopEff(k),rows:kitItemRows(k),stock:5,have:()=>invCount(S,e=>e.k===k&&!e.h),
-   onBuy:(x,q)=>{apply({bac:-x.price*q});for(let i=0;i<q;i++)invAdd(S,{k});log(`Mua ${it.n}${q>1?` ×${q}`:""}. Bạc -${x.price*q}`)}}});
+   onBuy:(x,q)=>{const gPq=spGot({bac:-x.price*q}).bac;/* RV-MAIN-1 F1 */for(let i=0;i<q;i++)invAdd(S,{k});log(`Mua ${it.n}${q>1?` ×${q}`:""}. Bạc ${affTxt(gPq)}`)}}});
  return kitShop({key:"nvp",title:nm&&nm!=="???"?`Nhờ thái giám ${nm} mua đồ`:"Nhờ thái giám mua đồ"/* goal-links r2: his shop header names him (owner: named in the goal, «Cách làm» and his shop) */,carry:9,
   info:"",
   stage:[kitSeller(c,{__fig:"img/fig-eunuch-ndp-tray.webp",__cap:nm,__role:"Thái giám Nội vụ phủ",age:28,sex:"m"})],items,money:()=>S.bac,

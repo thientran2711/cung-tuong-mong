@@ -10,6 +10,7 @@ measured change (jstatpace spGot / spGotSay, sgStat / sgOf after the tap). FAIL 
   ALIASRES (R3) a local alias of a rule amount (const d=H().danhG) printed as a post-tap result; LOCRES (R3) looks back over earlier lines and
           counts a direct property write of any stat key (v.sung = …).
   GSIGN   (R5) the same form with any label, printed after a write / clamp within 400 chars, no measure between.
+  SAMEEXPR (R7, RV-MAIN-1 F2) a write of key k with expression E, then the label of k with ±${E} / ${balSg|sgn|balAb(E)} / eaN(…,label,E) within 3 lines, not measured.
   SIXONLY (R6) a before/after measure over the six-key literal only: Sức / Thái hậu / Hoàng hậu / Bạc fall to fmt (face) after the tap; use SPMK.
   SIGNRES (R5, RV-D-49) the ternary-sign form «Danh ${x>0?"+":""}${x}» (a hand-made amount printer) in ANY context, amount not measured.
   R4      a person-name expression may sit between the label and the amount («Danh ${NM(t)} ${balSg(X)}»): the next ${…} is the amount.
@@ -47,6 +48,23 @@ ALIAS = re.compile(r'(?:const|let)\s+([a-z_]\w*)\s*=\s*([^;,{}]{1,60})')
 RULEAMT = re.compile(r'BAL\.|(?<![\w.])[A-Z]\w*\(\)\.\w|(?<![\w.])(?!S\.)[A-Z][A-Za-z0-9_]*\.[a-z]\w*')
 # R2 (F2d): a stat label concatenated to a raw amount: "Sủng +"+x
 CAT = re.compile(r'["\'](?:' + STATS + r')\s*[+\-−]?["\']\s*\+\s*(?!affTxt|spGot)([\w.]+)')
+SAMELAB = {'danh': 'Danh', 'sung': 'Sủng', 'duc': 'Đức', 'tamco': 'Tâm cơ', 'sac': 'Sắc', 'tai': 'Tài', 'suc': 'Sức', 'th': 'Thái hậu', 'hh': 'Hoàng hậu', 'bac': 'Bạc', 'tal': 'Tài', 'hp': 'Sức khỏe'}
+SAMEGAIN = 'BẠC GAIN: Bạc has no pace and no upper cap (j1 apply floors her Bạc at 0 only; j8 ap adds it as is), so a Bạc rise lands in full: printed == landed'
+SAMEALLOW = {  # (file, amount expression E) → why it is not a raw post-tap result (R7)
+    ('j24.js', 'BAL.eff.j24.bacTop_2'): 'GATED BẠC COST: the line checks bac ≥ cost (or takes min(cost, bac)) before the write, so the cost lands in full (no pace on Bạc, floor 0 never bites)',
+    ('j8.js', 'g'): 'GATED BẠC COST: the line checks bac ≥ cost (or takes min(cost, bac)) before the write, so the cost lands in full (no pace on Bạc, floor 0 never bites)',
+    ('j83.js', 'c'): 'GATED BẠC COST: the line checks bac ≥ cost (or takes min(cost, bac)) before the write, so the cost lands in full (no pace on Bạc, floor 0 never bites)',
+    ('j92.js', 'P.back'): 'GATED BẠC COST: the line checks bac ≥ cost (or takes min(cost, bac)) before the write, so the cost lands in full (no pace on Bạc, floor 0 never bites)',
+    ('jil.js', 'pr'): 'GATED BẠC COST: the line checks bac ≥ cost (or takes min(cost, bac)) before the write, so the cost lands in full (no pace on Bạc, floor 0 never bites)',
+    ('jpromob.js', 'n'): 'GATED BẠC COST: the line checks bac ≥ cost (or takes min(cost, bac)) before the write, so the cost lands in full (no pace on Bạc, floor 0 never bites)',
+    ('jration.js', 'c'): 'GATED BẠC COST: the line checks bac ≥ cost (or takes min(cost, bac)) before the write, so the cost lands in full (no pace on Bạc, floor 0 never bites)',
+    ('jveil.js', 'pr'): 'GATED BẠC COST: the line checks bac ≥ cost (or takes min(cost, bac)) before the write, so the cost lands in full (no pace on Bạc, floor 0 never bites)',
+    ('j72.js', 'BAL.eff.j72.taiAcc'): 'FACE: a T7 trade offer text (tr:) shown on the card BEFORE «Nhận lời», not a post-tap result',
+    ('j72.js', 'BAL.eff.j72.danhAcc'): 'FACE: a T7 trade offer text (tr:) shown on the card BEFORE «Nhận lời», not a post-tap result',
+    ('j72.js', 'BAL.eff.j72.bacAcc_2'): 'GATED BẠC COST: the lender pays only when she holds ≥ 100 Bạc (rf v.bac>=100); the printed piece is HER gain (Bạc, no pace / cap)',
+    ('jpromsv.js', 'keep'): 'GATED BẠC COST: the option is locked while bac < keep (lock:), so the cost lands in full',
+    ('jemoact.js', 'n'): 'GROUP CLAUSE: «Sủng của mỗi người −n» names the shared amount for every consort (each lands by her own pace; same form as jpq:69), her own line is measured',
+}
 WHY = {
  'FACE: option text shown before the tap (thành / hỏng / có khi / tốn / gain= / fail= …), the face units own it': [
   ('j41.js', 'BAL.sneak.danh'), ('jstagehere.js', 'BAL.sneak.danh'), ('j53.js', 'KTG.'), ('j54.js', 'H54G.'), ('j71.js', 'BAL.rl.j71.danhCRun7'),
@@ -171,6 +189,32 @@ for f in sorted(glob.glob(os.path.join(D, 'j*.js'))):
         rest = s[m.end():m.end() + 300]
         if re.search(r'=\s*\w+\.map\(k=>\+(?:S|p)\[k\]', rest):
             rows.append(('SIXONLY', f'{b}:{s.count(chr(10), 0, m.start()) + 1}', m.group(0) + rest[:40]))
+    # R7 SAMEEXPR (RV-MAIN-1 F2): a write of key k with expression E (apply / ap / apx / ap67 {k:E}, or p.k = cl/clp/Math.max/min(p.k ± E, …)), then within
+    # the same line + 2 lines the label of k printed with ±${E} / ${balSg|sgn|balAb(±E)} / eaN(…,"label",±E): the INTENDED amount, not the landed change.
+    LL = s.split('\n')
+    for i, line in enumerate(LL):
+        W = []
+        for m in re.finditer(r'(?<![\w.])(?:apply|ap|apx|ap67)\(\s*(?:[\w.\[\]]+\s*,\s*)?\{([^{}]*)\}', line):
+            for kv in re.split(r',(?![^()]*\))', m.group(1)):
+                mm = re.match(r'\s*(\w+)\s*:\s*(.+?)\s*$', kv)
+                if mm: W.append((mm.group(1), mm.group(2), m.end()))
+        for m in re.finditer(r'([\w.\[\]]+)\.(\w+)\s*=\s*(?:clp?|cl|Math\.(?:max|min))\(\s*\1\.\2\s*([+\-])\s*([^,()]+(?:\([^()]*\))?[^,()]*),', line):
+            W.append((m.group(2), m.group(4), m.end()))
+        for k, E, at in W:
+            labs = SAMELAB.get(k)
+            if not labs: continue
+            E2 = re.sub(r'^\s*-\s*', '', E).strip()
+            if not E2 or re.fullmatch(r'-?\d+', E2): continue
+            Ex = re.escape(E2).replace(r'\ ', r'\s*')
+            win = line[at:] + '\n' + '\n'.join(LL[i + 1:i + 3])
+            rx = re.compile(r'(?:(?:' + labs + r')[^`\n"]{0,30}?(?:[+\-−]\s*\$\{\s*-?\(?\s*' + Ex + r'\s*\)?\s*\}|\$\{(?:balSg|sgn|balAb|sg)\(\s*-?\(?\s*' + Ex + r'\s*\)?\s*\))|\beaN\([^,]+,\s*"(?:' + labs + r')"\s*,\s*-?\(?\s*' + Ex + r'\s*\)?\s*\))')
+            h = rx.search(win)
+            if not h or MEAS.search(win[:h.start()].split('\n')[-1][-200:] if False else '') : pass
+            if h and not re.search(r'spGot|affGot|spFxGot', win[:h.start()]):
+                at2 = f'{b}:{i + 1}'
+                w = SAMEALLOW.get((b, E2)) or (k == 'bac' and not E.strip().startswith('-') and SAMEGAIN)
+                if w: allowed.setdefault(w, []).append(at2); continue
+                rows.append(('SAMEEXPR', at2, f'{k}:{E2[:40]} … {h.group(0)[:60]}'))
 print('## allowed (not a post-tap result of that amount)\n| why | sites |\n|---|---|')
 for w, L in allowed.items(): print(f'| {w} | {len(L)}: {", ".join(L)} |')
 print('\n| verdict | file:line | text |\n|---|---|---|')

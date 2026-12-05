@@ -467,7 +467,7 @@ window.q72Bot=function(){if(!S||S.dead||Q.length||!q72On())return false;const q=
 
  /* ===== the Thái hậu / Hoàng hậu / consort favour ladders (real numbers) ===== */
  T7("gioi_th","social",{r:"rv",rf:v=>v.rank<=2&&(v.th||0)<netTh("th","quen")&&!S.thDead&&S.th>=netTh("th","than"),t:"Đưa {A} sang thỉnh an Thái hậu",h:"“{Xung} vào cung đã lâu mà Thái hậu chưa nhìn {xung} lấy một lần. {Goi} được Thái hậu thương, dắt {xung} đi cùng được không?”",dl:4,
-  s:[G("tn","Đưa {A} sang Đức Thọ cung","danh",60,1)],ok:{r:15,fn:X=>{ap(X.A.o,{th:BAL.eff.j72.gioiTh});return `Thái hậu để ý đến ${X.A.n} (${balSg(BAL.eff.j72.gioiTh)}).`},x:`Thái hậu với nàng ${balSg(BAL.eff.j72.gioiTh)}`},no:{r:-5,fx:{th:-2}}});
+  s:[G("tn","Đưa {A} sang Đức Thọ cung","danh",60,1)],ok:{r:15,fn:X=>{const gGt=spGot({th:BAL.eff.j72.gioiTh},null,X.A.o).th;/* RV-MAIN-1 F1 */return `Thái hậu để ý đến ${X.A.n} (${affTxt(gGt)}).`},x:`Thái hậu với nàng ${balSg(BAL.eff.j72.gioiTh)}`},no:{r:-5,fx:{th:-2}}});
  T7("hh_th","social",{r:"hh",rf:o=>(o.th||0)<0&&!S.thDead,t:"Đưa lời Hoàng hậu sang Đức Thọ cung",h:"“Thái hậu dạo này lạnh nhạt với bổn cung. Bổn cung có lời muốn thưa mà không tiện tự đi. {Goi} chuyển lời giúp, lựa lúc Thái hậu vui.”",dl:3,
   s:[G("tn","Chuyển lời Hoàng hậu","tai",60,1)],ok:{r:8,fn:X=>{const g=spGot({th:BAL.eff.j72.hhTh},null,X.A.o);return `Thái hậu bớt giận Hoàng hậu (${affTxt(g.th)}).`},x:`Thái hậu với Hoàng hậu ${balSg(BAL.eff.j72.hhTh)}`},no:{r:-4}});
  T7("th_nhac_hh","pro",{r:"th",rf:()=>{const q=qn();return !!q&&(q.staff||[]).some(s=>s.spyFor!=null&&s.spyFor!==key(q))},p:()=>{const q=qn();const s=q.staff.find(s=>s.spyFor!=null&&s.spyFor!==key(q));return{sid:s.sid,sn:s.name}},t:"Nhắc Hoàng hậu: có người hầu không thật thà",

@@ -181,22 +181,22 @@ function birthEvent(t,h){if(typeof Q==="object"&&Q)Q.push({t,kind:"news",h})}
 (function(){const b0=birthP;birthP=function(p,fake){if(!M.on||fake||!p)return b0.apply(this,arguments);const me=p===S,B=M.birth;
  const r=birthRisk(p);const br0=birthRisk;let res;
  /* stillbirth */
- if(roll(B.stillP+Math.max(0,(p.age||20)-35)*B.stillAge)){ap(p,{suc:-B.stillSuc});p.stillN=(p.stillN||0)+1;if(me)S.mortGrief=M.griefMo;p.lastBirth=S.turn;
-  return me?`<span class="r">Ngươi trở dạ suốt một đêm, đứa bé sinh ra đã không còn hơi thở (thai chết lưu).</span> Sức -${B.stillSuc}. `:`<span class="r">${p.name} lâm bồn, thai chết lưu.</span> `}
+ if(roll(B.stillP+Math.max(0,(p.age||20)-35)*B.stillAge)){const gSt=spGot({suc:-B.stillSuc},null,p).suc;/* RV-MAIN-1 F1 */p.stillN=(p.stillN||0)+1;if(me)S.mortGrief=M.griefMo;p.lastBirth=S.turn;
+  return me?`<span class="r">Ngươi trở dạ suốt một đêm, đứa bé sinh ra đã không còn hơi thở (thai chết lưu).</span> Sức ${affTxt(gSt)}. `:`<span class="r">${p.name} lâm bồn, thai chết lưu.</span> `}
  if(!roll(r*B.hardX)){birthRisk=()=>0;try{return b0.apply(this,arguments)}finally{birthRisk=br0}}
  p.hardN=(p.hardN||0)+1;
  if(roll(B.choiceP)){const guess=roll(B.emp.boyGuess);const o=keepMomOdds(p,guess);const mom=roll(o);
   const who=me?"ngươi":p.name;const head=`Bà đỡ quỳ ngoài điện: ${who} khó sinh, chỉ giữ được một. ${guess?"Thái y đoán là hoàng tử. ":""}Hoàng thượng lặng đi hồi lâu rồi phán: `;
-  if(mom){ap(p,{suc:-B.hardSuc});p.lastBirth=S.turn;if(roll(B.barrenP))p.barren=1;p.choiceN=(p.choiceN||0)+1;
-   const t=head+"“Giữ mẹ.” Đứa bé không giữ được."+(p.barren?" Thái y nói từ nay khó lòng có thai lại.":"");if(me){S.mortGrief=M.griefMo;birthEvent("Giữ mẹ hay giữ con",`<p>${t}</p><p class="past">Sức -${B.hardSuc}</p>`)}
+  if(mom){const gHm=spGot({suc:-B.hardSuc},null,p).suc;/* RV-MAIN-1 F1 */p.lastBirth=S.turn;if(roll(B.barrenP))p.barren=1;p.choiceN=(p.choiceN||0)+1;
+   const t=head+"“Giữ mẹ.” Đứa bé không giữ được."+(p.barren?" Thái y nói từ nay khó lòng có thai lại.":"");if(me){S.mortGrief=M.griefMo;birthEvent("Giữ mẹ hay giữ con",`<p>${t}</p><p class="past">Sức ${affTxt(gHm)}</p>`)}
    return `<span class="r">${t}</span> `}
   /* giữ con: the child is born, the mother dies */
   p.choiceN=(p.choiceN||0)+1;birthRisk=()=>0;try{res=b0.apply(this,arguments)}finally{birthRisk=br0}
   const t=head+"“Giữ con.”";if(me){die(`${t} Ngươi gắng sinh hạ hài nhi rồi nhắm mắt`);return ""}
   p.alive=false;dieMk(p,"birth");if(p.queen)p.queen=false;return res+`<span class="r">${t} ${p.name} sinh hạ hài nhi rồi qua đời.</span> `}
  if(roll(B.hardDie)){if(me){die("Khó sinh, băng huyết mà chết");return ""}p.alive=false;dieMk(p,"birth");if(p.queen)p.queen=false;return `<span class="r">${p.name} khó sinh, băng huyết mà chết.</span> `}
- birthRisk=()=>0;try{res=b0.apply(this,arguments)}finally{birthRisk=br0}ap(p,{suc:-B.hardSuc});if(roll(B.barrenP))p.barren=1;
- return res+(me?`<span class="r">Ngươi khó sinh, vượt cạn suốt hai ngày mới qua khỏi.</span> Sức -${B.hardSuc}. ${p.barren?"Thái y nói từ nay khó lòng có thai lại. ":""}`:`${p.name} khó sinh nhưng qua khỏi. `)}})();
+ birthRisk=()=>0;try{res=b0.apply(this,arguments)}finally{birthRisk=br0}const gHd=spGot({suc:-B.hardSuc},null,p).suc;/* RV-MAIN-1 F1 */if(roll(B.barrenP))p.barren=1;
+ return res+(me?`<span class="r">Ngươi khó sinh, vượt cạn suốt hai ngày mới qua khỏi.</span> Sức ${affTxt(gHd)}. ${p.barren?"Thái y nói từ nay khó lòng có thai lại. ":""}`:`${p.name} khó sinh nhưng qua khỏi. `)}})();
 /* a woman the Thái y says can never conceive again */
 (function(){const c0=conceiveCh;conceiveCh=function(p){if(M.on&&(p||S).barren)return 0;return c0.apply(this,arguments)}})();
 /* newborn death in the first month (part of the child curve) */
