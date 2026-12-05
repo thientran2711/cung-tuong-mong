@@ -51,6 +51,8 @@ CAT = re.compile(r'["\'](?:' + STATS + r')\s*[+\-−]?["\']\s*\+\s*(?!affTxt|spG
 SAMELAB = {'danh': 'Danh', 'sung': 'Sủng', 'duc': 'Đức', 'tamco': 'Tâm cơ', 'sac': 'Sắc', 'tai': 'Tài', 'suc': 'Sức', 'th': 'Thái hậu', 'hh': 'Hoàng hậu', 'bac': 'Bạc', 'tal': 'Tài', 'hp': 'Sức khỏe'}
 SAMEGAIN = 'BẠC GAIN: Bạc has no pace and no upper cap (j1 apply floors her Bạc at 0 only; j8 ap adds it as is), so a Bạc rise lands in full: printed == landed'
 SAMEALLOW = {  # (file, amount expression E) → why it is not a raw post-tap result (R7)
+    ('jcharge.js', 'F.danh'): 'FACE: chFailTxt (the line after chFailAp) is the before-tap Mất face of a failed accusation; the post-tap miss line is jacct msItems (measured)',
+    ('jcharge.js', 'F.duc'): 'FACE: chFailTxt (the line after chFailAp) is the before-tap Mất face of a failed accusation; the post-tap miss line is jacct msItems (measured)',
     ('j24.js', 'BAL.eff.j24.bacTop_2'): 'GATED BẠC COST: the line checks bac ≥ cost (or takes min(cost, bac)) before the write, so the cost lands in full (no pace on Bạc, floor 0 never bites)',
     ('j8.js', 'g'): 'GATED BẠC COST: the line checks bac ≥ cost (or takes min(cost, bac)) before the write, so the cost lands in full (no pace on Bạc, floor 0 never bites)',
     ('j83.js', 'c'): 'GATED BẠC COST: the line checks bac ≥ cost (or takes min(cost, bac)) before the write, so the cost lands in full (no pace on Bạc, floor 0 never bites)',
@@ -73,6 +75,8 @@ WHY = {
   ('j13.js', 'BAL.mort.life.cureSuc'), ('j15.js', 'BAL.tw.g.'), ('j15.js', 'BAL.ag.hh.'), ('j2.js', 'M.hh'), ('j71.js', 'J71.cost'), ('jbancung.js', '(B.fail.danh'),
   ('jcover.js', 'V.danh['), ('jgift.js', 'BAL.empDay.suc'), ('jkcco.js', 'balSg'), ('jpromsv.js', 'B.envySenior'), ('jpromsv.js', 'B.proudLoy'), ('jsrvroad.js', 'BAL.db'),
   ('jvisit.js', 'spSeeSay(balSg,"hh"'), ('jvisit.js', 'T.loss'),
+  # E2-DCHAIN-1 (lc51-b act-card3 restack): chFailTxt is the before-tap Mất face of a failed accusation (AOUT accuse / j78 fail lists); the post-tap miss line is jacct missTxt / msItems (measured s0 → s1, D-ACCUSE-TIER r5)
+  ('jcharge.js', 'F.duc'), ('jcharge.js', 'F.danh'),
   ('jhguest.js', 'R.danh'), ('jpet.js', 'BAL.rl.jpet.'), ('jpoison.js', 'P.duc'), ('jpq.js', 'Q.duc'), ('jrcp.js', 'BAL.eff.jrcp.danhLose'), ('jvisit.js', 'V.')],
  'HELP / RULE TEXT: a rule paragraph (base amounts), not a change': [('j20.js', 'BAL.dh.hieu.danhG')],
  'STATUS: a current value, a requirement, an item / overlay description or the kit demo page — no change is named': [

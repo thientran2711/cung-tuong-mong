@@ -75,10 +75,10 @@ function dbMua(a,t){if(t===S&&dbAsk(a,t,"dbmua"))return `${Wc(a)} ngỏ ý bỏ 
 function dbTrom(a,t){const B=D();const m=dbMaid(a);if(!m)return"";const o=dbO("dbtrom",a,t);const c=dbTop(t,a);const n=dbN("dbtrom",a,t);const where=placeName(palaceOf(t));
  if(aRoll(o,a)){const got=dbTake(t,a,n,c,"đốt");return t===S?`Rương của ngươi bị kẻ lạ lục: ${got} chứng cứ về ${W(a)}${c?` (tội ${dbCName(a,c)})`:""} bị đốt mất. `
   :`${m.name} lẻn vào ${where}, đốt ${got} chứng cứ ${W(t)} nắm về ${W(a)}${c?` (tội ${dbCName(a,c)})`:""}. `}
- m.loyal=cl((m.loyal||0)+B.trom.loyal,0,100);oanAdd(t,a,B.trom.oan);
+ const gL=spGot("loyal",()=>{m.loyal=cl((m.loyal||0)+B.trom.loyal,0,100)},m)/* E2-DCHAIN-1 (law 3, result-measure R2): the landed change of her maid's lòng */;oanAdd(t,a,B.trom.oan);
  let d=null;try{d=deedAdd(a,"dbtrom",t)}catch(e){}/* law 6a: the theft is a real deed → the new piece stands on it */
  const prev=J78.ctx;if(t===S)J78.ctx={how:"Người của ngươi bắt quả tang",proves:`${Wc(a)} ${j78act("dbtrom",S)}`,aim:key(a)};let g=0;try{g=evA(t,a,B.trom.ev,typeof chOfDeed==="function"?chOfDeed("dbtrom"):undefined)}finally{J78.ctx=prev}
- return `${m.name} lẻn vào ${where} thì bị bắt quả tang${a===S?`, sợ hãi (thiện cảm ${balSg(B.trom.loyal)})`:""}; ${W(t)} oán ${W(a)}${g?`, nắm thêm ${g} chứng cứ về ${W(a)}`:""}. `}
+ return `${m.name} lẻn vào ${where} thì bị bắt quả tang${a===S?`, sợ hãi (thiện cảm ${affTxt(gL)})`:""}; ${W(t)} oán ${W(a)}${g?`, nắm thêm ${g} chứng cứ về ${W(a)}`:""}. `}
 const okBase=(a,t)=>!!a&&!!t&&a!==t&&evG(t,a)>=1&&t.alive!==false&&!t.out;
 const hideNone={get kid(){/* j15 rvGroups hides a kid act that cannot run: hidden only while the holder holds nothing on her (else greyed with its reason) */const v=typeof J78==="object"?J78.cardV:null;return !(v&&evG(v,S)>=1)}};
 A("dbdoi","Đổi chác",Object.assign(Object.create(hideNone),{c:{},ok:(a,t)=>okBase(a,t),o:(a,t)=>dbO("dbdoi",a,t),f:dbDoi}));

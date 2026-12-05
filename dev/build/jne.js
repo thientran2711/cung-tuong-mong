@@ -222,10 +222,10 @@ function morningAfter(){const M=S&&S.neMorn;if(!M||S.dead)return;if(M.d===wk())r
   /* D-CHAIN (chain-audit whole-group rule 1, law 2 + 3: a card with ONE option whose result is «không đổi gì» is never a screen): the warm morning
      «Kính sự phòng ghi sổ · Tiếp tục» card → ONE notice (kit §42.2 kitNotice: top-bar «!» + chip + «Tin báo» panel, its own picture) + the log line;
      the Danh it gives is the same (applied above). neMornCard("warm") stays for a card saved before this change. */
-  try{neMornNote(A.warmDanh)}catch(e){console.error(e);Q.push(neMornCard("warm",null,false,dW))}return}
+  try{neMornNote(dW)/* E2-DCHAIN-1 (law 3, result-measure R2): the measured Danh dW, never the rule amount */}catch(e){console.error(e);Q.push(neMornCard("warm",null,false,dW))}return}
  if(M.tier==="cold"){const dC=spGot("danh",()=>apply({danh:A.coldDanh}));if(!ui)return;const m=mockerOf();Q.push(neMornCard("cold",m&&m.v||null,!!(m&&m.v&&m.known),dC))}}
-function neMornNote(d){const line=`Kính sự phòng ghi sổ: ${S.name} hầu giá đêm qua · Danh +${d}`;
- const text=`Sáng sớm, tổng quản Kính sự phòng đến cung ngươi, mở sổ ghi: “Đêm qua ${(meRankN()?meRankN()+" ":"")}${S.name} hầu giá, Hoàng thượng rất vừa ý.” Cung nữ các cung đã xì xào bàn tán. Danh +${d}.`;
+function neMornNote(d){const line=`Kính sự phòng ghi sổ: ${S.name} hầu giá đêm qua · Danh ${affTxt(d)}`;
+ const text=`Sáng sớm, tổng quản Kính sự phòng đến cung ngươi, mở sổ ghi: “Đêm qua ${(meRankN()?meRankN()+" ":"")}${S.name} hầu giá, Hoàng thượng rất vừa ý.” Cung nữ các cung đã xì xào bàn tán. Danh ${affTxt(d)}.`;
  log(line);if(typeof kitNotice==="function")kitNotice({id:"neMorn:"+wk(),line,text,pic:"img/act-tong-quan-ksp-dem-chuyen.webp"});else Q.push(neMornCard("warm",null,false))}
 /* save-unseen-lists r2 (rv r2 FIX 1/3, LAW 11): the morning card is carried as data (j3 rcpReg: tier + the mocker as an id + named); its Danh was
    applied BEFORE the card (and is in the same write), the remake only rebuilds it (no second Danh) */
