@@ -25,3 +25,17 @@ Note: scan-harness Fold q72 stage shot was taken before the boxes typed (probe t
 {fold,ipad}-stage-loinho, -PEND_thbirthday, -PEND_adStroll, -PEND_cmTt, -PEND_cmTd, -scene-talk, -talk-held, -dlgs-scene. Not shot separately: Phụ tuyển q72 (see note).
 
 Next: after the keeper's new sha, re-review hook 97 ×3 + kit-scene-nofig once.
+
+---
+## RE-REVIEW (append) — review/e2-kit-card-r12 c8ee8aeb (= 3377e6a9 + re-baseline only)
+
+PRIORITY #1 CHECK: OD:2976 + KIT SIZE GUARD OD 03/12 ~03:15Z | main LIVE e38698cd | review/e2-kit-card-r12 c8ee8aeb | claims: E2-KIT-3 author, keeper sign-off SIZE OK per FOREMAN E2 c4.
+
+### VERDICT: RV-E2-92 PASS review/e2-kit-card-r12 c8ee8aeb
+| check | result |
+|---|---|
+| (1) diff vs 3377e6a9 | exactly 2 test files: dev/test/kit-size-baseline.json (+ note text), dev/test/lib/ksg-anchor.js. No game/build byte changed. PASS |
+| (2) no other floor lowered | json diff = kitStage floor 3→0 on 755x1000 and 1180x820 only (+ the note sentence citing OD:2976); every other floor/fault band/same/sameRel/cases line unchanged. ksg-anchor: only the 3 kitStage anchors (thbirthday/cmTt/cmTd, all scene-picture stages = no figure by owner rule) removed; the other 5 anchors stay. PASS |
+| (3) hook 97 ×3 (file://, QC_KIT = the c8ee8aeb checkout, because the hook reads the baseline from QC_KIT) | PASS ×3: 272 / 279 / 279 figures, unmeasured 0, 9 groups, static 6 = LIVE baseline. My second signature: **SIZE OK c8ee8aeb**. PASS |
+| (4) kit-scene-nofig ×1 | ALL PASS, 0 figures on every scene-picture host (Fold 71 hosts, iPad 72; talk hosts 7/7). PASS |
+Trade-off noted (not a fault): with kitStage floor 0 the guard no longer catches a stage that loses all figure measurement; the no-figure rule itself is guarded by kit-scene-nofig. The baseline must land with r12 in the kit/LIVE copy. Faults of the 3377e6a9 round: fault 1 FIXED. Shots unchanged (game bytes identical to 3377e6a9). LAND READY by this review (MAIN alone pushes; sếp's LOOK OK still required per MAIN 226).
