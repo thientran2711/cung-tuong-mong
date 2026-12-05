@@ -925,7 +925,11 @@ setInterval(()=>{try{if(CW.on&&CW.rq.length)rqFlush(false)}catch(e){}},2500);
    pending step (her week end CW.pend, a held buổi CW.pendBuoi, a wanted step CW.wantB) is retried only when an
    event calls soonEnd (render, closeModal, status, an ack); a gate that clears with no event (a card dropped from Q, a mini-game closed, a
    res ack lost) left the seat waiting for ever. One heartbeat retries them all (soonEnd keeps its own guards; tryEnd re-checks every gate). */
-setInterval(()=>{try{if(CW.on&&S&&(CW.pend||CW.pendBuoi||CW.wantB))soonEnd()}catch(e){}},2500);/* not the night flags: nCheck would re-enter an open night choice / game every beat (her night runs on its own events) */
+setInterval(()=>{try{if(CW.on&&S&&(CW.pend||CW.pendBuoi||CW.wantB))soonEnd()}catch(e){}
+ /* RV-E2-88 F5 (N14h, level 13 default; law 6 + 11): the held-end beat paints a card left in Q ITSELF, not only through tryEnd (a tryEnd
+    that returns early or throws before its last line never reached qPaint: host «endHold Q3», #modal hidden, no qPaint for 90 s) —
+    every held wait (pend / pendBuoi / wantB / her night go and ready flags) on both seats, at every level */
+ try{if(CW.on&&S&&!S.dead&&Q.length&&(CW.pend||CW.pendBuoi||CW.wantB||CW.ngoW===wk()||CW.nrdy===wk()))qPaint()}catch(e){console.error("qPaint beat",e)}},2500);/* not the night flags: nCheck would re-enter an open night choice / game every beat (her night runs on its own events) */
 const rsSeen=id=>seenIds.has("r"+id)||(!!S&&Array.isArray(S.coopRs)&&S.coopRs.includes(id));
 function onRes(m){if(!CW.on||m.from===CW.seat||!S)return;if(rsSeen(m.id)){COOP.send({t:"actr",id:m.id,ok:true,ack:1});return}seenIds.add("r"+m.id);
  S.coopRs=(S.coopRs||[]).concat([m.id]).slice(-80);
@@ -988,8 +992,10 @@ let tryT=0;function tryEnd(){tryT=0;if(CW.on&&CW.pend&&resWait()){tryT=setTimeou
    BOTH seats for ever. The wait itself now paints it: Q has a card, #modal is hidden, no dialog / scene / game is open → showModal() (its own
    gates still decide). One try per top card per BAL.coopTm.qPaintMs; a gate that lifts later is caught by the held-end beat (2.5 s, below). */
 window.coopQPaint=()=>qPaint();
-function qPaint(){try{if(!CW.on||!S||S.dead||S.mg||!Array.isArray(Q)||!Q.length)return;const M=document.getElementById("modal");if(!M||!M.hidden)return;
- const B=document.body;if(B&&B.classList.contains("kscn-on"))return;/* not body.kdlg-on: it lags one frame (rAF) behind; kitDialogOpen() is the live answer */if(typeof kitDialogOpen==="function"&&kitDialogOpen())return;
+function qPaint(){try{if(!CW.on||!S||S.dead||!Array.isArray(Q)||!Q.length)return;const M=document.getElementById("modal");if(!M||!M.hidden)return;
+ /* RV-E2-88 F5: the gate that holds an unpainted card is named in the trace once per change (a stall then says what it waits on) */
+ const B=document.body;const gate=S.mg?"mg":B&&B.classList.contains("kscn-on")?"kscn":typeof kitDialogOpen==="function"&&kitDialogOpen()?"dlg":"";
+ if(gate){const g="qPaint gate "+gate+" Q"+Q.length;if(CW.qpGate!==g){CW.qpGate=g;T(g)}return}CW.qpGate="";/* not body.kdlg-on: it lags one frame (rAF) behind; kitDialogOpen() is the live answer */
  const ms=BAL.coopTm.qPaintMs,n=Date.now();if(CW.qpTop===Q[0]&&n-CW.qpAt<ms)return
  CW.qpTop=Q[0];CW.qpAt=n;CW.qpN=(CW.qpN||0)+1;T("qPaint Q"+Q.length);showModal()}catch(e){console.error("qPaint",e)}}
 function soonEnd(){if(CW.on&&(CW.pend||CW.pendBuoi||CW.wantB||CW.ngoW===wk()||CW.nrdy===wk())&&!tryT)tryT=setTimeout(tryEnd,0)}

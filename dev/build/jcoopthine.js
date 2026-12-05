@@ -40,7 +40,7 @@ const PACK=15000;
 /* her ops in packs the Worker takes (an intent over DOMAX 20 000 chars is refused); one op too big alone is counted, not sent */
 function packs(ops){const out=[];let cur=[],n=2;for(const o of ops){const s=JSON.stringify(o).length+1;if(s>PACK){E.stat.big++;lg(["big",String(o[1]&&o[1].join?o[1].join("."):o[1]).slice(0,60),s]);continue}
   if(n+s>PACK&&cur.length){out.push(cur);cur=[];n=2}cur.push(o);n+=s}if(cur.length)out.push(cur);return out}
-function gReady(){if(!S||S.dead||Q.length||S.mg||CW.inLife)return;const b=S.buoi||0;const k=bk();if(E.mine===k)return;
+function gReady(){if(S&&!S.dead&&Q.length&&!CW.inLife){/* RV-E2-88 F5 (family): same for her ready press */try{window.coopQPaint&&coopQPaint()}catch(e){}}if(!S||S.dead||Q.length||S.mg||CW.inLife)return;const b=S.buoi||0;const k=bk();if(E.mine===k)return;
  const V=TH.view,P=V&&V.o&&V.o.P&&V.o.P[CW.seat];
  if(V&&V.o){const mx=Math.max(0,...(V.o.pq||[]).map(x=>x.n|0));if((S.thpn||0)<mx){try{TH.gSync(V)}catch(e){}if((S.thpn||0)<mx){lg(["wait-pq",S.thpn||0,mx]);return}}}
  let ops=[],cur=null;if(P)try{cur=curP();ops=TH.pDiff(E.base(V),cur)}catch(e){console.error("thin E diff",e)}
@@ -116,7 +116,7 @@ TH.onDo("ready",a=>{a=a||{};const seat=CW.ctx;
   setTimeout(()=>{try{herStep(Wo||whereOut())}finally{busy=false;try{TH.flush()}catch(e){}try{CW.lockNext()}catch(e){}}},0);return {ok:1,up:1}}E.rd[seat]={w:a.w|0,b:a.b|0,at:Date.now()};lg(["her-ready",seat,a.w,a.b]);
  if((a.b|0)>=LAST()&&(a.w|0)===(COOP.state.week||0))CW.nfr=a.w|0;
  setTimeout(()=>{try{check();if((a.b|0)>=LAST())CW.nCheck()}catch(e){console.error(e)}},0);return {ok:1}});
-function hReady(){if(!S||S.dead||Q.length||S.mg)return;const b=S.buoi||0;if(b>=LAST()){try{CW.nightReady()}catch(e){console.error(e)}return}
+function hReady(){if(S&&!S.dead&&Q.length){/* RV-E2-88 F5 (family): a ready press while a card waits unpainted in Q paints it (else the press is lost and nothing shows) */try{window.coopQPaint&&coopQPaint()}catch(e){}}if(!S||S.dead||Q.length||S.mg)return;const b=S.buoi||0;if(b>=LAST()){try{CW.nightReady()}catch(e){console.error(e)}return}
  E.hr=bk();lg(["host-ready",E.hr]);check();try{CW.lockNext();render()}catch(e){}}
 CW.eNext=()=>{if(!on())return;if(host())hReady();else gReady()};
 CW.eForce=()=>{if(!on()||!host()||!S||S.dead)return false;const b=S.buoi||0;if(b>=LAST())return false;E.forced=bk();E.stat.forced++;lg(["forced",E.forced]);check();return true};

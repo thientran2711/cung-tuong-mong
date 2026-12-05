@@ -18,7 +18,7 @@ const WURL=process.argv[2]||'http://127.0.0.1:8788';const SWAP=process.env.COOP_
 const res=[];const ok=(c,m,x)=>{res.push([!!c,m]);console.log((c?'ok  ':'FAIL')+' '+m+(x!==undefined?' '+JSON.stringify(x).slice(0,c?1200:40000):''));return !!c};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));const ON=n=>!process.env.ONLY||process.env.ONLY.split(',').includes(n);const DCL={waitUntil:'domcontentloaded'};
 async function mk(b,name,vp){const ctx=await b.newContext({viewport:{width:vp[0],height:vp[1]},deviceScaleFactor:1,reducedMotion:'reduce'});await serve(ctx);
- await ctx.addInitScript(u=>{window.COOP_URL=u;window.__co=()=>{const c=window.COOP;if(!c)return{};const s=c.state||{};const you=s.you||null;const ended=s.ended||{};const on=!!(s.playing||(s.status&&s.status!=='off'));
+ await ctx.addInitScript(u=>{window.COOP_URL=u;/* N14h (RV-E2-88 ruling): a LEVEL-0 legacy-path test until N14i — level 13 is the default now, so it asks for 0 itself */try{localStorage.setItem('ctm-thin','0')}catch(e){}window.__co=()=>{const c=window.COOP;if(!c)return{};const s=c.state||{};const you=s.you||null;const ended=s.ended||{};const on=!!(s.playing||(s.status&&s.status!=='off'));
    return{seat:you,week:s.week||0,frozen:!!(on&&(s.status!=='open'||!s.peerOnline)),waiting:!!(window.COOPW&&COOPW.on&&(COOPW.sent===(s.week||0)||(you&&ended[you])))}}},WURL);
  await ctx.addInitScript(require('./lib/scn-trace.js'));const p=await ctx.newPage();await require('./lib/kopts').install(p);p.setDefaultTimeout(30000);const o={name,ctx,p,errs:[]};p.on('pageerror',e=>o.errs.push(e.message));return o}
 const tapText=async(o,re,ms=8000)=>{const t0=Date.now();while(Date.now()-t0<ms){const r=await o.p.evaluate(src=>{const R=new RegExp(src);
