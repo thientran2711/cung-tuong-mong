@@ -1,5 +1,5 @@
 {
- "note": "KIT SIZE GUARD r2 frozen LIVE faults: size-frame fault key -> [min,max] normalised body (±2 px); tier-less kind -> LIVE band (±6 %); floor = figures per kind x device every LIVE run reached; same = max two-scale spread per kind x device; sameRel = max two-scale spread / smaller body per kind over both devices; cases = the LIVE cases of each fault (a new case at a frozen value is a WATCH line). B kit keeper only; may only shrink. 2026-12-03 · r3 B-KEEPER-29: rebuilt from 6 LIVE c1d9d1bd runs (seeds 7 / 11 / 23 ×2, anchors on) and UNION-ed with the r2 faults / cases / static of KEEPER 28's 9 seed-7 runs; floors from the 6 r3 runs; kitStage two scales read on the drawn box. Floors = the lower of r2 / r3 per kind x device, raised to 3 for kitStage and 4 for size frames on both devices (the anchors give 5-6 / 4+ every run).",
+ "note": "KIT SIZE GUARD r2 frozen LIVE faults: size-frame fault key -> [min,max] normalised body (±2 px); tier-less kind -> LIVE band (±6 %); floor = figures per kind x device every LIVE run reached; same = max two-scale spread per kind x device; sameRel = max two-scale spread / smaller body per kind over both devices; cases = the LIVE cases of each fault (a new case at a frozen value is a WATCH line). B kit keeper only; may only shrink. 2026-12-03 · r3 B-KEEPER-29: rebuilt from 6 LIVE c1d9d1bd runs (seeds 7 / 11 / 23 ×2, anchors on) and UNION-ed with the r2 faults / cases / static of KEEPER 28's 9 seed-7 runs; floors from the 6 r3 runs; kitStage two scales read on the drawn box. Floors = the lower of r2 / r3 per kind x device, raised to 3 for kitStage and 4 for size frames on both devices (the anchors give 5-6 / 4+ every run). · 2026-12-05 r12 fix round 3 (OD:2976 «scene picture => no figure», MAIN 226 / RV-E2-92): a §102 stage with a scene picture draws NO figure, so no stage host is left that measures a figure — kitStage floor 3 -> 0 on both devices (the kitStage fault bands stay, unused) and the kitStage anchors thbirthday / cmTt / cmTd leave lib/ksg-anchor.js; every other floor unchanged; the no-figure rule itself is guarded by dev/test/kit-scene-nofig.js.",
  "faults": {
   "ring (kitRing)|1180x820": [
    184.6,
@@ -49,10 +49,10 @@
  "floor": {
   "ring (kitRing)|1180x820": 47,
   "size frame (.kszf)|1180x820": 4,
-  "kitStage (.kstage)|1180x820": 3,
+  "kitStage (.kstage)|1180x820": 0,
   "size frame (.kszf)|755x1000": 4,
   "ring (kitRing)|755x1000": 51,
-  "kitStage (.kstage)|755x1000": 3,
+  "kitStage (.kstage)|755x1000": 0,
   "focus (kitFocus)|1180x820": 1,
   "focus (kitFocus)|755x1000": 1,
   "event stage (.kesdlg)|755x1000": 0,

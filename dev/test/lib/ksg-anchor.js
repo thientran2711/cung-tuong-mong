@@ -11,7 +11,7 @@ const {chromium}=require('./dlgs-off').pw('off');const fs=require('fs');const PO
 const [,,URL,OUT,SZ]=process.argv;
 /* the anchors: id → the frame kind it must give at least one measured figure of (the guard's kindOf names) */
 const ANCH=[['night1','size frame (.kszf)'],['shop','size frame (.kszf)'],['vnight','size frame (.kszf)'],['tsgiftpick','size frame (.kszf)'],
- ['thbirthday','kitStage (.kstage)'],['cmTt','kitStage (.kstage)'],['cmTd','kitStage (.kstage)'],['evpick','ring (kitRing)']];
+ ['evpick','ring (kitRing)']];/* r12 fix round 3 (OD:2976): the three kitStage anchors (thbirthday / cmTt / cmTd) are scene-picture stages → NO figure by owner rule, nothing to measure; kitStage floor = 0 in kit-size-baseline.json */
 const OPEN=id=>{const v=(typeof liveRivals==='function'?liveRivals(true):[])[0];const iix=S.inv?S.inv.findIndex(e=>e&&e.k==='tramngoc'):-1;
  for(const pp of [{v:v&&v.id,ix:iix},{ix:iix},{v:v&&v.id},{}]){let d=null;try{d=PEND[id](Object.assign({},pp))}catch(e){d=null}if(!d||!(d.o||d.t))continue;
   try{Q.length=0;pushDil(mkP(id,pp),id);showModal();if(Q.length)return true}catch(e){}}return false};
