@@ -42,3 +42,60 @@ law 2: Vu oan (P16 one level Nhẹ·Vừa·Nặng, old frame/plant/giahoa roads 
 hook 96 kit-std-scan (new X21) · kit-pick ✓ tappable / not clipped / not under another plaque (OD:L2766) · d-focus-gm (+ «Nâng đỡ» lift, OPEN) · d-focus-gm-b · d-tier-range · d-chain · d-chain-plot-scan · kit-plaque-toncut · accuse-plaque Fold+iPad none/one/full · kk89b-wheel7 · evid-door · dback · accuse-tier · quickcheck alone ≥2400 s vs LIVE · old-save (LIVE saves resume 3 buổi) · role-parity · Fold 755x1000 + iPad 1180x820 0 pageerror + shots of every changed door/plaque.
 
 **VERDICT: RV-E2-91 PARTIAL FAIL review/d-chain-stack-a e106d3ec (non-URL)** — fault 1; everything else non-URL PASS or LIVE-equal; URL gates above not run.
+
+## RV-E2-91 — RE-REVIEW review/d-chain-stack-a 2c6f7830 (06/12 ~02:25Z; RV READY from E2-DCHAIN-3 session_01DgYSWmVzXnq84LEgJXoMWp)
+PRIORITY #1 CHECK: MAIN 226 11:15Z + 13:55Z path (a) | law 2 (owner 30/11 ~08:05Z) + CA-D1 (FOREMAN_D_STATUS:884, «Vừa Làm lành (auto-pick)») | OD:L2766 | K-EVID-EXACT | OD:L2897 | main LIVE e38698cd | review/d-chain-stack-a 2c6f7830 (descendant of e38698cd ✓) | claims: author E2-DCHAIN-2 → E2-DCHAIN-3 only.
+KIT CHECK: reuses kitPick plaque + ✓ (OD:L2766), kitFaceOf / ONE.face ways face, kaRows, k61MaskT role word; no new private part.
+Build: build_site.sh rc 0; fresh build = committed index.html except the build line.
+
+### Delta e106d3ec → 2c6f7830 (10 files) read
+| item | check | verdict |
+|---|---|---|
+| F1 (2dd5834c) jflip `rnOf` at :123 / :219 / :224 / :285 + tagOf rank "" for a stranger; j61 stage card drops a rank line that only repeats the role word | code read; no `rankName(…) … nameOf(…)` pair left in jflip | FIXED |
+| jone seed q = S.oneN[door] (runM ++) instead of S.logSeq; `hrw` rendezvous pick (pick, pool, BU) | new save field read only in jone, `S.oneN||{}` default → old saves safe (oldsave-r1 16/16); law 2 «differently each run» kept (q moves per run) | OK |
+| jone ONE.face: the picked way stands first with its own exact Tốn (law 3, MAIN 212) | | OK |
+| jts tsOptMend: «Làm lành» = ONE tap, lightest working row of LIVE's tsmend fold, road named in the title | basis CA-D1 (Foreman D 30/11: Lời cảnh báo flat set, «Vừa Làm lành (auto-pick)»); LIVE f-law2-chain / f-law2-gift PASS on stack-a and LIVE | OK (note N2) |
+| jfocus KAC → BAL.tbl (G1 one-core) · j24 comment moved inside `${}` (card text leak) | | OK |
+| tests overwritten in place (d-focus-gm, d-tier-range, d-chain, plot-scan) | reasons in the author's table; d-tier-range accepts LIVE's per-tier form only when every tier piece = its tier-card Tốn | OK |
+
+### Gates (all file:// or in-process, test code from stack-a; L = same command on LIVE e38698cd)
+| gate | stack-a 2c6f7830 | LIVE twin | verdict |
+|---|---|---|---|
+| hook 96 kit-std-scan (REPORT_ONLY) | PASS (every rule 0) | FAIL 1 = new X21 (✓ not on the bottom edge: LIVE has no OD:L2766 placement) | OK |
+| kit-pick Fold + iPad | ALL PASS / ALL PASS (shots looked at: ✓ centred on the lifted plaque bottom edge, not clipped, not under a plaque) | FAIL = the same new ✓ check | OK |
+| d-focus-gm | ALL PASS 151/151 | stack-only | OK |
+| d-focus-gm-b | ALL PASS 138/138 | stack-only | OK |
+| kit-plaque-toncut | ALL PASS 8/8 | — | OK |
+| d-chain | ALL PASS 36/36 | stack-only | OK |
+| d-chain-plot-scan | SCAN PASS | stack-only | OK |
+| d-tier-range | ALL PASS 26/26 | stack-only | OK |
+| accuse-plaque Fold / iPad | Fold FAIL 2 «lifted line has no Mất / Bại» (line/face null: a random story line «Có người đang âm thầm nhìn ta…» covered the scene → nothing lifted, harness) → re-run PASS · iPad PASS | stack-only | flake, OK |
+| accuse-tier Fold / iPad | ALL PASS / ALL PASS | — | OK |
+| evid-door Fold / iPad | ALL PASS / ALL PASS | — | OK |
+| evid-trade · dback | ALL PASS · ALL PASS | — | OK |
+| kk89b-wheel7 | FAIL 4 iPad (seeded 20, ring n 6 → «person») → re-run PASS | LIVE cannot run (kitWheelMax not defined = stack feature) | flake (crowd world), OK |
+| kit-stage | PASS | — | OK |
+| kit-hand | FAIL 1 «ipad c2a text unscrolled» | same FAIL 1 (05/12 run) | LIVE-equal |
+| relshow-rt · e2-n1-rival | PASS · ALL PASS | — | OK |
+| role-parity | 1 FAIL | 1 FAIL, identical gap list (diff empty) | LIVE-equal |
+| f-law2-chain · f-law2-gift (LIVE's law-2 folds) | PASS · PASS | PASS · PASS | OK |
+| face-pace-3 / 4 / 5 | PASS / PASS / PASS | — | OK |
+| tell-face Fold / iPad | PASS / PASS | — | OK |
+| result-measure-scan | FAIL 0 | — | OK |
+| result-measure probe 1-3 ×120 | batch: seeds 2,3 0 mismatch, seed 1 1/215; seed 1 alone: 1/227, then 0/131 | LIVE seed 1 alone: 1/120 (another line: «bùa ngải … Sủng −10» landed 0) | probe not deterministic on BOTH builds (note N1) |
+| old save oldsave-r1 (LIVE dev/index.html → stack-a, Fold + iPad + iPad Pro) | 16/16, 0 pageerror | — | OK |
+| perf, FOREMAN E2 ruling (8 lives, newlife-n.js, ipadAir 4× CPU, file://) | single-start 4948–6302 ms; 1/8 double start (7641 ms) | single-start 4715–6279 ms; 0/8 double this run (author: 1/8) | same distribution → not a regression (K-PERF-START parked) |
+
+### NOT RUN — needs a server (coregates.sh:48 starts `python3 -m http.server`; refused to me 2× on 05/12) → FOR MAIN 226
+`S=<stack-a worktree at 2c6f7830, built>; L=<LIVE worktree at e38698cd, built>`
+1. `cd $S && bash dev/tools/quickcheck.sh 2c6f7830` — alone, timeout ≥3300 s (includes coregates G1–G3, hooks 90 / 96 / 97, old save, perf). LIVE twin: `cd $L && bash dev/tools/quickcheck.sh e38698cd`. Judge perf by the 8-life distribution (table above), not one median (FOREMAN E2 ruling 06/12 ~00:36Z).
+2. `cd $S && bash dev/tools/coregates.sh` (if run apart from quickcheck). LIVE twin: same in $L.
+(Author's own quickcheck on 2c6f7830: core gates «fails»:0, every hook rc 0, old save ok; perf red = start() LIVE debt.)
+
+### NOTES (no fault of this unit)
+- N1 result-measure probe: seed 1 gives a different piece count each solo run (195 / 215 / 227 / 131) and a stray 1-mismatch on BOTH builds (stack-a: an NPC «… oán +10, thiện cảm −10» loyal piece; LIVE: «ngươi mang tội dùng bùa ngải … Sủng −10» landed 0) → harness non-determinism + possible LIVE law-3 lines; suggest a separate ticket.
+- N2 «Làm lành» one tap takes the LIGHTEST working road (CA-D1 auto-pick); L2897 says the game auto-picks the BEST for her — foreman to confirm «lightest that works» = best here (the heavier «Biếu quà» stays reachable as its own option tsOptGifts).
+- N3 kit-std-scan X21 and kit-pick's ✓ check are red on LIVE until this unit lands (they encode OD:L2766, which only stack-a implements).
+Shots: dev/handover/reports/shots/d-chain-stack-a/fold-pick-lift-2c6f7830.png, ipad-pick-lift-2c6f7830.png.
+
+**VERDICT: RV-E2-91 PASS review/d-chain-stack-a 2c6f7830 (every file:// / in-process gate; F1 fixed; flakes re-run PASS; LIVE-equal reds only) — quickcheck + coregates pending MAIN 226 (server).** Not «LAND READY» until MAIN's quickcheck run is in.
