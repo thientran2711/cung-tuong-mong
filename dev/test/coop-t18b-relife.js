@@ -61,7 +61,9 @@ const LIFE=o=>o.p.evaluate(()=>({tag:S.__t18b||null,same:window.__t18bS===S,n:S.
  await B.p.evaluate(()=>{try{const d=store.get(NL_KEY);if(d&&d.lock){delete d.lock;store.set(NL_KEY,d)}}catch(e){}});
  let t=null;for(let i=0;i<12&&!t;i++){t=await realTap(B,/^Chuyển kiếp$/,2500);if(!t)await realTap(B,/^(Tiếp theo|Một kiếp nhìn lại)/,800)}
  ok(!!t,'control: guest REAL tap «Chuyển kiếp» on her end card',t);
- const card=await until(B,()=>typeof NLP!=='undefined'&&!!NLP&&!!COOPW.inLife,null,30000);const g1=await LIFE(B);
+ /* N14h-r2: at level 13 (thin guest) rollAsk sets NLP + inLife at once and her new person comes with the HOST's answer (jcoopthinb lifeRes →
+    show → nlCard): the card is up when her S is alive again (level 0: built at once, same condition) — then the life number must be exactly +1 */
+ const card=await until(B,()=>typeof NLP!=='undefined'&&!!NLP&&!!COOPW.inLife&&typeof S!=='undefined'&&!!S&&!S.dead,null,30000);await sleep(1500);const g1=await LIFE(B);
  ok(card&&g1.life===g0.life+1&&!g1.dead,'control: her new life is built once (life '+g0.life+' → '+g1.life+'), identity card up',{g0:{n:g0.n,life:g0.life},g1:{n:g1.n,life:g1.life,inLife:g1.inLife}});
  let rr=null;{const t0=Date.now();while(Date.now()-t0<20000&&!rr){rr=await realTapSel(B,'button[data-nl="re"]',1500);if(!rr)await B.p.evaluate(()=>{const s=document.querySelector('#kroul .krskip');if(s)s.click()})}}
  if(!rr)console.log('     reroll miss',JSON.stringify(await B.p.evaluate(()=>({nl:[...document.querySelectorAll('button[data-nl]')].map(x=>[x.dataset.nl,x.offsetParent!==null,x.disabled,x.dataset.why||'',x.getBoundingClientRect().top|0]),pd:[pdGet(),typeof PD_COST==='number'?PD_COST:null],Q0:Q[0]&&Q[0].t}))));

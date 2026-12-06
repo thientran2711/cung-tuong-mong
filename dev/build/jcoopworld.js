@@ -1395,7 +1395,7 @@ COOP.on("status",()=>{if(CW.on){lockNext();soonEnd()}});
    Now such a call is refused here (every attach caller: nlRun, start, CW.attach) and traced «relife skip <who>». Solo: CW.on false, untouched. */
 function livingLife(){return !!(CW.on&&!CW.ctx&&!CW.inLife&&typeof S!=="undefined"&&S&&!S.dead)}
 function relifeSkip(who){T("relife skip "+who+" life "+(CW.life||0));CW.relifeN=(CW.relifeN||0)+1;return true}
-CW.livingLife=livingLife;
+CW.livingLife=livingLife;CW.relifeSkip=relifeSkip;/* N14h-r2: jcoopthinb (the OUTERMOST start wrapper) refuses with the same trace */
 if(typeof nlRun==="function"){const f=nlRun;nlRun=function(){if(CW.ctx)return f.apply(this,arguments);if(livingLife()&&relifeSkip("nlRun"))return;if(CW.on)CW.inLife=true;const r=f.apply(this,arguments);try{if(CW.on){const C=CW.dying||CW.base;if(C)attach(C);CW.inLife=true}}catch(e){console.error(e)}return r};}
 if(typeof nlAccept==="function"){const f=nlAccept;nlAccept=function(){if(CW.ctx)return f.apply(this,arguments);const r=f.apply(this,arguments);try{if(CW.on&&CW.inLife&&S&&!S.dead){CW.inLife=false;if(CW.holdMe)CW.heldMe=true;else sendMe()}}catch(e){console.error(e)}return r};}
 /* a start() that bypasses Luân hồi (window.__nlInner): attach + send at once */

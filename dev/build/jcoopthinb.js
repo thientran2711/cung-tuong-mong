@@ -156,7 +156,15 @@ function oldPath(o){TB.stat.old++;Q=Q.filter(m=>!m.thw);if(o.st==="accept"){try{
 /* B r1 item 1: the wait note is a plain kit note (no nl / nlcard: those draw the person in S = her DEAD old life, with the Độ khó tabs and the
    ✕ that accepted it); closing it only hides the note (no action); the host's answer replaces it (show: Q = her dialogs, then nlCard) */
 function waitCard(){Q=Q.filter(m=>!m.nl&&!m.thw);Q.unshift({thw:1,t:"Sổ luân hồi",h:`<p class="past">Sổ luân hồi đang định thân phận kiếp này, xin đợi giây lát.</p>`});try{showModal()}catch(e){}}
-function rollAsk(seed,re){CW.inLife=true;NLP={seed:0,thin:1};TB.key=null;
+/* N14h-r2 (T18b × thin B, law 6 + 11): T18b's «one life build per life turn» guard (jcoopworld livingLife) sat only in jcoopworld's own
+   start / nlRun / attach wrappers — INSIDE ~30 later start wrappers (jload lifeGate, jspread / j95b / j95c / jptime / jevc resets, jmort S.mort reset,
+   jkh khInit, jseat seatSettle, jtc S.thc …) and inside this module's start, whose thin-guest path goes straight to rollAsk (start0 never runs) →
+   at level 13 (thin on) a second start() while she lives her accepted life asked the host for a NEW life and threw hers away (relife 15/17).
+   The guard now also stands HERE, the outermost start (no later module wraps start), on every road into a life roll: start (both seats, thin or
+   not, before any wrapper's hook runs), the level wait (w) and rollAsk itself. Inside a life turn (CW.inLife true: rebirth, «Đổi thân phận», a
+   stale re-roll) livingLife() is false → unchanged. */
+const relife=who=>!!(CW.livingLife&&CW.livingLife()&&(CW.relifeSkip?CW.relifeSkip(who):true));
+function rollAsk(seed,re){if(relife("rollAsk"))return;CW.inLife=true;NLP={seed:0,thin:1};TB.key=null;
  /* kc-coop-select: her stored life's marks (j69 ow: 0 = an old uniform life, j66 pid) and her Độ khó travel with the intent */
  const o={st:"roll",seed,re:re|0};try{const d=store.get(NL_KEY);if(d&&d.seed===seed){o.ow=d.ow?(d.ow===true?1:+d.ow):(d.faces?0:3);if(d.pid)o.pid=d.pid}}catch(e){}
  try{if(typeof diffPref==="function")o.diff=diffPref()}catch(e){}if(window.__forceOrigin)o.fo=String(window.__forceOrigin);
@@ -188,10 +196,11 @@ let seen=false;COOP.on("room",()=>{seen=false});COOP.on("thin",()=>{seen=true});
 const WAITLVL=3000;
 const guestThin=()=>CW.on&&!host()&&!CW.ctx;
 const start0=start;
-start=function(){if(!guestThin())return start0.apply(this,arguments);
+start=function(){if(relife("start (outer)"))return;if(!guestThin())return start0.apply(this,arguments);
  if(on()){try{kmReset()}catch(e){}const d=nlGet();return rollAsk(d.seed,d.re|0)}
  if(seen||TH.CAP<LV)return start0.apply(this,arguments);
- const self=this,args=arguments,t0=Date.now();const w=()=>{if(on()){const d=nlGet();return rollAsk(d.seed,d.re|0)}if(seen||Date.now()-t0>WAITLVL)return start0.apply(self,args);setTimeout(w,100)};w()};
+ const self=this,args=arguments,t0=Date.now();const w=()=>{if(relife("start (wait)"))return;if(on()){const d=nlGet();return rollAsk(d.seed,d.re|0)}if(seen||Date.now()-t0>WAITLVL)return start0.apply(self,args);setTimeout(w,100)};w()};
+if(typeof nlRun==="function"){const nlR0=nlRun;nlRun=function(){if(relife("nlRun (outer)"))return;return nlR0.apply(this,arguments)}}/* N14h-r2: outermost nlRun too (jil's nlRun hook sits outside jcoopworld's guard) */
 const nlAcc0=nlAccept;
 nlAccept=function(viaClose){if(guestThin()&&TB.ask&&on())return;/* B r1 item 1: an intent is out: nothing local, ever (the old accept would run on her dead S) */
  if(!(guestThin()&&TB.key))return nlAcc0.apply(this,arguments);const kc=window.__kcO||(S&&S.kcPick)||null;ask({st:"accept",key:TB.key,kc});if(!viaClose&&S)waitCard()};
