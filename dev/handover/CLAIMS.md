@@ -1492,3 +1492,4 @@ FOREMAN E2 ROOT child 7 session_01DgYSWownrZ8V5EgY75p5mR | depth 7 | RUNNING | 0
 - (06/12 10:40Z) CLAIM E2: E2-COOP-5 session_01DgYSWpvV1GL6LRVpica8De (opus, FOREMAN E2 c7) | T15 rebase review/e2-coop-t15-r2 from N14h 9bd20114 | RUNNING | E2-COOP-4 session_01DgYSWp6BdQ7FbDsW53dAEg → DONE, archived. E2-KIT-3 | K-RING kit fix review/e2-kring-fix from b62012ee | RUNNING.
 FOREMAN E2 ROOT child 7 session_01DgYSWownrZ8V5EgY75p5mR → ROLLED to ROOT child 8 session_01DgYSWoDpEoaYj3W9ShAn3a | 06/12 10:55Z
 FOREMAN E2 ROOT child 8 session_01DgYSWoDpEoaYj3W9ShAn3a | depth 8 | RUNNING | 06/12 11:00Z (seats E2-KIT-3, RV-E2-94, RV-E2-92, LE-6, E2-DCHAIN-3, E2-COOP-5)
+- (06/12 11:20Z) CLAIM E2: RV-E2-94 session_01DgYSWmUxX9NU1wf1vdcsjx | review review/e2-kring-fix 536cda85 (rv branch review/e2-kring-fix-rv-e2) | RUNNING.
