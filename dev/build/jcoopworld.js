@@ -995,7 +995,13 @@ window.coopQPaint=()=>qPaint();
 function qPaint(){try{if(!CW.on||!S||S.dead||!Array.isArray(Q)||!Q.length)return;const M=document.getElementById("modal");if(!M||!M.hidden)return;
  /* RV-E2-88 F5: the gate that holds an unpainted card is named in the trace once per change (a stall then says what it waits on) */
  const B=document.body;const dlgOf=()=>{try{for(const d of document.querySelectorAll('[role="dialog"]')){if(d.closest("#rtoast,#kupdline,#modal"))continue;if(!d.getClientRects().length)continue;const cs=getComputedStyle(d);if(cs.visibility==="hidden"||+cs.opacity===0)continue;return (d.id||String(d.className).split(" ").slice(0,2).join("."))}}catch(e){}return "?"};
- const gate=S.mg?"mg":B&&B.classList.contains("kscn-on")?"kscn":typeof kitDialogOpen==="function"&&kitDialogOpen()?"dlg:"+dlgOf():"";
+ /* E2-COOP-2 (FOREMAN E2 c4 ruling: the gate never counts a stale layer): body.kscn-on has two owners (kitScene and a #modal stage .kstg,
+    jkstage COOP-QCARD) and outlives a stage card hidden by a hold (e2e «KSCN-LEAK modal kstg|h»; coop-n14h-qpaint «qPaint gate kscn» > 12 s
+    with no scene on screen) → it held the very card it should repaint, both seats waited. Here #modal is hidden, so the stage owner is gone:
+    only a LIVE scene counts (kitScene.cur, or a .kscn layer on screen); a leaked class is traced once («qPaint stale kscn-on»). KIT ticket
+    K-KSCN-STAGE-LEAK (dev/kit/KIT_REQUESTS.md) asks the kit keeper to release the class in jkstage itself (law 9). */
+ const scn=()=>{if(!(B&&B.classList.contains("kscn-on")))return false;try{if(typeof kitScene==="object"&&kitScene&&kitScene.cur)return true;for(const l of document.querySelectorAll(".kscn"))if(l.getClientRects().length&&getComputedStyle(l).visibility!=="hidden")return true}catch(e){return true}if(!CW.qpStale){CW.qpStale=1;T("qPaint stale kscn-on")}return false};
+ const gate=S.mg?"mg":scn()?"kscn":typeof kitDialogOpen==="function"&&kitDialogOpen()?"dlg:"+dlgOf():"";if(B&&!B.classList.contains("kscn-on"))CW.qpStale=0;
  if(gate){const g="qPaint gate "+gate+" Q"+Q.length;if(CW.qpGate!==g){CW.qpGate=g;T(g)}return}CW.qpGate="";/* not body.kdlg-on: it lags one frame (rAF) behind; kitDialogOpen() is the live answer */
  const ms=BAL.coopTm.qPaintMs,n=Date.now();if(CW.qpTop===Q[0]&&n-CW.qpAt<ms)return
  CW.qpTop=Q[0];CW.qpAt=n;CW.qpN=(CW.qpN||0)+1;T("qPaint Q"+Q.length);showModal()}catch(e){console.error("qPaint",e)}}

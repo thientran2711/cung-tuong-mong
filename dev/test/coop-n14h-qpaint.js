@@ -54,7 +54,7 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
  ok(await A.p.evaluate(()=>COOPW.thin.lvl===13&&COOPW.thin.on(13)),'the room runs level 13 by default (no ?thin / ctm-thin)',await A.p.evaluate(()=>COOPW.thin.lvl));
  /* a held wait with a card nobody painted: push the card silently (as a lifted showModal gate leaves it), hide #modal, raise the flag */
  const cases=[[A,'host','pend'],[A,'host','wantB'],[B,'guest','wantB']];/* pendBuoi needs a real held buổi key (onBuoi reads it): covered by the e2e */
- const idle=async o=>{for(let i=0;i<30;i++){await clear(o);if(await o.p.evaluate(()=>{const M=document.getElementById('modal');return !!(M&&M.hidden)&&!Q.length}))return true;await sleep(500)}return false};
+ const idle=async o=>{for(let i=0;i<30;i++){await clear(o);if(await o.p.evaluate(()=>{const M=document.getElementById('modal');return !!(M&&M.hidden)&&!Q.length&&!document.body.classList.contains('kscn-on')&&!(typeof kitDialogOpen==='function'&&kitDialogOpen())&&!(S&&S.mg)}))return true;/* a scene / dialog / game on screen is a real gate (the player sees it): a case starts only from a free screen */await sleep(500)}return false};
  for(const [o,nm,fl] of cases){await idle(o);await sleep(500);
   const r0=await o.p.evaluate(fl=>{const M=document.getElementById('modal');if(M&&!M.hidden)return {busy:1};const n=COOPW.qpN||0;
     /* a GATE is up when the card lands (body.kscn-on = a scene layer: qPaint and showModal both step aside), lifted 4 s later with no repaint */
@@ -92,6 +92,40 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
   let t=null;const t0=Date.now();while(Date.now()-t0<12000){t=await top(o);if(t.shown&&t.on==='modal')break;await sleep(400)}
   ok(t&&t.shown&&t.on==='modal'&&!t.ring,`${nm} ring ${foc?'focused':'still'}: a held wait brings the unpainted card over the person ring (ring stepped back) within 12 s`,{r0,t});
   await o.p.evaluate(()=>{COOPW.wantB=null;try{kitRing.cur&&kitRing.close(true)}catch(e){}});for(let i=0;i<4;i++){await clear(o);await sleep(300)}}
+ /* stale layer (FOREMAN E2 c4: the gate never counts a stale / leaked layer): body.kscn-on LEFT with no scene on screen (e2e «KSCN-LEAK
+    modal kstg|h»: a stage card hidden by a hold keeps the class) + a card waiting unpainted + a held wait → the card is painted; the class
+    itself stays (kit ticket K-KSCN-STAGE-LEAK), only the gate ignores it. 5c51b007: «qPaint gate kscn» for ever. */
+ for(const [o,nm] of [[A,'host'],[B,'guest']]){await idle(o);
+  const r0=await o.p.evaluate(()=>{const M=document.getElementById('modal');if(M&&!M.hidden)return {busy:1};document.body.classList.add('kscn-on');
+    Q.push({t:'Thẻ thử N14h',h:'<p>Thẻ thử (stale kscn-on).</p>'});if(COOPW.seat==='a')COOPW.pend=true;else COOPW.wantB=(COOP.state.week||0)+':'+(S.buoi||0);/* host: his held week end (the e2e «endHold» stall); guest: a wanted step */return {Q:Q.length,cur:!!(typeof kitScene==='object'&&kitScene.cur),layers:document.querySelectorAll('.kscn').length}});
+  if(r0.busy){console.log(`   info ${nm} stale kscn-on: seat busy — case skipped`);continue}
+  const painted=await until(o,()=>{const M=document.getElementById('modal');return !!(M&&!M.hidden&&/Thẻ thử/.test(M.textContent))},null,12000);
+  ok(painted,`${nm}: a leaked body.kscn-on (no scene on screen) does not hold an unpainted card — painted within 12 s`,{r0,tr:await o.p.evaluate(()=>COOPW.tr.slice(-4))});
+  await o.p.evaluate(()=>{COOPW.wantB=null;if(COOPW.seat==='a')COOPW.pend=false;document.body.classList.remove('kscn-on')});for(let i=0;i<4;i++){await clear(o);await sleep(300)}}
+ /* FOREMAN E2 c4 (N14h ruling proof): the RED STATE of the L13 e2e reds = her own jdfv person view open (.kfoc) + a card waiting. The player
+    path: with REAL taps only (page.mouse at the on-top element's centre, never a programmatic click) she answers the card — the card on top
+    (the view under the veil, #game>.kcov-u) → its option; or the card held while her view is open (DAYQ-3) → the view's ✕ (on top), then the
+    option — and then the room's week advances on BOTH seats. */
+ const onTopAt=(o,sel)=>o.p.evaluate(sel=>{for(const e of document.querySelectorAll(sel)){if(e.offsetParent===null&&getComputedStyle(e).position!=='fixed')continue;const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;
+   const x=r.x+r.width/2,y=r.y+r.height/2;const h=document.elementFromPoint(x,y);if(h&&(e===h||e.contains(h)))return {x,y,t:e.textContent.trim().slice(0,20)}}return null},sel);
+ for(const [o,nm] of [[B,'guest'],[A,'host']]){await idle(o);
+  let v=null;for(let at=0;at<3&&!(v&&v.view);at++){if(at){await idle(o);await sleep(1500)}v=await o.p.evaluate(async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));try{const P=curPeople();for(let i=0;i<P.length;i++){if(!(typeof dfHasFig==='function'&&dfHasFig(i)))continue;if(!dfOpen(i))continue;await sl(1500);if(document.querySelector('.kfoc:not(.kfoc-closing)'))break}}catch(e){return {err:String(e)}}await sl(300);return {view:!!document.querySelector('.kfoc:not(.kfoc-closing)'),df:!!(typeof DF==='object'&&DF.F),on:typeof dfViewOn==='function'&&dfViewOn()}})}
+  if(!v.view){console.log(`   info ${nm}: setup — her person view did not open`,JSON.stringify(v));ok(false,`${nm}: red state set up (her own person view open)`,v);continue}
+  const w0=await o.p.evaluate(()=>COOP.state.week||0);
+  await o.p.evaluate(()=>{Q.push({t:'Thẻ thử N14h',h:'<p>Thẻ thử (view).</p>',opts:[{n:'Thôi',fx:{},x:''}]});showModal()});await sleep(1500);
+  const st0=await o.p.evaluate(()=>{const f=document.querySelector('.kfoc:not(.kfoc-closing)');const M=document.getElementById('modal');return {cov:!!(f&&window.kitUnderCover&&kitUnderCover(f)),modal:!!M&&!M.hidden,Q:Q.length}});
+  const taps=[];let answered=false;
+  for(let k=0;k<8&&!answered;k++){let t=await onTopAt(o,'#modal button:not([disabled])');let what='option';
+   if(!t){t=await onTopAt(o,'.kfoc .kfoc-x');what='view ✕'}
+   if(!t){await sleep(800);continue}
+   await o.p.mouse.click(t.x,t.y);taps.push(what+':'+t.t);await sleep(1200);
+   answered=await o.p.evaluate(()=>!Q.some(m=>m&&m.t==='Thẻ thử N14h'))}
+  const after=await o.p.evaluate(()=>({body:document.body.className,kscn:[...document.querySelectorAll('.kscn')].map(x=>String(x.className).slice(0,40)),cur:!!(typeof kitScene==='object'&&kitScene.cur),df:!!(typeof DF==='object'&&DF.F),kfoc:document.querySelectorAll('.kfoc').length,M:document.getElementById('modal').hidden,Q:Q.map(m=>m&&m.t),dlg:typeof kitDialogOpen==='function'&&kitDialogOpen(),tr:COOPW.tr.slice(-5),btn:[...document.querySelectorAll('#modal button')].map(b=>{const r=b.getBoundingClientRect();const h=r.width?document.elementFromPoint(r.x+r.width/2,r.y+r.height/2):null;return [b.className.slice(0,30),b.textContent.trim().slice(0,12),Math.round(r.x),Math.round(r.y),Math.round(r.width),h?(h.id||String(h.className)).slice(0,40):null,b.offsetParent!==null]}),mz:getComputedStyle(document.getElementById('modal')).zIndex,mvis:getComputedStyle(document.getElementById('modal')).visibility}));
+  ok(answered,`${nm}: red state (her view open${st0.cov?', under the veil':''} + a card) — real taps on the on-top element answer the card`,{st0,taps,after});
+  /* the room's week then advances on both seats (normal play: the bot presses / clears) */
+  let adv=false;const t0=Date.now();while(Date.now()-t0<240000){await clear(A);await clear(B);await press1(A);await press1(B);
+   const wa=await A.p.evaluate(()=>COOP.state.week||0),wb=await B.p.evaluate(()=>COOP.state.week||0);if(wa>w0&&wb>w0){adv=true;break}await sleep(600)}
+  ok(adv,`${nm}: after the card is answered the week advances on both seats`,{w0,a:await A.p.evaluate(()=>[COOP.state.week,COOPW.pend,COOPW.sent,Q.length,COOPW.tr.slice(-4)]),b:await B.p.evaluate(()=>[COOP.state.week,COOPW.pend,COOPW.sent,Q.length,COOPW.tr.slice(-4)])})}
  ok(!A.errs.length&&!B.errs.length,'no page error',[A.errs.slice(0,3),B.errs.slice(0,3)]);
  const f=res.filter(r=>!r[0]).length;console.log(f?`FAIL ${f}`:`ALL PASS (${res.length})`);await b.close();process.exit(f?1:0)
 })().catch(e=>{console.error(e);process.exit(2)});
