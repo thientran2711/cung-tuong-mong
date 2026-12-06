@@ -1,0 +1,1 @@
+- (06/12 02:25Z, FOREMAN E2 c5) K-N1-PROBE: d-chain N1 result-measure probe is non-deterministic on BOTH stack-a 2c6f7830 and LIVE e38698cd (stray 1-mismatch, different lines; LIVE «bùa ngải … Sủng −10» landed 0) — test/measure ticket from RV-E2-91, no unit yet.
