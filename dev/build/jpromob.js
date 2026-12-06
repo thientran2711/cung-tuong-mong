@@ -74,7 +74,7 @@ function pbRoadDone(p){try{return exBase(p).filter(x=>!/^Kỳ sắc phong/.test(
 function pbThK(){if(S.thDead)return null;S.thO=S.thO||{};if(!S.thO.pbK){const P=pbSt();P.thn=(P.thn||0)+1;S.thO.pbK="th"+P.thn}return S.thO.pbK}/* one key per Thái hậu: her death clears it (pbKyUpdate), the next one gets a new key = a new chance */
 function pbTemper(v,T){if(!v)return null;if(v.trait&&T[v.trait]!=null)return v.trait;for(const n of [].concat(v.net||[]))if(T[n]!=null)return n;return null}
 function pbSungCut(p){const B=BAL.promoR.sp.sung,tr=[].concat((S.emp&&S.emp.traits)||[]);const add=tr.length?tr.reduce((a,t)=>a+(B.add[t]!=null?B.add[t]:B.def),0)/tr.length:B.def;
- return Math.round(RANKS[Math.min(RANKS.length-1,rkOf(p)+1)].s+add)}
+ const R=rkRow(Math.min(RANKS.length-1,rkOf(p)+1));return R?Math.round(R.s+add):0/* RANK-READ: no rank = no next-rank cut */}
 function pbThCut(){return netTh("th","than2")}/* ROW 9: her archetype nết sets it (BAL.net, one table) */
 function pbHhCut(q){const B=BAL.promoR.sp.hh;const t=pbTemper(q,B.cut);return t?B.cut[t]:B.def}
 function pbHhOf(p){return Math.round(p===S?(S.hh||0):(typeof hhGet==="function"?hhGet(p)/* j24 hhBind: v.hh IS hhGet(v); read it straight so a co-op guest's copy (a plain lens value, host-side) gives the same number (d-followups-1) */:(p.hh||0)))}

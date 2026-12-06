@@ -40,7 +40,7 @@ const PACK=15000;
 /* her ops in packs the Worker takes (an intent over DOMAX 20 000 chars is refused); one op too big alone is counted, not sent */
 function packs(ops){const out=[];let cur=[],n=2;for(const o of ops){const s=JSON.stringify(o).length+1;if(s>PACK){E.stat.big++;lg(["big",String(o[1]&&o[1].join?o[1].join("."):o[1]).slice(0,60),s]);continue}
   if(n+s>PACK&&cur.length){out.push(cur);cur=[];n=2}cur.push(o);n+=s}if(cur.length)out.push(cur);return out}
-function gReady(){if(!S||S.dead||Q.length||S.mg||CW.inLife)return;const b=S.buoi||0;const k=bk();if(E.mine===k)return;
+function gReady(){if(S&&!S.dead&&Q.length&&!CW.inLife){/* RV-E2-88 F5 (family): same for her ready press */try{window.coopQPaint&&coopQPaint()}catch(e){}}if(!S||S.dead||Q.length||S.mg||CW.inLife)return;const b=S.buoi||0;const k=bk();if(E.mine===k)return;
  const V=TH.view,P=V&&V.o&&V.o.P&&V.o.P[CW.seat];
  if(V&&V.o){const mx=Math.max(0,...(V.o.pq||[]).map(x=>x.n|0));if((S.thpn||0)<mx){try{TH.gSync(V)}catch(e){}if((S.thpn||0)<mx){lg(["wait-pq",S.thpn||0,mx]);return}}}
  let ops=[],cur=null;if(P)try{cur=curP();ops=TH.pDiff(E.base(V),cur)}catch(e){console.error("thin E diff",e)}
@@ -116,7 +116,7 @@ TH.onDo("ready",a=>{a=a||{};const seat=CW.ctx;
   setTimeout(()=>{try{herStep(Wo||whereOut())}finally{busy=false;try{TH.flush()}catch(e){}try{CW.lockNext()}catch(e){}}},0);return {ok:1,up:1}}E.rd[seat]={w:a.w|0,b:a.b|0,at:Date.now()};lg(["her-ready",seat,a.w,a.b]);
  if((a.b|0)>=LAST()&&(a.w|0)===(COOP.state.week||0))CW.nfr=a.w|0;
  setTimeout(()=>{try{check();if((a.b|0)>=LAST())CW.nCheck()}catch(e){console.error(e)}},0);return {ok:1}});
-function hReady(){if(!S||S.dead||Q.length||S.mg)return;const b=S.buoi||0;if(b>=LAST()){try{CW.nightReady()}catch(e){console.error(e)}return}
+function hReady(){if(S&&!S.dead&&Q.length){/* RV-E2-88 F5 (family): a ready press while a card waits unpainted in Q paints it (else the press is lost and nothing shows) */try{window.coopQPaint&&coopQPaint()}catch(e){}}if(!S||S.dead||Q.length||S.mg)return;const b=S.buoi||0;if(b>=LAST()){try{CW.nightReady()}catch(e){console.error(e)}return}
  E.hr=bk();lg(["host-ready",E.hr]);check();try{CW.lockNext();render()}catch(e){}}
 CW.eNext=()=>{if(!on())return;if(host())hReady();else gReady()};
 CW.eForce=()=>{if(!on()||!host()||!S||S.dead)return false;const b=S.buoi||0;if(b>=LAST())return false;E.forced=bk();E.stat.forced++;lg(["forced",E.forced]);check();return true};
@@ -176,8 +176,17 @@ COOP.on("week",()=>{if(on()&&host())setTimeout(()=>{try{if(CW.tnHer())CW.herNigh
    and the host's held draw (jcoopworld cyWait / cyFree) runs once she has answered. Her phone never asks it (cyAsk = false on the guest). */
 CW.herCy=g=>{if(!on()||!host()||CW.ctx||E.cyA===g)return;E.cyA=g;E.stat.cyA=(E.stat.cyA|0)+1;lg(["her-cy",g]);
  D.later(other(),()=>{let asked=false;try{asked=!!(S&&!S.dead&&typeof window.cyAsk==="function"&&window.cyAsk())}catch(e){console.error("thin E cy",e)}
-  if(!asked){D.after(()=>{CW.cyNo=g;try{CW.cyFree()}catch(e){console.error(e)}})}})};
-window.cyHostOwns=()=>on()&&!host()&&!CW.ctx;
+  if(asked)E.cyR=g;else{D.after(()=>{CW.cyNo=g;try{CW.cyFree()}catch(e){console.error(e)}})}})};
+/* coop-thin-g-f1 (F1, permanent week stall at L13): the host's draw waits (cyHold) on her answer, so nothing that ends the wait may be lost.
+   (1) her card can be gone with no answer (her ✕ = pick -1, a stale pick, a card lost with her store): the ask ran (E.cyR), the card is not
+   in her open cards, nothing waits deferred for her seat → ask again (the card comes back on her phone; her maid gone / no cycle = cyNo).
+   (2) her answer is a PICK on the host (her cyb intent is off at eW), which never woke the held draw: jcoopthin pick → cyFree; + a 1 s
+   check in jcoopworld while the draw is held. */
+CW.cyLost=g=>{if(!on()||!host()||CW.ctx||E.cyA!==g||E.cyR!==g)return false;const s=other();if(TH.held(s)||(D.DF[s]||[]).length)return false;
+ let st=null;try{st=TH.seatOf(s)}catch(e){}const q=st&&st.S&&st.S.thq;return !(Array.isArray(q)&&q.some(c=>c&&c.pid==="cyrep"))};
+CW.cyReask=g=>{let st=null;try{st=TH.seatOf(other())}catch(e){}const c=st&&st.S&&st.S.cyb;if(c&&c.df===g)delete c.df;E.cyA=null;E.cyR=null;
+ E.stat.cyRe=(E.stat.cyRe|0)+1;lg(["cy-reask",g])};
+window.cyHostOwns=()=>on()&&((!host()&&!CW.ctx)||!!CW.gWk/* part G: her week end on the host takes her phone's branch (neither asks nor auto-answers); the host's own flip asks it after (cyWait → herCy) */);
 /* in her context on the host her card waits as a part-D card (S.thq), not in Q: it is still open, so her week end must not answer it for her */
 window.cyCardOpen=()=>{try{return on()&&!!CW.ctx&&Array.isArray(S.thq)&&S.thq.some(c=>c&&c.pid==="cyrep")}catch(e){return false}};/* jcycle: her phone neither asks the card nor auto-answers it at her week end (her flags come in the host patch) */
 /* world windows' end() on HER household (ORDER s34 16:22Z, reports/coop-thin-c.md 'For part E'): the host's worldTick ends a window for the
