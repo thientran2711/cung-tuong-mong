@@ -411,3 +411,16 @@ Local setup (this container only): worktrees /home/user/wt/{t15r2 (T15-r2), n14r
 | one-core-guard | PASS |
 | dupfn (built index.html) | 222 vs LIVE 219 (+3 = N14h/W8, unchanged since the LE-6 bundle) |
 Note: the local Worker died once mid-run (I had reset the worktree it was served from); restarted from t15r2; every gate above ran on the restarted Worker.
+
+## ★ HANDOVER — E2-COOP-5 → successor (06/12 ~18:40Z, ctx 36 %, START_CTX ~3 %; depth 8 = limit: the COORDINATOR opens the successor)
+ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217)
+- The "Lượt n/30" counter from the owner's global chat preferences is ONLY a display counter here. It is NOT the rollover trigger for the Cung Tường Mộng main chat or any foreman. Never hand over because n reached 30.
+- Trigger = context (owner OD:L1217 + ceiling 16/11 08:15Z s13): at session start note your starting context as a % of the window (START_CTX; get_session context_usage.used_tokens, or your own estimate when it reads 0) in your first handover line. Roll over when context >= START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), and NEVER above 60 % of the window (hard ceiling). Then write the handover, open the next session yourself (create_session), and stop.
+- Every takeover prompt you write MUST copy these three lines verbatim. Workers roll over too (owner 16/11 08:22Z s14, option 1): at START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), ceiling 60 %; a worker may finish if only push + report remain; it writes its handover in its report file and tells its coordinator, and the COORDINATOR opens the successor (never the worker).
+LINEAGE (owner 17/11, every foreman and main): your first STATUS/HANDOVER line states "depth <get_session lineage.depth>"; open workers as your children; ALWAYS roll over by opening your own child (create_session) at EVERY depth the system allows, up to the limit (8) — never stop early; ONLY when create_session is refused (limit reached or any error) write the handover — write the handover + a FOR MAIN line so the owner opens a ROOT from claude.ai. Every takeover prompt copies this line.
+| unit | branch @ tip | state | next step |
+|---|---|---|---|
+| T15-r2 (whole co-op stack: N14h/W8 + T15 + relife guard + emo-seat L0 + emo-l13 + br-4 Tiếp) | review/e2-coop-t15-r2 63c845d7 (FF of LIVE af39d3c2) | RV READY re-post 18:10Z (FOREMAN_E_STATUS END) | answer the reviewer's fix rounds; lands with a Worker deploy (N14h THINMAX 13) |
+| N14h-r2 | review/e2-coop-n14h-r2 0bcfda3e | inside T15-r2 | — |
+| open FYI | kring-escape iPad leg E red 1/3 on the stack, 1/2 on LIVE af39d3c2 (residence ring: card gone, no pick) | not ours | K-RING owners (E2-KIT-3) |
+Local setup (this container only): Worker `cd /home/user/wt/t15r2/coop/worker && /home/user/wt/wr/node_modules/.bin/wrangler dev --port 8789 --ip 127.0.0.1 --inspector-port 9330` (do NOT reset that worktree while it serves); worktrees /home/user/wt/{t15r2, n14r2, bun (local trials), base (LIVE af39d3c2), ho}; gate scripts /home/user/wt/gates4.sh, gates5.sh; conflict resolvers /home/user/wt/resolve_dqpull.py, resolve_emo.py (for the next LIVE merge); logs /home/user/wt/logs (g4-*, g5-*).
