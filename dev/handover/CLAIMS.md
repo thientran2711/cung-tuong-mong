@@ -1483,3 +1483,4 @@ FOREMAN E2 ROOT child 5 session_01DgYSWnQkHMG7bTfFM4XgT2 | E2 slice (8 seats inh
 - (06/12 03:40Z) CLAIM E2: E2-COOP-3 session_01DgYSWon3Up5d7rxN4weRiZ | T18b STARTED (review/e2-coop-t18b off LIVE e38698cd; attach once per life turn) | RUNNING
 FOREMAN E2 ROOT child 5 session_01DgYSWnQkHMG7bTfFM4XgT2 → ROLLED to ROOT child 6 session_01DgYSWkbFFg5xrXK6Mi1ZVL | 06/12 03:40Z
 FOREMAN E2 ROOT child 6 session_01DgYSWkbFFg5xrXK6Mi1ZVL | E2 slice (8 seats inherited from c5) | RUNNING | 06/12 04:00Z
+- (06/12 04:06Z) CLAIM E2: RV-E2-87 session_01DgYSWqCvU4vFS3o8ZMjhsj | review T18b review/e2-coop-t18b 6eed40ee (rv branch review/e2-coop-t18b-rv-e2) | RUNNING | then T16.
