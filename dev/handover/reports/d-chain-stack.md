@@ -311,3 +311,29 @@ Reading: same double-start rate (1/8) and same single-start range on all three b
 8. `node dev/test/result-measure.js $S 1,2,3 120` · `node dev/test/face-pace-3.js $S` (+ face-pace-4, face-pace-5) · `node dev/test/tell-face.js index.html` + `VP=ipad …` (its own in-process node server) · `node dev/test/relshow-rt.js $G` · `node dev/test/role-parity.test.js $G` · `node dev/test/e2-n1-rival.js $G`
 9. Old save: `node dev/test/oldsave-r1.js /tmp/os` (LIVE save → stack-a).
 Expected (E2-DCHAIN-2 regression on 63271483 + quickcheck on 2c6f7830; 2c6f7830 only adds the jfocus KAC → BAL.tbl move and the j24 comment-leak fix): all PASS; role-parity 1 FAIL = the same 10 gaps as LIVE; known flakes on both builds: accuse-plaque «lifted line has no Mất / Bại» ~1/2, kk89b-wheel7 group mode needs a crowd world, d-focus-gm «Làm nhục · nhẹ: plaque lifts» ~1/150, d-tier-range needs a multi-way «Dò la» world, kit-hand iPad c2a = LIVE's. Scratch-only scans (rms-scan, dangling.py, door-ton-scan.js) were worker-side, not gates.
+
+### E2-DCHAIN-3 — FIX ROUND r2 (FOREMAN E2 c6 06/12 ~05:53Z, LE-6 notes 1 + 2) — RV READY review/d-chain-stack-a-r2 774d74cb
+PRIORITY #1 CHECK: d-chain-stack-rv.md ## LE-6 RESTACK (review/le6-d-chain-stack-a 60bac7b1 = 2c6f7830 on LIVE e0932001) | main LIVE e0932001 | review/d-chain-stack-a-r2 (new, from 60bac7b1) | claims E2-DCHAIN-3.
+KIT CHECK: reuses kitPick plaques (jkpick kitPlaqueBreak / .kpk-brk / fitNames box-spill grow / drop), jfocus subHTML kac rows (.kac-r1, .kac-main/.kac-full pattern), faceHTML .krv / kit .knw join (j19 kNwMk), kit odds range .kfoc-odr. No new part, no private CSS.
+Commits: b13f594f (fix + harness) · 774d74cb (tier list kept whole, harness sway/toast, KIT.md). Files: dev/build/jkpick.js, dev/build/jfocus.js, dev/test/d-focus-gm.js, dev/kit/KIT.md, index.html + sw.js (build_site.sh rc 0).
+
+**(1) Tốn line cut on the plaque below the lifted one = STACK-ONLY (not a kit family on LIVE).** LIVE twin e0932001 (same scan, every visible plaque, any text line past its own plaque box, real taps on 3 plaques per tab, every tab, Fold + iPad): 0/42 states, 0/24 with a forced long Tốn — LIVE has no `.kac-r1` nowrap rest row and no way-by-way Tốn. Cause on stack: act-card3's rest row `.kac-r1>span{nowrap}` + ONE doors list Tốn WAY BY WAY («Ép nộp của: 2 khắc, Đức 2 (chưa làm được: …) · Giật y phục: …») → one piece wider than the row. Fix in the kit parts (law 9/11):
+- (a) jfocus subHTML: a way-by-way Tốn shows AT REST only its first way (= the way the ✓ runs, RV-E2-91 queue 1); the other ways are `.kac-lift` chips (hidden at rest like `.kac-main/.kac-full`, shown when lifted; the lifted face lists every way). A TIER list «Nhẹ …: · Vừa …:» stays whole (LIVE canon RV-215 / D-FOCUS-GM-4) and wraps.
+- (b) jkpick: `fitNames` runs `kitPlaqueBreak` on every rest plaque (also inside its grow rebuild) and `drop()` re-runs it; `kitPlaqueBreak` measures a rest plaque against its row box; the `.kpk-brk` rule covers every plaque.
+- (c) same family found by the scan, fixed: lifted odds RANGE «Mong manh đến Có cơ» ran 39–87 px past (`.kfoc-odr` now wraps between meters); a lifted face `.knw` join 18 px past on Fold («nàng ta bị quở: Đức −−» in a 90 px column, new `kitKnwBreak`).
+Law-11 scan (dev/handover/reports/d-chain-tools/plq-below.js `<abs index.html> <N> <long 0|1>`):
+
+| build | states | text past its plaque | forced long Tốn |
+|---|---|---|---|
+| LIVE e0932001 | 42 | 0 | 0/24 |
+| 60bac7b1 (before) | 39 / 74 | 10 / 30 | 13/22 |
+| r2 774d74cb | 74 / 77 | 0 / 0 | 0/40 |
+
+Rest plaque heights back to the stack's normal (115–125 px; a long first-way note grows its band a little, never below the stage). Shots (file://): shots/d-chain-stack-a/{Fold,iPad}-before-60bac7b1.png (Tốn runs off the right edge) → {Fold,iPad}-after-r2.png (whole, wrapped; iPad shot also shows a closed plaque's kit «why» pop-up, normal).
+
+**(2) «Làm nhục» «plaque lifts on a real tap» = HARNESS, on BOTH builds (not a dead tap).** Forced repro (d-chain-tools/lamnhuc.js, real page.mouse taps + elementFromPoint, ×20 worlds, Fold + iPad): LIVE 3/68 missed, stack 6/56 missed — every miss: the board's drop-in animation still running, the point landed on the NEIGHBOUR plaque («Nhờ giúp đỡ», which lifted = the plaque under the finger lifts). Settled taps (lamnhuc-settled.js): LIVE 58/58, stack 66/66. In d-focus-gm two more harness causes showed: the plaques' cord sway (kpk-sw, infinite) never «settles», and the previous ✓'s RESULT TOAST (.rtoast.karesult, same on LIVE) lies over the lower plaques on Fold (y≈816). d-focus-gm now: waits for finite animations only, taps the toast away first (as a player would), proves the point with elementFromPoint before the click.
+
+Gates on r2 (file:// / in-process; LIVE twin = same command on e0932001):
+- d-focus-gm last 4 runs ALL PASS 150/150 · 148/148 · 147/147 · 155/155 (earlier r2 runs before the toast step: 3 PASS + toast 4 + home-maid 3/3). d-focus-gm-b 132/132 · d-chain 33/33 · kit-pick Fold + iPad ALL PASS · kit-kscn-leak ALL PASS · kit-plaque-toncut 8/8 · hook 96 kit-std-scan PASS · d-tier-range 52/52 · d-chain-plot-scan PASS · kit-stage PASS · OLD SAVE (LIVE e0932001 saves): oldsave-r1, f-save-shape, f-origin-null rc 0.
+- KNOWN, pre-existing (also on 60bac7b1, 1 of 3 runs): home maid «Nâng đỡ / Xử trí / Dò la tin tức»: «plaque drawn: no cur» — the maid's focus view is closed by a popped card (Q1) between plaques; not from this round → FOR FOREMAN (harness re-open or a game card closing the view).
+URL GATES → MAIN 226: `bash dev/tools/quickcheck.sh 774d74cb` alone (≥3300 s), LIVE twin e0932001, perf by the 8-life distribution.

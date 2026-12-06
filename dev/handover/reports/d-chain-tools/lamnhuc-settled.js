@@ -1,0 +1,24 @@
+/* forced repro: real tap on «Làm nhục» plaques, elementFromPoint proof, ×R per device. usage: node lamnhuc.js <abs index.html> [R=10] [waitTab=700] */
+const {chromium}=require('playwright');const [,,F,R0,WT]=process.argv;const R=+(R0||10),WAIT=+(WT||700);
+const clear=p=>p.evaluate(()=>{for(const id of ['kroul','kload']){const x=document.getElementById(id);if(x)x.remove()}for(const x of document.querySelectorAll('#kpodov,[id^="kroul"],.kroul-ov,.kmov'))x.remove();try{kmReset()}catch(e){}try{KMQ.length=0}catch(e){}try{kmBusy=false}catch(e){}{const o=document.getElementById('ov');if(o)o.hidden=true}});
+(async()=>{const b=await chromium.launch();const res=[];
+for(const [dev,vp] of [['Fold',{width:755,height:1000}],['iPad',{width:1180,height:820}]]){const p=await b.newPage({viewport:vp});const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,150)));
+ await p.route(/\.(webp|png|jpg|jpeg|mp3|ogg|m4a|mp4|webm)(\?|$)/,r=>r.abort());await p.route(/workers\.dev/,r=>r.abort());
+ await p.goto('file://'+F+'?khost=0');await p.waitForFunction(()=>typeof start==='function',null,{timeout:120000});await p.waitForTimeout(1500);
+ await p.evaluate(()=>{document.getElementById('title').hidden=true;if(typeof kc2SelOn==='function')kc2SelOn=()=>false;start();for(let i=0;i<3&&!S.dead;i++){Q.length=0;endTurn()}Q.length=0;S.bac=500;S.suc=80;S.rank=Math.max(S.rank,2);S.buoi=0;render();window.__kringOff=1;window.dfHasFig=()=>true});
+ let tries=0,ok=0,miss=[];const nv=await p.evaluate(()=>liveRivals(true).filter(x=>x.alive&&!x.out&&!sameHouse(S,x)).length);
+ for(let rep=0;rep<R;rep++){const vi=rep%nv;
+  const ok0=await p.evaluate(vi=>{Q.length=0;try{const C=kitFocus.current();if(C&&C.open)C.close()}catch(e){}const v=liveRivals(true).filter(x=>x.alive&&!x.out&&!sameHouse(S,x))[vi];S.buoi=0;used=0;S.place='home';S.visit={k:'home',people:homePeople(),talked:false,tk:{}};S.met[v.id]=1;const loc=(S.where||{})[v.id];if(!loc||loc==='home')return false;window.__j77etq=1;window.__accSilent=1;try{goTo(loc)}catch(e){}window.__j77etq=0;window.__accSilent=0;Q.length=0;const ix=curPeople().findIndex(q=>q.ref===v);if(ix<0)return false;dfOpen(ix);return true},vi);
+  if(!ok0)continue;await p.waitForTimeout(900);await clear(p);await p.waitForTimeout(300);await clear(p);
+  const tabs=await p.evaluate(()=>{const C=kitFocus.current();return C&&C.el?[...new Set([...C.el.querySelectorAll('.kfoc-tabs [data-k], .kpk-tabs [data-k]')].map(e=>e.dataset.k))]:[]});
+  for(const tk of tabs){await clear(p);await p.locator(`[data-k="${tk}"]`).first().click({timeout:5000}).catch(()=>{});await p.waitForTimeout(WAIT);
+   const names=await p.evaluate(()=>[...document.querySelectorAll('.kpk-n .kfoc-b[data-id]')].filter(b=>b.getBoundingClientRect().width&&/Làm nhục/.test((b.querySelector('.kfoc-t>b')||{}).textContent||'')).map(b=>b.querySelector('.kfoc-t>b').textContent.replace(/\s+/g,' ').trim()));
+   for(const n of names){await clear(p);
+    for(let w=0;w<30&&await p.evaluate(()=>[...document.querySelectorAll('.kpk-n')].some(q=>q.getAnimations&&q.getAnimations().some(a=>a.playState==='running')));w++)await p.waitForTimeout(100);
+    const bb=await p.evaluate(n=>{const P=[...document.querySelectorAll('.kpk-n .kfoc-b[data-id]')].find(b=>(b.querySelector('.kfoc-t>b')||{}).textContent.replace(/\s+/g,' ').trim()===n);if(!P)return null;P.scrollIntoView({block:'center'});const r=P.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+Math.min(r.height/2,24);const e=document.elementFromPoint(x,y);const N=P.closest('.kpk-n');const an=N.getAnimations?N.getAnimations().map(a=>a.playState).join(','):'';return {id:P.dataset.id,x,y,hit:!!(e&&P.contains(e)),at:e?(String(e.className).slice(0,40)+'/'+(e.closest('.kpk-n')?((e.closest('.kpk-n').querySelector('.kfoc-t>b')||{}).textContent||'').trim().slice(0,16):'-')):'none',an,nc:String(N.className),off:P.classList.contains('kfoc-off')}},n);
+    if(!bb)continue;tries++;await p.mouse.click(bb.x,bb.y);await p.waitForTimeout(1100);
+    const up=await p.evaluate(id=>{const U=document.querySelector(`.kpk-n.kpk-up[data-id="${id}"]`);const any=document.querySelector('.kpk-n.kpk-up');const pop=document.getElementById('kpop');return {up:!!U,any:any?(any.querySelector('.kfoc-t>b')||{}).textContent.trim().slice(0,16):'',pop:pop&&!pop.hidden&&pop.offsetParent?pop.textContent.slice(0,60):'',ov:!!document.querySelector('#ov:not([hidden]),.dlg.kpanel:not([hidden])'),cur:!!(kitFocus.current()&&kitFocus.current().open)}},bb.id);
+    if(up.up)ok++;else miss.push({n,...bb,...up});
+    await p.mouse.click(5,vp.height-5).catch(()=>{});await p.waitForTimeout(400)}}}
+ res.push(`${dev}: real taps ${tries}, lifted ${ok}, missed ${miss.length}`+(miss.length?'\n  '+miss.map(m=>JSON.stringify(m)).join('\n  '):'')+(errs.length?'\n  pageerror '+errs[0]:''));await p.close()}
+await b.close();console.log(res.join('\n'))})();
