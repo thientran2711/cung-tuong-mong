@@ -390,3 +390,24 @@ Note: LE-6 now stages review/le6-coop-bundle-b f1da90ab (T16 + T18b only). If th
 ### T15-r2 — RV READY review/e2-coop-t15-r2 a1eabfb3 (+ review/e2-coop-n14h-r2 8575b330) (E2-COOP-5 → FOREMAN E2 c8)
 A reviewer re-checks: (A) the jcoopworld resolution diff above (snapFlush before the begin trace, both resets, union push guard) + rv87's level-13 guest leg; (B) the outermost relife guard (jcoopthinb start / nlRun / w / rollAsk) + relife control wait; (C) coop-emo-seat level 0 + coop-emo-l13; (D) br-4 «Tiếp»; (E) W8 KSCN-OWNER hunk list for E2-KIT-3.
 Local setup (this container only): worktrees /home/user/wt/{t15r2 (T15-r2), n14r2 (N14h-r2), bun (local stacks, not pushed), base (LE-6 d04be6d7), ho}; Worker `cd /home/user/wt/bun/coop/worker && /home/user/wt/wr/node_modules/.bin/wrangler dev --port 8789 --ip 127.0.0.1 --inspector-port 9330`; logs /home/user/wt/logs (g2-*.out full stack, g3-*.out follow-ups, kfix-stack / kesc-stack K-RING on the stack).
+
+## T15-r2 / N14h-r2 — RE-POST after K-RING LIVE af39d3c2 (E2-COOP-5, 06/12 ~18:10Z; FOREMAN c8 order 15:46Z)
+- **review/e2-coop-n14h-r2 0bcfda3e** = 8575b330 + merge LIVE af39d3c2 (K-RING 1296bd19 on f1da90ab = T16 + T18b). jkitsel / jkring / jkring-item now = LIVE byte for byte (W8's KSCN-OWNER hunks deduplicated: one copy, LIVE's). Conflicts resolved: `dev/build/jdayq.js` dqPull first line = W8 guard `dqHoldC()` (review/coop-night-live) + K-RING F3 ring-own rule: `function dqPull(){try{if(!dqHoldC()||!Q.length||DQ.user||!dqActEl()||(DQ.mine&&Q[0]===DQ.mine))return;const D=window.DF,m=Q[0];let n=0;{const a=dqActEl();if(a&&dqRingEl()===a&&dqRingOwn(m))return}/* K-RING-ENC (F3) … */` (solo: dqHoldC = dqUiC → identical to LIVE); `dev/test/coop-emo-seat.js` = level-0 init line + T16 probes (as before); built files rebuilt.
+- **review/e2-coop-t15-r2 63c845d7** = a1eabfb3 + merge N14h-r2 0bcfda3e (built-only conflict). Descendant of LIVE af39d3c2 (fast-forward). Source vs LIVE: jcoopworld (T15 + W8/N14h + CW.relifeSkip export), jcoopthinb (outermost relife guard), jdayq (W8 dqHoldC, K-RING F3 kept), + the rest of N14h/W8.
+| gate (63c845d7, local Worker from this branch) | result |
+|---|---|
+| rv87-seatold | 13/13 |
+| coop-t15-flush | 11/11 |
+| coop-t18b-relife | 17/17 ×3 |
+| coop-emo-seat (level 0) | 28/28 ×2 |
+| coop-emo-l13 | 14/14 |
+| coop-t16-br4 / STRICT | 4/4 / 5/5 |
+| coop-t16-br2 | 12/12 ×2 (+1 setup miss «her person view did not open», no verdict) |
+| kring-fix | 6/6 |
+| kring-escape (real taps) | stack 4/4 ×2 + 3/4 once; LIVE af39d3c2 4/4 + 3/4 once — the same iPad leg E red on both (residence ring, card gone with no pick / no tap reached it) = shared with LIVE, not the stack → FYI K-RING owners |
+| coop-week-wait (level 0) | 34/34 |
+| coop-e2e (L13) | 143/143 ×3 |
+| old save (LIVE af39d3c2 → stack) | 15/15 |
+| one-core-guard | PASS |
+| dupfn (built index.html) | 222 vs LIVE 219 (+3 = N14h/W8, unchanged since the LE-6 bundle) |
+Note: the local Worker died once mid-run (I had reset the worktree it was served from); restarted from t15r2; every gate above ran on the restarted Worker.
