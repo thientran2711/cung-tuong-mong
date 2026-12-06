@@ -61,3 +61,23 @@ PRIORITY #1 CHECK: OD:2976 + MAIN 226 ruling ~21:53Z (picture-less stage keeps f
 | URL-only gates | none; everything above ran file:// or in-process. For MAIN 226 (account A) after the fix: `node dev/test/kit-face-r3.js http://<host>/index.html` vs LIVE e38698cd twin, and hook 97 with QC_URL=http://… (QC_KIT = branch checkout). |
 
 ### Shots (shots/e2-kit-card-r12/, new): r3-{fold,ipad}-stage-nopic-cdnmiss (picture missing → place painting WITH both figures; observation: figures stand over a real place painting — by the keeper's/foreman's reading of OD:2976 only the EVENT picture removes figures; sếp's LOOK decides), r3-ipad-cmTd-speaker-missing-FAIL. Earlier r12 shots unchanged for the figure hosts.
+
+---
+## RE-REVIEW 4 (append) — review/e2-kit-card-r12 9e7cd956 (speaker caption chip .kstg-spkchip)
+
+PRIORITY #1 CHECK: OD:2976 + law 3 (named speaker) + law 9 (kit only) + law 11 | LIVE e38698cd (descendant) | review/e2-kit-card-r12 | claims: E2-KIT-3.
+
+### VERDICT: RV-E2-92 FAIL review/e2-kit-card-r12 9e7cd956 (my RV-E2-92 fault 1 FIXED; two intermittent gate reds, below)
+
+| item | result |
+|---|---|
+| diff vs a1ef88ed | jkstage.js (+CSS for .kstg-spkchip, chip branch in kstgFigs), KIT.md §95.6, build. No test/baseline change. The chip = the SAME K-SPK-FACE part (kit `pframe` + `kitNameRank`), only placed on the stage layer instead of inside the hidden .kpmain; hides under `[data-ktalk-l]` / `.ktalk-ask` so the name reads once. Reuse of the kit part (law 9) — the placement + CSS are new kit CSS in jkstage (keeper's file), no private face/name markup. PASS |
+| my fault 1 (kit-face-r3 C4 cmTd) | FIXED. kit-face-r3 full ×2: Fold 60 / iPad 61 frames, C4 0/0, C1–C3, C2TF 0. C2T 101/105 = «counted, not a FAIL» (test header line 5: hand-card backs under the flip canon); LIVE 3/7 because LIVE has no flip (the same 101/105 shows on c8ee8aeb/a1ef88ed, and I saw LIVE 3/7 on rerun). Claim verified. PASS |
+| chip on the 7 talk hosts, Fold+iPad (shots r4-*-talk-stages-chip-contact.jpg, r4-*-talk-stages-contact.jpg) | cmTd: chip «Cung nữ thân tín tam đẳng · Cẩm Nhi» bottom-left with kit face, once, readable, clear of the story box and the stage picture focus; her own box «Tần · Khương Mi Trang» on top. cmTt, thbirthday, adStroll, rcvHelp, j7c, place:*: the speaker's name already sits on the speech box (box label), no chip, no second name. No overlap with the hand cards (chip hides when the hand deals). PASS |
+| kit-scene-nofig ×1 | ALL PASS, 0 figures (event-picture hosts) PASS |
+| kit-talk-two | run1 FAIL (Fold stage-nopic, T1 box R over right figure 18×162 px + T6 box R right 479 > fig left 461, box R width 160 = clamp) — SAME signature as RV-E2-90 F2 — while lane 2 of my gates ran in parallel; runs 2,3,4,5 (alone, fresh chromium) ALL PASS (box R 186–202 px). NOFIGFORCE=1 probe FAILS on both devices as required. **Fault 2 (intermittent, 1/5):** on a slow first open the Fold CDN-miss stage re-places box R before the late figure size arrives. Same fix as RV-E2-90 F2: re-place when the figure's size arrives (kitFigLate) and never let the clamp min exceed the free width. |
+| kit-stage | **Fault 3 (intermittent):** Fold «after the last line: two boxes + hand dealt», «Xem thêm = whole log (log 2/3)», «card tap lifts» = FAIL 3 on 9e7cd956 in 3 of 8 runs (1 during my parallel lane, 2 alone) — the talk stopped at line 2 of 3, i.e. a stage tap did not advance. a1ef88ed 0/8 and c8ee8aeb 0/1 runs: all PASS. A likely cause is the new chip (z-index 5, bottom-left, absolute) or its late face image taking the tap/layout, but I did not prove it; author please reproduce with a loop (`for i in 1..8; do node dev/test/kit-stage.js index.html; done` — fails ~1 in 3) and make the stage tap independent of the chip (pointer-events:none on .kstg-spkchip is the obvious first thing). |
+| hook 97 ×3 (QC_KIT = 9e7cd956 checkout, file://) | PASS ×3: 280 / 278 / 273 figures, unmeasured 0, groups 8 / 9 / 9, static 6. SIZE OK 9e7cd956 (second signature; the figures are unchanged, the chip is not a figure). PASS |
+| one-core-guard | PASS (2327 ≤ 2328, 0 fails). dupfn: duplicate-name set = LIVE (diff empty). PASS |
+| other gates, file:// | PASS: kit-flip-move (iPad 37 hosts), kit-flip-fit (Fold/iPad 99 cards), kit-q72-back, kit-card-sublink, kit-hand-hidden, kit-hand-sn, kit-hand, kit-talk-api, kit-talk-ring, kit-pick, badge-hand, kit-pop-cards, kit-plaque-confirm, dialog-fixed, kit-scene shot scan (20 hosts F 0). Full quickcheck not run (no core/number text touched). |
+| URL-only gates for MAIN 226 | `node dev/test/kit-face-r3.js http://<host>/index.html` and `node dev/test/kit-stage.js …` (run ×8, expect 0 fails) vs LIVE e38698cd twin; hook 97 `QC_URL=http://<host>/index.html QC_KIT=<branch checkout>` |
