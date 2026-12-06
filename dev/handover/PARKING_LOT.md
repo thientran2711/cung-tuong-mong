@@ -1,1 +1,2 @@
 - (06/12 02:25Z, FOREMAN E2 c5) K-N1-PROBE: d-chain N1 result-measure probe is non-deterministic on BOTH stack-a 2c6f7830 and LIVE e38698cd (stray 1-mismatch, different lines; LIVE «bùa ngải … Sủng −10» landed 0) — test/measure ticket from RV-E2-91, no unit yet.
+- (06/12 03:14Z, FOREMAN E2 c5) K-XT-HIT (advisory, from RV-E2-92): kit talk link «Xem thêm» (button.lnk.ktalk-xt) hit height 16 px kit-wide — small tap target (Fold); a stage tap near the lower box corner opens the log by design (one ✕ back). Kit keeper item later; no unit now.
