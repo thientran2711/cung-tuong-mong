@@ -39,3 +39,22 @@ coop-emo-seat (LIVE's 25-check test, local LIVE Worker), interleaved: LIVE 25/25
 
 ## Handover (if I roll before the re-review)
 Setup: /home/user/wt/rv94 (branch 536cda85 built), /home/user/wt/rv94-live (LIVE e0932001 built + kring tests copied), coop/worker wrangler installed in rv94. Proof probe: scratch rv94-proof.tmp.js (br-4 leg1 + escape with buổi logging) — re-create from coop-t16-br4.js case A + «Tiếp» selector. F1 probe: scratch rv94-stale.js (kit-ring-boot, open scene → ring → stale close).
+
+## ROUND 2 — review/e2-kring-fix 1296bd19 (E2-KIT-3; W8 KSCN-OWNER port) — RV-E2-94 (context ~41 %)
+LIVE moved to f1da90ab (co-op bundle-b: T16 + T18b). 1296bd19 is NOT a descendant: merge-tree conflicts in built index.html + sw.js only (sources clean). Reviewed on my local merge 1296bd19 → f1da90ab (dev/index.html assembled from merged sources).
+| check | LIVE f1da90ab twin | merged 1296bd19 |
+|---|---|---|
+| (1) hunks vs W8 ac8b892a (jkitsel / jkring / jkring-item, vs e0932001) | — | KSCN-OWNER hunks byte-identical; W8 has 2 more jkring-item lines (affTxt wording, not KSCN-OWNER) → W8/N14h merge these 3 files clean |
+| F1 static | — | a scene handle's close() closes ITS layer only (`kitScene.cur===S0`, else remove own L); kitScene.open tells the replaced owner `o.onGone` (next tick); ring / gift ring close on it via `R.L.remove()` without touching the new scene ✔ |
+| (2) kring-fix K1–K6, run ALONE (sequential) | FAIL 6 (K6 = the F1 twin) | **ALL PASS (6) ×3** — no K3/K4 flake alone (author's 2/9 was under parallel load) |
+| kring-escape (real taps, A + E, Fold + iPad) | — | ALL PASS (4) |
+| coop-t16-br4 (now on LIVE) | — | ALL PASS (4) |
+| (4) old-save f-save-shape LIVE → merged | — | RESULT 15 / 15 |
+| (5) dupfn | 214 | 214, identical set |
+| (3) real-tap proof (dialogue over a place-ring card → answer → «Sang buổi») | — | Fold: answered + buổi moves ✔; iPad: R2-a |
+R2-a (iPad leg, not a game fault): its dialogue had not played; at residence r5 the probe tapped her OWN acts first, then looped on the result say box «KẾT QUẢ» (probe prefers .kring-say over the result's «Tiếp ▸» kres-next — probe order artifact; LIVE took kres-next fine in my T16 round), then ✕ → the card's dialogue STARTED («Nắng sớm… Chạm để tiếp ▸», shot looked at) when the budget ran out = progressing.
+Residence legs, longer budget (case B real taps, F + I ×2): LIVE 4/4 answered (mostly via the ✕ escape); merged 3/4, two by the FIRST ✓ (F3 dqPull at work); the 4th = her own «Lấy của» reward card «Hộp gấm» with «Nhận» on top (shot looked at; probe has no «Nhận» selector) = a way on.
+W8 note (info): W8 also gives onGone to jdlgs / jselxsc / jsrvsp (the scene whose layer is taken) — not ported (scope = the 3 ring files); they arrive with W8; pre-existing on LIVE, not made worse.
+
+### ROUND 2 VERDICT: **PASS 1296bd19** — F1 CLOSED
+LAND NOTE: not a descendant of LIVE f1da90ab → LE-6 **built-only restack** (index.html + sw.js; sources merge clean), then the lander's gates.
