@@ -11,7 +11,7 @@ const res=[];const ok=(c,m,x)=>{res.push([!!c,m]);console.log((c?'ok  ':'FAIL')+
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const DCL={waitUntil:'domcontentloaded'};
 async function mk(b,name,vp){const ctx=await b.newContext({viewport:{width:vp[0],height:vp[1]},deviceScaleFactor:vp[2],hasTouch:true,isMobile:vp[0]<1100,reducedMotion:'reduce'});
-  await serve(ctx);await ctx.addInitScript(u=>{window.COOP_URL=u},WURL);
+  await serve(ctx);await ctx.addInitScript(([u,w])=>{window.COOP_URL=u;if(w)try{localStorage.setItem('ctm-thin',String(w))}catch(e){}},[WURL,process.env.THIN?+process.env.THIN:0]);/* T15-r2: THIN=<level> asks for that thin room level (old paths below 13); none = the build default (N14h: 13) */
   const o={ctx,name,errs:[],asleep:false};
   /* o.asleep (case W): the device sleeps like a locked phone: frames dropped both ways, the socket never closed by the server side,
      and new sockets fail until it wakes (coop-sleep.js pattern) */
@@ -76,7 +76,12 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
      (seen: danh 45→47 u1, and 40→28 u0 after clear on a kept act) */
   const n=await now(o);await clear(o);const v1=await sv(o);ok(n.danh===m.danh,'RV87 '+nm+': act kept',{m,n});
   ok(!v1.old,'RV87 '+nm+': seat copy NOT marked old after the re-begin (server keeps taking her copy)',{v0,v1});
-  await mark(o);await sleep(5000);const v2=await sv(o);ok(v2.ssv>v1.ssv,'RV87 '+nm+': a later act reaches the server seat copy (ssv moves)',{v1,v2})}
+  /* T15-r2 (on N14h): at level 13 the GUEST writes no server seat copy (part G #5, jcoopworld gG(): snapSave keeps her LOCAL copy only) →
+     her later act must survive the next re-begin from that local copy instead; the host (and a guest below 13) still pushes (ssv moves) */
+  const g13=await o.p.evaluate(()=>!!(COOPW.gW&&COOPW.gW()&&COOP.seat!=='a'));
+  if(!g13){await mark(o);await sleep(5000);const v2=await sv(o);ok(v2.ssv>v1.ssv,'RV87 '+nm+': a later act reaches the server seat copy (ssv moves)',{v1,v2})}
+  else{const m2=await mark(o);await sleep(1600);const v2=await sv(o);await rebegin(o);await sleep(3000);const n2=await now(o);
+   ok(v2.ssv===v1.ssv&&n2.danh===m2.danh,'RV87 '+nm+' (level 13, no seat copy by design): a later act survives the next re-begin from her local copy',{v1,v2,m2,n2})}}
  ok(!A.errs.length&&!B.errs.length,'no page error',[A.errs.slice(0,3),B.errs.slice(0,3)]);
  const f=res.filter(r=>!r[0]).length;console.log(f?`FAIL ${f}`:`ALL PASS (${res.length})`);await b.close();process.exit(f?1:0)
 })().catch(e=>{console.error(e);process.exit(2)});
