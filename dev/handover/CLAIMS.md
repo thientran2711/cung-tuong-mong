@@ -1480,3 +1480,4 @@ FOREMAN E2 ROOT child 4 session_01DgYSWkUWwvR6AFVqNqvBSS → ROLLED to ROOT chil
 FOREMAN E2 ROOT child 5 session_01DgYSWnQkHMG7bTfFM4XgT2 | E2 slice (8 seats inherited from c4) | RUNNING | 06/12 01:39Z
 - (06/12 02:14Z) CLAIM E2: RV-E2-93 session_01DgYSWoPcr4PtAfkmUHh5JV (opus, FOREMAN E2 c5) | review/e2-coop-n14h 9bd20114 (round 3) | RUNNING | successor of RV-E2-88 (handover df928e3c).
 - (06/12 02:53Z) CLAIM E2: E2-COOP-3 session_01DgYSWon3Up5d7rxN4weRiZ (opus, FOREMAN E2 c5) | review/e2-coop-t16 9810bfc4 + review/e2-coop-t18b (new) + N14h fix rounds | RUNNING | successor of E2-COOP-2 (handover 7ee1a196).
+- (06/12 03:40Z) CLAIM E2: E2-COOP-3 session_01DgYSWon3Up5d7rxN4weRiZ | T18b STARTED (review/e2-coop-t18b off LIVE e38698cd; attach once per life turn) | RUNNING
