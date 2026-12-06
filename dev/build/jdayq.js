@@ -178,7 +178,7 @@ function dqInside(a){try{if(a&&a.classList&&a.classList.contains("kring")&&dqRin
 function dqPlaying(){try{const D=window.DF;return !!(D&&Q[0]&&Q[0].dfSeen&&D.encM===Q[0]&&D.F)&&!dqEncGhost()}catch(e){return false}}
 function dqActBlocks(){if(dqPlaying())return false;const a=dqActEl();if(a&&dqRingEl()===a&&dqRingOwn(Q[0]))return false/* PLAYSTOP-DAYQ (1): her person's own visitor plays in the ring */;return !!a&&!dqInside(a)}
 /* (c) an activity opened in the same tap as a card that was already painted (spend → card → mini-game): take the card back, unchosen */
-function dqPull(){try{if(!dqUiC()||!Q.length||DQ.user||!dqActEl()||(DQ.mine&&Q[0]===DQ.mine))return;const D=window.DF,m=Q[0];let n=0;
+function dqPull(){try{if(!dqUiC()||!Q.length||DQ.user||!dqActEl()||(DQ.mine&&Q[0]===DQ.mine))return;const D=window.DF,m=Q[0];let n=0;{const a=dqActEl();if(a&&dqRingEl()===a&&dqRingOwn(m))return}/* K-RING-ENC (F3): PLAYSTOP-DAYQ (1), the rule dqActBlocks already has — her person's own visitor plays IN the focused ring: an unrelated page change never pulls it */
   if(D&&D.F&&D.encM===m&&m&&m.dfSeen&&!D.play){const F=D.F;m.dfSeen=0;D.encM=null;try{F.destroy()}catch(e){try{F.close()}catch(x){}}try{dfClosed(D.tk)}catch(e){}n=1}
   const M=$("modal");if(M&&!dqHidden(M)){DQ_HID.set.call(M,true);n=1}
   if(n){DQ.stat.pulled++;dqArmModal()}}catch(e){console.error("dayq pull",e)}}
