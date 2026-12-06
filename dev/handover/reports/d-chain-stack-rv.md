@@ -133,3 +133,48 @@ Gates (in-process / file://, LIVE twin = e0932001):
 LOOKED AT (shots on this branch, file://): dev/handover/reports/shots/d-chain-stack-a/fold-plaque-lift-60bac7b1.png, ipad-plaque-lift-60bac7b1.png — the lifted plaque's ✓ sits centred on its bottom edge, not clipped (OD:L2766 ✓). FINDING (visible, pre-existing in 2c6f7830, not from the restack): the plaque BELOW the lifted one («Lấy của · nhẹ») has its Tốn line cut at the right edge on Fold AND iPad («… Đức 2 (chưa l…», «Bạc 30 Đ…»); same cut on 2c6f7830 (fold-plaque-lift-pre-2c6f7830.png). Law 10 / no truncated text → FOR FOREMAN + MAIN to decide (fix round vs land). (Portraits show as broken images in file:// shots = harness, CDN pictures not served under file://.)
 URL GATES — FOR MAIN 226, before push: `cd <wt at 60bac7b1, built> && bash dev/tools/quickcheck.sh 60bac7b1` ALONE, timeout ≥ 3300 s; LIVE twin `quickcheck.sh e0932001`; perf by the 8-life distribution (RV-E2-91 stack 4948–6302 / LIVE 4715–6279 ms); coregates.sh only if apart. hook 96 TEXT-HYGIENE: 2 long resrow lines from jwhyn.js = pre-existing LIVE text (FOREMAN E2 c6). MAIN looks at the ✓ shots above.
 Verdict: ★ READY TO PUSH (after URL gates) WITH 2 OPEN NOTES (Tốn line cut on the lower plaque; intermittent «Làm nhục» real-tap miss) — both already in 2c6f7830. ROLLBACK e0932001.
+
+## RV-E2-91 — DELTA REVIEW stack-a r2 = review/d-chain-stack-a-r2 774d74cb (06/12 ~10:35Z; order FOREMAN E2 c7 10:04Z)
+PRIORITY #1 CHECK: d-chain-stack-rv.md ## LE-6 RESTACK | LIVE e0932001 | review/d-chain-stack-a-r2 774d74cb (descendant of e0932001 ✓; base 60bac7b1) | claims E2-DCHAIN-3 only.
+KIT CHECK: KIT.md §98.20b K-PLAQUE-TONCUT AT REST; jfocus kitActCore chips (.kac-lift), jkpick kitPlaqueBreak / kitKnwBreak; no private part.
+Delta 60bac7b1 → 774d74cb read: jfocus (rest Tốn: a «<way>: …» list shows only its FIRST way at rest, others .kac-lift; tier lists «Nhẹ/Vừa/Nặng …» stay whole), jkpick (kitPlaqueBreak at rest + knw join break), KIT.md §98.20b line, d-focus-gm settle-wait. Kit-only diff ✓.
+
+### Gates (file:// / in-process; builds: r2 774d74cb, base 60bac7b1, LIVE e0932001, all build_site.sh rc 0)
+| gate | r2 | twin | verdict |
+|---|---|---|---|
+| plq-below (author tool, forced long Tốn, Fold+iPad) | 0 / 39 states past the plaque | base 60bac7b1: 29 / 36 · LIVE: 0 / 38 | overflow FIXED |
+| lamnhuc-settled ×10 (real tap, elementFromPoint) | Fold 12/12 · iPad 16/16 lifted, 0 missed | LIVE Fold 13/13 · iPad 18/18 | harness fix honest: the settled tap always lifts the plaque under the finger, on both builds |
+| d-focus-gm (+ my RV-REST check, 2 runs) | 142/142 · 150/152 (2 = home-maid «no cur» + its xtri card) | LIVE cannot run (stack-only; crashes) | see F1, item 4 |
+| d-focus-gm-b | 144/144 | — | OK |
+| d-chain | 33/33 | — | OK |
+| d-tier-range | FAIL 1/25 (iPad: forced multi-way «Dò la» candidate not reachable) → re-run 27/27 | — | flake, OK |
+| kit-plaque-toncut | FAIL 1/5 (Fold: only 1 plaque lifted, every lifted Tốn whole) → re-run 8/8 | — | flake, OK |
+| accuse-plaque iPad | «lifted line has no Mất / Bại» (line/face null) → re-run PASS | — | known flake |
+| kit-pick Fold + iPad | ALL PASS / ALL PASS | — | OK |
+| kit-kscn-leak | ALL PASS | (LIVE fix e0932001) | OK |
+| hook 96 kit-std-scan | 0 | — | OK |
+| result-measure-scan | FAIL 0 | — | OK |
+| global-names · dupfn | 3 CLASH = LIVE · 194 vs 192 (+faceOf, +lineOf in IIFEs, as on 2c6f7830) | | OK |
+Shots looked at: Fold-after-r2.png, iPad-after-r2.png (author) — see F1.
+
+### FAULT
+**F1 (law 3 «before the tap: Tốn of what the tap runs»; law 11) — the REST plaque's Tốn names ANOTHER way than the one ✓ runs.** r2 shows at rest only the FIRST way of a ONE door's Tốn list, assuming it is the picked way. It is not: `jone.js:393` puts the picked way (`d.pn`) first ONLY when it is not already a row (`!W.some(w=>w.nm===pl(d.pn))`); when it is a row but not row 0, `W[0]` stays first and the rest plaque shows `W[0]`'s price.
+Proof (scratch copy of d-focus-gm with a REST check: before the tap, read the visible `.kfoc-t small span.ef` of the rest plaque; RESTLOG lines), 2 runs, Fold + iPad, 9 mismatches on 4 doors:
+| door | ✓ runs (picked) | rest Tốn shows |
+|---|---|---|
+| Lấy của · nhẹ (P10) | Giật y phục | «Ép nộp của: 2 khắc, Đức 2 (chưa làm được: phẩm ta phải cao hơn nàng ta)» — a LOCKED way (also in the author's own Fold-after-r2.png) |
+| Dò la (P5) | Dò la (tier card: «Nhẹ Dò la: 2 khắc, Bạc 28») | «Thử lòng: 1 khắc» |
+| Dò la (P5) | Nghe lén câu chuyện | «Dò la: 2 khắc, Bạc 19» |
+| Hãm hại · nhẹ | Hạ độc | «Quạt mực: 2 khắc, Đức 4» |
+| Hại hoàng tự · nhẹ | Hạ độc con nàng | «Phá việc học: 2 khắc, Bạc 20, Đức 2» |
+The rest Thành / Bại rows are the picked way's, so one plaque mixes two ways. When the picked way IS row 0 the check passes (RV-REST PASS ×4: Quạt mực, Thử lòng ×3). Before r2 (60bac7b1) every way was listed (overflowing, but the picked price was on the plaque).
+Fix (author): in jone face() move the picked way to row 0 when it is present (`const j=W.findIndex(w=>w.nm===pl(d.pn)); if(j>0)W.unshift(W.splice(j,1)[0])`), then re-run my RV-REST check over every ONE door (not only ran<3), Fold + iPad.
+Probe recipe (scratch, not in git): copy dev/test/d-focus-gm.js → dev/test/_rv_dfgm.js; before `await p.mouse.click(bb.x,bb.y)` read REST = visible `.kfoc-t small span.ef` texts of `.kfoc-b[data-id=bb.id]`; after `const spent=…` add ok(«RV-REST …») = every spent [k,n] appears in REST and the «<way>:» named at rest = x.mn.
+
+### Item 4 (home maid «Nâng đỡ / Xử trí» «plaque drawn: no cur»)
+Seen on r2: 1 of 2 d-focus-gm runs (Fold, Thanh Đại; log shows a new eunuch's «xưng danh» day card arriving — the focus view closed under the test). LIVE twin NOT settled: d-focus-gm cannot run on LIVE (stack-only features; on LIVE the maid plaque fails differently, then the run crashes). Needs a small probe on both builds (open the home maid focus ×20, count `kitFocus.current()` null after a day card) → successor / foreman.
+
+**VERDICT: RV-E2-91 FAIL review/d-chain-stack-a-r2 774d74cb — F1 (rest Tốn = another way, jone.js:393).** Everything else r2 changed is good: overflow fixed (plq-below 29 → 0), Làm nhục harness fix honest (LIVE 31/31), every other gate PASS or flake re-run PASS.
+
+### HANDOVER (RV-E2-91, depth 3, START_CTX ~3 %, at 39 % of 1M — at roll)
+Worktrees on this box: /home/user/wt/sa (r2 774d74cb built), /home/user/wt/b0 (60bac7b1 built), /home/user/wt/live (e0932001 built); scratch gate scripts gates.sh / gates3.sh in my scratchpad. Successor: re-review the F1 fix with the RV-REST probe (recipe above) on every ONE door, settle item 4 with a LIVE maid probe, re-run plq-below + d-focus-gm + d-focus-gm-b + kit-pick + toncut.
