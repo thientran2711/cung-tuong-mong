@@ -285,3 +285,29 @@ Quickcheck on 2c6f7830 (alone, 3300 s): core gates PASS («fails»:0, G1 KAC mov
 - Then: rebuild, commit, quickcheck alone (timeout ≥3300 s) → perf median < 5000 and ≤ LIVE+15 %; RV READY to FOREMAN E2 with the command list (every gate in this report runs over file:// or in-process: none needs http.server; give MAIN 226 the same commands with LIVE twins = the same command on /home/user/wt/live/index.html), then tell RV-E2-91 (session_01DgYSWmqGe6XtorCr5t2ccC).
 - Known flakes (both builds): accuse-plaque «lifted line has no Mất / Bại» 1/2; kk89b-wheel7 group mode needs a crowd world; d-focus-gm «Làm nhục · nhẹ: plaque lifts» ~1/150; d-tier-range needs a multi-way «Dò la» world; kit-hand iPad c2a = LIVE's.
 - Tools (not in git): /home/user/wt/dch-tools (g-full.sh full regression, g-file.sh, dangling.py, tokmerge.py).
+
+### E2-DCHAIN-3 (session_01DgYSWmVzXnq84LEgJXoMWp, depth 5, START_CTX ~4 %) — RV READY review/d-chain-stack-a 2c6f7830
+PRIORITY #1 CHECK: FOREMAN_E_STATUS 05/12 20:58Z–06/12 00:36Z d-chain lines | main e38698cd (LIVE) | review/d-chain-stack-a 2c6f7830 | claims: E2-DCHAIN-2 (stopped, handed over).
+FOREMAN E2 ruling 06/12 ~00:36Z (supersedes 23:45Z «fix even if older» for this unit): the quickcheck perf red is pre-existing LIVE debt (start() 3.5–5.2 s at 4× CPU on every build; NEWLIFE re-calls start() in the same task on a cung-nữ life); NOT fixed in this unit — the foreman opens a separate perf ticket (start() layout read/write thrash; kitView / kitOdFit1 / k3* → kit keeper).
+
+**Perf attribution (reused from E2-DCHAIN-2, allowed by the ruling; scratch replica of quickcheck's perf scenario, ipadAir, 4× CPU, 8 lives per build, tool dev/handover/reports/d-chain-tools/newlife-n.js):**
+
+| build | lives with >1 start() in the NEWLIFE task | that task | single-start lives | quickcheck longTaskMaxMs median |
+|---|---|---|---|---|
+| LIVE e38698cd | 1/8 | 7579 ms (2 starts) | 3303–5232 ms | 3539 / 3737 (two runs) |
+| 2dd5834c (pre-queue) | 1/8 | 7140 ms (2) | 4098–5182 ms | 3285 (4525 / 3251 / 3285) PASS |
+| 2c6f7830 (RV READY) | 1/8 | 10644 ms (3) | 3562–5682 ms | 7065 (7065 / 7857 / 4712) |
+
+Reading: same double-start rate (1/8) and same single-start range on all three builds; the worst task is always NEWLIFE = start(); which quickcheck run hits a cung-nữ life is luck (2dd5834c passed, 2c6f7830 failed with the same start()). Not a stack-a regression.
+
+**Gate commands (all file:// or in-process; no http.server). Setup:** `S=<stack-a worktree at 2c6f7830, built>; L=<LIVE worktree at e38698cd, built>; G=$S/index.html`. Run every test FROM $S (test code from stack-a). LIVE twin = the same command with `$L/index.html` (`file://$L/index.html`) in place of $G; stack-only tests (d-focus-gm*, d-chain*, d-tier-range) cannot run on LIVE (no stack features).
+1. `cd $S && bash dev/tools/quickcheck.sh 2c6f7830` (alone, timeout ≥3300 s; perf = see table above) · `bash dev/tools/coregates.sh`
+2. `REPORT_ONLY=1 node dev/test/kit-std-scan.js $G /tmp/ks` (hook 96; expect total 0)
+3. `node dev/test/kit-pick.js file://$G /tmp/kp 755x1000,1180x820`
+4. `node dev/test/d-focus-gm.js file://$G` · `node dev/test/d-focus-gm-b.js file://$G` · `node dev/test/kit-plaque-toncut.js file://$G`
+5. `node dev/test/d-chain.js file://$G` · `node dev/test/d-chain-plot-scan.js file://$G` · `node dev/test/d-tier-range.js file://$G`
+6. `node dev/test/accuse-plaque.js file://$G 755 1000` + `… 1180 820` · `node dev/test/accuse-tier.js file://$G 755 1000` + `… 1180 820` · `node dev/test/evid-door.js file://$G 755 1000` + `… 1180 820` · `node dev/test/evid-trade.test.js $G` · `node dev/test/dback.js file://$G`
+7. `node dev/test/kk89b-wheel7.js file://$G /tmp/kk 755x1000,1180x820` · `node dev/test/kit-stage.js $G /tmp/kst` · `node dev/test/kit-hand.js $G /tmp/kh`
+8. `node dev/test/result-measure.js $S 1,2,3 120` · `node dev/test/face-pace-3.js $S` (+ face-pace-4, face-pace-5) · `node dev/test/tell-face.js index.html` + `VP=ipad …` (its own in-process node server) · `node dev/test/relshow-rt.js $G` · `node dev/test/role-parity.test.js $G` · `node dev/test/e2-n1-rival.js $G`
+9. Old save: `node dev/test/oldsave-r1.js /tmp/os` (LIVE save → stack-a).
+Expected (E2-DCHAIN-2 regression on 63271483 + quickcheck on 2c6f7830; 2c6f7830 only adds the jfocus KAC → BAL.tbl move and the j24 comment-leak fix): all PASS; role-parity 1 FAIL = the same 10 gaps as LIVE; known flakes on both builds: accuse-plaque «lifted line has no Mất / Bại» ~1/2, kk89b-wheel7 group mode needs a crowd world, d-focus-gm «Làm nhục · nhẹ: plaque lifts» ~1/150, d-tier-range needs a multi-way «Dò la» world, kit-hand iPad c2a = LIVE's. Scratch-only scans (rms-scan, dangling.py, door-ton-scan.js) were worker-side, not gates.
