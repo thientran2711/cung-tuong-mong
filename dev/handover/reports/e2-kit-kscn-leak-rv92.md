@@ -17,3 +17,19 @@ PRIORITY #1 CHECK: KIT.md §93.1 (kscn-on has two owners, COOP-QCARD) + law 11 +
 | URL-only gates | none: everything ran in-process / file:// |
 
 ★ LAND READY from my side (descendant of LIVE e38698cd; MAIN alone pushes; order vs r12: whichever lands second needs a built-only restack of jkstage.js/index.html/sw.js).
+
+## LE-6 (lander, FOREMAN E2 c5 session_01DgYSWnQkHMG7bTfFM4XgT2) — 06/12 ~02:30Z
+PRIORITY #1 CHECK: OD KIT.md §93.1 / K-KSCN-STAGE-LEAK | main LIVE e38698cd | review/e2-kit-kscn-leak e0932001 RV-E2-92 PASS | claims E2-KIT-3 author, LE-6 lander.
+KIT CHECK: no new part; kstgOn / kstage MutationObserver fix only (jkstage.js), §93.1 one line.
+**Branch review/le6-kscn-leak = e0932001** (no extra commit): FF of LIVE e38698cd, deletions 0, changed dev/build/jkstage.js, dev/kit/KIT.md, dev/test/kit-kscn-leak.js, index.html, sw.js; non-dev = index.html + sw.js only. Fresh rebuild with CDN (build_site.sh rc 0) = the committed build (only the CTM_BI build line differs; sw.js identical) → committed build kept.
+In-process / file:// gates (built branch; LIVE e38698cd twin):
+- G1: one-core-guard PASS · one-core-text PASS · one-core-khac PASS · one-core-bind PASS · one-core-text-rule PASS · c6-cancel 0 cards.
+- kit-kscn-leak (Fold 755x1000 + iPad 1180x820): branch ALL PASS ×3; LIVE twin FAIL both devices («LEAK: stage card HELD … body.kscn-on stays»).
+- kit-stage PASS ×3 · kit-pick ALL PASS · dialog-fixed all pass (0 page errors) · kit-plaque-confirm PASS (Fold + iPad).
+- kit-hand: FAIL 1 «ipad c2a text unscrolled» on branch AND on LIVE twin = pre-existing, LIVE-equal (badge-hand iPad 2/17 likewise per RV-E2-92).
+- OLD-SAVE (saves made by LIVE e38698cd, Fold + iPad, 3 buổi): f-save-shape-oldsave 15/15, f-origin-null-oldsave 15/15.
+- dupfn: duplicate function names LIVE 219 = branch 219; no new function names.
+URL GATES (need a local server; per FOREMAN E2 c5 → FOR MAIN 226 on account A), from a sparse worktree at e0932001:
+  `CTM_LIVE_REF=origin/main bash dev/tools/quickcheck.sh HEAD --cpu 4 --runs 3` ×3 (G2 rules-one-source, G3 kit-conform, hooks 90/93/96/97, perf vs LIVE e38698cd); LIVE twin of any red hook: the same hook on a worktree at e38698cd. Known on this box: hook 90 600 s timeout + «Cất đồ, ra Tiền sảnh» klifewait flake (LIVE-equal), perf abs ceilings fail on both sides.
+Order vs r12: whichever lands second needs a built-only restack (jkstage.js / index.html / sw.js) + kit-stage / kit-talk-two / kit-scene-nofig re-run.
+Verdict: ★ READY TO PUSH (after MAIN's URL gates). ROLLBACK e38698cd.
