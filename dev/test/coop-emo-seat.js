@@ -7,7 +7,7 @@ const res=[];const ok=(c,m,x)=>{res.push([!!c,m]);console.log((c?'ok  ':'FAIL')+
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const DCL={waitUntil:'domcontentloaded'};
 async function mk(b,name,vp){const ctx=await b.newContext({viewport:{width:vp[0],height:vp[1]},deviceScaleFactor:vp[2],hasTouch:true,isMobile:vp[0]<1100,reducedMotion:'reduce'});
-  await serve(ctx);await ctx.addInitScript(u=>{window.COOP_URL=u},WURL);
+  await serve(ctx);await ctx.addInitScript(([u,w])=>{window.COOP_URL=u;/* N14h-r2 (RV-E2-88 ruling, as coop-week-wait): a LEVEL-0 legacy-path test until N14i — its checks are level-0 mechanics (the host hl beat = jcoophl, level < 3; her own act queue S.coopEmo merged at the week end; level-0 presses); level 13 is the default now, so it asks for 0 itself (THIN=<level> overrides) */try{localStorage.setItem('ctm-thin',String(w))}catch(e){}},[WURL,process.env.THIN!==undefined?+process.env.THIN:0]);
   const o={ctx,name,errs:[],asleep:false};
   /* o.asleep (case W): the device sleeps like a locked phone: frames dropped both ways, the socket never closed by the server side,
      and new sockets fail until it wakes (coop-sleep.js pattern) */
