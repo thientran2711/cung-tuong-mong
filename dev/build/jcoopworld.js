@@ -287,7 +287,7 @@ function lifeRekey(){const own=[S.maid].concat(S.staff||[],S.kids||[],(S.kc&&S.k
  for(const [e,k0] of mv){const k1=kOf(e);if(!k0||!k1||k0===k1)continue;for(const M of [S.known,S.nkn])if(M&&typeof M==="object"&&k0 in M){M[k1]=M[k0];delete M[k0]}try{if(KREG[k0]===e)delete KREG[k0]}catch(x){}}
  if(mv.length&&typeof K61VER!=="undefined")try{K61VER++}catch(x){}}
 CW.lifeRekey=()=>lifeRekey();/* test hooks (dev/test/sid-rekey-known.js, dev/test/sid-unique.js) */
-CW.attach=()=>{const C=CW.dying||CW.base;if(C)attach(C)};
+CW.attach=()=>{if(livingLife()&&relifeSkip("attach"))return;const C=CW.dying||CW.base;if(C)attach(C)};/* T18b: never over her living, accepted life */
 /* jcoopthin (thin guest, part A) reads the world split and the friend-entry builders from here: one source */
 CW.X={W_KEYS,HOST_ONLY,CM_P,MEN_P,REFF,STAT,mapMe,buildFriend,buildFriendSrv,friendSrv,myBlob,pullFriend,pushFriend,isF,J};
 CW.sendMe=P=>sendMe(P);CW.friendHome=friendHome;
@@ -1222,10 +1222,19 @@ COOP.on("status",()=>{if(CW.on){lockNext();soonEnd()}});
    set only after it, so on the GUEST jcoopask's newRival gave its ~10 consorts temp ids (1001…) as persons she "made", attach()'s ser()
    turned them into new-consort requests to the host, she kept them as ghost consorts the host never had, and a reborn cung nữ could be
    given one of them as mistress (the host then never saw her: RV(mid) missing). */
-if(typeof nlRun==="function"){const f=nlRun;nlRun=function(){if(CW.ctx)return f.apply(this,arguments);if(CW.on)CW.inLife=true;const r=f.apply(this,arguments);try{if(CW.on){const C=CW.dying||CW.base;if(C)attach(C);CW.inLife=true}}catch(e){console.error(e)}return r};}
+/* T18b (law 6, both seats): ONE life build per life turn. A life turn opens when her life ended (S.dead: the end card's «Chuyển kiếp»), at a
+   room begin / first world (newLife sets CW.inLife) and stays open until she accepts the identity card (nlAccept: CW.inLife false); inside it
+   Luân hồi may roll again («Đổi thân phận»: a new person, nothing of hers yet). Before: every nlRun / start() attached a FRESH roll whenever it
+   ran — a second one while she was already living her accepted life (S alive, CW.inLife false) threw that life away: S rebuilt from a new
+   roll (attach keep) → her acts since the last merge (S.coopEmo …), her khắc and everything else in S gone, and her life number counted on.
+   Now such a call is refused here (every attach caller: nlRun, start, CW.attach) and traced «relife skip <who>». Solo: CW.on false, untouched. */
+function livingLife(){return !!(CW.on&&!CW.ctx&&!CW.inLife&&typeof S!=="undefined"&&S&&!S.dead)}
+function relifeSkip(who){T("relife skip "+who+" life "+(CW.life||0));CW.relifeN=(CW.relifeN||0)+1;return true}
+CW.livingLife=livingLife;
+if(typeof nlRun==="function"){const f=nlRun;nlRun=function(){if(CW.ctx)return f.apply(this,arguments);if(livingLife()&&relifeSkip("nlRun"))return;if(CW.on)CW.inLife=true;const r=f.apply(this,arguments);try{if(CW.on){const C=CW.dying||CW.base;if(C)attach(C);CW.inLife=true}}catch(e){console.error(e)}return r};}
 if(typeof nlAccept==="function"){const f=nlAccept;nlAccept=function(){if(CW.ctx)return f.apply(this,arguments);const r=f.apply(this,arguments);try{if(CW.on&&CW.inLife&&S&&!S.dead){CW.inLife=false;if(CW.holdMe)CW.heldMe=true;else sendMe()}}catch(e){console.error(e)}return r};}
 /* a start() that bypasses Luân hồi (window.__nlInner): attach + send at once */
-(function(){const f=start;start=function(){if(CW.ctx)return f.apply(this,arguments);if(CW.on&&window.__nlInner&&!CW.inLife)CW.inLife=true;/* same: her throwaway world never counts as hers */const r=f.apply(this,arguments);try{if(CW.on&&window.__nlInner&&S&&!S.dead){const C=CW.dying||CW.base;if(C)attach(C);CW.inLife=false;sendMe()}}catch(e){console.error(e)}return r}})();
+(function(){const f=start;start=function(){if(CW.ctx)return f.apply(this,arguments);if(livingLife()&&relifeSkip("start"))return;if(CW.on&&window.__nlInner&&!CW.inLife)CW.inLife=true;/* same: her throwaway world never counts as hers */const r=f.apply(this,arguments);try{if(CW.on&&window.__nlInner&&S&&!S.dead){const C=CW.dying||CW.base;if(C)attach(C);CW.inLife=false;sendMe()}}catch(e){console.error(e)}return r}})();
 CW.toCanon=toCanon;CW.fromCanon=fromCanon;CW.friend=friendEntry;CW.sendEnd=sendEnd;CW.onWeek=onWeek;/* test hook (charge-trinh-punish O1: dev/test/charge-followups.js co-op seat case) */
 /* co-op buổi clock (jcooptimer, KIT §69): read-only views + the one forced step it may take. forceBend = "Sẵn sàng" pressed for her when
    the buổi ran out: sends `bend` even with a dialog / mini game open (the room's step then waits for it: CW.pendBuoi, nothing is cut);
