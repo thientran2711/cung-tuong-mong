@@ -359,6 +359,11 @@ window.kitOnePic=kitOnePic;
 (function(){const st=document.createElement("style");st.id="kit-evstage";st.textContent=`
 .kpb.kphas.kesb{grid-template-columns:clamp(130px,40%,260px) minmax(0,1fr);gap:12px;align-items:start}
 .kpb.kphas.kesb:has(> .kes2){grid-template-columns:clamp(180px,46%,340px) minmax(0,1fr)}
+/* OD:2976 (owner 02/12 ~13:10Z «có cái hình nền này rồi mình sẽ không có hiện cái hình nhân vật nữa»; MAIN 226 self-check r12, law 11): a Việc / Mệnh truyện / event modal that shows a SCENE PICTURE (the wide band .kdlgart, the right-column .k3ev, a .kpiart) shows NO person figure picture — the left column keeps the person's NAME + rank plate as text only (the person-less frame already has no figure). Whole group: the figure of the full-body column (.kpsubj.kes > .kesf) and the size-frame figure (.kszfig > .kszfs) */
+#modal .dlg:has(.kdlgart img,.k3ev img,.kpiart img) .kpsubj.kes .kesf,#modal .dlg:has(.kdlgart img,.k3ev img,.kpiart img) .kszfig .kszfs{display:none!important}
+/* the figure gone, its column shrinks to the name plate (no empty third of the card) */
+html body #modal .dlg:has(.kdlgart img,.k3ev img,.kpiart img) .k3body>.kszfig{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:26%!important}
+html body #modal .dlg:has(.kdlgart img,.k3ev img,.kpiart img) .kpb.kphas.kesb{grid-template-columns:minmax(0,26%) minmax(0,1fr)!important}
 .kpsubj.kes{display:flex;flex-direction:row;align-items:flex-end;justify-content:center;gap:2px;position:sticky;top:0}
 .kesf{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;flex:1 1 0}
 .kesf.kesno{display:none}
