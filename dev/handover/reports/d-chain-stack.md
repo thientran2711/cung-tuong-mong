@@ -243,3 +243,45 @@ URL gates over file:// (no server, no wrapper; test code from stack-a), on 2dd58
 | d-focus-gm | FAIL 7/148 (✓ runs another member than the face on «Hãm hại · nhẹ»; plaque khắc missing; P9 Được/Mất) | FAIL 10–11/144 | cannot run (no stack features) | stack, not from this fix — OPEN |
 | d-chain | FAIL 2/35 (Lời cảnh báo → Làm lành not in ≤2 taps) | FAIL 2/35 (same) | cannot run | stack — OPEN |
 | d-chain-plot-scan | FAIL 16 (poison/rumor door plaque Được/Mất ≠ real outcome 8/64 each) | FAIL 26 | cannot run | stack — OPEN |
+
+### E2-DCHAIN-2 — RV-E2-91 queue (FOREMAN E2 05/12 ~18:56Z): stack-a 63271483
+
+| item | root cause | fix | gate |
+|---|---|---|---|
+| (1) d-focus-gm «Hãm hại · nhẹ»: ✓ ran another way than the face | jone seedOf run part = S.logSeq — any logged deed between face paint and tap (walk, day card, re-open) moved the seed | run part = per-door run count S.oneN (runM ++); law 2 kept: the next run of the door draws another way | ✓ runs the face member: 0 fails in 4 runs |
+| (1) same | pick = list[h % n] — any OTHER member opening / closing (khắc, place) jumped the index; a re-hung plaque showed one way, ✓ ran another | rendezvous pick hrw(seed:id) (pick, pool, pref; jone :341 BU family too) | same |
+| (1) plaque Tốn hid the price the ✓ takes | ONE.face (ways face) listed the door card's rows; on a ONE door the picked way need not be one of them | the picked way stands first with its own exact Tốn (law 3, MAIN 212) | own khắc / Tốn holds every amount: 0 fails |
+| (1) test | expectation computed before sibling taps; per-way «<way>: a, b» pieces; NBSP in names; random «xưng danh» card closed the home view | expectation read at lift with ONE.seedOf/ONE.pick; split pieces; normalise; her room all known | d-focus-gm 144/144, 153/154, 150/151 (left: «Làm nhục · nhẹ: plaque lifts» flake, also seen before the change) |
+| (2) d-chain-plot-scan 16 | the 8/64 rows matched the real outcome exactly; failed on «chứng cứ +1 nếu tìm ra» (proof count, K-EVID-EXACT, FOREMAN option A) + a copied 5-part seed | test: kitEvN exemption + ONE.seedOf | SCAN PASS (0/64, 0/52) |
+| (3) d-chain «Làm lành» 2 taps | warn card = the level; «Làm lành» opened PEND.tsmend (a 2nd level) | jts tsOptMend runs in ONE tap the lightest working row of LIVE's tsmend fold, road named in the title (warn card + Nguy hiểm chung panel) | 33/33 and 35/35; tap Fold + iPad 2 taps |
+| (3) test (iPad) | an all-one-tap card plays as in-scene plaques; the test tapped the hidden #modal button | test taps the topmost target (plaque) | PASS Fold + iPad |
+| (4) d-tier-range | test wanted the range form; LIVE's per-tier form is canon (ruling) | test overwritten in place: per-tier accepted when every tier piece = its tier-card Tốn, never empty | 24/24 (one later run: harness found no multi-way «Dò la» candidate in that world, 21/22) |
+| (4) family: empty door Tốn | — | scan (scratch, 3 worlds, every rival + home, face + plaque) | stack-a 209 faces / 320 plaques: empty 0, empty tier piece 0 · LIVE 263 / 378: 0 |
+
+Full regression on 63271483 (in-process + file://, no server): rms-scan FAIL 0 · dangling 0 · result-measure PASS (seeds 1-3 ×120) · face-pace-3/4/5 PASS · tell-face Fold+iPad PASS · relshow-rt PASS · role-parity 1 FAIL = the same 10 gaps as LIVE · hook96 kit-std-scan 0 · kit-pick PASS · d-focus-gm-b 132/132 · kit-plaque-toncut 8/8 · evid-door F+I · evid-trade · dback · accuse-tier F+I · kit-stage · e2-n1-rival ALL PASS · d-chain 33/33 · plot-scan PASS · oldsave-r1 (LIVE dev/index.html save → stack-a) 16/16.
+Flaky on both builds (re-run old 2dd5834c vs new 63271483, 2× each): accuse-plaque «lifted line has no Mất / Bại» (old 1/2, new 1/2) · kk89b-wheel7 group mode depends on the world crowd (old FAIL 4 1/2, new FAIL 4 1/3, + one harness TimeoutError) · kit-hand iPad c2a = LIVE's.
+
+Quickcheck on 2c6f7830 (alone, 3300 s): core gates PASS («fails»:0, G1 KAC moved into BAL.tbl), every hook rc 0 (button-crawl, noise-hygiene with the j24 comment leak fixed, kit-std-scan, kit-size-guard); old save ok. **perf FAIL**: longTaskMaxMs median 7065 (7065 / 7857 / 4712) vs LIVE 3539; other medians fine (render 256/298, tab 389/472, buổi 1622/2897, tasks>200ms 40/59).
+
+### Perf: named cause (E2-DCHAIN-2, 06/12 ~00:30Z)
+- quickcheck on the pre-queue sha 2dd5834c: longTaskMaxMs median 3285 (4525 / 3251 / 3285) vs LIVE 3737 — PASS. So the quickcheck medians moved between runs, not with a code path.
+- Scratch replica of the quickcheck perf scenario (ipadAir, 4× CPU, NEWLIFE / SETTLE / BUOI read verbatim from dev/tools/quickcheck.js; scratch files perf-prof.js / newlife-n.js, not in git): the worst task is ALWAYS the NEWLIFE task = `start()`.
+- 8 lives per build, longest NEWLIFE task (start() calls in that one task):
+
+| build | lives with >1 start() | that task | single-start lives |
+|---|---|---|---|
+| 2dd5834c | 1/8 | 7140 ms (2) | 4098–5182 |
+| 2c6f7830 | 1/8 | 10644 ms (3) | 3562–5682 |
+| LIVE e38698cd | 1/8 | 7579 ms (2) | 3303–5232 |
+
+- Cause = `start()` costs ~3.5–5.2 s at 4× CPU on EVERY build (LIVE too); quickcheck's NEWLIFE re-calls start() in the same task when the rolled life is a cung nữ (cnv) → 2–3 starts = 7–10 s. Which runs hit it is luck; today's changes do not shift it (same 1/8 rate, same single-start range).
+- Inside start(), self time (CPU profile, 3 lives per build, both builds alike): getBoundingClientRect ~0.5 s, getClientRects ~0.3–0.4 s, (program) ~0.5 s, window.kitView (index.html:256) ~0.15 s, kitOdFit1 ~0.12–0.15 s, k3RW / k3Shell ~0.1 s, closest / querySelectorAll / focus ~0.1 s each, bgScan ~0.07–0.1 s — layout reads interleaved with writes (forced reflow) during the first render.
+- FOREMAN E2 c4 ruling: fix it in the game (no touching quickcheck's scenario): make start() cheap enough that a double start stays < 5000 ms (single start ≤ ~2.4 s at 4×), law 11 scan of the layout-read-in-loop pattern; then perf ×3 median < 5000 and ≤ LIVE + 15 %.
+
+### HANDOVER (E2-DCHAIN-2 → successor; depth 3, START_CTX ~5 %, rolled at ~42 %)
+- Unit: review/d-chain-stack-a **2c6f7830** (pushed). Worktree /home/user/wt/dcha (built). LIVE e38698cd built at /home/user/wt/live; pre-queue build index at /home/user/wt/out/old2/index.html.
+- Done: RV-E2-91 fault 1 (stranger role word once) + the 4 queue items + quickcheck G1 / text-leak fixes; full regression table above; oldsave-r1 16/16.
+- OPEN (blocks RV READY): perf — start() layout reads (see above). Start from the CPU profile: run `node /tmp/claude-0/s/050928048876/scratchpad/perf-prof.js <index.html> 3` (copy it out of the scratchpad first; it reads quickcheck.js's own driver) and find the callers of getBoundingClientRect / getClientRects in kitView / kitOdFit1 / k3RW / k3Shell / bgScan during the first render; batch reads before writes or defer the fit pass past start (requestAnimationFrame) — kit parts → E2-KIT seat (law 9), game parts yourself.
+- Then: rebuild, commit, quickcheck alone (timeout ≥3300 s) → perf median < 5000 and ≤ LIVE+15 %; RV READY to FOREMAN E2 with the command list (every gate in this report runs over file:// or in-process: none needs http.server; give MAIN 226 the same commands with LIVE twins = the same command on /home/user/wt/live/index.html), then tell RV-E2-91 (session_01DgYSWmqGe6XtorCr5t2ccC).
+- Known flakes (both builds): accuse-plaque «lifted line has no Mất / Bại» 1/2; kk89b-wheel7 group mode needs a crowd world; d-focus-gm «Làm nhục · nhẹ: plaque lifts» ~1/150; d-tier-range needs a multi-way «Dò la» world; kit-hand iPad c2a = LIVE's.
+- Tools (not in git): /home/user/wt/dch-tools (g-full.sh full regression, g-file.sh, dangling.py, tokmerge.py).
