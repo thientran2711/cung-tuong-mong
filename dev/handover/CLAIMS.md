@@ -1478,3 +1478,4 @@ FOREMAN E2 ROOT child 4 session_01DgYSWkUWwvR6AFVqNqvBSS | E2 lane (8 seats) | R
 - (06/12 00:37Z) CLAIM E2: E2-DCHAIN-2 session_01DgYSWkZVao1CA54FmeEt1Z DONE → handed to E2-DCHAIN-3, archived.
 FOREMAN E2 ROOT child 4 session_01DgYSWkUWwvR6AFVqNqvBSS → ROLLED to ROOT child 5 session_01DgYSWnQkHMG7bTfFM4XgT2 | 06/12 01:40Z
 FOREMAN E2 ROOT child 5 session_01DgYSWnQkHMG7bTfFM4XgT2 | E2 slice (8 seats inherited from c4) | RUNNING | 06/12 01:39Z
+- (06/12 02:14Z) CLAIM E2: RV-E2-93 session_01DgYSWoPcr4PtAfkmUHh5JV (opus, FOREMAN E2 c5) | review/e2-coop-n14h 9bd20114 (round 3) | RUNNING | successor of RV-E2-88 (handover df928e3c).
