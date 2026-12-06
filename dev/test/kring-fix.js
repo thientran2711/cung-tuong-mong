@@ -32,6 +32,15 @@ async function page(b){const ctx=await b.newContext({viewport:{width:755,height:
    ok(!r.a.cur||r.a.con,`K1 a kitScene opened over the place ring (${set.place}, ${set.who}) leaves no DETACHED current ring`,r);
    ok(!(r.a.cur&&!r.a.con&&(r.a.dfRing||r.a.hasFig)),'K2 a detached ring is not still the encounter view (DF.F = its adapter / jkring dfHasFig claims her figure)',r.a)}
   await ctx.close()}
+ /* K6 (RV-E2-94 F1, handle-closers: jselxsc / jsrvsp / jkitsel:206/214): a scene handle X opened first, the place ring opened over it, then the OWNER calls X.close() (a stale handle):
+    the ring is not detached (kitRing.cur null, or its layer is still in the page) and the stale close never removes the CURRENT scene */
+ {const {ctx,p}=await page(b);const set=await forced(p,bootLife,[true,null,true]);
+  if(!set||set.id==null)ok(false,'K6 setup (ring + person focused)',set);else{
+   const r=await p.evaluate(async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));try{kitRing.close()}catch(e){}await sl(600);const X=kitScene.open({});await sl(300);let opened=false;try{await kitRing.open({mode:KIT_RING.mode0||'person'});opened=!!kitRing.cur}catch(e){}await sl(900);
+    const R=kitRing.cur,b0={cur:!!R,con:!!(R&&R.L.isConnected),kon:document.body.classList.contains('kring-on'),scn:!!kitScene.cur};X.close();await sl(500);
+    const R2=kitRing.cur;const a={cur:!!R2,con:!!(R2&&R2.L.isConnected),kon:document.body.classList.contains('kring-on'),scn:!!kitScene.cur};try{kitRing.close()}catch(e){}try{kitScene.close(true)}catch(e){}return {opened,b0,a}});
+   if(!r.opened)ok(false,'K6 setup: the ring opens over the scene',r);else ok(!r.a.cur||r.a.con,`K6 a stale scene handle X.close() after the ring opened over it leaves no DETACHED ring (${set.place})`,r)}
+  await ctx.close()}
  /* K3 + K4: her card whose dialogue plays over the ring (case A) */
  {const {ctx,p,errs}=await page(b);const set=await forced(p,bootLife,[false,false]);
   if(!set||set.id==null)ok(false,'K3 setup',set);else{
