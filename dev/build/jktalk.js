@@ -118,7 +118,7 @@ function kitTalkHolds(m){try{return !!(m&&m.evTalk===1&&typeof kitKind==="functi
 /* r11 TWO-BOX OLD LAYOUT — the ONE geometry of the two boxes (every host: kitTalk.room for a kitScene, jkstage kstgTalkPlace for the §102 stage):
    c = {W, y0, y1 (the room's top / bottom), l (left figure painted RIGHT edge), r (right figure painted LEFT edge), rt (right figure painted TOP = head)} layer px
    → {x,y,w,h, two:{lx,lw,lBot,rx,rw}}: box L from l to the layer's right edge, its bottom above the right figure's head; box R from l to r, under box L */
-kitTalk.two=function(c){const p=KIT_TALK.pad,g=KIT_TALK.gap,ip=ktalkIp(),x=Math.round(c.l+p),rw=Math.max(160,Math.round(c.r-p-x)),
+kitTalk.two=function(c){const p=KIT_TALK.pad,g=KIT_TALK.gap,ip=ktalkIp(),x=Math.round(c.l+p),rw=Math.max(96,Math.round(c.r-p-x))/* RV-E2-92 F3: never wider than the free room between the figures (was max(160,…): a late / big figure left 160 px that overlapped it); 96 px = the readable floor */,
  /* OD 03/12 ~03:05Z (r11 ruling 2): iPad = BOTH people FULL BODY, one each side (the layout she approved) — both boxes sit BETWEEN the figures (same width, box R directly under box L), no head to clear;
     Fold = the left person full body + her box top-right, the right person half body under it (box L runs to the layer's right edge, above her head) */
  lw=ip?Math.min(rw,KIT_TALK.maxW[1]):Math.max(160,Math.min(KIT_TALK.maxW[0],Math.round(c.W-p-x)));
