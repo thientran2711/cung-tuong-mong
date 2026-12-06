@@ -23,7 +23,7 @@
         (DLGS.playing, no DLGS.cur yet) the bot waits. Count: window.__dlgsTapN. The tap is lib/dlgs-off.js TAP (one copy).                       (review/sideline-dlg 24/11: coop-e2e 129/143 before)
    tap(o)  → 'x' when it tapped something, '' otherwise (page closed / navigating = '').
    first(o, fn [, arg]) → 'x' after a tap, else the bot's own step o.p.evaluate(fn, arg).
-   Count: window.__kfocN = taps of 3 + 4 (coop-room-faces prints it); window.__kpkN = taps of 4c (plaques). */
+   Count: window.__kfocN = taps of 3 + 4 (coop-room-faces prints it); window.__kpkN = taps of 4c (plaques); window.__kringGoN = ✓ of 0b; __kringSayN / __kringPkN / __kringXN = 1r. */
 const TAP0=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
  /* 0. a HELD result card (jverdict ob-verdict-3: «KẾT QUẢ … Tiếp ▸», the next card waits until she taps it away) — tapped only when its «Tiếp ▸» is really
     the top of the screen at its centre (a player cannot tap a card another layer covers; COOP-QCARD RV-173: the card sat under the selection scene) */
@@ -33,13 +33,34 @@ const TAP0=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
     held hidden under the ring): the player taps the bright front person, then her «Chọn» plaque; a locked «Chọn» → back + turn to the next person.
     Before (B r5; coop-hang-e R1/H1/H2/HK, 108/116): no bot knew the ring → the seat sat on that card for ever (top of the screen = kring-band) */
  {const R=typeof kitRing!=='undefined'&&kitRing.cur;if(R&&R.o&&R.o.modal&&!window.__noRing0b/* B r6 proof switch: COOP_NORING=1 = the bot without this step (LIVE harness) */){window.__kringN=(window.__kringN||0)+1;
-  const pb=[...R.L.querySelectorAll('.kpk .kpk-b')].find(x=>x.offsetParent!==null);
-  if(pb){if(!pb.disabled&&!pb.classList.contains('kfoc-off')){pb.click();return'x'}try{kitRing.back();setTimeout(()=>{try{kitRing.turnBy(1)}catch(e){}},700)}catch(e){}return'x'}
+  /* E2-COOP-4 (T16 F4 br-4): a LIFTED plaque → its ✓ «Chọn» (.kpk-gob, the kit pick chip, KIT §98.1) as a player does; else the first ENABLED plaque
+     (a locked one only shows its «why»). Before: the first visible plaque every round, ✓ never tapped (a pick relied on the 2nd tap of the lifted body) */
+  const PB=[...R.L.querySelectorAll('.kpk .kpk-b')].filter(x=>x.offsetParent!==null);const okB=x=>!x.disabled&&!x.classList.contains('kfoc-off');
+  const gob=[...R.L.querySelectorAll('.kpk-gob')].find(x=>x.offsetParent!==null&&!x.disabled);
+  if(gob&&PB.some(x=>x.getAttribute('aria-pressed')==='true'&&okB(x))){window.__kringGoN=(window.__kringGoN||0)+1;gob.click();return'x'}
+  const pb=PB.find(okB);if(pb){pb.click();return'x'}
+  if(PB.length){try{kitRing.back();setTimeout(()=>{try{kitRing.turnBy(1)}catch(e){}},700)}catch(e){}return'x'}
   if(!R.busy&&!(R.sel>=0))try{kitRing.focus()}catch(e){}return'x'}}
  const rs=document.querySelector('#kroul .krskip');if(rs&&rs.offsetParent!==null){rs.click();return'x'}
  /* 1a. the roulette's picture wait (jk2b kitRoulette: ≤ 8 s cover #kroulw «Tranh luân hồi đang trải…», no button on it): a player waits — 'x' keeps
     the bot's clear() polling, so the roulette's «Bỏ qua» is tapped the moment it shows (coop-title-leave guest ☰ race, SANGBUOI r4 25/11) */
  if(document.getElementById('kroulw'))return'x';
+ /* 1r. the PLACE RING (jkring person mode, KIT §104 — not the modal ring of 0b) with HER person focused (E2-COOP-4, T16 F4 br-4: host «Việc khó xử» j7c
+    card of the focused person played IN the ring: say box, then plaques «Nhờ Cung nữ thân tín …» / ✓ — no step knew the ring: 4/4c look inside .kfoc only,
+    the say box reads pointerup, never a click → the seat sat on it for ever). A player: (i) taps the say box (.kring-say) for the next line; (ii) her
+    person's card plays in the ring (Q[0].dfSeen, DF.F = the ring's adapter): the ✓ of the lifted plaque, else the first ENABLED plaque (lift);
+    (iii) a card WAITING while she is in the ring (DAYQ gate c, «Chờ tin»; Q[0] not seen) → the ring's ✕ «Lui» (back out of the person), as 4b-x for
+    her own person view. Every tap only when it is the top of the screen at its centre. Counts: window.__kringSayN / __kringPkN / __kringXN. */
+ {const R=typeof kitRing!=='undefined'&&kitRing.cur;if(R&&R.o&&!R.o.modal&&R.L&&R.L.isConnected&&R.sel>=0&&!R.busy){
+  const top=x=>{if(!x||x.offsetParent===null&&getComputedStyle(x).position!=='fixed')return false;const r=x.getBoundingClientRect();if(!r.width||!r.height)return false;const h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!h&&(h===x||x.contains(h))};
+  const sy=R.L.querySelector('.kring-say');if(R.saying&&sy&&top(sy)){window.__kringSayN=(window.__kringSayN||0)+1;const r=sy.getBoundingClientRect(),o={bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2,pointerType:'touch',isPrimary:true};
+   sy.dispatchEvent(new PointerEvent('pointerdown',o));sy.dispatchEvent(new PointerEvent('pointerup',o));return'x'}
+  const q0=typeof Q!=='undefined'&&Q[0];const enc=!!(q0&&q0.dfSeen&&typeof DF==='object'&&DF&&DF.F&&DF.F===R.F);
+  if(enc){const PB=[...R.L.querySelectorAll('.kpk .kpk-b')].filter(top);const okB=x=>!x.disabled&&!x.classList.contains('kfoc-off');
+   const gob=[...R.L.querySelectorAll('.kpk-gob')].find(x=>top(x)&&!x.disabled);
+   if(gob&&PB.some(x=>x.getAttribute('aria-pressed')==='true'&&okB(x))){window.__kringPkN=(window.__kringPkN||0)+1;gob.click();return'x'}
+   const pb=PB.find(okB);if(pb){window.__kringPkN=(window.__kringPkN||0)+1;pb.click();return'x'}}
+  else if(q0&&!q0.dfSeen&&!R.saying&&!(typeof dqRingOwn==='function'&&dqRingOwn(q0))/* her person's own card is about to play in the ring: wait */){const x=R.L.querySelector('.kring-x .kit-x');if(x&&top(x)){window.__kringXN=(window.__kringXN||0)+1;x.click();return'x'}}}}
  /* 1b. a podium on screen (j90 kitPodiumShow: her contest's «Hội phối đồ» / mini-game dais): its «Tiếp» (.kpod-next), as a player does —
     since review/day-queue-2 (owner 24/11 ~22:02Z) the cards of the room wait while she is on the dais, so a bot that never taps it holds the room night for ever */
  const kp=document.querySelector('#kpodov .kpod-next');if(kp&&kp.offsetParent!==null&&!kp.disabled){kp.click();return'x'}
@@ -66,12 +87,24 @@ const TAP0=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
  {const h=document.elementFromPoint(innerWidth/2,innerHeight/2);const v=h&&h.closest&&h.closest('.kmov:not(.km-out)');
   if(v&&![...v.querySelectorAll('[data-km-close],.kmend,button')].some(b=>b.offsetParent!==null&&b.getClientRects().length&&b.getBoundingClientRect().width>0)){window.__kmTapN=(window.__kmTapN||0)+1;h.click();return'x'}}
  {const sc=document.querySelector('body.kscn-on .kscn');if(sc&&sc.querySelector('.kdv-box')&&getComputedStyle(sc).visibility!=='hidden'){window.__kscnN=(window.__kscnN||0)+1;sc.click();return'x'}}
- const kf=[...document.querySelectorAll('.kfoc-next')].find(x=>x.offsetParent!==null);if(kf){window.__kfocN=(window.__kfocN||0)+1;kf.click();return'x'}
- const q=typeof Q!=='undefined'&&Q[0];const kb=q&&q.dfSeen?[...document.querySelectorAll('.kfoc-b:not(.kfoc-off)')].find(x=>x.offsetParent!==null&&/^m\d+$/.test(x.dataset.id||'')):null;
+ /* E2-COOP-2 (N14h L13 e2e reds ×3, «kpk taps 444» behind «Kẻ hầu» / «Việc chủ sai» / «Hoàng thượng»): a focus scene UNDER THE VEIL (KIT §106
+    kitUnderCover: #game>.kcov-u, the open card is the screen on top) cannot be tapped by a player — every focus step below skips it (unC) */
+ const unC=x=>{try{return !!(window.kitUnderCover&&kitUnderCover(x))}catch(e){return false}};
+ const kf=[...document.querySelectorAll('.kfoc-next')].find(x=>x.offsetParent!==null&&!unC(x));if(kf){window.__kfocN=(window.__kfocN||0)+1;kf.click();return'x'}
+ const q=typeof Q!=='undefined'&&Q[0];const kb=q&&q.dfSeen?[...document.querySelectorAll('.kfoc-b:not(.kfoc-off)')].find(x=>x.offsetParent!==null&&!unC(x)&&/^m\d+$/.test(x.dataset.id||'')):null;
  if(kb){window.__kfocN=(window.__kfocN||0)+1;kb.click();return'x'}
+ /* 4b-x (E2-COOP-2, N14h L13 e2e reds «qPaint gate dlg:kfoc» ×2: host «Việc chủ sai» / guest «Hoàng thượng» waited while the bot tapped the plaques
+    + ✓ of a jdfv PERSON VIEW 444×; tabs «Hầu hạ 2/2 …», body without kring-on = her own view, not the ring). DAYQ-3: a card waits while her own
+    person view is open and shows when she leaves it; the view's ✕ is on top (elementFromPoint). A player with a card waiting leaves the view —
+    the bot taps that ✕ (once per card; an encounter card playing IN the view, Q[0].dfSeen, is answered by 4b, never closed). Guard: the same view
+    tapped 60× with the same Q top → ✕ too (a player stops). Count: window.__kfocXN. */
+ {const fv=[...document.querySelectorAll('.kfoc')].find(x=>x.offsetParent!==null&&!x.classList.contains('kfoc-closing'));
+  if(fv&&!unC(fv)&&!document.body.classList.contains('kring-on')){const q0=typeof Q!=='undefined'&&Q[0];const G=window.__kfocG=window.__kfocG||{};if(G.el!==fv||G.q!==q0){G.el=fv;G.q=q0;G.n=0}G.n++;
+   if((q0&&!q0.dfSeen)||G.n>60){const x=fv.querySelector('.kfoc-x');if(x&&x.offsetParent!==null){const r=x.getBoundingClientRect();const h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+    if(h&&fv.contains(h)){window.__kfocXN=(window.__kfocXN||0)+1;G.n=0;x.click();return'x'}}}}}
  /* 4c. a card played as kit PLAQUES on the focus scene (jkpick kitPick, KIT §98: .kpk-b plaques; a tap lifts one, its ✓ «Chọn» chip .kpk-gob picks it) —
     B r6 coop-e2e s0-3 on LIVE c2ac3711: a servant guest's cnvScold «… quở mắng» stood as 3 plaques, the bot knew only «Tiếp ▸» / m<k> → seat stuck for good */
- {const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled&&!x.closest('[hidden]');const go=[...document.querySelectorAll('.kfoc .kpk-gob,.kpk-go .kpk-gob')].find(vis);
+ {const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled&&!x.closest('[hidden]')&&!unC(x);const go=[...document.querySelectorAll('.kfoc .kpk-gob,.kpk-go .kpk-gob')].find(vis);
   if(go){window.__kpkN=(window.__kpkN||0)+1;go.click();return'x'}
   /* 4d. a mini-game intro on the focus scene (.kfoc-skip «Bỏ qua — kết quả thường» beside «Sẵn sàng — bắt đầu chơi»): a player who will not play takes the
      plain result (B r6 coop-e2e LIVE run, a servant host stuck on it with Q empty) */
