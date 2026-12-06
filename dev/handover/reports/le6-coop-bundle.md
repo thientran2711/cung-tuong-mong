@@ -20,3 +20,18 @@ Static: FF of LIVE; only deletion = the tmp file; non-dev = index.html, sw.js, c
 dev/build/jcoopthinb.js (thin guest part A, assembled AFTER jcoopworld.js) wraps `start`: `start=function(){if(!guestThin())return start0…; if(on()){…return rollAsk(d.seed,d.re|0)} …}` — on the guest with thin ON it never reaches start0 (= T18b's guarded start with `livingLife()&&relifeSkip("start")`). On LIVE + T18b the thin path is apparently not on in the test; with N14h/W8 (thin level 13, THINMAX 13) it is → the guard is skipped (law 11 family: every attach/start caller must carry the livingLife guard, incl. the thin wrapper). Fix belongs to T18b author (E2-COOP-3) or N14h author (E2-COOP-2), then RV.
 ## Next
 FOREMAN E2 decides: fix round (T18b guard into jcoopthinb start wrapper; emo-seat red on N14h line) → RV → I rebundle; or land a smaller bundle (e.g. T16 + T18b, both clean together on LIVE: relife 17/17) while N14h/W8 is fixed. r12 paused; stack-a held; T15 held.
+
+## BUNDLE-B (FOREMAN E2 c8 ruling (b) 11:27Z) — review/le6-coop-bundle-b f1da90ab — ★ READY
+= LIVE e0932001 + T16 87198ff0 + T18b b09e58ac (no conflict at all); dev/test/lib/coop-clear-live.tmp.js dropped (RV-E2-94 N1); index.html + sw.js rebuilt once with CDN (build_site.sh rc 0). FF of LIVE; only deletion = the tmp file; changed: dev/build/jcoopworld.js, dev/kit/KIT_REQUESTS.md, dev/test/{coop-emo-seat,coop-t16-br2,coop-t16-br4,coop-t18b-probe,coop-t18b-relife}.js, dev/test/lib/coop-clear.js, index.html, sw.js. Every dev file blob-identical to its unit (T16 0 mismatch, T18b 0 mismatch). No Worker change (LIVE Worker serves it; local LIVE coop/worker on :8789).
+| gate | bundle-b f1da90ab | twin | verdict |
+|---|---|---|---|
+| G1 one-core ×5 | rc 0 ×5 | — | OK |
+| coop-t18b-relife | 17/17 ×2 | LIVE 10/17 (FAIL control «both in the game again») | fix proven |
+| coop-emo-seat | 28/28, 26/28, 28/28, 28/28 (1 red in 4: «guest dropped the taken entry … landed once at week 1») | T16 alone 28/28 (RV-E2-94 4×28/28) | intermittent 1/4, note |
+| coop-t16-br2 · br4 | ALL PASS 12 · ALL PASS 4 ×2 | — | OK |
+| coop-e2e | 143 ok / 0 FAIL | LIVE 143 / 0 (same session, LIVE Worker) | = LIVE |
+| coop-week-wait | n/a (the test comes with N14h/W8, not in bundle-b) | — | n/a |
+| old-save (LIVE e0932001 saves) | 15/15 · 15/15 · oldsave-r1 16/16 | — | OK |
+| dupfn | 219 = LIVE 219, no new name | — | OK |
+URL GATES for MAIN 226 (server): `cd <wt at f1da90ab, built> && bash dev/tools/quickcheck.sh f1da90ab` alone (timeout ≥ 3300 s) vs LIVE twin `quickcheck.sh e0932001`; hook 90 600 s timeout + klifewait flake and perf abs ceilings are LIVE-equal on this box. No Worker deploy for bundle-b (THINMAX 13 note travels with the later N14h bundle).
+HELD: N14h 9bd20114 (+W8) → fix round (T18b livingLife guard on the jcoopthinb thin start wrapper, law 11; N14h emo-seat 23/25) → RV → own bundle with T15 22b1c727.
