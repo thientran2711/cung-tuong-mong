@@ -81,3 +81,28 @@ PRIORITY #1 CHECK: OD:2976 + law 3 (named speaker) + law 9 (kit only) + law 11 |
 | one-core-guard | PASS (2327 ≤ 2328, 0 fails). dupfn: duplicate-name set = LIVE (diff empty). PASS |
 | other gates, file:// | PASS: kit-flip-move (iPad 37 hosts), kit-flip-fit (Fold/iPad 99 cards), kit-q72-back, kit-card-sublink, kit-hand-hidden, kit-hand-sn, kit-hand, kit-talk-api, kit-talk-ring, kit-pick, badge-hand, kit-pop-cards, kit-plaque-confirm, dialog-fixed, kit-scene shot scan (20 hosts F 0). Full quickcheck not run (no core/number text touched). |
 | URL-only gates for MAIN 226 | `node dev/test/kit-face-r3.js http://<host>/index.html` and `node dev/test/kit-stage.js …` (run ×8, expect 0 fails) vs LIVE e38698cd twin; hook 97 `QC_URL=http://<host>/index.html QC_KIT=<branch checkout>` |
+
+---
+## RE-REVIEW 5 (append) — review/e2-kit-card-r12 effc429c (on 9e7cd956; chip pointer-events:none, kitTalk.two width floor 96, test tap point)
+
+PRIORITY #1 CHECK: OD:2976 + KIT.md §95.6 + law 3/10/12 | LIVE e38698cd | review/e2-kit-card-r12 effc429c | claims: E2-KIT-3.
+
+### VERDICT: RV-E2-92 PASS review/e2-kit-card-r12 effc429c
+
+| item | result |
+|---|---|
+| (3) diff vs 9e7cd956 | exactly: jkstage.js `.kstg-spkchip{pointer-events:none}`, jktalk.js `kitTalk.two` `rw=max(96,…)` (was 160), tests kit-stage / kit-talk-two (free tap point), build. No floor / baseline file touched. PASS |
+| my F2 (kit-stage Fold flake) | kit-stage ×8 ALONE: 8/8 PASS; ×8 under load (3 parallel lanes: kit-talk-two ×5, nofig + hook 97 ×3): 8/8 PASS (9e7cd956 was 3/8 red). PASS |
+| my F3 (kit-talk-two cold) | ×5 under load, fresh chromium each, incl. stage-nopic: ALL PASS ×5, T1–T9 0 on Fold + iPad. Fold stage-nopic box R widths 132 / 159 / 161 / 168 / 186 (free room, no clamp overlap); iPad 652–698. NOFIGFORCE probe FAILS (T9 must draw both figures) on both devices. PASS |
+| FOREMAN extra (1): is the red a real player fault? | NOT a player fault. Probe (dev/test/_rv92-probe.js, mine, untracked) on the stage talk, Fold + iPad: «Xem thêm» is a separate kit link at the lower box's bottom-right corner (59×16 px); tapping it opens «Những lời đã nói» (the log of every line); the log has a kit ✕ (36×36 at the box top-right); ✕ closes it with the line index UNCHANGED (1→1), and the next free-stage tap resumes the talk (1→2). Nobody is stuck. Observation (not a fault, kit-wide): the link's hit box is small (16 px tall), so a tap meant for the stage near the box's bottom-right corner can open the log by design — the way back is one ✕ tap. |
+| FOREMAN extra (2): 96 px box R readable? | Natural runs never went below 132 px on Fold (the narrowest I measured). Forced to 96 px (shots r5-{fold,ipad}-boxR-96px.jpg; Fold box 96×319 for the sample line): text wraps 1–2 words per line, name «Quách Nguyệt Hoa» over 3 lines, nothing clipped (scrollWidth 94 ≤ clientWidth 94), no overlap, still readable but tall and narrow — acceptable as a floor, ugly; only reachable with a wide late figure on the CDN-miss stage. Observation for sếp's LOOK, not a fault. |
+| kit-face-r3 ×2 | Fold 60 / iPad 61 (and 60): C1–C4 0, C2TF 0 (C2T 101/105 = counted, not a fail). PASS |
+| kit-scene-nofig ×1 | ALL PASS (0 figures on every event-picture host). PASS |
+| hook 97 ×3 (QC_KIT = effc429c checkout, file://) | PASS ×3: 273 / 272 / 266 figures, unmeasured 0, groups 9 / 9 / 8, static 6. SIZE OK effc429c (second signature). PASS |
+| one-core-guard / dupfn | PASS / duplicate-name set = LIVE (diff empty) |
+| server-free gates | PASS: kit-flip-move, kit-flip-fit, kit-q72-back, kit-card-sublink, kit-hand-hidden, kit-hand-sn, kit-hand (and badge-hand: these two fail on LIVE e38698cd, pass here), kit-talk-api, kit-talk-ring, kit-pick, badge-hand, kit-pop-cards, kit-plaque-confirm, dialog-fixed. Full quickcheck not run. |
+| URL-only gates (MAIN 226) | `node dev/test/kit-stage.js http://<host>/index.html` ×8 and `node dev/test/kit-face-r3.js http://<host>/index.html` vs LIVE e38698cd twin; hook 97 `QC_URL=http://<host>/index.html QC_KIT=<branch checkout>` |
+
+Shots (shots/e2-kit-card-r12/): r5-{fold,ipad}-stage-loinho, -stage-nopic (CDN-miss, both figures over the place painting — sếp's LOOK), -boxR-96px (forced worst case), -log-open (the log and its ✕); r4-* chip contact sheets and r3-* from the earlier rounds remain.
+
+★ LAND READY from my side: effc429c descends from LIVE e38698cd; MAIN alone pushes; sếp's «LOOK OK» still required. Order with e0932001 (kscn-leak, PASS): whichever lands second needs a built-only restack of jkstage.js/index.html/sw.js + kit-stage / kit-talk-two / kit-scene-nofig re-run; the re-baselined kit-size-baseline.json + ksg-anchor.js must land with r12.
