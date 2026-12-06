@@ -39,3 +39,25 @@ PRIORITY #1 CHECK: OD:2976 + KIT SIZE GUARD OD 03/12 ~03:15Z | main LIVE e38698c
 | (3) hook 97 ×3 (file://, QC_KIT = the c8ee8aeb checkout, because the hook reads the baseline from QC_KIT) | PASS ×3: 272 / 279 / 279 figures, unmeasured 0, 9 groups, static 6 = LIVE baseline. My second signature: **SIZE OK c8ee8aeb**. PASS |
 | (4) kit-scene-nofig ×1 | ALL PASS, 0 figures on every scene-picture host (Fold 71 hosts, iPad 72; talk hosts 7/7). PASS |
 Trade-off noted (not a fault): with kitStage floor 0 the guard no longer catches a stage that loses all figure measurement; the no-figure rule itself is guarded by kit-scene-nofig. The baseline must land with r12 in the kit/LIVE copy. Faults of the 3377e6a9 round: fault 1 FIXED. Shots unchanged (game bytes identical to 3377e6a9). LAND READY by this review (MAIN alone pushes; sếp's LOOK OK still required per MAIN 226).
+
+---
+## RE-REVIEW 3 (append) — review/e2-kit-card-r12 a1ef88ed (code change: kstgEvPic; fixture stage-nopic)
+
+PRIORITY #1 CHECK: OD:2976 + MAIN 226 ruling ~21:53Z (picture-less stage keeps figures, guard must FAIL at 0) + law 3/10 (names readable, nothing loses meaning) | LIVE e38698cd (a1ef88ed descends) | review/e2-kit-card-r12 | claims: E2-KIT-3.
+
+### VERDICT: RV-E2-92 FAIL review/e2-kit-card-r12 a1ef88ed
+
+**Fault 1 — kit-face-r3 C4 FAILS deterministically on Fold AND iPad: the stage «cmTd» (Mệnh truyện «Bà nhận ra ta») shows NO face and NO name of its speaker (Cầm Nhi) anywhere once the figure is gone.** Frame shows only her own box «Tần · Nguỵ Tình Thủ — Bà nhận ra ta.»; the speaker the card is about is on no box, no tag, no face (shot r3-ipad-cmTd-speaker-missing-FAIL.png). Gate text: «C4 an event stage whose speaker (a real person, not her) has no face + name anywhere on the frame (B-MAID-ACCUSE, K-STAFF-SPK / K-SPK-FACE)». Runs: a1ef88ed ×2 (C4 1/1 both devices, rerun identical), c8ee8aeb ×1 (identical); LIVE e38698cd rerun: C4 0/0 (and C2T 3/7 vs 101 on the branch). So this is NOT the old flake RV-E2-90 saw (that was one iPad run, passing on rerun); it is a regression from removing the talk-stage figures (3377e6a9 round onward; author reported kit-face-r3 PASS only in earlier rounds). Fix (whole group, law 11): every talk stage that now draws no figure must still name its speaker — the kit speech box for the speaker (or the kit's face tag) must carry the speaker's name + face chip, for all 7 talk hosts (thbirthday, j7c, adStroll, cmTt, cmTd, rcvHelp, place:*); then kit-face-r3 C4 = 0 and C2T back near LIVE.
+
+| item | result |
+|---|---|
+| diff vs c8ee8aeb | jkstage.js (kstgEvPic new fn + `two=talk&&!kstgEvPic(dl)`), KIT.md, kit-scene-nofig, kit-talk-two (T9 + stage-nopic fixture), baseline note text, build. Floor json: only the note changed vs c8ee8aeb (kitStage floor still 0 / 0 from c8ee8aeb). PASS |
+| kit-talk-two cold ×2 (Fold+iPad, 5 hosts incl. stage-nopic) | ALL PASS T1–T8 (+T9 both figures drawn on stage-nopic) PASS |
+| negative probe NOFIGFORCE=1 | FAIL on Fold and iPad: «T9 picture-less talk stage … must DRAW both figures — left false right false» (also T4/T5). Probe works. PASS |
+| kit-scene-nofig ×1 | ALL PASS, Fold/iPad 0 figures on event-picture hosts (iPad 74 hosts, talk 7). PASS |
+| hook 97 ×3 (QC_KIT = a1ef88ed checkout, file://) | PASS ×3: 275 / 274 / 271 figures, unmeasured 0, groups 8 / 9 / 9 (run 1 had no «event stage .kesdlg 755x1000» row: floor 0, fine), static 6. SIZE OK a1ef88ed (second signature) — subject to fault 1. PASS |
+| floor / baseline | kitStage floor 3→0 stays (from c8ee8aeb); no other floor lowered. NOTE: MAIN's «guard must FAIL if picture-less stages drop to 0» is met by the T9 fixture/probe in kit-talk-two, NOT by hook 97 (floor 0) — keeper/MAIN to accept. |
+| other gates (file://, in-process) | PASS: kit-flip-move (iPad 37 hosts M1–M8 0), kit-flip-fit (103 cards F 0), kit-q72-back, kit-card-sublink, kit-hand-hidden, kit-hand-sn, kit-hand, kit-talk-api, kit-talk-ring, kit-pick, badge-hand, kit-stage, kit-pop-cards, kit-plaque-confirm, dialog-fixed. kit-face-r3 FAIL (fault 1). one-core / full quickcheck NOT re-run this round (kit gates only; no number/core text touched). |
+| URL-only gates | none; everything above ran file:// or in-process. For MAIN 226 (account A) after the fix: `node dev/test/kit-face-r3.js http://<host>/index.html` vs LIVE e38698cd twin, and hook 97 with QC_URL=http://… (QC_KIT = branch checkout). |
+
+### Shots (shots/e2-kit-card-r12/, new): r3-{fold,ipad}-stage-nopic-cdnmiss (picture missing → place painting WITH both figures; observation: figures stand over a real place painting — by the keeper's/foreman's reading of OD:2976 only the EVENT picture removes figures; sếp's LOOK decides), r3-ipad-cmTd-speaker-missing-FAIL. Earlier r12 shots unchanged for the figure hosts.
