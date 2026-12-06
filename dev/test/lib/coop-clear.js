@@ -66,12 +66,15 @@ const TAP0=()=>{const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled;
  {const h=document.elementFromPoint(innerWidth/2,innerHeight/2);const v=h&&h.closest&&h.closest('.kmov:not(.km-out)');
   if(v&&![...v.querySelectorAll('[data-km-close],.kmend,button')].some(b=>b.offsetParent!==null&&b.getClientRects().length&&b.getBoundingClientRect().width>0)){window.__kmTapN=(window.__kmTapN||0)+1;h.click();return'x'}}
  {const sc=document.querySelector('body.kscn-on .kscn');if(sc&&sc.querySelector('.kdv-box')&&getComputedStyle(sc).visibility!=='hidden'){window.__kscnN=(window.__kscnN||0)+1;sc.click();return'x'}}
- const kf=[...document.querySelectorAll('.kfoc-next')].find(x=>x.offsetParent!==null);if(kf){window.__kfocN=(window.__kfocN||0)+1;kf.click();return'x'}
- const q=typeof Q!=='undefined'&&Q[0];const kb=q&&q.dfSeen?[...document.querySelectorAll('.kfoc-b:not(.kfoc-off)')].find(x=>x.offsetParent!==null&&/^m\d+$/.test(x.dataset.id||'')):null;
+ /* E2-COOP-2 (N14h L13 e2e reds ×3, «kpk taps 444» behind «Kẻ hầu» / «Việc chủ sai» / «Hoàng thượng»; T16 F4 br-2/br-4 family): a focus scene
+    UNDER THE VEIL (KIT §106 kitUnderCover: #game>.kcov-u, the open card is the screen on top) cannot be tapped by a player — every focus step below skips it (unC) */
+ const unC=x=>{try{return !!(window.kitUnderCover&&kitUnderCover(x))}catch(e){return false}};
+ const kf=[...document.querySelectorAll('.kfoc-next')].find(x=>x.offsetParent!==null&&!unC(x));if(kf){window.__kfocN=(window.__kfocN||0)+1;kf.click();return'x'}
+ const q=typeof Q!=='undefined'&&Q[0];const kb=q&&q.dfSeen?[...document.querySelectorAll('.kfoc-b:not(.kfoc-off)')].find(x=>x.offsetParent!==null&&!unC(x)&&/^m\d+$/.test(x.dataset.id||'')):null;
  if(kb){window.__kfocN=(window.__kfocN||0)+1;kb.click();return'x'}
  /* 4c. a card played as kit PLAQUES on the focus scene (jkpick kitPick, KIT §98: .kpk-b plaques; a tap lifts one, its ✓ «Chọn» chip .kpk-gob picks it) —
     B r6 coop-e2e s0-3 on LIVE c2ac3711: a servant guest's cnvScold «… quở mắng» stood as 3 plaques, the bot knew only «Tiếp ▸» / m<k> → seat stuck for good */
- {const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled&&!x.closest('[hidden]');const go=[...document.querySelectorAll('.kfoc .kpk-gob,.kpk-go .kpk-gob')].find(vis);
+ {const vis=x=>!!x&&x.offsetParent!==null&&!x.disabled&&!x.closest('[hidden]')&&!unC(x);const go=[...document.querySelectorAll('.kfoc .kpk-gob,.kpk-go .kpk-gob')].find(vis);
   if(go){window.__kpkN=(window.__kpkN||0)+1;go.click();return'x'}
   /* 4d. a mini-game intro on the focus scene (.kfoc-skip «Bỏ qua — kết quả thường» beside «Sẵn sàng — bắt đầu chơi»): a player who will not play takes the
      plain result (B r6 coop-e2e LIVE run, a servant host stuck on it with Q empty) */

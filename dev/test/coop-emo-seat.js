@@ -142,6 +142,13 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
   const d=diff(sa[w],sb[w],'',[]);ok(d.length===0,tag+': at the merged week '+w+' both seats read the same world ('+Object.keys(sa[w].R).length+' NPCs, date '+sa[w].date+')',d.slice(0,12));
   const live=diff(await WORLD(A),await WORLD(B),'',[]);console.log('     (info) live view now differs on',live.length,'paths:',live.slice(0,6).join(' ; '));return sa[w]}
  await hook(A);await hook(B);await toDay();
+ /* T16 run-6 probe (act lost at the week-1 merge, no life turn): every «end» this seat sends (week, coopEmo ids in the blob) and every
+    emoReplay (merged P.b coopEmo ids, host done mark) — printed only when the week-1 act check fails */
+ const probe=o=>o.p.evaluate(()=>{if(window.__t16p)return;const L=window.__t16p=[];const ids=x=>{try{const m=JSON.stringify(x).match(/"coopEmo":\[[^\]]*\]/g);return m?m.map(z=>(z.match(/"id":\d+/g)||[]).map(y=>y.slice(5)).join(',')):'none'}catch(e){return 'err'}};
+  const s0=COOP.send;COOP.send=function(m){try{if(m&&(m.t==='end'||m.t==='seat'))L.push([Date.now()%1e6,'>'+m.t,m.week,ids(m.state||m.S||m),(S.coopEmo||[]).length])}catch(e){}return s0.apply(this,arguments)};
+  const r0=COOPW.emoReplay;if(r0)COOPW.emoReplay=function(C){try{L.push([Date.now()%1e6,'replay',COOP.state.week,ids(C&&C.P&&C.P.b),+(C&&C.P&&C.P.a&&C.P.a.S&&C.P.a.S.emoDone)||0,(S.coopEmo||[]).length,(new Error().stack||'').split('\n').slice(2,9).map(x=>x.trim().replace(/^at /,'').replace(/\(http[^)]*:(\d+):\d+\)/,':$1').slice(0,50)).join('<'),COOPW.tr.slice(-3).join('|')])}catch(e){}return r0.apply(this,arguments)};
+  if(L.length>40)L.splice(0,10)});
+ await probe(A);await probe(B);
  const w0=(await D(A)).w;await same('start');
  /* week 1: HER OWN ACT on an NPC sets that NPC's feeling (review/coop-emo-seat r2): on the guest it is recorded (S.coopEmo), the server merge keeps
     the host's feelings, and at the merged week BOTH seats replay it the same; the host marks it taken (S.emoDone), the guest then drops it */
@@ -163,7 +170,8 @@ async function join(B,code){await B.page();await B.p.goto(BASE+'?room='+code,DCL
  if(tgt){const cz=o=>o.p.evaluate(([id,why])=>{const v=rivals.find(x=>x&&String(x.id)===String(id));const m=(v&&v.mk||[]).filter(c=>c.why===why);return {n:m.length,s:m.map(c=>c.s),done:S.emoDone||0,q:(S.coopEmo||[]).length}},[tgt.id,WHY]);
   const ca=await cz(A),cb=await cz(B);W1ok=ca.n===1&&cb.n===1&&JSON.stringify(ca.s)===JSON.stringify(cb.s)&&ca.done>0;ok(ca.n===1&&cb.n===1&&JSON.stringify(ca.s)===JSON.stringify(cb.s)&&ca.done>0,'merged week 1: her act\'s feeling is on that NPC once, the same on both seats; the host marked it taken',[ca,cb]);
   if(!(ca.n===1&&cb.n===1&&ca.done>0)&&await B.p.evaluate(k=>{const i=COOPW.tr.indexOf(k);return i>=0&&COOPW.tr.slice(i).some(x=>/^endmark/.test(x))},actMk))console.log('     (cause) the guest\'s life turned after her act (endmark): the act belongs to an ended life');
-  if(!(ca.n===1&&cb.n===1&&ca.done>0)){const tr=o=>o.p.evaluate(()=>COOPW.tr.slice(-30));console.log('     (debug) guest before week 1 end',JSON.stringify(preE));console.log('     (debug) guest tr',JSON.stringify(await tr(B)));console.log('     (debug) host tr',JSON.stringify(await tr(A)))}
+  if(!(ca.n===1&&cb.n===1&&ca.done>0)){const tr=o=>o.p.evaluate(()=>COOPW.tr.slice(-30));console.log('     (debug) guest before week 1 end',JSON.stringify(preE));console.log('     (debug) guest tr',JSON.stringify(await tr(B)));console.log('     (debug) host tr',JSON.stringify(await tr(A)));for(const o of [A,B])console.log('     (debug) '+(o===A?'host':'guest')+' end/replay probe',JSON.stringify(await o.p.evaluate(()=>window.__t16p||null).catch(e=>e.message)))}
+  console.log('     (info) guest end/replay probe',JSON.stringify(await B.p.evaluate(()=>window.__t16p||null).catch(e=>e.message)));
   W1.__tgt=tgt}
  const E1=Object.values(W1.R||{});ok(E1.length>0&&E1.every(o=>Array.isArray(o.emo)&&Array.isArray(o.emoMul)),'emotion + act weights read on every NPC (not an error string)',E1.map(o=>[o.name,o.emo,o.emoMul]).slice(0,4));ok(typeof W1.feel==='string'&&W1.feel.length>10,'BAL.feel read on both seats',W1.feel);
  /* week 2: the guest leaves mid-week and comes back by the link */
