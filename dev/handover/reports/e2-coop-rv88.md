@@ -94,3 +94,58 @@ ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217)
 - Trigger = context (owner OD:L1217 + ceiling 16/11 08:15Z s13): at session start note your starting context as a % of the window (START_CTX; get_session context_usage.used_tokens, or your own estimate when it reads 0) in your first handover line. Roll over when context >= START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), and NEVER above 60 % of the window (hard ceiling). Then write the handover, open the next session yourself (create_session), and stop.
 - Every takeover prompt you write MUST copy these three lines verbatim. Workers roll over too (owner 16/11 08:22Z s14, option 1): at START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), ceiling 60 %; a worker may finish if only push + report remain; it writes its handover in its report file and tells its coordinator, and the COORDINATOR opens the successor (never the worker).
 LINEAGE (owner 17/11, every foreman and main): your first STATUS/HANDOVER line states "depth <get_session lineage.depth>"; open workers as your children; ALWAYS roll over by opening your own child (create_session) at EVERY depth the system allows, up to the limit (8) — never stop early; ONLY when create_session is refused (limit reached or any error) write the handover — write the handover + a FOR MAIN line so the owner opens a ROOT from claude.ai. Every takeover prompt copies this line.
+
+## RV-E2-93 round 3 — review/e2-coop-n14h 9bd20114 (on LIVE e38698cd) — 06/12 ~04:55Z (RV-E2-93 session_01DgYSWoPcr4PtAfkmUHh5JV, depth 6, START_CTX ~5 %)
+PRIORITY #1 CHECK: OD co-op N14/N14h rulings + coop-week-wait L0 ruling (this file, round 2) | main LIVE e38698cd (unchanged) | review/e2-coop-n14h 9bd20114 + review/e2-coop-w8 01f42970 (RV-E2-88 PASS) | claims: author E2-COOP-2 → E2-COOP-3 session_01DgYSWon3Up5d7rxN4weRiZ; reviewer RV-E2-88 rolled → RV-E2-93.
+KIT CHECK: no UI part changed (game hunk = jcoopworld qPaint gate only; kit ticket K-KSCN-STAGE-LEAK filed, not built here); kit-std-scan REPORT_ONLY Fold 755x1000 + iPad 1180x820 run.
+
+**VERDICT: «RV-E2-93 PASS review/e2-coop-n14h 9bd20114»** (lands only together with W8 01f42970, whose PASS stands). F5 (L13 week stall) closed.
+
+### (1) Static
+- Ancestry: W8 01f42970 ✔ and LIVE e38698cd ✔ are ancestors of 9bd20114. Since 942200e3: 39818c91 (F5 fix round: held-end beat paints a card left in Q; hReady/gReady paint it), 5c51b007 (gate named in trace), 31f8767c (harness), 347f89b0 (game), 224d8c17 (KIT_REQUESTS), 9bd20114 built-only. Game files since W8: jbal2 BAL.coop.thinMax, jcoopthin CAP + want() default, jcoopthine ready paint, jcoopworld beat + qPaint gate, Worker ranges.gen THINMAX — nothing else moved.
+- 347f89b0 read: qPaint's kscn gate holds only for a LIVE scene (kitScene.cur or a visible .kscn); a leaked body.kscn-on is traced once and ignored. #modal is hidden at that point, so the #modal stage owner of kscn-on is gone — sound. S.mg moved from the early return into the gate list (same behaviour, now traced).
+- Harness 31f8767c: `unC` = kitUnderCover (jvfrz.js:18: element inside `#game>.kcov-u` while a cover is up and not part of it) — a player cannot tap those, the cover is on top → skipping them hides no reachable stall. 4b-x taps the view ✕ only when elementFromPoint at its centre is inside the view (on top) and Q[0] is not an in-view encounter; guard 60. OK. coop-week-wait now forces ctm-thin=0 itself (round-2 ruling) ✔.
+- one-core-guard PASS 2327 ≤ 2328 (1083 keys). dupfn (duplicate `function X(` names in the built page): LIVE 211 → W8 214 → N14h 214; N14h adds 0 over W8; the +3 vs LIVE are cap / whereIn / whereOut = the known IIFE-local names (round 1: `typeof window.X` undefined) → no new global override.
+- Worker npm test (7 files: merge vault seat stale thin range presence) ALL OK.
+
+### (2) Ask (a) — real-tap proof + before-twin (coop-n14h-qpaint.js at 9bd20114, same harness on each build, local N14h Worker; Worker code is identical 942200e3..9bd20114)
+| build | result |
+|---|---|
+| 942200e3 (before F5 round) | **FAIL 2**: «host: a READY press with a card queued unpainted paints it» + «host: a leaked body.kscn-on … painted within 12 s» |
+| 5c51b007 (before 347f89b0) | **FAIL 1**: «host: a leaked body.kscn-on … painted within 12 s» (trace «qPaint gate kscn» held) |
+| 9bd20114 run 1 / run 2 | **ALL PASS 21** / **ALL PASS 21** (one guest wantB case «seat busy» info-skip, both runs, as the author reports) |
+- The red-state proof uses `page.mouse.click(x,y)` at the centre of an element that `elementFromPoint` confirms is on top (view ✕, then the card's ✕); no el.click()/evaluate taps in that case ✔. Taps on all builds: «view ✕:✕» then «option:✕» → card answered → week advances both seats.
+- Precise note for the foreman: the **real-tap case itself passes on the before-twins too** (by design: it proves the player path exits, i.e. the L13 e2e reds were the bot tapping a covered view, not a game stall — the author says so: «before twin already passes the view-✕ case»). The test FAILS on the before-twins through the forced-state cases (leaked kscn-on; on 942200e3 also the READY press) — those are the ones that guard the game fix 347f89b0 / 39818c91. nit: the guest «leaked kscn-on» case passes on both before-twins (only the host case discriminates).
+
+### (3) coop-e2e at L13 (N14h default; the qpaint run confirms «room runs level 13 by default»), local N14h Worker
+| run | result |
+|---|---|
+| N14h 1 / 2 / 3 | 142/143 each — the only red each time: «after rejoin: the same world on both seats» `R#8.inv.9.iu A=146 B=10000089` / `R#2.inv.1.iu A=29 B=10000103` / `R#5.inv.10.iu A=166 B=10000090` |
+| N14h 4 | **143/143** |
+| LIVE e38698cd twin (level 0, LIVE Worker) | **143/143** |
+**0 stall in 4 runs**: week 3, «host: a free moment to check the #next heal», «week after rebirth advances» all green. The iu red = item-uid family (guest-minted id 1000xxxx vs host id on one inventory slot), seen before on LIVE-era builds (reports/rv-d-stack-lr4.md:57 «jil item-id flake», reports/leave-palace-review-r2.md:79); per foreman ask (c) = known FOR MAIN ticket (T9 family), not a blocker. Observation: 3 of 4 here (runs 1–3 each ran beside a second e2e — load), author 1/20; LIVE twin 0/1. Recommend the FOR MAIN ticket carries this frequency.
+
+### (4) coop-week-wait (harness forces ctm-thin=0): **34/34 ×2** (run alone).
+
+### (5) Ask (b) — thin-g swap0 at L13 (`node dev/test/coop-thin-g.js <W> 13 0`), N14h build+Worker vs W8 01f42970 build+Worker
+| build | valid runs | green | reds |
+|---|---|---|---|
+| N14h 9bd20114 | 15 | 12 | n5 G3 «host's own person unchanged» (hrec shifted by one new world record); n6 **G2 «her month on the host = solo rules» inv 23≠22**; n8 G0b (trung y Danh phone 38×3 vs store 38×2) + G6 «tapped:false» |
+| W8 01f42970 | 15 (w11, w12 void: my Worker hit the 2 h limit mid-run) | 13 | w13 G6 «tapped:false»; w14 **G3 «host's own person unchanged» (e68 sch)** + G1 week 4 «merged once» |
+- The author's G2 «bạc 91≠111» did not recur in 15 N14h runs; a sibling G2 (inv 23≠22) did once.
+- Attribution: G2 and G3 are computed in ONE synchronous `H.p.evaluate` (coop-thin-g.js:163–175, no await inside) on the host + a separate SOLO page (no co-op on). N14h's only game changes vs W8 at L13 are the 2.5 s beat qPaint and the ready-press paint — timer / event code that cannot run inside that synchronous probe, and is off in the solo page. The same probe's G3 host-leak red hits the pre-N14h base W8 (w14), and the thin-g red rate is the same band (N14h 3/15, W8 2/15). G2-exact: N14h 1/15 (+ author 1/3) vs W8 0/15 — not distinguishable at these counts. **Ruling: the thin-g G2/G3 probe family is pre-N14h (W8) → not N14h's → not a FAIL of N14h.** The G2 inv 23≠22 shape = T9 «inv off-by-one» (e2e-coop.md:11 inventory). Strict reading («G2 itself must hit base») is NOT met in 15 base runs — flagged to the foreman; if he rules strict, the next step is more W8 runs, not an N14h fix.
+- FOR MAIN ticket (with T9): thin-g probe family on W8 at L13 — G3 host-person leak (hrec / e68) + G2 inv/bạc divergence, ~1 in 7 runs, both builds.
+
+### (6) T9 inv iu — known FOR MAIN ticket (foreman ruling), not a blocker; frequency data above.
+### (7) kit-std-scan REPORT_ONLY: N14h X01–X23 all 0, «KIT-STD-SCAN PASS», Fold page errors 0, iPad page errors 0 (LIVE twin same). Info lines (both builds): fold pick scene skipped (no stage figure), ipad result scene not reached.
+
+### Laws touched
+1 two-way: N14h paints apply to both seats (hReady host / gReady guest; beat on both; qpaint test host + guest) ✔. 4: thinMax one BAL key for game + Worker (generated) ✔, one-core PASS. 6 (co-op both sides, no stall): F5 closed — 4 e2e L13 runs no stall, qpaint 21 ×2. 9: no UI part changed; kit ticket K-KSCN-STAGE-LEAK filed for the jkstage owner release (law 9 respected: the game does not touch the kit). 11: the gate fix covers the whole gate family (pend / pendBuoi / wantB / night flags, both seats, ring focused/still, stale layer). 12: kit-std-scan Fold + iPad 0 page errors (no shots for the owner; scratch only).
+
+### Worker deploy note (unchanged from round 2)
+THINMAX from BAL.coop.thinMax via ranges.gen.js; new clients ask level 13 by default → with the new Worker every new-build room runs level 13. Old client + new Worker → level ≤ 9 as before.
+
+### URL GATES for MAIN 226
+None needed for this verdict (all gates ran in-process / local wrangler). The lander's usual co-op LIVE twin applies after merge: `node dev/test/coop-e2e.js <out>` (default URL = the deployed Worker) on the landed build, once the Worker is deployed at W8+N14h.
+
+Gate recipe used: worktrees /home/user/wt/{n14h,b5c,b942,w8,live} (--detach), `python3 dev/build/assemble.py`; Workers `npx wrangler dev --port 8788|8789|8790 …` (2 h background limit reached once → a self-contained job started its own Workers for the last batch); logs in scratch only.
