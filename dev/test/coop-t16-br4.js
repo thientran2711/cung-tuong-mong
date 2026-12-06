@@ -52,7 +52,7 @@ const GAME={G1:0,G2:0,lost:0,at:[]};
 function gameVoid(r,mode){if(r.ans||!r.d1||!r.d1.Q.includes('j7c'))return '';
  if(!r.d1.same&&!r.d1.saying&&r.x&&r.x.encM==='j7c'&&!r.d1.pl.length)return 'G1';
  if(mode==='real'?r.taps.some(t=>t.startsWith('.kpk-gob')):(r.d1.N.pk>=2||r.d1.N.go>=1))return 'G2';/* her pick on the card's plaque was made (✓), the card is still waiting */return ''}
-async function leg(b,vp,dlgDone,mode,lib,res=false){let r=null;for(let k=0;k<(res?1:5);k++){r=await leg1(b,vp,dlgDone,mode,lib,res);if(!r.setup||r.ans||!dlgDone||lib===LIVE&&lib)break;/* LIVE's lib: one try, info only */
+async function leg(b,vp,dlgDone,mode,lib,res=false){let r=null;for(let k=0;k<(res?1:5);k++){r=await leg1(b,vp,dlgDone,mode,lib,res);if(!r.setup&&k<1){info(`${r.tag}: forced state not reached in this page's lives — one more page`,r.set);continue}/* run 6: 1 leg in 15 missed it (24 lives, no non-residence ring with a rival) */if(!r.setup||r.ans||!dlgDone||lib===LIVE&&lib)break;/* LIVE's lib: one try, info only */
   /* the forced state LOST before an answer (the ring closed / detached by something else — a place event, the buổi clock) is a void try, not a verdict */
   if(!(r.d1.ring&&r.d1.con&&r.d1.Q.includes('j7c'))){GAME.lost++;info(`${r.tag}: forced state lost (void try ${k+1})`,r.d1);continue}
   const g=gameVoid(r,mode);if(!g)break;GAME[g]++;GAME.at.push(`${r.tag} ${g} @${r.set.place}`);info(`${r.tag}: GAME fault ${g} in this try (ticket K-RING-ENC; void try ${k+1})`,{taps:r.taps,d1:r.d1,x:r.x})}return r}
