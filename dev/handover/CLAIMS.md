@@ -1486,3 +1486,4 @@ FOREMAN E2 ROOT child 6 session_01DgYSWkbFFg5xrXK6Mi1ZVL | E2 slice (8 seats inh
 - (06/12 04:06Z) CLAIM E2: RV-E2-87 session_01DgYSWqCvU4vFS3o8ZMjhsj | review T18b review/e2-coop-t18b 6eed40ee (rv branch review/e2-coop-t18b-rv-e2) | RUNNING | then T16.
 - (06/12 04:22Z) CLAIM E2: E2-COOP-4 session_01DgYSWp6BdQ7FbDsW53dAEg (opus, FOREMAN E2 c6) | review/e2-coop-t16 239e9708 (br-4) + T18b/N14h fix rounds | RUNNING | successor of E2-COOP-3 (handover aa69f870, archived).
 - (06/12 04:56Z) RV-E2-87 session_01DgYSWqCvU4vFS3o8ZMjhsj → DONE (T15 PASS, T18b PASS b09e58ac) | archived | T16 r5 review goes to a new reviewer at T16 RV READY.
+- (06/12 08:40Z) CLAIM E2: RV-E2-94 session_01DgYSWmUxX9NU1wf1vdcsjx (opus, FOREMAN E2 c6) | review review/e2-coop-t16 87198ff0 (rv branch review/e2-coop-t16-rv-e2) | RUNNING | + confirm K-RING-DLG-DETACH / K-RING-ENC on LIVE.
