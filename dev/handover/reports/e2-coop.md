@@ -314,3 +314,79 @@ Coordinator: FOREMAN E2 c7 = session_01DgYSWownrZ8V5EgY75p5mR. Freeze: fix round
 | T18b / N14h | b09e58ac / 9bd20114 | PASS | bundle |
 | K-RING root cause | review/e2-kring-fix-tests b62012ee (tests only, off LIVE e0932001) | causes + fix plan F1–F4 above; tests FAIL on LIVE, PASS with the candidate | FOREMAN decides the builder (E2-KIT-3, law 9); successor answers its questions / re-runs the tests on the kit branch |
 Local setup (this container only): LIVE Worker `cd /home/user/wt/live/coop/worker && /home/user/wt/wr/node_modules/.bin/wrangler dev --port 8789 --ip 127.0.0.1 --inspector-port 9330`; worktrees /home/user/wt/{live,t16,kring,ho}; kring-fix / kring-escape / coop-t16-br4 need no Worker (in-process, coop-serve). Build `python3 dev/build/assemble.py` (tests serve dev/index.html — never reassemble under a running test). The candidate patch text: the F1–F3 table above (apply → assemble → run → `git checkout -- dev/build/{jkitsel,jkring,jdayq}.js` → assemble). Logs /home/user/wt/logs (kfix-*.out, kesc-*.out, br4-*.out).
+
+## E2-COOP-5 = session_01DgYSWpvV1GL6LRVpica8De (child of FOREMAN E2 c7; reports to c8 session_01DgYSWoDpEoaYj3W9ShAn3a), depth 8, START_CTX ~3 % of 1M (roll ~43 %, ceiling 60 %)
+PRIORITY #1 CHECK: OD co-op T15 seatold/ssv + N14h/W8/T18b (FOREMAN_E_STATUS 09:58Z ruling c) | main none (LIVE e0932001: no snapFlush / no outermost relife guard) | review/* review/e2-coop-t15 22b1c727 (RV-E2-87 PASS), review/e2-coop-n14h 9bd20114 (W8 01f42970 inside: KSCN-OWNER ac8b892a), review/e2-coop-t18b-rv-e2 b09e58ac, review/e2-coop-t16 87198ff0, review/le6-coop-bundle d04be6d7, review/e2-kring-fix 536cda85 | claims E2-COOP-5.
+
+## T15-r2 / N14h-r2 — RV READY (E2-COOP-5, 06/12)
+Branches (normal pushes only):
+- **review/e2-coop-n14h-r2 8575b330** = N14h 9bd20114 + merge T18b b09e58ac (LIVE e0932001 inside; built-only conflict) + (1) outermost relife guard a75eb5ed + (2) coop-emo-seat level 0 8575b330.
+- **review/e2-coop-t15-r2 a1eabfb3** = T15 re-applied on N14h 9bd20114 (ed59d265) + rv87 level-13 leg (c25d8d17) + merge N14h-r2 (0fd2b8cb) + merge T16 87198ff0 (c01765f4; test conflict resolved; coop-clear-live.tmp.js dropped as LE-6/RV-E2-94 N1) + coop-emo-l13 + br-4 «Tiếp» (a1eabfb3). = the whole co-op stack N14h(W8) + T18b + T16 + T15. vs LIVE e0932001: built files only (index.html, sw.js). Worker: no change by me (N14h's THINMAX 13; npm test ALL OK).
+### (A) T15 source conflict vs W8/N14h in dev/build/jcoopworld.js — exact resolution (ed59d265, diff vs N14h 9bd20114)
+| spot | T15 22b1c727 | W8/N14h 9bd20114 | r2 |
+|---|---|---|---|
+| begin(d) head | `snapFlush();T("begin");CW.on=true;CW.cyHold=…` (+ snapFlush def above begin) | `CW.rankSure=…` before; `T("begin");CW.on=true;` then the new-room reset block (nrdy/ngo/ngoW/nfr/nforce + thin E.mine/hr/forced/rd/owe/nk/cyA) then `CW.cyHold=null;…CW.seat;CW.ssv=COOP.state.msv||0;CW.ssvWk;CW.seatOld=false;…CW.base…` | CW.rankSure kept; snapFlush def inserted before begin; `function begin(d){snapFlush();T("begin");CW.on=true;` + W8's new-room block + the shared reset line (identical text on both sides, kept once). Order: flush (old CW.base/ssv, local copy only) → trace → resets. |
+| snapSave | `snapSave(now,localOnly)`; `if(!localOnly)try{seatPush(o,now)}` | `try{if(!gG())seatPush(o,now)}` (part G #5) | `snapSave(now,localOnly)`; `try{if(!localOnly&&!gG())seatPush(o,now)}` (union) |
+| snapLoad | `+seatBusy=0;seatPend=null;seatBase=null;` | unchanged | applied as T15 (no conflict) |
+```
+-function begin(d){T("begin");CW.on=true;
++/* T15 … comment (6 lines, verbatim from 22b1c727) */
++function snapFlush(){try{if(CW.on&&S&&!S.dead&&CW.base&&!CW.inLife&&!CW.ctx){clearTimeout(svT);svT=0;snapSave(true,true);T("snap flush (local)")}}catch(e){console.error("coop snapFlush",e)}}
++CW.snapFlush=snapFlush;
++function begin(d){snapFlush();T("begin");CW.on=true;
+-function snapSave(now){…
++function snapSave(now,localOnly){…
+-…saveBlocked("coop")}try{if(!gG())seatPush(o,now)}catch(e){…}}
++…saveBlocked("coop")}try{if(!localOnly&&!gG())seatPush(o,now)}catch(e){…}}/* T15 r2: localOnly (snapFlush) and part G #5 (gG: no seat copy at 13) both skip the push */
+- …CW.seatOld=false;seatLast="";if(o)T("snap "…
++ …CW.seatOld=false;seatLast="";seatBusy=0;seatPend=null;seatBase=null;/* RV-E2-87 F1 … */if(o)T("snap "…
+```
+rv87-seatold on N14h: at level 13 the GUEST writes no server seat copy by design (part G #5) → its «ssv moves» leg could never pass (guest ssv 0 → 0). Changed (c25d8d17) to: guest at 13 → her later act survives the next re-begin from her local copy (ssv unchanged); host and a guest below 13 keep «ssv moves»; `THIN=<level>` env. Default ALL PASS 13 ×3; THIN=12 ALL PASS 13 (old guest push path).
+### (B) N14h-r2 (1) — N14h × T18b relife 15/17: T18b's guard on EVERY start road (a75eb5ed)
+Cause: T18b's `livingLife()` guard sat only in jcoopworld's own start / nlRun / attach wrappers. jcoopthinb's `start` is the OUTERMOST start (no module after it wraps start); its thin-guest path (`on()` = level ≥ 2, default 13) goes straight to `rollAsk` (start0 never runs) → a second start() while she lives her accepted life asked the host for a NEW life. Law 11 scan (start / nlRun wrappers loaded AFTER jcoopworld, i.e. outside its guard): jload (lifeGate before), jht, jreign, jtut, jtruth, jlogsync, j95b, j95c, jspread, jtds, jcmaid, jeitem, jil (start + nlRun), jseat, jgenpc, jfeel, jptime, jkh, jnpcd, jmapz, jfigx, jkcg, jtc, jnamefix, jend, jstatpace, jevc, jrebirth, jendrevw (setTimeout, outermost: only captures fromS), jcoopthinb — their pre/post hooks (e.g. jmort `S.mort=null;initAll()`, jtc delete S.thc, jkh khInit, jseat seatSettle, list resets) ran on her living S around a refused inner start.
+| road into a life build | before (N14h+T18b) | after |
+|---|---|---|
+| start(), host or level-0 guest | jcoopworld guard refuses, but ~30 outer wrappers' hooks run on her S | refused at the outermost start (jcoopthinb) before any hook: `relife("start (outer)")` |
+| start(), thin guest (level ≥ 2) | → rollAsk → host builds a NEW life ✘ | refused (same line) |
+| level wait w() (thin guest, level not told yet) | → rollAsk / start0 after ≤ 3 s, no guard | `relife("start (wait)")` |
+| rollAsk (start / stale re-roll / «Đổi thân phận») | no guard | `relife("rollAsk")`; inside a life turn (CW.inLife true) unchanged |
+| nlRun | jcoopworld guard; jil's outer hook ran around it | outermost nlRun wrapper in jcoopthinb refuses first |
+| CW.attach | jcoopworld guard | unchanged |
+`CW.relifeSkip` exported from jcoopworld (same trace «relife skip <who>»). Test fix: coop-t18b-relife's control read the life number as soon as NLP + inLife were set — at 13 rollAsk sets them at once and the new person comes with the host's answer → it now waits for her S alive again (+1.5 s), then checks life +1 exactly.
+relife: fix 17/17 ×3 (N14h-r2) + 17/17 ×3 (full stack); the same (fixed) test on the unfixed source 16/17 (guest start() leg).
+### (C) N14h-r2 (2) — coop-emo-seat on N14h (21–23/25): root cause = level-0 legacy test (8575b330)
+Every red check is a level-0 mechanic that level 13 retires by design: the host hl beat (jcoophl, level < 3: «NO BEAT»), her own act queue S.coopEmo replayed at the merged week (jcoopone (3); at 13 her act is an intent the host runs, jcoopthinf F1), and level-0 presses (STUCK «Chờ hảo hữu…», the coop-week-wait class). Same ruling as RV-E2-88 for coop-week-wait: the test asks ctm-thin 0 itself (`THIN=<level>` overrides). N14h-r2: 25/25; full stack (with T16's checks): 28/28 ×2.
+Level-13 coverage of the two act legs (FOREMAN c8 add-on) = NEW **dev/test/coop-emo-l13.js** (default level, guest = thin seat): her act on an NPC (runAct → intent) → feeling set ONCE on the host's NPC · nothing queued on her phone (S.coopEmo empty: the level-0 queue does not exist at 13) · her phone shows it once, same as the host · 10 s later never twice · after the week end (level-13 presses) never landed again (≤ 1, same both seats; 0 = the cause ran out). PASS 14/14 ×2. (No negative twin: no build double-applies at 13 to compare with.)
+### (D) br-4 «Tiếp» (RV-E2-94 N1, a1eabfb3)
+coop-t16-br4 real-tap chain: `.kring-say → .kfoc-next («Tiếp ▸», jfocus say box) → .kpk-gob → .kpk-b → #modal button → dialogue scene`. Full stack: br-4 ALL PASS 4; `T16B_STRICT=1` ALL PASS 5 (case A now plays in the person view because W8's KSCN-OWNER is in the stack, see E).
+### (E) PRIORITY #1 hit — W8 already holds the K-RING-DLG-DETACH fix (KSCN-OWNER, ac8b892a; FOREMAN c8 ruling 13:11Z: E2-KIT-3 ports these hunks verbatim to the K-RING unit)
+W8 hunks vs LIVE e0932001 (line numbers on N14h 9bd20114):
+| file | hunk (N14h lines) | what |
+|---|---|---|
+| dev/build/jkitsel.js | @@ -68 +68,4 | `kitScene.open`: KSCN-OWNER comment (3 lines) + `const P0=kitScene.cur;kitScene.close(true);if(P0&&P0.o&&typeof P0.o.onGone==="function")setTimeout(()=>{try{P0.o.onGone()}catch(e){…}},0);` |
+| dev/build/jkitsel.js | @@ -70 +73 | scene record keeps its options: `const S0={L,o,` |
+| dev/build/jkitsel.js | @@ -79 +82,2 | scene `close:` closes ITS layer only: `close:cb=>{if(kitScene.cur===S0)return kitScene.close(false,cb);try{if(L.isConnected)L.remove();if(!kitScene.cur){…kscn-on off unless a #modal.kstg}}catch(e){}cb&&cb()}` (= RV-E2-94's F1 fail «stale Sc.close still detaches the ring») |
+| dev/build/jkring.js | @@ -140 +140 | `kitScene.open({bg:ringBg(o),onGone:()=>{if(CUR&&CUR.Sc===Sc)close(true)}})` |
+| dev/build/jkring-item.js | @@ -67 +67 | `kitScene.open({bg:…,onGone:()=>{const C=kitRingItem.cur;if(!C||C.Sc!==Sc)return;KRI_DLG=null;kitRingItem.close(true)}})` |
+| dev/build/jdayq.js | @@ -34,0 +35,9 · -181 +190 · -198 +207 · -211 +220 · -243 +252 · -261 +270 · -285,0 +295 | NOT KSCN-OWNER: review/coop-night-live `dqRoomOwes` / `dqHoldC` (dqPull, dqArmModal, showModal hold, observer use dqHoldC) + `qWait(Q[0],"df")`. It makes review/e2-kring-fix's F3 line conflict (dqPull first line). F3 itself is NOT in W8. |
+On the stack WITHOUT the K-RING patch (K-RING tests from review/e2-kring-fix-tests b62012ee): kring-fix K1–K4 ok, **K5 FAIL** (dqPull); kring-escape A ok Fold + iPad, **E FAIL** Fold + iPad (first ✓ dropped). → the K-RING unit's real new part on top of the co-op stack = F3 (+ K6). review/e2-kring-fix 536cda85 conflicts in SOURCE with N14h on all 4 files (one-line hunks).
+### Gates (local Worker wrangler 4.171 :8789 from the N14h Worker; full stack = T15-r2 c01765f4 / a1eabfb3)
+| gate | result |
+|---|---|
+| rv87-seatold | 13/13 (×3 incl. bundle candidate) · THIN=12 13/13 |
+| coop-t15-flush | 11/11 ×2 |
+| coop-t18b-relife | 17/17 ×3 (stack) + ×3 (N14h-r2); unfixed 16/17 |
+| coop-emo-seat (level 0) | 28/28 ×2 (stack) · 25/25 (N14h-r2) |
+| coop-emo-l13 (level 13) | 14/14 ×2 |
+| coop-t16-br4 | ALL PASS 4 ×2 · STRICT ALL PASS 5 |
+| coop-t16-br2 | ALL PASS 12 |
+| coop-e2e (L13) | 143/143 ×3 (stack) + 143/143 ×2 (LE-6 d04be6d7 + T15-r2) = N14h's best (143/0) |
+| coop-week-wait (level 0) | full stack 34/34 ×2 (a1eabfb3) + 33/34 once (c01765f4: A1 setup red «both at buổi 3, nothing queued»); LE-6 base d04be6d7 (no T15 / no fix) 34/34 ×2; an earlier LE-6+T15 candidate 30/34 (C setup «both live at a buổi sáng»). Setup reds, no fixed check, not stack-specific |
+| old save (f-save-shape-oldsave LIVE → stack) | 15/15 |
+| one-core-guard | PASS (fails 0) |
+| dupfn (duplicate top-level function names, built index.html) | 222 = LE-6 bundle 222 (LIVE 219; +3 from the bundle, not from T15/N14h-r2); snapFlush / relife unique |
+| Worker npm test | ALL OK (no Worker diff by me) |
+Note: LE-6 now stages review/le6-coop-bundle-b f1da90ab (T16 + T18b only). If that lands first, T15-r2 merges new LIVE with built-only conflicts expected (T16/T18b already inside); then the K-RING unit (W8 hunks verbatim + F3) → rebase N14h-r2 / T15-r2 on it and drop the duplicate KSCN-OWNER hunks (FOREMAN c8 ruling).
+### T15-r2 — RV READY review/e2-coop-t15-r2 a1eabfb3 (+ review/e2-coop-n14h-r2 8575b330) (E2-COOP-5 → FOREMAN E2 c8)
+A reviewer re-checks: (A) the jcoopworld resolution diff above (snapFlush before the begin trace, both resets, union push guard) + rv87's level-13 guest leg; (B) the outermost relife guard (jcoopthinb start / nlRun / w / rollAsk) + relife control wait; (C) coop-emo-seat level 0 + coop-emo-l13; (D) br-4 «Tiếp»; (E) W8 KSCN-OWNER hunk list for E2-KIT-3.
+Local setup (this container only): worktrees /home/user/wt/{t15r2 (T15-r2), n14r2 (N14h-r2), bun (local stacks, not pushed), base (LE-6 d04be6d7), ho}; Worker `cd /home/user/wt/bun/coop/worker && /home/user/wt/wr/node_modules/.bin/wrangler dev --port 8789 --ip 127.0.0.1 --inspector-port 9330`; logs /home/user/wt/logs (g2-*.out full stack, g3-*.out follow-ups, kfix-stack / kesc-stack K-RING on the stack).
