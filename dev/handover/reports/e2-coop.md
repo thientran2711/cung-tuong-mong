@@ -215,3 +215,32 @@ Fix (jcoopworld only, +12/−3): livingLife() = CW.on && !CW.ctx && !CW.inLife &
 | first life (newLife ← onState / begin) | one build | same ✔ |
 Tests (local LIVE-twin Worker :8789): dev/test/coop-t18b-relife.js LIVE e38698cd 9/17 (all 6 forced cases FAIL, both seats) → 6eed40ee 17/17 PASS. coop-rebirth-end 33/33 on 6eed40ee (0 «relife skip»). one-core-guard PASS (2327 ≤ 2328); coop-one-world PASS. build_site rc 0 (built index.html + sw.js in the commit). Merge onto N14h 9bd20114: jcoopworld clean, only built index.html / sw.js conflict (rebuild).
 URL GATES for MAIN: none needed beyond the usual post-land smoke (the test runs in-process via coop-serve + local Worker).
+
+## T16 F4 br-2 — CLASSIFIED = HARNESS (review/e2-coop-t16 239e9708, E2-COOP-3 06/12 ~05:10Z)
+Forced state on the LIVE base (T14 on LIVE): her own jdfv person view open (dfOpen) + a card — dev/test/coop-t16-br2.js (port of coop-n14h-qpaint's real-tap case), both seats, LIVE-twin Worker :8789:
+| step | LIVE lib (COOP_LIB=copy of origin/main lib) | T16 239e9708 lib (+ step 4b-x) |
+|---|---|---|
+| the shared bot (lib + every bot's own card step), 40 rounds | guest + host: card NOT answered, 40 plaque taps on the view (kpkN 40), view stays | answered in 3 (guest) / 2 (host) rounds: view ✕ once (kfocXN 1), then the card |
+| REAL taps (page.mouse on the on-top element: view ✕, then the card's ✕) | answered, both seats | answered, both seats |
+| the week then advances on both seats | ✔ both cases | ✔ both cases |
+Class: real taps exit + the old bot loops → HARNESS (FOREMAN rule) → fix in T16 = step 4b-x copied verbatim from review/e2-coop-n14h (31f8767c text), so T16 + N14h merge clean (merge-tree: only built files differ). Runs: br2 LIVE-lib 12/12 (info lines) ×2, T16 12/12.
+T16 run totals (LIVE-base Worker): 18 earlier + 14 with the T18b deep probe = 32 runs: 31 × 28/28, 0 STUCK, 1 lost act (old run 4 → T18b).
+
+## ★ HANDOVER — E2-COOP-3 → successor (06/12 ~05:15Z, context ~43 % of 1M, START_CTX ~5 %, roll point 45 %)
+ROLLOVER = CONTEXT, NEVER 30 TURNS (owner OD:L1217)
+- The "Lượt n/30" counter from the owner's global chat preferences is ONLY a display counter here. It is NOT the rollover trigger for the Cung Tường Mộng main chat or any foreman. Never hand over because n reached 30.
+- Trigger = context (owner OD:L1217 + ceiling 16/11 08:15Z s13): at session start note your starting context as a % of the window (START_CTX; get_session context_usage.used_tokens, or your own estimate when it reads 0) in your first handover line. Roll over when context >= START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), and NEVER above 60 % of the window (hard ceiling). Then write the handover, open the next session yourself (create_session), and stop.
+- Every takeover prompt you write MUST copy these three lines verbatim. Workers roll over too (owner 16/11 08:22Z s14, option 1): at START_CTX % + 40 % of the window (owner 30/11 ~03:35Z, was +25 %), ceiling 60 %; a worker may finish if only push + report remain; it writes its handover in its report file and tells its coordinator, and the COORDINATOR opens the successor (never the worker).
+
+Coordinator: FOREMAN E2 = ROOT child 6 session_01DgYSWkbFFg5xrXK6Mi1ZVL. Freeze: fix rounds only.
+| unit | branch @ tip | state | next step |
+|---|---|---|---|
+| T18b | review/e2-coop-t18b 6eed40ee (off LIVE) | RV READY sent (FOREMAN c6, 04:20Z) | answer its reviewer's rounds; lands with the bundle (merge onto N14h: only built index.html/sw.js conflict) |
+| N14h | review/e2-coop-n14h 9bd20114 | with RV-E2-93 (session_01DgYSWoPcr4PtAfkmUHh5JV), no FAIL received by me | answer fix rounds (start from its rv branch) |
+| T16 | review/e2-coop-t16 239e9708 | br-2 CLASSIFIED (above). br-4 OPEN | br-4 (below), then T16 RV READY → FOREMAN for RV-E2-87 (session_01DgYSWqCvU4vFS3o8ZMjhsj) carrying: br-2 table, br-4 class, T18b ticket line = «T18b RV READY 6eed40ee; lost-act run 4 = second life build in one life turn, class forced in coop-t18b-relife (LIVE 9/17 → 17/17)» |
+| W8 / T15 | 01f42970 / 22b1c727 | PASS | bundle |
+br-4 leads (RV-E2-87: HOST in a jfocus card scene «Việc khó xử», scn ✕ ‹ ›, buttons kfoc-b kfoc-face kpk-b «Nhờ Cung nữ thân tín» / «Nhờ ma ma Thái hậu…», Q ["j7c","Kính sự phòng ghi sổ"], pend, endHold Q4→Q2; clear() never takes them):
+- ‹ › + ✕ + face plaques = the kitRing modal ring (jkring.js:372 modalRing: a card whose choices are ≥ 2 PEOPLE, face buttons ka.kopt with kopic face) in focus. Lib step 0b (lib/coop-clear.js TAP0 «0b»): pb = FIRST visible `.kpk .kpk-b` → click (a plaque tap only LIFTS it; ✓ `.kpk-gob` picks) → next round 0b taps the same plaque again (un-lift?) and returns 'x' before step 4c (which knows kpk-gob) → loop. Locked first plaque → back + turnBy(1) every round → loop on a 1-person-open ring.
+- j7cDil() alone gives tiered cards, not person cards (probe dev/test/t16-br4-probe.js in /home/user/wt/t16, uncommitted). Find the card kind that draws «Nhờ <person>» face options (grep `kitOptPic` who / «Nhờ ${» in j3 makeDil family; j70.js:527, jstory.js:165), or force a pushDil({t,o:[{n:'Nhờ '+maid.name,...},{n:'Nhờ '+other.name,...}]}) whose names resolve to people (modalRing needs ≥ 2 face buttons → check kitRing.cur.o.modal).
+- Class test pattern = coop-t16-br2.js: forced state; (1) bot with COOP_LIB=dev/test/lib/coop-clear-live.tmp.js (copy of origin/main lib; uncommitted) and with this branch's lib, 40 rounds; (2) REAL taps (page.mouse on the on-top focused person / its Chọn plaque / ✓); harness → fix 0b (tap ✓ .kpk-gob when a plaque is lifted; first ENABLED plaque); game → ticket + LIVE twin.
+Local setup (this container only): wrangler /home/user/wt/wr/node_modules/.bin/wrangler; LIVE Worker `cd /home/user/wt/live/coop/worker && wrangler dev --port 8789 --ip 127.0.0.1 --inspector-port 9330` (T16, T18b, br2 tests all use it — no Worker diff); worktrees /home/user/wt/{live,t16,t18b,n14h,ho}; dev/index.html built in live/t16/t18b (`python3 dev/build/assemble.py`). Logs /home/user/wt/logs (t18p-<n>.out deep-stack probe; relife-*.out; br2-*.out).
