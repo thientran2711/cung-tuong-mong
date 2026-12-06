@@ -391,6 +391,7 @@ if(typeof haOpts0==="function"){const h0=haOpts0;haOpts0=function(v){const O=h0.
       need not hold it, and the lifted plaque named only the other ways' prices («Hắt nước: … · Đẩy xuống hồ sen: …») while the ✓ took «2 khắc, Đức 4»: the pick
       stands first with its own exact Tốn */
    if(d.one==="one"&&d.pn&&d.mx&&!W.some(w=>w.nm===pl(d.pn))){const X=parts(d.mx);const ton=X.ton.map(x=>typeof markTxt==="function"?pl(markTxt(x,"ton")):x).filter(x=>!/^không( tốn gì)?$/.test(x));W.unshift({t:"",nm:pl(d.pn),lab:pl(d.pn),low:pl(d.pn),odds:X.odds,ton,gain:X.gain,kem:X.kem,fail:X.fail,off:"",oneOf:[]})}
+   if(d.one==="one"&&d.pn){const j=W.findIndex(w=>w.nm===pl(d.pn));if(j>0)W.unshift(W.splice(j,1)[0])}/* RV-E2-91 r2 F1 (law 3): the picked way stands FIRST also when the door card already lists it — the rest plaque shows the first way, which must be the way the ✓ runs */
    /* the old face stays when no way costs more than khắc and none loses anything */
    if(!W.some(w=>w.ton.some(x=>!KH.test(x))||w.kem.length||w.fail.length))return null;
    const it=(h,c)=>({h,c});
