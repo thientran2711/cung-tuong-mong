@@ -99,3 +99,23 @@ Build: build_site.sh rc 0; fresh build = committed index.html except the build l
 Shots: dev/handover/reports/shots/d-chain-stack-a/fold-pick-lift-2c6f7830.png, ipad-pick-lift-2c6f7830.png.
 
 **VERDICT: RV-E2-91 PASS review/d-chain-stack-a 2c6f7830 (every file:// / in-process gate; F1 fixed; flakes re-run PASS; LIVE-equal reds only) — quickcheck + coregates pending MAIN 226 (server).** Not «LAND READY» until MAIN's quickcheck run is in.
+
+## LE-6 (lander, FOREMAN E2 c5 session_01DgYSWnQkHMG7bTfFM4XgT2) — 06/12 ~03:20Z
+PRIORITY #1 CHECK: OD L2897 (best-for-her pick) + d-chain rulings reports/d-chain-stack.md | main LIVE e38698cd | review/d-chain-stack-a 2c6f7830 RV-E2-91 PASS | claims E2-DCHAIN-3 author, LE-6 lander.
+KIT CHECK: no new part (RV-E2-91: kitPick plaque + ✓ OD:L2766, kitFaceOf / ONE.face, kaRows, k61MaskT).
+**Branch review/le6-d-chain-stack-a = 2c6f7830** (no extra commit): FF of LIVE e38698cd; 113 files; non-dev = index.html + sw.js only. File deletions: 1 = dev/test/kit-wear-row.js (removed inside the unit's own history — the kit-wear-plaque / lb1-7 union superseded it; RV-E2-91 read the 113-file diff). Fresh CDN rebuild (build_site.sh rc 0) = committed build except the CTM_BI line; sw.js identical → committed build kept.
+In-process / file:// gates (test code from the branch; LIVE e38698cd twin where noted):
+- G1: one-core-guard / text / khac / bind / text-rule all PASS; c6-cancel 0 cards.
+- hook 96 kit-std-scan (REPORT_ONLY, Fold + iPad): KIT-STD-SCAN PASS, 0 page errors.
+- kit-pick Fold 755x1000 + iPad 1180x820: ALL PASS / ALL PASS.
+- d-focus-gm ALL PASS 148/148 · d-focus-gm-b ALL PASS 132/132 · d-chain ALL PASS 34/34 · d-chain-plot-scan SCAN PASS · d-tier-range ALL PASS 32/32 · kit-stage PASS.
+- kit-hand FAIL 1 «ipad c2a text unscrolled» = LIVE twin (pre-existing).
+- OLD-SAVE: f-save-shape-oldsave 15/15, f-origin-null-oldsave 15/15 (saves by LIVE e38698cd, Fold + iPad, 3 buổi); oldsave-r1 (LIVE dev/index.html as .tmp/old.html) 16/16, 0 page errors (Fold, iPad, iPad Pro).
+- dupfn (top-level `function` names): LIVE 219 → 221, +faceOf, +lineOf — the two RV-E2-91 found inside IIFEs (global-names scan = LIVE, no clash); no LIVE function overridden.
+OVERLAP with review/le6-kscn-leak e0932001: dev/build/jkstage.js, dev/kit/KIT.md (+ built index.html / sw.js) → whichever lands second: I restack (merge, rebuild once with CDN, re-run kit-stage / kit-kscn-leak / kit-pick / d-chain set).
+URL GATES — FOR MAIN 226, must run BEFORE push (server needed):
+  `S=<worktree at 2c6f7830, built>; L=<worktree at e38698cd, built>`
+  1. `cd $S && bash dev/tools/quickcheck.sh 2c6f7830` ALONE (nothing else running), timeout ≥ 3300 s; LIVE twin `cd $L && bash dev/tools/quickcheck.sh e38698cd`. Perf judged by the 8-life distribution, not one median (RV-E2-91: stack 4948–6302 ms, 1/8 double start; LIVE 4715–6279 ms, 0/8; K-PERF-START parked = LIVE debt). Known on this box: hook 90 600 s timeout + klifewait flake (LIVE-equal).
+  2. `cd $S && bash dev/tools/coregates.sh` only if run apart from quickcheck; LIVE twin the same in $L.
+  3. MAIN looks at the lifted-plaque ✓ on the Fold + iPad shots: dev/handover/reports/shots/d-chain-stack-a/fold-pick-lift-2c6f7830.png, ipad-pick-lift-2c6f7830.png.
+Verdict: ★ READY TO PUSH after MAIN's URL gates. ROLLBACK e38698cd.
